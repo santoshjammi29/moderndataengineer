@@ -279,7 +279,7 @@ export function SearchTopicsClient() {
           setDetailsCache((prev) => ({ ...prev, [catalogId]: item }));
         }
       } catch (err) {
-        console.warn(`Failed to fetch details for ${catalogId}:`, err);
+        console.warn("Failed to fetch details for item:", catalogId, err);
       } finally {
         setLoadingDetails((prev) => ({ ...prev, [catalogId]: false }));
       }

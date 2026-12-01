@@ -11,14 +11,6 @@
     else{c.add('dark');t='dark';}
     var isLight=(t==='light'||t==='e-ink');
     document.documentElement.style.colorScheme=isLight?'light':'dark';
-    var suffix=isLight?'-light.webp':'-dark.webp';
-    document.querySelectorAll('[data-themed-webp]').forEach(function(el){
-      var base=el.getAttribute('data-themed-webp');
-      if(!base)return;
-      var target=base.replace(/-(?:dark|light)\.webp$/i,'.webp').replace(/\.webp$/i,suffix);
-      if(el.tagName==='IMG')el.setAttribute('src',target);
-      else if(el.tagName==='A')el.setAttribute('href',target);
-    });
   }
   try{
     var saved=localStorage.getItem('theme')||'dark';

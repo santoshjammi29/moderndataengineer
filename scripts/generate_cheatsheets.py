@@ -53,14 +53,6 @@ THEME_SYNC_SCRIPT = """<script>
     else{c.add('dark');t='dark';}
     var isLight=(t==='light'||t==='e-ink');
     document.documentElement.style.colorScheme=isLight?'light':'dark';
-    var suffix=isLight?'-light.webp':'-dark.webp';
-    document.querySelectorAll('[data-themed-webp]').forEach(function(el){
-      var base=el.getAttribute('data-themed-webp');
-      if(!base)return;
-      var target=base.replace(/-(?:dark|light)\\.webp$/i,'.webp').replace(/\\.webp$/i,suffix);
-      if(el.tagName==='IMG')el.setAttribute('src',target);
-      else if(el.tagName==='A')el.setAttribute('href',target);
-    });
   }
   try{
     var saved=localStorage.getItem('theme')||'dark';
@@ -2452,6 +2444,9 @@ def generate_index_html():
   html.light .master-info h2, html.e-ink .master-info h2 {{ color: #0f172a; }}
   html.light .master-info p, html.e-ink .master-info p {{ color: #334155; }}
   html.light footer, html.e-ink footer {{ color: #475569; border-top-color: #cbd5e1; }}
+  .themed-light {{ display: none; }}
+  html.light .themed-dark, html.e-ink .themed-dark {{ display: none; }}
+  html.light .themed-light, html.e-ink .themed-light {{ display: revert; }}
 </style>
 </head>
 <body>
@@ -2472,14 +2467,16 @@ def generate_index_html():
       <h2>📘 Databricks Unified Architecture & Coding Cheat Sheet Suite</h2>
       <p>All four domains with high-density code blocks, detailed mechanics explanations, and performance tuning rules. Vector A4 PDFs are maintained in <code>docs/pdf/</code> in the repository.</p>
     </div>
-    <a href="../images/databricks_sparksql_poster-dark.webp" data-themed-webp="../images/databricks_sparksql_poster.webp" target="_blank" class="master-btn">Explore Wall Posters (250 DPI)</a>
+    <a href="../images/databricks_sparksql_poster-dark.webp" target="_blank" class="master-btn themed-dark">Explore Wall Posters (250 DPI)</a>
+    <a href="../images/databricks_sparksql_poster-light.webp" target="_blank" class="master-btn themed-light">Explore Wall Posters (250 DPI)</a>
   </div>
 
   <div class="grid">
     <!-- Card 1: Spark SQL -->
     <div class="card">
       <div class="card-img-wrap">
-        <a href="../images/databricks_sparksql_poster-dark.webp" data-themed-webp="../images/databricks_sparksql_poster.webp" target="_blank"><img src="../images/databricks_sparksql_page_1-dark.webp" data-themed-webp="../images/databricks_sparksql_page_1.webp" alt="Spark SQL Cheat Sheet"></a>
+        <a href="../images/databricks_sparksql_poster-dark.webp" target="_blank" class="themed-dark"><img src="../images/databricks_sparksql_page_1-dark.webp" alt="Spark SQL Cheat Sheet"></a>
+        <a href="../images/databricks_sparksql_poster-light.webp" target="_blank" class="themed-light"><img src="../images/databricks_sparksql_page_1-light.webp" alt="Spark SQL Cheat Sheet"></a>
       </div>
       <div class="card-body">
         <div>
@@ -2487,8 +2484,10 @@ def generate_index_html():
           <div class="card-desc">12 Cards: DDL, Liquid Clustering, Delta MERGE INTO, QUALIFY Deduplication, Higher-Order Functions, Row Filters & Tuning.</div>
         </div>
         <div class="card-actions">
-          <a href="../images/databricks_sparksql_page_1-dark.webp" data-themed-webp="../images/databricks_sparksql_page_1.webp" target="_blank" class="btn btn-primary">Page 1 WebP</a>
-          <a href="../images/databricks_sparksql_poster-dark.webp" data-themed-webp="../images/databricks_sparksql_poster.webp" target="_blank" class="btn btn-secondary">Wall Poster</a>
+          <a href="../images/databricks_sparksql_page_1-dark.webp" target="_blank" class="btn btn-primary themed-dark">Page 1 WebP</a>
+          <a href="../images/databricks_sparksql_page_1-light.webp" target="_blank" class="btn btn-primary themed-light">Page 1 WebP</a>
+          <a href="../images/databricks_sparksql_poster-dark.webp" target="_blank" class="btn btn-secondary themed-dark">Wall Poster</a>
+          <a href="../images/databricks_sparksql_poster-light.webp" target="_blank" class="btn btn-secondary themed-light">Wall Poster</a>
         </div>
       </div>
     </div>
@@ -2496,7 +2495,8 @@ def generate_index_html():
     <!-- Card 2: PySpark -->
     <div class="card">
       <div class="card-img-wrap">
-        <a href="../images/databricks_pyspark_poster-dark.webp" data-themed-webp="../images/databricks_pyspark_poster.webp" target="_blank"><img src="../images/databricks_pyspark_page_1-dark.webp" data-themed-webp="../images/databricks_pyspark_page_1.webp" alt="PySpark Cheat Sheet"></a>
+        <a href="../images/databricks_pyspark_poster-dark.webp" target="_blank" class="themed-dark"><img src="../images/databricks_pyspark_page_1-dark.webp" alt="PySpark Cheat Sheet"></a>
+        <a href="../images/databricks_pyspark_poster-light.webp" target="_blank" class="themed-light"><img src="../images/databricks_pyspark_page_1-light.webp" alt="PySpark Cheat Sheet"></a>
       </div>
       <div class="card-body">
         <div>
@@ -2504,8 +2504,10 @@ def generate_index_html():
           <div class="card-desc">12 Cards: Strict Schemas, Standard Functions, Broadcast & Salting, Delta API, Auto Loader Streaming & Arrow UDFs.</div>
         </div>
         <div class="card-actions">
-          <a href="../images/databricks_pyspark_page_1-dark.webp" data-themed-webp="../images/databricks_pyspark_page_1.webp" target="_blank" class="btn btn-primary">Page 1 WebP</a>
-          <a href="../images/databricks_pyspark_poster-dark.webp" data-themed-webp="../images/databricks_pyspark_poster.webp" target="_blank" class="btn btn-secondary">Wall Poster</a>
+          <a href="../images/databricks_pyspark_page_1-dark.webp" target="_blank" class="btn btn-primary themed-dark">Page 1 WebP</a>
+          <a href="../images/databricks_pyspark_page_1-light.webp" target="_blank" class="btn btn-primary themed-light">Page 1 WebP</a>
+          <a href="../images/databricks_pyspark_poster-dark.webp" target="_blank" class="btn btn-secondary themed-dark">Wall Poster</a>
+          <a href="../images/databricks_pyspark_poster-light.webp" target="_blank" class="btn btn-secondary themed-light">Wall Poster</a>
         </div>
       </div>
     </div>
@@ -2513,7 +2515,8 @@ def generate_index_html():
     <!-- Card 3: Spark Core -->
     <div class="card">
       <div class="card-img-wrap">
-        <a href="../images/databricks_spark_core_poster-dark.webp" data-themed-webp="../images/databricks_spark_core_poster.webp" target="_blank"><img src="../images/databricks_spark_core_page_1-dark.webp" data-themed-webp="../images/databricks_spark_core_page_1.webp" alt="Spark Core Cheat Sheet"></a>
+        <a href="../images/databricks_spark_core_poster-dark.webp" target="_blank" class="themed-dark"><img src="../images/databricks_spark_core_page_1-dark.webp" alt="Spark Core Cheat Sheet"></a>
+        <a href="../images/databricks_spark_core_poster-light.webp" target="_blank" class="themed-light"><img src="../images/databricks_spark_core_page_1-light.webp" alt="Spark Core Cheat Sheet"></a>
       </div>
       <div class="card-body">
         <div>
@@ -2521,8 +2524,10 @@ def generate_index_html():
           <div class="card-desc">12 Cards: Topography, JVM Unified Memory, Shuffle Spill, Catalyst Optimizer, Cluster Sizing Formula, Photon & AQE.</div>
         </div>
         <div class="card-actions">
-          <a href="../images/databricks_spark_core_page_1-dark.webp" data-themed-webp="../images/databricks_spark_core_page_1.webp" target="_blank" class="btn btn-primary">Page 1 WebP</a>
-          <a href="../images/databricks_spark_core_poster-dark.webp" data-themed-webp="../images/databricks_spark_core_poster.webp" target="_blank" class="btn btn-secondary">Wall Poster</a>
+          <a href="../images/databricks_spark_core_page_1-dark.webp" target="_blank" class="btn btn-primary themed-dark">Page 1 WebP</a>
+          <a href="../images/databricks_spark_core_page_1-light.webp" target="_blank" class="btn btn-primary themed-light">Page 1 WebP</a>
+          <a href="../images/databricks_spark_core_poster-dark.webp" target="_blank" class="btn btn-secondary themed-dark">Wall Poster</a>
+          <a href="../images/databricks_spark_core_poster-light.webp" target="_blank" class="btn btn-secondary themed-light">Wall Poster</a>
         </div>
       </div>
     </div>
@@ -2530,7 +2535,8 @@ def generate_index_html():
     <!-- Card 4: Python in Databricks -->
     <div class="card">
       <div class="card-img-wrap">
-        <a href="../images/databricks_python_poster-dark.webp" data-themed-webp="../images/databricks_python_poster.webp" target="_blank"><img src="../images/databricks_python_page_1-dark.webp" data-themed-webp="../images/databricks_python_page_1.webp" alt="Python in Databricks Cheat Sheet"></a>
+        <a href="../images/databricks_python_poster-dark.webp" target="_blank" class="themed-dark"><img src="../images/databricks_python_page_1-dark.webp" alt="Python in Databricks Cheat Sheet"></a>
+        <a href="../images/databricks_python_poster-light.webp" target="_blank" class="themed-light"><img src="../images/databricks_python_page_1-light.webp" alt="Python in Databricks Cheat Sheet"></a>
       </div>
       <div class="card-body">
         <div>
@@ -2538,8 +2544,10 @@ def generate_index_html():
           <div class="card-desc">12 Cards: DBUtils, Delta Live Tables (DLT), CDC apply_changes, Pandas on Spark, DABs CI/CD & Unit Testing.</div>
         </div>
         <div class="card-actions">
-          <a href="../images/databricks_python_page_1-dark.webp" data-themed-webp="../images/databricks_python_page_1.webp" target="_blank" class="btn btn-primary">Page 1 WebP</a>
-          <a href="../images/databricks_python_poster-dark.webp" data-themed-webp="../images/databricks_python_poster.webp" target="_blank" class="btn btn-secondary">Wall Poster</a>
+          <a href="../images/databricks_python_page_1-dark.webp" target="_blank" class="btn btn-primary themed-dark">Page 1 WebP</a>
+          <a href="../images/databricks_python_page_1-light.webp" target="_blank" class="btn btn-primary themed-light">Page 1 WebP</a>
+          <a href="../images/databricks_python_poster-dark.webp" target="_blank" class="btn btn-secondary themed-dark">Wall Poster</a>
+          <a href="../images/databricks_python_poster-light.webp" target="_blank" class="btn btn-secondary themed-light">Wall Poster</a>
         </div>
       </div>
     </div>

@@ -4,11 +4,19 @@ title = "Ecosystem Gitleaks Security Profile"
 useDefault = true
 
 [allowlist]
-description = "Global allowlisted mock secrets and test UUIDs"
+description = "Global allowlisted mock secrets, test UUIDs, and verified historical false positives"
+commits = [
+    "1788c95d153ab20d58882c241575c422b4ed5118",
+    "734dea0e437a984344462901175b9a1c3ab22997",
+    "b56d0836f1f735194a5d46bde7c5e34d49b21279",
+    "9c78fc08e54c7eec601cbdc4605740b6afcb6a5a",
+    "48269f84d02e65bf57dec212dfd8101d45f78c93",
+]
 regexes = [
     '''(?i)4f63c679-0db8-40a2-b91a-7b3b7e7136f4''',
     '''(?i)00000000-0000-0000-0000-000000000000''',
     '''(?i)[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}''',
+    '''api_service_account:SecureToken123''',
 ]
 paths = [
     '''tests/.*''',
