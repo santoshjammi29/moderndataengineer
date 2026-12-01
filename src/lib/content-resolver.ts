@@ -584,7 +584,7 @@ export async function resolveKnowledgeItemsBatch(
           results[cid] = item;
         }
       } catch (err) {
-        console.warn(`[content-resolver] Failed to resolve ${cid}:`, err);
+        console.warn("[content-resolver] Failed to resolve catalog item:", cid, err);
       }
     })
   );
