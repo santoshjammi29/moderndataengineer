@@ -89,6 +89,7 @@
   },
   "overrides": {
     "braces": "^3.0.3",
+    "cross-spawn": "^7.1.0",
     "fast-glob": "^3.3.3",
     "micromatch": "^4.0.8",
     "glob": "^14.0.6",
