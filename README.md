@@ -12,7 +12,7 @@
   <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16_App_Router-black?style=flat-square&logo=next.js" alt="Next.js 16"></a>
   <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19_Server_Components-61DAFB?style=flat-square&logo=react" alt="React 19"></a>
   <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.x_Strict-3178C6?style=flat-square&logo=typescript" alt="TypeScript"></a>
-  <a href="https://vitest.dev/"><img src="https://img.shields.io/badge/Tests-62_Suites_%E2%80%A2_522_Passed-emerald?style=flat-square&logo=vitest" alt="Vitest 62/62"></a>
+  <a href="https://github.com/santoshjammi29/moderndataengineer/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-Build_%26_Tests-emerald?style=flat-square&logo=github" alt="Build and test workflow"></a>
   <a href="https://developers.cloudflare.com/workers/"><img src="https://img.shields.io/badge/Deployment-Cloudflare_OpenNext-F38020?style=flat-square&logo=cloudflare" alt="Cloudflare Workers"></a>
   <a href="src/data/content-counts.json"><img src="https://img.shields.io/badge/Assets-11%2C368%2B_Verified-blueviolet?style=flat-square" alt="11,368+ Assets"></a>
   <a href="docs/content-expansion-plan.md"><img src="https://img.shields.io/badge/Research-21_Authoritative_Sources-emerald?style=flat-square" alt="21 Research Sources"></a>
@@ -24,12 +24,22 @@
 > **11,368+ validated assets (12,218+ search records)**, architectural scenarios, interactive execution simulators, and high-resolution blueprints covering **Microsoft Fabric (DP-600/DP-700), Databricks, Apache Spark 3.5+/4.0, Delta Lake 3.2, Apache Iceberg v2/v3, Unity Catalog, dbt, Apache Airflow, and Governed Agentic Data Systems**.
 >
 > 🌐 **Live Production Web Application**: **[https://moderndataengineer.uk](https://moderndataengineer.uk)**  
-> 📦 **Sister Repositories**: **[The PySpark Handbook (105 Production Recipes)](https://github.com/santoshjammi29/pyspark-handbook)** • **[The SQL Handbook (105 Production Exercises)](https://github.com/santoshjammi29/sql-handbook)** • **[The Databricks Handbook (105 Production Recipes)](https://github.com/santoshjammi29/databricks-handbook)** • **[The Security Handbook](https://github.com/santoshjammi29/security-handbook)** • **[Azure Databricks Project Blueprints](https://github.com/santoshjammi29/azure-databricks-project-blueprints)** • **[Azure Enterprise Cheat Sheet](https://github.com/santoshjammi29/azure-cheat-sheet)** • **[The dbt Handbook](https://github.com/santoshjammi29/dbt-handbook)** • **[The Streaming Handbook](https://github.com/santoshjammi29/streaming-handbook)** • **[Data System Design Handbook](https://github.com/santoshjammi29/data-system-design-handbook)** • **[DataOps & CI/CD Handbook](https://github.com/santoshjammi29/dataops-cicd-handbook)** • **[Banking Risk & ALM Lakehouse](https://github.com/santoshjammi29/enterprise-banking-risk-alm-lakehouse)** • **[Spark Experiments](https://github.com/santoshjammi29/spark-experiments)** • **[Interview Handbook](https://github.com/santoshjammi29/data-engineering-interview-handbook)**
+> 📦 **Sister Repositories**: **[The PySpark Handbook (119 Patterns)](https://github.com/santoshjammi29/pyspark-handbook)** • **[The SQL Handbook (105 Production Exercises)](https://github.com/santoshjammi29/sql-handbook)** • **[The Databricks Handbook (105 Production Recipes)](https://github.com/santoshjammi29/databricks-handbook)** • **[The Security Handbook](https://github.com/santoshjammi29/security-handbook)** • **[Azure Databricks Project Blueprints](https://github.com/santoshjammi29/azure-databricks-project-blueprints)** • **[Azure Enterprise Cheat Sheet](https://github.com/santoshjammi29/azure-cheat-sheet)** • **[The dbt Handbook](https://github.com/santoshjammi29/dbt-handbook)** • **[The Streaming Handbook](https://github.com/santoshjammi29/streaming-handbook)** • **[Data System Design Handbook](https://github.com/santoshjammi29/data-system-design-handbook)** • **[DataOps & CI/CD Handbook](https://github.com/santoshjammi29/dataops-cicd-handbook)** • **[Banking Risk & ALM Lakehouse](https://github.com/santoshjammi29/enterprise-banking-risk-alm-lakehouse)** • **[Spark Experiments](https://github.com/santoshjammi29/spark-experiments)** • **[Interview Handbook](https://github.com/santoshjammi29/data-engineering-interview-handbook)**
 
 > [!NOTE]
 > **2026 Lakehouse Architecture Standard & Sourced Evidence**: Every core architectural recommendation across this platform is anchored in official documentation and 21 primary authoritative research reports—including [DORA 2025](https://dora.dev/research/2025/dora-report/), [Thoughtworks Technology Radar Vol. 35](https://www.thoughtworks.com/en-gb/about-us/news/2026/thoughtworks-technology-radar-highlights-stronger-controls), [dbt Labs State of Analytics Engineering 2026](https://www.getdbt.com/blog/new-dbt-labs-report-finds-ai-driven-acceleration-is-outpacing-trust-and-governance), [Martin Fowler's Data Product Navigator](https://martinfowler.com/articles/data-product-platform-nav.html), NIST SP 800-207 Zero Trust, and OWASP Top 10 for LLMs.
 
 ---
+
+## Start here
+
+| Task | What you’ll find |
+| --- | --- |
+| [Follow a learning path](https://moderndataengineer.uk/guided-learning) | Choose a level and work through concepts in order. |
+| [Practice a skill](https://moderndataengineer.uk/code-practice) | Open drills and operational exercises for your topic. |
+| [Study an architecture](https://moderndataengineer.uk/architecture) | Compare scenarios and trace design decisions. |
+| [Find the companion repositories](ecosystem-manifest.json) | Find the repository responsible for each technical domain. |
+| [Contribute to the platform](docs/README.md) | Find development instructions, architecture decisions, and content conventions. |
 
 ## ⚡ 1. Quick Start & Developer Guide
 
@@ -41,23 +51,21 @@
 # 1. Clone repository and install dependencies
 git clone https://github.com/santoshjammi29/moderndataengineer.git
 cd moderndataengineer
-npm install
+npm ci
 
 # 2. Run local Next.js development server
 npm run dev
 # Open http://localhost:3000
 
-# 3. Execute automated test suite (62 test files, 522 passed tests)
-npm test
-
-# 4. Validate content schemas and shard search index
+# 3. Validate and shard content, then run tests
 npm run content:validate
 npm run content:shard
+npm test
 
-# 5. Production build check (Cloudflare OpenNext build)
+# 4. Production build check (Cloudflare OpenNext build)
 npm run build:cf
 
-# 6. Deploy to Cloudflare Workers with automated R2 asset sync
+# 5. Deploy to Cloudflare Workers with automated R2 asset sync
 npm run deploy:cf
 ```
 

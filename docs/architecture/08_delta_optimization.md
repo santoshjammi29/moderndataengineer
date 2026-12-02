@@ -5,6 +5,8 @@
 
 ---
 
+<a name="table-of-contents"></a>
+
 ## 📋 Table of Contents
 - [1. Executive Architectural Blueprint](#1-executive-architectural-blueprint)
 - [2. The 6 Optimization Levers: Deep Dive](#2-the-6-optimization-levers-deep-dive)

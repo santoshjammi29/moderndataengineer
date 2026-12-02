@@ -19,6 +19,8 @@ They can also be interactively inspected with pan/zoom and theme controls on the
 
 ---
 
+<a name="fabric-power-bi"></a>
+
 ## Fabric & Power BI
 *4 Architecture Blueprints in this domain*
 
@@ -281,6 +283,8 @@ They can also be interactively inspected with pan/zoom and theme controls on the
 [↑ Return to Fabric & Power BI 2x2 Grid](#fabric-power-bi) · [Top of Catalog](#domain-table-of-contents)
 
 ---
+
+<a name="data-pipelines-ingestion"></a>
 
 ## Data Pipelines & Ingestion
 *12 Architecture Blueprints in this domain*
@@ -1580,6 +1584,8 @@ They can also be interactively inspected with pan/zoom and theme controls on the
 
 ---
 
+<a name="governance-security"></a>
+
 ## Governance & Security
 *4 Architecture Blueprints in this domain*
 
@@ -2434,6 +2440,8 @@ They can also be interactively inspected with pan/zoom and theme controls on the
 
 ---
 
+<a name="compute-optimization"></a>
+
 ## Compute & Optimization
 *11 Architecture Blueprints in this domain*
 
@@ -3149,6 +3157,8 @@ They can also be interactively inspected with pan/zoom and theme controls on the
 [↑ Return to Compute & Optimization 2x2 Grid](#compute-optimization) · [Top of Catalog](#domain-table-of-contents)
 
 ---
+
+<a name="data-modeling-architecture"></a>
 
 ## Data Modeling & Architecture
 *4 Architecture Blueprints in this domain*

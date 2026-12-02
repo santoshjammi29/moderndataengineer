@@ -132,7 +132,7 @@ jobs:
   # JOB 4: Centralized Handbook Guardrails
   # ──────────────────────────────────────────────────────────────────────────
   handbook-ci:
-    uses: santoshjammi29/.github/.github/workflows/handbook-ci.yml@v1
+    uses: santoshjammi29/.github/.github/workflows/handbook-ci.yml@2566cd88ba4bddd0ecd4cf957110282fd3d13c6f # Shared handbook CI
     with:
       # moderndataengineer is the Next.js/Cloudflare web hub using ecosystem-manifest.json instead of manifest.json.
       require_manifest: false
