@@ -10,9 +10,10 @@ Replaces generic boilerplate (grep /var/log/pipeline.log, throttle_rate_per_sec 
 with authentic, domain-specific, production-ready incident response procedures.
 """
 
+from portfolio_paths import track_path
 import os
 
-BASE_DIR = "/Users/santosh/Documents/antigravity"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 RUNBOOKS = {
     "streaming-handbook": {
@@ -661,7 +662,7 @@ kafka-reassign-partitions.sh --bootstrap-server "$KAFKA_BOOTSTRAP_SERVERS" \
 
 def apply_runbooks():
     for repo, rbs in RUNBOOKS.items():
-        repo_dir = os.path.join(BASE_DIR, repo, "runbooks")
+        repo_dir = os.path.join(BASE_DIR, track_path(repo), "runbooks")
         if not os.path.exists(repo_dir):
             print(f"Directory {repo_dir} does not exist!")
             continue

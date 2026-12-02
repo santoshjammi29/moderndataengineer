@@ -11,16 +11,17 @@ Key Remediation Invariants:
 4. Escape `>` comparison operators to `&gt;` without matching `->`, `-->`, `==>`, or `/>`.
 5. Word-wrap long node text (>34 chars) and edge labels (>30 chars) using `<br/>` at clean word boundaries.
 6. Support multi-line quoted shapes [("...")], (["..."]), (("...")), {{"..."}}, ["..."], {"..."}, ("...").
-7. Process all .md files in all 14 repositories, JSON datasets in charming-fermi, and Python generator scripts.
+7. Process all .md files in all 14 repositories, JSON datasets in moderndataengineer, and Python generator scripts.
 """
 
+from portfolio_paths import track_path
 import json
 import os
 import re
 import textwrap
 
 REPOSITORIES = [
-    "charming-fermi",
+    "moderndataengineer",
     "databricks-handbook",
     "pyspark-handbook",
     "sql-handbook",
@@ -37,26 +38,26 @@ REPOSITORIES = [
 ]
 
 TARGET_JSON_FILES = [
-    "charming-fermi/src/data/json/questions.json",
-    "charming-fermi/src/data/json/data_architecture.json",
-    "charming-fermi/src/data/json/search_catalog.json",
-    "charming-fermi/src/data/guided-topics-cache.json",
+    "moderndataengineer/src/data/json/questions.json",
+    "moderndataengineer/src/data/json/data_architecture.json",
+    "moderndataengineer/src/data/json/search_catalog.json",
+    "moderndataengineer/src/data/guided-topics-cache.json",
 ]
 
 GENERATOR_SCRIPTS = [
-    "charming-fermi/scripts/data_patches/patch_airflow_1_to_35.py",
-    "charming-fermi/scripts/data_patches/patch_airflow_36_to_75.py",
-    "charming-fermi/scripts/data_patches/patch_architect_airflow.py",
-    "charming-fermi/scripts/data_patches/patch_architect_core.py",
-    "charming-fermi/scripts/data_patches/patch_architect_databricks.py",
-    "charming-fermi/scripts/data_patches/patch_architect_dbt.py",
-    "charming-fermi/scripts/data_patches/patch_dbt_1_to_35.py",
-    "charming-fermi/scripts/data_patches/patch_dbt_36_to_75.py",
-    "charming-fermi/scripts/extreme_edge_cases_data.py",
-    "charming-fermi/scripts/generate_architect_airflow.py",
-    "charming-fermi/scripts/generate_architect_databricks.py",
-    "charming-fermi/scripts/generate_architect_dbt.py",
-    "charming-fermi/scripts/upgrade_production_runbooks.py",
+    "moderndataengineer/scripts/data_patches/patch_airflow_1_to_35.py",
+    "moderndataengineer/scripts/data_patches/patch_airflow_36_to_75.py",
+    "moderndataengineer/scripts/data_patches/patch_architect_airflow.py",
+    "moderndataengineer/scripts/data_patches/patch_architect_core.py",
+    "moderndataengineer/scripts/data_patches/patch_architect_databricks.py",
+    "moderndataengineer/scripts/data_patches/patch_architect_dbt.py",
+    "moderndataengineer/scripts/data_patches/patch_dbt_1_to_35.py",
+    "moderndataengineer/scripts/data_patches/patch_dbt_36_to_75.py",
+    "moderndataengineer/scripts/extreme_edge_cases_data.py",
+    "moderndataengineer/scripts/generate_architect_airflow.py",
+    "moderndataengineer/scripts/generate_architect_databricks.py",
+    "moderndataengineer/scripts/generate_architect_dbt.py",
+    "moderndataengineer/scripts/upgrade_production_runbooks.py",
     "databricks-handbook/scripts/build_readme.py",
     "pyspark-handbook/scripts/generate_readme.py",
     "sql-handbook/scripts/build_readme.py",
@@ -325,7 +326,7 @@ def revert_br_gt_in_all_files(base_dir: str):
     target_bad_2 = "<br" + "&gt;"
 
     for repo in REPOSITORIES:
-        repo_dir = os.path.join(base_dir, repo)
+        repo_dir = os.path.join(base_dir, track_path(repo))
         if not os.path.isdir(repo_dir):
             continue
         for root, dirs, files in os.walk(repo_dir):
@@ -355,8 +356,8 @@ def revert_br_gt_in_all_files(base_dir: str):
 
 def main():
     base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-    if not os.path.exists(os.path.join(base_dir, "charming-fermi")):
-        base_dir = "/Users/santosh/Documents/antigravity"
+    if not os.path.exists(os.path.join(base_dir, "moderndataengineer")):
+        base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
     print(f"🚀 Scanning ecosystem repositories at: {base_dir}")
 
@@ -367,7 +368,7 @@ def main():
     total_md_modified = 0
     print("📝 Processing Markdown files across 14 repositories...")
     for repo in REPOSITORIES:
-        repo_dir = os.path.join(base_dir, repo)
+        repo_dir = os.path.join(base_dir, track_path(repo))
         if not os.path.isdir(repo_dir):
             continue
         repo_modified = 0
@@ -386,7 +387,7 @@ def main():
         print(f"  ✓ {repo}: {repo_modified} markdown files updated")
     print(f"Total markdown files updated: {total_md_modified}\n")
 
-    # Step 3: Process target JSON files in charming-fermi
+    # Step 3: Process target JSON files in moderndataengineer
     print("📦 Processing target JSON dataset files...")
     json_modified = 0
     for rel_path in TARGET_JSON_FILES:

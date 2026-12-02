@@ -8,11 +8,12 @@ Extracts relevant concepts from src/data/json/data_concepts.json and maps them t
 - Central web hub (moderndataengineer.uk/concepts)
 """
 
+from portfolio_paths import track_path
 import json
 import os
 
-BASE_DIR = "/Users/santosh/Documents/antigravity"
-CONCEPTS_PATH = os.path.join(BASE_DIR, "charming-fermi/src/data/json/data_concepts.json")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CONCEPTS_PATH = os.path.join(BASE_DIR, "moderndataengineer/src/data/json/data_concepts.json")
 
 DIFF_ORDER = {
     "EASY": 1,
@@ -145,13 +146,13 @@ def build_repo_topics_readme(repo_name, title, intro, pillars_config, concepts, 
     lines.append("- [PySpark Handbook](https://github.com/santoshjammi29/pyspark-handbook) — Distributed compute & PySpark internals")
     lines.append("- [Databricks Handbook](https://github.com/santoshjammi29/databricks-handbook) — Unity Catalog, Delta Lake 3.x, and Lakeflow")
     lines.append("- [SQL Handbook](https://github.com/santoshjammi29/sql-handbook) — Query engine optimization & relational internals")
-    lines.append("- [Streaming Handbook](https://github.com/santoshjammi29/streaming-handbook) — Event streaming, Kafka, and Flink")
-    lines.append("- [Security Handbook](https://github.com/santoshjammi29/security-handbook) — Zero-trust, IAM, and lakehouse governance")
+    lines.append("- [Streaming Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/streaming) — Event streaming, Kafka, and Flink")
+    lines.append("- [Security Handbook](https://github.com/santoshjammi29/dataops-cicd-handbook/tree/main/security) — Zero-trust, IAM, and lakehouse governance")
     lines.append("- [Data System Design Handbook](https://github.com/santoshjammi29/data-system-design-handbook) — Distributed architecture and scalability")
     lines.append("- [DataOps & CI/CD Handbook](https://github.com/santoshjammi29/dataops-cicd-handbook) — Airflow, orchestration, and infrastructure")
-    lines.append("- [dbt Handbook](https://github.com/santoshjammi29/dbt-handbook) — Analytics engineering, contracts, and modeling")
-    lines.append("- [Azure Cheat Sheet](https://github.com/santoshjammi29/azure-cheat-sheet) — Fabric, OneLake, and ADF enterprise blueprints")
-    lines.append("- [Data Engineering Interview Handbook](https://github.com/santoshjammi29/data-engineering-interview-handbook) — 20 Knowledge Pillars & architectural defense")
+    lines.append("- [dbt Handbook](https://github.com/santoshjammi29/sql-handbook/tree/main/dbt) — Analytics engineering, contracts, and modeling")
+    lines.append("- [Azure Cheat Sheet](https://github.com/santoshjammi29/databricks-handbook/tree/main/azure-reference) — Fabric, OneLake, and ADF enterprise blueprints")
+    lines.append("- [Data Engineering Interview Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/interview-preparation) — 20 Knowledge Pillars & architectural defense")
     lines.append("")
 
     return "\n".join(lines)
@@ -415,7 +416,7 @@ def main():
                 }
             ]
         },
-        "charming-fermi": {
+        "moderndataengineer": {
             "title": "Modern Data Engineering Systems Encyclopedia (Master Hub)",
             "intro": "The central master topics index of the Modern Data Engineering platform, encompassing 921 concepts across 14 architectural domains.",
             "pillars": [
@@ -438,7 +439,7 @@ def main():
     }
 
     for repo_name, config in repos_config.items():
-        repo_dir = os.path.join(BASE_DIR, repo_name)
+        repo_dir = os.path.join(BASE_DIR, track_path(repo_name))
         if not os.path.exists(repo_dir):
             print(f"Skipping missing repo {repo_name}")
             continue

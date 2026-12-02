@@ -3,6 +3,7 @@
 Syndicate CI/CD Quality Gates & Invariants block into AGENTS.md of all sister repositories.
 """
 
+from portfolio_paths import track_path
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -42,7 +43,7 @@ CI_GATE_BLOCK = """
 
 def sync():
     for repo in REPOS_WITH_AGENTS:
-        agents_file = BASE_DIR / repo / "AGENTS.md"
+        agents_file = BASE_DIR / track_path(repo) / "AGENTS.md"
         if not agents_file.exists():
             continue
         content = agents_file.read_text(encoding="utf-8")

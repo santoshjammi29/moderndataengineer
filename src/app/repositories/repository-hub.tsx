@@ -247,7 +247,7 @@ export function RepositoryHub() {
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-2xl border border-white/10 bg-slate-950/55 p-4 backdrop-blur">
               <p className="text-3xl font-black tabular-nums text-white">{REPOSITORIES.length}</p>
-              <p className="mt-1 text-[11px] font-medium text-slate-400">Public repositories</p>
+              <p className="mt-1 text-[11px] font-medium text-slate-400">Learning resources</p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-slate-950/55 p-4 backdrop-blur">
               <p className="text-3xl font-black tabular-nums text-white">{handbookCount}</p>
@@ -259,7 +259,7 @@ export function RepositoryHub() {
                 <span className="text-xs font-bold">GitHub remains the source of truth</span>
               </div>
               <p className="mt-1.5 text-xs leading-5 text-slate-400">
-                Each card opens its source repository. The portal adds a consistent discovery and learning layer without duplicating project history.
+                Each card links to its source repository or track. GitHub access is required to open private sources.
               </p>
             </div>
           </div>
@@ -271,7 +271,7 @@ export function RepositoryHub() {
           <div className="space-y-1">
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-300">Project directory</p>
             <h2 id="repositories-heading" className="text-2xl font-extrabold tracking-tight text-[var(--foreground)]">
-              Explore the repositories
+              Explore the learning tracks and projects
             </h2>
             <p className="text-sm text-[var(--muted-foreground)]">
               Filter by domain or search across project names, descriptions, and technologies.
@@ -437,7 +437,7 @@ export function RepositoryHub() {
             <div>
               <h2 className="text-sm font-bold text-[var(--foreground)]">Your learning progress stays in your workspace</h2>
               <p className="mt-1 max-w-2xl text-xs leading-5 text-[var(--muted-foreground)]">
-                Use My Studio to return to saved topics and review your progress. Repository browsing remains public; personal learning state stays in the existing study workspace.
+                Use My Studio to return to saved topics and review your progress. The catalogue is available here. Private source links require GitHub access.
               </p>
             </div>
           </div>
@@ -448,7 +448,7 @@ export function RepositoryHub() {
       </section>
 
       <p className="text-center text-[10px] leading-5 text-[var(--muted-foreground)]">
-        Repository catalogue is a curated directory of public projects. Source code, history, issues, and contribution workflows remain in GitHub.
+        Repository catalogue is a directory of learning tracks and projects. Source code, history, issues, and contribution workflows remain in GitHub.
       </p>
     </div>
   );

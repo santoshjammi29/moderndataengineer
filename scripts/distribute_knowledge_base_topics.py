@@ -7,12 +7,13 @@ Sorts topics by increasing order of difficulty (EASY -> MEDIUM -> HARD -> ARCHIT
 Keeps all <details> minimized by default.
 """
 
+from portfolio_paths import track_path
 import json
 import os
 import re
 
-BASE_DIR = "/Users/santosh/Documents/antigravity"
-CONCEPTS_PATH = os.path.join(BASE_DIR, "charming-fermi/src/data/json/data_concepts.json")
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CONCEPTS_PATH = os.path.join(BASE_DIR, "moderndataengineer/src/data/json/data_concepts.json")
 
 DIFF_ORDER = {
     "EASY": 1,
@@ -128,7 +129,7 @@ def replace_or_insert_section(readme_path, new_section_md, target_fallback=None)
         return False
 
 def update_handbook_readme(repo_name, pillars, concepts):
-    readme_path = os.path.join(BASE_DIR, repo_name, "README.md")
+    readme_path = os.path.join(BASE_DIR, track_path(repo_name), "README.md")
     repo_cats = [p[0] for p in pillars]
     total_topics = sum(len([c for c in concepts if c["category"] == cat]) for cat in repo_cats)
 
@@ -140,7 +141,7 @@ def update_handbook_readme(repo_name, pillars, concepts):
 
 def update_blueprints_readme(concepts):
     repo_name = "azure-databricks-project-blueprints"
-    readme_path = os.path.join(BASE_DIR, repo_name, "README.md")
+    readme_path = os.path.join(BASE_DIR, track_path(repo_name), "README.md")
 
     term_map = {c["term"]: c for c in concepts}
     s1_terms = [
@@ -208,7 +209,7 @@ def update_blueprints_readme(concepts):
 
 def update_banking_readme(concepts):
     repo_name = "enterprise-banking-risk-alm-lakehouse"
-    readme_path = os.path.join(BASE_DIR, repo_name, "README.md")
+    readme_path = os.path.join(BASE_DIR, track_path(repo_name), "README.md")
 
     term_map = {c["term"]: c for c in concepts}
     p1_terms = [
@@ -280,7 +281,7 @@ def update_banking_readme(concepts):
 
 def update_spark_experiments_readme(concepts):
     repo_name = "spark-experiments"
-    readme_path = os.path.join(BASE_DIR, repo_name, "README.md")
+    readme_path = os.path.join(BASE_DIR, track_path(repo_name), "README.md")
 
     term_map = {c["term"]: c for c in concepts}
     spark_30 = [
@@ -344,7 +345,7 @@ def update_spark_experiments_readme(concepts):
 
 def update_security_handbook_readme(concepts):
     repo_name = "security-handbook"
-    readme_path = os.path.join(BASE_DIR, repo_name, "README.md")
+    readme_path = os.path.join(BASE_DIR, track_path(repo_name), "README.md")
     term_map = {c["term"]: c for c in concepts}
 
     p1_terms = [
@@ -410,7 +411,7 @@ def update_security_handbook_readme(concepts):
 
 def update_interview_handbook_readme(concepts):
     repo_name = "data-engineering-interview-handbook"
-    readme_path = os.path.join(BASE_DIR, repo_name, "README.md")
+    readme_path = os.path.join(BASE_DIR, track_path(repo_name), "README.md")
 
     categories = [
         ("SPARK & DATABRICKS", "Apache Spark & Distributed Compute Engine", "⚡"),

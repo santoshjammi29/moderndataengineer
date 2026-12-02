@@ -10,6 +10,7 @@ Author: Santosh Jammi | Principal Data Architect
 Platform: moderndataengineer.uk
 """
 
+from portfolio_paths import track_path
 import os
 import shutil
 import json
@@ -88,7 +89,7 @@ def main():
 
     # Synchronize diagram files to all sibling repos
     for repo_name in ALL_REPOSITORIES:
-        repo_assets = Path(BASE_DIR, repo_name, "assets", "whiteboards")
+        repo_assets = Path(BASE_DIR, track_path(repo_name), "assets", "whiteboards")
         for target in repo_assets.glob("*.webp"):
             source = Path(ASSETS_WHITEBOARDS, target.name)
             if source.is_file():
@@ -106,7 +107,7 @@ def main():
         "",
         "> **Repository Master Index**: 52 architect-grade, hand-drawn digital whiteboard schematics across 7 enterprise domains with 2x2 visual blueprint grids, 5-role persona breakdowns, engine-level mechanisms, failure mode playbooks, and primary documentation links.",
         "> ",
-        "> 📘 **Complete Handbook Blueprints (20 Pillars & 8 Playbooks)**: See [`handbook_whiteboard_blueprints.md`](./handbook_whiteboard_blueprints.md) for the end-to-end Dual-Plane & 3-Panel Mermaid whiteboard diagrams covering all 20 Knowledge Pillars and 8 Playbooks from the [Data Engineering Interview Handbook](https://github.com/santoshjammi29/data-engineering-interview-handbook).",
+        "> 📘 **Complete Handbook Blueprints (20 Pillars & 8 Playbooks)**: See [`handbook_whiteboard_blueprints.md`](./handbook_whiteboard_blueprints.md) for the end-to-end Dual-Plane & 3-Panel Mermaid whiteboard diagrams covering all 20 Knowledge Pillars and 8 Playbooks from the [Data Engineering Interview Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/interview-preparation).",
         "",
         "All visual blueprint files are available in this repository under [`assets/whiteboards/`](../../assets/whiteboards) and [`public/diagrams/`](../../public/diagrams).",
         "They can also be interactively inspected with pan/zoom and theme controls on the live website at [/whiteboards](https://moderndataengineer.uk/whiteboards).",

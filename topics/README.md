@@ -2737,10 +2737,10 @@ All curriculum topics are synchronized across the 14-repository Modern Data Engi
 - [Databricks Handbook](https://github.com/santoshjammi29/databricks-handbook) — Unity Catalog, Delta Lake 3.x, and Lakeflow
 - [PySpark Handbook](https://github.com/santoshjammi29/pyspark-handbook) — Distributed compute & PySpark internals
 - [SQL Handbook](https://github.com/santoshjammi29/sql-handbook) — Query engine optimization & relational internals
-- [dbt Handbook](https://github.com/santoshjammi29/dbt-handbook) — Analytics engineering, contracts, and modeling
-- [Streaming Handbook](https://github.com/santoshjammi29/streaming-handbook) — Event streaming, Kafka, and Flink
+- [dbt Handbook](https://github.com/santoshjammi29/sql-handbook/tree/main/dbt) — Analytics engineering, contracts, and modeling
+- [Streaming Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/streaming) — Event streaming, Kafka, and Flink
 - [DataOps & CI/CD Handbook](https://github.com/santoshjammi29/dataops-cicd-handbook) — Airflow, orchestration, and infrastructure
 - [System Design Handbook](https://github.com/santoshjammi29/data-system-design-handbook) — Distributed architecture and scalability
-- [Interview Handbook](https://github.com/santoshjammi29/data-engineering-interview-handbook) — 20 Knowledge Pillars & architectural defense
-- [Azure Cheat Sheet](https://github.com/santoshjammi29/azure-cheat-sheet) — Fabric, OneLake, and ADF enterprise blueprints
-- [Security Handbook](https://github.com/santoshjammi29/security-handbook) — Zero-trust, IAM, and lakehouse governance
+- [Interview Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/interview-preparation) — 20 Knowledge Pillars & architectural defense
+- [Azure Cheat Sheet](https://github.com/santoshjammi29/databricks-handbook/tree/main/azure-reference) — Fabric, OneLake, and ADF enterprise blueprints
+- [Security Handbook](https://github.com/santoshjammi29/dataops-cicd-handbook/tree/main/security) — Zero-trust, IAM, and lakehouse governance

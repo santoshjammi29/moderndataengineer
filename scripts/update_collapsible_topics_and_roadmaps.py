@@ -20,13 +20,14 @@ Author: Principal Lakehouse & Distributed Data Systems Architect
 Platform: moderndataengineer.uk
 """
 
+from portfolio_paths import track_path
 import re
 import json
 from pathlib import Path
 from collections import defaultdict
 
-BASE_DIR = Path('/Users/santosh/Documents/antigravity')
-HUB_DIR = BASE_DIR / 'charming-fermi'
+BASE_DIR = Path(__file__).resolve().parents[2]
+HUB_DIR = BASE_DIR / 'moderndataengineer'
 CONCEPTS_PATH = HUB_DIR / 'src/data/json/data_concepts.json'
 
 DIFF_ORDER = {
@@ -130,7 +131,7 @@ CATEGORY_SECTIONS = {
 
 # Repository Mapping Configuration
 REPO_PILLARS = {
-    "charming-fermi": [
+    "moderndataengineer": [
         ("SPARK & DATABRICKS", "Apache Spark & Distributed Compute Engine", "⚡"),
         ("DATABRICKS", "Databricks Platform, Unity Catalog & Delta Lake 3.x", "⚡"),
         ("SQL SERVER", "Relational SQL, Query Optimization & Transaction Engine", "⚡"),
@@ -332,13 +333,13 @@ def build_collapsible_topics_markdown(repo_slug, pillars_list, concepts):
     lines.append("- [Databricks Handbook](https://github.com/santoshjammi29/databricks-handbook) — Unity Catalog, Delta Lake 3.x, and Lakeflow")
     lines.append("- [PySpark Handbook](https://github.com/santoshjammi29/pyspark-handbook) — Distributed compute & PySpark internals")
     lines.append("- [SQL Handbook](https://github.com/santoshjammi29/sql-handbook) — Query engine optimization & relational internals")
-    lines.append("- [dbt Handbook](https://github.com/santoshjammi29/dbt-handbook) — Analytics engineering, contracts, and modeling")
-    lines.append("- [Streaming Handbook](https://github.com/santoshjammi29/streaming-handbook) — Event streaming, Kafka, and Flink")
+    lines.append("- [dbt Handbook](https://github.com/santoshjammi29/sql-handbook/tree/main/dbt) — Analytics engineering, contracts, and modeling")
+    lines.append("- [Streaming Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/streaming) — Event streaming, Kafka, and Flink")
     lines.append("- [DataOps & CI/CD Handbook](https://github.com/santoshjammi29/dataops-cicd-handbook) — Airflow, orchestration, and infrastructure")
     lines.append("- [System Design Handbook](https://github.com/santoshjammi29/data-system-design-handbook) — Distributed architecture and scalability")
-    lines.append("- [Interview Handbook](https://github.com/santoshjammi29/data-engineering-interview-handbook) — 20 Knowledge Pillars & architectural defense")
-    lines.append("- [Azure Cheat Sheet](https://github.com/santoshjammi29/azure-cheat-sheet) — Fabric, OneLake, and ADF enterprise blueprints")
-    lines.append("- [Security Handbook](https://github.com/santoshjammi29/security-handbook) — Zero-trust, IAM, and lakehouse governance")
+    lines.append("- [Interview Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/interview-preparation) — 20 Knowledge Pillars & architectural defense")
+    lines.append("- [Azure Cheat Sheet](https://github.com/santoshjammi29/databricks-handbook/tree/main/azure-reference) — Fabric, OneLake, and ADF enterprise blueprints")
+    lines.append("- [Security Handbook](https://github.com/santoshjammi29/dataops-cicd-handbook/tree/main/security) — Zero-trust, IAM, and lakehouse governance")
     lines.append("")
     return "\n".join(lines)
 
@@ -442,12 +443,12 @@ def build_collapsible_roadmap_markdown(repo_slug, meta, manifest_entries):
     lines.append("- [Databricks Handbook](https://github.com/santoshjammi29/databricks-handbook)")
     lines.append("- [PySpark Handbook](https://github.com/santoshjammi29/pyspark-handbook)")
     lines.append("- [SQL Handbook](https://github.com/santoshjammi29/sql-handbook)")
-    lines.append("- [dbt Handbook](https://github.com/santoshjammi29/dbt-handbook)")
-    lines.append("- [Streaming Handbook](https://github.com/santoshjammi29/streaming-handbook)")
+    lines.append("- [dbt Handbook](https://github.com/santoshjammi29/sql-handbook/tree/main/dbt)")
+    lines.append("- [Streaming Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/streaming)")
     lines.append("- [DataOps & CI/CD Handbook](https://github.com/santoshjammi29/dataops-cicd-handbook)")
     lines.append("- [System Design Handbook](https://github.com/santoshjammi29/data-system-design-handbook)")
-    lines.append("- [Interview Handbook](https://github.com/santoshjammi29/data-engineering-interview-handbook)")
-    lines.append("- [Security Handbook](https://github.com/santoshjammi29/security-handbook)")
+    lines.append("- [Interview Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/interview-preparation)")
+    lines.append("- [Security Handbook](https://github.com/santoshjammi29/dataops-cicd-handbook/tree/main/security)")
     return "\n".join(lines) + "\n"
 
 def build_collapsible_hub_roadmap_markdown(concepts):
@@ -464,7 +465,7 @@ def build_collapsible_hub_roadmap_markdown(concepts):
     lines.append("## 1. The 14-Pillar Interactive Mastery Matrix")
     lines.append("")
 
-    for cat_name, pillar_title, icon in REPO_PILLARS["charming-fermi"]:
+    for cat_name, pillar_title, icon in REPO_PILLARS["moderndataengineer"]:
         cat_concepts = [c for c in concepts if c.get('category') == cat_name]
 
         lines.append("<details>")
@@ -647,7 +648,7 @@ def main():
     repos = list(REPO_PILLARS.keys())
 
     for repo_slug in repos:
-        repo_path = BASE_DIR / repo_slug
+        repo_path = BASE_DIR / track_path(repo_slug)
         if not repo_path.exists():
             print(f"❌ [NOT FOUND] {repo_slug}")
             continue
@@ -672,7 +673,7 @@ def main():
             with open(manifest_path, encoding='utf-8') as f:
                 manifest_entries = json.load(f).get('entries', [])
 
-        if repo_slug == 'charming-fermi':
+        if repo_slug == 'moderndataengineer':
             roadmap_content = build_collapsible_hub_roadmap_markdown(concepts)
         else:
             meta = {

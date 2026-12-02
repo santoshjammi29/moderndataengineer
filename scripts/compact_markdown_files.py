@@ -7,11 +7,12 @@ Compacts all markdown (.md) files across the 15 repositories:
 4. Preserves code block indentation and semantics.
 """
 
+from portfolio_paths import track_path
 import os
 import re
 import sys
 
-BASE_DIR = "/Users/santosh/Documents/antigravity"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REPOSITORIES = [
     "SantoshJammiProfile",
     "azure-cheat-sheet",
@@ -22,7 +23,7 @@ REPOSITORIES = [
     "dataops-cicd-handbook",
     "dbt-handbook",
     "enterprise-banking-risk-alm-lakehouse",
-    "charming-fermi",
+    "moderndataengineer",
     "pyspark-handbook",
     "security-handbook",
     "spark-experiments",
@@ -56,7 +57,7 @@ def compact_markdown(text: str) -> str:
     return result.strip() + "\n"
 
 def process_repository(repo_name: str, dry_run: bool = False):
-    repo_path = os.path.join(BASE_DIR, repo_name)
+    repo_path = os.path.join(BASE_DIR, track_path(repo_name))
     if not os.path.exists(repo_path):
         print(f"Skipping {repo_name} (path does not exist)")
         return 0, 0

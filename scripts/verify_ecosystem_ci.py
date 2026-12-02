@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run local checks for the adjacent Modern Data Engineering repositories."""
 
+from portfolio_paths import track_path
 import re
 import subprocess
 import sys
@@ -49,8 +50,8 @@ def main() -> int:
     failed = False
 
     for repo in REPOSITORIES:
-        repo_dir = HUB_DIR if repo == "moderndataengineer" else HUB_DIR.parent / repo
-        if not (repo_dir / ".git").exists():
+        repo_dir = HUB_DIR if repo == "moderndataengineer" else HUB_DIR.parent / track_path(repo)
+        if not (repo_dir / "README.md").is_file():
             print(f"{repo}: missing checkout", flush=True)
             failed = True
             continue

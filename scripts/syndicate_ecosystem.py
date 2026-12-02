@@ -10,6 +10,7 @@ Author: Principal Lakehouse & Distributed Data Systems Architect
 Platform: moderndataengineer.uk
 """
 
+from portfolio_paths import track_path
 import json
 from datetime import datetime
 from pathlib import Path
@@ -22,7 +23,7 @@ BASE_DIR = HUB_DIR.parent
 # 13 Repositories Registry
 REPOSITORIES = {
     "R01": {
-        "slug": "charming-fermi",
+        "slug": "moderndataengineer",
         "github": "santoshjammi29/moderndataengineer",
         "name": "Web Hub",
         "role": "Central presentation platform, OpenNext Cloudflare edge runtime, R2 content shard publisher",
@@ -51,14 +52,14 @@ REPOSITORIES = {
     },
     "R05": {
         "slug": "dbt-handbook",
-        "github": "santoshjammi29/dbt-handbook",
+        "github": "santoshjammi29/sql-handbook/tree/main/dbt",
         "name": "dbt Handbook",
         "role": "Production analytics engineering: dbt Mesh, Microbatch incremental, contracts, unit tests, Semantic Layer",
         "pillars": ["dbt & Analytics Engineering"],
     },
     "R06": {
         "slug": "streaming-handbook",
-        "github": "santoshjammi29/streaming-handbook",
+        "github": "santoshjammi29/data-system-design-handbook/tree/main/streaming",
         "name": "Streaming Handbook",
         "role": "Distributed event streaming: Kafka 3.9 KRaft, Apache Flink stateful processing, RocksDB, CDC Debezium",
         "pillars": ["Real-Time Streaming & Event Architecture"],
@@ -79,42 +80,42 @@ REPOSITORIES = {
     },
     "R09": {
         "slug": "data-engineering-interview-handbook",
-        "github": "santoshjammi29/data-engineering-interview-handbook",
+        "github": "santoshjammi29/data-system-design-handbook/tree/main/interview-preparation",
         "name": "Interview Handbook",
         "role": "Architectural defense playbook: 20 Knowledge Pillars, 10 125-series playbooks, 595+ production questions",
         "pillars": ["All 14 Pillars"],
     },
     "R10": {
         "slug": "azure-cheat-sheet",
-        "github": "santoshjammi29/azure-cheat-sheet",
+        "github": "santoshjammi29/databricks-handbook/tree/main/azure-reference",
         "name": "Azure Cheat Sheet",
         "role": "Azure Lakehouse & Infrastructure: Microsoft Fabric OneLake, Synapse, Bicep IaC, vector cheat sheets",
         "pillars": ["Microsoft Fabric & OneLake", "Azure Data Factory & Pipelines", "Power BI & Semantic Layer"],
     },
     "R11": {
         "slug": "azure-databricks-project-blueprints",
-        "github": "santoshjammi29/azure-databricks-project-blueprints",
+        "github": "santoshjammi29/databricks-handbook/tree/main/projects/blueprints",
         "name": "Databricks Project Blueprints",
         "role": "3 Full-scale production reference architectures: Retail Omnichannel Lakehouse, Real-time Fraud, Warehouse Cutover",
         "pillars": ["Databricks Platform & Lakehouse", "Real-Time Streaming & Event Architecture"],
     },
     "R12": {
         "slug": "enterprise-banking-risk-alm-lakehouse",
-        "github": "santoshjammi29/enterprise-banking-risk-alm-lakehouse",
+        "github": "santoshjammi29/databricks-handbook/tree/main/projects/banking-risk",
         "name": "Banking Risk Lakehouse",
         "role": "European banking compliance (DNB, ECB, BCBS 239), IFRS 9 ECL calculations, and IRRBB ALM Monte Carlo simulations",
         "pillars": ["Modern Lakehouse Architectures", "Databricks Platform & Lakehouse"],
     },
     "R13": {
         "slug": "spark-experiments",
-        "github": "santoshjammi29/spark-experiments",
+        "github": "santoshjammi29/pyspark-handbook/tree/main/experiments",
         "name": "Spark Experiments",
         "role": "Empirical laboratory: Reproducible data skew generation (1M+ rows), two-phase salting benchmarks, query plan analysis",
         "pillars": ["Apache Spark & Distributed Compute"],
     },
     "R14": {
         "slug": "security-handbook",
-        "github": "santoshjammi29/security-handbook",
+        "github": "santoshjammi29/dataops-cicd-handbook/tree/main/security",
         "name": "Security Handbook",
         "role": "Enterprise security patterns: Cloud perimeter, DevSecOps, ETL/ELT governance, Databricks Unity Catalog, ADF, Python cryptography",
         "pillars": ["Security, Governance & Compliance"],
@@ -123,7 +124,7 @@ REPOSITORIES = {
 
 def generate_handbook_manifest(repo_key: str, repo_info: dict[str, Any]) -> dict[str, Any]:
     """Inspects all code, notebook, exercise, and documentation paths in a repo."""
-    repo_dir = BASE_DIR / repo_info["slug"]
+    repo_dir = BASE_DIR / track_path(repo_info["slug"])
     entries = []
 
     if not repo_dir.exists():
@@ -301,7 +302,7 @@ def sync_taxonomy_to_repos():
     for r_id, r_info in REPOSITORIES.items():
         if r_id == "R01":
             continue
-        dest_repo = BASE_DIR / r_info["slug"]
+        dest_repo = BASE_DIR / track_path(r_info["slug"])
         if dest_repo.exists():
             (dest_repo / "TAXONOMY.md").write_text(content, encoding="utf-8")
 
@@ -338,7 +339,8 @@ def main():
             "url": "https://moderndataengineer.uk",
             "repo": "santoshjammi29/moderndataengineer",
         },
-        "total_repositories": len(REPOSITORIES),
+        "total_repositories": len({item["github"].split("/")[1] for item in REPOSITORIES.values()}),
+        "total_tracks": len(REPOSITORIES),
         "total_satellite_entries": total_entries,
         "repositories": REPOSITORIES,
         "manifests": {k: {"github": v.get("github"), "entry_count": v.get("entry_count")} for k, v in all_manifests.items()},

@@ -15,17 +15,18 @@ Author: Principal Lakehouse & Distributed Data Systems Architect
 Platform: moderndataengineer.uk
 """
 
+from portfolio_paths import track_path
 import json
 import shutil
 from pathlib import Path
 
-BASE_DIR = Path('/Users/santosh/Documents/antigravity')
-HUB_DIR = BASE_DIR / 'charming-fermi'
+BASE_DIR = Path(__file__).resolve().parents[2]
+HUB_DIR = BASE_DIR / 'moderndataengineer'
 
 # The 14 Repositories Metadata
 REPOSITORIES = {
-    "charming-fermi": {
-        "slug": "charming-fermi",
+    "moderndataengineer": {
+        "slug": "moderndataengineer",
         "github": "santoshjammi29/moderndataengineer",
         "name": "Modern Data Engineer & Lakehouse Architect Hub",
         "role": "Central presentation platform, OpenNext Cloudflare edge runtime, R2 content shard publisher",
@@ -62,7 +63,7 @@ REPOSITORIES = {
     },
     "dbt-handbook": {
         "slug": "dbt-handbook",
-        "github": "santoshjammi29/dbt-handbook",
+        "github": "santoshjammi29/sql-handbook/tree/main/dbt",
         "name": "dbt Handbook",
         "role": "Production analytics engineering: dbt Mesh, Microbatch incremental, contracts, unit tests, Semantic Layer",
         "primary_pillar": "dbt & Analytics Engineering",
@@ -71,7 +72,7 @@ REPOSITORIES = {
     },
     "streaming-handbook": {
         "slug": "streaming-handbook",
-        "github": "santoshjammi29/streaming-handbook",
+        "github": "santoshjammi29/data-system-design-handbook/tree/main/streaming",
         "name": "Streaming Handbook",
         "role": "Distributed event streaming: Kafka 3.9 KRaft, Apache Flink stateful processing, RocksDB, CDC Debezium",
         "primary_pillar": "Real-Time Streaming & Event Architecture",
@@ -98,7 +99,7 @@ REPOSITORIES = {
     },
     "data-engineering-interview-handbook": {
         "slug": "data-engineering-interview-handbook",
-        "github": "santoshjammi29/data-engineering-interview-handbook",
+        "github": "santoshjammi29/data-system-design-handbook/tree/main/interview-preparation",
         "name": "Interview Handbook",
         "role": "Architectural defense playbook: 20 Knowledge Pillars, 10 125-series playbooks, 595+ production questions",
         "primary_pillar": "General Data Engineering & Modeling",
@@ -107,7 +108,7 @@ REPOSITORIES = {
     },
     "azure-cheat-sheet": {
         "slug": "azure-cheat-sheet",
-        "github": "santoshjammi29/azure-cheat-sheet",
+        "github": "santoshjammi29/databricks-handbook/tree/main/azure-reference",
         "name": "Azure Cheat Sheet",
         "role": "Azure Lakehouse & Infrastructure: Microsoft Fabric OneLake, Synapse, Bicep IaC, vector cheat sheets",
         "primary_pillar": "Microsoft Fabric & OneLake",
@@ -116,7 +117,7 @@ REPOSITORIES = {
     },
     "azure-databricks-project-blueprints": {
         "slug": "azure-databricks-project-blueprints",
-        "github": "santoshjammi29/azure-databricks-project-blueprints",
+        "github": "santoshjammi29/databricks-handbook/tree/main/projects/blueprints",
         "name": "Databricks Project Blueprints",
         "role": "3 Full-scale production reference architectures: Retail Omnichannel Lakehouse, Real-time Fraud, Warehouse Cutover",
         "primary_pillar": "Databricks Platform & Lakehouse",
@@ -125,7 +126,7 @@ REPOSITORIES = {
     },
     "enterprise-banking-risk-alm-lakehouse": {
         "slug": "enterprise-banking-risk-alm-lakehouse",
-        "github": "santoshjammi29/enterprise-banking-risk-alm-lakehouse",
+        "github": "santoshjammi29/databricks-handbook/tree/main/projects/banking-risk",
         "name": "Banking Risk Lakehouse",
         "role": "European banking compliance (DNB, ECB, BCBS 239), IFRS 9 ECL calculations, and IRRBB ALM Monte Carlo simulations",
         "primary_pillar": "Modern Lakehouse Architectures",
@@ -134,7 +135,7 @@ REPOSITORIES = {
     },
     "spark-experiments": {
         "slug": "spark-experiments",
-        "github": "santoshjammi29/spark-experiments",
+        "github": "santoshjammi29/pyspark-handbook/tree/main/experiments",
         "name": "Spark Experiments",
         "role": "Empirical laboratory: Reproducible data skew generation (1M+ rows), two-phase salting benchmarks, query plan analysis",
         "primary_pillar": "Apache Spark & Distributed Compute",
@@ -143,7 +144,7 @@ REPOSITORIES = {
     },
     "security-handbook": {
         "slug": "security-handbook",
-        "github": "santoshjammi29/security-handbook",
+        "github": "santoshjammi29/dataops-cicd-handbook/tree/main/security",
         "name": "Security Handbook",
         "role": "Enterprise security patterns: Cloud perimeter, DevSecOps, ETL/ELT governance, Databricks Unity Catalog, ADF, Python cryptography",
         "primary_pillar": "Security, Governance & Compliance",
@@ -428,12 +429,12 @@ def generate_roadmap_md(repo_key: str, meta: dict, entries: list) -> str:
         "- [Databricks Handbook](https://github.com/santoshjammi29/databricks-handbook)",
         "- [PySpark Handbook](https://github.com/santoshjammi29/pyspark-handbook)",
         "- [SQL Handbook](https://github.com/santoshjammi29/sql-handbook)",
-        "- [dbt Handbook](https://github.com/santoshjammi29/dbt-handbook)",
-        "- [Streaming Handbook](https://github.com/santoshjammi29/streaming-handbook)",
+        "- [dbt Handbook](https://github.com/santoshjammi29/sql-handbook/tree/main/dbt)",
+        "- [Streaming Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/streaming)",
         "- [DataOps & CI/CD Handbook](https://github.com/santoshjammi29/dataops-cicd-handbook)",
         "- [System Design Handbook](https://github.com/santoshjammi29/data-system-design-handbook)",
-        "- [Interview Handbook](https://github.com/santoshjammi29/data-engineering-interview-handbook)",
-        "- [Security Handbook](https://github.com/santoshjammi29/security-handbook)"
+        "- [Interview Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/interview-preparation)",
+        "- [Security Handbook](https://github.com/santoshjammi29/dataops-cicd-handbook/tree/main/security)"
     ])
 
     return "\n".join(lines) + "\n"
@@ -626,7 +627,7 @@ def sync_agent_skills(repo_path: Path, repo_key: str):
                 print(f"[{repo_key}] Appended skill to UPSTREAM.md")
 
 def process_repository(repo_key: str, meta: dict):
-    repo_path = BASE_DIR / repo_key
+    repo_path = BASE_DIR / track_path(repo_key)
     if not repo_path.exists():
         print(f"[{repo_key}] Directory not found at {repo_path}")
         return

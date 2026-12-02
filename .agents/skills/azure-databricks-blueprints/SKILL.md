@@ -10,7 +10,7 @@ metadata:
 
 Use this skill when designing, reviewing, or defending enterprise Azure Databricks Lakehouse architectures and Senior Data Engineer / Architect interview portfolios.
 
-The bundled blueprint corpus is mirrored from **[santoshjammi29/azure-databricks-project-blueprints](https://github.com/santoshjammi29/azure-databricks-project-blueprints)** and covers three complete end-to-end production scenarios:
+The bundled blueprint corpus is mirrored from **[santoshjammi29/azure-databricks-project-blueprints](https://github.com/santoshjammi29/databricks-handbook/tree/main/projects/blueprints)** and covers three complete end-to-end production scenarios:
 
 ## 1. Omnichannel Retail Sales & Inventory Lakehouse
 - **Flow**: ADF metadata-driven ingestion -> ADLS Gen2 landing -> Auto Loader (`cloudFiles`) with `addNewColumns` schema evolution and `_rescued_data` -> Lakeflow Declarative Pipelines with expectations -> Gold dimensional models (`fact_sales_line`, `fact_inventory_daily`).
@@ -38,4 +38,4 @@ The bundled blueprint corpus is mirrored from **[santoshjammi29/azure-databricks
   - Delta Time Travel (`RESTORE TABLE ... TO VERSION AS OF`) for instant zero-loss rollback during backfill failures.
 
 ## Reference Repository
-- 📦 **[Azure Databricks Project Blueprints](https://github.com/santoshjammi29/azure-databricks-project-blueprints)**: Full implementation repository with DABs `databricks.yml`, SQL DDL, PySpark engines, and Chispa tests.
+- 📦 **[Azure Databricks Project Blueprints](https://github.com/santoshjammi29/databricks-handbook/tree/main/projects/blueprints)**: Full implementation repository with DABs `databricks.yml`, SQL DDL, PySpark engines, and Chispa tests.
