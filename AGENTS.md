@@ -45,7 +45,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ### 5. Multi-Repository CI/CD Quality Gates & Mistake Prevention
 - **The Pre-Flight Test Invariant**: Never execute `git push` on `main` across any of the 14 repositories without running its local test gate (`python3 scripts/run_tests.py`, `python3 scripts/validate_markdown.py`, or `npm test`).
-- **52 Whiteboard Blueprint Invariant**: All 14 repositories strictly enforce `len(assets/whiteboards/*.webp) == 52`. Never sync from web presentation folders (`public/diagrams/`) to sibling repositories without explicitly pruning non-canonical aliases (`enterprise_edge_client_architecture`, `data_edge_client_architecture`, `open_file_formats_storage`, `open_table_formats_lakehouse`).
+- **Whiteboard assets**: Keep the local image set in sync with the repository’s whiteboard catalog. Use the hub for additional diagrams.
 - **Mermaid Diagram Parser Rules**:
   - **No Unquoted Parentheses in Link Labels**: `-->|Label (text)|` fails syntax parsing. Use `-->|"Label (text)"|` or `-->|Label: text|`.
   - **No Raw Comparison Operators**: Never use `<`, `>`, or `<=` in labels (`-->|< 100 GB|` fails). Spell out (`under 100 GB`, `above 0.85`) or escape as `&lt;` / `&gt;`.

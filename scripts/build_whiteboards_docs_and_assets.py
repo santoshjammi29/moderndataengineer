@@ -3,7 +3,7 @@
 Builds repository-accessible Whiteboard Diagrams documentation and assets.
 Generates:
   - docs/whiteboard_diagrams/README.md (Complete 52-blueprint catalog with 2x2 grid tables and multi-persona breakdowns)
-  - assets/whiteboards/ (Copies of all 52 diagram WebP files across charming-fermi and all 12 sibling repositories)
+  - assets/whiteboards/ (Light-canvas diagrams for GitHub documentation)
   - docs/pdf/README.md (Index of all 11 enterprise PDF references)
 
 Author: Santosh Jammi | Principal Data Architect
@@ -14,6 +14,7 @@ import os
 import shutil
 import json
 import subprocess
+from pathlib import Path
 
 WORKSPACE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE_DIR = os.path.dirname(WORKSPACE)
@@ -25,7 +26,7 @@ DOCS_WHITEBOARDS = os.path.join(WORKSPACE, "docs", "whiteboard_diagrams")
 DOCS_PDF = os.path.join(WORKSPACE, "docs", "pdf")
 
 ALL_REPOSITORIES = [
-    "charming-fermi",
+    "security-handbook",
     "databricks-handbook",
     "pyspark-handbook",
     "sql-handbook",
@@ -72,29 +73,26 @@ def main():
     diagrams = parse_diagrams()
     print(f"Loaded {len(diagrams)} diagrams from diagrams.ts")
 
-    # 1. Copy diagrams to assets/whiteboards in charming-fermi and all sibling repos
+    # 1. Copy diagrams to assets/whiteboards for GitHub documentation
     copied_count = 0
-    diagram_files = []
+
     for d in diagrams:
         img_rel = d.get("image", "").lstrip("/")
         src = os.path.join(WORKSPACE, "public", img_rel)
         if os.path.exists(src):
             dst = os.path.join(ASSETS_WHITEBOARDS, os.path.basename(src))
-            shutil.copy2(src, dst)
+            shutil.copy2(os.path.splitext(src)[0] + "-light.webp", dst)
             copied_count += 1
-            diagram_files.append((src, os.path.basename(src)))
+
     print(f"Copied {copied_count} diagrams to hub {ASSETS_WHITEBOARDS}")
 
     # Synchronize diagram files to all sibling repos
     for repo_name in ALL_REPOSITORIES:
-        if repo_name == "charming-fermi":
-            continue
-        repo_assets_wb = os.path.join(BASE_DIR, repo_name, "assets", "whiteboards")
-        os.makedirs(repo_assets_wb, exist_ok=True)
-        for src, fname in diagram_files:
-            dst = os.path.join(repo_assets_wb, fname)
-            shutil.copy2(src, dst)
-        print(f"  ✓ Synchronized 52 whiteboard assets to {repo_name}/assets/whiteboards/")
+        repo_assets = Path(BASE_DIR, repo_name, "assets", "whiteboards")
+        for target in repo_assets.glob("*.webp"):
+            source = Path(ASSETS_WHITEBOARDS, target.name)
+            if source.is_file():
+                shutil.copy2(source, target)
 
     # 2. Group diagrams by category
     categories = {}
@@ -231,16 +229,6 @@ def main():
     with open(whiteboards_readme, "w", encoding="utf-8") as f:
         f.write("\n".join(md_lines))
     print(f"Generated {whiteboards_readme} ({len(md_lines)} lines)")
-
-    # Synchronize docs/whiteboard_diagrams/README.md to all sibling repos
-    for repo_name in ALL_REPOSITORIES:
-        if repo_name == "charming-fermi":
-            continue
-        repo_docs_wb = os.path.join(BASE_DIR, repo_name, "docs", "whiteboard_diagrams")
-        os.makedirs(repo_docs_wb, exist_ok=True)
-        dest_readme = os.path.join(repo_docs_wb, "README.md")
-        shutil.copy2(whiteboards_readme, dest_readme)
-        print(f"  ✓ Synchronized 2x2 whiteboard catalog to {repo_name}/docs/whiteboard_diagrams/README.md")
 
     # 4. Generate docs/pdf/README.md
     pdf_docs_lines = [

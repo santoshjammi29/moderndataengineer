@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run local checks for the adjacent Modern Data Engineering repositories."""
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -54,9 +55,17 @@ def main() -> int:
             failed = True
             continue
 
-        whiteboards = len(list((repo_dir / "assets" / "whiteboards").glob("*.webp")))
-        print(f"{repo}: {whiteboards}/52 whiteboards", flush=True)
-        failed |= whiteboards != 52
+        whiteboards = {p.name for p in (repo_dir / "assets/whiteboards").glob("*.webp")}
+        docs = repo_dir / "docs"
+        catalogs = list((docs / "whiteboard_diagrams").glob("README.md"))
+        if repo == "databricks-handbook":
+            catalogs.extend((docs / "whiteboards").glob("*.md"))
+        indexed = set()
+        for catalog in catalogs:
+            indexed.update(re.findall(r"assets/whiteboards/([\w-]+\.webp)", catalog.read_text()))
+        if not whiteboards or whiteboards != indexed:
+            print(f"{repo}: catalog mismatch {sorted(whiteboards ^ indexed)}", flush=True)
+            failed = True
 
         if repo == "moderndataengineer":
             checks = [["npm", "run", "content:shard"], ["npm", "test"]]

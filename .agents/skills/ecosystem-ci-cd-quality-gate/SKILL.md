@@ -16,26 +16,9 @@ Any agent or engineer making modifications across these repositories **MUST** ad
 
 ## 1. The 6 Deadly CI Mistake Patterns & Defensive Protocols
 
-### Pattern 1: Asset Count Invariant Divergence (The Whiteboard Trap)
-- **Failure Symptom**: Satellite repository CI fails with `Expected 52 whiteboard blueprints, found 56` in `test_runbooks_and_architectures.py`.
-- **Root Cause**: Web presentation folders (`public/diagrams/`) retain alias names for backwards compatibility (e.g., `enterprise_edge_client_architecture.webp`, `open_file_formats_storage.webp`). When synchronization scripts copy blindly from `public/diagrams/` to `assets/whiteboards/` across sister repos, the asset count increases from 52 to 56, instantly breaking tests.
-- **The Golden Rule**: The single source of truth for whiteboard blueprints is `assets/whiteboards/` (exactly 52 blueprints). Never sync from `public/diagrams/` to sibling repositories. Always prune non-canonical aliases when synchronizing.
+### Pattern 1: Whiteboard catalog drift
 
-```python
-# ❌ BAD: Copying from web presentation folder with aliases
-source_files = glob.glob("public/diagrams/*.webp")  # 56 files!
-
-# ✅ GOOD: Enforcing the 52 canonical blueprints and pruning aliases
-canonical_files = glob.glob("assets/whiteboards/*.webp")  # 52 files
-assert len(canonical_files) == 52, f"Expected 52, found {len(canonical_files)}"
-canonical_names = {os.path.basename(f) for f in canonical_files}
-
-for existing in glob.glob(f"{sibling_repo}/assets/whiteboards/*.webp"):
-    if os.path.basename(existing) not in canonical_names:
-        os.remove(existing)  # Prune alias
-```
-
----
+Keep the catalog and local WebP filenames in agreement. Copy the current hub artwork only for selected diagrams.
 
 ### Pattern 2: Mermaid Diagram Syntax Failures
 - **Failure Symptom**: GitHub markdown rendering breaks or headless Mermaid CLI/linters throw `Parse error on line X`.
@@ -103,15 +86,15 @@ Before running `git push` on ANY repository, execute the matching local validati
 | Repository | Role | Local Verification Command | Pass Criteria |
 |:---|:---|:---|:---|
 | **`charming-fermi`** | Web Hub (Next.js) | `../databricks-handbook/.venv/bin/ruff check --select E,F,W,B,UP --ignore E501 . && npm run typecheck && npm run content:validate && npm run content:shard && npm test` | 0 Ruff issues, 0 type errors, 11,368+ valid assets, 62 test files (522 tests) passed |
-| **`databricks-handbook`** | 105 Databricks Recipes | `python3 scripts/run_tests.py` | 15 passed, 0 failed, 52 whiteboards |
-| **`pyspark-handbook`** | 105 PySpark Code Drills | `python3 scripts/run_tests.py` | 15 passed, 0 failed, 52 whiteboards |
-| **`sql-handbook`** | 105 SQL Exercises | `python3 scripts/run_tests.py` | 9 passed, 0 failed, 52 whiteboards |
-| **`streaming-handbook`** | Kafka & Flink | `python3 scripts/run_tests.py` | 7 passed, 0 failed, 52 whiteboards |
-| **`dataops-cicd-handbook`**| GitOps, IaC, CI/CD | `python3 scripts/run_tests.py` | 7 passed, 0 failed, 52 whiteboards |
-| **`data-system-design`** | Distributed Storage | `python3 scripts/run_tests.py` | 7 passed, 0 failed, 52 whiteboards |
-| **`security-handbook`** | Zero-Trust & Identity | `python3 scripts/run_tests.py` | 7 passed, 0 failed, 52 whiteboards |
-| **`dbt-handbook`** | Analytics Engineering | `python3 scripts/run_tests.py` | 7 passed, 0 failed, 52 whiteboards |
-| **`azure-cheat-sheet`** | Azure & Fabric | `python3 scripts/run_tests.py` | 6 passed, 0 failed, 52 whiteboards |
+| **`databricks-handbook`** | 105 Databricks Recipes | `python3 scripts/run_tests.py` | 15 passed, 0 failed |
+| **`pyspark-handbook`** | 105 PySpark Code Drills | `python3 scripts/run_tests.py` | 15 passed, 0 failed |
+| **`sql-handbook`** | 105 SQL Exercises | `python3 scripts/run_tests.py` | 9 passed, 0 failed |
+| **`streaming-handbook`** | Kafka & Flink | `python3 scripts/run_tests.py` | 7 passed, 0 failed |
+| **`dataops-cicd-handbook`**| GitOps, IaC, CI/CD | `python3 scripts/run_tests.py` | 7 passed, 0 failed |
+| **`data-system-design`** | Distributed Storage | `python3 scripts/run_tests.py` | 7 passed, 0 failed |
+| **`security-handbook`** | Zero-Trust & Identity | `python3 scripts/run_tests.py` | 7 passed, 0 failed |
+| **`dbt-handbook`** | Analytics Engineering | `python3 scripts/run_tests.py` | 7 passed, 0 failed |
+| **`azure-cheat-sheet`** | Azure & Fabric | `python3 scripts/run_tests.py` | 6 passed, 0 failed |
 | **`azure-databricks`** | Project Blueprints | `python3 scripts/run_tests.py` | 11 passed, 0 failed |
 | **`enterprise-banking`** | Risk & ALM Lakehouse | `python3 scripts/run_tests.py` | 10 passed, 0 failed |
 | **`spark-experiments`** | Skew & Spill Lab | `python3 scripts/run_tests.py` | 3 passed, 0 failed |
@@ -127,7 +110,7 @@ python3 scripts/verify_ecosystem_ci.py
 ```
 
 This verifies:
-1. Every repository has exactly 52 whiteboard blueprints in `assets/whiteboards/`.
+1. Each repository carries the whiteboards listed in its local catalog.
 2. Every test runner (`run_tests.py`, `validate_notebooks.py`, `validate_markdown.py`, and `databricks-handbook/.venv/bin/pytest` with `PYSPARK_PYTHON` / `PYSPARK_DRIVER_PYTHON` pinned to `.venv/bin/python`) passes 100%.
 3. No repository has uncommitted unstaged drift or dirty states before syndication.
 4. After pushing cross-repo updates, verify GitHub Actions workflows via `gh run list` across pushed repositories.

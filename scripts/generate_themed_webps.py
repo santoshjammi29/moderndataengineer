@@ -12,7 +12,6 @@ Outputs:
 
 import glob
 import os
-import subprocess
 import sys
 import tempfile
 
@@ -107,30 +106,8 @@ html.dark .page-footer, html.grey .page-footer { border-top-color: #334155 !impo
 
 def build_diagram_variants() -> int:
     """Create -dark.webp and -light.webp for all 56 diagrams in public/diagrams/."""
-    all_webps = sorted(
-        f
-        for f in glob.glob(os.path.join(PUBLIC_DIAGRAMS, "*.webp"))
-        if not f.endswith("-dark.webp") and not f.endswith("-light.webp")
-    )
-    print(f"[Diagrams] Processing {len(all_webps)} canonical diagrams in {PUBLIC_DIAGRAMS}...")
-    for path in all_webps:
-        fname = os.path.basename(path)
-        stem = fname[:-5]
-        dark_path = os.path.join(PUBLIC_DIAGRAMS, f"{stem}-dark.webp")
-        light_path = os.path.join(PUBLIC_DIAGRAMS, f"{stem}-light.webp")
-
-        # 1. -dark.webp from HEAD (or current dark file)
-        dark_bytes = subprocess.check_output(["git", "show", f"HEAD:public/diagrams/{fname}"], cwd=WORKSPACE_DIR)
-        with open(dark_path, "wb") as f:
-            f.write(dark_bytes)
-
-        # 2. -light.webp from pre-dark-conversion commit (15d703c~1: original whiteboards)
-        light_bytes = subprocess.check_output(["git", "show", f"15d703c~1:public/diagrams/{fname}"], cwd=WORKSPACE_DIR)
-        with open(light_path, "wb") as f:
-            f.write(light_bytes)
-
-    print(f"  ✓ Created -dark.webp and -light.webp for {len(all_webps)} diagrams.")
-    return len(all_webps)
+    dark_conv.main()
+    return len(glob.glob(os.path.join(PUBLIC_DIAGRAMS, "*-light.webp")))
 
 
 def build_reference_guide_variants() -> None:
@@ -282,14 +259,8 @@ def build_static_spark_cheatsheet_variants() -> None:
         light_path = os.path.join(CHEATSHEET_IMG_DIR, f"{stem}-light.webp")
         dark_path = os.path.join(CHEATSHEET_IMG_DIR, f"{stem}-dark.webp")
 
-        raw_bytes = subprocess.check_output(
-            ["git", "show", f"HEAD:public/cheatsheets/images/{fname}"],
-            cwd=WORKSPACE_DIR,
-        )
-        with open(canonical_path, "wb") as f:
-            f.write(raw_bytes)
-        with open(light_path, "wb") as f:
-            f.write(raw_bytes)
+        with open(canonical_path, "rb") as source, open(light_path, "wb") as target:
+            target.write(source.read())
 
         im = Image.open(light_path)
         dark_im = dark_conv.transform_to_dark_bg(im)
