@@ -1,35 +1,6 @@
-<p align="center">
-  <img src="assets/repo-header.svg" width="100%" alt="Repository Header Banner" />
-</p>
+# Modern Data Engineer
 
-# Modern Data Engineer & Lakehouse Architect (`moderndataengineer.uk`)
-
-<p align="center">
-  <img src="assets/og_modern_stack.svg" alt="Modern Data Engineer & Lakehouse Architect Hub" width="100%">
-</p>
-
-<p align="center">
-  <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16_App_Router-black?style=flat-square&logo=next.js" alt="Next.js 16"></a>
-  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19_Server_Components-61DAFB?style=flat-square&logo=react" alt="React 19"></a>
-  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.x_Strict-3178C6?style=flat-square&logo=typescript" alt="TypeScript"></a>
-  <a href="https://github.com/santoshjammi29/moderndataengineer/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-Build_%26_Tests-emerald?style=flat-square&logo=github" alt="Build and test workflow"></a>
-  <a href="https://developers.cloudflare.com/workers/"><img src="https://img.shields.io/badge/Deployment-Cloudflare_OpenNext-F38020?style=flat-square&logo=cloudflare" alt="Cloudflare Workers"></a>
-  <a href="src/data/content-counts.json"><img src="https://img.shields.io/badge/Assets-11%2C368%2B_Verified-blueviolet?style=flat-square" alt="11,368+ Assets"></a>
-  <a href="docs/content-expansion-plan.md"><img src="https://img.shields.io/badge/Research-21_Authoritative_Sources-emerald?style=flat-square" alt="21 Research Sources"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="MIT License"></a>
-  <a href="SECURITY.md"><img src="https://img.shields.io/badge/Security-Policy_Active-blue?style=flat-square&logo=securityscorecard" alt="Security Policy"></a>
-</p>
-
-> **The Definitive Open-Access Enterprise Data Engineering & Lakehouse Systems Encyclopedia**  
-> **11,368+ validated assets (12,218+ search records)**, architectural scenarios, interactive execution simulators, and high-resolution blueprints covering **Microsoft Fabric (DP-600/DP-700), Databricks, Apache Spark 3.5+/4.0, Delta Lake 3.2, Apache Iceberg v2/v3, Unity Catalog, dbt, Apache Airflow, and Governed Agentic Data Systems**.
->
-> 🌐 **Live Production Web Application**: **[https://moderndataengineer.uk](https://moderndataengineer.uk)**  
-> 📦 **Sister Repositories**: **[The PySpark Handbook (119 Patterns)](https://github.com/santoshjammi29/pyspark-handbook)** • **[The SQL Handbook (105 Production Exercises)](https://github.com/santoshjammi29/sql-handbook)** • **[The Databricks Handbook (105 Production Recipes)](https://github.com/santoshjammi29/databricks-handbook)** • **[The Security Handbook](https://github.com/santoshjammi29/dataops-cicd-handbook/tree/main/security)** • **[Azure Databricks Project Blueprints](https://github.com/santoshjammi29/databricks-handbook/tree/main/projects/blueprints)** • **[Azure Enterprise Cheat Sheet](https://github.com/santoshjammi29/databricks-handbook/tree/main/azure-reference)** • **[The dbt Handbook](https://github.com/santoshjammi29/sql-handbook/tree/main/dbt)** • **[The Streaming Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/streaming)** • **[Data System Design Handbook](https://github.com/santoshjammi29/data-system-design-handbook)** • **[DataOps & CI/CD Handbook](https://github.com/santoshjammi29/dataops-cicd-handbook)** • **[Banking Risk & ALM Lakehouse](https://github.com/santoshjammi29/databricks-handbook/tree/main/projects/banking-risk)** • **[Spark Experiments](https://github.com/santoshjammi29/pyspark-handbook/tree/main/experiments)** • **[Interview Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/interview-preparation)**
-
-> [!NOTE]
-> **2026 Lakehouse Architecture Standard & Sourced Evidence**: Every core architectural recommendation across this platform is anchored in official documentation and 21 primary authoritative research reports—including [DORA 2025](https://dora.dev/research/2025/dora-report/), [Thoughtworks Technology Radar Vol. 35](https://www.thoughtworks.com/en-gb/about-us/news/2026/thoughtworks-technology-radar-highlights-stronger-controls), [dbt Labs State of Analytics Engineering 2026](https://www.getdbt.com/blog/new-dbt-labs-report-finds-ai-driven-acceleration-is-outpacing-trust-and-governance), [Martin Fowler's Data Product Navigator](https://martinfowler.com/articles/data-product-platform-nav.html), NIST SP 800-207 Zero Trust, and OWASP Top 10 for LLMs.
-
----
+Use the [learning portal](https://moderndataengineer.uk) to practice data engineering and study architecture decisions. To work on the portal itself, start with the [contributor guide](CONTRIBUTING.md).
 
 ## Start here
 
