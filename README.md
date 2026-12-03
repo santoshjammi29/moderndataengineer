@@ -65,11 +65,13 @@ npm test
 # 4. Production build check (Cloudflare OpenNext build)
 npm run build:cf
 
-# 5. Deploy to Cloudflare Workers with automated R2 asset sync
-npm run deploy:cf
 ```
 
 ---
+
+### Publish the site
+
+After validating the build, maintainers with Cloudflare credentials can run `npm run deploy:cf`. See the [deployment workflow](.github/workflows/deploy-cloudflare.yml) for asset synchronization and the deployment environment. Companion source repositories listed in the [ecosystem directory](ecosystem-manifest.json) may require GitHub access.
 
 ## 🏛️ 2. Edge-Native System Architecture
 
