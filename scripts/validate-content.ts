@@ -1,3 +1,6 @@
+import { isMissingDatabricksExample } from '../src/lib/databricks-study';
+import databricksCards from '../src/data/json/databricks_100.json';
+import { orderedModules, validateAcademy } from '../src/academy/graph';
 import fs from 'fs';
 import path from 'path';
 import { QaItemSchema, ScenarioItemSchema, ConceptItemSchema } from '../src/schemas/content.schema';
@@ -59,6 +62,16 @@ function runValidation() {
       totalValidated++;
     }
   }
+
+  validateAcademy(conceptIds);
+  console.log(`- Academy: ${orderedModules.length} modules checked`);
+
+  const reviewedCards = databricksCards.filter((card) => card.lab);
+  if (reviewedCards.some((card) => isMissingDatabricksExample(card.codeSnippet))) {
+    throw new Error("Databricks lab metadata requires a substantive example");
+  }
+  const pending = databricksCards.filter((card) => isMissingDatabricksExample(card.codeSnippet));
+  console.log(`- Databricks: ${reviewedCards.length} reviewed labs, ${pending.length} cards without substantive examples`);
 
   // 2. Validate Scenarios
   const scenariosPath = fs.existsSync(path.join(CONTENT_DIR, 'scenarios'))

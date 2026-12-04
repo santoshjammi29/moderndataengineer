@@ -10,6 +10,6 @@
 | Deployment and operations | Local `dataops-cicd-handbook` checkout | Sequence the skills and link to authorized sources |
 | Enterprise Banking Data Intelligence Platform | Modern Data Engineer | Maintain independently authored synthetic data, public examples and acceptance tests |
 
-The listed repositories were present in the workspace. The academy increment does not read sister-repository code into its assets. Repository access and any prospective ingestion require a fresh check.
+On 2026-12-04 the authorized GitHub CLI confirmed that all five companion repositories are private, active and use main as their default branch. Each also has a local checkout. The academy uses independently authored public examples. Verify access and provenance again before any future ingestion.
 
 Existing concept, question, scenario and drill IDs are copied into the baseline inventory with their dataset namespace. An academy identity uses `kind:slug`. New paths and links must be validated before changing an ID or retiring an old URL. Existing IDs are preserved through reference adapters. A matching label alone is insufficient evidence that two records can be merged.

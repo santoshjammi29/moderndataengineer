@@ -1,5 +1,6 @@
 "use client";
 
+import { academyAreas } from "@/academy/navigation";
 import React, { useMemo } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -126,6 +127,9 @@ function BreadcrumbsInner() {
       }
       return list;
     }
+
+    // Academy descendants render server-generated breadcrumbs for their canonical hierarchy.
+    if (academyAreas.some(({ slug }) => pathname === `/${slug}` || pathname.startsWith(`/${slug}/`))) return [];
 
     // Secondary routes
     const routeLabel = ROUTE_LABELS[pathname] || pathname.replace("/", "").replace(/-/g, " ");

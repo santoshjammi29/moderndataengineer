@@ -1,5 +1,6 @@
 import { CONTENT_COUNTS, formatContentCount } from "@/data/content-counts";
 import React from "react";
+import { academyAreas } from "@/academy/navigation";
 import {
   Home,
   BookOpen,
@@ -74,13 +75,21 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
+    title: "Academy",
+    items: academyAreas.map(({ title, slug }, index) => ({
+      label: title,
+      href: `/${slug}`,
+      icon: [Route, Layers, Code2, Cpu, Activity, Network, BookOpen, GraduationCap][index],
+    })),
+  },
+  {
     title: "Learn",
     items: [
       {
         label: "Guided Learning",
         href: "/guided-learning",
         icon: Route,
-        matches: ["/guided-learning", "/learn", "/plan"],
+        matches: ["/guided-learning", "/plan"],
         pill: { text: "Tracks", variant: "info" },
         subItems: [
           { label: "Topic Tracks", href: "/guided-learning" },

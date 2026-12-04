@@ -1,4 +1,5 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { academyPages } from "@/academy/graph";
 import { architectureDiagrams } from "@/data/diagrams";
 import { GUIDED_TOPICS } from "@/data/guided-learning-topics";
 
@@ -181,5 +182,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...primaryRoutes, ...topicRoutes, ...diagramRoutes, ...coreConceptRoutes];
+  const academyRoutes = academyPages().map(({ path }) => ({
+    url: `${BASE_URL}${path}`,
+  }));
+
+  return [...primaryRoutes, ...academyRoutes, ...topicRoutes, ...diagramRoutes, ...coreConceptRoutes];
 }

@@ -1,15 +1,21 @@
 "use client";
 
+import { academyAreas } from "@/academy/navigation";
 import { CONTENT_COUNTS, formatContentCount } from "@/data/content-counts";
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Sparkles, ArrowRight, X } from "lucide-react";
 
 export function AnnouncementBar() {
   const [isVisible, setIsVisible] = useState(true);
 
-  if (!isVisible) return null;
+  const pathname = usePathname();
+  const isAcademy = pathname === "/" || academyAreas.some(({ slug }) =>
+    pathname === `/${slug}` || pathname.startsWith(`/${slug}/`)
+  );
+  if (!isVisible || isAcademy) return null;
 
   return (
     <aside

@@ -426,7 +426,8 @@ export type CatalogTuple = [
   string, // 7: badge
   string, // 8: snippet
   string, // 9: kLow
-  number  // 10: priority
+  number, // 10: priority
+  string[]? // 11: exact authored aliases
 ];
 
 interface CatalogPayload {
@@ -507,10 +508,11 @@ export class InvertedSearchIndex {
       const id = d[0];
       const tLow = d[2];
       const kLow = d[9];
+      const matchesAlias = d[11]?.includes(fullQueryLower) ?? false;
       const isPrimaryTopic = Boolean(primaryTopicKey && cat === "Guided Track" && id === `topic-${primaryTopicKey}`);
 
       // Fast pre-filter for queries with 3+ tokens
-      if (rawTokens.length >= 3 && !isPrimaryTopic) {
+      if (rawTokens.length >= 3 && !isPrimaryTopic && !matchesAlias) {
         let hasHit = false;
         for (let rIdx = 0; rIdx < rawTokens.length; rIdx++) {
           const r = rawTokens[rIdx];
@@ -522,7 +524,7 @@ export class InvertedSearchIndex {
         if (!hasHit) continue;
       }
 
-      let score = 0;
+      let score = matchesAlias ? 1500 : 0;
       let hitCount = 0;
 
       // 1. Exact phrase bonus (Google-style highest boost)
@@ -578,7 +580,7 @@ export class InvertedSearchIndex {
 
       // Multi-word rigor: for queries with 2+ tokens, require sufficient match coverage (unless primary topic)
       const matchCoverage = hitCount / rawTokens.length;
-      if (rawTokens.length >= 2 && matchCoverage < 0.5 && !isPrimaryTopic) {
+      if (rawTokens.length >= 2 && matchCoverage < 0.5 && !isPrimaryTopic && !matchesAlias) {
         // If 3+ tokens, allow through if at least 2 distinct tokens matched
         if (rawTokens.length >= 3 && hitCount >= 2) {
           // let natural questions pass through
@@ -618,11 +620,15 @@ export class InvertedSearchIndex {
     // Cap Guided Track at maximum 1 in the top items list to prevent crowding
     const filteredResults: SearchResultItem[] = [];
     let guidedTrackIncludedCount = 0;
+    const seenTitles = new Set<string>();
 
     for (let cIdx = 0; cIdx < scoredCandidates.length; cIdx++) {
       const { idx, score } = scoredCandidates[cIdx];
       const d = docs[idx];
       const cat = categories[d[3]] as SearchCategory;
+
+      const normalizedTitle = d[2].replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+      if (seenTitles.has(normalizedTitle)) continue;
 
       if (cat === "Guided Track") {
         if (guidedTrackIncludedCount >= 1) continue;
@@ -642,6 +648,7 @@ export class InvertedSearchIndex {
         }
       }
 
+      seenTitles.add(normalizedTitle);
       filteredResults.push({
         id: d[0],
         title: d[1],

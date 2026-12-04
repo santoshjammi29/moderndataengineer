@@ -59,6 +59,7 @@ const CATEGORY_TABS = [
   { id: "Code Practice", label: "Code Practice", icon: Code2, color: "text-cyan-400" },
   { id: "Cheat Sheets", label: "Cheat Sheets", icon: FileCode2, color: "text-blue-400" },
   { id: "Blueprints", label: "Blueprints", icon: Sparkles, color: "text-teal-400" },
+  { id: "Academy", label: "Academy", icon: BookOpen, color: "text-emerald-400" },
   { id: "Guided Track", label: "Guided Tracks", icon: Route, color: "text-indigo-400" },
   { id: "Companies", label: "Companies", icon: Building2, color: "text-rose-400" },
 ];
@@ -97,6 +98,7 @@ function getCategoryIcon(cat: string) {
     case "Code Practice": return Code2;
     case "Cheat Sheets": return FileCode2;
     case "Blueprints": return Sparkles;
+    case "Academy": return BookOpen;
     case "Guided Track": return Route;
     case "Companies": return Building2;
     default: return Layers;
@@ -1143,10 +1145,12 @@ export function SearchTopicsClient() {
                           </div>
                         )}
 
+                        {details.category === "Academy" && <p>{details.summary}</p>}
+
                         {/* Footer row with direct Hub link */}
                         <div className="pt-2 flex items-center justify-between border-t border-[var(--border)] text-[11px]">
                           <span className="text-[var(--muted-foreground)]">
-                            Full asset verified across the Lakehouse Architect knowledge base.
+                            Open the full entry for its sources and verification status.
                           </span>
                           <Link
                             href={details.href || item.href}

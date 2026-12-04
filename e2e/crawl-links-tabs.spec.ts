@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 
 const PRIMARY_ROUTES = [
   "/",
+  "/learn", "/build", "/practice", "/explore", "/operate", "/architect", "/reference", "/assess",
   "/repositories",
   "/search-topics",
   "/guided-learning",
@@ -30,7 +31,8 @@ const REDIRECT_CASES: Array<{ from: string; toPathname: string; toSearch?: strin
   { from: "/blueprints", toPathname: "/whiteboards" },
   { from: "/repos", toPathname: "/repositories" },
   { from: "/deployments", toPathname: "/studio" },
-  { from: "/learn", toPathname: "/guided-learning" },
+  { from: "/learn?topic=spark", toPathname: "/guided-learning", toSearch: "topic=spark" },
+  { from: "/practice?db=python", toPathname: "/code-practice", toSearch: "db=python" },
   { from: "/plan", toPathname: "/guided-learning", toSearch: "tab=curricula" },
   { from: "/goal", toPathname: "/studio" },
   { from: "/boost", toPathname: "/qa-prep" },

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { serverlessDb } from "@/lib/db";
+import { academySearchEntries } from "@/academy/search";
 import { architectureDiagrams } from "@/data/diagrams";
 
 export const runtime = "nodejs";
@@ -36,6 +37,11 @@ export async function POST(request: Request) {
     ]);
 
     for (const id of idSet) {
+      const academyEntry = academySearchEntries.find((entry) => entry.id === id);
+      if (academyEntry) {
+        resolved.push({ id, title: academyEntry.title, type: "academy", href: academyEntry.href });
+        continue;
+      }
       const c = concepts.find((item) => item.id === id);
       if (c) {
         resolved.push({ id: c.id, title: c.term, type: "concept", href: `/concepts?term=${encodeURIComponent(c.term)}` });

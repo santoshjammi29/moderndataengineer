@@ -21,7 +21,7 @@ describe('Professional Reference Portal IA & Search Indexing', () => {
   it('renders reorganized sidebar with new professional navigation groups', () => {
     render(<Sidebar />);
     expect(screen.getByText('Start')).toBeDefined();
-    expect(screen.getByText('Learn')).toBeDefined();
+    expect(screen.getByRole("link", { name: /^Learn$/ })).toBeDefined();
     expect(screen.getByText('Practise')).toBeDefined();
     expect(screen.getByText('Build and operate')).toBeDefined();
     expect(screen.getByText('Assess and explore careers')).toBeDefined();
@@ -67,9 +67,9 @@ describe('Professional Reference Portal IA & Search Indexing', () => {
     expect(matched.length).toBeGreaterThanOrEqual(1);
   });
 
-  it('validates dynamic robots.ts and sitemap.ts route generators produce required metadata', async () => {
+  it('validates robots and sitemap generators produce required metadata', async () => {
     const robotsModule = await import('@/app/robots');
-    const sitemapModule = await import('@/app/sitemap');
+    const sitemapModule = await import('@/lib/site-sitemap');
     const expectedBase = process.env.NEXT_PUBLIC_SITE_URL || 'https://moderndataengineer.uk';
 
     const robotsResult = robotsModule.default();

@@ -1141,12 +1141,12 @@ function GuidedLearningContent({ initialPaths, defaultTab = "topics" }: GuidedLe
                     <Sparkles size={12} />
                     <span>Related System Architecture Blueprints</span>
                   </span>
-                  <a
+                  <Link
                     href="/architecture?tab=diagrams"
                     className="text-[10px] text-[var(--muted-foreground)] hover:text-purple-400 transition-colors"
                   >
                     View All {overviewStats.totalWhiteboards} Blueprints &rarr;
-                  </a>
+                  </Link>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">

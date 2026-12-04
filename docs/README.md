@@ -1,5 +1,7 @@
 # Central Documentation Hub: `lakehouse-architect`
 
+Start with the [academy implementation guide](learning-platform/README.md) for the curriculum graph, banking project and migration status.
+
 <p align="center">
   <a href="https://moderndataengineer.uk"><img src="https://img.shields.io/badge/Live_Site-moderndataengineer.uk-blueviolet?style=flat-square" alt="Live Site"></a>
   <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16_App_Router-black?style=flat-square&logo=next.js" alt="Next.js 16"></a>

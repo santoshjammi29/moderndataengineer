@@ -1,5 +1,7 @@
 # 🗺️ Modern Data Engineer & Lakehouse Architect — Master Ecosystem Roadmap
 
+[Guided academy progression](docs/learning-platform/README.md) is maintained with the academy implementation and validation ledger.
+
 > **Comprehensive Interactive Learning Roadmap across all 14 Knowledge Pillars**  
 > **Platform**: [moderndataengineer.uk](https://moderndataengineer.uk) | **Codebase**: [santoshjammi29/moderndataengineer](https://github.com/santoshjammi29/moderndataengineer)  
 > **Scope**: 11,280+ Curated Data Engineering Records & 921 Topics across 14 Specialized Repositories  

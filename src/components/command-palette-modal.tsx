@@ -95,6 +95,7 @@ const QUICK_NAV_HUBS = [
 
 export type CommandCategory =
   | "Navigation"
+  | "Academy"
   | "Guided Track"
   | "Concepts"
   | "Q&A Prep"
@@ -123,6 +124,7 @@ interface CommandItem {
 }
 
 const CATEGORY_ICONS: Record<string, React.ElementType> = {
+  Academy: BookOpen,
   "Guided Track": Sparkles,
   Concepts: BookOpen,
   "Q&A Prep": MessageSquare,
@@ -140,6 +142,7 @@ const CATEGORY_ICONS: Record<string, React.ElementType> = {
 
 const FILTER_TABS = [
   { id: "all", label: "All" },
+  { id: "Academy", label: "Academy" },
   { id: "Guided Track", label: "Tracks" },
   { id: "Concepts", label: "Concepts" },
   { id: "Q&A Prep", label: "Q&A Prep" },
