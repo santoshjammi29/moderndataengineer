@@ -3,8 +3,11 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
+import { createFallbackLimiter } from "@/lib/rate-limit-fallback";
 
 let ratelimitInstance: Ratelimit | null = null;
+const fallbackLimiter = createFallbackLimiter(100, 60_000);
+let warnedFallback = false;
 
 function getRatelimit(): Ratelimit | null {
   if (
@@ -34,28 +37,41 @@ async function addApplicationHeaders(request: NextRequest): Promise<NextResponse
   // 1. Edge API Rate Limiting (100 req/min per IP)
   if (pathname.startsWith("/api/")) {
     const rl = getRatelimit();
+    const ip =
+      request.headers.get("cf-connecting-ip") ||
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      "127.0.0.1";
+    let result: { success: boolean; limit: number; remaining: number; reset: number } | null = null;
     if (rl) {
       try {
-        const ip =
-          request.headers.get("cf-connecting-ip") ||
-          request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-          "127.0.0.1";
-        const { success, limit, remaining, reset } = await rl.limit(ip);
-        if (!success) {
-          return new NextResponse(JSON.stringify({ error: "Too many requests" }), {
-            status: 429,
-            headers: {
-              "Content-Type": "application/json",
-              "X-RateLimit-Limit": String(limit),
-              "X-RateLimit-Remaining": String(remaining),
-              "X-RateLimit-Reset": String(reset),
-              "Retry-After": String(Math.max(1, Math.ceil((reset - Date.now()) / 1000))),
-            },
-          });
-        }
+        result = await rl.limit(ip);
       } catch (err) {
-        console.warn("[proxy] Rate limit check skipped:", err);
+        console.warn("[proxy] Upstash rate limit failed, using in-isolate fallback:", err);
       }
+    }
+    if (!result) {
+      if (!rl && !warnedFallback) {
+        warnedFallback = true;
+        console.warn("[proxy] Upstash not configured; using best-effort in-isolate rate limiter");
+      }
+      try {
+        result = fallbackLimiter.check(ip);
+      } catch {
+        result = null; // fail open
+      }
+    }
+    if (result && !result.success) {
+      const { limit, remaining, reset } = result;
+      return new NextResponse(JSON.stringify({ error: "Too many requests" }), {
+        status: 429,
+        headers: {
+          "Content-Type": "application/json",
+          "X-RateLimit-Limit": String(limit),
+          "X-RateLimit-Remaining": String(remaining),
+          "X-RateLimit-Reset": String(reset),
+          "Retry-After": String(Math.max(1, Math.ceil((reset - Date.now()) / 1000))),
+        },
+      });
     }
   }
 
@@ -69,11 +85,15 @@ async function addApplicationHeaders(request: NextRequest): Promise<NextResponse
     (cfRay ? `cf-${cfRay.split("-").pop()?.toLowerCase() || "edge"}` : undefined) ||
     `${country.toLowerCase()}-cloudflare-edge`;
 
+  // NOTE: Static/ISR pages on OpenNext/Cloudflare cannot receive per-request
+  // nonces, so inline scripts (theme-init, JSON-LD, speculationrules) still need
+  // 'unsafe-inline'. 'unsafe-eval' is only allowed in development (HMR).
+  const isDev = process.env.NODE_ENV !== "production";
   const cspPolicy = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://clerk.moderndataengineer.uk https://*.clerk.accounts.dev https://*.clerk.com",
+    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://challenges.cloudflare.com https://static.cloudflareinsights.com https://clerk.moderndataengineer.uk https://*.clerk.accounts.dev https://*.clerk.com`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "img-src 'self' data: blob: https://moderndataengineer.uk https://www.moderndataengineer.uk https://cdn.lakehousearchitect.com https://img.clerk.com https://challenges.cloudflare.com",
+    "img-src 'self' data: blob: https://moderndataengineer.uk https://www.moderndataengineer.uk https://img.clerk.com https://challenges.cloudflare.com",
     "font-src 'self' data: https://fonts.gstatic.com",
     "connect-src 'self' https://challenges.cloudflare.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://clerk.moderndataengineer.uk https://*.clerk.accounts.dev https://*.clerk.com https://*.upstash.io https://*.upstash.com https://*.supabase.co",
     "frame-src 'self' https://challenges.cloudflare.com https://*.clerk.accounts.dev",
@@ -99,11 +119,7 @@ async function addApplicationHeaders(request: NextRequest): Promise<NextResponse
     response.headers.set("Cloudflare-CDN-Cache-Control", "public, s-maxage=86400");
   }
 
-  response.headers.set("X-Content-Type-Options", "nosniff");
-  response.headers.set("X-Frame-Options", "DENY");
-  response.headers.set("X-XSS-Protection", "1; mode=block");
-  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
-  response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), interest-cohort=()");
+  // Other security headers (HSTS, X-Frame-Options, COOP, CORP, ...) are set once in next.config.ts.
   response.headers.set("Content-Security-Policy", cspPolicy);
 
   return response;

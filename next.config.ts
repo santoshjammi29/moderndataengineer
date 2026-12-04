@@ -31,12 +31,7 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 31536000,
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "cdn.lakehousearchitect.com",
-      },
-    ],
+    remotePatterns: [],
   },
   outputFileTracingExcludes: {
     "*": [
@@ -59,6 +54,9 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+          // allow-popups keeps Clerk OAuth popups working; CORP same-site covers apex + www + clerk subdomain.
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+          { key: "Cross-Origin-Resource-Policy", value: "same-site" },
         ],
       },
       {
@@ -119,28 +117,6 @@ const nextConfig: NextConfig = {
           {
             type: "host",
             value: "www.moderndataengineer.uk",
-          },
-        ],
-        destination: "https://moderndataengineer.uk/:path*",
-        permanent: true,
-      },
-      {
-        source: "/:path*",
-        has: [
-          {
-            type: "host",
-            value: "lakehousearchitect.com",
-          },
-        ],
-        destination: "https://moderndataengineer.uk/:path*",
-        permanent: true,
-      },
-      {
-        source: "/:path*",
-        has: [
-          {
-            type: "host",
-            value: "www.lakehousearchitect.com",
           },
         ],
         destination: "https://moderndataengineer.uk/:path*",
