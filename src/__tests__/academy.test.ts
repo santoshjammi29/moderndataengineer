@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { modules } from "@/academy/content";
 import { academyPages, orderModules, validateAcademy } from "@/academy/graph";
+import { projectVersions, runnableVersions } from "@/academy/project";
 import { applyEvidence, passedModule, readProgress } from "@/academy/progress";
 import { GET as getSitemap } from "@/app/sitemap.xml/route";
 import concepts from "@/data/json/data_concepts.json";
@@ -11,6 +12,15 @@ describe("academy content", () => {
     const order = orderModules([...modules].reverse());
     for (const [index, module] of order.entries()) {
       expect(module.requires.every((slug) => order.slice(0, index).some((item) => item.slug === slug))).toBe(true);
+    }
+  });
+
+  it("links every level and banking milestone to runnable curriculum", () => {
+    expect([...new Set(modules.map(({ level }) => level))].sort()).toEqual([0, 1, 2, 3, 4, 5, 6]);
+    expect(projectVersions).toHaveLength(19);
+    for (const { slug } of projectVersions) {
+      expect(runnableVersions.get(slug)?.command).toBeTruthy();
+      expect(modules.some(({ project }) => project === slug)).toBe(true);
     }
   });
 

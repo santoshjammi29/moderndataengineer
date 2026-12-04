@@ -11,6 +11,7 @@ The academy owns the guided curriculum, prerequisite relationships, learning evi
 
 - [Target information architecture](target-information-architecture.md)
 - [Curriculum, graph and authoring](curriculum-and-authoring.md)
+- [Banking exercise runtimes and release evidence](banking-labs.md)
 - [Technical accuracy review](technical-accuracy-review.md)
 - [Candidate validation](migration-validation.md)
 - [Release and rollback](release-and-rollback.md)

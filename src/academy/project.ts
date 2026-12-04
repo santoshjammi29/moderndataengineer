@@ -1,3 +1,5 @@
+import { additionalBankingLabs, type BankingLab } from "./project-labs";
+
 const milestones = [
   ["Environment and fixtures", "Create deterministic transaction data on a local development machine."],
   ["Python transaction processor", "Validate records, quarantine defects and reconcile currency totals."],
@@ -31,7 +33,7 @@ const inject = `${generate} --defects`;
 const process = "python3 banking.py process transactions.csv";
 const load = "python3 banking.py load transactions.csv banking.sqlite";
 
-export const runnableVersions = new Map([
+export const runnableVersions = new Map<string, BankingLab>([
   ["v00", {
     command: `python3 -m venv .venv\nsource .venv/bin/activate\n${generate}`,
     stakeholder: "The onboarding lead needs a fixture that behaves consistently on every learner's machine.",
@@ -74,6 +76,8 @@ export const runnableVersions = new Map([
     assessment: "Explain why the foreign key must be enabled on the loading connection and demonstrate the rollback test.",
     extension: "Join the two tables and produce daily per-account totals grouped by event date and currency.",
   }],
+  ...additionalBankingLabs,
 ]);
 
 export const bankingSource = "/academy-project/banking.py";
+export const bankingLabsSource = "/academy-project/banking_labs.py";

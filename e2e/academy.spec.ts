@@ -81,3 +81,19 @@ test("banking acceptance persists and the incident solution requires disclosure"
   await page.goto("/learn/my-plan");
   await expect(main.getByRole("link", { name: "1 banking milestone applied" })).toBeVisible();
 });
+
+test("banking capstone exposes source, evidence, and managed-platform context", async ({ page, request }) => {
+  await page.goto("/build/project/versions/v18");
+  const main = page.getByRole("main");
+  await expect(main.getByRole("heading", { name: "V18 · Principal architect capstone" })).toBeVisible();
+  await expect(main.getByText(/Warm standby alone meets/)).toBeVisible();
+  await expect(main.getByRole("link", { name: "Defend a recoverable platform design" })).toBeVisible();
+  const download = main.getByRole("link", { name: "Download banking_labs.py" });
+  const href = await download.getAttribute("href");
+  const source = await request.get(href!);
+  expect(source.ok()).toBeTruthy();
+  expect(await source.text()).toContain("def capstone()");
+  await page.goto("/build/project/versions/v10");
+  await expect(main.getByText(/Use Java 17/)).toBeVisible();
+  await expect(main.getByText(/The lab does not run Kafka/)).toBeVisible();
+});

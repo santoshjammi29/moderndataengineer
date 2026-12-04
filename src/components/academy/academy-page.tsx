@@ -4,7 +4,7 @@ import concepts from "@/data/json/data_concepts.json";
 import { levels, type AcademyModule } from "@/academy/content";
 import { academyAreas, academySections } from "@/academy/navigation";
 import { domainName, learningDomains, moduleBySlug, moduleId, modulePath, orderedModules } from "@/academy/graph";
-import { bankingSource, projectVersions, runnableVersions } from "@/academy/project";
+import { bankingLabsSource, bankingSource, projectVersions, runnableVersions } from "@/academy/project";
 import { LearningPlan, ModuleEvidencePanel, ProjectEvidence, StartingPoint } from "./learner.client";
 
 const heading = "text-2xl font-semibold tracking-tight";
@@ -124,7 +124,7 @@ function Versions() {
     <ol className="divide-y divide-border border-y border-border">
       {projectVersions.map(({ slug, title, summary }) => (
         <li key={slug} className="space-y-2 py-4">
-          <p className="text-sm text-muted-foreground">{slug.toUpperCase()} · {runnableVersions.has(slug) ? "Runnable locally" : "Planned"}</p>
+          <p className="text-sm text-muted-foreground">{slug.toUpperCase()} · {runnableVersions.get(slug)?.mode ?? "Runnable locally"}</p>
           <Link className={link} href={`/build/project/versions/${slug}`}>{title}</Link>
           <p>{summary}</p>
         </li>
@@ -154,7 +154,12 @@ function ProjectVersion({ version }: { version: typeof projectVersions[number] }
           <section className="space-y-3">
             <h2 className={heading}>Run the project</h2>
             <p>Use Python 3.9 or newer in a fresh working directory with the downloaded script. Use only the generated synthetic data for these labs.</p>
-            <a className={link} href={bankingSource} download>Download banking.py</a>
+            {(implementation.mode === "Spark" || implementation.mode === "Delta Lake") &&
+              <p>Use Java 17 and Python 3.9–3.11 in a virtual environment. Set JAVA_HOME and use the same Python interpreter for the driver and workers.</p>}
+            <div className="flex flex-wrap gap-4">
+              <a className={link} href={bankingSource} download>Download banking.py</a>
+              {current >= 3 && <a className={link} href={bankingLabsSource} download>Download banking_labs.py</a>}
+            </div>
             <pre className="overflow-x-auto rounded-lg border border-border bg-muted p-4 text-sm" tabIndex={0} aria-label="Terminal instructions"><code>{implementation.command}</code></pre>
             <p>{implementation.expected}</p>
           </section>
@@ -163,6 +168,7 @@ function ProjectVersion({ version }: { version: typeof projectVersions[number] }
             <p>{implementation.injection}</p>
             <p>{implementation.troubleshooting}</p>
             <p>{implementation.scale}</p>
+            {implementation.production && <p>{implementation.production}</p>}
           </section>
           <section className={panel}>
             <h2 className={heading}>Acceptance and assessment</h2>

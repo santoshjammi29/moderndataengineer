@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { additionalLessons } from "./curriculum-extension";
 
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 export const moduleSchema = z.object({
@@ -88,7 +89,7 @@ export const modules: readonly AcademyModule[] = [
     objective: "Compare equivalent aggregations for nulls, repeated keys and decimal or integer amount semantics.",
     method: "Use an explicit schema, project needed columns, then group by currency. Inspect the plan before running an action. Compare order-independent results after normalizing types and checking each engine's null semantics.",
     failure: "A matching row count can conceal differing totals or mismatched groups. Compare both directions by business keys and inspect null behavior separately.",
-    activity: { title: "Open the PySpark drill collection", href: "/code-practice?db=pyspark" },
+    activity: { title: "Run the banking Spark batch lab", href: "/build/project/versions/v04" },
     source: "https://spark.apache.org/docs/latest/sql-programming-guide.html",
     check: { question: "What is strongest evidence that a Python DataFrame and SQL implementation agree?", choices: ["Both have the same number of output columns.", "Both use the same number of partitions.", "Keyed values agree for normal and edge-case fixture rows."], answer: 2, reasoning: "Keyed comparisons catch mismatches hidden by row counts or physical execution details." },
   },
@@ -99,7 +100,7 @@ export const modules: readonly AcademyModule[] = [
     objective: "Specify source-sequence and deduplication rules and demonstrate the invariant that replay leaves the target unchanged.",
     method: "Reduce source changes to one applicable event per target key for the merge. Compare the source sequence with persisted target sequence. Preserve the source offset and verify writes and checkpoint timing through a replay test.",
     failure: "Processing-time order can let a stale event overwrite a newer value. Also test duplicate source keys, ties and the sink behavior when a write succeeds but the checkpoint is retried.",
-    activity: { title: "Open existing Databricks practice", href: "/code-practice/databricks" },
+    activity: { title: "Replay banking CDC changes", href: "/build/project/versions/v08" },
     source: "https://docs.databricks.com/aws/en/delta/merge",
     check: { question: "Which field can guard against a delayed event overwriting a newer update?", choices: ["The source sequence for the business key.", "The time the job started.", "The size of the input file."], answer: 0, reasoning: "A source sequence expresses producer order even when arrival order changes." },
   },
@@ -110,7 +111,7 @@ export const modules: readonly AcademyModule[] = [
     objective: "Predict how delayed events affect a windowed result and document what the source and sink guarantee.",
     method: "Use synthetic out-of-order events with explicit UTC timestamps. Vary event arrival order and lateness thresholds while keeping the same event set. Compare outputs and state metrics using the same checkpoint policy.",
     failure: "Sparse streams can delay watermark advancement. Evaluate latency, retained state and accepted lateness before changing the threshold.",
-    activity: { title: "Explore the streaming architecture reference", href: "/whiteboards" },
+    activity: { title: "Run the banking fraud-signal stream", href: "/build/project/versions/v10" },
     source: "https://spark.apache.org/docs/latest/streaming/index.html",
     check: { question: "Which timestamp does an event-time window group by?", choices: ["The executor startup time.", "The source event timestamp.", "The sink commit time."], answer: 1, reasoning: "Event-time aggregation uses the timestamp in the event to assign its window." },
   },
@@ -138,13 +139,14 @@ export const modules: readonly AcademyModule[] = [
   },
   {
     slug: "architecture-recovery", domain: "distributed-systems", title: "Defend a recoverable platform design", level: 6, minutes: 90,
-    requires: ["governed-deployments", "shuffle-memory-diagnostics"], concept: "sd-cap-theorem", project: "v18",
+    requires: ["restore-and-cutover", "access-aware-retrieval", "shuffle-memory-diagnostics"], concept: "sd-cap-theorem", project: "v18",
     summary: "Choose architecture controls against measurable outage, recovery, security and cost limits.",
     objective: "Compare two documented designs and justify one using a recovery exercise and explicit RPO and RTO targets.",
     method: "Start with workload-specific recovery objectives, dependency failures and security controls. Compare restoring from snapshots with maintaining a standby. Estimate recovery time and data loss, then specify what a rehearsal must measure.",
     failure: "A successful backup does not establish a recovery target. Rehearse restores, dependency reconfiguration, data checks and client failover in the planned order.",
-    activity: { title: "Open distributed system design scenarios", href: "/architecture?tab=distributed" },
+    activity: { title: "Defend the banking architecture capstone", href: "/build/project/versions/v18" },
     source: "https://learn.microsoft.com/en-us/azure/well-architected/reliability/disaster-recovery",
     check: { question: "Which evidence best supports a four-hour recovery time objective?", choices: ["A daily backup schedule.", "A timed recovery rehearsal covering dependencies and data validation.", "A diagram of the target region."], answer: 1, reasoning: "Measure the critical path from failure to usable service under a realistic recovery exercise." },
   },
+  ...additionalLessons,
 ];
