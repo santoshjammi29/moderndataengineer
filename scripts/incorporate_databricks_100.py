@@ -8,9 +8,11 @@ Incorporate all 100 Databricks concepts from jrlasak/databricks-100 into:
 import json
 import re
 import os
+import sys
+from pathlib import Path
 
-APP_DIR = "/Users/santosh/Documents/antigravity/adventurous-raman"
-README_PATH = "/tmp/jrlasak_repos/databricks-100/README.md"
+APP_DIR = Path(__file__).resolve().parents[1]
+README_PATH = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/tmp/jrlasak_repos/databricks-100/README.md")
 TARGET_100_JSON = os.path.join(APP_DIR, "src/data/json/databricks_100.json")
 TARGET_CONCEPTS_JSON = os.path.join(APP_DIR, "src/data/json/data_concepts.json")
 
@@ -223,11 +225,19 @@ def generate_db100():
     raw_concepts = parse_readme()
     print(f"Parsed {len(raw_concepts)} concepts from README")
 
+    if os.path.exists(TARGET_100_JSON):
+        with open(TARGET_100_JSON, encoding="utf-8") as current:
+            existing = {card["num"]: card for card in json.load(current)}
+    else:
+        existing = {}
     enriched_100 = []
     for c in raw_concepts:
         num = c["num"]
+        if num in existing and existing[num]["concept"] == c["concept"]:
+            enriched_100.append(existing[num])
+            continue
         details = CONCEPT_DETAILS.get(num, {})
-        code = details.get("code", f"-- Example for {c['concept']}\nSELECT 1;")
+        code = details.get("code", "")
         cert = details.get("cert", "Databricks Certified Data Engineer Associate / Professional")
         key_points = details.get("keyPoints", [
             f"Core production concept in Databricks {c['category']}.",

@@ -1,5 +1,7 @@
 "use client";
 
+import { isMissingDatabricksExample } from "@/lib/databricks-study";
+
 import React, { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -934,14 +936,26 @@ export function DatabricksCodingClient({
                       ))}
                     </div>
 
-                    <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 block mb-1">
-                        Production Code Template
-                      </span>
-                      <CodeBlock
-                        code={item.codeSnippet}
-                        language={item.codeSnippet.trim().startsWith("--") || item.codeSnippet.trim().startsWith("SELECT") || item.codeSnippet.trim().startsWith("CREATE") ? "sql" : "python"}
-                      />
+                    <div className="space-y-2">
+                      <p className="text-sm font-semibold">Implementation example</p>
+                      {isMissingDatabricksExample(item.codeSnippet) ? (
+                        <p className="text-sm text-muted-foreground">This card currently has study notes. A runnable example is pending.</p>
+                      ) : (
+                        <>
+                          {item.lab ? (
+                            <div className="space-y-1 text-sm">
+                              <p>{item.lab.runtime}</p>
+                              <p>{item.lab.verification === "local-spark" ? "Executed in local Spark 3.5.10." : "Source-reviewed."} Remote Databricks execution pending.</p>
+                              <p>{item.lab.expected}</p>
+                              <a className="underline underline-offset-4" href={item.lab.source}>Official documentation</a>
+                            </div>
+                          ) : <p className="text-sm text-muted-foreground">Legacy example. Runtime verification pending.</p>}
+                          <CodeBlock
+                            code={item.codeSnippet}
+                            language={item.lab?.language ?? (item.codeSnippet.trim().startsWith("--") || item.codeSnippet.trim().startsWith("SELECT") || item.codeSnippet.trim().startsWith("CREATE") ? "sql" : "python")}
+                          />
+                        </>
+                      )}
                     </div>
 
                     {item.certificationMapping && (

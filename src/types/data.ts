@@ -451,6 +451,14 @@ export interface Databricks100Concept {
   keyPoints: string[];
   codeSnippet: string;
   certificationMapping?: string;
+  lab?: {
+    language: "sql" | "python";
+    runtime: string;
+    source: string;
+    reviewedAt: string;
+    expected: string;
+    verification: "source-reviewed" | "local-spark";
+  };
 }
 
 // ==========================================
