@@ -34,8 +34,8 @@ interface MobileTabItem {
 // 4 Core tabs on small mobile screens (< 640px) + Explore button = 5 perfect equal columns
 const mobileCoreTabs: MobileTabItem[] = [
   { label: "Home", href: "/", icon: Home },
-  { label: "Learn", href: "/learn", icon: Compass },
-  { label: "Practise", href: "/practice", icon: FileCode2 },
+  { label: "Learn", href: "/guided-learning", icon: Compass },
+  { label: "Practise", href: "/code-practice", icon: FileCode2 },
   { label: "Q&A", href: "/qa-prep", icon: MessageSquare, badge: formatContentCount(CONTENT_COUNTS.qa) },
 ];
 
@@ -43,10 +43,10 @@ const mobileCoreTabs: MobileTabItem[] = [
 const tabletTabs: MobileTabItem[] = [
   { label: "Home", href: "/", icon: Home },
   { label: "Search", href: "/search-topics", icon: Search, isNew: true },
-  { label: "Learn", href: "/learn", icon: Compass },
+  { label: "Learn", href: "/guided-learning", icon: Compass },
   { label: "Concepts", href: "/concepts", icon: BookOpen },
   { label: "Arch", href: "/architecture", icon: Layers },
-  { label: "Code", href: "/practice", icon: FileCode2 },
+  { label: "Code", href: "/code-practice", icon: FileCode2 },
   { label: "DataOps", href: "/dataops", icon: Workflow },
   { label: "Q&A", href: "/qa-prep", icon: MessageSquare, badge: formatContentCount(CONTENT_COUNTS.qa) },
   { label: "Studio", href: "/studio", icon: User },
@@ -57,17 +57,14 @@ export function MobileNav() {
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
-    if (href === "/learn") return pathname === "/learn" || pathname.startsWith("/learn/") ||
-      pathname === "/guided-learning" || pathname === "/learning-paths";
-    if (href === "/practice") return pathname === "/practice" || pathname.startsWith("/practice/") ||
-      pathname === "/code-practice" || pathname.startsWith("/code-practice/");
+    if (href === "/guided-learning") return pathname === "/guided-learning" || pathname.startsWith("/learning-paths");
     return pathname.startsWith(href);
   };
 
   const isOtherActive =
     !isActive("/") &&
-    !isActive("/learn") &&
-    !isActive("/practice") &&
+    !isActive("/guided-learning") &&
+    !isActive("/code-practice") &&
     !isActive("/qa-prep");
 
   const openDrawer = () => {

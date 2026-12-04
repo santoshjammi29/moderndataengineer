@@ -10,20 +10,12 @@
     "summary": "How Delta Lake guarantees atomicity, consistency, isolation, and durability on top of cloud object storage. Optimistic concurrency control. Why this matters vs. raw Parquet.",
     "explanation": "In enterprise Databricks lakehouses, ACID Transactions is an essential mechanism under Delta Lake. How Delta Lake guarantees atomicity, consistency, isolation, and durability on top of cloud object storage. Optimistic concurrency control. Why this matters vs. raw Parquet.",
     "keyPoints": [
-      "An individual successful Delta write publishes one atomic commit in the transaction log.",
-      "Optimistic concurrency checks for conflicting writes before publishing the commit.",
-      "Multi-statement transactions have additional catalog and compute requirements."
+      "Delta Lake enforces ACID semantics on top of raw object storage (S3, ADLS Gen2, GCS).",
+      "Uses Optimistic Concurrency Control (OCC) to detect write-write conflicts at commit time.",
+      "Eliminates dirty reads and partial failures by committing changes atomically to the transaction log."
     ],
-    "codeSnippet": "-- Use a fresh scratch schema. A single Delta write commits atomically.\nCREATE TABLE academy_atomicity (transaction_id INT, amount_minor BIGINT) USING DELTA;\nINSERT INTO academy_atomicity VALUES (101, 240), (102, 120);\nDESCRIBE HISTORY academy_atomicity LIMIT 1;\nSELECT COUNT(*) AS records, SUM(amount_minor) AS total FROM academy_atomicity;",
-    "certificationMapping": "Databricks Associate / Professional Data Engineer",
-    "lab": {
-      "language": "sql",
-      "runtime": "Databricks SQL or a Delta-enabled Databricks runtime, with CREATE TABLE and MODIFY on a scratch schema",
-      "source": "https://docs.databricks.com/aws/en/delta/history",
-      "reviewedAt": "2026-12-04",
-      "expected": "The insert appears as one complete Delta commit. Run the actions on a fresh scratch schema.",
-      "verification": "source-reviewed"
-    }
+    "codeSnippet": "-- ACID guarantees via optimistic concurrency control in Unity Catalog\nBEGIN TRANSACTION;\nINSERT INTO prod_catalog.gold.sales VALUES (101, 'Widget', 29.99, current_timestamp());\nCOMMIT;",
+    "certificationMapping": "Databricks Associate / Professional Data Engineer"
   },
   {
     "id": "db100-002-transaction-log-delta-log",
@@ -382,16 +374,8 @@
       "select, filter, withColumn, groupBy, agg, join. Method chaining patterns. When to use DataFrame API vs. Spark SQL (same execution plan either way).",
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
-    "codeSnippet": "from pyspark.sql import SparkSession\nfrom pyspark.sql import functions as F\n\nspark = SparkSession.builder.getOrCreate()\nevents = spark.createDataFrame(\n    [(101, \"GBP\", 240), (102, \"GBP\", None), (103, \"USD\", -10)],\n    \"event_id long, currency string, amount_minor long\",\n)\n# Preserve the nullable amount until the validation rule classifies it.\naccepted = events.filter(F.col(\"amount_minor\") > 0)\ntotals = accepted.groupBy(\"currency\").agg(F.sum(\"amount_minor\").alias(\"total\"))\nassert [(row.currency, row.total) for row in totals.collect()] == [(\"GBP\", 240)]",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
-    "lab": {
-      "language": "python",
-      "runtime": "PySpark 3.5, Python and a local Java runtime or Databricks notebook",
-      "source": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/dataframe.html",
-      "reviewedAt": "2026-12-04",
-      "expected": "One accepted GBP row with a total of 240 minor units.",
-      "verification": "local-spark"
-    }
+    "codeSnippet": "-- Example for DataFrame API: Core Operations\nSELECT 1;",
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
   },
   {
     "id": "db100-022-temp-views-global-temp-views",
@@ -408,16 +392,8 @@
       "Scope: temp views live in the SparkSession, global temp views in `global_temp` and survive across notebooks on the same cluster. Neither persists across restarts.",
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
-    "codeSnippet": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\nevents = spark.createDataFrame([(101, 240)], \"event_id long, amount_minor long\")\nevents.createOrReplaceTempView(\"academy_session_events\")\nevents.createOrReplaceGlobalTempView(\"academy_application_events\")\nother = spark.newSession()\nglobal_db = spark.conf.get(\"spark.sql.globalTempDatabase\")\nassert not other.catalog.tableExists(\"academy_session_events\")\nassert other.sql(f\"SELECT amount_minor FROM {global_db}.academy_application_events\").first()[0] == 240\nspark.catalog.dropTempView(\"academy_session_events\")\nspark.catalog.dropGlobalTempView(\"academy_application_events\")",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
-    "lab": {
-      "language": "python",
-      "runtime": "PySpark 3.5 or a classic Databricks notebook with temporary views",
-      "source": "https://spark.apache.org/docs/3.5.6/sql-getting-started.html",
-      "reviewedAt": "2026-12-04",
-      "expected": "A session-scoped view is invisible to a new session. The global view is visible via its configured database.",
-      "verification": "local-spark"
-    }
+    "codeSnippet": "-- Example for Temp Views & Global Temp Views\nSELECT 1;",
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
   },
   {
     "id": "db100-023-window-functions",
@@ -434,16 +410,8 @@
       "ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, running totals with SUM OVER. Partition and ordering clauses. How these translate to physical execution (shuffles on partition keys).",
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
-    "codeSnippet": "-- Break event-time ties by event sequence so the result is repeatable.\nWITH events(account_id, seq, occurred_at, amount_minor) AS (\n  VALUES ('A001', 1, TIMESTAMP '2026-01-01 12:00:00', 100),\n         ('A001', 2, TIMESTAMP '2026-01-01 12:00:00', 150),\n         ('A002', 3, TIMESTAMP '2026-01-02 12:00:00', 200)\n), ranked AS (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY account_id ORDER BY occurred_at DESC, seq DESC\n  ) AS rn\n  FROM events\n)\nSELECT account_id, seq, amount_minor FROM ranked WHERE rn = 1 ORDER BY account_id",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
-    "lab": {
-      "language": "sql",
-      "runtime": "Spark SQL 3.5 or Databricks SQL",
-      "source": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-window.html",
-      "reviewedAt": "2026-12-04",
-      "expected": "The latest rows are (A001, 2, 150) and (A002, 3, 200).",
-      "verification": "local-spark"
-    }
+    "codeSnippet": "-- Example for Window Functions\nSELECT 1;",
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
   },
   {
     "id": "db100-024-complex-types-array-struct-map",
@@ -460,16 +428,8 @@
       "Creating and querying nested structures. Exploding arrays with `explode()` and `posexplode()`. Struct field access with dot notation. Flattening deeply nested JSON.",
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
-    "codeSnippet": "WITH events AS (\n  SELECT named_struct('account_id', 'A001', 'currency', 'GBP') AS account,\n         array('review', 'priority') AS tags,\n         map('A001', 'retail') AS segment_by_id\n)\nSELECT account.account_id, account.currency, tags\nFROM events\nWHERE element_at(segment_by_id, account.account_id) = 'retail'",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
-    "lab": {
-      "language": "sql",
-      "runtime": "Spark SQL 3.5 or Databricks SQL",
-      "source": "https://spark.apache.org/docs/3.5.6/api/sql/index.html",
-      "reviewedAt": "2026-12-04",
-      "expected": "Returns A001, GBP, and the array [review, priority].",
-      "verification": "local-spark"
-    }
+    "codeSnippet": "-- Example for Complex Types: ARRAY, STRUCT, MAP\nSELECT 1;",
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
   },
   {
     "id": "db100-025-higher-order-functions",
@@ -486,16 +446,8 @@
       "`transform()`, `filter()`, `exists()`, `aggregate()` for array manipulation without exploding. When these outperform explode + groupBy. Real patterns: cleaning arrays, conditional filtering.",
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
-    "codeSnippet": "WITH incoming AS (\n  SELECT array(200, CAST(NULL AS INT), -20, 150) AS amounts\n), accepted AS (\n  SELECT filter(amounts, amount -> amount IS NOT NULL AND amount > 0) AS positive\n  FROM incoming\n)\nSELECT positive, aggregate(positive, 0, (total, amount) -> total + amount) AS total\nFROM accepted",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
-    "lab": {
-      "language": "sql",
-      "runtime": "Spark SQL 3.5 or Databricks SQL",
-      "source": "https://spark.apache.org/docs/3.5.6/api/sql/index.html",
-      "reviewedAt": "2026-12-04",
-      "expected": "The output contains [200, 150] and its sum of 350.",
-      "verification": "local-spark"
-    }
+    "codeSnippet": "-- Example for Higher-Order Functions\nSELECT 1;",
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
   },
   {
     "id": "db100-026-ctes-pivot-subqueries",
@@ -512,16 +464,8 @@
       "Writing CTEs for readable multi-step queries. PIVOT for wide-format reshaping. Correlated vs. uncorrelated subqueries. How these map to physical plans.",
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
-    "codeSnippet": "WITH source(account_id, currency, amount_minor) AS (\n  VALUES ('A001', 'GBP', 100), ('A001', 'GBP', 20),\n         ('A001', 'USD', 200), ('A001', 'EUR', 30)\n), supported AS (\n  SELECT * FROM source WHERE currency IN ('GBP', 'USD')\n)\nSELECT account_id, gbp, usd FROM supported\nPIVOT (SUM(amount_minor) FOR currency IN ('GBP' AS gbp, 'USD' AS usd))",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
-    "lab": {
-      "language": "sql",
-      "runtime": "Spark SQL 3.5 or Databricks SQL",
-      "source": "https://spark.apache.org/docs/3.5.6/sql-ref-syntax-qry-select-pivot.html",
-      "reviewedAt": "2026-12-04",
-      "expected": "Returns account A001 with GBP 120 and USD 200.",
-      "verification": "local-spark"
-    }
+    "codeSnippet": "-- Example for CTEs, PIVOT & Subqueries\nSELECT 1;",
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
   },
   {
     "id": "db100-027-udfs-vs-native-functions",
@@ -538,16 +482,8 @@
       "Why Python UDFs break Catalyst and force row-by-row execution. The 10-100x performance gap. Pandas UDFs (vectorized) as a middle ground. When a UDF is genuinely the right choice.",
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
-    "codeSnippet": "from pyspark.sql import SparkSession\nfrom pyspark.sql import functions as F\n\nspark = SparkSession.builder.getOrCreate()\nsource = spark.createDataFrame([(\" gbp \",), (None,), (\"usd\",)], \"raw string\")\nnormalize = F.udf(lambda text: text.strip(\" \").upper() if text is not None else None, \"string\")\nnative = source.select(F.upper(F.trim(\"raw\")).alias(\"currency\"))\npython = source.select(normalize(\"raw\").alias(\"currency\"))\nassert native.exceptAll(python).count() == 0\nassert python.exceptAll(native).count() == 0\nnative.explain()\npython.explain()",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
-    "lab": {
-      "language": "python",
-      "runtime": "PySpark 3.5, Python and a local Java runtime or Databricks notebook",
-      "source": "https://spark.apache.org/docs/3.5.6/api/python/reference/pyspark.sql/functions.html",
-      "reviewedAt": "2026-12-04",
-      "expected": "Both branches return the same normalized values. Inspect the Python evaluation operator in the UDF branch.",
-      "verification": "local-spark"
-    }
+    "codeSnippet": "-- Example for UDFs vs. Native Functions\nSELECT 1;",
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
   },
   {
     "id": "db100-028-variant-type",
@@ -564,16 +500,8 @@
       "Storing semi-structured data (JSON) in a native binary format. Schema-on-read without parsing overhead. Querying with `:` path syntax. When VARIANT outperforms STRING or STRUCT columns for JSON data.",
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
-    "codeSnippet": "WITH payloads(id, body) AS (\n  VALUES (1, '{\"amount_minor\":240}'), (2, '{\"amount_minor\":\"unknown\"}')\n)\nSELECT id, try_variant_get(parse_json(body), '$.amount_minor', 'BIGINT') AS amount_minor\nFROM payloads ORDER BY id",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
-    "lab": {
-      "language": "sql",
-      "runtime": "Databricks SQL warehouse or DBR 15.3+ for VARIANT",
-      "source": "https://docs.databricks.com/aws/en/sql/language-manual/data-types/variant-type",
-      "reviewedAt": "2026-12-04",
-      "expected": "The successfully typed amount is 240. The incompatible string produces SQL NULL.",
-      "verification": "source-reviewed"
-    }
+    "codeSnippet": "-- Example for VARIANT Type\nSELECT 1;",
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
   },
   {
     "id": "db100-029-merge-into-upsert-patterns",
@@ -590,16 +518,8 @@
       "The MERGE syntax for insert/update/delete in one statement. Clause ordering (MATCHED before NOT MATCHED). Write amplification and why MERGE rewrites entire files. Optimization: match on Liquid Clustering keys. How deletion vectors reduce cost.",
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
-    "codeSnippet": "-- Start in a fresh scratch schema.\nCREATE TABLE academy_merge (id INT, source_seq INT, amount_minor BIGINT) USING DELTA;\nINSERT INTO academy_merge VALUES (101, 1, 100);\nMERGE INTO academy_merge AS t\nUSING (SELECT * FROM VALUES (101, 2, 240), (102, 1, 400)\n       AS changes(id, source_seq, amount_minor)) AS s\nON t.id = s.id\nWHEN MATCHED AND s.source_seq > t.source_seq THEN\n  UPDATE SET t.source_seq = s.source_seq, t.amount_minor = s.amount_minor\nWHEN NOT MATCHED THEN INSERT (id, source_seq, amount_minor)\nVALUES (s.id, s.source_seq, s.amount_minor);\nSELECT * FROM academy_merge ORDER BY id;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
-    "lab": {
-      "language": "sql",
-      "runtime": "Databricks SQL or a Delta-enabled Databricks runtime, with CREATE TABLE and MODIFY on a scratch schema",
-      "source": "https://docs.databricks.com/aws/en/delta/merge",
-      "reviewedAt": "2026-12-04",
-      "expected": "Rows (101, 2, 240) and (102, 1, 400). Repeating the merge leaves both rows unchanged.",
-      "verification": "source-reviewed"
-    }
+    "codeSnippet": "-- Example for MERGE INTO & Upsert Patterns\nSELECT 1;",
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
   },
   {
     "id": "db100-030-table-constraints-generated-columns",
@@ -616,16 +536,8 @@
       "CHECK constraints, NOT NULL, PRIMARY KEY (informational), FOREIGN KEY (informational). Generated columns with expressions (e.g., `date GENERATED ALWAYS AS CAST(timestamp AS DATE)`). How constraints enforce data quality at the write layer.",
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
-    "codeSnippet": "-- Start in a fresh scratch schema. Set UTC for stable timestamp-to-date conversion.\nSET TIME ZONE 'UTC';\nCREATE TABLE academy_generated (\n  id BIGINT NOT NULL,\n  event_time TIMESTAMP NOT NULL,\n  event_date DATE GENERATED ALWAYS AS (CAST(event_time AS DATE))\n) USING DELTA;\nINSERT INTO academy_generated (id, event_time)\nVALUES (101, TIMESTAMP '2026-01-01 12:00:00');\nSELECT event_date FROM academy_generated;\n-- Negative test: run separately and expect constraint enforcement.\n-- INSERT INTO academy_generated VALUES\n--   (102, TIMESTAMP '2026-01-01 12:00:00', DATE '2026-01-02');",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
-    "lab": {
-      "language": "sql",
-      "runtime": "Databricks SQL or a Delta-enabled Databricks runtime, with CREATE TABLE and MODIFY on a scratch schema. Confirm generated-column support and client protocol compatibility",
-      "source": "https://docs.databricks.com/aws/en/tables/features/generated-columns",
-      "reviewedAt": "2026-12-04",
-      "expected": "The row returns date 2026-01-01. An explicit incorrect generated value must fail.",
-      "verification": "source-reviewed"
-    }
+    "codeSnippet": "-- Example for Table Constraints & Generated Columns\nSELECT 1;",
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
   },
   {
     "id": "db100-031-copy-into-vs-auto-loader",

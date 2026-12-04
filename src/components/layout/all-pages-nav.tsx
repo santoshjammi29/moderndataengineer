@@ -1,6 +1,5 @@
 "use client";
 
-import { academyAreas } from "@/academy/navigation";
 import { CONTENT_COUNTS, formatContentCount } from "@/data/content-counts";
 
 import React, { useState, useEffect, useRef, Suspense } from "react";
@@ -49,15 +48,6 @@ const NAV_SECTIONS: NavSection[] = [
     label: "Home",
     href: "/",
     icon: Home,
-  },
-  {
-    id: "academy",
-    label: "Academy",
-    href: "/learn",
-    icon: BookOpen,
-    subpages: academyAreas.map(({ slug, title, summary }) => ({
-      label: title, href: `/${slug}`, description: summary,
-    })),
   },
   {
     id: "search-topics",

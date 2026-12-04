@@ -173,7 +173,7 @@ describe("Cloud × Table Matrix First & Consolidated Clubbed Pages Verification"
 
       // Groups
       expect(screen.getByText("Start")).toBeDefined();
-      expect(screen.getByRole("link", { name: /^Learn$/ })).toBeDefined();
+      expect(screen.getByText("Learn")).toBeDefined();
       expect(screen.getByText("Practise")).toBeDefined();
       expect(screen.getByText("Build and operate")).toBeDefined();
       expect(screen.getByText("Assess and explore careers")).toBeDefined();

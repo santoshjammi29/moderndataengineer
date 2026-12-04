@@ -14,8 +14,6 @@ Use the [learning portal](https://moderndataengineer.uk) to practice data engine
 
 ## ⚡ 1. Quick Start & Developer Guide
 
-For the curriculum graph, synthetic banking project and migration status, use the [academy implementation guide](docs/learning-platform/README.md).
-
 ### Prerequisites
 - **Node.js**: `v22.x` or higher (Managed via `.nvmrc` or `nvm use`)
 - **Python**: `3.10+` (Required for content sharding and vector PDF compilation)

@@ -310,15 +310,14 @@ describe("Consolidated Stages, Code Practice, and Clubbed Redirects Verification
   });
 
   describe("4. Redirects & Clubbed Pages Integrity (/plan, /goal, /learn, /boost, /browser)", () => {
-    it("configures existing redirects and preserves legacy Learn query links", async () => {
+    it("configures next.config.ts permanent redirects for all clubbed routes", async () => {
       const redirectsFn = typeof nextConfig.redirects === "function" ? nextConfig.redirects : async () => [];
-      const redirects = (await redirectsFn());
+      const redirects = (await redirectsFn()) as Array<{ source: string; destination: string; permanent?: boolean }>;
 
       const redirectSources = redirects.map((r) => ({
         source: r.source,
         destination: r.destination,
         permanent: r.permanent,
-        has: r.has,
       }));
 
       // Check /plan -> /guided-learning?tab=curricula
@@ -337,8 +336,7 @@ describe("Consolidated Stages, Code Practice, and Clubbed Redirects Verification
       const learnRedirect = redirectSources.find((r) => r.source === "/learn");
       expect(learnRedirect).toBeDefined();
       expect(learnRedirect?.destination).toBe("/guided-learning");
-      expect(learnRedirect?.permanent).toBe(false);
-      expect(learnRedirect?.has).toEqual([{ type: "query", key: "topic" }]);
+      expect(learnRedirect?.permanent).toBe(true);
 
       // Check /boost -> /qa-prep
       const boostRedirect = redirectSources.find((r) => r.source === "/boost");

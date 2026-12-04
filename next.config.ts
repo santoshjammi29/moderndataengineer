@@ -151,18 +151,11 @@ const nextConfig: NextConfig = {
         destination: "/.well-known/security.txt",
         permanent: true,
       },
-      ...["topic", "tab", "level"].map((key) => ({
+      {
         source: "/learn",
-        has: [{ type: "query" as const, key }],
         destination: "/guided-learning",
-        permanent: false,
-      })),
-      ...["db", "tab", "id", "card"].map((key) => ({
-        source: "/practice",
-        has: [{ type: "query" as const, key }],
-        destination: "/code-practice",
-        permanent: false,
-      })),
+        permanent: true,
+      },
       {
         source: "/plan",
         destination: "/guided-learning?tab=curricula",
@@ -216,6 +209,11 @@ const nextConfig: NextConfig = {
       {
         source: "/prep",
         destination: "/qa-prep",
+        permanent: true,
+      },
+      {
+        source: "/practice",
+        destination: "/code-practice",
         permanent: true,
       },
       {

@@ -209,15 +209,6 @@ export async function resolveKnowledgeItem(
   const trimmedId = catalogId.trim();
   if (!trimmedId) return null;
 
-  if (trimmedId.startsWith("module:") || trimmedId.startsWith("project:") || trimmedId.startsWith("incident:")) {
-    const { academySearchEntries } = await import("@/academy/search");
-    const entry = academySearchEntries.find(({ id }) => id === trimmedId);
-    return entry ? {
-      id: entry.id, catalogId: entry.id, category: "Academy", title: entry.title,
-      href: entry.href, badge: entry.badge, summary: entry.summary, details: {},
-    } : null;
-  }
-
   // 1. GUIDED TRACK (topic-*)
   if (trimmedId.startsWith("topic-")) {
     const key = trimmedId.replace(/^topic-/, "");

@@ -1,6 +1,5 @@
 export type SearchCategory =
   | "All"
-  | "Academy"
   | "Guided Track"
   | "Concepts"
   | "Q&A Prep"

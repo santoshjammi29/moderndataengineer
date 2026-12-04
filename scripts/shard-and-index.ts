@@ -1,4 +1,3 @@
-import { academySearchEntries } from '../src/academy/search';
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
@@ -311,10 +310,6 @@ function run() {
     });
   };
 
-  academySearchEntries.forEach((entry) => addDoc({
-    ...entry, type: 'academy', category: 'Academy', iconType: 'sparkles',
-  }));
-
   GUIDED_TOPICS.forEach((topic) => addDoc({
     id: `topic-${topic.key}`, type: 'topic', title: topic.label,
     category: 'Guided Track', page: 'Guided Learning', href: `/guided-learning?topic=${topic.key}`,
@@ -430,7 +425,7 @@ function run() {
     { id: 'sim-shuffle', title: 'Simulator: Spark Shuffle & Partition Estimator', href: '/modern-stack#simulators', description: 'Interactive partition and memory calculation for large Apache Spark shuffle stages.', tags: ['spark', 'shuffle', 'partition', 'memory', 'estimator', 'calculator'] },
     { id: 'sim-delta', title: 'Simulator: Iceberg vs Delta Decision Tree', href: '/modern-stack#simulators', description: 'Decision engine for choosing between Apache Iceberg and Delta Lake table formats.', tags: ['iceberg', 'delta', 'decision', 'tree', 'lakehouse', 'table format', 'simulator'] },
     { id: 'sim-cost', title: 'Simulator: Serverless Cloud Cost Calculator', href: '/modern-stack#simulators', description: 'Cloud compute and storage cost estimation across Azure, AWS, and GCP data workloads.', tags: ['cost', 'calculator', 'serverless', 'cloud', 'finops', 'simulator'] },
-    { id: 'sim-spark-engine', title: 'Spark Engine & Execution Simulator', href: '/spark-engine', description: 'Visual runtime simulator for Catalyst optimizer, Tungsten off-heap memory, and AQE execution.', tags: ['spark', 'engine', 'simulator', 'catalyst', 'tungsten', 'aqe', 'photon', 'driver oom'], aliases: ['spark memory simulator', 'spark oom simulator'] },
+    { id: 'sim-spark-engine', title: 'Spark Engine & Execution Simulator', href: '/spark-engine', description: 'Visual runtime simulator for Catalyst optimizer, Tungsten off-heap memory, and AQE execution.', tags: ['spark', 'engine', 'simulator', 'catalyst', 'tungsten', 'aqe', 'photon'] },
   ];
   simulators.forEach((item) => addDoc({
     ...item, type: 'simulator', category: 'Simulators', page: item.id === 'sim-spark-engine' ? 'Spark Engine' : 'Modern Stack',
@@ -536,7 +531,6 @@ function run() {
       snippet,
       keywords,
       d.type === 'topic' ? 1.3 : d.type === 'concept' ? 1.8 : d.type === 'scenario' ? 1.5 : 1.4,
-      ...(d.aliases?.length ? [d.aliases] : []),
     ];
   });
 

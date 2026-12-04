@@ -1,7 +1,5 @@
 # 🏛️ Modern Data Engineering Lakehouse Ecosystem Taxonomy
 
-[Academy curriculum and content ownership](docs/learning-platform/README.md) is maintained with the academy implementation and validation ledger.
-
 > **Canonical Controlled Vocabulary & Standards (14-Repository Lakehouse Ecosystem)**  
 > **Hub**: [moderndataengineer.uk](https://moderndataengineer.uk) | **Baseline**: 2025/2026 Lakehouse Architecture
 

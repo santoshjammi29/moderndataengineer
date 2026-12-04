@@ -33,8 +33,8 @@ describe("Repository-Only PDF Invariants", () => {
     expect(fs.existsSync(path.join(ROOT, "src", "components", "cheatsheet", "pdf-downloads-hub.tsx"))).toBe(false);
   });
 
-  it("does not expose .pdf links or PDF Hub copy in the sitemap, discovery file, or navigation", () => {
-    for (const rel of ["public/llms.txt", "src/app/sitemap.xml/route.ts", "src/lib/site-sitemap.ts", "src/data/navigation-data.ts"]) {
+  it("does not expose .pdf links or PDF Hub copy in llms.txt, sitemap.ts, or navigation-data.ts", () => {
+    for (const rel of ["public/llms.txt", "src/app/sitemap.ts", "src/data/navigation-data.ts"]) {
       const content = fs.readFileSync(path.join(ROOT, rel), "utf-8");
       expect(content).not.toMatch(/\/api\/download\/pdf/i);
       expect(content).not.toMatch(/\.pdf\b/i);

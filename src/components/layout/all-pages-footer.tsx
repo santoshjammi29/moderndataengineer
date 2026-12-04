@@ -100,7 +100,7 @@ function AllPagesFooterInner() {
                       <div className="flex items-center justify-between group">
                         <Link
                           href={page.href}
-                          className="font-medium text-[var(--foreground)] hover:text-blue-500 transition-colors flex min-h-6 items-center gap-1.5"
+                          className="font-medium text-[var(--foreground)] hover:text-blue-500 transition-colors flex items-center gap-1.5"
                         >
                           <span className="break-words">{page.label}</span>
                         </Link>
@@ -118,7 +118,7 @@ function AllPagesFooterInner() {
                             <li key={sub.href} className="flex items-center justify-between text-[11px] group">
                               <Link
                                 href={sub.href}
-                                className="text-[var(--muted-foreground)] group-hover:text-[var(--foreground)] transition-colors min-h-6 inline-flex items-center break-words"
+                                className="text-[var(--muted-foreground)] group-hover:text-[var(--foreground)] transition-colors break-words"
                               >
                                 {sub.label}
                               </Link>
