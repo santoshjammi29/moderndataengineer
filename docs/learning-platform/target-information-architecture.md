@@ -3,7 +3,7 @@
 | Area | Purpose in the candidate |
 | --- | --- |
 | Learn | Entry assessment, seven competency levels, ordered roadmap, knowledge map, plan, domain pages and stable lessons |
-| Build | One synthetic banking platform and the version sequence. V00–V02 are runnable. V03–V18 are explicit roadmap entries. |
+| Build | One synthetic banking platform and the version sequence. V00–V18 include runnable local exercises. Runtime and managed-platform boundaries are documented per milestone. |
 | Practice | Language entry points, a banking challenge and the existing programming and translation tools |
 | Explore | Contextual entry points for Spark internals, Catalyst, stage execution, memory and whiteboards |
 | Operate | One reproducible incident, operational runbooks, DataOps, deployment examples and cost playbooks |

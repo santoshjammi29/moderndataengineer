@@ -75,6 +75,18 @@ Generated from the route registry for this candidate. Resource links point to th
 | `/learn/spark/shuffle-memory-diagnostics` | Diagnose Spark shuffle and memory pressure | — |
 | `/learn/databricks/governed-deployments` | Promote a governed deployment | — |
 | `/learn/distributed-systems/architecture-recovery` | Defend a recoverable platform design | — |
+| `/learn/foundations/read-a-sql-report` | Read your first SQL report | — |
+| `/learn/python/retry-and-checkpoint` | Retry a batch without duplicating its output | — |
+| `/learn/sql/window-equivalence` | Reconcile Spark SQL and DataFrame windows | — |
+| `/learn/delta-lake/delta-history` | Verify a transaction table correction | — |
+| `/learn/data-engineering/layer-reconciliation` | Reconcile each medallion layer | — |
+| `/learn/databricks/scheduled-recovery` | Design retries and backfills for a scheduled job | — |
+| `/learn/spark/measure-join-skew` | Measure hot-key skew before tuning Spark | — |
+| `/learn/databricks/least-privilege-data` | Prove least privilege for a data product | — |
+| `/learn/data-engineering/freshness-and-budget` | Turn freshness and quality into an operational SLO | — |
+| `/learn/distributed-systems/capacity-and-finops` | Model peak capacity and unit cost | — |
+| `/learn/distributed-systems/restore-and-cutover` | Rehearse restore and cutover | — |
+| `/learn/data-engineering/access-aware-retrieval` | Evaluate access-aware retrieval | — |
 | `/build/project/versions/v00` | V00 · Environment and fixtures | — |
 | `/build/project/versions/v01` | V01 · Python transaction processor | — |
 | `/build/project/versions/v02` | V02 · Relational banking database | — |
@@ -94,5 +106,3 @@ Generated from the route registry for this candidate. Resource links point to th
 | `/build/project/versions/v16` | V16 · Disaster recovery and modernization | — |
 | `/build/project/versions/v17` | V17 · Governed AI data products | — |
 | `/build/project/versions/v18` | V18 · Principal architect capstone | — |
-| `/` | Academy workspace | — |
-| `/catalogue` | Original study workspace | — |

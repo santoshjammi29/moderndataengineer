@@ -1,6 +1,6 @@
-# Academy candidate validation
+# Academy validation
 
-The feature branch adds an academy across eight areas, 90 generated academy pages, a replacement home and the original workspace at `/catalogue`. Guided modules cover seven competency levels through a validated prerequisite graph. V00–V02 are runnable. Planned V03–V18 pages describe their intended outcomes and link to any relevant study material. The existing interactive tools continue serving their original URLs.
+The academy spans eight areas and 102 generated pages, with guided modules across seven competency levels and runnable V00–V18 banking exercises. The original workspace remains at `/catalogue`. The existing interactive tools continue serving their original URLs.
 
 ## Content reconciliation
 
@@ -11,11 +11,11 @@ The feature branch adds an academy across eight areas, 90 generated academy page
 | Existing learning paths / guided tracks | 13 / 15 | 13 / 15 |
 | QA entries / scenarios | 7,140 / 3,307 | 7,140 / 3,307 |
 | Whiteboards / runbooks | 52 / 91 | 52 / 91 |
-| Academy modules / runnable project versions / reproducible incidents | 0 / 0 / 0 | 10 / 3 / 1 |
-| Search catalog entries | 12,218 | 12,248 |
+| Academy modules / runnable project versions / reproducible incidents | 0 / 0 / 0 | 22 / 19 / 1 |
+| Search catalog entries | 12,218 | 12,260 |
 | Exact commented SELECT 1 study-card placeholders | 78 | 68 |
 
-The 30 search entries consist of 10 modules, 19 project version records including planned milestones, and one incident. Four Databricks cards received source-only review and seven ran on local Spark. Of the revised cards, ten replaced exact placeholders and one corrected the existing ACID snippet.
+The 42 academy search entries cover 22 modules, 19 runnable project milestones and one incident. Four Databricks cards received source-only review and seven ran on local Spark. Of the revised cards, ten replaced exact placeholders and one corrected the existing ACID snippet.
 
 ## Tests and build
 
@@ -23,13 +23,13 @@ The 30 search entries consist of 10 modules, 19 project version records includin
 | --- | --- |
 | Content validation | 11,368 existing records passed, plus academy prerequisite and reference validation. The separate Databricks check found 11 reviewed cards and 70 cards without substantive examples. |
 | TypeScript and ESLint | TypeScript passed. ESLint passed with zero errors and 361 warnings, matching the baseline count. |
-| Vitest | 533 tests passed across 65 files. |
-| Playwright Chrome | 11 tests passed. Coverage included 90 academy routes, academy and legacy navigation, sampled query and fragment behavior, progress recovery after reload, keyboard selection, search detail and the synthetic project download. |
-| Banking project | Four Python tests passed. The fixture, quarantine, reconciliation, replay and on-failure SQLite rollback were exercised. |
+| Vitest | 534 tests passed across 65 files. |
+| Playwright Chrome | 12 tests passed. Coverage included 102 academy routes, academy and legacy navigation, sampled query and fragment behavior, progress recovery after reload, keyboard selection, search detail and the synthetic project download. |
+| Banking project | Nine Python tests passed, and five Spark or Delta labs ran independently. See the [banking exercise evidence](banking-labs.md). |
 | Spark cards | Cards 21–27 passed on Spark 3.5.10 with Java 17 and matching Python 3.11 driver and worker interpreters. |
-| Production build | The Next.js and OpenNext Cloudflare build and the PDF exposure gate passed. Eleven Git-only PDFs remain outside web-reachable assets. The built code has not been run on the production Worker. |
+| Production build | The Next.js and OpenNext Cloudflare build and the PDF exposure gate passed. Eleven Git-only PDFs remain outside web-reachable assets. Use the Cloudflare deployment and endpoint checks to verify rollout separately. |
 
-## Search and performance
+## Initial search and performance sample
 
 The local production server returned the canonical Spark memory lesson first for “Spark OOM.” Duplicate result titles were removed within the displayed result set. Before the ranking adjustment, the first ten results included a repeated title three times and omitted the academy diagnosis. The new category can be filtered and result detail resolves to the canonical lesson page.
 
