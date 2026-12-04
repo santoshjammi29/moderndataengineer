@@ -6,12 +6,11 @@ import math
 import shutil
 import sqlite3
 import tempfile
-from collections import Counter
 from contextlib import closing
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, build_opener
+from urllib.request import HTTPRedirectHandler, ProxyHandler, build_opener
 
 from banking import FIELDS, generate, load_database, report, validate
 
@@ -32,7 +31,7 @@ def read_api(url):
     target = urlsplit(url)
     require(target.scheme == "http" and target.hostname == "127.0.0.1",
             "use an HTTP fixture served from 127.0.0.1")
-    opener = build_opener(NoRedirect)
+    opener = build_opener(ProxyHandler({}), NoRedirect)
     for attempt in range(3):
         try:
             with opener.open(url, timeout=5) as response:
@@ -215,7 +214,10 @@ def medallion(root, events, rejected):
     bronze = root / "bronze.csv"
     shutil.copyfile(root / "transactions.csv", bronze)
     silver = root / "silver.jsonl"
-    silver.write_text("".join(json.dumps(dict(zip(FIELDS, event))) + "\n" for event in events), encoding="utf-8")
+    with silver.open("w", encoding="utf-8") as target:
+        for event in events:
+            record = {field: event[index] for index, field in enumerate(FIELDS)}
+            target.write(json.dumps(record) + "\n")
     gold = report(events, rejected)
     (root / "gold.json").write_text(json.dumps(gold, sort_keys=True), encoding="utf-8")
     persisted_events = [tuple(json.loads(line)[field] for field in FIELDS)

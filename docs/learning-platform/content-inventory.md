@@ -36,4 +36,4 @@ Recounted from repository JSON at baseline. Counts for generated artifacts and Q
 | `src/data/json/search_catalog.json` | 12218 | Search documents |
 | `src/data/whiteboards-learning-catalog.json` | 7 | Records |
 
-[Existing ID inventory](baseline-content-ids.tsv) records dataset namespaces alongside IDs. [Asset inventory](baseline-assets.txt) records tracked public and repository assets. Guided learning has 15 track entries. The existing count generator includes 52 whiteboards and validates 7,140 deduplicated QA entries. All requested headline counts matched the baseline.
+[Existing ID inventory](baseline-content-ids.txt) records dataset namespaces alongside IDs. [Asset inventory](baseline-assets.txt) records tracked public and repository assets. Guided learning has 15 track entries. The existing count generator includes 52 whiteboards and validates 7,140 deduplicated QA entries. All requested headline counts matched the baseline.

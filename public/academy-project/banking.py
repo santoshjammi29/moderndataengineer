@@ -14,7 +14,8 @@ from pathlib import Path
 FIELDS = ("transaction_id", "account_id", "occurred_at", "currency", "amount_minor")
 CURRENCIES = ("GBP", "USD")
 MAX_AMOUNT = 1_000_000_000
-START = datetime(2025, 1, 1, tzinfo=timezone.utc)
+UTC = timezone(timedelta(0))
+START = datetime(2025, 1, 1, tzinfo=UTC)
 
 
 def generate(path, rows, seed, skew, defects):
@@ -59,7 +60,7 @@ def parse(row):
     except ValueError as error:
         raise ValueError("invalid_amount") from error
     return (row["transaction_id"], row["account_id"],
-            occurred.astimezone(timezone.utc).isoformat(), row["currency"], int(amount))
+            occurred.astimezone(UTC).isoformat(), row["currency"], int(amount))
 
 
 def validate(path):
