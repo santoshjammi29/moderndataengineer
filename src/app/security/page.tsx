@@ -60,7 +60,6 @@ export default function SecurityPage() {
               <h3 className="font-semibold text-[var(--foreground)]">In Scope</h3>
             </div>
             <ul className="text-sm text-[var(--foreground)]/85 space-y-2 list-disc list-inside">
-              <li>https://lakehousearchitect.com</li>
               <li>https://moderndataengineer.uk</li>
               <li>Authentication & authorization flaws</li>
               <li>Serverless API endpoint security vulnerabilities</li>

@@ -5,8 +5,6 @@ import path from 'path';
 const ALLOWED_ORIGINS = new Set([
   'https://moderndataengineer.uk',
   'https://www.moderndataengineer.uk',
-  'https://lakehousearchitect.com',
-  'https://www.lakehousearchitect.com',
 ]);
 
 function setCorsHeaders(headers: Headers, request: Request | NextRequest) {

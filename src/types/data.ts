@@ -1,6 +1,6 @@
 /**
  * Comprehensive TypeScript Type Definitions
- * Source: Lakehouse Architect (lakehousearchitect.com)
+ * Source: Lakehouse Architect (legacy brand, now moderndataengineer.uk)
  */
 
 // ==========================================

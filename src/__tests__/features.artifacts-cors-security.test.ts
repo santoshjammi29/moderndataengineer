@@ -22,11 +22,11 @@ describe("Artifacts API CORS Restrictions (BUG-17)", () => {
     expect(allowOrigin).not.toBe("*");
   });
 
-  it("reflects allowed origins for lakehousearchitect.com", async () => {
+  it("reflects allowed origins for moderndataengineer.uk", async () => {
     const request = new NextRequest(
       new Request("http://localhost:3000/api/artifacts/manifest.json", {
         headers: {
-          origin: "https://lakehousearchitect.com",
+          origin: "https://moderndataengineer.uk",
         },
       })
     );
@@ -37,9 +37,21 @@ describe("Artifacts API CORS Restrictions (BUG-17)", () => {
 
     const allowOrigin = response.headers.get("Access-Control-Allow-Origin");
     if (response.status === 200) {
-      expect(allowOrigin).toBe("https://lakehousearchitect.com");
+      expect(allowOrigin).toBe("https://moderndataengineer.uk");
       expect(response.headers.get("Vary")).toBe("Origin");
     }
+  });
+
+  it("does not allow the retired lakehousearchitect.com origins", async () => {
+    const request = new NextRequest(
+      new Request("http://localhost:3000/api/artifacts/manifest.json", {
+        headers: { origin: "https://lakehousearchitect.com" },
+      })
+    );
+    const response = await GET(request, {
+      params: Promise.resolve({ path: ["manifest.json"] }),
+    });
+    expect(response.headers.get("Access-Control-Allow-Origin")).toBeNull();
   });
 
   it("handles OPTIONS preflight for allowed origins", async () => {
@@ -47,14 +59,14 @@ describe("Artifacts API CORS Restrictions (BUG-17)", () => {
       new Request("http://localhost:3000/api/artifacts/manifest.json", {
         method: "OPTIONS",
         headers: {
-          origin: "https://lakehousearchitect.com",
+          origin: "https://moderndataengineer.uk",
         },
       })
     );
 
     const response = await OPTIONS(request);
     expect(response.status).toBe(204);
-    expect(response.headers.get("Access-Control-Allow-Origin")).toBe("https://lakehousearchitect.com");
+    expect(response.headers.get("Access-Control-Allow-Origin")).toBe("https://moderndataengineer.uk");
     expect(response.headers.get("Access-Control-Allow-Methods")).toContain("GET");
   });
 
