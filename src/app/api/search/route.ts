@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
   const query = (searchParams.get("q") || "").trim().slice(0, 160);
   const limitParam = searchParams.get("limit");
   const limit = limitParam ? Math.min(Math.max(parseInt(limitParam, 10) || 30, 1), 100) : 35;
-  const categoryFilter = searchParams.get("category") || undefined;
+  const categoryFilter = searchParams.get("category")?.trim().slice(0, 64) || undefined;
 
   if (!query) {
     return NextResponse.json(emptyResponse(), {

@@ -95,7 +95,7 @@ async function addApplicationHeaders(request: NextRequest): Promise<NextResponse
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "img-src 'self' data: blob: https://moderndataengineer.uk https://www.moderndataengineer.uk https://img.clerk.com https://challenges.cloudflare.com",
     "font-src 'self' data: https://fonts.gstatic.com",
-    "connect-src 'self' https://challenges.cloudflare.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://clerk.moderndataengineer.uk https://*.clerk.accounts.dev https://*.clerk.com https://*.upstash.io https://*.upstash.com https://*.supabase.co",
+    "connect-src 'self' https://challenges.cloudflare.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://clerk.moderndataengineer.uk https://*.clerk.accounts.dev https://*.clerk.com",
     "frame-src 'self' https://challenges.cloudflare.com https://*.clerk.accounts.dev",
     "frame-ancestors 'none'",
     "object-src 'none'",
@@ -110,16 +110,8 @@ async function addApplicationHeaders(request: NextRequest): Promise<NextResponse
   response.headers.set("x-geo-region", region);
   response.headers.set("x-edge-node", edgeNode);
 
-  if (pathname.startsWith("/api/concepts") || pathname.startsWith("/api/questions")) {
-    response.headers.set(
-      "Cache-Control",
-      "public, s-maxage=3600, stale-while-revalidate=86400, max-age=60",
-    );
-    response.headers.set("CDN-Cache-Control", "public, s-maxage=86400");
-    response.headers.set("Cloudflare-CDN-Cache-Control", "public, s-maxage=86400");
-  }
-
-  // Other security headers (HSTS, X-Frame-Options, COOP, CORP, ...) are set once in next.config.ts.
+  // Route-specific Cache-Control is set in individual route handlers / next.config.ts,
+  // and security headers (HSTS, X-Frame-Options, COOP, CORP, ...) are set once in next.config.ts.
   response.headers.set("Content-Security-Policy", cspPolicy);
 
   return response;

@@ -48,7 +48,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ items: {} });
     }
 
-    const clampedIds = ids.slice(0, 50).filter((id) => typeof id === "string" && id.length > 0);
+    const clampedIds = ids
+      .slice(0, 50)
+      .filter((id) => typeof id === "string" && id.length > 0 && id.length <= 120);
     const items = await resolveKnowledgeItemsBatch(clampedIds);
 
     return NextResponse.json(

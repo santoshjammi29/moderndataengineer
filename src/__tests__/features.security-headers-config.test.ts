@@ -15,6 +15,10 @@ describe("security header single-source invariants", () => {
     expect(keys).toContain("Cross-Origin-Opener-Policy");
     expect(keys).toContain("Cross-Origin-Resource-Policy");
     expect(keys).toContain("Strict-Transport-Security");
+    const apiFallback = rules.find((r) => r.source.startsWith("/api/((?!"));
+    expect(apiFallback?.source).toContain("concepts");
+    expect(apiFallback?.source).toContain("questions");
+    expect(apiFallback?.source).toContain("artifacts");
     const src = readFileSync(join(process.cwd(), "next.config.ts"), "utf8");
     expect(src).not.toMatch(/lakehousearchitect/);
   });
@@ -22,8 +26,9 @@ describe("security header single-source invariants", () => {
   it("proxy.ts no longer duplicates headers, drops X-XSS-Protection and unsafe-eval in prod", () => {
     const src = readFileSync(join(process.cwd(), "src/proxy.ts"), "utf8");
     expect(src).not.toMatch(/X-XSS-Protection/);
-    expect(src).not.toMatch(/headers\.set\("(X-Frame-Options|Strict-Transport-Security|Referrer-Policy)"/);
+    expect(src).not.toMatch(/headers\.set\("(X-Frame-Options|Strict-Transport-Security|Referrer-Policy|Cache-Control)"/);
     expect(src).not.toMatch(/lakehousearchitect/);
+    expect(src).not.toMatch(/supabase\.co|upstash\.(io|com)/);
     expect(src).toMatch(/isDev \? " 'unsafe-eval'" : ""/);
   });
 });
