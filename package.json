@@ -31,6 +31,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "prepare": "bash scripts/install-hooks.sh || true",
+    "hooks:install": "bash scripts/install-hooks.sh",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",

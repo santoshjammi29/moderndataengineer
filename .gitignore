@@ -51,3 +51,9 @@ public/_artifacts
 
 # AI assistant configs
 CLAUDE.md
+
+# local migration/export bundles and python bytecode (never commit)
+chatgpt-migration-bundle/
+chatgpt-migration-bundle.zip
+__pycache__/
+*.pyc
