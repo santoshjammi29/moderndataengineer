@@ -1,6 +1,6 @@
 # Contribute to Modern Data Engineer
 
-[Local quickstart](README.md) · [Engineering guide](docs/engineering/development_guide.md) · [Design conventions](AGENTS.md)
+[Local quickstart](README.md) · [Engineering guide](docs/engineering/development_guide.md)
 
 | Change | Start here | Check |
 | --- | --- | --- |
