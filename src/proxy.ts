@@ -31,7 +31,11 @@ function getRatelimit(): Ratelimit | null {
   return ratelimitInstance;
 }
 
-async function addApplicationHeaders(request: NextRequest): Promise<NextResponse> {
+export function resetProxyLimiterForTests() {
+  ratelimitInstance = null;
+}
+
+export async function addApplicationHeaders(request: NextRequest): Promise<NextResponse> {
   const { pathname } = request.nextUrl;
 
   // 1. Edge API Rate Limiting (100 req/min per IP)
@@ -93,9 +97,9 @@ async function addApplicationHeaders(request: NextRequest): Promise<NextResponse
     "default-src 'self'",
     `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://challenges.cloudflare.com https://static.cloudflareinsights.com https://clerk.moderndataengineer.uk https://*.clerk.accounts.dev https://*.clerk.com`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "img-src 'self' data: blob: https://moderndataengineer.uk https://www.moderndataengineer.uk https://img.clerk.com https://challenges.cloudflare.com",
+    "img-src 'self' data: blob: https://moderndataengineer.uk https://www.moderndataengineer.uk https://assets.moderndataengineer.uk https://img.clerk.com https://challenges.cloudflare.com",
     "font-src 'self' data: https://fonts.gstatic.com",
-    "connect-src 'self' https://challenges.cloudflare.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://clerk.moderndataengineer.uk https://*.clerk.accounts.dev https://*.clerk.com",
+    "connect-src 'self' https://assets.moderndataengineer.uk https://challenges.cloudflare.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://clerk.moderndataengineer.uk https://*.clerk.accounts.dev https://*.clerk.com",
     "frame-src 'self' https://challenges.cloudflare.com https://*.clerk.accounts.dev",
     "frame-ancestors 'none'",
     "object-src 'none'",

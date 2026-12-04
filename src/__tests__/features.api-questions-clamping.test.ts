@@ -37,4 +37,21 @@ describe("/api/questions Parameter Clamping & DoS Mitigation (NEW-BUG-03)", () =
     const body = await response.json();
     expect(body.page).toBe(1);
   });
+
+  it("filters by canonical Difficulty values (EASY, MEDIUM, HARD, ARCHITECT) and legacy aliases", async () => {
+    const allRes = await GET(new Request("http://localhost:3000/api/questions?limit=5"));
+    const allBody = await allRes.json();
+
+    const hardRes = await GET(new Request("http://localhost:3000/api/questions?difficulty=HARD&limit=20"));
+    const hardBody = await hardRes.json();
+    expect(hardRes.status).toBe(200);
+    expect(hardBody.total).toBeGreaterThan(0);
+    expect(hardBody.total).toBeLessThan(allBody.total);
+    expect(hardBody.data.every((item: any) => item.difficulty === "HARD")).toBe(true);
+
+    // Legacy alias ADVANCED -> HARD
+    const advRes = await GET(new Request("http://localhost:3000/api/questions?difficulty=ADVANCED&limit=10"));
+    const advBody = await advRes.json();
+    expect(advBody.total).toBe(hardBody.total);
+  });
 });

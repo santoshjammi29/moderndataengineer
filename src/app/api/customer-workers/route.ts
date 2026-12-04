@@ -19,7 +19,6 @@ const MAX_LIST_PAGES = 100;
 const JSON_HEADERS = {
   "Cache-Control": "private, no-store, max-age=0",
   "Content-Type": "application/json",
-  "X-Content-Type-Options": "nosniff",
 };
 
 type CloudflareConfig = {

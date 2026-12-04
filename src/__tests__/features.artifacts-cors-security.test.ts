@@ -99,5 +99,35 @@ describe("Artifacts API CORS Restrictions (BUG-17)", () => {
       params: Promise.resolve({ path: ["..", "etc", "passwd"] }),
     });
     expect(res3.status).toBe(400);
+
+    // 4. Malformed URI encoding returns 400 (not 500 URIError)
+    const malformedReq = new NextRequest(
+      new Request("http://localhost:3000/api/artifacts/manifest.json")
+    );
+    const res4 = await GET(malformedReq, {
+      params: Promise.resolve({ path: ["%E0%A4%A"] }),
+    });
+    expect(res4.status).toBe(400);
+  });
+
+  it("/api/bookmarks/resolve rejects oversized IDs and payloads", async () => {
+    const { POST } = await import("@/app/api/bookmarks/resolve/route");
+    const badIdRes = await POST(
+      new Request("http://localhost:3000/api/bookmarks/resolve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids: ["a".repeat(500)] }),
+      })
+    );
+    expect(badIdRes.status).toBe(400);
+
+    const bigBodyRes = await POST(
+      new Request("http://localhost:3000/api/bookmarks/resolve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids: ["x"], pad: "y".repeat(20_000) }),
+      })
+    );
+    expect(bigBodyRes.status).toBe(413);
   });
 });

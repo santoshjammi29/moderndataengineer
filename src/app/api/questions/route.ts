@@ -6,7 +6,20 @@ const MAX_LIMIT = 100;
 const DEFAULT_LIMIT = 25;
 const MAX_QUERY_LENGTH = 160;
 
-const VALID_DIFFICULTIES = new Set(["ALL", "BEGINNER", "INTERMEDIATE", "ADVANCED", "EXPERT"]);
+const VALID_DIFFICULTIES = new Set<Difficulty | "ALL">([
+  "ALL",
+  "EASY",
+  "MEDIUM",
+  "HARD",
+  "ARCHITECT",
+]);
+
+const LEGACY_DIFFICULTY_ALIASES: Record<string, Difficulty> = {
+  BEGINNER: "EASY",
+  INTERMEDIATE: "MEDIUM",
+  ADVANCED: "HARD",
+  EXPERT: "ARCHITECT",
+};
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -15,9 +28,12 @@ export async function GET(request: Request) {
   const rawQ = searchParams.get("q") || "";
   const q = rawQ.trim().slice(0, MAX_QUERY_LENGTH);
 
-  // 2. Validate difficulty
-  const rawDiff = (searchParams.get("difficulty") || "ALL").toUpperCase();
-  const difficulty = (VALID_DIFFICULTIES.has(rawDiff) ? rawDiff : "ALL") as Difficulty | "ALL";
+  // 2. Validate difficulty against canonical Difficulty union (+ legacy aliases)
+  const rawDiff = (searchParams.get("difficulty") || "ALL").trim().slice(0, 32).toUpperCase();
+  const normalizedDiff = LEGACY_DIFFICULTY_ALIASES[rawDiff] ?? rawDiff;
+  const difficulty = (VALID_DIFFICULTIES.has(normalizedDiff as Difficulty | "ALL")
+    ? normalizedDiff
+    : "ALL") as Difficulty | "ALL";
 
   // 3. Sanitize domain
   const rawDomain = (searchParams.get("domain") || "ALL").trim().slice(0, 64);

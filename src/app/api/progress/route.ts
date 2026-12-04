@@ -5,10 +5,27 @@ import { z } from "zod";
 
 export const runtime = "nodejs";
 
+const MAX_PROGRESS_BODY_BYTES = 65_536; // 64 KB cap to protect Upstash Redis memory
+const MAX_PROGRESS_KEYS = 500;
+const NO_STORE_HEADERS = {
+  "Cache-Control": "private, no-store, max-age=0, must-revalidate",
+} as const;
+
 const progressSchema = z.object({
   userId: z.string().min(3).max(128),
-  progress: z.record(z.string(), z.any()),
+  progress: z
+    .record(z.string().max(128), z.any())
+    .refine((obj) => Object.keys(obj).length <= MAX_PROGRESS_KEYS, {
+      message: `Progress record exceeds maximum key count (${MAX_PROGRESS_KEYS}).`,
+    }),
 }).strict();
+
+function progressJson(body: unknown, status = 200, extraHeaders?: Record<string, string>) {
+  return NextResponse.json(body, {
+    status,
+    headers: { ...NO_STORE_HEADERS, ...extraHeaders },
+  });
+}
 
 interface StoredProgressRecord {
   ownerTokenHash?: string;
@@ -50,12 +67,12 @@ async function getClerkUserId(): Promise<string | null> {
 export async function GET(request: Request) {
   const startTime = Date.now();
   const { searchParams } = new URL(request.url);
-  const requestedUserId = searchParams.get("userId");
+  const requestedUserId = searchParams.get("userId")?.trim() || "";
 
-  if (!requestedUserId || requestedUserId.trim().length < 3) {
-    return NextResponse.json(
-      { success: false, error: "Valid userId parameter is required." },
-      { status: 400 }
+  if (requestedUserId.length < 3 || requestedUserId.length > 128) {
+    return progressJson(
+      { success: false, error: "Valid userId parameter (3–128 chars) is required." },
+      400
     );
   }
 
@@ -66,9 +83,9 @@ export async function GET(request: Request) {
   const isClerkOwner = clerkUserId && clerkUserId === requestedUserId;
 
   if (!isClerkOwner && !bearerToken) {
-    return NextResponse.json(
+    return progressJson(
       { success: false, error: "Unauthorized: Missing authorization credentials." },
-      { status: 401 }
+      401
     );
   }
 
@@ -78,18 +95,14 @@ export async function GET(request: Request) {
     const rawRecord = await edgeCache.get(cacheKey);
 
     if (!rawRecord) {
-      return NextResponse.json(
+      return progressJson(
         {
           success: true,
           data: null,
           edgeRegion: request.headers.get("cf-ray")?.split("-").pop() || process.env.CF_REGION || "edge",
         },
-        {
-          headers: {
-            "Cache-Control": "private, no-cache, no-store, must-revalidate",
-            "X-Edge-Sync-Latency": "<100ms",
-          },
-        }
+        200,
+        { "X-Edge-Sync-Latency": "<100ms" }
       );
     }
 
@@ -106,12 +119,12 @@ export async function GET(request: Request) {
     // If an unverified legacy record exists in cache without ownership bounds,
     // deny unauthenticated read access completely to prevent bypass vulnerabilities.
     if (!hasValidOwnership) {
-      return NextResponse.json(
+      return progressJson(
         {
           success: false,
           error: "Forbidden: Unverified progress record requires owner authentication update.",
         },
-        { status: 403 }
+        403
       );
     }
 
@@ -119,46 +132,42 @@ export async function GET(request: Request) {
 
     // Verify ownership
     if (record.clerkUserId && record.clerkUserId !== clerkUserId) {
-      return NextResponse.json(
+      return progressJson(
         { success: false, error: "Forbidden: You do not own this progress record." },
-        { status: 403 }
+        403
       );
     }
 
     if (record.ownerTokenHash) {
       if (!bearerToken) {
-        return NextResponse.json(
+        return progressJson(
           { success: false, error: "Forbidden: Missing progress authorization token." },
-          { status: 403 }
+          403
         );
       }
       const providedHash = await hashSecretToken(bearerToken);
       if (providedHash !== record.ownerTokenHash) {
-        return NextResponse.json(
+        return progressJson(
           { success: false, error: "Forbidden: Invalid authorization token for this userId." },
-          { status: 403 }
+          403
         );
       }
     }
 
-    return NextResponse.json(
+    return progressJson(
       {
         success: true,
         data: record.data || null,
         edgeRegion: request.headers.get("cf-ray")?.split("-").pop() || process.env.CF_REGION || "edge",
       },
-      {
-        headers: {
-          "Cache-Control": "private, no-cache, no-store, must-revalidate",
-          "X-Edge-Sync-Latency": `${Date.now() - startTime}ms`,
-        },
-      }
+      200,
+      { "X-Edge-Sync-Latency": `${Date.now() - startTime}ms` }
     );
   } catch (error: any) {
     console.error("[progress/GET] Internal error:", error);
-    return NextResponse.json(
+    return progressJson(
       { success: false, error: "Internal server error" },
-      { status: 500 }
+      500
     );
   }
 }
@@ -166,13 +175,32 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const startTime = Date.now();
   try {
-    const rawBody = await request.json();
+    const contentLength = Number(request.headers.get("content-length"));
+    if (Number.isFinite(contentLength) && contentLength > MAX_PROGRESS_BODY_BYTES) {
+      return progressJson(
+        { success: false, error: "Progress payload exceeds 64 KB limit." },
+        413
+      );
+    }
+    const rawText = await request.text();
+    if (new TextEncoder().encode(rawText).byteLength > MAX_PROGRESS_BODY_BYTES) {
+      return progressJson(
+        { success: false, error: "Progress payload exceeds 64 KB limit." },
+        413
+      );
+    }
+    let rawBody: unknown;
+    try {
+      rawBody = JSON.parse(rawText);
+    } catch {
+      return progressJson({ success: false, error: "Invalid JSON payload." }, 400);
+    }
     const parseResult = progressSchema.safeParse(rawBody);
 
     if (!parseResult.success) {
-      return NextResponse.json(
+      return progressJson(
         { success: false, error: "Invalid payload schema.", issues: parseResult.error.format() },
-        { status: 400 }
+        400
       );
     }
 
@@ -185,9 +213,9 @@ export async function POST(request: Request) {
     const isClerkAuth = Boolean(clerkUserId);
 
     if (!isClerkAuth && !bearerToken) {
-      return NextResponse.json(
+      return progressJson(
         { success: false, error: "Unauthorized: Missing authorization credentials." },
-        { status: 401 }
+        401
       );
     }
 
@@ -202,15 +230,15 @@ export async function POST(request: Request) {
     if (existingRaw && typeof existingRaw === "object") {
       const existing = existingRaw as StoredProgressRecord;
       if (existing.clerkUserId && existing.clerkUserId !== clerkUserId) {
-        return NextResponse.json(
+        return progressJson(
           { success: false, error: "Forbidden: You do not own this progress record." },
-          { status: 403 }
+          403
         );
       }
       if (existing.ownerTokenHash && tokenHashToStore && existing.ownerTokenHash !== tokenHashToStore) {
-        return NextResponse.json(
+        return progressJson(
           { success: false, error: "Forbidden: Invalid authorization token for this userId." },
-          { status: 403 }
+          403
         );
       }
     }
@@ -225,26 +253,21 @@ export async function POST(request: Request) {
     // TTL 30 days (2592000 seconds)
     await edgeCache.set(cacheKey, recordToStore, { ex: 2592000 });
 
-    return NextResponse.json(
+    return progressJson(
       {
         success: true,
         syncedAt: recordToStore.updatedAt,
         userId: effectiveUserId,
         edgeRegion: request.headers.get("cf-ray")?.split("-").pop() || process.env.CF_REGION || "edge",
       },
-      {
-        status: 200,
-        headers: {
-          "Cache-Control": "private, no-cache, no-store, must-revalidate",
-          "X-Edge-Sync-Latency": `${Date.now() - startTime}ms`,
-        },
-      }
+      200,
+      { "X-Edge-Sync-Latency": `${Date.now() - startTime}ms` }
     );
   } catch (error: any) {
     console.error("[progress/POST] Internal error:", error);
-    return NextResponse.json(
+    return progressJson(
       { success: false, error: "Internal server error" },
-      { status: 500 }
+      500
     );
   }
 }

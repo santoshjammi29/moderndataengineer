@@ -4,28 +4,57 @@ import { architectureDiagrams } from "@/data/diagrams";
 
 export const runtime = "nodejs";
 
+const MAX_BODY_BYTES = 16_384;
+const MAX_IDS = 50;
+const MAX_ID_LENGTH = 120;
+
 export async function POST(request: Request) {
   try {
-    const { ids } = await request.json();
+    const contentLength = Number(request.headers.get("content-length"));
+    if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+      return NextResponse.json(
+        { success: false, error: "Request body exceeds 16 KB limit" },
+        { status: 413, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+    const rawText = await request.text();
+    if (new TextEncoder().encode(rawText).byteLength > MAX_BODY_BYTES) {
+      return NextResponse.json(
+        { success: false, error: "Request body exceeds 16 KB limit" },
+        { status: 413, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+    let parsedBody: any;
+    try {
+      parsedBody = JSON.parse(rawText);
+    } catch {
+      return NextResponse.json(
+        { success: false, error: "Invalid JSON body" },
+        { status: 400, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+    const { ids } = parsedBody ?? {};
     if (!Array.isArray(ids) || ids.length === 0) {
-      return NextResponse.json({ success: true, items: [] });
+      return NextResponse.json(
+        { success: true, items: [] },
+        { headers: { "Cache-Control": "private, no-store" } }
+      );
     }
 
-    const MAX_IDS = 50;
     if (ids.length > MAX_IDS) {
       return NextResponse.json(
         { success: false, error: `Maximum ${MAX_IDS} IDs per request` },
-        { status: 400 }
+        { status: 400, headers: { "Cache-Control": "no-store" } }
       );
     }
-    if (ids.some((id) => typeof id !== "string")) {
+    if (ids.some((id) => typeof id !== "string" || id.trim().length === 0 || id.length > MAX_ID_LENGTH)) {
       return NextResponse.json(
-        { success: false, error: "All IDs must be strings" },
-        { status: 400 }
+        { success: false, error: `All IDs must be non-empty strings <= ${MAX_ID_LENGTH} characters` },
+        { status: 400, headers: { "Cache-Control": "no-store" } }
       );
     }
 
-    const idSet = new Set(ids.filter((x): x is string => typeof x === "string"));
+    const idSet = new Set(ids.map((x: string) => x.trim()));
     const resolved: Array<{ id: string; title: string; type: string; href: string }> = [];
 
     const [concepts, questions, arch, code] = await Promise.all([

@@ -76,8 +76,14 @@ def main() -> int:
             print("  Local test suite: none configured. See Handbook CI for static checks.")
             continue
         else:
-            python = repo_dir / ".venv" / "bin" / "python"
-            runner = str(python) if python.is_file() else sys.executable
+            runner = sys.executable
+            for candidate_root in (repo_dir, *repo_dir.parents):
+                venv_py = candidate_root / ".venv" / "bin" / "python"
+                if venv_py.is_file():
+                    runner = str(venv_py)
+                    break
+                if candidate_root == HUB_DIR.parent:
+                    break
             if repo == "pyspark-handbook":
                 checks = [[runner, "-m", "pytest", "-q", "tests/"]]
             else:

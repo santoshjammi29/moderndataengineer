@@ -3,15 +3,14 @@ import { openDB, IDBPDatabase } from 'idb';
 
 const rawCdn = typeof process !== 'undefined' ? process.env?.NEXT_PUBLIC_CDN_URL : undefined;
 
-function isValidCdnUrl(urlStr: string | undefined): boolean {
+export function isValidCdnUrl(urlStr: string | undefined): boolean {
   if (!urlStr) return false;
   try {
     const parsed = new URL(urlStr);
-    // Explicitly reject legacy unresolvable domain
-    if (parsed.hostname === 'cdn.lakehousearchitect.com') {
-      return false;
-    }
-    return true;
+    if (parsed.protocol !== 'https:') return false;
+    const host = parsed.hostname.toLowerCase();
+    // Only allow canonical moderndataengineer.uk origins (rejects retired cdn.lakehousearchitect.com & untrusted hosts)
+    return host === 'moderndataengineer.uk' || host.endsWith('.moderndataengineer.uk');
   } catch {
     return false;
   }

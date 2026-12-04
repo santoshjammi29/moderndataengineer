@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   productionBrowserSourceMaps: false,
+  // Cap static HTML edge s-maxage to 1h (matches PLATFORM_CONFIG.caching.edgeMaxAge) instead of Next's 1-year default.
+  expireTime: 3600,
   webpack: (config) => {
     config.devtool = false;
     return config;
@@ -31,7 +33,12 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 31536000,
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    remotePatterns: [],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "assets.moderndataengineer.uk",
+      },
+    ],
   },
   outputFileTracingExcludes: {
     "*": [
@@ -65,46 +72,12 @@ const nextConfig: NextConfig = {
           { key: "Cache-Control", value: "public, max-age=31536000, stale-while-revalidate=86400, immutable" },
         ],
       },
-      {
-        source: "/api/artifacts/manifest.json",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=60, s-maxage=120, stale-while-revalidate=300" },
-        ],
-      },
-      {
-        source: "/api/artifacts/shards/(.*)",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-        ],
-      },
-      {
-        source: "/api/artifacts/blueprints/(.*)",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-        ],
-      },
-      {
-        source: "/api/artifacts/cheat-sheets/(.*)",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-        ],
-      },
+      // Route handlers set their own authoritative Cache-Control for customer-workers, progress,
+      // artifacts, concepts, questions, search, and bookmarks/resolve; only catch other /api/ paths here.
       {
         source: "/api/((?!customer-workers|progress|artifacts|concepts|questions|search|bookmarks/resolve).*)",
         headers: [
           { key: "Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=86400" },
-        ],
-      },
-      {
-        source: "/api/customer-workers",
-        headers: [
-          { key: "Cache-Control", value: "private, no-store, max-age=0" },
-        ],
-      },
-      {
-        source: "/api/progress",
-        headers: [
-          { key: "Cache-Control", value: "private, no-store, max-age=0, must-revalidate" },
         ],
       },
     ];

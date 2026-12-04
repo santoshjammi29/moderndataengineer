@@ -174,4 +174,27 @@ describe("API Progress Security & Tamper Protection (BUG-03 / BUG-04)", () => {
     expect(body.success).toBe(false);
     expect(body.error).toContain("Unverified progress record requires owner authentication");
   });
+
+  it("rejects oversized userId query params (400) and oversized POST bodies (413)", async () => {
+    const hugeUserId = "u".repeat(500);
+    const getRes = await GET(new Request(`http://localhost:3000/api/progress?userId=${hugeUserId}`));
+    expect(getRes.status).toBe(400);
+    expect(getRes.headers.get("Cache-Control")).toContain("no-store");
+
+    const hugePayload = JSON.stringify({
+      userId: "usr_alice",
+      progress: { blob: "x".repeat(80_000) },
+    });
+    const postRes = await POST(
+      new Request("http://localhost:3000/api/progress", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer secret_alice_token_12345",
+        },
+        body: hugePayload,
+      })
+    );
+    expect(postRes.status).toBe(413);
+  });
 });

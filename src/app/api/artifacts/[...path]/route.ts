@@ -36,13 +36,20 @@ export async function GET(
   const { path: pathSegments } = await params;
 
   // Strict path traversal defense: validate all path segments
-  if (!pathSegments || pathSegments.length === 0) {
+  if (!pathSegments || pathSegments.length === 0 || pathSegments.length > 12) {
     return NextResponse.json({ error: 'Artifact path is required' }, { status: 400 });
   }
 
   for (const segment of pathSegments) {
-    const decoded = decodeURIComponent(segment);
+    let decoded: string;
+    try {
+      decoded = decodeURIComponent(segment);
+    } catch {
+      return NextResponse.json({ error: 'Invalid artifact path encoding' }, { status: 400 });
+    }
     if (
+      !decoded ||
+      decoded.length > 128 ||
       decoded === '..' ||
       decoded === '.' ||
       decoded.includes('/') ||
