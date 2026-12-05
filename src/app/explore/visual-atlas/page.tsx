@@ -1,3 +1,4 @@
+import { AtlasSearch } from "./atlas-search";
 import Link from "next/link";
 import topics from "@/data/atlas-topics.json";
 import versions from "@/data/atlas-versions.json";
@@ -18,6 +19,10 @@ export default function VisualAtlas() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/visual-atlas/ecosystem-dark.webp" width="1440" height="810" alt="Six technology domains, listed with their topics below" className="w-full rounded-xl" />
     </a>
+    <AtlasSearch entries={[
+      ...topics.map(t=>({slug:t.slug,title:t.title,keywords:[t.group,t.goal,...t.curriculum,...t.flow].join(" ")})),
+      ...versions.map(v=>({slug:v.id.toLowerCase(),title:v.id+" · "+v.title,keywords:v.component+" "+v.output}))
+    ]}/>
     {groups.map(group => <section key={group}>
       <h2 className="mb-4 text-2xl font-semibold">{group}</h2>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{topics.filter(t=>t.group===group).map(t=><li key={t.slug} className="min-w-0 rounded-xl border p-4">

@@ -1,3 +1,4 @@
+import { AtlasViewer } from "../atlas-viewer";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import topics from "@/data/atlas-topics.json";
@@ -34,11 +35,7 @@ export default async function AtlasDetail({params}: Props) {
     <header><p>{version ? version.id+" · Proposed banking platform" : topic.group}</p>
       <h1 className="mt-2 text-4xl font-bold">{title}</h1></header>
     <p>{version ? version.verify : topic.goal}</p>
-    <a href={file+".svg"} aria-label={"Open scalable diagram for "+title}>
-      <picture><source media="(prefers-color-scheme: light)" srcSet={file+"-light.webp"}/>
-        <img className="w-full rounded-xl" src={file+"-dark.webp"} alt={title+" diagram. The flow and exercises follow below."} width="1440" height="810"/>
-      </picture>
-    </a>
+    <AtlasViewer file={file} title={title}/> 
     <nav aria-label="Diagram downloads" className="flex flex-wrap gap-5 underline">
       <a download href={file+".png"}>8K PNG</a><a download href={file+"-4k.png"}>4K PNG</a><a download href={file+".svg"}>Editable SVG</a>
     </nav>
@@ -54,6 +51,7 @@ export default async function AtlasDetail({params}: Props) {
     </section>}
     <nav className="flex flex-wrap gap-5 underline" aria-label="Related learning">
       {board && <Link href={"/whiteboards?diagram="+board.id}>{board.title} whiteboard</Link>}
+      {board?.docLink && <a href={board.docLink}>Whiteboard documentation reference</a>}
       <Link href="/code-practice">Coding practice</Link>
       {!version && related.map(v=><Link key={v.id} href={root+"/"+v.id.toLowerCase()}>{v.id} · {v.title}</Link>)}
       {version && previous && <Link href={root+"/"+previous.id.toLowerCase()}>Previous · {previous.title}</Link>}

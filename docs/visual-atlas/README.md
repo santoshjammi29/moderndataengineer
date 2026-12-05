@@ -1,0 +1,28 @@
+# Visual atlas coverage
+
+[Open the atlas](https://moderndataengineer.uk/explore/visual-atlas) or [browse the existing whiteboards](https://moderndataengineer.uk/whiteboards).
+
+The 32 topic guides introduce one representative mechanism each. The 19 banking stages are proposed design exercises. They link to existing technical whiteboards through their canonical diagram IDs. Each stage has an acceptance exercise. Implementation and production deployment of the banking system are separate from publication of these teaching materials.
+
+## Reproduce the exports
+
+From the portal root, install the locked dependencies and run `npm run atlas:render`. Full-resolution PNGs and editable SVGs are generated under `public/visual-atlas/`. Pages use 1440-pixel WebP previews. The production build runs the renderer automatically. The two overview posters summarize the six topic groups and V00–V18 progression.
+
+## Discovery snapshot
+
+Tracked PNG, SVG, WebP, AVIF and Mermaid files in 16 local checkouts were hashed on 5 December 2026. These counts describe those checkouts. GitHub branch heads can subsequently diverge. Exact matches include intentionally shared images.
+
+| Repository | Tracked visual files | WebP files |
+| --- | ---: | ---: |
+| moderndataengineer | 353 | 331 |
+| sql-handbook | 23 | 21 |
+| pyspark-handbook | 43 | 17 |
+| databricks-handbook | 107 | 79 |
+| data-system-design-handbook | 38 | 35 |
+| dataops-cicd-handbook | 38 | 32 |
+
+Across all scanned checkouts, 784 paths yielded 287 distinct byte hashes. Run `node scripts/atlas/inventory.mjs /path/to/checkout ... > inventory.json` to inspect paths, sizes, dimensions and duplicate relationships locally.
+
+## Review scope
+
+Dimensions and expected export formats were checked for all 51 detail pages. Each topic-to-whiteboard ID resolved in the catalog. The existing whiteboards retain their original assets. Their technical claims, near-duplicate appearance, and complete concept coverage still require individual review. The inventory makes no inference about accuracy from a hash match.

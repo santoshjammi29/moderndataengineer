@@ -1,5 +1,6 @@
-import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { access, readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 
 const topics = JSON.parse(await readFile('src/data/atlas-topics.json', 'utf8'));
@@ -51,12 +52,25 @@ async function render(file,args,curriculum) {
     }
   }
 }
+// Cache metadata stays outside the published assets. Rebuild missing derivatives as well.
+const cacheDir = resolve('.build-artifacts/visual-atlas');
+await mkdir(cacheDir,{recursive:true});
+const rendererVersion = createHash('sha256').update(await readFile(new URL(import.meta.url))).update(JSON.stringify(sharp.versions)).digest('hex');
+async function cachedRender(file,args,curriculum) {
+  const key = createHash('sha256').update(JSON.stringify([output,rendererVersion,args,curriculum])).digest('hex');
+  const stamp = resolve(cacheDir,file+'.sha256');
+  const formats = ['.svg','.png','-4k.png','-dark.webp','-light.webp'];
+  if ((await readFile(stamp,'utf8').catch(()=>''))===key &&
+      await Promise.all(formats.map(ext=>access(resolve(output,file+ext)))).then(()=>true,()=>false)) return;
+  await render(file,args,curriculum);
+  await writeFile(stamp,key);
+}
 for (const t of topics) {
-  await render(t.file,[t.group,t.title,t.goal,t.flow,[['Implement',t.build],['Investigate',t.decide],['Verify',t.verify]],'Modern Data Engineer  /  '+t.board],t.curriculum);
+  await cachedRender(t.file,[t.group,t.title,t.goal,t.flow,[['Implement',t.build],['Investigate',t.decide],['Verify',t.verify]],'Modern Data Engineer  /  '+t.board],t.curriculum);
 }
 for (const [i,v] of versions.entries()) {
   const previous=versions[i-1];
-  await render(v.id,[v.id+'  /  Proposed banking platform',v.title,'Incremental architecture exercise',[previous?.output || 'Synthetic input',v.component,v.output,'Acceptance check'],[['Starting point',previous?.title || 'An empty development workspace.'],['Introduce',v.component+' produces '+v.output.toLowerCase()+'.'],['Verify',v.verify]],'Modern Data Engineer  /  Proposed design sequence']);
+  await cachedRender(v.id,[v.id+'  /  Proposed banking platform',v.title,'Incremental architecture exercise',[previous?.output || 'Synthetic input',v.component,v.output,'Acceptance check'],[['Starting point',previous?.title || 'An empty development workspace.'],['Introduce',v.component+' produces '+v.output.toLowerCase()+'.'],['Verify',v.verify]],'Modern Data Engineer  /  Proposed design sequence']);
 }
 
 async function overview(file,title,subtitle,groups) {
