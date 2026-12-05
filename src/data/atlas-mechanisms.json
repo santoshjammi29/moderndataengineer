@@ -1,0 +1,38 @@
+[
+  {
+    "topic": "spark-memory",
+    "file": "spark-unified-memory-pressure",
+    "title": "When execution competes with cache",
+    "subtitle": "Trace one executor through a shuffle that needs more working memory.",
+    "flow": ["Task requests memory", "Inspect free region", "Reclaim eligible cache", "Spill if needed"],
+    "panels": [["Shared region", "Execution and cached data share a region. Either can use free space within it."], ["Eviction boundary", "Execution can reclaim storage above its protected threshold. Storage cannot force execution data out."], ["Diagnostic check", "Compare spill metrics and cached block loss with task concurrency and input partition size."]],
+    "reference": "https://spark.apache.org/docs/latest/tuning.html"
+  },
+  {
+    "topic": "spark-optimization",
+    "file": "spark-adaptive-join-inspection",
+    "title": "Why a Spark join changes at runtime",
+    "subtitle": "Compare the initial join choice with the final adaptive plan.",
+    "flow": ["Plan from estimates", "Materialize exchange", "Read runtime sizes", "Reconsider join"],
+    "panels": [["Before execution", "Record the estimate for each input and the join operator chosen in the initial plan."], ["At the exchange", "Adaptive execution can use observed sizes to convert an eligible sort-merge join to a broadcast hash join."], ["Verify", "Read the final operator in the SQL UI and check whether shuffle work had already taken place."]],
+    "reference": "https://spark.apache.org/docs/latest/sql-performance-tuning.html"
+  },
+  {
+    "topic": "delta-lake",
+    "file": "delta-conflicting-writers",
+    "title": "Two writers, one Delta snapshot",
+    "subtitle": "Follow one writer while another transaction commits changes.",
+    "flow": ["Read snapshot", "Stage new data", "Check later commits", "Commit or conflict"],
+    "panels": [["Read boundary", "A writer identifies the existing files needed for its operation against a consistent table snapshot."], ["Conflict check", "Before publishing, it checks intervening commits for conflicts with its own operation."], ["Recovery", "On conflict, inspect overlapping operations before retrying against a fresh snapshot. Verify the business keys."]],
+    "reference": "https://docs.delta.io/concurrency-control/"
+  },
+  {
+    "topic": "airflow",
+    "file": "airflow-data-interval-backfill",
+    "title": "Replay an Airflow data interval",
+    "subtitle": "The timetable identifies the source window used for each scheduled run.",
+    "flow": ["Resolve timetable", "Identify interval", "Read bounded input", "Publish partition"],
+    "panels": [["Schedule", "For a data-interval timetable, the run represents a contiguous window and normally starts after it closes."], ["Backfill", "Use the run interval to select input and destination. A wall-clock filter can read the wrong day during replay."], ["Manual run", "Inspect interval boundaries on a manually triggered run. Timetable and trigger path determine the assigned interval."]],
+    "reference": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html"
+  }
+]
