@@ -2,17 +2,25 @@
 
 Use the [learning portal](https://moderndataengineer.uk) to practice data engineering and study architecture decisions. To work on the portal itself, start with the [contributor guide](CONTRIBUTING.md).
 
-## Start here
+<a id="start-here"></a>
 
-| Task | What you’ll find |
+## Topics Directory at a Glance
+
+| Learning progression | What you’ll find |
 | --- | --- |
-| [Follow a learning path](https://moderndataengineer.uk/guided-learning) | Choose a level and work through concepts in order. |
-| [Practice a skill](https://moderndataengineer.uk/code-practice) | Open drills and operational exercises for your topic. |
+| **Foundations** · [Follow a learning path](https://moderndataengineer.uk/guided-learning) | Choose a level and work through concepts in order. |
+| **Practice** · [Practice a skill](https://moderndataengineer.uk/code-practice) | Open drills and operational exercises for your topic. |
 | [Study an architecture](https://moderndataengineer.uk/architecture) | Compare scenarios and trace design decisions. |
+| **Interview** · [Work through Spark problems and answers](docs/interview_prep/100_spark_data_issues_problems_and_answers.md) | Explain the diagnosis before reading the answer. |
+| **Design** · [Rehearse a whiteboard walkthrough](docs/whiteboard_diagrams/handbook_whiteboard_blueprints.md) | Sketch the data flow and discuss failure points. |
+| **Advanced** · [Run the skew and spill lab](docs/engineering/synthetic_skew_and_spill_lab.md) | Connect uneven partitions to runtime evidence. |
 | [Find the companion repositories](ecosystem-manifest.json) | Find the repository responsible for each technical domain. |
 | [Contribute to the platform](docs/README.md) | Find development instructions, architecture decisions, and content conventions. |
 
-## ⚡ 1. Quick Start & Developer Guide
+<a id="-1-quick-start--developer-guide"></a>
+
+<details>
+<summary>Quickstart — run and validate the portal locally</summary>
 
 ### Prerequisites
 - **Node.js**: `v22.x` or higher (Managed via `.nvmrc` or `nvm use`)
@@ -38,9 +46,11 @@ npm run build:cf
 
 ```
 
+</details>
+
 ---
 
-### Publish the site
+## Publish the site
 
 After validating the build, maintainers with Cloudflare credentials can run `npm run deploy:cf`. See the [deployment workflow](.github/workflows/deploy-cloudflare.yml) for asset synchronization and the deployment environment. Companion source repositories listed in the [ecosystem directory](ecosystem-manifest.json) may require GitHub access.
 
