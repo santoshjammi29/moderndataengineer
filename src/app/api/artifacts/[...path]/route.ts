@@ -7,7 +7,17 @@ const ALLOWED_ORIGINS = new Set([
   'https://www.moderndataengineer.uk',
 ]);
 
+function stripCorsHeaders(headers: Headers) {
+  headers.delete('Access-Control-Allow-Origin');
+  headers.delete('Access-Control-Allow-Methods');
+  headers.delete('Access-Control-Allow-Headers');
+}
+
 function setCorsHeaders(headers: Headers, request: Request | NextRequest) {
+  // Cloudflare Static Assets (env.ASSETS.fetch) attaches `Access-Control-Allow-Origin: *` by default;
+  // always strip upstream/cached CORS headers before applying the allowlist.
+  stripCorsHeaders(headers);
+
   const origin = request.headers.get('origin');
   if (!origin) return;
 
@@ -106,7 +116,9 @@ export async function GET(
 
         const response = new NextResponse(assetRes.body as any, { status: 200, headers });
         if (cache && cloudflareContext?.ctx?.waitUntil) {
-          cloudflareContext.ctx.waitUntil(cache.put(request.url, response.clone()));
+          const toCache = response.clone();
+          stripCorsHeaders(toCache.headers);
+          cloudflareContext.ctx.waitUntil(cache.put(request.url, toCache));
         }
         return response;
       }
@@ -129,7 +141,9 @@ export async function GET(
 
         const response = new NextResponse(object.body as any, { status: 200, headers });
         if (cache && cloudflareContext?.ctx?.waitUntil) {
-          cloudflareContext.ctx.waitUntil(cache.put(request.url, response.clone()));
+          const toCache = response.clone();
+          stripCorsHeaders(toCache.headers);
+          cloudflareContext.ctx.waitUntil(cache.put(request.url, toCache));
         }
         return response;
       }

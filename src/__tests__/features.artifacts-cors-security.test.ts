@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { GET, OPTIONS } from "@/app/api/artifacts/[...path]/route";
 import { NextRequest } from "next/server";
 
@@ -129,5 +129,50 @@ describe("Artifacts API CORS Restrictions (BUG-17)", () => {
       })
     );
     expect(bigBodyRes.status).toBe(413);
+  });
+
+  it("strips wildcard Access-Control-Allow-Origin injected by Cloudflare env.ASSETS.fetch on untrusted origins", async () => {
+    vi.doMock("@opennextjs/cloudflare", () => ({
+      getCloudflareContext: async () => ({
+        env: {
+          ASSETS: {
+            fetch: async () =>
+              new Response(JSON.stringify({ ok: true }), {
+                status: 200,
+                headers: { "Access-Control-Allow-Origin": "*" },
+              }),
+          },
+        },
+        ctx: { waitUntil: () => {} },
+      }),
+    }));
+    try {
+      vi.resetModules();
+      const { GET: mockedGet } = await import("@/app/api/artifacts/[...path]/route");
+      const untrustedRes = await mockedGet(
+        new NextRequest(
+          new Request("https://moderndataengineer.uk/api/artifacts/manifest.json", {
+            headers: { origin: "https://evil.example.com" },
+          }),
+        ),
+        { params: Promise.resolve({ path: ["manifest.json"] }) },
+      );
+      expect(untrustedRes.status).toBe(200);
+      expect(untrustedRes.headers.get("Access-Control-Allow-Origin")).toBeNull();
+
+      const trustedRes = await mockedGet(
+        new NextRequest(
+          new Request("https://moderndataengineer.uk/api/artifacts/manifest.json", {
+            headers: { origin: "https://moderndataengineer.uk" },
+          }),
+        ),
+        { params: Promise.resolve({ path: ["manifest.json"] }) },
+      );
+      expect(trustedRes.status).toBe(200);
+      expect(trustedRes.headers.get("Access-Control-Allow-Origin")).toBe("https://moderndataengineer.uk");
+    } finally {
+      vi.doUnmock("@opennextjs/cloudflare");
+      vi.resetModules();
+    }
   });
 });

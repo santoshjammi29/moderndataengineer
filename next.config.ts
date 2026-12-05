@@ -72,6 +72,14 @@ const nextConfig: NextConfig = {
           { key: "Cache-Control", value: "public, max-age=31536000, stale-while-revalidate=86400, immutable" },
         ],
       },
+      // Cap static HTML/document edge s-maxage to 1h (Next.js 16 emits s-maxage=31536000 when
+      // revalidate=false unless Cache-Control is already present on the response via next.config).
+      {
+        source: "/((?!api(?:/|$)|_next/|diagrams/|_artifacts/|cheatsheets/).*)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" },
+        ],
+      },
       // Route handlers set their own authoritative Cache-Control for customer-workers, progress,
       // artifacts, concepts, questions, search, and bookmarks/resolve; only catch other /api/ paths here.
       {

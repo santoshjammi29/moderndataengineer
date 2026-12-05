@@ -33,6 +33,13 @@ describe("security header single-source invariants & proxy runtime behavior", ()
     expect(apiFallback?.source).toContain("search");
     expect(apiFallback?.source).toContain("bookmarks/resolve");
 
+    // Ensure HTML/document routes receive explicit 1h s-maxage Cache-Control (not Next's 1-year static default)
+    const htmlCacheRule = rules.find((r) => r.source.startsWith("/((?!api"));
+    expect(htmlCacheRule).toBeDefined();
+    expect(htmlCacheRule?.headers).toEqual([
+      { key: "Cache-Control", value: "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" },
+    ]);
+
     const src = readFileSync(join(process.cwd(), "next.config.ts"), "utf8");
     expect(src).not.toMatch(/lakehousearchitect/);
 
