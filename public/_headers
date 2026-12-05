@@ -1,25 +1,43 @@
 # Cloudflare Workers Static Assets HTTP Response Headers
 # https://developers.cloudflare.com/workers/static-assets/headers/
 
+# Baseline security headers for all directly-served static assets (bypasses Worker/next.config.ts)
+/*
+  X-DNS-Prefetch-Control: on
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Cross-Origin-Resource-Policy: same-site
+
 # Next.js build output (content-hashed, immutable forever)
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
-  Access-Control-Allow-Origin: *
 
 # High-resolution whiteboard architecture blueprints (WebP & AVIF)
 /diagrams/*
   Cache-Control: public, max-age=31536000, immutable
-  Access-Control-Allow-Origin: *
 
-# Master Vector PDF downloads & cheatsheet assets
-/cheatsheets/*
+# Cheatsheet raster/WebP poster assets (immutable) vs HTML reference guides (1h edge revalidate + CSP)
+/cheatsheets/images/*
   Cache-Control: public, max-age=31536000, immutable
-  Access-Control-Allow-Origin: *
+/cheatsheets/html/*
+  Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://cloudflareinsights.com https://*.cloudflareinsights.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
 
-# Pre-computed static artifacts
-/_artifacts/*
+# Pre-computed static artifacts (no wildcard CORS; mutable manifest vs immutable content shards)
+/_artifacts/manifest.json
+  Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=600
+/_artifacts/shards/*
   Cache-Control: public, max-age=31536000, immutable
-  Access-Control-Allow-Origin: *
+/_artifacts/index/*
+  Cache-Control: public, max-age=31536000, immutable
+/_artifacts/blueprints/*
+  Cache-Control: public, max-age=31536000, immutable
+/_artifacts/cheat-sheets/*
+  Cache-Control: public, max-age=31536000, immutable
 
 # Theme initialization script (stale-while-revalidate for fast rendering with periodic freshness)
 /theme-init.js

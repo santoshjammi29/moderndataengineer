@@ -11,12 +11,29 @@ function stripCorsHeaders(headers: Headers) {
   headers.delete('Access-Control-Allow-Origin');
   headers.delete('Access-Control-Allow-Methods');
   headers.delete('Access-Control-Allow-Headers');
+  headers.delete('Access-Control-Allow-Credentials');
+  headers.delete('Access-Control-Expose-Headers');
 }
 
+function appendVaryOrigin(headers: Headers) {
+  const existing = headers.get('Vary');
+  if (!existing) {
+    headers.set('Vary', 'Origin');
+    return;
+  }
+  const tokens = existing.split(',').map((t) => t.trim().toLowerCase());
+  if (!tokens.includes('origin')) {
+    headers.set('Vary', `${existing}, Origin`);
+  }
+}
+
+const SAFE_ASSET_ENTITY_HEADERS = ['content-type', 'etag', 'last-modified', 'content-encoding'] as const;
+
 function setCorsHeaders(headers: Headers, request: Request | NextRequest) {
-  // Cloudflare Static Assets (env.ASSETS.fetch) attaches `Access-Control-Allow-Origin: *` by default;
-  // always strip upstream/cached CORS headers before applying the allowlist.
   stripCorsHeaders(headers);
+  // RFC 9110 §12.5.5: always emit Vary: Origin when CORS headers depend on request Origin
+  // so browser/intermediary caches never poison cross-origin fetches with non-CORS entries.
+  appendVaryOrigin(headers);
 
   const origin = request.headers.get('origin');
   if (!origin) return;
@@ -27,7 +44,6 @@ function setCorsHeaders(headers: Headers, request: Request | NextRequest) {
 
   if (ALLOWED_ORIGINS.has(origin) || isLocalhost) {
     headers.set('Access-Control-Allow-Origin', origin);
-    headers.set('Vary', 'Origin');
     headers.set('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
     headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   }
@@ -103,7 +119,11 @@ export async function GET(
       const assetUrl = new URL(`/_artifacts/${normalizedKey}`, request.url);
       const assetRes = await assets.fetch(new Request(assetUrl.toString()));
       if (assetRes.ok && assetRes.body) {
-        const headers = new Headers(assetRes.headers);
+        const headers = new Headers();
+        for (const key of SAFE_ASSET_ENTITY_HEADERS) {
+          const val = assetRes.headers.get(key);
+          if (val) headers.set(key, val);
+        }
         setCorsHeaders(headers, request);
         if (normalizedKey.endsWith('manifest.json')) {
           headers.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');

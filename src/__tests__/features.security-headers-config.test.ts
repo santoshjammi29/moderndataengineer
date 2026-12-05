@@ -70,12 +70,28 @@ describe("security header single-source invariants & proxy runtime behavior", ()
       const csp = res.headers.get("Content-Security-Policy") || "";
       expect(csp).not.toContain("'unsafe-eval'");
       expect(csp).toContain("https://assets.moderndataengineer.uk");
+      expect(csp).toContain("worker-src 'self' blob:");
+      expect(csp).toContain(
+        "frame-src 'self' https://challenges.cloudflare.com https://clerk.moderndataengineer.uk https://*.clerk.accounts.dev https://*.clerk.com",
+      );
       expect(csp).not.toContain("supabase.co");
       expect(csp).not.toContain("upstash");
       expect(csp).not.toContain("lakehousearchitect");
     } finally {
       vi.stubEnv("NODE_ENV", prevEnv);
     }
+  });
+
+  it("public/_headers enforces baseline security headers on static assets, removes wildcard CORS, and splits mutable HTML/manifest from immutable assets", () => {
+    const headersFile = readFileSync(join(process.cwd(), "public/_headers"), "utf8");
+    expect(headersFile).not.toMatch(/Access-Control-Allow-Origin:\s*\*/i);
+    expect(headersFile).toContain("Strict-Transport-Security: max-age=63072000; includeSubDomains; preload");
+    expect(headersFile).toContain("X-Content-Type-Options: nosniff");
+    expect(headersFile).toContain("X-Frame-Options: DENY");
+    expect(headersFile).toContain("Cross-Origin-Resource-Policy: same-site");
+    expect(headersFile).toMatch(/\/cheatsheets\/html\/\*\s+Cache-Control: public, max-age=0, s-maxage=3600/);
+    expect(headersFile).toMatch(/\/cheatsheets\/html\/\*[\s\S]*Content-Security-Policy:/);
+    expect(headersFile).toMatch(/\/_artifacts\/manifest\.json\s+Cache-Control: public, max-age=60, s-maxage=300/);
   });
 
   it("proxy.ts enforces 429 burst rate limiting on /api/* via fallback limiter when Upstash is absent", async () => {

@@ -20,6 +20,9 @@ describe("Artifacts API CORS Restrictions (BUG-17)", () => {
     const allowOrigin = response.headers.get("Access-Control-Allow-Origin");
     expect(allowOrigin).toBeNull();
     expect(allowOrigin).not.toBe("*");
+    if (response.status === 200) {
+      expect(response.headers.get("Vary")).toContain("Origin");
+    }
   });
 
   it("reflects allowed origins for moderndataengineer.uk", async () => {
@@ -139,7 +142,11 @@ describe("Artifacts API CORS Restrictions (BUG-17)", () => {
             fetch: async () =>
               new Response(JSON.stringify({ ok: true }), {
                 status: 200,
-                headers: { "Access-Control-Allow-Origin": "*" },
+                headers: {
+                  "Access-Control-Allow-Origin": "*",
+                  "X-Frame-Options": "DENY",
+                  ETag: '"v1"',
+                },
               }),
           },
         },
@@ -159,6 +166,18 @@ describe("Artifacts API CORS Restrictions (BUG-17)", () => {
       );
       expect(untrustedRes.status).toBe(200);
       expect(untrustedRes.headers.get("Access-Control-Allow-Origin")).toBeNull();
+      expect(untrustedRes.headers.get("Vary")).toBe("Origin");
+      // Security headers from public/_headers must not be copied onto route responses (prevents DENY, DENY duplication)
+      expect(untrustedRes.headers.get("X-Frame-Options")).toBeNull();
+      expect(untrustedRes.headers.get("etag")).toBe('"v1"');
+
+      const noOriginRes = await mockedGet(
+        new NextRequest(new Request("https://moderndataengineer.uk/api/artifacts/manifest.json")),
+        { params: Promise.resolve({ path: ["manifest.json"] }) },
+      );
+      expect(noOriginRes.status).toBe(200);
+      expect(noOriginRes.headers.get("Access-Control-Allow-Origin")).toBeNull();
+      expect(noOriginRes.headers.get("Vary")).toBe("Origin");
 
       const trustedRes = await mockedGet(
         new NextRequest(
