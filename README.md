@@ -10,6 +10,7 @@ Use the [learning portal](https://moderndataengineer.uk) to practice data engine
 | --- | --- |
 | **Foundations** · [Follow a learning path](https://moderndataengineer.uk/guided-learning) | Choose a level and work through concepts in order. |
 | **Practice** · [Practice a skill](https://moderndataengineer.uk/code-practice) | Open drills and operational exercises for your topic. |
+| **Visual atlas** · [Explore technology maps](https://moderndataengineer.uk/explore/visual-atlas) | Trace a mechanism, open its existing whiteboard, and test it in the proposed banking platform sequence. |
 | [Study an architecture](https://moderndataengineer.uk/architecture) | Compare scenarios and trace design decisions. |
 | **Interview** · [Work through Spark problems and answers](docs/interview_prep/100_spark_data_issues_problems_and_answers.md) | Explain the diagnosis before reading the answer. |
 | **Design** · [Rehearse a whiteboard walkthrough](docs/whiteboard_diagrams/handbook_whiteboard_blueprints.md) | Sketch the data flow and discuss failure points. |

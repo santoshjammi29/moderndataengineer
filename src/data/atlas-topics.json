@@ -1,0 +1,738 @@
+[
+  {
+    "title": "Python",
+    "slug": "python",
+    "board": "python-arrow-polars-architecture",
+    "goal": "Read a bank statement lazily",
+    "flow": [
+      "CSV rows",
+      "Generator",
+      "Validated records",
+      "Batch writer"
+    ],
+    "build": "Parse amounts with Decimal and attach the source line to each rejected row.",
+    "decide": "Compare a generator with a materialized list using peak memory and rows per second.",
+    "verify": "Replay a malformed file and verify that accepted transaction IDs remain unique.",
+    "group": "Programming and queries",
+    "file": "01-python-master",
+    "curriculum": [
+      "Types and references",
+      "Iterators and generators",
+      "Exceptions and resource cleanup",
+      "Profiling and concurrency"
+    ]
+  },
+  {
+    "title": "SQL",
+    "slug": "sql",
+    "board": "sql-server-query-engine-optimization",
+    "goal": "Reconcile posted transactions",
+    "flow": [
+      "Ledger rows",
+      "Filtered accounts",
+      "Grouped totals",
+      "Reconciliation"
+    ],
+    "build": "Declare the grain and use a left join to keep accounts with no activity.",
+    "decide": "Compare actual and estimated row counts before changing an index.",
+    "verify": "Test duplicate keys, missing accounts and NULL amounts separately.",
+    "group": "Programming and queries",
+    "file": "02-sql-master",
+    "curriculum": [
+      "Keys and constraints",
+      "Joins and NULL semantics",
+      "Windows and aggregation",
+      "Transactions and execution plans"
+    ]
+  },
+  {
+    "title": "Spark SQL",
+    "slug": "spark-sql",
+    "board": "spark-catalyst-photon-engine",
+    "goal": "Explain a distributed aggregation",
+    "flow": [
+      "SQL text",
+      "Analyzed plan",
+      "Physical operators",
+      "Result partitions"
+    ],
+    "build": "Aggregate daily debit totals and inspect EXPLAIN FORMATTED.",
+    "decide": "Identify the exchange boundary and compare plan estimates with SQL metrics.",
+    "verify": "Check whether many small tasks or a few slow partitions dominate elapsed time.",
+    "group": "Programming and queries",
+    "file": "03-spark-sql-master",
+    "curriculum": [
+      "Catalogs and views",
+      "Expressions and complex types",
+      "Catalyst and join operators",
+      "Adaptive execution"
+    ]
+  },
+  {
+    "title": "PySpark",
+    "slug": "pyspark",
+    "board": "spark-shuffle-memory-execution",
+    "goal": "Build a repeatable transaction transformation",
+    "flow": [
+      "Source files",
+      "Typed DataFrame",
+      "Column expressions",
+      "Partitioned output"
+    ],
+    "build": "Use explicit schemas and built-in expressions to normalize the ledger.",
+    "decide": "Compare partition sizes on both sides of the first wide transformation.",
+    "verify": "Test nulls and duplicates with a small fixture before scaling the input.",
+    "group": "Programming and queries",
+    "file": "04-pyspark-master",
+    "curriculum": [
+      "Schemas and expressions",
+      "Transformations and actions",
+      "Partitioning and windows",
+      "UDF boundaries and tests"
+    ]
+  },
+  {
+    "title": "Python data libraries",
+    "slug": "python-data-libraries",
+    "board": "python-arrow-polars-architecture",
+    "goal": "Choose an in-memory execution model",
+    "flow": [
+      "Typed columns",
+      "Projection",
+      "Vector operation",
+      "Result batch"
+    ],
+    "build": "Apply the same nullable amount calculation in Pandas and Polars.",
+    "decide": "Measure conversion cost as well as the transformation itself.",
+    "verify": "Check nulls, decimal precision and peak memory at each interchange boundary.",
+    "group": "Programming and queries",
+    "file": "05-python-data-libraries-master",
+    "curriculum": [
+      "NumPy buffers",
+      "Pandas and nullable types",
+      "Polars lazy plans",
+      "Arrow interchange"
+    ]
+  },
+  {
+    "title": "Apache Spark",
+    "slug": "apache-spark",
+    "board": "spark-shuffle-memory-execution",
+    "goal": "Trace a distributed job",
+    "flow": [
+      "Driver plan",
+      "Scheduled stages",
+      "Executor tasks",
+      "Output partitions"
+    ],
+    "build": "Map one aggregation action to jobs, stages and task attempts in the UI.",
+    "decide": "Relate stage boundaries to exchanges and available task slots.",
+    "verify": "Compare task retries with the final output file count.",
+    "group": "Distributed processing",
+    "file": "06-apache-spark-master",
+    "curriculum": [
+      "Driver and executors",
+      "Tasks and partitions",
+      "Stages and exchanges",
+      "Retry and recomputation"
+    ]
+  },
+  {
+    "title": "Spark memory",
+    "slug": "spark-memory",
+    "board": "spark-memory-management-spill",
+    "goal": "Locate pressure in a Spark job",
+    "flow": [
+      "Input partition",
+      "Working set",
+      "Spill files",
+      "Merged output"
+    ],
+    "build": "Record which process fails and whether spilling begins first.",
+    "decide": "Compare peak task memory, shuffle spill and executor concurrency.",
+    "verify": "Repeat with smaller input partitions and record the change in peak memory.",
+    "group": "Distributed processing",
+    "file": "07-spark-memory-master",
+    "curriculum": [
+      "Heap and process memory",
+      "Execution and storage",
+      "Spill and garbage collection",
+      "Driver and executor diagnostics"
+    ]
+  },
+  {
+    "title": "Spark optimization",
+    "slug": "spark-optimization",
+    "board": "spark-data-skew-aqe-optimization",
+    "goal": "Diagnose a slow join",
+    "flow": [
+      "Join inputs",
+      "Exchange",
+      "Adaptive plan",
+      "Joined rows"
+    ],
+    "build": "Capture baseline runtime and output cardinality on a fixed input.",
+    "decide": "Compare the longest task against the median and inspect join-key frequencies.",
+    "verify": "Check the final adaptive plan and verify row counts after tuning.",
+    "group": "Distributed processing",
+    "file": "08-spark-optimization-master",
+    "curriculum": [
+      "Baseline and cardinality",
+      "Pruning and pushdown",
+      "Join selection and skew",
+      "Adaptive plans and benchmarks"
+    ]
+  },
+  {
+    "title": "Structured Streaming",
+    "slug": "structured-streaming",
+    "board": "spark-streaming-state-store",
+    "goal": "Recover a stateful query",
+    "flow": [
+      "Source offsets",
+      "Micro-batch",
+      "Stateful operator",
+      "Sink commit"
+    ],
+    "build": "Track event time and processing time separately for late payments.",
+    "decide": "Estimate retained state from the key cardinality and watermark policy.",
+    "verify": "Restart from a checkpoint and verify duplicates against the sink contract.",
+    "group": "Distributed processing",
+    "file": "09-structured-streaming-master",
+    "curriculum": [
+      "Offsets and checkpoints",
+      "Event time and watermarks",
+      "Stateful windows and joins",
+      "Sink delivery and replay"
+    ]
+  },
+  {
+    "title": "Distributed systems",
+    "slug": "distributed-systems",
+    "board": "distributed-systems-resilience-architecture",
+    "goal": "Handle an ambiguous write",
+    "flow": [
+      "Client request",
+      "Leader write",
+      "Replication",
+      "Acknowledgment"
+    ],
+    "build": "Assign a stable request ID before a retryable payment write.",
+    "decide": "Choose acknowledgment rules from durability and latency requirements.",
+    "verify": "Drop the response after commit and verify the retry outcome.",
+    "group": "Distributed processing",
+    "file": "10-distributed-systems-master",
+    "curriculum": [
+      "Ordering and consistency",
+      "Replication and consensus",
+      "Idempotent retries",
+      "Partitions and recovery"
+    ]
+  },
+  {
+    "title": "Databricks",
+    "slug": "databricks",
+    "board": "databricks-platform-master",
+    "goal": "Place a governed workload",
+    "flow": [
+      "Job definition",
+      "Compute task",
+      "Governed table",
+      "SQL consumer"
+    ],
+    "build": "Trace the execution identity, compute boundary and table privileges.",
+    "decide": "Compare job compute and SQL serving for distinct workload shapes.",
+    "verify": "Capture query history and task logs for a failed production run.",
+    "group": "Databricks and storage",
+    "file": "11-databricks-master",
+    "curriculum": [
+      "Accounts and workspaces",
+      "Compute and SQL warehouses",
+      "Delta and governance",
+      "Jobs and observability"
+    ]
+  },
+  {
+    "title": "Delta Lake",
+    "slug": "delta-lake",
+    "board": "delta-lake-under-the-hood",
+    "goal": "Trace a table version",
+    "flow": [
+      "Input batch",
+      "Data files",
+      "Log commit",
+      "Reader snapshot"
+    ],
+    "build": "Follow a successful append from file creation to a visible version.",
+    "decide": "Inspect conflicting writer operations and retry at a safe boundary.",
+    "verify": "Verify replay behavior and retention requirements before maintenance.",
+    "group": "Databricks and storage",
+    "file": "12-delta-lake-master",
+    "curriculum": [
+      "Data files and log entries",
+      "Snapshot reconstruction",
+      "Concurrent writes and MERGE",
+      "Retention and maintenance"
+    ]
+  },
+  {
+    "title": "Unity Catalog",
+    "slug": "unity-catalog",
+    "board": "unity-catalog-governance",
+    "goal": "Trace table access",
+    "flow": [
+      "Principal",
+      "Catalog and schema",
+      "Table privilege",
+      "Authorized query"
+    ],
+    "build": "List the identity and privileges needed for a reporting query.",
+    "decide": "Review storage access and workspace bindings alongside object permissions.",
+    "verify": "Exercise an allowed reader and a denied reader using test principals.",
+    "group": "Databricks and storage",
+    "file": "13-unity-catalog-master",
+    "curriculum": [
+      "Metastores and workspaces",
+      "Catalogs and schemas",
+      "Principals and grants",
+      "Lineage and auditing"
+    ]
+  },
+  {
+    "title": "Lakeflow",
+    "slug": "lakeflow",
+    "board": "delta-live-tables-pipeline",
+    "goal": "Operate an incremental ingestion flow",
+    "flow": [
+      "Landing files",
+      "Incremental ingestion",
+      "Quality checks",
+      "Target table"
+    ],
+    "build": "Define how a source record becomes eligible for processing.",
+    "decide": "Separate orchestration retries from data-level deduplication.",
+    "verify": "Replay a failed batch and reconcile quarantined records.",
+    "group": "Databricks and storage",
+    "file": "14-lakeflow-master",
+    "curriculum": [
+      "Connectors and Auto Loader",
+      "Declarative pipelines",
+      "Dependencies and quality",
+      "Backfills and recovery"
+    ]
+  },
+  {
+    "title": "Storage formats",
+    "slug": "storage-formats",
+    "board": "open-file-formats-storage",
+    "goal": "Compare scan costs",
+    "flow": [
+      "Source rows",
+      "Encoded columns",
+      "Row groups",
+      "Filtered scan"
+    ],
+    "build": "Write the same transactions to CSV and Parquet.",
+    "decide": "Compare bytes read for narrow projections and selective predicates.",
+    "verify": "Inspect metadata and verify equivalent decimal and timestamp values.",
+    "group": "Databricks and storage",
+    "file": "15-storage-formats-master",
+    "curriculum": [
+      "Rows and columns",
+      "Encoding and compression",
+      "Metadata and row groups",
+      "Projection and predicate filtering"
+    ]
+  },
+  {
+    "title": "Open table formats",
+    "slug": "open-table-formats",
+    "board": "open-table-formats-lakehouse",
+    "goal": "Choose a table protocol",
+    "flow": [
+      "Writer",
+      "Data files",
+      "Metadata commit",
+      "Snapshot reader"
+    ],
+    "build": "Identify how each candidate represents the current table state.",
+    "decide": "Test schema evolution and concurrent updates with the chosen engines.",
+    "verify": "Verify that every consumer supports the features enabled by the writer.",
+    "group": "Databricks and storage",
+    "file": "16-open-table-formats-master",
+    "curriculum": [
+      "Snapshots and manifests",
+      "Schema and partition changes",
+      "Commit coordination",
+      "Reader compatibility"
+    ]
+  },
+  {
+    "title": "Lakehouse architecture",
+    "slug": "lakehouse-architecture",
+    "board": "databricks-medallion-pipeline",
+    "goal": "Define layer contracts",
+    "flow": [
+      "Raw events",
+      "Validated transactions",
+      "Curated balances",
+      "Serving model"
+    ],
+    "build": "Set row grain and replay rules at every layer.",
+    "decide": "Separate independently recoverable storage from compute.",
+    "verify": "Rebuild one day from raw input and compare downstream balances.",
+    "group": "Databricks and storage",
+    "file": "17-lakehouse-architecture-master",
+    "curriculum": [
+      "Landing and validation",
+      "Bronze to silver contracts",
+      "Curated serving tables",
+      "Replay and governance"
+    ]
+  },
+  {
+    "title": "Data engineering",
+    "slug": "data-engineering",
+    "board": "data-ingestion-strategy-matrix",
+    "goal": "Deliver a daily ledger",
+    "flow": [
+      "Source extract",
+      "Landing batch",
+      "Quality gate",
+      "Published table"
+    ],
+    "build": "Record a source watermark, schema and reconciliation total.",
+    "decide": "Define an idempotent publication boundary for each batch.",
+    "verify": "Rerun a completed batch and compare counts, totals and keys.",
+    "group": "Data engineering and integration",
+    "file": "18-data-engineering-master",
+    "curriculum": [
+      "Contracts and grain",
+      "Batch and incremental loads",
+      "Quality and publication",
+      "Backfill and reconciliation"
+    ]
+  },
+  {
+    "title": "Data modeling",
+    "slug": "data-modeling",
+    "board": "kimball-dimensional-star-schema",
+    "goal": "Model account activity",
+    "flow": [
+      "Business event",
+      "Fact grain",
+      "Dimension keys",
+      "Analytical measure"
+    ],
+    "build": "Write one sentence defining a transaction fact row.",
+    "decide": "Choose historical treatment for customer attributes that can change.",
+    "verify": "Check that joins preserve the fact count and additive measures.",
+    "group": "Data engineering and integration",
+    "file": "19-data-modeling-master",
+    "curriculum": [
+      "Keys and relationships",
+      "Facts and dimensions",
+      "SCD and historical joins",
+      "Business measure validation"
+    ]
+  },
+  {
+    "title": "Kafka and CDC",
+    "slug": "kafka-cdc",
+    "board": "cdc-debezium-lakehouse-pipeline",
+    "goal": "Replicate an account change",
+    "flow": [
+      "Source commit",
+      "Change event",
+      "Kafka partition",
+      "Applied change"
+    ],
+    "build": "Track the source position and business key through the pipeline.",
+    "decide": "Distinguish partition ordering from cross-partition ordering.",
+    "verify": "Replay an update and delete and reconcile the sink with the source.",
+    "group": "Data engineering and integration",
+    "file": "20-kafka-cdc-master",
+    "curriculum": [
+      "Log positions and snapshots",
+      "Partition keys and ordering",
+      "Offsets and deletes",
+      "Replay and deduplication"
+    ]
+  },
+  {
+    "title": "Airflow",
+    "slug": "airflow",
+    "board": "apache-airflow-distributed-architecture",
+    "goal": "Backfill a scheduled workflow",
+    "flow": [
+      "Data interval",
+      "DAG run",
+      "Task instances",
+      "Published partition"
+    ],
+    "build": "Derive the input range from the scheduled data interval.",
+    "decide": "Bound backfill concurrency against source and warehouse capacity.",
+    "verify": "Clear one failed task and verify that a retry preserves prior results.",
+    "group": "Data engineering and integration",
+    "file": "21-airflow-master",
+    "curriculum": [
+      "DAGs and intervals",
+      "Operators and dependencies",
+      "Pools and retry limits",
+      "Catchup and backfills"
+    ]
+  },
+  {
+    "title": "dbt",
+    "slug": "dbt",
+    "board": "dbt-analytics-engineering-dag",
+    "goal": "Publish a tested model",
+    "flow": [
+      "Source relation",
+      "Staging model",
+      "Incremental fact",
+      "Data test"
+    ],
+    "build": "Declare source grain and use refs to express dependencies.",
+    "decide": "Compare full refresh and incremental results for late corrections.",
+    "verify": "Test uniqueness and reconcile business totals after a backfill.",
+    "group": "Data engineering and integration",
+    "file": "22-dbt-master",
+    "curriculum": [
+      "Sources and staging",
+      "References and models",
+      "Incremental materialization",
+      "Tests and documentation"
+    ]
+  },
+  {
+    "title": "SQL Server and MPP",
+    "slug": "sql-server-mpp",
+    "board": "sql-server-query-engine-optimization",
+    "goal": "Explain a warehouse join",
+    "flow": [
+      "Query",
+      "Optimizer",
+      "Physical operators",
+      "Result set"
+    ],
+    "build": "Capture the actual plan for a filtered account join.",
+    "decide": "For an MPP engine inspect data movement and distribution skew.",
+    "verify": "Compare logical reads, spills and elapsed time on identical inputs.",
+    "group": "Data engineering and integration",
+    "file": "23-sql-server-mpp-master",
+    "curriculum": [
+      "Indexes and statistics",
+      "Plan estimates and operators",
+      "Distribution and exchanges",
+      "Spills and skew"
+    ]
+  },
+  {
+    "title": "Azure data platform",
+    "slug": "azure-data-platform",
+    "board": "adf-hybrid-integration-runtime",
+    "goal": "Move branch data into analytics",
+    "flow": [
+      "Branch source",
+      "Integration runtime",
+      "Landing storage",
+      "Analytics engine"
+    ],
+    "build": "Trace network reachability and identity for every hop.",
+    "decide": "Separate storage permissions from pipeline control permissions.",
+    "verify": "Test an interrupted transfer and reconcile the landed batch.",
+    "group": "Enterprise cloud and operations",
+    "file": "24-azure-data-platform-master",
+    "curriculum": [
+      "Identity and networking",
+      "Storage and ingestion",
+      "Compute and serving",
+      "Monitoring and recovery"
+    ]
+  },
+  {
+    "title": "Azure Data Factory",
+    "slug": "azure-data-factory",
+    "board": "adf-hybrid-integration-runtime",
+    "goal": "Operate a parameterized copy",
+    "flow": [
+      "Trigger",
+      "Pipeline run",
+      "Copy activity",
+      "Target partition"
+    ],
+    "build": "Pass the source interval and destination partition explicitly.",
+    "decide": "Match the integration runtime to the network boundary.",
+    "verify": "Inspect activity output and retry with the same interval.",
+    "group": "Enterprise cloud and operations",
+    "file": "25-azure-data-factory-master",
+    "curriculum": [
+      "Linked services and datasets",
+      "Copy activities",
+      "Integration runtimes",
+      "Triggers and reruns"
+    ]
+  },
+  {
+    "title": "Microsoft Fabric",
+    "slug": "microsoft-fabric",
+    "board": "fabric-onelake-architecture",
+    "goal": "Trace an analytical workload",
+    "flow": [
+      "Source data",
+      "OneLake item",
+      "Semantic model",
+      "Report query"
+    ],
+    "build": "Map workspace items and identify the persisted table.",
+    "decide": "Measure capacity consumption during refresh and report queries.",
+    "verify": "Test freshness and permissions through the reporting identity.",
+    "group": "Enterprise cloud and operations",
+    "file": "26-microsoft-fabric-master",
+    "curriculum": [
+      "Workspaces and capacities",
+      "OneLake and lakehouses",
+      "Warehouses and models",
+      "Capacity diagnostics"
+    ]
+  },
+  {
+    "title": "Power BI",
+    "slug": "power-bi",
+    "board": "powerbi-dax-engine-context",
+    "goal": "Validate a reporting measure",
+    "flow": [
+      "Report filter",
+      "Semantic relationships",
+      "Measure evaluation",
+      "Visual total"
+    ],
+    "build": "Write a balance measure and state its intended filter context.",
+    "decide": "Compare detail and total rows across two dates and two accounts.",
+    "verify": "Check cardinality, relationship direction and date filters for a wrong total.",
+    "group": "Enterprise cloud and operations",
+    "file": "27-power-bi-master",
+    "curriculum": [
+      "Dimensional models",
+      "Relationships and filters",
+      "DAX measures and context",
+      "Refresh and query profiling"
+    ]
+  },
+  {
+    "title": "DataOps and DevOps",
+    "slug": "dataops-devops",
+    "board": "lakehouse-cicd-promotion-lifecycle",
+    "goal": "Promote a tested pipeline",
+    "flow": [
+      "Versioned source",
+      "Build artifact",
+      "Environment gate",
+      "Release"
+    ],
+    "build": "Build once and identify the immutable artifact in each environment.",
+    "decide": "Isolate runtime identities and environment configuration.",
+    "verify": "Rehearse rollback and reconcile data written during the failed release.",
+    "group": "Enterprise cloud and operations",
+    "file": "28-dataops-devops-master",
+    "curriculum": [
+      "Versioned environments",
+      "Build and test",
+      "Approval and promotion",
+      "Rollback and reconciliation"
+    ]
+  },
+  {
+    "title": "Security and governance",
+    "slug": "security-governance",
+    "board": "lakehouse-access-masking-lifecycle",
+    "goal": "Limit access to sensitive columns",
+    "flow": [
+      "Identity",
+      "Policy evaluation",
+      "Governed view",
+      "Audit event"
+    ],
+    "build": "Classify customer fields and document who needs each one.",
+    "decide": "Check coverage across SQL, exports and downstream caches.",
+    "verify": "Test least-privilege roles and retain evidence of denied access.",
+    "group": "Enterprise cloud and operations",
+    "file": "29-security-governance-master",
+    "curriculum": [
+      "Classification and ownership",
+      "Identity and grants",
+      "Masking and lineage",
+      "Audit and access reviews"
+    ]
+  },
+  {
+    "title": "Reliability and FinOps",
+    "slug": "production-reliability-finops",
+    "board": "lakehouse-finops-cost-optimization",
+    "goal": "Budget for a freshness target",
+    "flow": [
+      "Workload demand",
+      "Compute allocation",
+      "Usage records",
+      "Unit cost"
+    ],
+    "build": "Define freshness and cost per reconciled million rows.",
+    "decide": "Separate idle capacity from compute required at peak load.",
+    "verify": "Run a recovery drill and compare its duration and cost with the budget.",
+    "group": "Enterprise cloud and operations",
+    "file": "30-production-reliability-finops-master",
+    "curriculum": [
+      "Service objectives",
+      "Workload telemetry",
+      "Unit cost and budgets",
+      "Capacity and recovery"
+    ]
+  },
+  {
+    "title": "AI data engineering",
+    "slug": "ai-data-engineering",
+    "board": "governed-agentic-rag-pipeline",
+    "goal": "Retrieve approved policy evidence",
+    "flow": [
+      "Approved documents",
+      "Indexed chunks",
+      "Authorized retrieval",
+      "Cited response"
+    ],
+    "build": "Retain source, version and access metadata with every chunk.",
+    "decide": "Evaluate retrieval relevance and authorized coverage separately.",
+    "verify": "Test revoked access, stale chunks and questions with no supporting source.",
+    "group": "Architecture and AI",
+    "file": "31-ai-data-engineering-master",
+    "curriculum": [
+      "Parsing and chunking",
+      "Embeddings and indexes",
+      "Access-aware retrieval",
+      "Evaluation and monitoring"
+    ]
+  },
+  {
+    "title": "Enterprise data architecture",
+    "slug": "enterprise-data-architect",
+    "board": "lakehouse-bcdr-failover",
+    "goal": "Design a recoverable platform",
+    "flow": [
+      "Business objective",
+      "Service boundary",
+      "Recovery design",
+      "Evidence"
+    ],
+    "build": "Record dependencies, owners and recovery objectives for one data product.",
+    "decide": "Compare restore and replication options against loss and downtime budgets.",
+    "verify": "Run failover with synthetic accounts and reconcile the recovered ledger.",
+    "group": "Architecture and AI",
+    "file": "32-enterprise-data-architect-master",
+    "curriculum": [
+      "Requirements and boundaries",
+      "Sizing and isolation",
+      "Cost and failure analysis",
+      "Migration and recovery"
+    ]
+  }
+]

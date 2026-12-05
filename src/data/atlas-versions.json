@@ -1,0 +1,154 @@
+[
+  {
+    "id": "V00",
+    "title": "Local development environment",
+    "component": "Versioned fixture",
+    "output": "Local ledger file",
+    "verify": "Confirm that a fresh checkout reproduces the same fixture totals.",
+    "slug": "python"
+  },
+  {
+    "id": "V01",
+    "title": "Python transaction processor",
+    "component": "Row parser",
+    "output": "Validated records",
+    "verify": "Quarantine malformed amounts and preserve their source line.",
+    "slug": "python"
+  },
+  {
+    "id": "V02",
+    "title": "Relational banking database",
+    "component": "Ledger tables",
+    "output": "Committed transactions",
+    "verify": "Reject a duplicate transaction ID inside a transaction.",
+    "slug": "sql"
+  },
+  {
+    "id": "V03",
+    "title": "Reusable ETL framework",
+    "component": "Batch runner",
+    "output": "Run manifest",
+    "verify": "Rerun yesterday's batch and verify identical account totals.",
+    "slug": "data-engineering"
+  },
+  {
+    "id": "V04",
+    "title": "Distributed PySpark processing",
+    "component": "Spark executors",
+    "output": "Partitioned ledger",
+    "verify": "Reconcile distributed output with the local fixture.",
+    "slug": "pyspark"
+  },
+  {
+    "id": "V05",
+    "title": "Spark SQL analytics",
+    "component": "SQL aggregations",
+    "output": "Daily account balances",
+    "verify": "Trace the exchange used to group balances by account.",
+    "slug": "spark-sql"
+  },
+  {
+    "id": "V06",
+    "title": "Delta Lake persistence",
+    "component": "Delta writer",
+    "output": "Versioned ledger",
+    "verify": "Read two snapshots and explain the balance difference.",
+    "slug": "delta-lake"
+  },
+  {
+    "id": "V07",
+    "title": "Medallion lakehouse",
+    "component": "Layer contracts",
+    "output": "Curated products",
+    "verify": "Rebuild one curated day from retained raw data.",
+    "slug": "lakehouse-architecture"
+  },
+  {
+    "id": "V08",
+    "title": "Incremental CDC and SCD",
+    "component": "Change applier",
+    "output": "Account history",
+    "verify": "Apply a late status change and check effective date intervals.",
+    "slug": "kafka-cdc"
+  },
+  {
+    "id": "V09",
+    "title": "Automated ingestion and orchestration",
+    "component": "Scheduled DAG",
+    "output": "Published intervals",
+    "verify": "Backfill a missing interval and verify downstream freshness.",
+    "slug": "airflow"
+  },
+  {
+    "id": "V10",
+    "title": "Real-time fraud event processing",
+    "component": "Stateful query",
+    "output": "Fraud alert stream",
+    "verify": "Inject late events and inspect the alert delivery contract.",
+    "slug": "structured-streaming"
+  },
+  {
+    "id": "V11",
+    "title": "Spark performance optimization",
+    "component": "Adaptive join plan",
+    "output": "Runtime profile",
+    "verify": "Reduce tail task time while preserving alert counts.",
+    "slug": "spark-optimization"
+  },
+  {
+    "id": "V12",
+    "title": "Enterprise governance",
+    "component": "Catalog grants",
+    "output": "Governed datasets",
+    "verify": "Verify authorized and restricted roles using synthetic identities.",
+    "slug": "unity-catalog"
+  },
+  {
+    "id": "V13",
+    "title": "CI/CD and infrastructure automation",
+    "component": "Release pipeline",
+    "output": "Versioned deployment",
+    "verify": "Promote one artifact and rehearse rollback.",
+    "slug": "dataops-devops"
+  },
+  {
+    "id": "V14",
+    "title": "Production monitoring and reliability",
+    "component": "Freshness monitor",
+    "output": "Incident evidence",
+    "verify": "Delay a batch and measure detection and recovery time.",
+    "slug": "production-reliability-finops"
+  },
+  {
+    "id": "V15",
+    "title": "Enterprise scale and FinOps",
+    "component": "Usage allocation",
+    "output": "Unit-cost report",
+    "verify": "Attribute shared compute to workloads and explain idle costs.",
+    "slug": "production-reliability-finops"
+  },
+  {
+    "id": "V16",
+    "title": "Disaster recovery and modernization",
+    "component": "Recovery environment",
+    "output": "Restored ledger",
+    "verify": "Measure restore duration and verify balances at the recovery point.",
+    "slug": "enterprise-data-architect"
+  },
+  {
+    "id": "V17",
+    "title": "Governed AI data products",
+    "component": "Policy retrieval",
+    "output": "Cited responses",
+    "verify": "Test source attribution and revocation for a policy document.",
+    "slug": "ai-data-engineering"
+  },
+  {
+    "id": "V18",
+    "title": "Principal architect enterprise platform",
+    "component": "Product ownership model",
+    "output": "Architecture decision record",
+    "verify": "Defend capacity, isolation and recovery trade-offs with measured evidence.",
+    "slug": "enterprise-data-architect"
+  }
+]

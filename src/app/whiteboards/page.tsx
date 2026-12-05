@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { WhiteboardsClient } from "./whiteboards-client";
@@ -46,6 +47,9 @@ export default function WhiteboardsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      <nav aria-label="Related visual learning" className="mx-auto max-w-6xl px-6 pt-5">
+        <Link href="/explore/visual-atlas" className="underline underline-offset-4">Explore the technology atlas and banking project</Link>
+      </nav>
       <Suspense
         fallback={
           <div className="py-24 text-center text-sm text-[var(--muted-foreground)] flex flex-col items-center justify-center gap-3">
