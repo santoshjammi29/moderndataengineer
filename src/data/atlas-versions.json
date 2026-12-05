@@ -5,7 +5,12 @@
     "component": "Versioned fixture",
     "output": "Local ledger file",
     "verify": "Confirm that a fresh checkout reproduces the same fixture totals.",
-    "slug": "python"
+    "slug": "python",
+    "layer": "Development",
+    "source": "Fixture repository",
+    "target": "Local ledger file",
+    "edge": "Provides deterministic test input",
+    "risk": "Fixture drift invalidates comparisons."
   },
   {
     "id": "V01",
@@ -13,7 +18,12 @@
     "component": "Row parser",
     "output": "Validated records",
     "verify": "Quarantine malformed amounts and preserve their source line.",
-    "slug": "python"
+    "slug": "python",
+    "layer": "Processing",
+    "source": "Local ledger file",
+    "target": "Transaction parser",
+    "edge": "Reads source rows",
+    "risk": "Malformed rows can disappear from totals."
   },
   {
     "id": "V02",
@@ -21,7 +31,12 @@
     "component": "Ledger tables",
     "output": "Committed transactions",
     "verify": "Reject a duplicate transaction ID inside a transaction.",
-    "slug": "sql"
+    "slug": "sql",
+    "layer": "Storage",
+    "source": "Transaction parser",
+    "target": "Ledger database",
+    "edge": "Commits validated transactions",
+    "risk": "Duplicate events may be counted twice."
   },
   {
     "id": "V03",
@@ -29,7 +44,12 @@
     "component": "Batch runner",
     "output": "Run manifest",
     "verify": "Rerun yesterday's batch and verify identical account totals.",
-    "slug": "data-engineering"
+    "slug": "data-engineering",
+    "layer": "Operations",
+    "source": "ETL runner",
+    "target": "Transaction parser",
+    "edge": "Controls replay by batch ID",
+    "risk": "A retry can publish a batch twice."
   },
   {
     "id": "V04",
@@ -37,7 +57,12 @@
     "component": "Spark executors",
     "output": "Partitioned ledger",
     "verify": "Reconcile distributed output with the local fixture.",
-    "slug": "pyspark"
+    "slug": "pyspark",
+    "layer": "Processing",
+    "source": "Ledger database",
+    "target": "Spark processing",
+    "edge": "Supplies a partitioned extract",
+    "risk": "Skew can overload a single executor."
   },
   {
     "id": "V05",
@@ -45,7 +70,12 @@
     "component": "SQL aggregations",
     "output": "Daily account balances",
     "verify": "Trace the exchange used to group balances by account.",
-    "slug": "spark-sql"
+    "slug": "spark-sql",
+    "layer": "Analytics",
+    "source": "Spark processing",
+    "target": "Daily balances",
+    "edge": "Aggregates account activity",
+    "risk": "An incorrect join grain changes reported totals."
   },
   {
     "id": "V06",
@@ -53,7 +83,12 @@
     "component": "Delta writer",
     "output": "Versioned ledger",
     "verify": "Read two snapshots and explain the balance difference.",
-    "slug": "delta-lake"
+    "slug": "delta-lake",
+    "layer": "Storage",
+    "source": "Spark processing",
+    "target": "Delta ledger",
+    "edge": "Publishes versioned data",
+    "risk": "Concurrent writes may require a safe retry."
   },
   {
     "id": "V07",
@@ -61,7 +96,12 @@
     "component": "Layer contracts",
     "output": "Curated products",
     "verify": "Rebuild one curated day from retained raw data.",
-    "slug": "lakehouse-architecture"
+    "slug": "lakehouse-architecture",
+    "layer": "Storage",
+    "source": "Delta ledger",
+    "target": "Curated products",
+    "edge": "Provides replayable source history",
+    "risk": "A schema change can break downstream contracts."
   },
   {
     "id": "V08",
@@ -69,7 +109,12 @@
     "component": "Change applier",
     "output": "Account history",
     "verify": "Apply a late status change and check effective date intervals.",
-    "slug": "kafka-cdc"
+    "slug": "kafka-cdc",
+    "layer": "Integration",
+    "source": "Ledger database",
+    "target": "CDC applier",
+    "edge": "Emits changes with source positions",
+    "risk": "Late or out-of-order updates can corrupt history."
   },
   {
     "id": "V09",
@@ -77,7 +122,12 @@
     "component": "Scheduled DAG",
     "output": "Published intervals",
     "verify": "Backfill a missing interval and verify downstream freshness.",
-    "slug": "airflow"
+    "slug": "airflow",
+    "layer": "Operations",
+    "source": "Scheduled DAG",
+    "target": "CDC applier",
+    "edge": "Schedules incremental intervals",
+    "risk": "Overlapping backfills can exceed source capacity."
   },
   {
     "id": "V10",
@@ -85,7 +135,12 @@
     "component": "Stateful query",
     "output": "Fraud alert stream",
     "verify": "Inject late events and inspect the alert delivery contract.",
-    "slug": "structured-streaming"
+    "slug": "structured-streaming",
+    "layer": "Processing",
+    "source": "CDC applier",
+    "target": "Fraud stream",
+    "edge": "Supplies transaction change events",
+    "risk": "Late events and sink retries affect alerts."
   },
   {
     "id": "V11",
@@ -93,7 +148,12 @@
     "component": "Adaptive join plan",
     "output": "Runtime profile",
     "verify": "Reduce tail task time while preserving alert counts.",
-    "slug": "spark-optimization"
+    "slug": "spark-optimization",
+    "layer": "Operations",
+    "source": "Execution telemetry",
+    "target": "Spark processing",
+    "edge": "Informs join and partition tuning",
+    "risk": "A faster plan may silently change the output grain."
   },
   {
     "id": "V12",
@@ -101,7 +161,12 @@
     "component": "Catalog grants",
     "output": "Governed datasets",
     "verify": "Verify authorized and restricted roles using synthetic identities.",
-    "slug": "unity-catalog"
+    "slug": "unity-catalog",
+    "layer": "Governance",
+    "source": "Catalog policies",
+    "target": "Curated products",
+    "edge": "Authorize reads of governed tables",
+    "risk": "Uncontrolled export paths can bypass table rules."
   },
   {
     "id": "V13",
@@ -109,7 +174,12 @@
     "component": "Release pipeline",
     "output": "Versioned deployment",
     "verify": "Promote one artifact and rehearse rollback.",
-    "slug": "dataops-devops"
+    "slug": "dataops-devops",
+    "layer": "Operations",
+    "source": "Release pipeline",
+    "target": "Scheduled DAG",
+    "edge": "Promotes the versioned workflow",
+    "risk": "Partial promotion can mix incompatible versions."
   },
   {
     "id": "V14",
@@ -117,7 +187,12 @@
     "component": "Freshness monitor",
     "output": "Incident evidence",
     "verify": "Delay a batch and measure detection and recovery time.",
-    "slug": "production-reliability-finops"
+    "slug": "production-reliability-finops",
+    "layer": "Operations",
+    "source": "Scheduled DAG",
+    "target": "Freshness monitor",
+    "edge": "Emits interval completion evidence",
+    "risk": "A healthy job can still publish stale data."
   },
   {
     "id": "V15",
@@ -125,7 +200,12 @@
     "component": "Usage allocation",
     "output": "Unit-cost report",
     "verify": "Attribute shared compute to workloads and explain idle costs.",
-    "slug": "production-reliability-finops"
+    "slug": "production-reliability-finops",
+    "layer": "Operations",
+    "source": "Compute usage",
+    "target": "Cost allocation",
+    "edge": "Provides metered workload records",
+    "risk": "Idle costs can distort product-level estimates."
   },
   {
     "id": "V16",
@@ -133,7 +213,12 @@
     "component": "Recovery environment",
     "output": "Restored ledger",
     "verify": "Measure restore duration and verify balances at the recovery point.",
-    "slug": "enterprise-data-architect"
+    "slug": "enterprise-data-architect",
+    "layer": "Recovery",
+    "source": "Delta ledger",
+    "target": "Recovery environment",
+    "edge": "Supplies retained restore inputs",
+    "risk": "Missing dependencies can invalidate a restore."
   },
   {
     "id": "V17",
@@ -141,7 +226,12 @@
     "component": "Policy retrieval",
     "output": "Cited responses",
     "verify": "Test source attribution and revocation for a policy document.",
-    "slug": "ai-data-engineering"
+    "slug": "ai-data-engineering",
+    "layer": "Analytics",
+    "source": "Authorized policy index",
+    "target": "Policy retrieval",
+    "edge": "Returns evidence within the user access scope",
+    "risk": "Revoked policy content may remain in an index."
   },
   {
     "id": "V18",
@@ -149,6 +239,11 @@
     "component": "Product ownership model",
     "output": "Architecture decision record",
     "verify": "Defend capacity, isolation and recovery trade-offs with measured evidence.",
-    "slug": "enterprise-data-architect"
+    "slug": "enterprise-data-architect",
+    "layer": "Governance",
+    "source": "Product owners",
+    "target": "Service objectives",
+    "edge": "Assign ownership and acceptance thresholds",
+    "risk": "An unowned dependency can invalidate recovery goals."
   }
 ]

@@ -89,3 +89,34 @@ async function overview(file,title,subtitle,groups) {
 await overview('ecosystem','Data engineering visual atlas','Choose a domain, trace a mechanism and verify it on a synthetic ledger.',[...new Set(topics.map(t=>t.group))].map(group=>[group,topics.filter(t=>t.group===group).map(t=>t.title)]));
 const phases=[['Develop locally',0,4],['Scale processing',4,7],['Integrate data',7,10],['Operate and govern',10,13],['Deliver reliably',13,16],['Design for recovery and AI',16,19]];
 await overview('banking-evolution','Banking platform evolution','Proposed architecture exercises from a local fixture to a governed enterprise platform.',phases.map(([name,start,end])=>[name,versions.slice(start,end).map(v=>v.id+'  '+v.title)]));
+
+// Keep each relationship stable across versions so consecutive snapshots can be compared.
+for (const [index,version] of versions.entries()) {
+  const active=versions.slice(0,index+1);
+  const out=['<svg xmlns="http://www.w3.org/2000/svg" width="7680" height="4320" viewBox="0 0 1920 1080"><rect width="1920" height="1080" fill="#0d1824"/>',
+    label(60,56,version.id+'  /  Proposed banking architecture',24,'#7ce4cb',true),
+    label(60,112,version.title,45,'#f3f8ff',true),
+    label(60,158,'Each row traces a single dependency. The version identifies when the relationship was introduced.',23,'#c7d9e5')];
+  const headers=[[60,'Version'],[192,'Domain'],[422,'Source'],[846,'Target'],[1260,'Relationship']];
+  headers.forEach(([x,title])=>out.push(label(x,216,title,22,'#7ce4cb',true)));
+  for (const [j,step] of active.entries()) {
+    const y=264+j*39;
+    if(j===index) out.push('<rect x="44" y="'+(y-29)+'" width="1825" height="38" rx="5" fill="#284453"/>');
+    for (const [x,t] of [[60,step.id+(j===index?' +':'')],[192,step.layer],[422,step.source],[846,step.target],[1260,step.edge]]) {
+      out.push(label(x,y,t,21,'#f3f8ff',j===index));
+    }
+    out.push('<path d="M766 '+(y-6)+' h45 m-9 -7 l9 7 -9 7" fill="none" stroke="#7ce4cb" stroke-width="2"/>');
+  }
+  out.push(label(60,1038,'New risk  /  '+version.risk,22,'#7ce4cb'));
+  const svg=out.join('')+'</svg>';
+  const stem=resolve(output,version.id+'-architecture');
+  await writeFile(stem+'.svg',svg);
+  await sharp(Buffer.from(svg)).png({palette:true}).toFile(stem+'.png');
+  await sharp(Buffer.from(svg)).resize(1440).webp({quality:82}).toFile(stem+'.webp');
+}
+const details=JSON.parse(await readFile('src/data/atlas-mechanisms.json','utf8'));
+for (const detail of details) {
+  const topic=topics.find(t=>t.slug===detail.topic);
+  if (!topic) throw new Error('Unknown mechanism topic: '+detail.topic);
+  await cachedRender(detail.file,[topic.title,detail.title,detail.subtitle,detail.flow,detail.panels,'Modern Data Engineer  /  '+new URL(detail.reference).hostname]);
+}

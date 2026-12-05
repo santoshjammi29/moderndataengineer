@@ -1,3 +1,4 @@
+import mechanisms from "@/data/atlas-mechanisms.json";
 import { AtlasViewer } from "../atlas-viewer";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -43,12 +44,31 @@ export default async function AtlasDetail({params}: Props) {
       <ol className="mt-3 list-inside list-decimal space-y-1">{topic.curriculum.map(s=><li key={s}>{s}</li>)}</ol></section>}
     <section><h2 className="text-2xl font-semibold">{version ? "Work through the stage" : "Trace the flow"}</h2>
       <ol className="mt-3 list-inside list-decimal space-y-1">{steps.map((s,i)=><li key={i}>{s}</li>)}</ol></section>
+    {version && <section className="space-y-4">
+      <h2 className="text-2xl font-semibold">Architecture at {version.id}</h2>
+      <p>{version.source} → {version.target}. {version.edge}. {version.risk}</p>
+      <a className="underline" href={file+"-architecture.svg"}>Open the cumulative architecture diagram</a>
+      <details><summary className="cursor-pointer">Read the component relationships through {version.id}</summary>
+        <ol className="mt-3 space-y-2">{versions.slice(0,versionIndex+1).map(v=><li key={v.id}>
+          <strong>{v.id} · {v.source} → {v.target}.</strong> {v.edge}.
+        </li>)}</ol></details>
+      <a download className="underline" href={file+"-architecture.png"}>Download the architecture snapshot (8K PNG)</a>
+    </section>}
     {version ? <section><h2 className="text-2xl font-semibold">Practice this stage</h2>
       <p className="mt-2">Add {version.component.toLowerCase()} to produce {version.output.toLowerCase()}. {version.verify}</p>
       <Link className="underline" href={root+"/"+topic.slug}>{topic.title} technology atlas</Link>
     </section> : <section className="grid gap-4 sm:grid-cols-3">
       {Object.entries({Implement:topic.build,Investigate:topic.decide,Verify:topic.verify}).map(([heading,body])=><div className="rounded-xl border p-4" key={heading}><h2 className="font-semibold">{heading}</h2><p className="mt-2">{body}</p></div>)}
     </section>}
+    {!version && mechanisms.filter(m=>m.topic===slug).map(m=><section key={m.file} className="space-y-3">
+      <h2 className="text-2xl font-semibold">{m.title}</h2>
+      <p>{m.subtitle}</p>
+      <AtlasViewer file={"/visual-atlas/"+m.file} title={m.title}/>
+      <ol className="list-inside list-decimal">{m.flow.map(s=><li key={s}>{s}</li>)}</ol>
+      {m.panels.map(([heading,body])=><p key={heading}><strong>{heading}.</strong> {body}</p>)}
+      <p className="flex flex-wrap gap-4 underline"><a href={m.reference}>Official documentation</a>
+        <a download href={"/visual-atlas/"+m.file+"-4k.png"}>Download the 4K whiteboard</a></p>
+    </section>)}
     <nav className="flex flex-wrap gap-5 underline" aria-label="Related learning">
       {board && <Link href={"/whiteboards?diagram="+board.id}>{board.title} whiteboard</Link>}
       {board?.docLink && <a href={board.docLink}>Whiteboard documentation reference</a>}

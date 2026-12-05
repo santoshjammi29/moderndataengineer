@@ -26,3 +26,5 @@ Across all scanned checkouts, 784 paths yielded 287 distinct byte hashes. Run `n
 ## Review scope
 
 Dimensions and expected export formats were checked for all 51 detail pages. Each topic-to-whiteboard ID resolved in the catalog. The existing whiteboards retain their original assets. Their technical claims, near-duplicate appearance, and complete concept coverage still require individual review. The inventory makes no inference about accuracy from a hash match.
+
+The four supporting mechanism whiteboards cover Spark unified memory, adaptive join selection, Delta write conflicts and Airflow interval replay. Their sources link to the upstream documentation. Each banking stage also includes a cumulative component relationship diagram and its newly introduced operational risk.
