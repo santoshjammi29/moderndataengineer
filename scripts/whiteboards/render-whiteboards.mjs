@@ -29,15 +29,15 @@ const FONT_COMIC_REG = loadFontDataUri("ComicNeue-Regular.ttf");
 const FONT_PATRICK = loadFontDataUri("PatrickHand-Regular.ttf");
 
 export const PALETTE = {
-  red:    { fill: "#FADCDC", stroke: "#C04A4A", head: "#111111", badge: "#B91C1C" },
-  blue:   { fill: "#D2EBFA", stroke: "#2C78BE", head: "#111111", badge: "#1D4ED8" },
-  yellow: { fill: "#FDF0CC", stroke: "#D49B2A", head: "#111111", badge: "#B45309" },
-  purple: { fill: "#EFE0FA", stroke: "#7D4CB8", head: "#111111", badge: "#6B21A8" },
-  green:  { fill: "#CFF0D6", stroke: "#2E8540", head: "#111111", badge: "#15803D" },
-  mint:   { fill: "#EBF8EE", stroke: "#2E8540", head: "#111111", badge: "#15803D" },
-  slate:  { fill: "#F1F5F9", stroke: "#475569", head: "#111111", badge: "#334155" },
-  orange: { fill: "#FDE3CA", stroke: "#C96A24", head: "#111111", badge: "#C2410C" },
-  white:  { fill: "#FFFFFF", stroke: "#1E293B", head: "#111111", badge: "#334155" },
+  red:    { fill: "#FBA4A4", stroke: "#1A1A1A", head: "#111111", badge: "#C94A4A" },
+  blue:   { fill: "#A5D2F7", stroke: "#1A1A1A", head: "#111111", badge: "#1D4ED8" },
+  yellow: { fill: "#FAD188", stroke: "#1A1A1A", head: "#111111", badge: "#B45309" },
+  purple: { fill: "#D3B5F5", stroke: "#1A1A1A", head: "#111111", badge: "#6B21A8" },
+  green:  { fill: "#B2E2B2", stroke: "#1A1A1A", head: "#111111", badge: "#3A9D5D" },
+  mint:   { fill: "#B2E2B2", stroke: "#1A1A1A", head: "#111111", badge: "#3A9D5D" },
+  slate:  { fill: "#F2F4F7", stroke: "#1A1A1A", head: "#111111", badge: "#334155" },
+  orange: { fill: "#FAD188", stroke: "#1A1A1A", head: "#111111", badge: "#C2410C" },
+  white:  { fill: "#F5F6F8", stroke: "#1A1A1A", head: "#111111", badge: "#334155" },
 };
 
 function mulberry32(seed) {
@@ -138,25 +138,36 @@ function renderArrow(a, idx) {
 
   let labelHtml = "";
   if (a.label) {
-    const raw = String(a.label);
-    const isNarrow = isHorizontal && span < 105 && raw.length > 7;
-    const fz = isNarrow ? 12.5 : 15;
-    if (isNarrow && raw.includes(" ")) {
-      const words = raw.split(" ");
-      const half = Math.ceil(words.length / 2);
-      const l1 = words.slice(0, half).join(" ");
-      const l2 = words.slice(half).join(" ");
-      const topY = ly - 15;
+    const raw = String(a.label).trim();
+    const upper = raw.toUpperCase();
+    if (upper === "YES" || upper === "NO") {
+      const pillFill = upper === "YES" ? "#3A9D5D" : "#C94A4A";
+      const pw = upper === "YES" ? 48 : 42;
+      const ph = 24;
       labelHtml = `
-        <text x="${lx}" y="${topY}" text-anchor="middle" font-family="'Comic Neue', sans-serif" font-size="${fz}" font-weight="700" fill="${color}" stroke="#FFFFFF" stroke-width="5.5" paint-order="stroke">
-          <tspan x="${lx}" dy="0">${esc(l1)}</tspan>
-          <tspan x="${lx}" dy="14">${esc(l2)}</tspan>
-        </text>
+        <rect x="${lx - pw / 2}" y="${ly - ph / 2}" width="${pw}" height="${ph}" rx="8" fill="${pillFill}" stroke="#1A1A1A" stroke-width="1.8"/>
+        <text x="${lx}" y="${ly + 5.5}" text-anchor="middle" font-family="'Comic Neue', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">${upper}</text>
       `;
     } else {
-      labelHtml = `
-        <text x="${lx}" y="${ly}" text-anchor="middle" font-family="'Comic Neue', sans-serif" font-size="${fz}" font-weight="700" fill="${color}" stroke="#FFFFFF" stroke-width="5.5" paint-order="stroke">${esc(raw)}</text>
-      `;
+      const isNarrow = isHorizontal && span < 105 && raw.length > 7;
+      const fz = isNarrow ? 12.5 : 15;
+      if (isNarrow && raw.includes(" ")) {
+        const words = raw.split(" ");
+        const half = Math.ceil(words.length / 2);
+        const l1 = words.slice(0, half).join(" ");
+        const l2 = words.slice(half).join(" ");
+        const topY = ly - 15;
+        labelHtml = `
+          <text x="${lx}" y="${topY}" text-anchor="middle" font-family="'Comic Neue', sans-serif" font-size="${fz}" font-weight="700" fill="${color}" stroke="#FFFFFF" stroke-width="5.5" paint-order="stroke">
+            <tspan x="${lx}" dy="0">${esc(l1)}</tspan>
+            <tspan x="${lx}" dy="14">${esc(l2)}</tspan>
+          </text>
+        `;
+      } else {
+        labelHtml = `
+          <text x="${lx}" y="${ly}" text-anchor="middle" font-family="'Comic Neue', sans-serif" font-size="${fz}" font-weight="700" fill="${color}" stroke="#FFFFFF" stroke-width="5.5" paint-order="stroke">${esc(raw)}</text>
+        `;
+      }
     }
   }
 
@@ -177,7 +188,8 @@ export function buildWhiteboardHtml(spec) {
     .map((b, i) => {
       const pal = PALETTE[b.color || "slate"] || PALETTE.slate;
       if (b.shape === "diamond") {
-        return sketchyDiamond(b.x + b.w / 2, b.y + b.h / 2, b.w, b.h, pal.stroke, pal.fill, seedBase + i * 37);
+        // Decision nodes use rounded neutral gray rectangles (#F2F4F7) per whiteboard-decision-tree-diagrams skill
+        return sketchyRoundedRect(b.x, b.y, b.w, b.h, 16, "#1A1A1A", "#F2F4F7", seedBase + i * 37);
       }
       return sketchyRoundedRect(b.x, b.y, b.w, b.h, b.r ?? 18, pal.stroke, pal.fill, seedBase + i * 37);
     })
@@ -418,6 +430,7 @@ export function buildWhiteboardHtml(spec) {
   .wb-list li {
     padding-left: 17px;
     position: relative;
+    overflow-wrap: anywhere;
   }
   .wb-list li::before {
     content: "•";
@@ -672,12 +685,29 @@ export async function renderSpecs(specs) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const specFile = process.argv[2];
-  if (!specFile) {
-    console.error("Usage: node scripts/whiteboards/render-whiteboards.mjs <spec-module.mjs>");
+  const args = process.argv.slice(2);
+  const skipIdx = args.indexOf("--skip-json");
+  let skipSet = new Set();
+  if (skipIdx !== -1 && args[skipIdx + 1]) {
+    const raw = JSON.parse(fs.readFileSync(args[skipIdx + 1], "utf8"));
+    skipSet = new Set(Array.isArray(raw) ? raw : raw.done || []);
+    args.splice(skipIdx, 2);
+  }
+  const specFiles = args;
+  if (specFiles.length === 0) {
+    console.error("Usage: node scripts/whiteboards/render-whiteboards.mjs [--skip-json progress.json] <spec-module.mjs> [...]");
     process.exit(1);
   }
-  const mod = await import(path.resolve(specFile));
-  const specs = mod.default || mod.SPECS;
-  await renderSpecs(specs);
+  const allSpecs = [];
+  for (const sf of specFiles) {
+    const mod = await import(path.resolve(sf));
+    const specs = mod.default || mod.SPECS;
+    for (const s of specs) {
+      if (s.outPath && s.outPath.startsWith("assets/whiteboards/") && !skipSet.has(s.file)) {
+        allSpecs.push(s);
+      }
+    }
+  }
+  console.log(`Rendering ${allSpecs.length} whiteboards (skipping ${skipSet.size} already AI-generated)...`);
+  await renderSpecs(allSpecs);
 }
