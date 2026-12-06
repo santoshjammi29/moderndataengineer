@@ -1,15 +1,13 @@
 #!/usr/bin/env node
 /**
- * Authentic Hand-Drawn Marker Whiteboard Renderer (v6)
- * Matches the canonical AI hand-drawn whiteboard style (catalyst_photon_engine.webp):
- *  - Uniform embedded upright Comic Neue (Bold + Regular) rounded marker typography
- *  - Diagram-wide typography harmonization: even font sizing across all peer cards & banners
- *  - Pure solid white paper canvas (#FFFFFF, no grid, no watermark)
- *  - Crisp 2.6px organic hand-drawn rounded borders (rx=18) matching warm pastel fills
- *  - Uniform userSpaceOnUse open-V arrowheads (2.6px stroke) identical across arrows & legend
- *  - Collision-free arrow labels with crisp white pill backings on vertical shafts
- *  - Sleek full-width horizontal bottom legend bar (or compact corner legend when bottom is occupied)
- *  - DOM-verified auto-fit pass guaranteeing ZERO text clipping or mid-word breaks
+ * Authentic Hand-Drawn Marker Whiteboard Renderer (v7)
+ * Built to match canonical AI hand-drawn whiteboards (catalyst_photon_engine.webp):
+ *  - Thick upright rounded whiteboard marker typography ('Chalkboard SE', 'Comic Neue')
+ *  - Large, bold, EVEN font sizing across all peer cards (20–24px body, 24–28px titles, 18–20px subtitles)
+ *  - Zero dead whitespace: balanced vertical distribution, generous code/table sizing, tight legend placement
+ *  - Authentic hand-drawn sketchy rounded boxes (rx=26, bowed organic edges, double-pass felt-tip marker ink + SVG ink filter)
+ *  - Uniform thick 3.0px hand-drawn open-V arrowheads identical across all connectors & legend
+ *  - Large readable 17–18px bold arrow labels with clean white pill backings
  */
 
 import fs from "node:fs";
@@ -70,21 +68,38 @@ function esc(s) {
     .replaceAll('"', "&quot;");
 }
 
-function sketchyRoundedRect(x, y, w, h, r, stroke, fill, seed) {
+function buildHandDrawnRectPath(x, y, w, h, r, seed, amp = 2.0) {
   const rand = mulberry32(seed);
-  const j = (amp = 1.1) => (rand() - 0.5) * 2 * amp;
-  const rx = Math.min(r, w / 4, h / 4);
-  const p1 = `M ${x + rx + j(0.6)} ${y + j(0.6)}
-    Q ${x + w / 2 + j(1.1)} ${y + j(1.0)} ${x + w - rx + j(0.6)} ${y + j(0.6)}
-    Q ${x + w + j(0.6)} ${y + j(0.6)} ${x + w + j(0.6)} ${y + rx + j(0.6)}
-    Q ${x + w + j(1.0)} ${y + h / 2 + j(1.1)} ${x + w + j(0.6)} ${y + h - rx + j(0.6)}
-    Q ${x + w + j(0.6)} ${y + h + j(0.6)} ${x + w - rx + j(0.6)} ${y + h + j(0.6)}
-    Q ${x + w / 2 + j(1.1)} ${y + h + j(1.0)} ${x + rx + j(0.6)} ${y + h + j(0.6)}
-    Q ${x + j(0.6)} ${y + h + j(0.6)} ${x + j(0.6)} ${y + h - rx + j(0.6)}
-    Q ${x + j(1.0)} ${y + h / 2 + j(1.1)} ${x + j(0.6)} ${y + rx + j(0.6)}
-    Q ${x + j(0.6)} ${y + j(0.6)} ${x + rx + j(0.6)} ${y + j(0.6)} Z`;
+  const j = (scale = 1) => (rand() - 0.5) * 2 * amp * scale;
+  const rx = Math.min(r, w / 3.4, h / 3.4);
 
-  return `<path d="${p1}" fill="${fill}" stroke="${stroke}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // Subtle multi-point bowed edges for genuine freehand whiteboard feel (no sharp geometric lines)
+  const topMidX = x + w * (0.48 + (rand() - 0.5) * 0.08);
+  const botMidX = x + w * (0.52 + (rand() - 0.5) * 0.08);
+  const rightMidY = y + h * (0.5 + (rand() - 0.5) * 0.08);
+  const leftMidY = y + h * (0.5 + (rand() - 0.5) * 0.08);
+
+  return `M ${(x + rx + j(0.5)).toFixed(1)} ${(y + j(0.6)).toFixed(1)}
+    Q ${topMidX.toFixed(1)} ${(y + j(1.15)).toFixed(1)} ${(x + w - rx + j(0.5)).toFixed(1)} ${(y + j(0.6)).toFixed(1)}
+    C ${(x + w - rx * 0.35 + j(0.4)).toFixed(1)} ${(y + j(0.5)).toFixed(1)}, ${(x + w + j(0.5)).toFixed(1)} ${(y + rx * 0.35 + j(0.4)).toFixed(1)}, ${(x + w + j(0.6)).toFixed(1)} ${(y + rx + j(0.5)).toFixed(1)}
+    Q ${(x + w + j(1.15)).toFixed(1)} ${rightMidY.toFixed(1)} ${(x + w + j(0.6)).toFixed(1)} ${(y + h - rx + j(0.5)).toFixed(1)}
+    C ${(x + w + j(0.5)).toFixed(1)} ${(y + h - rx * 0.35 + j(0.4)).toFixed(1)}, ${(x + w - rx * 0.35 + j(0.4)).toFixed(1)} ${(y + h + j(0.5)).toFixed(1)}, ${(x + w - rx + j(0.5)).toFixed(1)} ${(y + h + j(0.6)).toFixed(1)}
+    Q ${botMidX.toFixed(1)} ${(y + h + j(1.15)).toFixed(1)} ${(x + rx + j(0.5)).toFixed(1)} ${(y + h + j(0.6)).toFixed(1)}
+    C ${(x + rx * 0.35 + j(0.4)).toFixed(1)} ${(y + h + j(0.5)).toFixed(1)}, ${(x + j(0.5)).toFixed(1)} ${(y + h - rx * 0.35 + j(0.4)).toFixed(1)}, ${(x + j(0.6)).toFixed(1)} ${(y + h - rx + j(0.5)).toFixed(1)}
+    Q ${(x + j(1.15)).toFixed(1)} ${leftMidY.toFixed(1)} ${(x + j(0.6)).toFixed(1)} ${(y + rx + j(0.5)).toFixed(1)}
+    C ${(x + j(0.5)).toFixed(1)} ${(y + rx * 0.35 + j(0.4)).toFixed(1)}, ${(x + rx * 0.35 + j(0.4)).toFixed(1)} ${(y + j(0.5)).toFixed(1)}, ${(x + rx + j(0.5)).toFixed(1)} ${(y + j(0.6)).toFixed(1)} Z`;
+}
+
+function sketchyRoundedRect(x, y, w, h, r, stroke, fill, seed) {
+  const softR = Math.max(r, 24);
+  const pPrimary = buildHandDrawnRectPath(x, y, w, h, softR, seed, 2.2);
+  const pOverstroke = buildHandDrawnRectPath(x, y, w, h, softR, seed + 7919, 2.8);
+  return `
+    <g filter="url(#marker-ink)">
+      <path d="${pPrimary}" fill="${fill}" stroke="${stroke}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${pOverstroke}" fill="none" stroke="${stroke}" stroke-width="1.35" stroke-opacity="0.48" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  `;
 }
 
 function sketchyDiamond(cx, cy, w, h, stroke, fill, seed) {
@@ -212,39 +227,39 @@ function renderArrow(a, idx, seedBase = 1) {
     const upper = raw.toUpperCase();
     if (upper === "YES" || upper === "NO") {
       const pillFill = upper === "YES" ? "#3A9D5D" : "#C94A4A";
-      const pw = upper === "YES" ? 48 : 42;
-      const ph = 24;
+      const pw = upper === "YES" ? 56 : 48;
+      const ph = 28;
       labelHtml = `
-        <rect x="${(lx - pw / 2).toFixed(1)}" y="${(ly - ph / 2).toFixed(1)}" width="${pw}" height="${ph}" rx="8" fill="${pillFill}" stroke="#1A1A1A" stroke-width="1.8"/>
-        <text x="${lx.toFixed(1)}" y="${(ly + 5.2).toFixed(1)}" text-anchor="middle" font-family="'Comic Neue', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">${upper}</text>
+        <rect x="${(lx - pw / 2).toFixed(1)}" y="${(ly - ph / 2).toFixed(1)}" width="${pw}" height="${ph}" rx="10" fill="${pillFill}" stroke="#1A1A1A" stroke-width="2.2"/>
+        <text x="${lx.toFixed(1)}" y="${(ly + 6).toFixed(1)}" text-anchor="middle" font-family="'Chalkboard SE', 'Comic Neue', sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">${upper}</text>
       `;
     } else if (!isHorizontal) {
       // Crisp white rounded pill behind vertical shaft labels so the line cleanly pauses behind text
-      const fz = 14;
-      const estW = Math.max(46, Math.round(raw.length * 7.8 + 14));
-      const ph = 21;
+      const fz = 17;
+      const estW = Math.max(58, Math.round(raw.length * 9.6 + 18));
+      const ph = 25;
       labelHtml = `
-        <rect x="${(lx - estW / 2).toFixed(1)}" y="${(ly - ph / 2).toFixed(1)}" width="${estW}" height="${ph}" rx="6" fill="#FFFFFF"/>
-        <text x="${lx.toFixed(1)}" y="${(ly + 5).toFixed(1)}" text-anchor="middle" font-family="'Comic Neue', sans-serif" font-size="${fz}" font-weight="700" fill="${color}">${esc(raw)}</text>
+        <rect x="${(lx - estW / 2).toFixed(1)}" y="${(ly - ph / 2).toFixed(1)}" width="${estW}" height="${ph}" rx="8" fill="#FFFFFF"/>
+        <text x="${lx.toFixed(1)}" y="${(ly + 6).toFixed(1)}" text-anchor="middle" font-family="'Chalkboard SE', 'Comic Neue', sans-serif" font-size="${fz}" font-weight="700" fill="${color}">${esc(raw)}</text>
       `;
     } else {
-      const isNarrow = span < 95 && raw.length > 8;
-      const fz = isNarrow ? 13 : 14.5;
+      const isNarrow = span < 95 && raw.length > 7;
+      const fz = span < 75 ? 14.5 : isNarrow ? 15.5 : 17.5;
       if (isNarrow && raw.includes(" ")) {
         const words = raw.split(" ");
         const half = Math.ceil(words.length / 2);
         const l1 = words.slice(0, half).join(" ");
         const l2 = words.slice(half).join(" ");
-        const topY = ly - 14;
+        const topY = ly - 17;
         labelHtml = `
-          <text x="${lx.toFixed(1)}" y="${topY.toFixed(1)}" text-anchor="middle" font-family="'Comic Neue', sans-serif" font-size="${fz}" font-weight="700" fill="${color}" stroke="#FFFFFF" stroke-width="5.5" paint-order="stroke">
+          <text x="${lx.toFixed(1)}" y="${topY.toFixed(1)}" text-anchor="middle" font-family="'Chalkboard SE', 'Comic Neue', sans-serif" font-size="${fz}" font-weight="700" fill="${color}" stroke="#FFFFFF" stroke-width="6.5" paint-order="stroke">
             <tspan x="${lx.toFixed(1)}" dy="0">${esc(l1)}</tspan>
-            <tspan x="${lx.toFixed(1)}" dy="14.5">${esc(l2)}</tspan>
+            <tspan x="${lx.toFixed(1)}" dy="17.5">${esc(l2)}</tspan>
           </text>
         `;
       } else {
         labelHtml = `
-          <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-family="'Comic Neue', sans-serif" font-size="${fz}" font-weight="700" fill="${color}" stroke="#FFFFFF" stroke-width="5.5" paint-order="stroke">${esc(raw)}</text>
+          <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-family="'Chalkboard SE', 'Comic Neue', sans-serif" font-size="${fz}" font-weight="700" fill="${color}" stroke="#FFFFFF" stroke-width="6.5" paint-order="stroke">${esc(raw)}</text>
         `;
       }
     }
@@ -252,7 +267,7 @@ function renderArrow(a, idx, seedBase = 1) {
 
   return `
     <g data-arrow="${idx}">
-      <path d="${pathD}" fill="none" stroke="${color}" stroke-width="2.6" ${dashed} stroke-linecap="round" stroke-linejoin="round" marker-end="${marker}"/>
+      <path d="${pathD}" fill="none" stroke="${color}" stroke-width="3.0" ${dashed} stroke-linecap="round" stroke-linejoin="round" marker-end="${marker}"/>
       ${labelHtml}
     </g>
   `;
@@ -287,13 +302,13 @@ export function buildWhiteboardHtml(spec) {
     .map((b) => {
       const pal = PALETTE[b.color || "slate"] || PALETTE.slate;
       const isDiamond = b.shape === "diamond";
-      const pad = isDiamond ? "14px 24px" : (b.pad || "16px 20px");
+      const pad = isDiamond ? "14px 24px" : (b.pad || "18px 22px");
 
-      // Uniform baseline sizing (Diagram-wide harmonizer below guarantees even sizing & zero clipping!)
+      // Large, readable marker baseline (Harmonizer grows & balances across all peer cards!)
       const hasCode = Boolean(b.code);
       const hasTable = Boolean(b.table);
-      const autoFont = b.fontSize || 18;
-      const autoTitle = b.titleSize || (isDiamond ? 19 : hasCode || hasTable ? 21 : 22);
+      const autoFont = b.fontSize || 21.5;
+      const autoTitle = b.titleSize || (isDiamond ? 22 : hasCode || hasTable ? 24.5 : 26);
       const align = isDiamond || b.center ? "text-align:center;align-items:center;justify-content:center;" : "";
 
       const bulletsHtml = (b.bullets || [])
@@ -361,15 +376,21 @@ export function buildWhiteboardHtml(spec) {
 
   const maxBoxBottom = Math.max(0, ...(spec.boxes || []).map((b) => (b.y || 0) + (b.h || 0)));
   const useFullWidthBar = !spec.legendPos && maxBoxBottom <= 822;
+  // Pull the horizontal legend bar closer to the boxes when there's a large vertical gap, eliminating dead white voids
+  const barTop = Math.min(826, Math.max(maxBoxBottom + 24, 792));
 
-  const legendArrowSolid = `<svg width="64" height="18" viewBox="0 0 64 18"><line x1="2" y1="9" x2="56" y2="9" stroke="#1A1A1A" stroke-width="2.6" stroke-linecap="round"/><path d="M 46 3.5 L 57 9 L 46 14.5" fill="none" stroke="#1A1A1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  const legendArrowDashed = `<svg width="64" height="18" viewBox="0 0 64 18"><line x1="2" y1="9" x2="56" y2="9" stroke="#1A1A1A" stroke-width="2.6" stroke-dasharray="9 6" stroke-linecap="round"/><path d="M 46 3.5 L 57 9 L 46 14.5" fill="none" stroke="#1A1A1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const legendArrowSolid = `<svg width="72" height="22" viewBox="0 0 72 22"><line x1="2" y1="11" x2="62" y2="11" stroke="#1A1A1A" stroke-width="3.0" stroke-linecap="round"/><path d="M 50 4.5 L 63 11 L 50 17.5" fill="none" stroke="#1A1A1A" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const legendArrowDashed = `<svg width="72" height="22" viewBox="0 0 72 22"><line x1="2" y1="11" x2="62" y2="11" stroke="#1A1A1A" stroke-width="3.0" stroke-dasharray="9 6" stroke-linecap="round"/><path d="M 50 4.5 L 63 11 L 50 17.5" fill="none" stroke="#1A1A1A" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  const legendBarBg = useFullWidthBar && !spec.hideLegend
+    ? sketchyRoundedRect(34, barTop, W - 68, 54, 18, "#1A1A1A", "#FFFFFF", seedBase + 9999)
+    : "";
 
   const legendHtml = spec.hideLegend
     ? ""
     : useFullWidthBar
       ? `
-      <div class="wb-legend wb-legend-bar">
+      <div class="wb-legend wb-legend-bar" style="top:${barTop}px;height:54px;">
         <div class="wb-legend-row">
           ${legendArrowSolid}
           <span>${esc(legend.solid)}</span>
@@ -429,7 +450,7 @@ export function buildWhiteboardHtml(spec) {
     height: ${H}px;
     overflow: hidden;
     background: #FFFFFF;
-    font-family: 'Comic Neue', sans-serif;
+    font-family: 'Chalkboard SE', 'Comic Neue', sans-serif;
     color: #111111;
     -webkit-font-smoothing: antialiased;
   }
@@ -440,33 +461,35 @@ export function buildWhiteboardHtml(spec) {
   }
   .wb-header {
     position: absolute;
-    top: 14px;
+    top: 10px;
     left: 36px;
     right: 36px;
     text-align: center;
     z-index: 5;
   }
   .wb-title {
-    font-family: 'Comic Neue', 'Patrick Hand', sans-serif;
-    font-size: 40px;
+    font-family: 'Chalkboard SE', 'Comic Neue', sans-serif;
+    font-size: 44px;
     font-weight: 700;
     color: #0D0D0D;
     letter-spacing: -0.3px;
     line-height: 1.08;
+    white-space: nowrap;
   }
   .wb-subtitle {
-    font-family: 'Comic Neue', 'Patrick Hand', sans-serif;
-    font-size: 21px;
+    font-family: 'Chalkboard SE', 'Comic Neue', sans-serif;
+    font-size: 22px;
     font-weight: 700;
     color: #1F1F1F;
-    margin-top: 3px;
+    margin-top: 2px;
     line-height: 1.15;
+    white-space: nowrap;
   }
   .wb-section-head {
     position: absolute;
     text-align: center;
-    font-family: 'Comic Neue', 'Patrick Hand', sans-serif;
-    font-size: 23px;
+    font-family: 'Chalkboard SE', 'Comic Neue', sans-serif;
+    font-size: 24px;
     font-weight: 700;
     color: #111111;
     z-index: 5;
@@ -491,43 +514,43 @@ export function buildWhiteboardHtml(spec) {
     position: absolute;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 10px;
     overflow: hidden;
     z-index: 3;
   }
   .wb-box-title {
-    font-family: 'Comic Neue', 'Patrick Hand', sans-serif;
+    font-family: 'Chalkboard SE', 'Comic Neue', sans-serif;
     font-weight: 700;
+    text-align: center;
+    line-height: 1.14;
+  }
+  .wb-box-sub {
+    font-family: 'Chalkboard SE', 'Comic Neue', sans-serif;
+    font-size: 18.5px;
+    font-weight: 700;
+    color: #1F1F1F;
     text-align: center;
     line-height: 1.16;
   }
-  .wb-box-sub {
-    font-family: 'Comic Neue', 'Patrick Hand', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    color: #2D2D2D;
-    text-align: center;
-    line-height: 1.15;
-  }
   .wb-body {
-    font-family: 'Comic Neue', sans-serif;
-    font-weight: 700;
-    color: #141414;
-    line-height: 1.28;
+    font-family: 'Chalkboard SE', 'Comic Neue', sans-serif;
+    font-weight: 400;
+    color: #111111;
+    line-height: 1.26;
     text-align: center;
   }
   .wb-list {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    font-family: 'Comic Neue', sans-serif;
-    color: #141414;
-    line-height: 1.32;
-    font-weight: 700;
+    gap: 10px;
+    font-family: 'Chalkboard SE', 'Comic Neue', sans-serif;
+    color: #111111;
+    line-height: 1.26;
+    font-weight: 400;
   }
   .wb-list li {
-    padding-left: 17px;
+    padding-left: 19px;
     position: relative;
     overflow-wrap: break-word;
     word-break: normal;
@@ -540,52 +563,55 @@ export function buildWhiteboardHtml(spec) {
     color: #111111;
   }
   .wb-code {
-    background: rgba(255,255,255,0.92);
-    border: 2px solid #4A5568;
-    border-radius: 12px;
-    padding: 7px 10px;
-    font-family: 'Menlo', 'SF Mono', 'Consolas', monospace;
-    font-size: 12px;
+    background: rgba(255,255,255,0.95);
+    border: 2.4px solid #1A1A1A;
+    border-radius: 14px;
+    padding: 10px 13px;
+    font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+    font-size: 14.5px;
+    font-weight: 600;
     line-height: 1.38;
     color: #111111;
     white-space: pre-wrap;
     word-break: normal;
     overflow-wrap: break-word;
     font-variant-ligatures: none;
+    margin-top: auto;
   }
   .wb-badges {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 6px;
-    padding-top: 4px;
+    gap: 8px;
+    padding-top: 6px;
+    margin-top: auto;
   }
   .wb-badge {
-    font-family: 'Comic Neue', 'Patrick Hand', sans-serif;
-    font-size: 14px;
+    font-family: 'Chalkboard SE', 'Comic Neue', sans-serif;
+    font-size: 16px;
     font-weight: 700;
-    padding: 2px 11px;
+    padding: 3px 13px;
     border-radius: 999px;
   }
   .wb-table {
     width: 100%;
     border-collapse: collapse;
-    font-family: 'Comic Neue', sans-serif;
-    font-weight: 700;
-    font-size: 15.5px;
+    font-family: 'Chalkboard SE', 'Comic Neue', sans-serif;
+    font-weight: 400;
+    font-size: 17px;
     background: rgba(255,255,255,0.96);
-    border-radius: 10px;
+    border-radius: 12px;
     overflow: hidden;
   }
   .wb-table th, .wb-table td {
-    border: 1.8px solid #4A5568;
-    padding: 8px 10px;
+    border: 2px solid #2D3748;
+    padding: 9px 12px;
     text-align: left;
-    line-height: 1.26;
+    line-height: 1.25;
   }
   .wb-table th {
     background: #E2E8F0;
-    font-family: 'Comic Neue', 'Patrick Hand', sans-serif;
+    font-family: 'Chalkboard SE', 'Comic Neue', sans-serif;
     font-weight: 700;
     color: #111111;
   }
@@ -594,34 +620,34 @@ export function buildWhiteboardHtml(spec) {
     left: 34px;
     bottom: 18px;
     background: #FFFFFF;
-    border: 2.6px solid #1A1A1A;
-    border-radius: 16px;
-    padding: 9px 18px;
+    border: 3px solid #1A1A1A;
+    border-radius: 20px;
+    padding: 10px 20px;
     z-index: 6;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    font-family: 'Comic Neue', sans-serif;
+    gap: 5px;
+    font-family: 'Chalkboard SE', 'Comic Neue', sans-serif;
     font-weight: 700;
-    font-size: 16px;
+    font-size: 18px;
   }
   .wb-legend-bar {
     left: 34px;
     right: 34px;
-    bottom: 16px;
-    height: 48px;
+    bottom: auto;
+    background: transparent;
+    border: none;
     padding: 0 28px;
     flex-direction: row;
     align-items: center;
     justify-content: space-evenly;
-    gap: 36px;
-    border-radius: 14px;
-    font-size: 18px;
+    gap: 40px;
+    font-size: 20.5px;
   }
   .wb-legend-title {
-    font-family: 'Comic Neue', 'Patrick Hand', sans-serif;
+    font-family: 'Chalkboard SE', 'Comic Neue', sans-serif;
     font-weight: 700;
-    font-size: 19px;
+    font-size: 20px;
     color: #111111;
   }
   .wb-legend-row {
@@ -640,13 +666,24 @@ export function buildWhiteboardHtml(spec) {
     </header>
     ${sectionHeadersHtml}
     <svg class="wb-svg-bg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="marker-ink" x="-3%" y="-3%" width="106%" height="106%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.65" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
       ${svgBgBoxes}
+      ${legendBarBg}
     </svg>
     ${htmlBoxes}
     <svg class="wb-svg-arrows" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <marker id="arrow-open" markerUnits="userSpaceOnUse" viewBox="0 0 18 18" refX="14" refY="9" markerWidth="15" markerHeight="15" orient="auto-start-reverse">
-          <path d="M 3 3.5 L 14 9 L 3 14.5" fill="none" stroke="#1A1A1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <filter id="marker-ink-arrow" x="-8%" y="-8%" width="116%" height="116%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="11" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.35" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <marker id="arrow-open" markerUnits="userSpaceOnUse" viewBox="0 0 22 22" refX="17" refY="11" markerWidth="18" markerHeight="18" orient="auto-start-reverse">
+          <path d="M 4 4.5 L 17 11 L 4 17.5" fill="none" stroke="#1A1A1A" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
         </marker>
       </defs>
       ${svgArrows}
@@ -673,15 +710,30 @@ export async function renderSpecs(specs) {
       await page.setContent(html, { waitUntil: "load" });
       await page.evaluate(async () => {
         await document.fonts.ready;
-        // Diagram-Wide Typography Harmonizer (v6):
-        // Guarantees EVEN font sizing across all peer cards & banners with ZERO text clipping.
+        // Pass 0: Guarantee single-line header title & subtitle NEVER wrap onto boxes!
+        for (const sel of [".wb-title", ".wb-subtitle"]) {
+          const el = document.querySelector(sel);
+          if (!el) continue;
+          let g = 0;
+          while (el.scrollWidth > el.clientWidth + 1 && g < 30) {
+            g++;
+            const cur = parseFloat(getComputedStyle(el).fontSize);
+            if (cur <= 15) break;
+            el.style.fontSize = `${(cur - 1).toFixed(1)}px`;
+          }
+        }
+
+        // Diagram-Wide Typography & Whitespace Harmonizer (v7):
+        // 1. Keeps font sizes LARGE, BOLD & EVEN across all peer cards (target 20–24px)
+        // 2. Eliminates dead internal whitespace by evenly distributing bullet spacing & centering banners
+        // 3. Guarantees ZERO text clipping on any card
         const allBoxes = Array.from(document.querySelectorAll(".wb-box"));
         const contentBoxes = [];
 
         const contentHeight = (box) => {
           const boxRect = box.getBoundingClientRect();
           const cs = getComputedStyle(box);
-          const padB = parseFloat(cs.paddingBottom) || 14;
+          const padB = parseFloat(cs.paddingBottom) || 16;
           let maxBottom = boxRect.top;
           for (const ch of box.children) {
             const r = ch.getBoundingClientRect();
@@ -694,36 +746,42 @@ export async function renderSpecs(specs) {
           const list = box.querySelector(".wb-list");
           const body = box.querySelector(".wb-body");
           const title = box.querySelector(".wb-box-title");
+          const sub = box.querySelector(".wb-box-sub");
           const code = box.querySelector(".wb-code");
           const table = box.querySelector(".wb-table");
           let guard = 0;
-          while (box.scrollHeight > box.clientHeight + 1 && guard < 28) {
+          while (box.scrollHeight > box.clientHeight + 1 && guard < 32) {
             guard++;
             if (list) {
               const cur = parseFloat(getComputedStyle(list).fontSize);
-              if (cur > 13) list.style.fontSize = `${(cur - 0.5).toFixed(2)}px`;
-              list.style.gap = `${Math.max(3, 8 - Math.floor(guard / 4))}px`;
-              list.style.lineHeight = "1.24";
+              if (cur > 15) list.style.fontSize = `${(cur - 0.5).toFixed(2)}px`;
+              list.style.gap = `${Math.max(4, 10 - Math.floor(guard / 4))}px`;
+              list.style.lineHeight = "1.22";
             }
             if (body) {
               const cur = parseFloat(getComputedStyle(body).fontSize);
-              if (cur > 13) body.style.fontSize = `${(cur - 0.5).toFixed(2)}px`;
+              if (cur > 15) body.style.fontSize = `${(cur - 0.5).toFixed(2)}px`;
             }
             if (title) {
               const cur = parseFloat(getComputedStyle(title).fontSize);
-              if (cur > 17) title.style.fontSize = `${(cur - 0.4).toFixed(2)}px`;
+              if (cur > 19.5) title.style.fontSize = `${(cur - 0.45).toFixed(2)}px`;
+            }
+            if (sub) {
+              const cur = parseFloat(getComputedStyle(sub).fontSize);
+              if (cur > 15.5) sub.style.fontSize = `${(cur - 0.3).toFixed(2)}px`;
             }
             if (code) {
               const cur = parseFloat(getComputedStyle(code).fontSize);
-              if (cur > 10.5) code.style.fontSize = `${(cur - 0.35).toFixed(2)}px`;
+              if (cur > 12) code.style.fontSize = `${(cur - 0.35).toFixed(2)}px`;
+              code.style.padding = `${Math.max(6, 10 - Math.floor(guard / 5))}px 11px`;
             }
             if (table) {
               const cur = parseFloat(getComputedStyle(table).fontSize);
-              if (cur > 12) table.style.fontSize = `${(cur - 0.4).toFixed(2)}px`;
+              if (cur > 13) table.style.fontSize = `${(cur - 0.4).toFixed(2)}px`;
             }
-            box.style.gap = `${Math.max(4, 7 - Math.floor(guard / 5))}px`;
-            box.style.paddingTop = `${Math.max(10, 16 - Math.floor(guard / 4))}px`;
-            box.style.paddingBottom = `${Math.max(10, 16 - Math.floor(guard / 4))}px`;
+            box.style.gap = `${Math.max(5, 10 - Math.floor(guard / 5))}px`;
+            box.style.paddingTop = `${Math.max(11, 18 - Math.floor(guard / 4))}px`;
+            box.style.paddingBottom = `${Math.max(11, 18 - Math.floor(guard / 4))}px`;
           }
         };
 
@@ -732,35 +790,40 @@ export async function renderSpecs(specs) {
           const list = box.querySelector(".wb-list");
           const body = box.querySelector(".wb-body");
           const title = box.querySelector(".wb-box-title");
+          const sub = box.querySelector(".wb-box-sub");
           const code = box.querySelector(".wb-code");
           const table = box.querySelector(".wb-table");
           const isContainerOnly = !list && !body && !code && !table;
           if (isContainerOnly) {
-            if (title) title.style.fontSize = "24px";
+            if (title) title.style.fontSize = "26px";
             continue;
           }
-          const isBanner = box.clientWidth >= 900 && box.clientHeight <= 170;
+          const isBanner = box.clientWidth >= 850 && box.clientHeight <= 235;
           if (isBanner) {
             box.style.justifyContent = "center";
-            if (title) title.style.fontSize = "22px";
-            if (list) list.style.fontSize = "17.5px";
-            if (body) body.style.fontSize = "17.5px";
+            box.style.gap = "12px";
+            if (title) title.style.fontSize = "24.5px";
+            if (list) list.style.fontSize = "20.5px";
+            if (body) body.style.fontSize = "20.5px";
+            if (code) {
+              code.style.marginTop = "4px";
+              code.style.fontSize = "16.5px";
+            }
           }
           shrinkBoxIfNeeded(box);
-          contentBoxes.push({ box, list, body, title, code, table, isBanner });
+          contentBoxes.push({ box, list, body, title, sub, code, table, isBanner });
         }
 
-        // Pass 2: Harmonize peer card typography (lockstep uniform font size across normal cards!)
+        // Pass 2: Harmonize peer card typography (lockstep LARGE & EVEN font size across normal cards!)
         const cards = contentBoxes.filter((c) => !c.isBanner && (c.list || c.body));
         if (cards.length > 0) {
           const getTextSize = (c) => parseFloat(getComputedStyle(c.list || c.body).fontSize);
-          const getTitleSize = (c) => c.title ? parseFloat(getComputedStyle(c.title).fontSize) : 22;
+          const getTitleSize = (c) => c.title ? parseFloat(getComputedStyle(c.title).fontSize) : 25;
 
-          // Step 2a: Equalize downward so no card is drastically larger than its siblings
           const minCardText = Math.min(...cards.map(getTextSize));
           const minCardTitle = Math.min(...cards.map(getTitleSize));
-          const uniformText = Math.max(14.5, Math.min(20, minCardText + 0.5));
-          const uniformTitle = Math.max(18.5, Math.min(23.5, minCardTitle + 0.5));
+          const uniformText = Math.max(17.5, Math.min(23.5, minCardText + 0.6));
+          const uniformTitle = Math.max(21, Math.min(27, minCardTitle + 0.6));
 
           for (const c of cards) {
             if (c.list) c.list.style.fontSize = `${uniformText.toFixed(2)}px`;
@@ -768,36 +831,53 @@ export async function renderSpecs(specs) {
             if (c.title) c.title.style.fontSize = `${uniformTitle.toFixed(2)}px`;
           }
 
-          // Step 2b: Lockstep grow ALL cards together if every card has generous spare room
+          // Lockstep grow ALL cards together if every card has spare room
           let step = 0;
-          while (step < 10) {
+          while (step < 14) {
             step++;
             const curText = getTextSize(cards[0]);
-            if (curText >= 20.5) break;
+            if (curText >= 24.5) break;
             const maxFill = Math.max(...cards.map((c) => contentHeight(c.box) / c.box.clientHeight));
             const anyOverflow = cards.some((c) => c.box.scrollHeight > c.box.clientHeight + 1);
-            if (anyOverflow || maxFill >= 0.84) break;
+            if (anyOverflow || maxFill >= 0.88) break;
             const nextText = curText + 0.5;
-            const nextTitle = Math.min(24, getTitleSize(cards[0]) + 0.35);
+            const nextTitle = Math.min(28, getTitleSize(cards[0]) + 0.4);
             for (const c of cards) {
               if (c.list) c.list.style.fontSize = `${nextText.toFixed(2)}px`;
               if (c.body) c.body.style.fontSize = `${nextText.toFixed(2)}px`;
               if (c.title) c.title.style.fontSize = `${nextTitle.toFixed(2)}px`;
             }
-            // Roll back if any card started overflowing
             if (cards.some((c) => c.box.scrollHeight > c.box.clientHeight + 1)) {
               for (const c of cards) {
                 if (c.list) c.list.style.fontSize = `${curText.toFixed(2)}px`;
                 if (c.body) c.body.style.fontSize = `${curText.toFixed(2)}px`;
-                if (c.title) c.title.style.fontSize = `${(nextTitle - 0.35).toFixed(2)}px`;
+                if (c.title) c.title.style.fontSize = `${(nextTitle - 0.4).toFixed(2)}px`;
               }
               break;
             }
           }
 
-          // Step 2c: Final safety shrink guarantee (ZERO clipping on any card)
+          // Final safety shrink guarantee (ZERO clipping on any card)
           for (const c of cards) {
             shrinkBoxIfNeeded(c.box);
+          }
+
+          // Pass 2d: Eliminate dead bottom whitespace inside cards while keeping ALL card titles top-aligned!
+          // Gently distribute spare vertical space across bullet gaps (max 26px gap) without shifting card titles down
+          for (const c of cards) {
+            if (c.box.scrollHeight > c.box.clientHeight) continue;
+            const spare = c.box.clientHeight - contentHeight(c.box);
+            if (spare > 36 && c.list && c.list.children.length >= 2) {
+              const items = c.list.children.length;
+              const curGap = parseFloat(getComputedStyle(c.list).gap) || 10;
+              const extraPerGap = Math.min(18, Math.floor((spare * 0.65) / (items - 1)));
+              if (extraPerGap > 1) {
+                c.list.style.gap = `${curGap + extraPerGap}px`;
+              }
+              shrinkBoxIfNeeded(c.box);
+            } else if (spare > 36 && c.body && !c.list && !c.code) {
+              c.box.style.justifyContent = "center";
+            }
           }
         }
 
@@ -805,13 +885,13 @@ export async function renderSpecs(specs) {
         for (const c of contentBoxes) {
           if (c.table && !c.list && !c.body) {
             let tGuard = 0;
-            while (contentHeight(c.box) < c.box.clientHeight * 0.88 && c.box.scrollHeight <= c.box.clientHeight && tGuard < 14) {
+            while (contentHeight(c.box) < c.box.clientHeight * 0.90 && c.box.scrollHeight <= c.box.clientHeight && tGuard < 16) {
               tGuard++;
               const cur = parseFloat(getComputedStyle(c.table).fontSize);
-              if (cur >= 19) break;
+              if (cur >= 20.5) break;
               c.table.style.fontSize = `${(cur + 0.5).toFixed(2)}px`;
               for (const cell of c.table.querySelectorAll("th, td")) {
-                cell.style.padding = `${8 + Math.floor(tGuard / 2)}px 11px`;
+                cell.style.padding = `${9 + Math.floor(tGuard / 2)}px 12px`;
               }
             }
             shrinkBoxIfNeeded(c.box);
