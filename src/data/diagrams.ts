@@ -174,7 +174,7 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
     "description": "Architectural breakdown of the dual-engine execution model powering DAX analytical queries: the single-threaded Formula Engine (FE) and the highly parallel, in-memory Storage Engine (SE / VertiPaq). Details the internal transition mechanism where `CALCULATE()` and `CALCULATETABLE()` transform existing Row Contexts into equivalent Filter Contexts, triggering SE xmSQL queries, data cache lookups, and callback evaluations.",
     "architectNotes": "High-concurrency enterprise BI solutions depend on shifting computational weight from the single-threaded Formula Engine into the multi-threaded Storage Engine. When measures invoke `CALCULATE` inside large iterative loops (e.g. `SUMX`), Context Transition forces row-by-row filter context evaluation, collapsing parallelism and triggering catastrophic CPU bottlenecks. Enterprise semantic models must replace iterative context transitions with set-based matrix calculations and pre-aggregated dimensional views.",
     "keyPoints": [
-      "Dual-Engine Architecture: Queries are coordinated by the Formula Engine (FE - single-threaded, executes complex logic, Janino bytecode) and executed by the Storage Engine (SE / VertiPaq - multi-threaded, scans compressed column indexes).",
+      "Dual-Engine Architecture: Queries are coordinated by the Formula Engine (FE — single-threaded C++ engine executing complex DAX logic and iterators) and executed by the Storage Engine (SE / VertiPaq — multi-threaded C++ engine scanning compressed column segments).",
       "Context Transition Mechanism: `CALCULATE()` inspects all active Row Contexts (from iteration loops or calculated columns) and converts each current row value into an equivalent Filter Context predicate.",
       "xmSQL Generation: The Storage Engine translates filter contexts into internal xmSQL queries to scan VertiPaq compressed dictionaries, utilizing SIMD parallelism across multiple CPU cores.",
       "VertiPaq Data Cache: SE caches query results in an ephemeral cache; identical or subset DAX queries retrieve results directly from memory without re-scanning column partitions.",
@@ -1134,7 +1134,7 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
     ],
     "failureModesAndTriage": [
       "Slow Query Planning Time (Metadata Latency): Reading table takes 30+ seconds before execution starts; table has thousands of uncheckpointed JSON commits; run a dummy append or checkpoint write to compact the transaction log.",
-      "ConcurrentAppendException: Multiple streaming or batch jobs commit simultaneously to the same table; configure `spark.databricks.delta.concurrency.maxRetryCommitAttempts` or partition target table to eliminate conflict overlap.",
+      "ConcurrentAppendException: Multiple streaming or batch jobs commit simultaneously to overlapping partitions or files; enable Deletion Vectors and Row-Level Concurrency (or isolate concurrent writes by disjoint partition predicates) to eliminate conflict overlap.",
       "Corrupt Table State / Missing Files: Third-party process directly deleted Parquet files from object storage bypassing Delta log; run `FSCK REPAIR TABLE` to reconcile the transaction log with physical storage."
     ],
     "governanceAndCompliance": [
@@ -1503,7 +1503,7 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
       "Non-Blocking Maintenance (OPTIMIZE): Background compaction jobs rewrite physical files but preserve logical data content; modern Delta engines resolve concurrent appends against compaction automatically without failure.",
       "File-Level Conflict Checking: Delta checks whether the specific physical files read or modified by transaction A overlap with the files added or removed by concurrent transaction B.",
       "Deletion Vectors Eliminate Conflicts: By writing small deletion bitmap files instead of rewriting base Parquet files, Deletion Vectors drastically reduce file-level write conflicts during concurrent updates.",
-      "Retry Mechanisms: Failed transactions automatically reload the latest snapshot and re-attempt commit up to `delta.maxRetryCommitAttempts` (default 10) before bubbling errors to the user."
+      "Conflict Detection & Row-Level Concurrency: Concurrent transactions validate against newly committed Delta log actions; enabling Deletion Vectors and Liquid Clustering enables row-level conflict resolution so non-overlapping updates commit cleanly without failing."
     ],
     "personaBreakdown": {
       "architect": "Establishes enterprise transactional isolation level standards (WriteSerializable vs Serializable); designs ingestion topologies to isolate streaming writers from batch mutation jobs.",
@@ -1606,7 +1606,7 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
       "Netty",
       "Executor Tuning"
     ],
-    "description": "Exhaustive technical dissection of Apache Spark executor memory architecture and distributed shuffle mechanics. Details the JVM heap allocation (Reserved Memory 300MB, User Memory 25%, Spark Memory 75% dynamically shared between Execution and Storage), off-heap Tungsten memory, the complete shuffle lifecycle (Map Output Tracker, SortShuffleWriter, Netty network transport, ShuffleBlockFetcherIterator), and memory spilling triage.",
+    "description": "Exhaustive technical dissection of Apache Spark executor memory architecture and distributed shuffle mechanics. Details the JVM heap allocation (Reserved Memory 300MB, User Memory 40%, Unified Spark Memory 60% dynamically shared between Execution and Storage via spark.memory.fraction=0.6), off-heap Tungsten memory, the complete shuffle lifecycle (Map Output Tracker, SortShuffleWriter, Netty network transport, ShuffleBlockFetcherIterator), and memory spilling triage.",
     "architectNotes": "Shuffle is the most expensive operation in distributed computing: it transforms in-memory partitions into serialized disk blocks, routes them across physical network switches, and merges them on downstream reducers. Shuffle bottlenecks represent over 70% of all Spark performance failures. Architects must size executor cores to 4-5 cores per node to balance HDFS/cloud I/O threads against GC pauses, allocate sufficient off-heap memory, and eliminate unnecessary wide transformations through smart data modeling.",
     "keyPoints": [
       "Executor Memory Heap Layout: Total Memory = Reserved Memory (fixed 300MB) + User Memory ((Heap - 300MB) * 0.25) + Spark Memory ((Heap - 300MB) * 0.75).",

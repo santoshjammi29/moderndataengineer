@@ -173,7 +173,9 @@ pre.code {
   color: #e2e8f0;
   overflow: hidden;
   white-space: pre-wrap;
-  word-break: break-all;
+  word-break: normal;
+  overflow-wrap: break-word;
+  font-variant-ligatures: none;
 }
 
 /* Syntax Highlighting */
@@ -254,10 +256,8 @@ pre.code {
   padding: 2.5px 4.5px;
   border-radius: 3px;
   font-size: 6.5px;
-  display: flex;
-  align-items: flex-start;
-  gap: 3.5px;
-  line-height: 1.2;
+  display: block;
+  line-height: 1.28;
 }
 
 .alert-tip {
@@ -373,7 +373,7 @@ html.light .page-footer-right, html.e-ink .page-footer-right { color: #334155; }
         </div>
         <pre class="code"><span class="cm"># 1. File System Operations (Cloud Storage Navigation)</span>
 <span class="var">files</span> = <span class="var">dbutils</span>.fs.ls(<span class="str">"/Volumes/prod_catalog/raw_landing/"</span>)
-<span class="var">dbutils</span>.fs.mv(<span class="str">"/tmp/source.csv"</span>, <span class="str">"/mnt/datalake/destination.csv"</span>)
+<span class="var">dbutils</span>.fs.mv(<span class="str">"/tmp/source.csv"</span>, <span class="str">"/Volumes/prod_cat/landing/raw/destination.csv"</span>)
 
 <span class="cm"># 2. Secret Management (Azure Key Vault / AWS Secrets Manager)</span>
 <span class="var">api_token</span> = <span class="var">dbutils</span>.secrets.get(scope=<span class="str">"kv_fin_prod"</span>, key=<span class="str">"payment_gateway_key"</span>)
@@ -395,7 +395,7 @@ html.light .page-footer-right, html.e-ink .page-footer-right { color: #334155; }
           </ul>
         </div>
         <div class="alert alert-sec">
-          🔒 <b>Security Hardening:</b> Never hardcode secrets in notebooks; always configure Unity Catalog Secret Scopes with Key Vault backing.
+          🔒 <b>Security Hardening:</b> Never hardcode secrets in notebooks; always configure Databricks Secret Scopes (Key Vault-backed) with Key Vault backing.
         </div>
       </div>
 
@@ -462,7 +462,7 @@ html.light .page-footer-right, html.e-ink .page-footer-right { color: #334155; }
           <ul class="explain-list">
             <li><b>dlt.apply_changes():</b> Native declarative CDC engine supporting out-of-order Debezium / Fivetran / Oracle GoldenGate events.</li>
             <li><b>sequence_by:</b> Monotonic sequence key or timestamp ensuring out-of-order CDC packets are resolved deterministically.</li>
-            <li><b>stored_as_scd_type=2:</b> Automatically maintains validity tracking columns: <code>__START_AT</code>, <code>__END_AT</code>, and active flags.</li>
+            <li><b>stored_as_scd_type=2:</b> Automatically maintains validity tracking columns: <code>__START_AT</code>, <code>__END_AT</code>, (__START_AT / __END_AT).</li>
             <li><b>apply_as_deletes:</b> Evaluates soft or hard delete operations, setting <code>__END_AT</code> without physically corrupting history.</li>
           </ul>
         </div>
@@ -646,7 +646,7 @@ targets:
 resources:
   jobs:
     nightly_settlement:
-      name: <span class="str">"[prod] Nightly Settlement Job"</span>
+      name: <span class="str">"[${bundle.target}] Nightly Settlement Job"</span>
       tasks:
         - task_key: run_dlt
           pipeline_task:
@@ -680,7 +680,7 @@ resources:
 
     <span class="kw">def</span> log_event(<span class="var">self</span>, event_name: str, records: int, duration_sec: float):
         payload = {
-            <span class="str">"timestamp"</span>: datetime.utcnow().isoformat(),
+            <span class="str">"timestamp"</span>: datetime.now(timezone.utc).isoformat(),
             <span class="str">"pipeline"</span>: <span class="var">self</span>.name,
             <span class="str">"event"</span>: event_name,
             <span class="str">"records_processed"</span>: records,

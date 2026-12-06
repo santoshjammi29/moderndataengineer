@@ -29,7 +29,7 @@ WORKSPACE_DIR = os.path.dirname(SCRIPT_DIR)
 OUTPUT_DIR = os.path.join(WORKSPACE_DIR, "public", "cheatsheets")
 HTML_DIR = os.path.join(OUTPUT_DIR, "html")
 PDF_DIR = os.path.join(WORKSPACE_DIR, "docs", "pdf")
-IMG_DIR = os.path.join(OUTPUT_DIR, "images")
+IMG_DIR = os.path.join(WORKSPACE_DIR, "assets", "cheatsheets")
 
 os.makedirs(HTML_DIR, exist_ok=True)
 os.makedirs(PDF_DIR, exist_ok=True)
@@ -203,7 +203,9 @@ pre.code {{
   color: #e2e8f0;
   overflow: hidden;
   white-space: pre-wrap;
-  word-break: break-all;
+  word-break: normal;
+  overflow-wrap: break-word;
+  font-variant-ligatures: none;
 }}
 
 /* Syntax Highlighting */
@@ -505,7 +507,7 @@ CATALYST_BODY = """
 <span class="cm">-- Root Cause: Wide tables (>150 cols) generate gigantic Java methods.</span>
 <span class="cm">-- Remediation: Set config or project columns in stages:</span>
 <span class="kw">spark.conf.set</span>(<span class="str">"spark.sql.codegen.hugeMethodLimit"</span>, <span class="num">8000</span>)
-<span class="kw">spark.conf.set</span>(<span class="str">"spark.sql.codegen.splitExpressions.threshold"</span>, <span class="num">1024</span>)</pre>
+<span class="kw">spark.conf.set</span>(<span class="str">"spark.sql.codegen.splitThreshold"</span>, <span class="num">1024</span>)</pre>
         <div class="code-explain">
           <div class="explain-head">🔍 Fallback Indicators</div>
           <ul class="explain-list">
@@ -707,13 +709,13 @@ joined_df = skewed_df.join(replicated_dim, on=<span class="str">"salt"</span>, h
    ↳ <span class="fn">Storage Pool</span> (50%): DataFrame caching & broadcast variables.
    ↳ <span class="fn">Execution Pool</span> (50%): Shuffle, join, and sort buffers.
 <span class="cls">3. Production Flags for 32GB Executor:</span>
-   <code>--executor-memory 28g --conf spark.executor.memoryOverhead=4096m</code>
+   <code>--executor-memory 26g --conf spark.executor.memoryOverhead=4096m</code>
    <code>--conf spark.memory.offHeap.enabled=true --conf spark.memory.offHeap.size=2g</code></pre>
         <div class="code-explain">
           <div class="explain-head">🔍 OOM Exit Code 137 Defense</div>
           <ul class="explain-list">
             <li><strong>Container Killed:</strong> YARN/K8s kills container when off-heap memory + JVM exceeds container limit.</li>
-            <li><strong>Remedy:</strong> Always size <code>memoryOverhead</code> to $\\ge 15\\%$ when using PyArrow, MLlib, or heavy Python UDFs.</li>
+            <li><strong>Remedy:</strong> Always size <code>memoryOverhead</code> to &ge; 15% when using PyArrow, MLlib, or heavy Python UDFs.</li>
           </ul>
         </div>
       </div>
@@ -980,7 +982,7 @@ table_root/
         <div class="code-explain">
           <div class="explain-head">🔍 Retention Caution</div>
           <ul class="explain-list">
-            <li><strong>Safety Override:</strong> Never set <code>spark.databricks.delta.vacuum.parallelDelete.enabled</code> with zero retention unless restoring corrupted stages.</li>
+            <li><strong>Safety Override:</strong> Never set <code>spark.databricks.delta.retentionDurationCheck.enabled</code> with zero retention unless restoring corrupted stages.</li>
             <li><strong>Orphan Removal:</strong> <code>remove_orphan_files</code> purges uncommitted staging files left by killed executor tasks.</li>
           </ul>
         </div>
@@ -1065,7 +1067,7 @@ cdc_stream = spark.readStream.format(<span class="str">"delta"</span>) \
 
 <span class="cm">-- 2. Apache Iceberg Incremental & CDC Reads</span>
 ice_stream = spark.readStream.format(<span class="str">"iceberg"</span>) \
-  .option(<span class="str">"streaming-skip-delete-markers"</span>, <span class="str">"true"</span>) \
+  .option(<span class="str">"streaming-skip-delete-snapshots"</span>, <span class="str">"true"</span>) \
   .load(<span class="str">"prod.customers"</span>)</pre>
         <div class="code-explain">
           <div class="explain-head">🔍 Downstream Propagation</div>
@@ -1428,7 +1430,7 @@ quarantined_records.write.format(<span class="str">"delta"</span>).mode(<span cl
           <span class="card-tag">Deployment</span>
         </div>
         <pre class="code"><span class="cm">-- 1. Create Staging Clone (Zero data copy via Delta Shallow Clone)</span>
-<span class="kw">CREATE TABLE</span> gold_orders_green <span class="kw">SHALLOW CLONE</span> gold_orders_blue;
+<span class="kw">CREATE TABLE</span> gold_orders_green <span class="kw">CREATE OR REPLACE TABLE</span> gold_orders_blue;
 
 <span class="cm">-- 2. Execute High-Impact Transform & Backfill on Green Table</span>
 <span class="kw">INSERT INTO</span> gold_orders_green <span class="kw">SELECT</span> ... <span class="kw">FROM</span> silver_orders_v2;
@@ -1468,7 +1470,7 @@ contract_cols = set(contract.get_columns())
 
 <span class="kw">if not</span> incoming_cols.issubset(contract_cols):
     unexpected_cols = incoming_cols - contract_cols
-    logger.warn(<span class="str">f"UNAUTHORIZED SCHEMA DRIFT: {unexpected_cols}"</span>)
+    logger.warning(<span class="str">f"UNAUTHORIZED SCHEMA DRIFT: {unexpected_cols}"</span>)
     divert_to_unmapped_payload(incoming_df)
 <span class="kw">elif</span> missing := contract_cols - incoming_cols:
     <span class="kw">raise</span> <span class="cls">ContractViolationException</span>(<span class="str">f"Missing required contract columns: {missing}"</span>)</pre>
@@ -1516,7 +1518,7 @@ contract_cols = set(contract.get_columns())
         <pre class="code"><span class="cm">-- Emergency Triage Sequence for Broken Data SLAs / Schemas</span>
 <span class="kw">Step 1: Isolate & Divert</span>
   - Halt automated ingestion to Silver tables immediately:
-    <code>ALTER PIPELINE orders_pipeline PAUSE;</code>
+    <code># CLI: databricks pipelines stop <pipeline_id></code>
   - Divert raw incoming Kafka records to dead letter storage bucket.
 <span class="kw">Step 2: Stakeholder Notification</span>
   - Post P1 incident ticket to status page: <em>"Silver Orders Degraded"</em>.
@@ -1524,7 +1526,7 @@ contract_cols = set(contract.get_columns())
   - Check whether failure is: (A) Source payload mutation, (B) Compute cluster OOM, or (C) Upstream database outage.
 <span class="kw">Step 4: Remediation & Backfill</span>
   - Patch contract validation rules, run idempotent backfill:
-    <code>REPLACE INTO silver_orders SELECT ... FROM raw_quarantine;</code></pre>
+    <code>MERGE INTO silver_orders SELECT ... FROM raw_quarantine;</code></pre>
         <div class="code-explain">
           <div class="explain-head">🔍 Incident Ownership</div>
           <ul class="explain-list">

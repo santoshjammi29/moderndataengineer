@@ -173,7 +173,9 @@ pre.code {
   color: #e2e8f0;
   overflow: hidden;
   white-space: pre-wrap;
-  word-break: break-all;
+  word-break: normal;
+  overflow-wrap: break-word;
+  font-variant-ligatures: none;
 }
 
 /* Syntax Highlighting */
@@ -254,10 +256,8 @@ pre.code {
   padding: 2.5px 4.5px;
   border-radius: 3px;
   font-size: 6.5px;
-  display: flex;
-  align-items: flex-start;
-  gap: 3.5px;
-  line-height: 1.2;
+  display: block;
+  line-height: 1.28;
 }
 
 .alert-tip {
@@ -472,7 +472,7 @@ JVM Heap Pools:
           <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
           <ul class="explain-list">
             <li><b>Shuffle Write:</b> Map tasks partition records into in-memory append-only buffers, sorting by partition hash before flushing to local disk files.</li>
-            <li><b>Shuffle Read:</b> Reduce tasks open parallel Netty HTTP connections to pull their respective partition chunks across the cluster network.</li>
+            <li><b>Shuffle Read:</b> Reduce tasks open parallel Netty binary TCP RPC connections to pull their respective partition chunks across the cluster network.</li>
             <li><b>Spill (Memory):</b> Size of uncompressed deserialized records overflowing the execution pool that could not be held in RAM.</li>
             <li><b>Spill (Disk):</b> Size of compressed serialized records written to disk; high spill signals severe memory starvation and disk I/O thrashing.</li>
           </ul>
@@ -525,7 +525,7 @@ JVM Heap Pools:
 5. RAM per Node for OS = 1 GB (63 GB left for Spark)
 6. RAM per Executor = 63 GB / 3 = 21 GB
 7. Memory Overhead = max(384MB, 0.10 * 21GB) = ~2.1 GB
-8. Executor Heap = 21GB - 2.1GB = <b>18.9 GB</b> (Set: --executor-memory 19g)</pre>
+8. Executor Heap = 21GB - 2.1GB = <b>18.9 GB</b> (Set: --executor-memory 18g)</pre>
         <div class="code-explain">
           <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
           <ul class="explain-list">
@@ -575,7 +575,7 @@ JVM Heap Pools:
           <span class="card-tag">Photon C++</span>
         </div>
         <pre class="code"><span class="cm"># Enable Photon Vectorized Acceleration in Databricks</span>
-<span class="var">spark</span>.conf.set(<span class="str">"spark.databricks.photon.enabled"</span>, <span class="str">"true"</span>)
+<span class="var">spark</span>.conf.set(<span class="str">"spark.databricks.photon_cluster_policy_only"</span>, <span class="str">"true"</span>)
 
 <span class="cm"># Vectorized Batch Size & Feature Toggles</span>
 <span class="var">spark</span>.conf.set(<span class="str">"spark.databricks.photon.columnarExecution"</span>, <span class="str">"true"</span>)
@@ -657,19 +657,19 @@ JVM Heap Pools:
           <span class="card-tag">Skew Remediation</span>
         </div>
         <pre class="code"><span class="cm"># Strategy: Separate Nulls & Extreme Hot-Keys</span>
-<span class="var">df_non_null</span> = <span class="var">df_fact</span>.filter(<span class="cls">F</span>.col(<span class="str">"cust_id"</span>).isNotNull())
-<span class="var">df_nulls</span> = <span class="var">df_fact</span>.filter(<span class="cls">F</span>.col(<span class="str">"cust_id"</span>).isNull())
+<span class="var">df_non_null</span> = <span class="var">df_fact</span>.filter(<span class="cls">F</span>.col(<span class="str">"cat_id"</span>).isNotNull())
+<span class="var">df_nulls</span> = <span class="var">df_fact</span>.filter(<span class="cls">F</span>.col(<span class="str">"cat_id"</span>).isNull())
 
 <span class="cm"># Join clean data with dimension, then re-attach nulls without shuffle</span>
 <span class="var">df_joined</span> = (<span class="var">df_non_null</span>
-    .join(<span class="var">df_dim</span>, on=<span class="str">"cust_id"</span>, how=<span class="str">"left"</span>)
+    .join(<span class="var">df_dim</span>, on=<span class="str">"cat_id"</span>, how=<span class="str">"left"</span>)
     .unionByName(<span class="var">df_nulls</span>.selectExpr(<span class="str">"* "</span>, <span class="str">"null as dim_col"</span>)))</pre>
         <div class="code-explain">
           <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
           <ul class="explain-list">
             <li><b>Root Cause:</b> High-frequency keys (e.g. <code>NULL</code> customer IDs, default dummy values like -1) hash into a single partition executor.</li>
             <li><b>Null Isolation:</b> Null values never match in inner/left joins; isolating nulls bypasses the shuffle hash collision entirely.</li>
-            <li><b>Broadcast Join:</b> If one side of the join is &lt;8GB on large clusters, broadcasting it completely bypasses the shuffle exchange.</li>
+            <li><b>Broadcast Join:</b> If one side of the join is &lt;512MB on large clusters, broadcasting it completely bypasses the shuffle exchange.</li>
             <li><b>Synthetic Salting:</b> Appending random integer suffixes (0–9) spreads skewed keys across 10 independent executors in parallel.</li>
           </ul>
         </div>
@@ -685,7 +685,7 @@ JVM Heap Pools:
           <span class="card-tag">Persistence</span>
         </div>
         <pre class="code"><span class="cm"># persist() keeps DAG lineage for node failure recovery</span>
-<span class="var">df_cached</span> = <span class="var">df</span>.persist(<span class="cls">StorageLevel</span>.MEMORY_AND_DISK_SER)
+<span class="var">df_cached</span> = <span class="var">df</span>.persist(<span class="cls">StorageLevel</span>.MEMORY_AND_DISK)
 
 <span class="cm"># checkpoint() writes to ADLS and TRUNCATES lineage graph!</span>
 <span class="var">spark</span>.sparkContext.setCheckpointDir(<span class="str">"abfss://chk@adls.dfs.core.windows.net/dag"</span>)
@@ -696,7 +696,7 @@ JVM Heap Pools:
             <li><b>persist():</b> Retains the full logical DAG lineage; if an executor fails, Spark recomputes only the missing partition from source.</li>
             <li><b>checkpoint():</b> Writes physical data to durable cloud storage and completely <b>truncates the lineage graph</b>.</li>
             <li><b>StackOverflow Prevention:</b> Mandatory in iterative machine learning loops (ALS, GraphX) and complex streaming joins to avoid DAG overflow.</li>
-            <li><b>Storage Level Selection:</b> Use <code>MEMORY_AND_DISK_SER</code> in production to minimize JVM GC pauses while avoiding OOM spills.</li>
+            <li><b>Storage Level Selection:</b> Use <code>MEMORY_AND_DISK</code> in production to minimize JVM GC pauses while avoiding OOM spills.</li>
           </ul>
         </div>
         <div class="alert alert-sec">

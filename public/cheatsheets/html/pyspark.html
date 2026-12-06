@@ -173,7 +173,9 @@ pre.code {
   color: #e2e8f0;
   overflow: hidden;
   white-space: pre-wrap;
-  word-break: break-all;
+  word-break: normal;
+  overflow-wrap: break-word;
+  font-variant-ligatures: none;
 }
 
 /* Syntax Highlighting */
@@ -254,10 +256,8 @@ pre.code {
   padding: 2.5px 4.5px;
   border-radius: 3px;
   font-size: 6.5px;
-  display: flex;
-  align-items: flex-start;
-  gap: 3.5px;
-  line-height: 1.2;
+  display: block;
+  line-height: 1.28;
 }
 
 .alert-tip {
@@ -439,7 +439,7 @@ html.light .page-footer-right, html.e-ink .page-footer-right { color: #334155; }
         <pre class="code"><span class="cm"># Explicit schema avoids expensive inferSchema full-scans</span>
 <span class="var">txn_schema</span> = <span class="cls">T</span>.StructType([
     <span class="cls">T</span>.StructField(<span class="str">"txn_id"</span>, <span class="cls">T</span>.LongType(), nullable=<span class="kw">False</span>),
-    <span class="cls">T</span>.StructField(<span class="str">"cust_id"</span>, <span class="cls">T</span>.StringType(), nullable=<span class="kw">False</span>),
+    <span class="cls">T</span>.StructField(<span class="str">"cat_id"</span>, <span class="cls">T</span>.StringType(), nullable=<span class="kw">False</span>),
     <span class="cls">T</span>.StructField(<span class="str">"amount"</span>, <span class="cls">T</span>.DecimalType(<span class="num">18</span>, <span class="num">2</span>), nullable=<span class="kw">False</span>),
     <span class="cls">T</span>.StructField(<span class="str">"attributes"</span>, <span class="cls">T</span>.MapType(<span class="cls">T</span>.StringType(), <span class="cls">T</span>.StringType())),
     <span class="cls">T</span>.StructField(<span class="str">"items"</span>, <span class="cls">T</span>.ArrayType(<span class="cls">T</span>.StringType())),
@@ -474,7 +474,7 @@ html.light .page-footer-right, html.e-ink .page-footer-right { color: #334155; }
         </div>
         <pre class="code"><span class="var">df_transformed</span> = (<span class="var">df</span>
     <span class="cm"># String transforms</span>
-    .withColumn(<span class="str">"full_key"</span>, <span class="cls">F</span>.concat_ws(<span class="str">"_"</span>, <span class="cls">F</span>.col(<span class="str">"region"</span>), <span class="cls">F</span>.col(<span class="str">"cust_id"</span>)))
+    .withColumn(<span class="str">"full_key"</span>, <span class="cls">F</span>.concat_ws(<span class="str">"_"</span>, <span class="cls">F</span>.col(<span class="str">"region"</span>), <span class="cls">F</span>.col(<span class="str">"cat_id"</span>)))
     <span class="cm"># Date formatting & truncation</span>
     .withColumn(<span class="str">"month_start"</span>, <span class="cls">F</span>.date_trunc(<span class="str">"MM"</span>, <span class="cls">F</span>.col(<span class="str">"txn_date"</span>)))
     <span class="cm"># Null coalescing</span>
@@ -602,14 +602,14 @@ html.light .page-footer-right, html.e-ink .page-footer-right { color: #334155; }
 <span class="var">delta_tbl</span> = <span class="cls">DeltaTable</span>.forName(<span class="var">spark</span>, <span class="str">"silver.customers"</span>)
 
 (<span class="var">delta_tbl</span>.alias(<span class="str">"t"</span>)
- .merge(<span class="var">df_updates</span>.alias(<span class="str">"s"</span>), <span class="str">"t.cust_id = s.cust_id"</span>)
+ .merge(<span class="var">df_updates</span>.alias(<span class="str">"s"</span>), <span class="str">"t.cat_id = s.cat_id"</span>)
  .whenMatchedUpdate(condition=<span class="str">"s.hash != t.hash"</span>, set={
      <span class="str">"email"</span>: <span class="str">"s.email"</span>,
      <span class="str">"status"</span>: <span class="str">"s.status"</span>,
      <span class="str">"updated_at"</span>: <span class="str">"current_timestamp()"</span>
  })
  .whenNotMatchedInsert(values={
-     <span class="str">"cust_id"</span>: <span class="str">"s.cust_id"</span>, <span class="str">"email"</span>: <span class="str">"s.email"</span>,
+     <span class="str">"cat_id"</span>: <span class="str">"s.cat_id"</span>, <span class="str">"email"</span>: <span class="str">"s.email"</span>,
      <span class="str">"status"</span>: <span class="str">"s.status"</span>, <span class="str">"created_at"</span>: <span class="str">"current_timestamp()"</span>
  })
  .execute())</pre>
@@ -619,7 +619,7 @@ html.light .page-footer-right, html.e-ink .page-footer-right { color: #334155; }
             <li><b>DeltaTable.forName():</b> Binds programmatic Python handles directly to Unity Catalog registered tables without raw path references.</li>
             <li><b>Declarative Merge:</b> Supports conditional updates and inserts; compiles into an atomic ACID commit updating the Delta transaction log.</li>
             <li><b>Hash Comparison:</b> Skips rewriting unchanged rows, minimizing write amplification on Delta Deletion Vectors and Parquet storage.</li>
-            <li><b>Schema Evolution:</b> Pass <code>.withOption("mergeSchema", "true")</code> to automatically append new columns arriving from source DataFrames.</li>
+            <li><b>Schema Evolution:</b> Pass <code>.withSchemaEvolution()</code> to automatically append new columns arriving from source DataFrames.</li>
           </ul>
         </div>
         <div class="alert alert-perf">
@@ -717,7 +717,7 @@ html.light .page-footer-right, html.e-ink .page-footer-right { color: #334155; }
           </ul>
         </div>
         <div class="alert alert-warn">
-          ⚠️ <b>Anti-Pattern:</b> Calling <code>coalesce(1)</code> on large datasets collapses upstream execution to a single executor, triggering Driver OOM!
+          ⚠️ <b>Anti-Pattern:</b> Calling <code>coalesce(1)</code> on large datasets collapses upstream execution to a single executor, triggering Executor OOM!
         </div>
       </div>
 
@@ -733,7 +733,7 @@ html.light .page-footer-right, html.e-ink .page-footer-right { color: #334155; }
 <span class="var">df</span>.cache() <span class="cm"># Shorthand for persist(StorageLevel.MEMORY_AND_DISK_DESER)</span>
 
 <span class="cm"># Serialized in RAM with Disk Spill (Production Recommended for Large DFs)</span>
-<span class="var">df</span>.persist(<span class="cls">StorageLevel</span>.MEMORY_AND_DISK_SER)
+<span class="var">df</span>.persist(<span class="cls">StorageLevel</span>.MEMORY_AND_DISK)
 
 <span class="cm"># Trigger materialization with an action</span>
 <span class="var">record_count</span> = <span class="var">df</span>.count()
@@ -744,7 +744,7 @@ html.light .page-footer-right, html.e-ink .page-footer-right { color: #334155; }
           <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
           <ul class="explain-list">
             <li><b>cache() vs persist():</b> <code>cache()</code> defaults to deserialized objects in memory; <code>persist()</code> allows customizing serialization and disk spill.</li>
-            <li><b>MEMORY_AND_DISK_SER:</b> Stores serialized byte arrays; reduces RAM consumption by ~3x and prevents out-of-memory errors via local disk spill.</li>
+            <li><b>MEMORY_AND_DISK:</b> Stores serialized byte arrays; reduces RAM consumption by ~3x and prevents out-of-memory errors via local disk spill.</li>
             <li><b>Lazy Evaluation:</b> Persisting is registered lazily; data is only populated into cache blocks when the first action (e.g. <code>.count()</code>) is invoked.</li>
             <li><b>unpersist(blocking=True):</b> Explicitly frees cluster memory immediately, preventing memory leaks across long-running pipelines.</li>
           </ul>
