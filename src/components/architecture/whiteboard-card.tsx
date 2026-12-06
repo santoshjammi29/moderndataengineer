@@ -5,7 +5,8 @@ import { Maximize2, Share2, Download, Check, Sparkles, ChevronRight, Bookmark, B
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { ArchitectureDiagramItem } from "@/data/diagrams";
-import { useDiagramTheme, getThemedWebpSrc } from "@/lib/diagram-theme";
+import { useDiagramTheme } from "@/lib/diagram-theme";
+import { resolveGitHubVisualAsset } from "@/lib/github-visual-assets";
 import { ThemedWebpImage } from "@/components/ui/themed-webp-image";
 
 interface WhiteboardCardProps {
@@ -80,13 +81,9 @@ export function WhiteboardCard({
 
   const handleDownload = (e: React.MouseEvent) => {
     e.stopPropagation();
-    const link = document.createElement("a");
-    link.href = getThemedWebpSrc(diagram.image, theme);
-    link.download = `${diagram.id}-${theme}.webp`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    toast.success(`Downloading ${diagram.title}`);
+    const asset = resolveGitHubVisualAsset(diagram.image, theme);
+    window.open(asset.blobUrl, "_blank", "noopener,noreferrer");
+    toast.success(`Opening ${diagram.title} (.webp) on GitHub`);
   };
 
   const handleCardClick = () => {

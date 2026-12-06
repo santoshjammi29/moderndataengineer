@@ -54,8 +54,10 @@ import {
   type WhiteboardCategoryData,
 } from "@/data/whiteboards-learning-data";
 import { type ArchitectureDiagramItem } from "@/data/diagrams";
-import { useDiagramTheme, getThemedWebpSrc } from "@/lib/diagram-theme";
+import { useDiagramTheme } from "@/lib/diagram-theme";
+import { resolveGitHubVisualAsset } from "@/lib/github-visual-assets";
 import { ThemedWebpImage } from "@/components/ui/themed-webp-image";
+import { VisualAtlasGitHubBanner } from "@/components/ui/visual-atlas-github-banner";
 import { WhiteboardThemeToggle } from "@/components/architecture/whiteboard-theme-toggle";
 import { SystemDesignFlow } from "@/components/architecture/system-design-flow";
 import { LearningJourneyViewer } from "@/components/architecture/learning-journey-viewer";
@@ -376,13 +378,9 @@ export function WhiteboardsClient() {
 
   const handleDownload = (diagram: ArchitectureDiagramItem, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
-    const link = document.createElement("a");
-    link.href = getThemedWebpSrc(diagram.image, theme);
-    link.download = `${diagram.id}-${theme}.webp`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    toast.success(`Downloading ${diagram.title}`);
+    const asset = resolveGitHubVisualAsset(diagram.image, theme);
+    window.open(asset.blobUrl, "_blank", "noopener,noreferrer");
+    toast.success(`Opening ${diagram.title} (.webp) on GitHub`);
   };
 
   const handleCopy = (text: string, label: string = "Content") => {
@@ -504,6 +502,8 @@ export function WhiteboardsClient() {
               </div>
             </div>
           </div>
+
+          <VisualAtlasGitHubBanner />
         </div>
       </section>
 

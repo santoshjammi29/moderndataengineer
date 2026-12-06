@@ -19,16 +19,16 @@ function walkFiles(dir: string): string[] {
   return files;
 }
 
-function findPdfFiles(dir: string): string[] {
+function findFilesByExt(dir: string, ext: string): string[] {
   return walkFiles(dir)
-    .filter((file) => file.toLowerCase().endsWith(".pdf"))
+    .filter((file) => file.toLowerCase().endsWith(ext))
     .map((file) => path.relative(ROOT, file));
 }
 
 function main() {
   const errors: string[] = [];
 
-  // 1. Ensure ZERO .pdf files exist in public/, .build-artifacts/, or .open-next/assets/
+  // 1. Ensure ZERO .pdf and ZERO .webp Visual Atlas files exist in public/, .build-artifacts/, or .open-next/assets/
   const webDirs = ["public", ".build-artifacts", path.join(".open-next", "assets")];
   for (const relDir of webDirs) {
     const absDir = path.join(ROOT, relDir);
@@ -36,9 +36,13 @@ function main() {
       errors.push(`Expected built assets directory "${relDir}" does not exist.`);
       continue;
     }
-    const pdfs = findPdfFiles(absDir);
+    const pdfs = findFilesByExt(absDir, ".pdf");
     if (pdfs.length > 0) {
       errors.push(`Found forbidden web-reachable PDF(s) in ${relDir}: ${pdfs.join(", ")}`);
+    }
+    const webps = findFilesByExt(absDir, ".webp");
+    if (webps.length > 0) {
+      errors.push(`Found forbidden web-reachable Visual Atlas .webp asset(s) in ${relDir} (${webps.length} files, e.g. ${webps.slice(0, 5).join(", ")})`);
     }
   }
 
@@ -65,13 +69,27 @@ function main() {
 
   // 4. Verify all 11 repo-only PDFs exist in docs/pdf/
   const docsPdfDir = path.join(ROOT, "docs", "pdf");
-  const repoPdfs = findPdfFiles(docsPdfDir);
+  const repoPdfs = findFilesByExt(docsPdfDir, ".pdf");
   if (repoPdfs.length !== 11) {
     errors.push(`Expected 11 repo-only PDFs in docs/pdf/, found ${repoPdfs.length}.`);
   }
 
+  // 5. Verify repo-only Visual Atlas assets exist in assets/whiteboards/ and assets/cheatsheets/
+  const repoWhiteboards = fs
+    .readdirSync(path.join(ROOT, "assets", "whiteboards"))
+    .filter((f) => f.endsWith(".webp"));
+  if (repoWhiteboards.length < 52) {
+    errors.push(`Expected at least 52 repo-only whiteboards in assets/whiteboards/, found ${repoWhiteboards.length}.`);
+  }
+  const repoCheatsheets = fs
+    .readdirSync(path.join(ROOT, "assets", "cheatsheets"))
+    .filter((f) => f.endsWith(".webp"));
+  if (repoCheatsheets.length < 37) {
+    errors.push(`Expected at least 37 repo-only cheatsheet visuals in assets/cheatsheets/, found ${repoCheatsheets.length}.`);
+  }
+
   if (errors.length > 0) {
-    console.error("✗ PDF exposure CI check FAILED:");
+    console.error("✗ Repo-only asset exposure CI check FAILED:");
     for (const err of errors) {
       console.error(`  - ${err}`);
     }
@@ -82,7 +100,7 @@ function main() {
     ? "including .open-next/assets"
     : "(note: .open-next/assets not built yet)";
   console.log(
-    `✓ PDF exposure CI check passed: 0 PDFs in public/ & build artifacts ${openNextChecked}; ${repoPdfs.length} repo-only PDFs verified in docs/pdf/.`
+    `✓ Repo-only asset exposure CI check passed: 0 PDFs & 0 .webp Visual Atlas assets in public/ & build artifacts ${openNextChecked}; ${repoPdfs.length} PDFs in docs/pdf/, ${repoWhiteboards.length} whiteboards in assets/whiteboards/, ${repoCheatsheets.length} cheatsheets in assets/cheatsheets/.`
   );
 }
 

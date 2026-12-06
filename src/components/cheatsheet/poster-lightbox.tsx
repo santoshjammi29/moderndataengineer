@@ -9,7 +9,8 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useDiagramTheme, getThemedWebpSrc } from "@/lib/diagram-theme";
+import { useDiagramTheme } from "@/lib/diagram-theme";
+import { resolveGitHubVisualAsset } from "@/lib/github-visual-assets";
 import { ThemedWebpImage } from "@/components/ui/themed-webp-image";
 import { WhiteboardThemeToggle } from "@/components/architecture/whiteboard-theme-toggle";
 
@@ -58,7 +59,7 @@ export function PosterLightbox({
   const handleZoomIn = () => setZoom((prev) => Math.min(prev + 0.25, 2.5));
   const handleZoomOut = () => setZoom((prev) => Math.max(prev - 0.25, 0.5));
   const handleReset = () => setZoom(1);
-  const themedPosterUrl = getThemedWebpSrc(posterUrl, diagramTheme);
+  const githubAsset = resolveGitHubVisualAsset(posterUrl, diagramTheme);
 
   return (
     <div
@@ -115,15 +116,16 @@ export function PosterLightbox({
             </button>
           </div>
 
-          {/* Download Full Poster */}
+          {/* View Full Poster on GitHub */}
           <a
-            href={themedPosterUrl}
-            download
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+            href={githubAsset.blobUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
           >
             <Download size={13} />
-            <span className="hidden sm:inline">Download Poster</span>
-            <span className="sm:hidden">Download</span>
+            <span className="hidden sm:inline">Open .webp on GitHub</span>
+            <span className="sm:hidden">GitHub</span>
           </a>
 
           {/* Close button */}

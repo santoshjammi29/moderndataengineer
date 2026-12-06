@@ -11,13 +11,15 @@ const run = promisify(execFile);
 
 function listFiles(directory: string): string[] {
   return readdirSync(directory).flatMap((entry) => {
-    if (entry.startsWith(".") || entry === "pdf") return [];
+    if (entry.startsWith(".") || entry === "pdf" || entry === "blueprints") return [];
     const absolutePath = path.join(directory, entry);
     if (statSync(absolutePath).isDirectory()) {
       return listFiles(absolutePath);
     }
-    // PDFs are repository-only (docs/pdf/) and must never be uploaded to R2.
-    if (entry.toLowerCase().endsWith(".pdf")) return [];
+    // PDFs (docs/pdf/) and Visual Atlas .webp assets (assets/whiteboards/, assets/cheatsheets/)
+    // are repository-only and must never be uploaded to R2.
+    const lower = entry.toLowerCase();
+    if (lower.endsWith(".pdf") || lower.endsWith(".webp")) return [];
     return [absolutePath];
   });
 }

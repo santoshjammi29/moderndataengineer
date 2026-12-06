@@ -24,6 +24,7 @@ import { OptimizationFlow } from "@/components/cheatsheet/optimization-flow";
 import { CategoryBar } from "@/components/cheatsheet/category-bar";
 import { QuickJumpTOC } from "@/components/cheatsheet/quick-jump-toc";
 import { DatabricksCheatsheetView } from "@/components/cheatsheet/databricks-cheatsheet-view";
+import { VisualAtlasGitHubBanner } from "@/components/ui/visual-atlas-github-banner";
 import { cn } from "@/lib/utils";
 import { CONTENT_COUNTS } from "@/data/content-counts";
 import { resolveQueryParam, pushUrlQuery, usePopstateSync } from "@/lib/url-tab-sync";
@@ -439,6 +440,9 @@ function CheatSheetContent({ initialData, databricksData }: CheatSheetContentPro
                 </button>
               </div>
             </div>
+
+            {/* GitHub Visual Atlas Assets Banner */}
+            <VisualAtlasGitHubBanner compact />
 
             {/* Whiteboard Blueprints Reference Banner */}
             <div className="p-2.5 sm:p-3 rounded-xl border border-blue-500/30 bg-blue-500/5 flex flex-col sm:flex-row items-center justify-between gap-2.5">

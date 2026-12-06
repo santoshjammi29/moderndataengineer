@@ -23,8 +23,10 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { architectureDiagrams, type ArchitectureDiagramItem } from "@/data/diagrams";
-import { useDiagramTheme, getThemedWebpSrc } from "@/lib/diagram-theme";
+import { useDiagramTheme } from "@/lib/diagram-theme";
+import { resolveGitHubVisualAsset } from "@/lib/github-visual-assets";
 import { ThemedWebpImage } from "@/components/ui/themed-webp-image";
+import { VisualAtlasGitHubBanner } from "@/components/ui/visual-atlas-github-banner";
 import { WhiteboardCard } from "./whiteboard-card";
 import { WhiteboardThemeToggle } from "./whiteboard-theme-toggle";
 import { LearningJourneyViewer } from "./learning-journey-viewer";
@@ -100,17 +102,14 @@ export function ArchitectureDiagramsGallery() {
 
   const handleDownload = (diagram: ArchitectureDiagramItem, e: React.MouseEvent) => {
     e.stopPropagation();
-    const link = document.createElement("a");
-    link.href = getThemedWebpSrc(diagram.image, theme);
-    link.download = `${diagram.id}-${theme}.webp`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    toast.success("Downloading high-resolution blueprint");
+    const asset = resolveGitHubVisualAsset(diagram.image, theme);
+    window.open(asset.blobUrl, "_blank", "noopener,noreferrer");
+    toast.success("Opening blueprint .webp on GitHub");
   };
 
   return (
     <div className="space-y-6">
+      <VisualAtlasGitHubBanner compact />
       {/* Search & Global Viewport Controls Bar */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1">

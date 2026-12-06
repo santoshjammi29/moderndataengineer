@@ -32,7 +32,8 @@ import { architectureDiagrams, ArchitectureDiagramItem } from "@/data/diagrams";
 import { CodeSheetItem } from "@/types/data";
 import { WhiteboardCard } from "@/components/architecture/whiteboard-card";
 import { WhiteboardThemeToggle } from "@/components/architecture/whiteboard-theme-toggle";
-import { useDiagramTheme, getThemedWebpSrc } from "@/lib/diagram-theme";
+import { useDiagramTheme } from "@/lib/diagram-theme";
+import { resolveGitHubVisualAsset } from "@/lib/github-visual-assets";
 import { ThemedWebpImage } from "@/components/ui/themed-webp-image";
 import { CodeBlock } from "@/components/ui/code-block";
 import { SmoothAccordion } from "@/components/ui/smooth-accordion";
@@ -1209,19 +1210,15 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
 
                 <button
                   onClick={() => {
-                    const link = document.createElement("a");
-                    link.href = getThemedWebpSrc(activeModalDiagram.image, diagramTheme);
-                    link.download = `${activeModalDiagram.id}-${diagramTheme}.webp`;
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                    toast.success("Downloading blueprint image");
+                    const asset = resolveGitHubVisualAsset(activeModalDiagram.image, diagramTheme);
+                    window.open(asset.blobUrl, "_blank", "noopener,noreferrer");
+                    toast.success("Opening blueprint .webp on GitHub");
                   }}
                   className="p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-[var(--surface-1)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors flex items-center gap-1 text-[11px] sm:text-xs font-medium touch-manipulation cursor-pointer"
-                  title="Download blueprint"
+                  title="View .webp on GitHub"
                 >
                   <Download size={14} />
-                  <span className="hidden sm:inline">Download</span>
+                  <span className="hidden sm:inline">GitHub .webp</span>
                 </button>
 
                 <button

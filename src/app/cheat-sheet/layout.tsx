@@ -6,7 +6,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "High-density production cheat sheet and debugging reference guide for Lakehouse Architects and Data Engineers. Spark performance knobs, Delta Lake triage, Catalyst optimization flow, and dbt bundling.",
   path: "/cheat-sheet",
-  ogImage: "/diagrams/catalyst_photon_engine-dark.webp",
+  ogImage: "/icon-512.png",
   keywords: [
     "PySpark Cheat Sheet",
     "Spark Optimization Knobs",

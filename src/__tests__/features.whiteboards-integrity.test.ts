@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import { architectureDiagrams } from "@/data/diagrams";
 import { WHITEBOARD_CATEGORIES, TOTAL_WHITEBOARDS_COUNT } from "@/data/whiteboards-learning-data";
+import { resolveGitHubVisualAsset } from "@/lib/github-visual-assets";
 
 describe("Whiteboard Blueprints Integrity & Asset Verification", () => {
   it("contains exactly 52 architect-grade whiteboard diagrams", () => {
@@ -10,35 +11,54 @@ describe("Whiteboard Blueprints Integrity & Asset Verification", () => {
     expect(TOTAL_WHITEBOARDS_COUNT).toBe(52);
   });
 
-  it("ensures every whiteboard diagram points to an existing, non-empty WebP asset on disk", () => {
+  it("ensures every whiteboard diagram points to an existing repo-only WebP asset in assets/whiteboards/ and resolves to GitHub", () => {
+    expect(fs.existsSync(path.join(process.cwd(), "public", "diagrams"))).toBe(false);
+
     architectureDiagrams.forEach((diagram) => {
       expect(diagram.image).toBeTruthy();
       expect(diagram.image.startsWith("/diagrams/")).toBe(true);
 
-      const filePath = path.join(process.cwd(), "public", diagram.image);
-      const exists = fs.existsSync(filePath);
-      expect(exists, `Image file not found on disk: ${diagram.image} for diagram ${diagram.id}`).toBe(true);
+      const lightAsset = resolveGitHubVisualAsset(diagram.image, "light");
+      const darkAsset = resolveGitHubVisualAsset(diagram.image, "dark");
 
-      const stats = fs.statSync(filePath);
-      expect(stats.size, `Image file is empty or corrupted: ${diagram.image}`).toBeGreaterThan(20000); // > 20 KB
+      expect(lightAsset.blobUrl).toMatch(
+        /^https:\/\/github\.com\/santoshjammi29\/moderndataengineer\/blob\/main\/assets\/whiteboards\/.+\.webp$/
+      );
+      expect(darkAsset.blobUrl).toMatch(
+        /^https:\/\/github\.com\/santoshjammi29\/moderndataengineer\/blob\/main\/assets\/whiteboards\/dark\/.+\.webp$/
+      );
+
+      const lightPath = path.join(process.cwd(), lightAsset.repoPath);
+      const darkPath = path.join(process.cwd(), darkAsset.repoPath);
+      expect(fs.existsSync(lightPath), `Light asset missing in git repo: ${lightAsset.repoPath}`).toBe(true);
+      expect(fs.existsSync(darkPath), `Dark asset missing in git repo: ${darkAsset.repoPath}`).toBe(true);
+      expect(fs.statSync(lightPath).size, `Light asset empty: ${lightAsset.repoPath}`).toBeGreaterThan(20000);
+      expect(fs.statSync(darkPath).size, `Dark asset empty: ${darkAsset.repoPath}`).toBeGreaterThan(20000);
     });
   });
 
-  it("verifies the 3 edge/format blueprint images and their aliases all exist on disk", () => {
-    const requiredFiles = [
-      "public/diagrams/enterprise_edge_architecture.webp",
-      "public/diagrams/enterprise_edge_client_architecture.webp",
-      "public/diagrams/open_table_formats_lakehouse_architecture.webp",
-      "public/diagrams/open_table_formats_lakehouse.webp",
-      "public/diagrams/open_file_formats_storage_architecture.webp",
-      "public/diagrams/open_file_formats_storage.webp",
+  it("verifies canonical edge/format blueprint assets exist in assets/whiteboards/ and legacy aliases resolve cleanly", () => {
+    const requiredRepoFiles = [
+      "assets/whiteboards/enterprise_edge_architecture.webp",
+      "assets/whiteboards/open_table_formats_lakehouse_architecture.webp",
+      "assets/whiteboards/open_file_formats_storage_architecture.webp",
     ];
 
-    requiredFiles.forEach((relPath) => {
+    requiredRepoFiles.forEach((relPath) => {
       const fullPath = path.join(process.cwd(), relPath);
-      expect(fs.existsSync(fullPath), `Asset alias missing: ${relPath}`).toBe(true);
+      expect(fs.existsSync(fullPath), `Repo whiteboard asset missing: ${relPath}`).toBe(true);
       expect(fs.statSync(fullPath).size).toBeGreaterThan(20000);
     });
+
+    expect(resolveGitHubVisualAsset("/diagrams/enterprise_edge_client_architecture.webp", "light").filename).toBe(
+      "enterprise_edge_architecture.webp"
+    );
+    expect(resolveGitHubVisualAsset("/diagrams/open_table_formats_lakehouse.webp", "light").filename).toBe(
+      "open_table_formats_lakehouse_architecture.webp"
+    );
+    expect(resolveGitHubVisualAsset("/diagrams/open_file_formats_storage.webp", "light").filename).toBe(
+      "open_file_formats_storage_architecture.webp"
+    );
   });
 
   it("verifies all 42 diagrams contain complete 5-role persona breakdowns and incident runbooks", () => {

@@ -207,9 +207,15 @@ function shardCollection<T extends Record<string, any>>(name: string, items: T[]
   return { totalItems: items.length, shardSize: SHARD_SIZE, totalShards, shards, byCategory };
 }
 
-function isNonPdfArtifact(src: string): boolean {
+function isWebAllowedArtifact(src: string): boolean {
   const normalized = src.toLowerCase();
-  return !normalized.endsWith('.pdf') && path.basename(normalized) !== 'pdf';
+  const base = path.basename(normalized);
+  // PDFs (docs/pdf/) and Visual Atlas .webp assets (assets/whiteboards/, assets/cheatsheets/)
+  // are repository-only and must never be copied into web/R2 artifacts.
+  if (normalized.endsWith('.pdf') || base === 'pdf') return false;
+  if (normalized.endsWith('.webp')) return false;
+  if (base === 'blueprints' || base === 'diagrams') return false;
+  return true;
 }
 
 function copyStaticDirectory(srcSubdir: string, destSubdir: string) {
@@ -221,7 +227,7 @@ function copyStaticDirectory(srcSubdir: string, destSubdir: string) {
   const dest = path.join(R2_OUT_DIR, destSubdir);
   if (!fs.existsSync(src)) return;
   ensureDir(dest);
-  fs.cpSync(src, dest, { recursive: true, filter: isNonPdfArtifact });
+  fs.cpSync(src, dest, { recursive: true, filter: isWebAllowedArtifact });
 }
 
 function syncResearchTrackCache(concepts: any[], qaItems: any[], scenarios: any[]) {
@@ -541,16 +547,28 @@ function run() {
   const finalManifest = { ...manifest, searchIndexKey: searchKey };
   fs.writeFileSync(path.join(R2_OUT_DIR, 'manifest.json'), JSON.stringify(finalManifest, null, 2));
 
-  copyStaticDirectory('blueprints', 'blueprints');
-  copyStaticDirectory('diagrams', 'blueprints');
+  // Clean stale visual atlas directories from R2 output before copying allowed HTML/JSON artifacts
+  for (const stale of [
+    path.join(R2_OUT_DIR, 'blueprints'),
+    path.join(R2_OUT_DIR, 'cheat-sheets', 'images'),
+  ]) {
+    if (fs.existsSync(stale)) fs.rmSync(stale, { recursive: true, force: true });
+  }
+
   copyStaticDirectory('cheat-sheets', 'cheat-sheets');
   copyStaticDirectory('cheatsheets', 'cheat-sheets');
 
   // Mirror artifacts to public/_artifacts so OpenNext bundles them into Cloudflare Static Assets (env.ASSETS)
   const publicArtifactsDir = path.join(process.cwd(), 'public', '_artifacts');
   try {
+    for (const stale of [
+      path.join(publicArtifactsDir, 'blueprints'),
+      path.join(publicArtifactsDir, 'cheat-sheets', 'images'),
+    ]) {
+      if (fs.existsSync(stale)) fs.rmSync(stale, { recursive: true, force: true });
+    }
     ensureDir(publicArtifactsDir);
-    fs.cpSync(R2_OUT_DIR, publicArtifactsDir, { recursive: true, filter: isNonPdfArtifact });
+    fs.cpSync(R2_OUT_DIR, publicArtifactsDir, { recursive: true, filter: isWebAllowedArtifact });
     console.log(`✓ Seeded static asset cache at ${publicArtifactsDir}`);
   } catch (err) {
     console.warn('Note: Could not mirror to public/_artifacts:', err);

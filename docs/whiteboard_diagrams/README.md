@@ -4,8 +4,8 @@
 >
 > 📘 **Complete Handbook Blueprints (20 Pillars & 8 Playbooks)**: See [`handbook_whiteboard_blueprints.md`](./handbook_whiteboard_blueprints.md) for the end-to-end Dual-Plane & 3-Panel Mermaid whiteboard diagrams covering all 20 Knowledge Pillars and 8 Playbooks from the [Data Engineering Interview Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/interview-preparation).
 
-All visual blueprint files are available in this repository under [`assets/whiteboards/`](../../assets/whiteboards) and [`public/diagrams/`](../../public/diagrams).
-They can also be interactively inspected with pan/zoom and theme controls on the live website at [/whiteboards](https://moderndataengineer.uk/whiteboards).
+All visual blueprint files are hosted exclusively in GitHub under [`assets/whiteboards/`](../../assets/whiteboards) (light canvas) and [`assets/whiteboards/dark/`](../../assets/whiteboards/dark) (dark blueprint).
+The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) links directly to these repository assets alongside interactive architecture breakdowns and Q&A.
 
 ## Domain Table of Contents
 

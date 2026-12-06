@@ -36,7 +36,8 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { useDiagramTheme, getThemedWebpSrc } from "@/lib/diagram-theme";
+import { useDiagramTheme } from "@/lib/diagram-theme";
+import { resolveGitHubVisualAsset } from "@/lib/github-visual-assets";
 import { ThemedWebpImage } from "@/components/ui/themed-webp-image";
 import { WhiteboardThemeToggle } from "@/components/architecture/whiteboard-theme-toggle";
 import { LearningPath } from "@/types/data";
@@ -1698,11 +1699,12 @@ function GuidedLearningContent({ initialPaths, defaultTab = "topics" }: GuidedLe
                     Architectural Mechanisms
                   </span>
                   <a
-                    href={getThemedWebpSrc(activeDiagramModal.image, diagramTheme)}
-                    download
+                    href={resolveGitHubVisualAsset(activeDiagramModal.image, diagramTheme).blobUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-xs text-[var(--muted-foreground)] hover:text-purple-400 transition-colors"
                   >
-                    Download Blueprint
+                    View .webp on GitHub ↗
                   </a>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[var(--muted-foreground)]">

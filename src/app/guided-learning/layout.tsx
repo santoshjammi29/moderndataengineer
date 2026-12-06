@@ -6,7 +6,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Curated step-by-step learning paths connecting foundational concepts, interview questions, architectural whiteboards, and code practice across 9 critical data platform pillars.",
   path: "/guided-learning",
-  ogImage: "/diagrams/databricks_medallion_architecture-dark.webp",
+  ogImage: "/icon-512.png",
   keywords: [
     "Fabric Guided Learning",
     "Databricks Learning Path",
