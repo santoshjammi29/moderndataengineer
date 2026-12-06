@@ -89,12 +89,17 @@ export const SPECS = [
     title: "Apache Airflow Distributed Production Architecture",
     subtitle: "HA Multi-Process Schedulers, PgBouncer Metadata DB, Triggerer (Deferrable) & Celery / K8s Workers",
     legend: {
-      solid: "Task Dispatch & Execution State Flow",
-      dashed: "Metadata Sync, Heartbeats & DAG Serialization",
+      solid: "Task Dispatch & Execution Flow",
+      dashed: "Metadata Sync, Heartbeats & DAG Parsing",
     },
+    sections: [
+      { x: 34, y: 92, w: 320, title: "Source & Control Plane" },
+      { x: 404, y: 92, w: 720, title: "Scheduling, State & Web UI" },
+      { x: 1174, y: 92, w: 392, title: "Async Deferral & Dispatch" },
+    ],
     boxes: [
       {
-        x: 34, y: 100, w: 320, h: 175, color: "yellow",
+        x: 34, y: 128, w: 320, h: 190, color: "yellow",
         title: "Git DAG Repository & CI/CD",
         bullets: [
           "Git-Sync / Shared EFS / Blob Sync",
@@ -103,34 +108,34 @@ export const SPECS = [
         ],
       },
       {
-        x: 410, y: 100, w: 390, h: 175, color: "red",
-        title: "HA Schedulers (Multi-Master)",
-        bullets: [
-          "Active-Active with SELECT FOR UPDATE SKIP LOCKED",
-          "Evaluates dependencies & Dynamic Task Mapping",
-          "Transitions TaskInstances: Scheduled -> Queued",
-        ],
-      },
-      {
-        x: 860, y: 100, w: 320, h: 175, color: "blue",
+        x: 404, y: 128, w: 340, h: 190, color: "blue",
         title: "Webserver / API Server",
         bullets: [
           "Reads ONLY from Metadata DB (stateless)",
           "Never executes user DAG code",
-          "RBAC Auth, UI & REST API",
+          "RBAC Auth, Web UI & REST API",
         ],
       },
       {
-        x: 1230, y: 100, w: 336, h: 175, color: "purple",
+        x: 784, y: 128, w: 350, h: 190, color: "red",
+        title: "HA Schedulers (Multi-Master)",
+        bullets: [
+          "Active-Active (SELECT FOR UPDATE SKIP LOCKED)",
+          "Evaluates dependencies & Dynamic Mapping",
+          "Transitions tasks: Scheduled -> Queued",
+        ],
+      },
+      {
+        x: 1174, y: 128, w: 392, h: 190, color: "purple",
         title: "Triggerer (Asyncio Event Loop)",
         bullets: [
-          "Runs Deferrable Operators (zero worker slots)",
-          "Polls cloud jobs (Databricks/ADF/S3) async",
+          "Runs Deferrable Operators (0 worker slots)",
+          "Polls Databricks / ADF / S3 async",
           "Resumes tasks via Metadata DB events",
         ],
       },
       {
-        x: 410, y: 345, w: 460, h: 175, color: "purple",
+        x: 404, y: 380, w: 500, h: 175, color: "purple",
         title: "PgBouncer + PostgreSQL Metadata DB",
         bullets: [
           "Single Source of Truth: TaskInstance states, DAG Runs, Pools, Locks",
@@ -139,26 +144,26 @@ export const SPECS = [
         ],
       },
       {
-        x: 960, y: 345, w: 606, h: 175, color: "blue",
+        x: 980, y: 380, w: 586, h: 175, color: "blue",
         title: "Executor & Message Broker / K8s API",
         bullets: [
-          "CeleryExecutor: Redis / RabbitMQ task queue for fast worker dispatch",
+          "CeleryExecutor: Redis / RabbitMQ task queue for fast dispatch",
           "KubernetesExecutor: Spins isolated per-task pods via K8s API",
-          "Hybrid CeleryKubernetesExecutor for mixed light + heavy workloads",
+          "Hybrid CeleryKubernetesExecutor for mixed workloads",
         ],
       },
       {
-        x: 410, y: 590, w: 640, h: 195, color: "green",
+        x: 404, y: 615, w: 660, h: 185, color: "green",
         title: "Distributed Worker Fleet (Celery Workers / K8s Pods)",
         bullets: [
-          "Pulls queued TaskInstances and executes Databricks / Spark / dbt operators",
-          "Reports heartbeats & Running -> Success / Up_for_Retry / Failed states to DB",
-          "Streams logs to Object Storage (S3 / ADLS Gen2) and stores large XComs remotely",
+          "Pulls queued TaskInstances and runs Databricks / Spark / dbt operators",
+          "Reports heartbeats & Running -> Success / Up_for_Retry / Failed states",
+          "Streams logs to Object Storage (S3 / ADLS) & remote XCom backend",
         ],
       },
       {
-        x: 1110, y: 590, w: 456, h: 195, color: "slate",
-        title: "Remote Logs, XCom Backend & Observability",
+        x: 1134, y: 615, w: 432, h: 185, color: "slate",
+        title: "Remote Logs, XCom & Observability",
         bullets: [
           "Custom Object Storage XCom Backend (S3 / ADLS)",
           "StatsD / OpenTelemetry -> Prometheus & Grafana",
@@ -167,14 +172,14 @@ export const SPECS = [
       },
     ],
     arrows: [
-      { x1: 354, y1: 185, x2: 410, y2: 185, dashed: true, label: "Parse DAGs" },
-      { x1: 605, y1: 275, x2: 605, y2: 345, dashed: true, label: "Lock & State" },
-      { x1: 1020, y1: 275, x2: 810, y2: 345, dashed: true, label: "Read DB" },
-      { x1: 1390, y1: 275, x2: 870, y2: 375, dashed: true, label: "Resume Event" },
-      { x1: 800, y1: 275, x2: 1030, y2: 345, label: "Enqueue Task", lx: 925, ly: 310 },
-      { x1: 1190, y1: 520, x2: 960, y2: 590, label: "Dispatch Task" },
-      { x1: 640, y1: 590, x2: 640, y2: 520, dashed: true, label: "State & Heartbeat" },
-      { x1: 1050, y1: 685, x2: 1110, y2: 685, label: "Logs & XCom" },
+      { points: [[194, 318], [194, 468], [404, 468]], dashed: true, label: "Parse DAGs", lx: 295, ly: 454 },
+      { x1: 574, y1: 318, x2: 574, y2: 380, dashed: true, label: "Read DB", lx: 528, ly: 354 },
+      { points: [[860, 318], [860, 380]], dashed: true, label: "Lock & State", lx: 800, ly: 354 },
+      { points: [[1040, 318], [1040, 380]], label: "Enqueue Task", lx: 1105, ly: 368 },
+      { points: [[1370, 318], [1370, 342], [904, 342], [904, 420]], dashed: true, color: "#2B5B84", label: "Resume Event", lx: 1255, ly: 333 },
+      { points: [[1270, 555], [1270, 585], [960, 585], [960, 615]], label: "Dispatch Task", lx: 1120, ly: 575 },
+      { x1: 650, y1: 615, x2: 650, y2: 555, dashed: true, label: "State & Heartbeat", lx: 565, ly: 590 },
+      { x1: 1064, y1: 708, x2: 1134, y2: 708, label: "Logs & XCom" },
     ],
   },
 
@@ -360,14 +365,14 @@ export const SPECS = [
     },
     boxes: [
       {
-        x: 34, y: 100, w: 1532, h: 125, color: "purple",
+        x: 34, y: 102, w: 1532, h: 110, color: "purple",
         title: "Lakeflow Control Plane — Declarative DAG Resolution, Autoscaling & Event Log",
         bullets: [
           "Automatically infers execution dependency graph, manages RocksDB checkpoints, enforces Data Quality Expectations (WARN / DROP / FAIL), and writes audit telemetry to event_log.",
         ],
       },
       {
-        x: 34, y: 290, w: 340, h: 460, color: "yellow",
+        x: 34, y: 280, w: 328, h: 430, color: "yellow",
         title: "1. Cloud Landing Zone",
         subtitle: "ADLS Gen2 / S3 / Kafka",
         bullets: [
@@ -383,7 +388,7 @@ export const SPECS = [
         ],
       },
       {
-        x: 428, y: 290, w: 350, h: 460, color: "orange",
+        x: 434, y: 280, w: 334, h: 430, color: "orange",
         title: "2. Bronze: STREAMING TABLE",
         subtitle: "Append-Only Raw Ingestion",
         bullets: [
@@ -399,9 +404,9 @@ export const SPECS = [
         ],
       },
       {
-        x: 832, y: 290, w: 360, h: 460, color: "blue",
+        x: 840, y: 280, w: 346, h: 430, color: "blue",
         title: "3. Silver: STREAMING TABLE (CDC)",
-        subtitle: "APPLY CHANGES INTO (SCD Type 1 / 2)",
+        subtitle: "APPLY CHANGES INTO (SCD 1 / 2)",
         bullets: [
           "CDC target MUST be a STREAMING TABLE (not MV!)",
           "Expectations: CONSTRAINT valid_amt EXPECT (amt > 0) ON VIOLATION DROP ROW",
@@ -416,7 +421,7 @@ export const SPECS = [
         ],
       },
       {
-        x: 1246, y: 290, w: 320, h: 460, color: "green",
+        x: 1258, y: 280, w: 308, h: 430, color: "green",
         title: "4. Gold: MATERIALIZED VIEW",
         subtitle: "Incremental Enzyme Aggregations",
         bullets: [
@@ -434,12 +439,12 @@ export const SPECS = [
       },
     ],
     arrows: [
-      { x1: 374, y1: 520, x2: 428, y2: 520, label: "Stream" },
-      { x1: 778, y1: 520, x2: 832, y2: 520, label: "CDC" },
-      { x1: 1192, y1: 520, x2: 1246, y2: 520, label: "Aggregate" },
-      { x1: 603, y1: 225, x2: 603, y2: 290, dashed: true, label: "Checkpoints" },
-      { x1: 1012, y1: 225, x2: 1012, y2: 290, dashed: true, label: "Expectations" },
-      { x1: 1406, y1: 225, x2: 1406, y2: 290, dashed: true, label: "Enzyme Refresh" },
+      { x1: 362, y1: 495, x2: 434, y2: 495, label: "Stream" },
+      { x1: 768, y1: 495, x2: 840, y2: 495, label: "CDC" },
+      { x1: 1186, y1: 495, x2: 1258, y2: 495, label: "Aggregate" },
+      { x1: 601, y1: 212, x2: 601, y2: 280, dashed: true, label: "Checkpoints", lx: 601, ly: 248 },
+      { x1: 1013, y1: 212, x2: 1013, y2: 280, dashed: true, label: "Expectations", lx: 1013, ly: 248 },
+      { x1: 1412, y1: 212, x2: 1412, y2: 280, dashed: true, label: "Enzyme Refresh", lx: 1412, ly: 248 },
     ],
   },
 

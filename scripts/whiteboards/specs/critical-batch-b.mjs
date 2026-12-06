@@ -924,7 +924,7 @@ export const SPECS = [
         title: "Error Rate > 5% Threshold?",
       },
       {
-        x: 34, y: 550, w: 360, h: 185, color: "red",
+        x: 34, y: 540, w: 366, h: 210, color: "red",
         title: "Trip Circuit Breaker & Page On-Call",
         bullets: [
           "Halts downstream Silver promotion immediately",
@@ -933,7 +933,7 @@ export const SPECS = [
         ],
       },
       {
-        x: 470, y: 550, w: 460, h: 185, color: "purple",
+        x: 472, y: 540, w: 460, h: 210, color: "purple",
         title: "Dead-Letter Queue (Quarantine Delta / Topic)",
         bullets: [
           "Stores raw payload, error_code, error_reason, source_offset & failed_at",
@@ -942,7 +942,7 @@ export const SPECS = [
         ],
       },
       {
-        x: 1010, y: 550, w: 556, h: 185, color: "green",
+        x: 1010, y: 540, w: 556, h: 210, color: "green",
         title: "Self-Healing Dead-Letter Replay Job",
         bullets: [
           "Applies patched schema/transformation fix to quarantined records",
@@ -956,10 +956,10 @@ export const SPECS = [
       { x1: 640, y1: 202, x2: 710, y2: 202, label: "Valid" },
       { x1: 490, y1: 115, x2: 1343, y2: 115, curve: -26, dashed: true, label: "Async Checkpoint Write", ly: 98 },
       { x1: 490, y1: 290, x2: 490, y2: 365, label: "Invalid" },
-      { x1: 350, y1: 437, x2: 214, y2: 550, dashed: true, label: "YES (>5%)" },
-      { x1: 560, y1: 475, x2: 650, y2: 550, label: "NO (<=5%)" },
-      { x1: 930, y1: 642, x2: 1010, y2: 642, label: "Repair Batch" },
-      { x1: 1288, y1: 550, x2: 875, y2: 290, label: "Idempotent Replay -> Silver", lx: 1105, ly: 410 },
+      { points: [[350, 437], [214, 437], [214, 540]], dashed: true, label: "YES (>5%)", lx: 280, ly: 424 },
+      { points: [[630, 437], [702, 437], [702, 540]], label: "NO (<=5%)", lx: 675, ly: 424 },
+      { x1: 932, y1: 645, x2: 1010, y2: 645, label: "Repair Batch" },
+      { points: [[1288, 540], [1288, 415], [875, 415], [875, 290]], label: "Idempotent Replay -> Silver", lx: 1085, ly: 402 },
     ],
   },
 ];
