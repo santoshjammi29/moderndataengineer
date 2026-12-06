@@ -7,7 +7,7 @@ Platform Edition: 2026 Enterprise Edition
 Author: Santosh Jammi
 
 ## Overview
-Lakehouse Architect (moderndataengineer.uk) is an open-access enterprise architecture encyclopedia and preparation portal engineered for Principal Data Architects, Staff Data Engineers, and Lead Analytics Engineers. It provides 12,218 searchable learning items (11,368 validated Q&A, scenario, and concept assets), 921 architectural concepts, 52 digital whiteboard blueprints, and dedicated Spark execution labs.
+Lakehouse Architect (moderndataengineer.uk) is an open-access enterprise architecture encyclopedia and preparation portal engineered for Principal Data Architects, Staff Data Engineers, and Lead Analytics Engineers. It provides 12,218 searchable learning items (11,368 validated Q&A, scenario, and concept assets), 921 architectural concepts, 55 digital whiteboard blueprints, and dedicated Spark execution labs.
 
 ## Core Architecture Pillars & Hubs
 - [Lakehouse Architecture Hub](https://moderndataengineer.uk/architecture): 3,307 production system design scenarios, distributed failure modes, and architectural trade-offs.

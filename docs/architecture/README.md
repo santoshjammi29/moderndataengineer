@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://moderndataengineer.uk/architecture"><img src="https://img.shields.io/badge/Live_Hub-/architecture-blueviolet?style=flat-square" alt="Architecture Hub"></a>
-  <a href="https://moderndataengineer.uk/whiteboards"><img src="https://img.shields.io/badge/Whiteboards-52_Blueprints-emerald?style=flat-square" alt="52 Blueprints"></a>
+  <a href="https://moderndataengineer.uk/whiteboards"><img src="https://img.shields.io/badge/Whiteboards-55_Blueprints-emerald?style=flat-square" alt="55 Blueprints"></a>
   <a href="https://moderndataengineer.uk/modern-stack"><img src="https://img.shields.io/badge/Simulators-6_Dynamic_Engines-blue?style=flat-square" alt="6 Simulators"></a>
 </p>
 
@@ -23,7 +23,7 @@
 | **03** | **Modern NoSQL & Vector Databases** | Cosmos DB, ScyllaDB, pgvector, Qdrant, Milvus | RU/s optimization, multi-region writes, vector embeddings, semantic search, and RAG architectures. | [`03_nosql_vector_db.md`](./03_nosql_vector_db.md) |
 | **04** | **Modern ETL/ELT & Stream Processing** | Spark, Flink, DuckDB, Polars, Delta UniForm | In-process analytical de-clustering, Apache Arrow zero-copy memory, real-time CEP vs micro-batching. | [`04_etl_stream_proc.md`](./04_etl_stream_proc.md) |
 | **05** | **Lakehouse FinOps & Cloud Cost Optimization** | Databricks System Tables, Storage Lifecycle, Spot VMs | TCO models, Serverless SQL auto-scaling, Spot instance arbitrage, and cold data lifecycle policies. | [`05_lakehouse_finops.md`](./05_lakehouse_finops.md) |
-| **06** | **Enterprise Blueprints & Failure Playbooks** | End-to-End Enterprise Lakehouse Blueprints | 6 production walkthroughs + 52 Whiteboard Blueprints across 7 domains with Mermaid flows. | [`06_enterprise_blueprints.md`](./06_enterprise_blueprints.md) |
+| **06** | **Enterprise Blueprints & Failure Playbooks** | End-to-End Enterprise Lakehouse Blueprints | 6 production walkthroughs + 55 Whiteboard Blueprints across 7 domains with Mermaid flows. | [`06_enterprise_blueprints.md`](./06_enterprise_blueprints.md) |
 | **07** | **Open Format Storage Types Reference** | Delta Lake, Apache Iceberg, Apache Hudi, Paimon | Lakehouse metadata snapshot trees, ACID OCC, hidden partitioning, Parquet/ORC/Avro physical layouts. | [`07_open_storage_formats.md`](./07_open_storage_formats.md) |
 | **08** | **6 Delta Lake Optimization Levers** | Liquid Clustering, Z-Order, OPTIMIZE, VACUUM | Benchmarking 6 Delta Lake performance and storage hygiene levers across a 50M-row dataset. | [`08_delta_optimization.md`](./08_delta_optimization.md) |
 | **09** | **Databricks Technical Manual (Level 1–4)** | Split-Plane, Delta Lake, Unity Catalog, Photon, DABs | Authoritative 20-page curriculum covering foundational infrastructure to principal production architecture. | [`09_databricks_intelligence_platform_manual.md`](./09_databricks_intelligence_platform_manual.md) |
@@ -32,9 +32,9 @@
 
 ---
 
-## 🎨 Enterprise Whiteboards (52 Architect Blueprints across 7 Domains)
+## 🎨 Enterprise Whiteboards (55 Architect Blueprints across 7 Domains)
 
-The platform provides 52 architect-grade digital whiteboard schematics across 7 domains with 5 persona perspectives (Lead Architect, Senior DE, DE, Steward, BI Analyst), available in Markdown with full details at:  
+The platform provides 55 architect-grade digital whiteboard schematics across 7 domains with 5 persona perspectives (Lead Architect, Senior DE, DE, Steward, BI Analyst), available in Markdown with full details at:  
 👉 **[`docs/whiteboard_diagrams/README.md`](../whiteboard_diagrams/README.md)**
 
 1. **Compute & Optimization (11 blueprints)**: Catalyst Optimizer & Photon Engine, Shuffle & Memory Architecture, Data Skew & AQE, SaveMode Handling, Join Strategy Decision Matrix, Tungsten Spill Mechanics, Structured Streaming State Store (RocksDB), Photon vs. JVM, Broadcast & Accumulators, SQL Server Engine Internals.

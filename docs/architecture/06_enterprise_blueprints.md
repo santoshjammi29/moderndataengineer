@@ -221,7 +221,7 @@ flowchart TD
 
 ---
 
-## 5. Interactive Whiteboard Architecture Blueprints (52 Blueprints)
+## 5. Interactive Whiteboard Architecture Blueprints (55 Blueprints)
 
 For visual, architect-level whiteboard schematics covering each of these enterprise topologies—including **5-Role Persona Breakdowns** (Lead Architect, Senior DE, Data Engineer, Data Steward, Business Analyst), **Under-the-Hood Engine Mechanisms**, **Production Triage Incident Runbooks**, and **Regulatory Compliance**:
 - Explore the interactive gallery at [`/whiteboards`](https://moderndataengineer.uk/whiteboards) or [`/architecture?tab=diagrams`](https://moderndataengineer.uk/architecture?tab=diagrams).

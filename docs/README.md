@@ -53,7 +53,7 @@ In-depth technical guides, failure mode analysis, decision trees, and production
 | **10** | **Production Databricks Medallion Blueprint & Triage** | Auto Loader, DLT Liquid Clustering, Unity Catalog, Spark UI Triage | Complete end-to-end Medallion design with DDL, selective salting, and step-by-step skew/spill triage. | [`architecture/10_production_databricks_medallion_blueprint_and_runbook.md`](./architecture/10_production_databricks_medallion_blueprint_and_runbook.md) |
 | **Data**| **Machine-Readable Export** | Full Dataset JSON (`knowledge_base_export.json`) | Machine-readable export with metadata, schema tags, questions, and code snippets for SSGs and RAG. | [`architecture/knowledge_base_export.json`](./architecture/knowledge_base_export.json) |
 
-👉 **[Explore Full Architecture Library](./architecture/README.md)** · **[View 52 Whiteboard Blueprints](./whiteboard_diagrams/README.md)** · **[View Repository PDFs](./pdf/README.md)**
+👉 **[Explore Full Architecture Library](./architecture/README.md)** · **[View 55 Whiteboard Blueprints](./whiteboard_diagrams/README.md)** · **[View Repository PDFs](./pdf/README.md)**
 
 ---
 

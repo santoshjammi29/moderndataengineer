@@ -70,7 +70,7 @@ Built on a **Zero-Bundle, Zero-Egress, Edge-Native Architecture**: massive datas
 ┌───────────────────────────────────────┐   ┌───────────────────────────────────────┐
 │     EDGE RUNTIME (Cloudflare OpenNext)│   │       OBJECT STORAGE TIER (R2)        │
 │  - React 19 Server Components (RSC)   │   │  - 106+ Pre-Sharded JSON Partitions   │
-│  - Strict Data Access Layer (DAL)     │◀──│  - 52 High-Res Whiteboard WebP Assets │
+│  - Strict Data Access Layer (DAL)     │◀──│  - 55 High-Res Whiteboard WebP Assets │
 │  - Google-Grade BM25F Search Ranking  │   │  - High-Res Cheatsheet WebP Posters   │
 │  - Zero-Bundle Client JSON Payloads   │   │  - Automated Cache-Control Headers    │
 └───────────────────┬───────────────────┘   └───────────────────────────────────────┘
@@ -128,7 +128,7 @@ The knowledge base is continuously validated via strict Zod schemas in CI/CD, gu
 
 ---
 
-## 🎨 5. Enterprise Whiteboard Blueprints (52 Blueprints)
+## 🎨 5. Enterprise Whiteboard Blueprints (55 Blueprints)
 
 Architect-grade visual blueprints modeled after Staff/Principal system design interview standards. Explore interactively on the web at [`moderndataengineer.uk/whiteboards`](https://moderndataengineer.uk/whiteboards):
 
@@ -187,7 +187,7 @@ All technical manuals, architecture decision records (ADRs), and research plans 
 Automated quality gates validate data schemas, bundle hygiene, accessibility, and search indexing:
 
 - **62 Test Files**: 100% passing across unit, integration, and UI component tests.
-- **522+ Tests**: Comprehensive coverage spanning BM25F ranking, virtual scroll limits, SIMD worker offloads, responsive layout constraints, 52 blueprint persona structures, whiteboard asset integrity verification, and dynamic font scaling.
+- **547 Tests (67 test files)**: Comprehensive coverage spanning BM25F ranking, virtual scroll limits, SIMD worker offloads, responsive layout constraints, 55 blueprint persona structures, whiteboard asset integrity verification, and dynamic font scaling.
 - **Zero-Bundle Enforcement**: Automated tests verify that no raw JSON data leaks into client JavaScript bundles.
 - **Strict TypeScript & ESLint**: `tsc --noEmit` and `eslint` pass with 0 errors.
 

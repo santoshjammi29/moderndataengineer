@@ -6,7 +6,7 @@ The 32 topic guides introduce one representative mechanism each. The 19 banking 
 
 ## Visual assets
 
-The interactive guides at `/explore/visual-atlas` link directly to the 52 canonical hand-drawn architecture whiteboards in [`assets/whiteboards/`](../../assets/whiteboards) and the 37 cheatsheet visuals in [`assets/cheatsheets/`](../../assets/cheatsheets) on GitHub. Programmatic SVG/PNG/WebP box exports (`assets/visual-atlas/`) were removed as redundant with the HTML topic pages.
+The interactive guides at `/explore/visual-atlas` link directly to the 55 canonical hand-drawn architecture whiteboards in [`assets/whiteboards/`](../../assets/whiteboards) and the 37 cheatsheet visuals in [`assets/cheatsheets/`](../../assets/cheatsheets) on GitHub. Programmatic SVG/PNG/WebP box exports (`assets/visual-atlas/`) were removed as redundant with the HTML topic pages.
 
 ## Discovery snapshot
 
