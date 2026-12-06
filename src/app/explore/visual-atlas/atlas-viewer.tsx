@@ -1,33 +1,80 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { ExternalLink, FolderGit2, Image as ImageIcon } from "lucide-react";
+import { GITHUB_VISUAL_REPOS, getVisualAtlasGitHubUrl } from "@/lib/github-visual-assets";
 
-export function AtlasViewer({file,title}: {file:string; title:string}) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [zoom,setZoom] = useState(1);
-  const button = "rounded border px-3 py-1";
-  return <>
-    <button type="button" onClick={()=>{setZoom(1);dialog.current?.showModal();}} className="text-left underline">
-      <picture><source media="(prefers-color-scheme: light)" srcSet={file+"-light.webp"}/>
-        <img src={file+"-dark.webp"} width="1440" height="810" className="mb-2 w-full rounded-xl"
-          alt={title+". The diagram content is listed below."}/>
-      </picture>
-      Enlarge diagram
-    </button>
-    <dialog ref={dialog} aria-label={title+" enlarged diagram"} className="m-auto h-[95dvh] max-h-none w-[96vw] max-w-none rounded-xl border bg-[var(--background)] p-4 text-[var(--foreground)] backdrop:bg-black/70">
-      <div className="flex h-full flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <strong className="mr-auto">{title}</strong>
-          <button className={button} disabled={zoom<=1} onClick={()=>setZoom(z=>Math.max(1,z-0.5))}>Zoom out</button>
-          <button className={button} disabled={zoom>=4} onClick={()=>setZoom(z=>Math.min(4,z+0.5))}>Zoom in</button>
-          <button className={button} onClick={()=>setZoom(1)}>Fit</button>
-          <button className={button} onClick={()=>dialog.current?.close()}>Close</button>
-        </div>
-        <div role="region" aria-label="Scrollable diagram" tabIndex={0} className="min-h-0 flex-1 overflow-auto">
-          <img loading="lazy" src={file+".svg"} width="7680" height="4320" alt={title}
-            style={{width:(zoom*100)+"%",height:zoom===1?"100%":"auto",maxWidth:"none",objectFit:"contain"}}/>
-        </div>
+export function AtlasViewer({ file, title }: { file: string; title: string }) {
+  const stem = file.replace(/^\/?visual-atlas\//, "").replace(/^\/+/, "");
+  const darkWebp = getVisualAtlasGitHubUrl(stem, "-dark.webp");
+  const lightWebp = getVisualAtlasGitHubUrl(stem, "-light.webp");
+  const svgUrl = getVisualAtlasGitHubUrl(stem, ".svg");
+  const png4kUrl = getVisualAtlasGitHubUrl(stem, "-4k.png");
+
+  return (
+    <div
+      data-github-visual-atlas={stem}
+      className="rounded-xl border border-[var(--border)] bg-[var(--surface-1)] p-5 sm:p-6 space-y-4"
+    >
+      <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
+        <ImageIcon size={15} className="shrink-0 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+        <span>GitHub-Hosted Visual Atlas Asset</span>
       </div>
-    </dialog>
-  </>;
+
+      <div className="space-y-1">
+        <p className="text-base sm:text-lg font-bold text-[var(--foreground)] [text-wrap:balance]">
+          {title}
+        </p>
+        <p className="text-xs sm:text-sm text-[var(--muted-foreground)] [text-wrap:pretty]">
+          Visual Atlas images (`.webp`, `.png`, `.svg`) are stored in the GitHub repository under{" "}
+          <code className="font-mono text-xs">assets/visual-atlas/{stem}.*</code> and are not served directly from the website.
+        </p>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2.5">
+        <a
+          href={darkWebp}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs sm:text-sm font-semibold transition-colors"
+        >
+          <ExternalLink size={14} aria-hidden="true" />
+          <span>Dark .webp on GitHub</span>
+        </a>
+        <a
+          href={lightWebp}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--foreground)] border border-[var(--border)] text-xs sm:text-sm font-semibold transition-colors"
+        >
+          <ExternalLink size={14} aria-hidden="true" />
+          <span>Light .webp on GitHub</span>
+        </a>
+        <a
+          href={svgUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--foreground)] border border-[var(--border)] text-xs font-semibold transition-colors"
+        >
+          <span>Editable SVG ↗</span>
+        </a>
+        <a
+          href={png4kUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--foreground)] border border-[var(--border)] text-xs font-semibold transition-colors"
+        >
+          <span>4K PNG ↗</span>
+        </a>
+        <a
+          href={GITHUB_VISUAL_REPOS.hub.visualAtlasDirUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--foreground)] border border-[var(--border)] text-xs font-semibold transition-colors"
+        >
+          <FolderGit2 size={14} aria-hidden="true" />
+          <span>Browse GitHub Folder</span>
+        </a>
+      </div>
+    </div>
+  );
 }

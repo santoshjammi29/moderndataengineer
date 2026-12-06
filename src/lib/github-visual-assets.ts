@@ -12,6 +12,8 @@ export const GITHUB_VISUAL_REPOS = {
   hub: {
     label: "moderndataengineer",
     repoUrl: "https://github.com/santoshjammi29/moderndataengineer",
+    visualAtlasDirUrl: "https://github.com/santoshjammi29/moderndataengineer/tree/main/assets/visual-atlas",
+    visualAtlasBlobBaseUrl: "https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/visual-atlas",
     whiteboardsDirUrl: "https://github.com/santoshjammi29/moderndataengineer/tree/main/assets/whiteboards",
     whiteboardsDarkDirUrl: "https://github.com/santoshjammi29/moderndataengineer/tree/main/assets/whiteboards/dark",
     whiteboardsCatalogUrl: "https://github.com/santoshjammi29/moderndataengineer/blob/main/docs/whiteboard_diagrams/README.md",
@@ -44,6 +46,12 @@ export const GITHUB_VISUAL_REPOS = {
 } as const;
 
 export const VISUAL_ATLAS_REPO_LINKS = [
+  {
+    name: "Visual Atlas Exports (32 Topics + Banking V00–V18)",
+    repo: "santoshjammi29/moderndataengineer",
+    path: "assets/visual-atlas",
+    url: GITHUB_VISUAL_REPOS.hub.visualAtlasDirUrl,
+  },
   {
     name: "Hub Visual Atlas (52 Whiteboards)",
     repo: "santoshjammi29/moderndataengineer",
@@ -87,6 +95,16 @@ export const VISUAL_ATLAS_REPO_LINKS = [
     url: GITHUB_VISUAL_REPOS.dataops.whiteboardsDirUrl,
   },
 ] as const;
+
+/**
+ * Resolves a Visual Atlas asset stem (e.g. `01-python-master` or `V00` or
+ * `/visual-atlas/ecosystem`) and extension into its GitHub blob URL under
+ * `assets/visual-atlas/`.
+ */
+export function getVisualAtlasGitHubUrl(fileOrStem: string, ext = ""): string {
+  const stem = fileOrStem.replace(/^\/?visual-atlas\//, "").replace(/^\/+/, "");
+  return `${GITHUB_VISUAL_REPOS.hub.visualAtlasBlobBaseUrl}/${stem}${ext}`;
+}
 
 export interface ResolvedGitHubVisualAsset {
   kind: "whiteboard" | "cheatsheet";

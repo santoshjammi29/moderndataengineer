@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import topics from "@/data/atlas-topics.json";
 import versions from "@/data/atlas-versions.json";
 import { architectureDiagrams } from "@/data/diagrams";
+import { getVisualAtlasGitHubUrl } from "@/lib/github-visual-assets";
 
 const root = "/explore/visual-atlas";
 export const dynamicParams = false;
@@ -25,7 +26,7 @@ export default async function AtlasDetail({params}: Props) {
   const topic = topics.find(t=>t.slug===(version?.slug ?? slug));
   if (!topic) notFound();
   const board=architectureDiagrams.find(d=>d.id===topic.board);
-  const file="/visual-atlas/"+(version?.id ?? topic.file);
+  const stem=version?.id ?? topic.file;
   const title=version?.title ?? topic.title;
   const previous=versions[versionIndex-1];
   const next=versions[versionIndex+1];
@@ -36,9 +37,11 @@ export default async function AtlasDetail({params}: Props) {
     <header><p>{version ? version.id+" · Proposed banking platform" : topic.group}</p>
       <h1 className="mt-2 text-4xl font-bold">{title}</h1></header>
     <p>{version ? version.verify : topic.goal}</p>
-    <AtlasViewer file={file} title={title}/> 
-    <nav aria-label="Diagram downloads" className="flex flex-wrap gap-5 underline">
-      <a download href={file+".png"}>8K PNG</a><a download href={file+"-4k.png"}>4K PNG</a><a download href={file+".svg"}>Editable SVG</a>
+    <AtlasViewer file={stem} title={title}/> 
+    <nav aria-label="GitHub diagram assets" className="flex flex-wrap gap-5 underline">
+      <a target="_blank" rel="noopener noreferrer" href={getVisualAtlasGitHubUrl(stem, ".png")}>8K PNG on GitHub ↗</a>
+      <a target="_blank" rel="noopener noreferrer" href={getVisualAtlasGitHubUrl(stem, "-4k.png")}>4K PNG on GitHub ↗</a>
+      <a target="_blank" rel="noopener noreferrer" href={getVisualAtlasGitHubUrl(stem, ".svg")}>Editable SVG on GitHub ↗</a>
     </nav>
     {!version && <section><h2 className="text-2xl font-semibold">Learning sequence</h2>
       <ol className="mt-3 list-inside list-decimal space-y-1">{topic.curriculum.map(s=><li key={s}>{s}</li>)}</ol></section>}
@@ -47,12 +50,15 @@ export default async function AtlasDetail({params}: Props) {
     {version && <section className="space-y-4">
       <h2 className="text-2xl font-semibold">Architecture at {version.id}</h2>
       <p>{version.source} → {version.target}. {version.edge}. {version.risk}</p>
-      <a className="underline" href={file+"-architecture.svg"}>Open the cumulative architecture diagram</a>
+      <div className="flex flex-wrap gap-4 underline">
+        <a target="_blank" rel="noopener noreferrer" href={getVisualAtlasGitHubUrl(stem, "-architecture.webp")}>View cumulative architecture (WebP on GitHub) ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href={getVisualAtlasGitHubUrl(stem, "-architecture.svg")}>Editable SVG on GitHub ↗</a>
+        <a target="_blank" rel="noopener noreferrer" href={getVisualAtlasGitHubUrl(stem, "-architecture.png")}>8K PNG on GitHub ↗</a>
+      </div>
       <details><summary className="cursor-pointer">Read the component relationships through {version.id}</summary>
         <ol className="mt-3 space-y-2">{versions.slice(0,versionIndex+1).map(v=><li key={v.id}>
           <strong>{v.id} · {v.source} → {v.target}.</strong> {v.edge}.
         </li>)}</ol></details>
-      <a download className="underline" href={file+"-architecture.png"}>Download the architecture snapshot (8K PNG)</a>
     </section>}
     {version ? <section><h2 className="text-2xl font-semibold">Practice this stage</h2>
       <p className="mt-2">Add {version.component.toLowerCase()} to produce {version.output.toLowerCase()}. {version.verify}</p>
@@ -63,11 +69,11 @@ export default async function AtlasDetail({params}: Props) {
     {!version && mechanisms.filter(m=>m.topic===slug).map(m=><section key={m.file} className="space-y-3">
       <h2 className="text-2xl font-semibold">{m.title}</h2>
       <p>{m.subtitle}</p>
-      <AtlasViewer file={"/visual-atlas/"+m.file} title={m.title}/>
+      <AtlasViewer file={m.file} title={m.title}/>
       <ol className="list-inside list-decimal">{m.flow.map(s=><li key={s}>{s}</li>)}</ol>
       {m.panels.map(([heading,body])=><p key={heading}><strong>{heading}.</strong> {body}</p>)}
-      <p className="flex flex-wrap gap-4 underline"><a href={m.reference}>Official documentation</a>
-        <a download href={"/visual-atlas/"+m.file+"-4k.png"}>Download the 4K whiteboard</a></p>
+      <p className="flex flex-wrap gap-4 underline"><a href={m.reference} target="_blank" rel="noopener noreferrer">Official documentation</a>
+        <a target="_blank" rel="noopener noreferrer" href={getVisualAtlasGitHubUrl(m.file, "-4k.png")}>View 4K whiteboard on GitHub ↗</a></p>
     </section>)}
     <nav className="flex flex-wrap gap-5 underline" aria-label="Related learning">
       {board && <Link href={"/whiteboards?diagram="+board.id}>{board.title} whiteboard</Link>}

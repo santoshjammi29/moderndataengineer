@@ -5,7 +5,7 @@ import sharp from 'sharp';
 
 const topics = JSON.parse(await readFile('src/data/atlas-topics.json', 'utf8'));
 const versions = JSON.parse(await readFile('src/data/atlas-versions.json', 'utf8'));
-const output = resolve(process.argv[2] || 'public/visual-atlas');
+const output = resolve(process.argv[2] || 'assets/visual-atlas');
 await mkdir(output, { recursive: true });
 const esc = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 function lines(value, width) {

@@ -6,7 +6,7 @@ The 32 topic guides introduce one representative mechanism each. The 19 banking 
 
 ## Reproduce the exports
 
-From the portal root, install the locked dependencies and run `npm run atlas:render`. Full-resolution PNGs and editable SVGs are generated under `public/visual-atlas/`. Pages use 1440-pixel WebP previews. The production build runs the renderer automatically. The two overview posters summarize the six topic groups and V00–V18 progression.
+From the portal root, install the locked dependencies and run `npm run atlas:render`. Full-resolution PNGs, editable SVGs, and 1440-pixel WebP previews are generated directly into [`assets/visual-atlas/`](../../assets/visual-atlas) in this GitHub repository (never published to `public/` or R2). The website at `/explore/visual-atlas` links directly to these repository-hosted files on GitHub. The two overview posters summarize the six topic groups and V00–V18 progression.
 
 ## Discovery snapshot
 
