@@ -44,16 +44,16 @@ describe("Whiteboard Learning Data & Architecture", () => {
     expect(TOTAL_CATEGORIES_COUNT).toBe(7);
   });
 
-  it("covers all 52 whiteboard architecture diagrams across categories", () => {
-    expect(TOTAL_WHITEBOARDS_COUNT).toBe(52);
-    expect(architectureDiagrams.length).toBe(52);
+  it("covers all 55 whiteboard architecture diagrams across categories", () => {
+    expect(TOTAL_WHITEBOARDS_COUNT).toBe(55);
+    expect(architectureDiagrams.length).toBe(55);
 
     const mappedDiagramIds = new Set<string>();
     WHITEBOARD_CATEGORIES.forEach((cat) => {
       cat.diagrams.forEach((d) => mappedDiagramIds.add(d.id));
     });
 
-    expect(mappedDiagramIds.size).toBe(52);
+    expect(mappedDiagramIds.size).toBe(55);
     architectureDiagrams.forEach((diagram) => {
       expect(mappedDiagramIds.has(diagram.id)).toBe(true);
     });

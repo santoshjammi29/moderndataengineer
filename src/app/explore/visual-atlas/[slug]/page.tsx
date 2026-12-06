@@ -58,7 +58,7 @@ export default async function AtlasDetail({params}: Props) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--foreground)] border border-[var(--border)] text-xs sm:text-sm font-semibold transition-colors"
           >
-            Browse All 52 Whiteboards ↗
+            Browse All 55 Whiteboards ↗
           </a>
         </div>
       </section>

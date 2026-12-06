@@ -12,7 +12,7 @@ interface VisualAtlasGitHubBannerProps {
 
 export function VisualAtlasGitHubBanner({
   title = "Visual Atlas Assets Hosted on GitHub",
-  description = "All 52 hand-drawn whiteboard blueprints and 37 high-density cheatsheet .webp files are stored directly in our open-source GitHub repositories rather than served as static website assets.",
+  description = "All 55 hand-drawn whiteboard blueprints and 37 high-density cheatsheet .webp files are stored directly in our open-source GitHub repositories rather than served as static website assets.",
   compact = false,
 }: VisualAtlasGitHubBannerProps) {
   return (

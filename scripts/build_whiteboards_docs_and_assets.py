@@ -96,11 +96,11 @@ def main():
     md_lines = [
         "# Modern Data Platform & Lakehouse Architecture Whiteboard Blueprints",
         "",
-        "> **Repository Master Index**: 52 architect-grade, hand-drawn digital whiteboard schematics across 7 enterprise domains with 2x2 visual blueprint grids, 5-role persona breakdowns, engine-level mechanisms, failure mode playbooks, and primary documentation links.",
+        f"> **Repository Master Index**: {len(diagrams)} architect-grade, hand-drawn digital whiteboard schematics across 7 enterprise domains with 2x2 visual blueprint grids, 5-role persona breakdowns, engine-level mechanisms, failure mode playbooks, and primary documentation links.",
         "> ",
         "> 📘 **Complete Handbook Blueprints (20 Pillars & 8 Playbooks)**: See [`handbook_whiteboard_blueprints.md`](./handbook_whiteboard_blueprints.md) for the end-to-end Dual-Plane & 3-Panel Mermaid whiteboard diagrams covering all 20 Knowledge Pillars and 8 Playbooks from the [Data Engineering Interview Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/interview-preparation).",
         "",
-        "All visual blueprint files are hosted exclusively in GitHub under [`assets/whiteboards/`](../../assets/whiteboards) (light canvas) and [`assets/whiteboards/dark/`](../../assets/whiteboards/dark) (dark blueprint).",
+        "All visual blueprint files are hosted exclusively in GitHub under [`assets/whiteboards/`](../../assets/whiteboards).",
         "The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) links directly to these repository assets alongside interactive architecture breakdowns and Q&A.",
         "",
         "## Domain Table of Contents",

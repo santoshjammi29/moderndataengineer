@@ -36,8 +36,8 @@ describe("8-Stage Learning Journey Data & Generator Verification", () => {
     });
   });
 
-  it("guarantees 100% of all 52 architecture diagrams generate a complete 8-stage learning journey", () => {
-    expect(architectureDiagrams.length).toBe(52);
+  it("guarantees 100% of all 55 architecture diagrams generate a complete 8-stage learning journey", () => {
+    expect(architectureDiagrams.length).toBe(55);
 
     architectureDiagrams.forEach((diagram) => {
       const journey = getLearningJourney(diagram);

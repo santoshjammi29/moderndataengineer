@@ -81,8 +81,8 @@ function main() {
   const repoWhiteboards = fs
     .readdirSync(path.join(ROOT, "assets", "whiteboards"))
     .filter((f) => f.endsWith(".webp"));
-  if (repoWhiteboards.length < 52) {
-    errors.push(`Expected at least 52 repo-only whiteboards in assets/whiteboards/, found ${repoWhiteboards.length}.`);
+  if (repoWhiteboards.length < 55) {
+    errors.push(`Expected at least 55 repo-only whiteboards in assets/whiteboards/, found ${repoWhiteboards.length}.`);
   }
   const repoCheatsheets = fs
     .readdirSync(path.join(ROOT, "assets", "cheatsheets"))

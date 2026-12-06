@@ -6,9 +6,9 @@ import { WHITEBOARD_CATEGORIES, TOTAL_WHITEBOARDS_COUNT } from "@/data/whiteboar
 import { resolveGitHubVisualAsset } from "@/lib/github-visual-assets";
 
 describe("Whiteboard Blueprints Integrity & Asset Verification", () => {
-  it("contains exactly 52 architect-grade whiteboard diagrams", () => {
-    expect(architectureDiagrams.length).toBe(52);
-    expect(TOTAL_WHITEBOARDS_COUNT).toBe(52);
+  it("contains exactly 55 architect-grade whiteboard diagrams", () => {
+    expect(architectureDiagrams.length).toBe(55);
+    expect(TOTAL_WHITEBOARDS_COUNT).toBe(55);
   });
 
   it("ensures every whiteboard diagram points to an existing repo-only WebP asset in assets/whiteboards/ and resolves to GitHub", () => {
@@ -72,12 +72,12 @@ describe("Whiteboard Blueprints Integrity & Asset Verification", () => {
     });
   });
 
-  it("verifies all 7 master categories accurately link to all 52 diagrams", () => {
+  it("verifies all 7 master categories accurately link to all 55 diagrams", () => {
     const allCategoryDiagramIds = WHITEBOARD_CATEGORIES.flatMap((c) => c.diagrams.map((d) => d.id));
-    expect(allCategoryDiagramIds.length).toBe(52);
+    expect(allCategoryDiagramIds.length).toBe(55);
 
     const uniqueCategoryIds = new Set(allCategoryDiagramIds);
-    expect(uniqueCategoryIds.size).toBe(52);
+    expect(uniqueCategoryIds.size).toBe(55);
 
     architectureDiagrams.forEach((d) => {
       expect(uniqueCategoryIds.has(d.id), `Diagram ${d.id} is not mapped in WHITEBOARD_CATEGORIES`).toBe(true);

@@ -17,7 +17,7 @@ export default function VisualAtlas() {
     </header>
     <VisualAtlasGitHubBanner
       title="Architecture Whiteboards & Cheatsheet Visuals on GitHub"
-      description="All 52 hand-drawn architecture whiteboards and 37 high-density cheatsheet posters are hosted directly in our GitHub repositories rather than published as static website images."
+      description="All 55 hand-drawn architecture whiteboards and 37 high-density cheatsheet posters are hosted directly in our GitHub repositories rather than published as static website images."
     />
     <AtlasSearch entries={[
       ...topics.map(t=>({slug:t.slug,title:t.title,keywords:[t.group,t.goal,...t.curriculum,...t.flow].join(" ")})),

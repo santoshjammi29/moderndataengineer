@@ -43,7 +43,7 @@ export const GITHUB_VISUAL_REPOS = {
 
 export const VISUAL_ATLAS_REPO_LINKS = [
   {
-    name: "Whiteboard Blueprints (52 WebP)",
+    name: "Whiteboard Blueprints (55 WebP)",
     repo: "santoshjammi29/moderndataengineer",
     path: "assets/whiteboards",
     url: GITHUB_VISUAL_REPOS.hub.whiteboardsDirUrl,

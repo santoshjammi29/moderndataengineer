@@ -1,7 +1,7 @@
 # Modern Data Platform & Lakehouse Architecture Whiteboard Blueprints
 
-> **Repository Master Index**: 52 architect-grade, hand-drawn digital whiteboard schematics across 7 enterprise domains with 2x2 visual blueprint grids, 5-role persona breakdowns, engine-level mechanisms, failure mode playbooks, and primary documentation links.
->
+> **Repository Master Index**: 55 architect-grade, hand-drawn digital whiteboard schematics across 7 enterprise domains with 2x2 visual blueprint grids, 5-role persona breakdowns, engine-level mechanisms, failure mode playbooks, and primary documentation links.
+> 
 > 📘 **Complete Handbook Blueprints (20 Pillars & 8 Playbooks)**: See [`handbook_whiteboard_blueprints.md`](./handbook_whiteboard_blueprints.md) for the end-to-end Dual-Plane & 3-Panel Mermaid whiteboard diagrams covering all 20 Knowledge Pillars and 8 Playbooks from the [Data Engineering Interview Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/interview-preparation).
 
 All visual blueprint files are hosted exclusively in GitHub under [`assets/whiteboards/`](../../assets/whiteboards).
@@ -10,16 +10,14 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
 ## Domain Table of Contents
 
 - [Fabric & Power BI (4 Blueprints)](#fabric-power-bi)
-- [Data Pipelines & Ingestion (12 Blueprints)](#data-pipelines-ingestion)
-- [Platform Landscape (8 Blueprints)](#platform-landscape)
-- [Governance & Security (4 Blueprints)](#governance-security)
+- [Data Pipelines & Ingestion (13 Blueprints)](#data-pipelines-ingestion)
+- [Platform Landscape (9 Blueprints)](#platform-landscape)
+- [Governance & Security (5 Blueprints)](#governance-security)
 - [Storage Engine (9 Blueprints)](#storage-engine)
 - [Compute & Optimization (11 Blueprints)](#compute-optimization)
 - [Data Modeling & Architecture (4 Blueprints)](#data-modeling-architecture)
 
 ---
-
-<a name="fabric-power-bi"></a>
 
 ## Fabric & Power BI
 *4 Architecture Blueprints in this domain*
@@ -284,10 +282,8 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
 
 ---
 
-<a name="data-pipelines-ingestion"></a>
-
 ## Data Pipelines & Ingestion
-*12 Architecture Blueprints in this domain*
+*13 Architecture Blueprints in this domain*
 
 ### 📐 Data Pipelines & Ingestion — Visual Blueprints Grid (2x2)
 
@@ -411,6 +407,18 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
       <small>`Orchestration` · `Apache Airflow` · `State Machine` · `Backfill`</small><br>
       <a href="#orchestration-backfill-lifecycle">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="#flink-stateful-streaming-architecture">
+        <img src="../../assets/whiteboards/flink_stateful_streaming_architecture.webp" alt="Apache Flink Stateful Stream Processing & Checkpointing" width="100%" />
+      </a>
+      <br><strong><a href="#flink-stateful-streaming-architecture">Apache Flink Stateful Stream Processing & Checkpointing</a></strong><br>
+      <em>JobManager & TaskManagers, Chandy-Lamport Checkpoint Barriers, RocksDB State & Exactly-Once 2PC Sinks</em><br>
+      <small>`Apache Flink` · `Stateful Streaming` · `RocksDB` · `Checkpointing`</small><br>
+      <a href="#flink-stateful-streaming-architecture">🔍 Inspect Deep Dive & Architecture →</a>
+    </td>
+    <td width="50%" valign="top"></td>
   </tr>
 </table>
 
@@ -1062,8 +1070,60 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
 
 ---
 
+<a id="flink-stateful-streaming-architecture"></a>
+### Apache Flink Stateful Stream Processing & Checkpointing
+**JobManager & TaskManagers, Chandy-Lamport Checkpoint Barriers, RocksDB State & Exactly-Once 2PC Sinks**
+
+**Tags:** `Apache Flink` · `Stateful Streaming` · `RocksDB` · `Checkpointing` · `Chandy-Lamport` · `Watermarks` · `Exactly-Once` · `2PC` · [📖 Official Docs](https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/)
+
+![Apache Flink Stateful Stream Processing & Checkpointing](../../assets/whiteboards/flink_stateful_streaming_architecture.webp)
+
+**Overview:** End-to-end Apache Flink stateful stream processing architecture. Illustrates the JobManager control plane (JobGraph/ExecutionGraph scheduling and Checkpoint Coordinator) dispatching periodic Chandy-Lamport checkpoint barriers across Kafka/Debezium event sources, parallel TaskManager operator subtasks backed by incremental local RocksDB state, asynchronous checkpoint snapshots to ADLS Gen2/S3, and Two-Phase Commit (2PC) exactly-once writes to Delta Lake, Iceberg, and transactional Kafka sinks.
+
+**Key Architecture Points:**
+- JobManager Control Plane: Compiles logical JobGraphs into parallel ExecutionGraphs, allocates TaskManager slots, and coordinates global checkpoint lifecycles.
+- Chandy-Lamport Checkpoint Barriers: Lightweight markers injected into the event stream that snapshot distributed operator state without stopping stream ingestion.
+- Incremental RocksDB State Backend: Stores multi-terabyte keyed state on local NVMe SSDs and asynchronously uploads only newly compacted SST deltas to object storage.
+- Event-Time Watermarks: Monotonically increasing timestamps tracking event-time progress so tumbling, sliding, and session windows tolerate out-of-order late events.
+- Unaligned Checkpoints Under Backpressure: Allows checkpoint barriers to overtake buffered in-flight records so slow downstream operators do not stall checkpoint completion.
+- Two-Phase Commit (2PC) Sinks: Pre-commits output files/transactions per checkpoint interval and atomically finalizes commits only after checkpoint acknowledgement.
+
+> **Architect Note:** Unlike micro-batch engines that schedule discrete jobs per trigger interval, Apache Flink processes every event continuously with sub-second tail latency. True exactly-once semantics require coordinating three boundaries simultaneously: replayable source offsets (Kafka partitions), consistent distributed operator snapshots via Chandy-Lamport barriers (aligned or unaligned under backpressure), and Two-Phase Commit (2PC) transactional sinks that only commit pre-committed transactions after the Checkpoint Coordinator confirms global checkpoint completion.
+
+<details>
+<summary><strong>Multi-Persona Architectural Breakdown (Click to expand)</strong></summary>
+
+- **Enterprise Architect:** Selects Flink over Spark Structured Streaming for sub-100ms stateful CEP, fraud detection, and high-fan-out stream joins; sizes NVMe RocksDB tiers and checkpoint SLAs.
+- **Senior Data Engineer:** Tunes RocksDB block cache, write buffers, unaligned checkpoint thresholds, watermark bounded-out-of-orderness, and 2PC sink transaction timeouts.
+- **Data Engineer:** Implements keyed DataStream/Table API operators, defines event-time watermarks and side outputs for late data, and validates savepoint-based schema upgrades.
+- **Data Steward:** Verifies exactly-once ledger guarantees, tracks event-time lineage across streaming topics, and enforces PII redaction before state persistence.
+- **Business Analyst:** Consumes real-time fraud alerts, streaming risk exposures, and live operational metrics with deterministic event-time window accuracy.
+
+</details>
+
+**Under-the-Hood Technical Mechanisms:**
+- Chandy-Lamport asynchronous barrier snapshotting coordinating source offsets and operator state
+- RocksDB LSM-tree local state backend with incremental SST file uploads to ADLS Gen2 / S3
+- BoundedOutOfOrdernessWatermarks handling delayed mobile/payment events with side-output routing
+- TwoPhaseCommitSinkFunction synchronizing pre-commit and commit phases with CheckpointCoordinator
+- Savepoints enabling deterministic zero-data-loss Flink version upgrades and state rescaling
+
+**Production Failure Modes & Incident Triage:**
+- Checkpoint Timeout Under Backpressure: Downstream sink slowdown blocks barrier alignment; enable unaligned checkpoints (`execution.checkpointing.unaligned: true`) and inspect busy-time metrics.
+- RocksDB State Growth / Disk Full: Unbounded keyed state without TTL exhausts local NVMe; configure `StateTtlConfig` and verify incremental compaction.
+- Duplicate Records After Failover: Sink transaction timeout shorter than max checkpoint duration; align Kafka/Delta 2PC transaction timeout above checkpoint interval + max failure recovery time.
+
+**Governance & Regulatory Compliance:**
+- Deterministic event-time processing and replayable savepoints for financial auditability
+- Encrypted checkpoint snapshots and state backends using cloud KMS keys
+- End-to-end exactly-once guarantees eliminating duplicate payment or ledger postings
+
+[↑ Return to Data Pipelines & Ingestion 2x2 Grid](#data-pipelines-ingestion) · [Top of Catalog](#domain-table-of-contents)
+
+---
+
 ## Platform Landscape
-*8 Architecture Blueprints in this domain*
+*9 Architecture Blueprints in this domain*
 
 ### 📐 Platform Landscape — Visual Blueprints Grid (2x2)
 
@@ -1147,6 +1207,18 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
       <small>`Agentic AI` · `RAG` · `Vector Search` · `ACL Propagation`</small><br>
       <a href="#governed-agentic-rag-pipeline">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="#banking-risk-alm-bcbs239-architecture">
+        <img src="../../assets/whiteboards/banking_risk_alm_bcbs239_architecture.webp" alt="Enterprise Banking Risk, ALM & BCBS 239 Lakehouse" width="100%" />
+      </a>
+      <br><strong><a href="#banking-risk-alm-bcbs239-architecture">Enterprise Banking Risk, ALM & BCBS 239 Lakehouse</a></strong><br>
+      <em>Core Ledger Ingestion, Medallion Risk Data Mart, IFRS 9 ECL & IRRBB Monte Carlo Simulations</em><br>
+      <small>`Banking` · `BCBS 239` · `IFRS 9` · `IRRBB`</small><br>
+      <a href="#banking-risk-alm-bcbs239-architecture">🔍 Inspect Deep Dive & Architecture →</a>
+    </td>
+    <td width="50%" valign="top"></td>
   </tr>
 </table>
 
@@ -1584,10 +1656,60 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
 
 ---
 
-<a name="governance-security"></a>
+<a id="banking-risk-alm-bcbs239-architecture"></a>
+### Enterprise Banking Risk, ALM & BCBS 239 Lakehouse
+**Core Ledger Ingestion, Medallion Risk Data Mart, IFRS 9 ECL & IRRBB Monte Carlo Simulations**
+
+**Tags:** `Banking` · `BCBS 239` · `IFRS 9` · `IRRBB` · `ALM` · `Unity Catalog` · `Delta Lake` · `Regulatory Reporting` · [📖 Official Docs](https://github.com/santoshjammi29/databricks-handbook/tree/main/projects/banking-risk)
+
+![Enterprise Banking Risk, ALM & BCBS 239 Lakehouse](../../assets/whiteboards/banking_risk_alm_bcbs239_architecture.webp)
+
+**Overview:** Regulated enterprise banking risk and Asset-Liability Management (ALM) lakehouse blueprint aligned with DNB, ECB, and BCBS 239 principles. Connects core ISO 20022 payment ledgers, market yield curves, and credit collateral feeds through an immutable Bronze audit log, SCD Type 2 conformed Silver risk positions, Spark/Photon IFRS 9 Expected Credit Loss (ECL) and IRRBB interest-rate shock engines, and Gold FINREP/COREP regulatory reporting marts under Unity Catalog lineage and zero-variance reconciliation gates.
+
+**Key Architecture Points:**
+- BCBS 239 End-to-End Lineage: Unity Catalog captures automated column-level lineage from ISO 20022 raw ledger entries through IFRS 9/IRRBB calculations to Gold FINREP/COREP tables.
+- Zero-Variance Reconciliation Gates: Automated control-total assertions verify that Silver conformed positions tie to the General Ledger to the exact cent before risk runs execute.
+- Immutable Bronze Audit Log: Auto Loader ingests core banking feeds, FX rates, and credit bureau files in append-only Delta tables with schema enforcement and Time Travel.
+- Bi-Temporal Silver Risk Positions: Tracks both business effective date and system ingestion timestamp via SCD Type 2 to support historical restatements and back-testing.
+- Vectorized Risk Compute (Spark & Photon): Scales IFRS 9 PD/LGD/EAD staging and IRRBB parallel yield-curve shock cash-flow simulations across millions of loan facilities.
+- Direct Lake Executive Risk Reporting: Serves Gold regulatory marts directly to Power BI Direct Lake with Unity Catalog row-level security and PII masking.
+
+> **Architect Note:** BCBS 239 (Principles for Effective Risk Data Aggregation and Risk Reporting) requires banks to prove exact, reproducible lineage from every regulatory ratio on a board dashboard back to the raw general ledger entry. Combining Delta Lake immutable Time Travel in Bronze, bi-temporal SCD Type 2 positions in Silver, deterministic Monte Carlo simulation seeds in Spark/Photon, and Unity Catalog column-level lineage turns regulatory audits from multi-week manual reconciliations into repeatable automated queries.
+
+<details>
+<summary><strong>Multi-Persona Architectural Breakdown (Click to expand)</strong></summary>
+
+- **Enterprise Architect:** Designs BCBS 239 compliant medallion boundaries, bi-temporal storage patterns, reconciliation gates, and regulatory disaster recovery RTO/RPO targets.
+- **Senior Data Engineer:** Optimizes Spark/Photon Monte Carlo risk aggregations, implements zero-variance ledger reconciliation checks, and manages Delta Time Travel retention for statutory audits.
+- **Data Engineer:** Maintains Auto Loader ISO 20022 ingestion jobs, SCD Type 2 counterparty/facility merge pipelines, and automated data quality quarantine workflows.
+- **Data Steward:** Certifies BCBS 239 lineage completeness, enforces PII masking on customer loan identifiers, and signs off on monthly FINREP/COREP data quality scorecards.
+- **Business Analyst:** Analyzes IFRS 9 ECL stage migrations, IRRBB net interest income (NII) sensitivity shocks, and capital adequacy trends in Power BI Direct Lake dashboards.
+
+</details>
+
+**Under-the-Hood Technical Mechanisms:**
+- Append-only Bronze Delta tables with `delta.deletedFileRetentionDuration` aligned to statutory audit windows
+- Bi-temporal SCD Type 2 `MERGE` pipelines tracking `effective_from`, `effective_to`, and `as_of_date`
+- Deterministic Spark/Photon vectorized UDFs for IFRS 9 lifetime ECL and IRRBB cash-flow discounting
+- Automated GL-to-Risk zero-variance reconciliation gate blocking Gold publication on discrepancy
+- Unity Catalog lineage graph, row filters, and dynamic PII masking across all regulatory tables
+
+**Production Failure Modes & Incident Triage:**
+- GL-to-Risk Reconciliation Break: Missing late-arriving FX or payment batch causes cent-level variance; halt Gold publication, inspect quarantined Bronze records, and replay idempotently.
+- Non-Reproducible Regulatory Restatements: Downstream tables overwritten without version pinning; pin regulatory sign-off runs to immutable Delta table versions (`VERSION AS OF`).
+- Slow Month-End Risk Batch Window: Skewed corporate portfolio partitions delay IRRBB shocks; apply Liquid Clustering on `(reporting_date, portfolio_id)` and enable AQE skew join handling.
+
+**Governance & Regulatory Compliance:**
+- Aligned with BCBS 239 Principles 3–6 (Accuracy, Integrity, Completeness, Timeliness, Adaptability)
+- Supports DNB, ECB, FINREP, COREP, IFRS 9, and IRRBB regulatory reporting auditability
+- Strict PII masking, Row-Level Security (RLS), and immutable audit logging via Unity Catalog
+
+[↑ Return to Platform Landscape 2x2 Grid](#platform-landscape) · [Top of Catalog](#domain-table-of-contents)
+
+---
 
 ## Governance & Security
-*4 Architecture Blueprints in this domain*
+*5 Architecture Blueprints in this domain*
 
 ### 📐 Governance & Security — Visual Blueprints Grid (2x2)
 
@@ -1631,6 +1753,18 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
       <small>`Access Control` · `Dynamic Masking` · `Row-Level Security` · `RLS`</small><br>
       <a href="#lakehouse-access-masking-lifecycle">🔍 Inspect Deep Dive & Architecture →</a>
     </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="#zero-trust-lakehouse-security-architecture">
+        <img src="../../assets/whiteboards/zero_trust_lakehouse_security_architecture.webp" alt="Zero-Trust Cloud Lakehouse Security & Perimeter" width="100%" />
+      </a>
+      <br><strong><a href="#zero-trust-lakehouse-security-architecture">Zero-Trust Cloud Lakehouse Security & Perimeter</a></strong><br>
+      <em>Private Link VNet Injection, Keyless OIDC Federation, CMK Envelope Encryption & DevSecOps Supply Chain</em><br>
+      <small>`Zero Trust` · `Private Link` · `OIDC` · `CMK`</small><br>
+      <a href="#zero-trust-lakehouse-security-architecture">🔍 Inspect Deep Dive & Architecture →</a>
+    </td>
+    <td width="50%" valign="top"></td>
   </tr>
 </table>
 
@@ -1847,6 +1981,58 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
 - Dynamic data pseudonymization protecting customer PII while enabling aggregate analytical modeling
 - Tamper-evident audit logging in `system.access.audit` satisfying SOC 2 and ISO 27001 access control audits
 - Automated periodic access review (PAR) workflows to certify privilege grants every 90 days
+
+[↑ Return to Governance & Security 2x2 Grid](#governance-security) · [Top of Catalog](#domain-table-of-contents)
+
+---
+
+<a id="zero-trust-lakehouse-security-architecture"></a>
+### Zero-Trust Cloud Lakehouse Security & Perimeter
+**Private Link VNet Injection, Keyless OIDC Federation, CMK Envelope Encryption & DevSecOps Supply Chain**
+
+**Tags:** `Zero Trust` · `Private Link` · `OIDC` · `CMK` · `KMS` · `DevSecOps` · `VNet Injection` · `Unity Catalog` · [📖 Official Docs](https://github.com/santoshjammi29/dataops-cicd-handbook/tree/main/security)
+
+![Zero-Trust Cloud Lakehouse Security & Perimeter](../../assets/whiteboards/zero_trust_lakehouse_security_architecture.webp)
+
+**Overview:** Defense-in-depth Zero-Trust security architecture for enterprise cloud lakehouses. Eliminates static credentials via Entra ID/GitHub OIDC workload federation, enforces DevSecOps supply chain gates (Trivy, SBOM, Cosign, DABs), locks down network perimeters with Back-End/Front-End Private Link and No Public IPs (NPIP) inside VNet-injected compute subnets, encrypts ADLS Gen2/S3 storage with Customer-Managed Keys (CMK) envelope encryption, and applies Unity Catalog RLS, dynamic masking, and ABAC.
+
+**Key Architecture Points:**
+- Keyless OIDC Workload Federation: Replaces static PATs and service principal client secrets with short-lived federated OIDC tokens issued per CI/CD workflow run.
+- DevSecOps Supply Chain Gate: Scans IaC and containers with Trivy, generates CycloneDX/SPDX SBOMs, signs artifacts with Cosign, and deploys via Databricks Asset Bundles (DABs).
+- Zero Public Ingress & NPIP: Uses Front-End and Back-End Private Link endpoints with No Public IP (NPIP) clusters and strict outbound FQDN egress firewall rules.
+- Isolated Compute VNet: Injects Databricks/Spark clusters into customer-managed private subnets authenticating via Managed Identities over TLS 1.3.
+- CMK Envelope Encryption: Protects ADLS Gen2/S3 data and managed disks with Customer-Managed Keys (KEK in Key Vault/KMS wrapping per-file DEKs) with instant key revocation.
+- Unity Catalog Fine-Grained Governance: Enforces Row-Level Security (RLS), Dynamic Column Masking, and Attribute-Based Access Control (ABAC) centrally across all compute.
+
+> **Architect Note:** Enterprise lakehouse breaches almost always stem from two root causes: leaked long-lived secrets (PATs, storage SAS keys) or over-permissive public network endpoints allowing data exfiltration. A production Zero-Trust perimeter eliminates both simultaneously—deploying VNet-injected compute with No Public IPs (NPIP), forcing all control and data plane traffic over Private Link endpoints with an egress FQDN firewall, replacing all CI/CD secrets with short-lived OIDC tokens, and encrypting storage with Customer-Managed Keys (CMK) revocable in Key Vault/KMS.
+
+<details>
+<summary><strong>Multi-Persona Architectural Breakdown (Click to expand)</strong></summary>
+
+- **Enterprise Architect:** Defines Zero-Trust network topology, Private Link hub-and-spoke routing, CMK key rotation policies, and OIDC identity federation boundaries.
+- **Senior Data Engineer:** Implements keyless GitHub Actions OIDC DABs pipelines, configures Trivy/Cosign CI gates, and validates private endpoint DNS resolution.
+- **Data Engineer:** Deploys workloads using Managed Identities and Unity Catalog External Locations without embedding storage keys or credentials in notebooks.
+- **Data Steward:** Authors Unity Catalog RLS filters, dynamic PII masking functions, and ABAC tag policies while auditing System Tables access logs.
+- **Business Analyst:** Queries governed Gold views over Front-End Private Link with automatic row filtering and PII masking applied transparently.
+
+</details>
+
+**Under-the-Hood Technical Mechanisms:**
+- GitHub Actions OIDC JWT exchange with Entra ID / AWS IAM / Databricks federated credentials
+- Azure Private Link / AWS PrivateLink private DNS zones isolating control-plane and storage traffic
+- VNet-injected compute subnets with NPIP and Azure Firewall / Network Firewall FQDN allowlisting
+- Envelope encryption combining KMS/Key Vault Customer-Managed KEKs with AES-256-GCM data keys
+- Unity Catalog SQL UDF row filters, column masks, and `system.access.audit` immutable logging
+
+**Production Failure Modes & Incident Triage:**
+- Cluster Startup Failure in Private VNet: Missing outbound FQDN allowlist rule for control plane or artifact registry; inspect firewall drop logs and verify Private Link DNS resolution.
+- OIDC CI/CD Deployment Denied: Federated subject claim (`repo:org/repo:environment:prod`) mismatch; verify GitHub environment claim against Entra ID / Service Principal federation rule.
+- Storage Access Denied After Key Rotation: Key Vault/KMS CMK disabled or RBAC missing `Key Vault Crypto Service Encryption User`; restore key permission on the storage managed identity.
+
+**Governance & Regulatory Compliance:**
+- Zero static secrets in Git repositories or CI/CD variables (enforced via gitleaks + OIDC)
+- Meets SOC 2 Type II, ISO 27001, GDPR, and financial regulator network isolation controls
+- Full cryptographic kill-switch capability via Customer-Managed Keys (CMK) in cloud KMS/Key Vault
 
 [↑ Return to Governance & Security 2x2 Grid](#governance-security) · [Top of Catalog](#domain-table-of-contents)
 
@@ -2439,8 +2625,6 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
 [↑ Return to Storage Engine 2x2 Grid](#storage-engine) · [Top of Catalog](#domain-table-of-contents)
 
 ---
-
-<a name="compute-optimization"></a>
 
 ## Compute & Optimization
 *11 Architecture Blueprints in this domain*
@@ -3157,8 +3341,6 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
 [↑ Return to Compute & Optimization 2x2 Grid](#compute-optimization) · [Top of Catalog](#domain-table-of-contents)
 
 ---
-
-<a name="data-modeling-architecture"></a>
 
 ## Data Modeling & Architecture
 *4 Architecture Blueprints in this domain*

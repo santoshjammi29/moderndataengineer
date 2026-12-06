@@ -2929,5 +2929,161 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
       "Guardrail validation preventing prompt injection attacks, toxic content generation, and PII leakage"
     ],
     "docLink": "https://docs.databricks.com/en/generative-ai/vector-search.html"
+  },
+  {
+    "id": "flink-stateful-streaming-architecture",
+    "title": "Apache Flink Stateful Stream Processing & Checkpointing",
+    "subtitle": "JobManager & TaskManagers, Chandy-Lamport Checkpoint Barriers, RocksDB State & Exactly-Once 2PC Sinks",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/flink_stateful_streaming_architecture.webp",
+    "tags": [
+      "Apache Flink",
+      "Stateful Streaming",
+      "RocksDB",
+      "Checkpointing",
+      "Chandy-Lamport",
+      "Watermarks",
+      "Exactly-Once",
+      "2PC"
+    ],
+    "description": "End-to-end Apache Flink stateful stream processing architecture. Illustrates the JobManager control plane (JobGraph/ExecutionGraph scheduling and Checkpoint Coordinator) dispatching periodic Chandy-Lamport checkpoint barriers across Kafka/Debezium event sources, parallel TaskManager operator subtasks backed by incremental local RocksDB state, asynchronous checkpoint snapshots to ADLS Gen2/S3, and Two-Phase Commit (2PC) exactly-once writes to Delta Lake, Iceberg, and transactional Kafka sinks.",
+    "architectNotes": "Unlike micro-batch engines that schedule discrete jobs per trigger interval, Apache Flink processes every event continuously with sub-second tail latency. True exactly-once semantics require coordinating three boundaries simultaneously: replayable source offsets (Kafka partitions), consistent distributed operator snapshots via Chandy-Lamport barriers (aligned or unaligned under backpressure), and Two-Phase Commit (2PC) transactional sinks that only commit pre-committed transactions after the Checkpoint Coordinator confirms global checkpoint completion.",
+    "keyPoints": [
+      "JobManager Control Plane: Compiles logical JobGraphs into parallel ExecutionGraphs, allocates TaskManager slots, and coordinates global checkpoint lifecycles.",
+      "Chandy-Lamport Checkpoint Barriers: Lightweight markers injected into the event stream that snapshot distributed operator state without stopping stream ingestion.",
+      "Incremental RocksDB State Backend: Stores multi-terabyte keyed state on local NVMe SSDs and asynchronously uploads only newly compacted SST deltas to object storage.",
+      "Event-Time Watermarks: Monotonically increasing timestamps tracking event-time progress so tumbling, sliding, and session windows tolerate out-of-order late events.",
+      "Unaligned Checkpoints Under Backpressure: Allows checkpoint barriers to overtake buffered in-flight records so slow downstream operators do not stall checkpoint completion.",
+      "Two-Phase Commit (2PC) Sinks: Pre-commits output files/transactions per checkpoint interval and atomically finalizes commits only after checkpoint acknowledgement."
+    ],
+    "personaBreakdown": {
+      "architect": "Selects Flink over Spark Structured Streaming for sub-100ms stateful CEP, fraud detection, and high-fan-out stream joins; sizes NVMe RocksDB tiers and checkpoint SLAs.",
+      "seniorDe": "Tunes RocksDB block cache, write buffers, unaligned checkpoint thresholds, watermark bounded-out-of-orderness, and 2PC sink transaction timeouts.",
+      "dataEngineer": "Implements keyed DataStream/Table API operators, defines event-time watermarks and side outputs for late data, and validates savepoint-based schema upgrades.",
+      "steward": "Verifies exactly-once ledger guarantees, tracks event-time lineage across streaming topics, and enforces PII redaction before state persistence.",
+      "businessAnalyst": "Consumes real-time fraud alerts, streaming risk exposures, and live operational metrics with deterministic event-time window accuracy."
+    },
+    "technicalMechanisms": [
+      "Chandy-Lamport asynchronous barrier snapshotting coordinating source offsets and operator state",
+      "RocksDB LSM-tree local state backend with incremental SST file uploads to ADLS Gen2 / S3",
+      "BoundedOutOfOrdernessWatermarks handling delayed mobile/payment events with side-output routing",
+      "TwoPhaseCommitSinkFunction synchronizing pre-commit and commit phases with CheckpointCoordinator",
+      "Savepoints enabling deterministic zero-data-loss Flink version upgrades and state rescaling"
+    ],
+    "failureModesAndTriage": [
+      "Checkpoint Timeout Under Backpressure: Downstream sink slowdown blocks barrier alignment; enable unaligned checkpoints (`execution.checkpointing.unaligned: true`) and inspect busy-time metrics.",
+      "RocksDB State Growth / Disk Full: Unbounded keyed state without TTL exhausts local NVMe; configure `StateTtlConfig` and verify incremental compaction.",
+      "Duplicate Records After Failover: Sink transaction timeout shorter than max checkpoint duration; align Kafka/Delta 2PC transaction timeout above checkpoint interval + max failure recovery time."
+    ],
+    "governanceAndCompliance": [
+      "Deterministic event-time processing and replayable savepoints for financial auditability",
+      "Encrypted checkpoint snapshots and state backends using cloud KMS keys",
+      "End-to-end exactly-once guarantees eliminating duplicate payment or ledger postings"
+    ],
+    "docLink": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/"
+  },
+  {
+    "id": "banking-risk-alm-bcbs239-architecture",
+    "title": "Enterprise Banking Risk, ALM & BCBS 239 Lakehouse",
+    "subtitle": "Core Ledger Ingestion, Medallion Risk Data Mart, IFRS 9 ECL & IRRBB Monte Carlo Simulations",
+    "category": "Platform Landscape",
+    "image": "/diagrams/banking_risk_alm_bcbs239_architecture.webp",
+    "tags": [
+      "Banking",
+      "BCBS 239",
+      "IFRS 9",
+      "IRRBB",
+      "ALM",
+      "Unity Catalog",
+      "Delta Lake",
+      "Regulatory Reporting"
+    ],
+    "description": "Regulated enterprise banking risk and Asset-Liability Management (ALM) lakehouse blueprint aligned with DNB, ECB, and BCBS 239 principles. Connects core ISO 20022 payment ledgers, market yield curves, and credit collateral feeds through an immutable Bronze audit log, SCD Type 2 conformed Silver risk positions, Spark/Photon IFRS 9 Expected Credit Loss (ECL) and IRRBB interest-rate shock engines, and Gold FINREP/COREP regulatory reporting marts under Unity Catalog lineage and zero-variance reconciliation gates.",
+    "architectNotes": "BCBS 239 (Principles for Effective Risk Data Aggregation and Risk Reporting) requires banks to prove exact, reproducible lineage from every regulatory ratio on a board dashboard back to the raw general ledger entry. Combining Delta Lake immutable Time Travel in Bronze, bi-temporal SCD Type 2 positions in Silver, deterministic Monte Carlo simulation seeds in Spark/Photon, and Unity Catalog column-level lineage turns regulatory audits from multi-week manual reconciliations into repeatable automated queries.",
+    "keyPoints": [
+      "BCBS 239 End-to-End Lineage: Unity Catalog captures automated column-level lineage from ISO 20022 raw ledger entries through IFRS 9/IRRBB calculations to Gold FINREP/COREP tables.",
+      "Zero-Variance Reconciliation Gates: Automated control-total assertions verify that Silver conformed positions tie to the General Ledger to the exact cent before risk runs execute.",
+      "Immutable Bronze Audit Log: Auto Loader ingests core banking feeds, FX rates, and credit bureau files in append-only Delta tables with schema enforcement and Time Travel.",
+      "Bi-Temporal Silver Risk Positions: Tracks both business effective date and system ingestion timestamp via SCD Type 2 to support historical restatements and back-testing.",
+      "Vectorized Risk Compute (Spark & Photon): Scales IFRS 9 PD/LGD/EAD staging and IRRBB parallel yield-curve shock cash-flow simulations across millions of loan facilities.",
+      "Direct Lake Executive Risk Reporting: Serves Gold regulatory marts directly to Power BI Direct Lake with Unity Catalog row-level security and PII masking."
+    ],
+    "personaBreakdown": {
+      "architect": "Designs BCBS 239 compliant medallion boundaries, bi-temporal storage patterns, reconciliation gates, and regulatory disaster recovery RTO/RPO targets.",
+      "seniorDe": "Optimizes Spark/Photon Monte Carlo risk aggregations, implements zero-variance ledger reconciliation checks, and manages Delta Time Travel retention for statutory audits.",
+      "dataEngineer": "Maintains Auto Loader ISO 20022 ingestion jobs, SCD Type 2 counterparty/facility merge pipelines, and automated data quality quarantine workflows.",
+      "steward": "Certifies BCBS 239 lineage completeness, enforces PII masking on customer loan identifiers, and signs off on monthly FINREP/COREP data quality scorecards.",
+      "businessAnalyst": "Analyzes IFRS 9 ECL stage migrations, IRRBB net interest income (NII) sensitivity shocks, and capital adequacy trends in Power BI Direct Lake dashboards."
+    },
+    "technicalMechanisms": [
+      "Append-only Bronze Delta tables with `delta.deletedFileRetentionDuration` aligned to statutory audit windows",
+      "Bi-temporal SCD Type 2 `MERGE` pipelines tracking `effective_from`, `effective_to`, and `as_of_date`",
+      "Deterministic Spark/Photon vectorized UDFs for IFRS 9 lifetime ECL and IRRBB cash-flow discounting",
+      "Automated GL-to-Risk zero-variance reconciliation gate blocking Gold publication on discrepancy",
+      "Unity Catalog lineage graph, row filters, and dynamic PII masking across all regulatory tables"
+    ],
+    "failureModesAndTriage": [
+      "GL-to-Risk Reconciliation Break: Missing late-arriving FX or payment batch causes cent-level variance; halt Gold publication, inspect quarantined Bronze records, and replay idempotently.",
+      "Non-Reproducible Regulatory Restatements: Downstream tables overwritten without version pinning; pin regulatory sign-off runs to immutable Delta table versions (`VERSION AS OF`).",
+      "Slow Month-End Risk Batch Window: Skewed corporate portfolio partitions delay IRRBB shocks; apply Liquid Clustering on `(reporting_date, portfolio_id)` and enable AQE skew join handling."
+    ],
+    "governanceAndCompliance": [
+      "Aligned with BCBS 239 Principles 3–6 (Accuracy, Integrity, Completeness, Timeliness, Adaptability)",
+      "Supports DNB, ECB, FINREP, COREP, IFRS 9, and IRRBB regulatory reporting auditability",
+      "Strict PII masking, Row-Level Security (RLS), and immutable audit logging via Unity Catalog"
+    ],
+    "docLink": "https://github.com/santoshjammi29/databricks-handbook/tree/main/projects/banking-risk"
+  },
+  {
+    "id": "zero-trust-lakehouse-security-architecture",
+    "title": "Zero-Trust Cloud Lakehouse Security & Perimeter",
+    "subtitle": "Private Link VNet Injection, Keyless OIDC Federation, CMK Envelope Encryption & DevSecOps Supply Chain",
+    "category": "Governance & Security",
+    "image": "/diagrams/zero_trust_lakehouse_security_architecture.webp",
+    "tags": [
+      "Zero Trust",
+      "Private Link",
+      "OIDC",
+      "CMK",
+      "KMS",
+      "DevSecOps",
+      "VNet Injection",
+      "Unity Catalog"
+    ],
+    "description": "Defense-in-depth Zero-Trust security architecture for enterprise cloud lakehouses. Eliminates static credentials via Entra ID/GitHub OIDC workload federation, enforces DevSecOps supply chain gates (Trivy, SBOM, Cosign, DABs), locks down network perimeters with Back-End/Front-End Private Link and No Public IPs (NPIP) inside VNet-injected compute subnets, encrypts ADLS Gen2/S3 storage with Customer-Managed Keys (CMK) envelope encryption, and applies Unity Catalog RLS, dynamic masking, and ABAC.",
+    "architectNotes": "Enterprise lakehouse breaches almost always stem from two root causes: leaked long-lived secrets (PATs, storage SAS keys) or over-permissive public network endpoints allowing data exfiltration. A production Zero-Trust perimeter eliminates both simultaneously—deploying VNet-injected compute with No Public IPs (NPIP), forcing all control and data plane traffic over Private Link endpoints with an egress FQDN firewall, replacing all CI/CD secrets with short-lived OIDC tokens, and encrypting storage with Customer-Managed Keys (CMK) revocable in Key Vault/KMS.",
+    "keyPoints": [
+      "Keyless OIDC Workload Federation: Replaces static PATs and service principal client secrets with short-lived federated OIDC tokens issued per CI/CD workflow run.",
+      "DevSecOps Supply Chain Gate: Scans IaC and containers with Trivy, generates CycloneDX/SPDX SBOMs, signs artifacts with Cosign, and deploys via Databricks Asset Bundles (DABs).",
+      "Zero Public Ingress & NPIP: Uses Front-End and Back-End Private Link endpoints with No Public IP (NPIP) clusters and strict outbound FQDN egress firewall rules.",
+      "Isolated Compute VNet: Injects Databricks/Spark clusters into customer-managed private subnets authenticating via Managed Identities over TLS 1.3.",
+      "CMK Envelope Encryption: Protects ADLS Gen2/S3 data and managed disks with Customer-Managed Keys (KEK in Key Vault/KMS wrapping per-file DEKs) with instant key revocation.",
+      "Unity Catalog Fine-Grained Governance: Enforces Row-Level Security (RLS), Dynamic Column Masking, and Attribute-Based Access Control (ABAC) centrally across all compute."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines Zero-Trust network topology, Private Link hub-and-spoke routing, CMK key rotation policies, and OIDC identity federation boundaries.",
+      "seniorDe": "Implements keyless GitHub Actions OIDC DABs pipelines, configures Trivy/Cosign CI gates, and validates private endpoint DNS resolution.",
+      "dataEngineer": "Deploys workloads using Managed Identities and Unity Catalog External Locations without embedding storage keys or credentials in notebooks.",
+      "steward": "Authors Unity Catalog RLS filters, dynamic PII masking functions, and ABAC tag policies while auditing System Tables access logs.",
+      "businessAnalyst": "Queries governed Gold views over Front-End Private Link with automatic row filtering and PII masking applied transparently."
+    },
+    "technicalMechanisms": [
+      "GitHub Actions OIDC JWT exchange with Entra ID / AWS IAM / Databricks federated credentials",
+      "Azure Private Link / AWS PrivateLink private DNS zones isolating control-plane and storage traffic",
+      "VNet-injected compute subnets with NPIP and Azure Firewall / Network Firewall FQDN allowlisting",
+      "Envelope encryption combining KMS/Key Vault Customer-Managed KEKs with AES-256-GCM data keys",
+      "Unity Catalog SQL UDF row filters, column masks, and `system.access.audit` immutable logging"
+    ],
+    "failureModesAndTriage": [
+      "Cluster Startup Failure in Private VNet: Missing outbound FQDN allowlist rule for control plane or artifact registry; inspect firewall drop logs and verify Private Link DNS resolution.",
+      "OIDC CI/CD Deployment Denied: Federated subject claim (`repo:org/repo:environment:prod`) mismatch; verify GitHub environment claim against Entra ID / Service Principal federation rule.",
+      "Storage Access Denied After Key Rotation: Key Vault/KMS CMK disabled or RBAC missing `Key Vault Crypto Service Encryption User`; restore key permission on the storage managed identity."
+    ],
+    "governanceAndCompliance": [
+      "Zero static secrets in Git repositories or CI/CD variables (enforced via gitleaks + OIDC)",
+      "Meets SOC 2 Type II, ISO 27001, GDPR, and financial regulator network isolation controls",
+      "Full cryptographic kill-switch capability via Customer-Managed Keys (CMK) in cloud KMS/Key Vault"
+    ],
+    "docLink": "https://github.com/santoshjammi29/dataops-cicd-handbook/tree/main/security"
   }
 ];

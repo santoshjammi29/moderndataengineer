@@ -329,7 +329,7 @@
         "definition": "A decoupled client-server architecture in Apache Spark 3.4+ that transmits unresolved logical query plans via gRPC protocol buffers from a lightweight Python client to a remote Spark server.",
         "explanation": "Classic PySpark required the driver process to run on a local JVM, tightly binding the Python client version to the cluster Spark version and preventing easy IDE integration or containerized lightweight submission. Spark Connect converts Python DataFrame API expressions into protocol buffers and streams them over gRPC. Results stream back as Apache Arrow record batches, eliminating Py4J serialization and enabling step-through Python debugging.",
         "keyPoints": [
-          "Decouples the Python development environment from the cluster runtime \u2014 requires no local JVM or Java installation",
+          "Decouples the Python development environment from the cluster runtime — requires no local JVM or Java installation",
           "Transmits unresolved logical query plans as language-agnostic Protocol Buffers over gRPC",
           "Returns query results directly as Apache Arrow streaming IPC batches for seamless Polars and Pandas consumption",
           "Enables seamless remote debugging in VS Code, Jupyter, and microservices without cluster restart overhead"
@@ -341,7 +341,7 @@
         "category": "SQL SERVER",
         "difficulty": "EASY",
         "definition": "An abstraction layer that maps relational database tables and foreign keys to object-oriented domain classes and in-memory object graphs.",
-        "explanation": "While ORMs accelerate early application prototyping by abstracting raw SQL, they suffer from the fundamental 'object-relational impedance mismatch'\u2014treating set-based relational tuples as stateful entity objects. This design mismatch frequently leads to hidden N+1 query cascades, eager loading memory bloat, and sub-optimal Cartesian product joins. High-throughput distributed platforms often mandate raw SQL, Dapper, or query builders for critical read-write paths.",
+        "explanation": "While ORMs accelerate early application prototyping by abstracting raw SQL, they suffer from the fundamental 'object-relational impedance mismatch'—treating set-based relational tuples as stateful entity objects. This design mismatch frequently leads to hidden N+1 query cascades, eager loading memory bloat, and sub-optimal Cartesian product joins. High-throughput distributed platforms often mandate raw SQL, Dapper, or query builders for critical read-write paths.",
         "keyPoints": [
           "Bridges the gap between relational tuples and OOP class hierarchies.",
           "Abstracts dialect differences at the expense of query control and visibility.",
@@ -366,7 +366,7 @@
       {
         "id": "fabricspark-46",
         "question": "What is Data Skipping in Delta Lake, how does it utilize column statistics in the transaction log, and how does it interact with indexing?",
-        "answer": "Data Skipping is Delta Lake's built-in query optimization technique that prevents scanning irrelevant Parquet files during query execution without requiring manual directory partitioning:\n\n1. **Metadata Collection at Ingestion**:\n   - Whenever a writer commits a Parquet file to a Delta table, it automatically computes and serializes file-level metadata statistics directly into the commit entry of the `_delta_log` JSON file:\n     - Record count\n     - Minimum values per column\n     - Maximum values per column\n     - Null value counts per column\n   - By default, Delta Lake collects statistics on the first 32 columns defined in the table schema (configurable via table property `delta.dataSkippingNumIndexedCols = N`).\n\n2. **Query Pruning at Query Planning**:\n   - When a query contains a `WHERE` clause (e.g., `WHERE OrderDate >= '2024-06-01' AND OrderDate <= '2024-06-15'`), the query engine inspects the transaction log's min/max statistics **before** issuing any storage I/O calls.\n   - If a file's `maxValues.OrderDate` is `'2024-05-30'`, Delta Lake immediately discards that entire Parquet file from the Spark physical execution plan.\n\n3. **Comparison with Directory Partitioning**:\n   - Directory partitioning (e.g., `/Year=2024/Month=06/`) works only on 1\u20132 low-cardinality columns and risks creating the small-file problem if over-partitioned.\n   - Data Skipping works on high-cardinality columns (like timestamps, UUIDs, IDs) across flat directory structures, avoiding file proliferation.\n\n4. **Synergy with Z-Ordering / Liquid Clustering**:\n   - Randomly ordered data causes min/max ranges across files to overlap extensively, rendering data skipping ineffective.\n   - Applying `OPTIMIZE table ZORDER BY (col)` or using Delta 3.0+ **Liquid Clustering** groups similar column values into identical files, minimizing range overlap and allowing up to 90%+ of files to be skipped.",
+        "answer": "Data Skipping is Delta Lake's built-in query optimization technique that prevents scanning irrelevant Parquet files during query execution without requiring manual directory partitioning:\n\n1. **Metadata Collection at Ingestion**:\n   - Whenever a writer commits a Parquet file to a Delta table, it automatically computes and serializes file-level metadata statistics directly into the commit entry of the `_delta_log` JSON file:\n     - Record count\n     - Minimum values per column\n     - Maximum values per column\n     - Null value counts per column\n   - By default, Delta Lake collects statistics on the first 32 columns defined in the table schema (configurable via table property `delta.dataSkippingNumIndexedCols = N`).\n\n2. **Query Pruning at Query Planning**:\n   - When a query contains a `WHERE` clause (e.g., `WHERE OrderDate >= '2024-06-01' AND OrderDate <= '2024-06-15'`), the query engine inspects the transaction log's min/max statistics **before** issuing any storage I/O calls.\n   - If a file's `maxValues.OrderDate` is `'2024-05-30'`, Delta Lake immediately discards that entire Parquet file from the Spark physical execution plan.\n\n3. **Comparison with Directory Partitioning**:\n   - Directory partitioning (e.g., `/Year=2024/Month=06/`) works only on 1–2 low-cardinality columns and risks creating the small-file problem if over-partitioned.\n   - Data Skipping works on high-cardinality columns (like timestamps, UUIDs, IDs) across flat directory structures, avoiding file proliferation.\n\n4. **Synergy with Z-Ordering / Liquid Clustering**:\n   - Randomly ordered data causes min/max ranges across files to overlap extensively, rendering data skipping ineffective.\n   - Applying `OPTIMIZE table ZORDER BY (col)` or using Delta 3.0+ **Liquid Clustering** groups similar column values into identical files, minimizing range overlap and allowing up to 90%+ of files to be skipped.",
         "difficulty": "HARD",
         "category": "SPARK & DATABRICKS",
         "domain": "Compute & Orchestration",
@@ -1603,7 +1603,8 @@
       "lakehouse-ingestion-autoloader",
       "streaming-dlq-recovery-flow",
       "data-ingestion-strategy-matrix",
-      "orchestration-backfill-lifecycle"
+      "orchestration-backfill-lifecycle",
+      "flink-stateful-streaming-architecture"
     ],
     "stats": {
       "diagramsCount": 12,
@@ -2275,7 +2276,7 @@
     "blueprints": [
       {
         "id": "bp-04",
-        "title": "4. CDC Pipeline: Debezium \u2192 Kafka \u2192 Delta Lake \u2192 Vector Index",
+        "title": "4. CDC Pipeline: Debezium → Kafka → Delta Lake → Vector Index",
         "category": "CDC & Streaming",
         "costEstimate": "$1,500 - $4,200 / month",
         "tags": [
@@ -2289,7 +2290,7 @@
       },
       {
         "id": "bp-06",
-        "title": "6. Databricks Serverless Mesh \u2014 Photon + DABs + Lakeflow Workflows",
+        "title": "6. Databricks Serverless Mesh — Photon + DABs + Lakeflow Workflows",
         "category": "Serverless DataOps",
         "costEstimate": "$2,000 - $6,000 / month",
         "tags": [
@@ -2389,7 +2390,8 @@
       "lakehouse-finops-cost-optimization",
       "lakehouse-cicd-promotion-lifecycle",
       "lakehouse-bcdr-failover",
-      "governed-agentic-rag-pipeline"
+      "governed-agentic-rag-pipeline",
+      "banking-risk-alm-bcbs239-architecture"
     ],
     "stats": {
       "diagramsCount": 8,
@@ -2608,9 +2610,9 @@
         "category": "SYSTEM DESIGN",
         "difficulty": "MEDIUM",
         "definition": "A resilience design pattern that prevents cascading failures by automatically stopping requests to a failing downstream service and allowing it time to recover.",
-        "explanation": "The Circuit Breaker wraps calls to a remote service and monitors for failures. It operates in three states: (1) Closed \u2014 normal operation; requests flow through; failures are counted; (2) Open \u2014 failure threshold exceeded; all requests fail immediately without calling the service; a timer starts; (3) Half-Open \u2014 after the timeout, a limited number of test requests are allowed through; if they succeed, the circuit closes; if they fail, it opens again. This prevents cascading failures where a slow or failing service causes all upstream services to exhaust their thread pools waiting for timeouts. Libraries: Resilience4j (Java), Polly (.NET), PyBreaker (Python).",
+        "explanation": "The Circuit Breaker wraps calls to a remote service and monitors for failures. It operates in three states: (1) Closed — normal operation; requests flow through; failures are counted; (2) Open — failure threshold exceeded; all requests fail immediately without calling the service; a timer starts; (3) Half-Open — after the timeout, a limited number of test requests are allowed through; if they succeed, the circuit closes; if they fail, it opens again. This prevents cascading failures where a slow or failing service causes all upstream services to exhaust their thread pools waiting for timeouts. Libraries: Resilience4j (Java), Polly (.NET), PyBreaker (Python).",
         "keyPoints": [
-          "Three states: Closed (normal) \u2192 Open (fail fast) \u2192 Half-Open (probe recovery)",
+          "Three states: Closed (normal) → Open (fail fast) → Half-Open (probe recovery)",
           "Failure threshold: circuit opens after N failures in a rolling window",
           "Timeout: circuit stays open for T seconds before entering half-open",
           "Combined with: fallback responses, retry with exponential backoff, bulkhead isolation",
@@ -2623,7 +2625,7 @@
         "category": "SYSTEM DESIGN",
         "difficulty": "MEDIUM",
         "definition": "The property of an operation where performing it multiple times produces the same result as performing it once, making it safe to retry without causing unintended side effects.",
-        "explanation": "Idempotency is critical for reliable distributed systems where retries are inevitable (due to network failures, timeouts, or transient errors). HTTP GET, PUT, and DELETE are idempotent; POST is not by default. To make POST idempotent, clients include a unique Idempotency-Key header (UUID). The server stores the response for that key in Redis with a TTL; on retry, it returns the stored response without re-processing. This prevents double charges in payment systems, duplicate orders in e-commerce, and duplicate emails in notification systems. Idempotent operations must be designed carefully \u2014 side effects (like charging a card or sending a notification) must be deduplicated.",
+        "explanation": "Idempotency is critical for reliable distributed systems where retries are inevitable (due to network failures, timeouts, or transient errors). HTTP GET, PUT, and DELETE are idempotent; POST is not by default. To make POST idempotent, clients include a unique Idempotency-Key header (UUID). The server stores the response for that key in Redis with a TTL; on retry, it returns the stored response without re-processing. This prevents double charges in payment systems, duplicate orders in e-commerce, and duplicate emails in notification systems. Idempotent operations must be designed carefully — side effects (like charging a card or sending a notification) must be deduplicated.",
         "keyPoints": [
           "Idempotency-Key: unique UUID per request stored in Redis with TTL",
           "Server returns cached response on retry without re-executing business logic",
@@ -2638,13 +2640,13 @@
         "category": "SYSTEM DESIGN",
         "difficulty": "HARD",
         "definition": "A database system optimized for storing, indexing, and querying high-dimensional vector embeddings, enabling semantic similarity search using approximate nearest neighbor algorithms.",
-        "explanation": "Vector databases store embeddings \u2014 numerical representations of data (text, images, audio) produced by ML models. Unlike traditional databases that search by exact match or range, vector DBs search by similarity in high-dimensional space. The core challenge is ANN (Approximate Nearest Neighbor) search \u2014 finding the K most similar vectors without scanning all vectors. Common ANN algorithms: HNSW (Hierarchical Navigable Small World) \u2014 graph-based, fast, high recall; IVF (Inverted File Index) \u2014 cluster-based, memory-efficient. Use cases: RAG pipelines, semantic search, recommendation systems, image similarity. Leading vector DBs: Pinecone, Weaviate, Qdrant, Chroma, Milvus, pgvector (PostgreSQL extension).",
+        "explanation": "Vector databases store embeddings — numerical representations of data (text, images, audio) produced by ML models. Unlike traditional databases that search by exact match or range, vector DBs search by similarity in high-dimensional space. The core challenge is ANN (Approximate Nearest Neighbor) search — finding the K most similar vectors without scanning all vectors. Common ANN algorithms: HNSW (Hierarchical Navigable Small World) — graph-based, fast, high recall; IVF (Inverted File Index) — cluster-based, memory-efficient. Use cases: RAG pipelines, semantic search, recommendation systems, image similarity. Leading vector DBs: Pinecone, Weaviate, Qdrant, Chroma, Milvus, pgvector (PostgreSQL extension).",
         "keyPoints": [
-          "Embeddings: dense float32/float16 vectors of 768\u20133072 dimensions from transformer models",
+          "Embeddings: dense float32/float16 vectors of 768–3072 dimensions from transformer models",
           "HNSW: graph-based ANN index; best recall/speed tradeoff for most production use cases",
           "Similarity metrics: Cosine similarity (normalized), Dot Product, Euclidean distance (L2)",
           "Hybrid search: combines vector similarity with keyword BM25 for best of both worlds",
-          "pgvector: PostgreSQL extension for vector storage \u2014 good for small-scale (<1M vectors)"
+          "pgvector: PostgreSQL extension for vector storage — good for small-scale (<1M vectors)"
         ]
       },
       {
@@ -2653,7 +2655,7 @@
         "category": "SYSTEM DESIGN",
         "difficulty": "HARD",
         "definition": "An AI architecture pattern that enhances LLM responses by first retrieving relevant context from an external knowledge base using semantic search, then passing it to the LLM as grounding context.",
-        "explanation": "RAG addresses LLM hallucinations and knowledge cutoffs by grounding responses in retrieved facts. The pipeline has two phases: (1) Indexing \u2014 documents are chunked, each chunk is embedded via an embedding model (e.g., text-embedding-3-large), and vectors are stored in a vector DB; (2) Querying \u2014 the user query is embedded, ANN search retrieves K most relevant chunks, the chunks plus the query are assembled into a prompt, and the LLM generates a grounded response. Key design decisions: chunk size (larger = more context, but retrieval precision drops), overlap (sliding window between chunks), embedding model dimensionality, reranking (use a cross-encoder to rerank top-K candidates), and query expansion.",
+        "explanation": "RAG addresses LLM hallucinations and knowledge cutoffs by grounding responses in retrieved facts. The pipeline has two phases: (1) Indexing — documents are chunked, each chunk is embedded via an embedding model (e.g., text-embedding-3-large), and vectors are stored in a vector DB; (2) Querying — the user query is embedded, ANN search retrieves K most relevant chunks, the chunks plus the query are assembled into a prompt, and the LLM generates a grounded response. Key design decisions: chunk size (larger = more context, but retrieval precision drops), overlap (sliding window between chunks), embedding model dimensionality, reranking (use a cross-encoder to rerank top-K candidates), and query expansion.",
         "keyPoints": [
           "Chunking strategies: fixed-size, sentence-aware, semantic, document-structure-aware",
           "Embedding models: text-embedding-3-small (1536-dim), text-embedding-3-large (3072-dim)",
@@ -2668,12 +2670,12 @@
         "category": "SYSTEM DESIGN",
         "difficulty": "MEDIUM",
         "definition": "An observability technique that tracks the flow of a request through multiple services in a distributed system, correlating all spans into a single trace to identify latency bottlenecks and failure points.",
-        "explanation": "In a microservices system, a single user request may pass through 10+ services. Distributed tracing assigns a unique trace ID to each request and propagates it via HTTP headers (W3C TraceContext standard). Each service creates a span \u2014 a timed operation within the trace. Spans are linked by parent-child relationships, forming a tree (trace). Collected spans are sent to a tracing backend (Jaeger, Zipkin, AWS X-Ray, Datadog APM) for visualization. This reveals: which service is the slowest, where errors originate, and which downstream calls contribute most to tail latency. OpenTelemetry is the vendor-neutral standard for instrumenting services with traces, metrics, and logs.",
+        "explanation": "In a microservices system, a single user request may pass through 10+ services. Distributed tracing assigns a unique trace ID to each request and propagates it via HTTP headers (W3C TraceContext standard). Each service creates a span — a timed operation within the trace. Spans are linked by parent-child relationships, forming a tree (trace). Collected spans are sent to a tracing backend (Jaeger, Zipkin, AWS X-Ray, Datadog APM) for visualization. This reveals: which service is the slowest, where errors originate, and which downstream calls contribute most to tail latency. OpenTelemetry is the vendor-neutral standard for instrumenting services with traces, metrics, and logs.",
         "keyPoints": [
           "Trace ID: unique identifier propagated across all services via HTTP headers",
           "Span: a named, timed unit of work within a trace (one span per service boundary)",
           "W3C TraceContext: standard format for trace propagation headers (traceparent, tracestate)",
-          "OpenTelemetry: CNCF standard SDK for traces + metrics + logs \u2014 vendor-neutral",
+          "OpenTelemetry: CNCF standard SDK for traces + metrics + logs — vendor-neutral",
           "Jaeger and Zipkin: open-source tracing backends; Datadog/NewRelic for enterprise"
         ]
       },
@@ -2685,7 +2687,7 @@
         "definition": "A design pattern that captures and streams every row-level INSERT, UPDATE, and DELETE event from a source database as a continuous event stream, enabling real-time data integration and event-driven architectures.",
         "explanation": "CDC extracts changes from a database transaction log (WAL in PostgreSQL, binlog in MySQL) rather than polling tables, providing low-latency (sub-second) change propagation. Debezium is the dominant open-source CDC platform: it reads PostgreSQL WAL via logical replication slots, or MySQL binlog, and publishes events to Kafka topics. Use cases: event sourcing (Kafka as system of record), cache invalidation (invalidate Redis on DB change), search index sync (Elasticsearch real-time indexing), data warehouse ingestion (stream to BigQuery/Snowflake without batch ETL), microservice sync. Each CDC event contains: before state, after state, operation type, timestamp, and transaction ID.",
         "keyPoints": [
-          "Debezium: CDC connector for PostgreSQL, MySQL, SQL Server, MongoDB \u2192 Kafka",
+          "Debezium: CDC connector for PostgreSQL, MySQL, SQL Server, MongoDB → Kafka",
           "PostgreSQL CDC: uses logical replication slots; output plugin: pgoutput (native) or wal2json",
           "CDC event structure: before/after row state + op type (c=create, u=update, d=delete, r=read)",
           "Snapshot mode: initial snapshot of existing table data before streaming ongoing changes",
@@ -2698,7 +2700,7 @@
         "category": "SYSTEM DESIGN",
         "difficulty": "HARD",
         "definition": "Strategies for generating globally unique, sortable identifiers across multiple distributed nodes without coordination, avoiding the single-point-of-failure of auto-increment sequences.",
-        "explanation": "Traditional auto-increment IDs require a central database sequence \u2014 a single point of failure and a write bottleneck. Distributed ID strategies: (1) UUID v4 \u2014 128-bit random; globally unique but not sortable, large index footprint, poor cache locality; (2) Twitter Snowflake \u2014 64-bit ID: 41-bit timestamp + 10-bit machine ID + 12-bit sequence; sortable by time, compact, no coordination; (3) ULID \u2014 128-bit: 48-bit timestamp + 80-bit random; URL-safe, sortable, monotonic within a millisecond; (4) NanoID \u2014 URL-safe, compact, customizable alphabet; (5) Database Sequence with range allocation \u2014 nodes claim ranges from a central sequence table (e.g., range [1001\u20132000]) and exhaust them locally.",
+        "explanation": "Traditional auto-increment IDs require a central database sequence — a single point of failure and a write bottleneck. Distributed ID strategies: (1) UUID v4 — 128-bit random; globally unique but not sortable, large index footprint, poor cache locality; (2) Twitter Snowflake — 64-bit ID: 41-bit timestamp + 10-bit machine ID + 12-bit sequence; sortable by time, compact, no coordination; (3) ULID — 128-bit: 48-bit timestamp + 80-bit random; URL-safe, sortable, monotonic within a millisecond; (4) NanoID — URL-safe, compact, customizable alphabet; (5) Database Sequence with range allocation — nodes claim ranges from a central sequence table (e.g., range [1001–2000]) and exhaust them locally.",
         "keyPoints": [
           "UUID v4: truly random; not sortable; causes B-Tree index fragmentation at scale",
           "Twitter Snowflake: 41-bit timestamp + 10-bit machineID + 12-bit seq; sortable, no coordination",
@@ -3114,7 +3116,7 @@
       },
       {
         "id": "bp-11",
-        "title": "11. MCP Server Catalog \u2014 Model Context Protocol Backed by Lakehouse",
+        "title": "11. MCP Server Catalog — Model Context Protocol Backed by Lakehouse",
         "category": "AI Orchestration",
         "costEstimate": "$500 - $1,800 / month",
         "tags": [
@@ -4125,7 +4127,7 @@
         "category": "DATABASE ARCHITECTURE",
         "difficulty": "MEDIUM",
         "definition": "Flow-control and overload-shedding mechanisms that regulate query ingress, enforcing Little's Law to prevent database CPU thrashing, memory exhaustion, and cascading collapse.",
-        "explanation": "When database systems experience sudden query spikes, unbounded queueing creates catastrophic latency degradation. According to Little's Law (L = \u03bbW), as arrival rate \u03bb spikes beyond processing capacity, queue wait times W grow non-linearly, causing client timeouts while the database burns CPU cycles executing stale, already-abandoned queries. Database admission control layers implement backpressure via TCP socket window saturation, token-bucket rate limiting, and adaptive concurrency limits (e.g. CoDel algorithm). When queue depth or P99 response time breaches SLA thresholds, the proxy immediately sheds load by rejecting non-critical or read-only queries with SQL Error 1205 / HTTP 429, reserving scarce database CPU cores and buffer pools for in-flight transactional commits.",
+        "explanation": "When database systems experience sudden query spikes, unbounded queueing creates catastrophic latency degradation. According to Little's Law (L = λW), as arrival rate λ spikes beyond processing capacity, queue wait times W grow non-linearly, causing client timeouts while the database burns CPU cycles executing stale, already-abandoned queries. Database admission control layers implement backpressure via TCP socket window saturation, token-bucket rate limiting, and adaptive concurrency limits (e.g. CoDel algorithm). When queue depth or P99 response time breaches SLA thresholds, the proxy immediately sheds load by rejecting non-critical or read-only queries with SQL Error 1205 / HTTP 429, reserving scarce database CPU cores and buffer pools for in-flight transactional commits.",
         "keyPoints": [
           "Unbounded query queueing triggers non-linear latency spikes and thread context-switching overhead.",
           "TCP backpressure freezes kernel socket buffers when database worker pools become saturated.",
@@ -4158,7 +4160,7 @@
           "Snapshot Isolation (SI) eliminates read-write lock contention using Multi-Version Concurrency Control (MVCC) but permits Write Skew.",
           "Serializable Snapshot Isolation (SSI) provides mathematical serializability without pessimistic page-level read locks.",
           "Linearizability (External Consistency) enforces real-world wall-clock causal ordering across globally distributed nodes.",
-          "Hardware-assisted time synchronization (GPS receivers + Rubidium atomic clocks in TrueTime) enables Spanner to achieve linearizable transactions with bounded uncertainty (\u03b5 \u2248 1-7ms)."
+          "Hardware-assisted time synchronization (GPS receivers + Rubidium atomic clocks in TrueTime) enables Spanner to achieve linearizable transactions with bounded uncertainty (ε ≈ 1-7ms)."
         ]
       },
       {
@@ -4276,7 +4278,7 @@
         "term": "ACID Properties & Physical Engine Enforcements",
         "category": "DATABASE ARCHITECTURE",
         "difficulty": "MEDIUM",
-        "definition": "The four foundational guarantees\u2014Atomicity, Consistency, Isolation, and Durability\u2014enforced via low-level engine subsystems.",
+        "definition": "The four foundational guarantees—Atomicity, Consistency, Isolation, and Durability—enforced via low-level engine subsystems.",
         "explanation": "Relational engines enforce ACID through distinct physical mechanisms. Atomicity and Durability are guaranteed by the Write-Ahead Log (WAL / ARIES recovery protocol) and fsync disk flushes. Consistency is maintained by relational constraints (primary keys, check constraints, foreign keys) and schema locks. Isolation is enforced through lock managers (2-Phase Locking) or multi-version concurrency control (MVCC) snapshot isolation.",
         "keyPoints": [
           "Atomicity: Implemented via undo logging and WAL rollback pointers during aborts or crashes.",
@@ -4318,7 +4320,7 @@
         "category": "DATABASE ARCHITECTURE",
         "difficulty": "MEDIUM",
         "definition": "A persistent cache of open database connections that multiplexes high-volume client application requests over a fixed pool of server backends.",
-        "explanation": "Establishing a raw database connection is an expensive physical operation involving TCP 3-way handshakes, TLS negotiation, authentication verification, and backend process/thread allocation (consuming 5MB\u201310MB of RAM per connection in PostgreSQL). Connection poolers (such as PgBouncer or HikariCP) maintain warm, persistent server connections. In transaction-pooling mode, a single physical server connection is checked out only for the duration of a transaction, enabling 1,000 application clients to share 50 backend database connections.",
+        "explanation": "Establishing a raw database connection is an expensive physical operation involving TCP 3-way handshakes, TLS negotiation, authentication verification, and backend process/thread allocation (consuming 5MB–10MB of RAM per connection in PostgreSQL). Connection poolers (such as PgBouncer or HikariCP) maintain warm, persistent server connections. In transaction-pooling mode, a single physical server connection is checked out only for the duration of a transaction, enabling 1,000 application clients to share 50 backend database connections.",
         "keyPoints": [
           "Amortizes expensive socket handshakes, TLS cryptography, and process memory initialization.",
           "Protects the database engine from connection starvation and OS context switching degradation.",
@@ -4556,7 +4558,7 @@
         "niche": "OneLake Architecture, Shortcuts, and Multi-Cloud Interoperability",
         "difficulty": "EASY",
         "question": "What is the OneLake medallion architecture and how is it typically implemented in Fabric?",
-        "answer": "The OneLake medallion architecture follows the Bronze-Silver-Gold layered data design pattern within a Fabric tenant's OneLake storage. Bronze (raw layer) holds unprocessed, as-ingested data in the Files zone of a Lakehouse or as raw Delta tables\u2014often sourced via Fabric Data Factory pipelines, Event Streams, or shortcuts to source systems. Silver (cleansed layer) stores validated, deduplicated, and standardized Delta tables in a separate Lakehouse or schema. Gold (curated layer) contains business-aggregated, star-schema-oriented Delta tables optimized for reporting, often surfaced via a Warehouse or Direct Lake semantic model. In Fabric, each medallion layer is typically a separate Lakehouse item, connected by Spark notebooks or Data Factory pipelines. Cross-lakehouse shortcuts allow the Gold layer to reference Silver tables without data movement. The SQL Analytics Endpoint on each Lakehouse provides T-SQL access to Tables, enabling cross-workspace querying via three-part naming.",
+        "answer": "The OneLake medallion architecture follows the Bronze-Silver-Gold layered data design pattern within a Fabric tenant's OneLake storage. Bronze (raw layer) holds unprocessed, as-ingested data in the Files zone of a Lakehouse or as raw Delta tables—often sourced via Fabric Data Factory pipelines, Event Streams, or shortcuts to source systems. Silver (cleansed layer) stores validated, deduplicated, and standardized Delta tables in a separate Lakehouse or schema. Gold (curated layer) contains business-aggregated, star-schema-oriented Delta tables optimized for reporting, often surfaced via a Warehouse or Direct Lake semantic model. In Fabric, each medallion layer is typically a separate Lakehouse item, connected by Spark notebooks or Data Factory pipelines. Cross-lakehouse shortcuts allow the Gold layer to reference Silver tables without data movement. The SQL Analytics Endpoint on each Lakehouse provides T-SQL access to Tables, enabling cross-workspace querying via three-part naming.",
         "domain": "Analytics, BI & AI",
         "subdomain": "OneLake Architecture, Shortcuts, and Multi-Cloud Interoperability"
       },
@@ -4567,7 +4569,7 @@
         "niche": "Fabric Spark Runtime, V-Order, and Delta Lake Deep Internals",
         "difficulty": "MEDIUM",
         "question": "How do you implement an SCD Type 2 (Slowly Changing Dimension) pattern in Fabric Spark using Delta Lake MERGE, and what are the performance considerations?",
-        "answer": "SCD Type 2 in Delta Lake/Fabric Spark maintains full history by keeping old rows with an `end_date` and `is_current=false` flag alongside new rows with `end_date=NULL` and `is_current=true`. Implementation via MERGE: `DeltaTable.forName('dim_customer').alias('target').merge(source.alias('source'), 'target.customer_id = source.customer_id AND target.is_current = true').whenMatchedAndNotCondition(matching_condition, 'target.attrib1 = source.attrib1 AND target.attrib2 = source.attrib2').update({'end_date': current_date(), 'is_current': False}).whenNotMatchedBySource.insert(insert_dict)` combined with a separate insert for new/changed rows. In practice, SCD2 MERGE requires two operations: (1) MERGE to expire changed rows (update end_date, set is_current=false for matched rows where attributes changed); (2) INSERT new rows (new versions for changed keys + genuinely new keys). These can be combined in a single MERGE with multiple WHEN MATCHED clauses. Performance considerations: (a) The MERGE scans all current records (`is_current=true`) which may be large; add a partition on a high-cardinality date/region column to limit scan scope; (b) With Deletion Vectors enabled, the expire step (UPDATE) only writes DVs rather than rewriting files\u2014dramatically cheaper; (c) For bulk SCD2 loads (millions of changed keys), a Spark UNION approach (compute changes in Spark, write expired rows and new rows as two separate appends + DELETE of changed old rows) may outperform MERGE; (d) OPTIMIZE ZORDER BY (customer_id, is_current) improves subsequent SCD2 MERGE scan performance.",
+        "answer": "SCD Type 2 in Delta Lake/Fabric Spark maintains full history by keeping old rows with an `end_date` and `is_current=false` flag alongside new rows with `end_date=NULL` and `is_current=true`. Implementation via MERGE: `DeltaTable.forName('dim_customer').alias('target').merge(source.alias('source'), 'target.customer_id = source.customer_id AND target.is_current = true').whenMatchedAndNotCondition(matching_condition, 'target.attrib1 = source.attrib1 AND target.attrib2 = source.attrib2').update({'end_date': current_date(), 'is_current': False}).whenNotMatchedBySource.insert(insert_dict)` combined with a separate insert for new/changed rows. In practice, SCD2 MERGE requires two operations: (1) MERGE to expire changed rows (update end_date, set is_current=false for matched rows where attributes changed); (2) INSERT new rows (new versions for changed keys + genuinely new keys). These can be combined in a single MERGE with multiple WHEN MATCHED clauses. Performance considerations: (a) The MERGE scans all current records (`is_current=true`) which may be large; add a partition on a high-cardinality date/region column to limit scan scope; (b) With Deletion Vectors enabled, the expire step (UPDATE) only writes DVs rather than rewriting files—dramatically cheaper; (c) For bulk SCD2 loads (millions of changed keys), a Spark UNION approach (compute changes in Spark, write expired rows and new rows as two separate appends + DELETE of changed old rows) may outperform MERGE; (d) OPTIMIZE ZORDER BY (customer_id, is_current) improves subsequent SCD2 MERGE scan performance.",
         "domain": "Analytics, BI & AI",
         "subdomain": "Fabric Spark Runtime, V-Order, and Delta Lake Deep Internals"
       },
@@ -4755,7 +4757,8 @@
       "unity-catalog-governance",
       "purview-governance-catalog",
       "data-quality-wap-quarantine",
-      "lakehouse-access-masking-lifecycle"
+      "lakehouse-access-masking-lifecycle",
+      "zero-trust-lakehouse-security-architecture"
     ],
     "stats": {
       "diagramsCount": 4,
@@ -4947,7 +4950,7 @@
         "category": "FABRIC",
         "difficulty": "ARCHITECT",
         "definition": "The unified data governance integration within Microsoft Fabric (via the Purview Hub) providing automated data discovery, PII classification, sensitivity labeling, and cross-workspace lineage essential for GDPR compliance.",
-        "explanation": "Within the Microsoft data ecosystem, Microsoft Purview serves as the unified data governance control plane, natively integrated with Microsoft Fabric through the embedded Microsoft Purview Hub.\n\nGDPR and global regulatory compliance heavily rely on automated data discovery, classification, and applying sensitivity labels to sensitive information like Personally Identifiable Information (PII). Microsoft Purview provides these capabilities across all Fabric workspaces and OneLake artifacts, enabling enterprise architects to track where sensitive data resides and apply mandatory protection policies.\n\nWithin Fabric, Purview sensitivity labels flow through the data lifecycle\u2014from Lakehouse Delta tables to Power BI Direct Lake semantic models\u2014enforcing encryption, watermarking, and access control. Furthermore, Purview extracts end-to-end data lineage, allowing audit teams to trace PII from external source ingestion down to downstream BI reports and ML models.",
+        "explanation": "Within the Microsoft data ecosystem, Microsoft Purview serves as the unified data governance control plane, natively integrated with Microsoft Fabric through the embedded Microsoft Purview Hub.\n\nGDPR and global regulatory compliance heavily rely on automated data discovery, classification, and applying sensitivity labels to sensitive information like Personally Identifiable Information (PII). Microsoft Purview provides these capabilities across all Fabric workspaces and OneLake artifacts, enabling enterprise architects to track where sensitive data resides and apply mandatory protection policies.\n\nWithin Fabric, Purview sensitivity labels flow through the data lifecycle—from Lakehouse Delta tables to Power BI Direct Lake semantic models—enforcing encryption, watermarking, and access control. Furthermore, Purview extracts end-to-end data lineage, allowing audit teams to trace PII from external source ingestion down to downstream BI reports and ML models.",
         "keyPoints": [
           "Purview Hub in Fabric provides a single pane of glass for cataloging, data health, and governance posture across tenant workspaces.",
           "Automated PII classification detects sensitive attributes (SSNs, emails, credit cards) across OneLake Delta Parquet files.",
@@ -5003,7 +5006,7 @@
         "category": "FABRIC",
         "difficulty": "HARD",
         "definition": "The governance boundary establishing that data quality rules in Microsoft Purview are centralized definitions, whereas execution requires separate implementation across compute engines.",
-        "explanation": "Microsoft Purview Data Governance provides a centralized portal for defining enterprise data quality standards, validity checks, completeness criteria, and stewardship rules. However, data quality rules in Purview are definitions; execution requires separate implementation. Purview itself is a metadata catalog and governance control plane, not a distributed compute engine. The actual evaluation of data quality rules against OneLake Lakehouse Delta tables or Data Warehouse tables must be implemented and executed using compute engines\u2014such as Fabric Spark notebooks, Data Factory Dataflows Gen2, or dbt test pipelines. Once calculated, quality metrics and pass/fail telemetry are pushed to Purview via REST APIs. Attempting to circumvent this with custom metadata solutions creates technical debt and maintenance burden; architects should adopt Purviews native APIs and connectors.",
+        "explanation": "Microsoft Purview Data Governance provides a centralized portal for defining enterprise data quality standards, validity checks, completeness criteria, and stewardship rules. However, data quality rules in Purview are definitions; execution requires separate implementation. Purview itself is a metadata catalog and governance control plane, not a distributed compute engine. The actual evaluation of data quality rules against OneLake Lakehouse Delta tables or Data Warehouse tables must be implemented and executed using compute engines—such as Fabric Spark notebooks, Data Factory Dataflows Gen2, or dbt test pipelines. Once calculated, quality metrics and pass/fail telemetry are pushed to Purview via REST APIs. Attempting to circumvent this with custom metadata solutions creates technical debt and maintenance burden; architects should adopt Purviews native APIs and connectors.",
         "keyPoints": [
           "Data quality rules in Purview are definitions; execution requires separate implementation.",
           "Compute execution against OneLake Delta tables is delegated to Fabric Spark, Data Factory, or external test frameworks.",
@@ -5365,7 +5368,7 @@
       },
       {
         "id": "bp-05",
-        "title": "5. AI Governance Stack \u2014 Unity Catalog + Databricks AI Gateway + Llama Guard",
+        "title": "5. AI Governance Stack — Unity Catalog + Databricks AI Gateway + Llama Guard",
         "category": "AI Security & Governance",
         "costEstimate": "$1,000 - $3,000 / month",
         "tags": [
