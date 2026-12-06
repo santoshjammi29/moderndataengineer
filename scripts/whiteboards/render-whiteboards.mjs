@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Authentic Hand-Drawn Marker Whiteboard Renderer (v3)
- * Faithfully matches the canonical reference whiteboard style:
- *  - Embedded upright Comic Neue Bold + Patrick Hand marker fonts (no cursive slant)
- *  - Pure white paper canvas (no grid, no watermark)
- *  - Colored 3.4px sketchy marker outlines matching each warm pastel fill
- *  - Section headings above columns + nested sub-cards inside parent containers
- *  - Clean open-V arrowheads with smart offset/wrapped labels that NEVER obscure shafts
+ * Authentic Hand-Drawn Marker Whiteboard Renderer (v4)
+ * Faithfully matches the older canonical reference whiteboard style:
+ *  - Uniform embedded upright Comic Neue (Bold + Regular) rounded marker typography (no skinny/condensed mismatch)
+ *  - Pure solid white paper canvas (#FFFFFF, no grid, no watermark)
+ *  - Crisp 2.8px organic hand-drawn rounded borders (rx=18) matching warm pastel fills
+ *  - Clean open-V arrowheads with smart elevated/wrapped labels that NEVER collide with shafts or box borders
+ *  - Uncluttered bottom-left legend matching canonical reference proportions
  *  - DOM-verified auto-fit pass guaranteeing ZERO text clipping or border overlap
  */
 
@@ -70,24 +70,24 @@ function esc(s) {
 
 function sketchyRoundedRect(x, y, w, h, r, stroke, fill, seed) {
   const rand = mulberry32(seed);
-  const j = (amp = 1.8) => (rand() - 0.5) * 2 * amp;
+  const j = (amp = 1.1) => (rand() - 0.5) * 2 * amp;
   const rx = Math.min(r, w / 4, h / 4);
-  const p1 = `M ${x + rx + j(0.9)} ${y + j(0.9)}
-    Q ${x + w / 2 + j(1.6)} ${y + j(1.5)} ${x + w - rx + j(0.9)} ${y + j(0.9)}
-    Q ${x + w + j(0.9)} ${y + j(0.9)} ${x + w + j(0.9)} ${y + rx + j(0.9)}
-    Q ${x + w + j(1.5)} ${y + h / 2 + j(1.6)} ${x + w + j(0.9)} ${y + h - rx + j(0.9)}
-    Q ${x + w + j(0.9)} ${y + h + j(0.9)} ${x + w - rx + j(0.9)} ${y + h + j(0.9)}
-    Q ${x + w / 2 + j(1.6)} ${y + h + j(1.5)} ${x + rx + j(0.9)} ${y + h + j(0.9)}
-    Q ${x + j(0.9)} ${y + h + j(0.9)} ${x + j(0.9)} ${y + h - rx + j(0.9)}
-    Q ${x + j(1.5)} ${y + h / 2 + j(1.6)} ${x + j(0.9)} ${y + rx + j(0.9)}
-    Q ${x + j(0.9)} ${y + j(0.9)} ${x + rx + j(0.9)} ${y + j(0.9)} Z`;
+  const p1 = `M ${x + rx + j(0.6)} ${y + j(0.6)}
+    Q ${x + w / 2 + j(1.1)} ${y + j(1.0)} ${x + w - rx + j(0.6)} ${y + j(0.6)}
+    Q ${x + w + j(0.6)} ${y + j(0.6)} ${x + w + j(0.6)} ${y + rx + j(0.6)}
+    Q ${x + w + j(1.0)} ${y + h / 2 + j(1.1)} ${x + w + j(0.6)} ${y + h - rx + j(0.6)}
+    Q ${x + w + j(0.6)} ${y + h + j(0.6)} ${x + w - rx + j(0.6)} ${y + h + j(0.6)}
+    Q ${x + w / 2 + j(1.1)} ${y + h + j(1.0)} ${x + rx + j(0.6)} ${y + h + j(0.6)}
+    Q ${x + j(0.6)} ${y + h + j(0.6)} ${x + j(0.6)} ${y + h - rx + j(0.6)}
+    Q ${x + j(1.0)} ${y + h / 2 + j(1.1)} ${x + j(0.6)} ${y + rx + j(0.6)}
+    Q ${x + j(0.6)} ${y + j(0.6)} ${x + rx + j(0.6)} ${y + j(0.6)} Z`;
 
-  return `<path d="${p1}" fill="${fill}" stroke="${stroke}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<path d="${p1}" fill="${fill}" stroke="${stroke}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 
 function sketchyDiamond(cx, cy, w, h, stroke, fill, seed) {
   const rand = mulberry32(seed);
-  const j = (amp = 1.5) => (rand() - 0.5) * 2 * amp;
+  const j = (amp = 1.0) => (rand() - 0.5) * 2 * amp;
   const pts = [
     [cx + j(), cy - h / 2 + j()],
     [cx + w / 2 + j(), cy + j()],
@@ -95,11 +95,11 @@ function sketchyDiamond(cx, cy, w, h, stroke, fill, seed) {
     [cx - w / 2 + j(), cy + j()],
   ];
   const d = `M ${pts[0][0]} ${pts[0][1]} L ${pts[1][0]} ${pts[1][1]} L ${pts[2][0]} ${pts[2][1]} L ${pts[3][0]} ${pts[3][1]} Z`;
-  return `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="3.4" stroke-linejoin="round"/>`;
+  return `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="2.8" stroke-linejoin="round"/>`;
 }
 
 function renderArrow(a, idx) {
-  const dashed = a.dashed ? 'stroke-dasharray="10 7"' : "";
+  const dashed = a.dashed ? 'stroke-dasharray="9 7"' : "";
   const color = a.color || "#1A1A1A";
   const marker =
     color === "#2E78C2" || color === "#2B5B84"
@@ -118,7 +118,7 @@ function renderArrow(a, idx) {
     isHorizontal = Math.abs(mid[0] - prev[0]) >= Math.abs(mid[1] - prev[1]);
     span = Math.hypot(mid[0] - prev[0], mid[1] - prev[1]);
     lx = a.lx ?? (mid[0] + prev[0]) / 2;
-    ly = a.ly ?? ((mid[1] + prev[1]) / 2 + (isHorizontal ? -14 : 0));
+    ly = a.ly ?? ((mid[1] + prev[1]) / 2 + (isHorizontal ? -16 : 0));
   } else {
     const { x1, y1, x2, y2, curve = 0 } = a;
     isHorizontal = Math.abs(x2 - x1) >= Math.abs(y2 - y1);
@@ -128,33 +128,34 @@ function renderArrow(a, idx) {
       const my = (y1 + y2) / 2 + curve;
       pathD = `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`;
       lx = a.lx ?? mx;
-      ly = a.ly ?? ((y1 + y2) / 2 + curve * 0.55 - 12);
+      ly = a.ly ?? ((y1 + y2) / 2 + curve * 0.55 - 15);
     } else {
       pathD = `M ${x1} ${y1} L ${x2} ${y2}`;
       lx = a.lx ?? (x1 + x2) / 2;
-      ly = a.ly ?? ((y1 + y2) / 2 + (isHorizontal ? -13 : -2));
+      ly = a.ly ?? ((y1 + y2) / 2 + (isHorizontal ? -16 : -2));
     }
   }
 
   let labelHtml = "";
   if (a.label) {
     const raw = String(a.label);
-    const isNarrow = isHorizontal && span < 95 && raw.length > 8;
+    const isNarrow = isHorizontal && span < 105 && raw.length > 7;
     const fz = isNarrow ? 12.5 : 15;
     if (isNarrow && raw.includes(" ")) {
       const words = raw.split(" ");
       const half = Math.ceil(words.length / 2);
       const l1 = words.slice(0, half).join(" ");
       const l2 = words.slice(half).join(" ");
+      const topY = ly - 15;
       labelHtml = `
-        <text x="${lx}" y="${ly - 12}" text-anchor="middle" font-family="'Comic Neue', 'Patrick Hand', sans-serif" font-size="${fz}" font-weight="700" fill="${color}" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">
+        <text x="${lx}" y="${topY}" text-anchor="middle" font-family="'Comic Neue', sans-serif" font-size="${fz}" font-weight="700" fill="${color}" stroke="#FFFFFF" stroke-width="5.5" paint-order="stroke">
           <tspan x="${lx}" dy="0">${esc(l1)}</tspan>
           <tspan x="${lx}" dy="14">${esc(l2)}</tspan>
         </text>
       `;
     } else {
       labelHtml = `
-        <text x="${lx}" y="${ly}" text-anchor="middle" font-family="'Comic Neue', 'Patrick Hand', sans-serif" font-size="${fz}" font-weight="700" fill="${color}" stroke="#FFFFFF" stroke-width="4.5" paint-order="stroke">${esc(raw)}</text>
+        <text x="${lx}" y="${ly}" text-anchor="middle" font-family="'Comic Neue', sans-serif" font-size="${fz}" font-weight="700" fill="${color}" stroke="#FFFFFF" stroke-width="5.5" paint-order="stroke">${esc(raw)}</text>
       `;
     }
   }
@@ -178,7 +179,7 @@ export function buildWhiteboardHtml(spec) {
       if (b.shape === "diamond") {
         return sketchyDiamond(b.x + b.w / 2, b.y + b.h / 2, b.w, b.h, pal.stroke, pal.fill, seedBase + i * 37);
       }
-      return sketchyRoundedRect(b.x, b.y, b.w, b.h, b.r ?? 24, pal.stroke, pal.fill, seedBase + i * 37);
+      return sketchyRoundedRect(b.x, b.y, b.w, b.h, b.r ?? 18, pal.stroke, pal.fill, seedBase + i * 37);
     })
     .join("\n");
 
@@ -317,7 +318,7 @@ export function buildWhiteboardHtml(spec) {
     height: ${H}px;
     overflow: hidden;
     background: #FFFFFF;
-    font-family: 'Patrick Hand', 'Comic Neue', sans-serif;
+    font-family: 'Comic Neue', sans-serif;
     color: #111111;
     -webkit-font-smoothing: antialiased;
   }
@@ -398,7 +399,8 @@ export function buildWhiteboardHtml(spec) {
     line-height: 1.15;
   }
   .wb-body {
-    font-family: 'Patrick Hand', 'Comic Neue', sans-serif;
+    font-family: 'Comic Neue', sans-serif;
+    font-weight: 700;
     color: #141414;
     line-height: 1.28;
     text-align: center;
@@ -408,9 +410,10 @@ export function buildWhiteboardHtml(spec) {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    font-family: 'Comic Neue', sans-serif;
     color: #141414;
-    line-height: 1.26;
-    font-weight: 400;
+    line-height: 1.28;
+    font-weight: 700;
   }
   .wb-list li {
     padding-left: 17px;
@@ -454,8 +457,9 @@ export function buildWhiteboardHtml(spec) {
   .wb-table {
     width: 100%;
     border-collapse: collapse;
-    font-family: 'Patrick Hand', 'Comic Neue', sans-serif;
-    font-size: 15px;
+    font-family: 'Comic Neue', sans-serif;
+    font-weight: 700;
+    font-size: 14.5px;
     background: rgba(255,255,255,0.94);
     border-radius: 10px;
     overflow: hidden;
@@ -477,14 +481,16 @@ export function buildWhiteboardHtml(spec) {
     left: 34px;
     bottom: 20px;
     background: #FFFFFF;
-    border: 3px solid #1A1A1A;
-    border-radius: 20px;
+    border: 2.5px solid #1A1A1A;
+    border-radius: 16px;
     padding: 9px 18px;
     z-index: 6;
     display: flex;
     flex-direction: column;
     gap: 4px;
-    font-size: 17px;
+    font-family: 'Comic Neue', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
   }
   .wb-legend-title {
     font-family: 'Comic Neue', 'Patrick Hand', sans-serif;
@@ -513,11 +519,11 @@ export function buildWhiteboardHtml(spec) {
     ${htmlBoxes}
     <svg class="wb-svg-arrows" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <marker id="arrow-open" viewBox="0 0 14 14" refX="11" refY="7" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
-          <path d="M 2 2 L 11 7 L 2 12" fill="none" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <marker id="arrow-open" viewBox="0 0 14 14" refX="11" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+          <path d="M 2 2 L 11 7 L 2 12" fill="none" stroke="#1A1A1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
         </marker>
-        <marker id="arrow-open-blue" viewBox="0 0 14 14" refX="11" refY="7" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
-          <path d="M 2 2 L 11 7 L 2 12" fill="none" stroke="#2B5B84" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <marker id="arrow-open-blue" viewBox="0 0 14 14" refX="11" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+          <path d="M 2 2 L 11 7 L 2 12" fill="none" stroke="#2B5B84" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
         </marker>
       </defs>
       ${svgArrows}
