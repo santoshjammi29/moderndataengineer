@@ -4,9 +4,9 @@
 
 The 32 topic guides introduce one representative mechanism each. The 19 banking stages are proposed design exercises. They link to existing technical whiteboards through their canonical diagram IDs. Each stage has an acceptance exercise. Implementation and production deployment of the banking system are separate from publication of these teaching materials.
 
-## Reproduce the exports
+## Visual assets
 
-From the portal root, install the locked dependencies and run `npm run atlas:render`. Full-resolution PNGs, editable SVGs, and 1440-pixel WebP previews are generated directly into [`assets/visual-atlas/`](../../assets/visual-atlas) in this GitHub repository (never published to `public/` or R2). The website at `/explore/visual-atlas` links directly to these repository-hosted files on GitHub. The two overview posters summarize the six topic groups and V00–V18 progression.
+The interactive guides at `/explore/visual-atlas` link directly to the 52 canonical hand-drawn architecture whiteboards in [`assets/whiteboards/`](../../assets/whiteboards) and the 37 cheatsheet visuals in [`assets/cheatsheets/`](../../assets/cheatsheets) on GitHub. Programmatic SVG/PNG/WebP box exports (`assets/visual-atlas/`) were removed as redundant with the HTML topic pages.
 
 ## Discovery snapshot
 

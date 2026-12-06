@@ -74,9 +74,9 @@ function main() {
     errors.push(`Expected 11 repo-only PDFs in docs/pdf/, found ${repoPdfs.length}.`);
   }
 
-  // 5. Verify repo-only Visual Atlas assets exist in assets/whiteboards/, assets/cheatsheets/, and assets/visual-atlas/
+  // 5. Verify repo-only visual assets exist in assets/whiteboards/ and assets/cheatsheets/ (and no public/visual-atlas)
   if (fs.existsSync(path.join(ROOT, "public", "visual-atlas"))) {
-    errors.push("Forbidden public/visual-atlas directory exists; Visual Atlas assets must live in assets/visual-atlas/ only.");
+    errors.push("Forbidden public/visual-atlas directory exists.");
   }
   const repoWhiteboards = fs
     .readdirSync(path.join(ROOT, "assets", "whiteboards"))
@@ -89,13 +89,6 @@ function main() {
     .filter((f) => f.endsWith(".webp"));
   if (repoCheatsheets.length < 37) {
     errors.push(`Expected at least 37 repo-only cheatsheet visuals in assets/cheatsheets/, found ${repoCheatsheets.length}.`);
-  }
-  const visualAtlasDir = path.join(ROOT, "assets", "visual-atlas");
-  const repoVisualAtlas = fs.existsSync(visualAtlasDir)
-    ? fs.readdirSync(visualAtlasDir).filter((f) => f.endsWith(".webp"))
-    : [];
-  if (repoVisualAtlas.length < 100) {
-    errors.push(`Expected rendered Visual Atlas .webp files in assets/visual-atlas/, found ${repoVisualAtlas.length}.`);
   }
 
   if (errors.length > 0) {

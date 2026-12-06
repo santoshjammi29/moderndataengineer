@@ -18,22 +18,15 @@ describe("Whiteboard Blueprints Integrity & Asset Verification", () => {
       expect(diagram.image).toBeTruthy();
       expect(diagram.image.startsWith("/diagrams/")).toBe(true);
 
-      const lightAsset = resolveGitHubVisualAsset(diagram.image, "light");
-      const darkAsset = resolveGitHubVisualAsset(diagram.image, "dark");
+      const asset = resolveGitHubVisualAsset(diagram.image);
 
-      expect(lightAsset.blobUrl).toMatch(
+      expect(asset.blobUrl).toMatch(
         /^https:\/\/github\.com\/santoshjammi29\/moderndataengineer\/blob\/main\/assets\/whiteboards\/.+\.webp$/
       );
-      expect(darkAsset.blobUrl).toMatch(
-        /^https:\/\/github\.com\/santoshjammi29\/moderndataengineer\/blob\/main\/assets\/whiteboards\/dark\/.+\.webp$/
-      );
 
-      const lightPath = path.join(process.cwd(), lightAsset.repoPath);
-      const darkPath = path.join(process.cwd(), darkAsset.repoPath);
-      expect(fs.existsSync(lightPath), `Light asset missing in git repo: ${lightAsset.repoPath}`).toBe(true);
-      expect(fs.existsSync(darkPath), `Dark asset missing in git repo: ${darkAsset.repoPath}`).toBe(true);
-      expect(fs.statSync(lightPath).size, `Light asset empty: ${lightAsset.repoPath}`).toBeGreaterThan(20000);
-      expect(fs.statSync(darkPath).size, `Dark asset empty: ${darkAsset.repoPath}`).toBeGreaterThan(20000);
+      const assetPath = path.join(process.cwd(), asset.repoPath);
+      expect(fs.existsSync(assetPath), `Asset missing in git repo: ${asset.repoPath}`).toBe(true);
+      expect(fs.statSync(assetPath).size, `Asset empty: ${asset.repoPath}`).toBeGreaterThan(20000);
     });
   });
 

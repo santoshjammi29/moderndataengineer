@@ -6,7 +6,6 @@
     "workers/*"
   ],
   "scripts": {
-    "atlas:render": "node scripts/atlas/render.mjs",
     "dev": "next dev",
     "content:validate": "tsx scripts/validate-content.ts",
     "content:shard": "tsx scripts/shard-and-index.ts",

@@ -121,16 +121,13 @@ describe("WebP & Diagram Theme Synchronization", () => {
 
     expect(container.querySelector(".whiteboard-container-light")).not.toBeNull();
     expect(container.querySelector(".whiteboard-container-themed")).not.toBeNull();
-    const lightLink = container.querySelector('a[href*="github.com/santoshjammi29/moderndataengineer/blob/main/assets/whiteboards/"]');
-    expect(lightLink).not.toBeNull();
-    expect(lightLink?.getAttribute("href")).not.toContain("/dark/");
+    const githubLink = container.querySelector('a[href*="github.com/santoshjammi29/moderndataengineer/blob/main/assets/whiteboards/"]');
+    expect(githubLink).not.toBeNull();
 
     act(() => {
       setDiagramTheme("dark");
     });
     expect(container.querySelector(".whiteboard-container-dark")).not.toBeNull();
-    const darkLink = container.querySelector('a[href*="github.com/santoshjammi29/moderndataengineer/blob/main/assets/whiteboards/dark/"]');
-    expect(darkLink).not.toBeNull();
   });
 
   it("resolves -dark.webp and -light.webp variants cleanly without double suffixes", () => {
@@ -150,34 +147,27 @@ describe("WebP & Diagram Theme Synchronization", () => {
     );
   });
 
-  it("eliminates CSS invert/hue-rotate filter hacks, keeps Visual Atlas webps repo-only, and preserves light/dark variants in assets/", () => {
+  it("eliminates CSS invert/hue-rotate filter hacks, keeps visual webps repo-only, and verifies canonical assets/", () => {
     const globalsCss = fs.readFileSync(path.join(process.cwd(), "src/app/globals.css"), "utf-8");
     expect(globalsCss).not.toContain("invert(");
     expect(globalsCss).not.toContain("hue-rotate(");
 
-    // Visual Atlas .webp assets must NOT be published under public/
+    // Visual .webp assets must NOT be published under public/
     expect(fs.existsSync(path.join(process.cwd(), "public/diagrams"))).toBe(false);
     expect(fs.existsSync(path.join(process.cwd(), "public/cheatsheets/images"))).toBe(false);
+    expect(fs.existsSync(path.join(process.cwd(), "public/visual-atlas"))).toBe(false);
 
-    // All 52 canonical whiteboards exist in assets/whiteboards/ and assets/whiteboards/dark/
+    // All 52 canonical whiteboards exist in assets/whiteboards/
     const whiteboardsAssetsDir = path.join(process.cwd(), "assets/whiteboards");
-    const whiteboardsDarkDir = path.join(whiteboardsAssetsDir, "dark");
     const canonicalWhiteboards = fs.readdirSync(whiteboardsAssetsDir).filter((f) => f.endsWith(".webp"));
     expect(canonicalWhiteboards.length).toBe(52);
-    for (const fname of canonicalWhiteboards) {
-      expect(fs.existsSync(path.join(whiteboardsDarkDir, fname)), `Missing dark whiteboard ${fname}`).toBe(true);
-    }
 
-    // All 37 canonical cheatsheets exist in assets/cheatsheets/ and assets/cheatsheets/dark/
+    // All 37 canonical cheatsheets exist in assets/cheatsheets/
     const cheatsheetsAssetsDir = path.join(process.cwd(), "assets/cheatsheets");
-    const cheatsheetsDarkDir = path.join(cheatsheetsAssetsDir, "dark");
     const allCsEntries = fs.readdirSync(cheatsheetsAssetsDir);
     expect(allCsEntries.some((f) => /\.(png|jpg|jpeg)$/i.test(f))).toBe(false);
     const canonicalCs = allCsEntries.filter((f) => f.endsWith(".webp"));
     expect(canonicalCs.length).toBe(37);
-    for (const fname of canonicalCs) {
-      expect(fs.existsSync(path.join(cheatsheetsDarkDir, fname)), `Missing dark cheatsheet ${fname}`).toBe(true);
-    }
 
     const htmlDir = path.join(process.cwd(), "public/cheatsheets/html");
     const htmlFiles = fs.readdirSync(htmlDir).filter((f) => f.endsWith(".html"));

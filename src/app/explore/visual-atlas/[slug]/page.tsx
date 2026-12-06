@@ -1,11 +1,10 @@
 import mechanisms from "@/data/atlas-mechanisms.json";
-import { AtlasViewer } from "../atlas-viewer";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import topics from "@/data/atlas-topics.json";
 import versions from "@/data/atlas-versions.json";
 import { architectureDiagrams } from "@/data/diagrams";
-import { getVisualAtlasGitHubUrl } from "@/lib/github-visual-assets";
+import { resolveGitHubVisualAsset } from "@/lib/github-visual-assets";
 
 const root = "/explore/visual-atlas";
 export const dynamicParams = false;
@@ -26,7 +25,7 @@ export default async function AtlasDetail({params}: Props) {
   const topic = topics.find(t=>t.slug===(version?.slug ?? slug));
   if (!topic) notFound();
   const board=architectureDiagrams.find(d=>d.id===topic.board);
-  const stem=version?.id ?? topic.file;
+  const boardGitHub = board ? resolveGitHubVisualAsset(board.image) : null;
   const title=version?.title ?? topic.title;
   const previous=versions[versionIndex-1];
   const next=versions[versionIndex+1];
@@ -37,12 +36,33 @@ export default async function AtlasDetail({params}: Props) {
     <header><p>{version ? version.id+" · Proposed banking platform" : topic.group}</p>
       <h1 className="mt-2 text-4xl font-bold">{title}</h1></header>
     <p>{version ? version.verify : topic.goal}</p>
-    <AtlasViewer file={stem} title={title}/> 
-    <nav aria-label="GitHub diagram assets" className="flex flex-wrap gap-5 underline">
-      <a target="_blank" rel="noopener noreferrer" href={getVisualAtlasGitHubUrl(stem, ".png")}>8K PNG on GitHub ↗</a>
-      <a target="_blank" rel="noopener noreferrer" href={getVisualAtlasGitHubUrl(stem, "-4k.png")}>4K PNG on GitHub ↗</a>
-      <a target="_blank" rel="noopener noreferrer" href={getVisualAtlasGitHubUrl(stem, ".svg")}>Editable SVG on GitHub ↗</a>
-    </nav>
+    {board && boardGitHub && (
+      <section className="rounded-xl border border-[var(--border)] bg-[var(--surface-1)] p-5 space-y-3">
+        <p className="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]">
+          Canonical Architecture Whiteboard on GitHub
+        </p>
+        <p className="font-semibold text-[var(--foreground)]">{board.title}</p>
+        <p className="text-sm text-[var(--muted-foreground)]">{board.subtitle}</p>
+        <div className="flex flex-wrap gap-3 pt-1">
+          <a
+            href={boardGitHub.blobUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs sm:text-sm font-semibold transition-colors"
+          >
+            View Whiteboard .webp on GitHub ↗
+          </a>
+          <a
+            href={boardGitHub.directoryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--foreground)] border border-[var(--border)] text-xs sm:text-sm font-semibold transition-colors"
+          >
+            Browse All 52 Whiteboards ↗
+          </a>
+        </div>
+      </section>
+    )}
     {!version && <section><h2 className="text-2xl font-semibold">Learning sequence</h2>
       <ol className="mt-3 list-inside list-decimal space-y-1">{topic.curriculum.map(s=><li key={s}>{s}</li>)}</ol></section>}
     <section><h2 className="text-2xl font-semibold">{version ? "Work through the stage" : "Trace the flow"}</h2>
@@ -50,11 +70,6 @@ export default async function AtlasDetail({params}: Props) {
     {version && <section className="space-y-4">
       <h2 className="text-2xl font-semibold">Architecture at {version.id}</h2>
       <p>{version.source} → {version.target}. {version.edge}. {version.risk}</p>
-      <div className="flex flex-wrap gap-4 underline">
-        <a target="_blank" rel="noopener noreferrer" href={getVisualAtlasGitHubUrl(stem, "-architecture.webp")}>View cumulative architecture (WebP on GitHub) ↗</a>
-        <a target="_blank" rel="noopener noreferrer" href={getVisualAtlasGitHubUrl(stem, "-architecture.svg")}>Editable SVG on GitHub ↗</a>
-        <a target="_blank" rel="noopener noreferrer" href={getVisualAtlasGitHubUrl(stem, "-architecture.png")}>8K PNG on GitHub ↗</a>
-      </div>
       <details><summary className="cursor-pointer">Read the component relationships through {version.id}</summary>
         <ol className="mt-3 space-y-2">{versions.slice(0,versionIndex+1).map(v=><li key={v.id}>
           <strong>{v.id} · {v.source} → {v.target}.</strong> {v.edge}.
@@ -69,11 +84,9 @@ export default async function AtlasDetail({params}: Props) {
     {!version && mechanisms.filter(m=>m.topic===slug).map(m=><section key={m.file} className="space-y-3">
       <h2 className="text-2xl font-semibold">{m.title}</h2>
       <p>{m.subtitle}</p>
-      <AtlasViewer file={m.file} title={m.title}/>
       <ol className="list-inside list-decimal">{m.flow.map(s=><li key={s}>{s}</li>)}</ol>
       {m.panels.map(([heading,body])=><p key={heading}><strong>{heading}.</strong> {body}</p>)}
-      <p className="flex flex-wrap gap-4 underline"><a href={m.reference} target="_blank" rel="noopener noreferrer">Official documentation</a>
-        <a target="_blank" rel="noopener noreferrer" href={getVisualAtlasGitHubUrl(m.file, "-4k.png")}>View 4K whiteboard on GitHub ↗</a></p>
+      <p className="flex flex-wrap gap-4 underline"><a href={m.reference} target="_blank" rel="noopener noreferrer">Official documentation ↗</a></p>
     </section>)}
     <nav className="flex flex-wrap gap-5 underline" aria-label="Related learning">
       {board && <Link href={"/whiteboards?diagram="+board.id}>{board.title} whiteboard</Link>}

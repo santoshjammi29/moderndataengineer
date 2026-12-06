@@ -1,8 +1,8 @@
 /**
- * Canonical GitHub repository URL resolver for Visual Atlas Assets
- * (Whiteboard Architecture Blueprints and Visual Cheatsheet Posters/Pages).
+ * Canonical GitHub repository URL resolver for repository-hosted visual assets
+ * (52 hand-drawn Whiteboard Architecture Blueprints and 37 Visual Cheatsheet Posters/Pages).
  *
- * All .webp Visual Atlas assets are hosted exclusively in GitHub repositories
+ * All .webp visual assets are hosted exclusively in GitHub repositories
  * (never published to public/, Cloudflare Static Assets, or R2).
  */
 
@@ -12,13 +12,9 @@ export const GITHUB_VISUAL_REPOS = {
   hub: {
     label: "moderndataengineer",
     repoUrl: "https://github.com/santoshjammi29/moderndataengineer",
-    visualAtlasDirUrl: "https://github.com/santoshjammi29/moderndataengineer/tree/main/assets/visual-atlas",
-    visualAtlasBlobBaseUrl: "https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/visual-atlas",
     whiteboardsDirUrl: "https://github.com/santoshjammi29/moderndataengineer/tree/main/assets/whiteboards",
-    whiteboardsDarkDirUrl: "https://github.com/santoshjammi29/moderndataengineer/tree/main/assets/whiteboards/dark",
     whiteboardsCatalogUrl: "https://github.com/santoshjammi29/moderndataengineer/blob/main/docs/whiteboard_diagrams/README.md",
     cheatsheetsDirUrl: "https://github.com/santoshjammi29/moderndataengineer/tree/main/assets/cheatsheets",
-    cheatsheetsDarkDirUrl: "https://github.com/santoshjammi29/moderndataengineer/tree/main/assets/cheatsheets/dark",
     cheatsheetsCatalogUrl: "https://github.com/santoshjammi29/moderndataengineer/blob/main/docs/cheatsheets/README.md",
   },
   databricks: {
@@ -47,13 +43,7 @@ export const GITHUB_VISUAL_REPOS = {
 
 export const VISUAL_ATLAS_REPO_LINKS = [
   {
-    name: "Visual Atlas Exports (32 Topics + Banking V00–V18)",
-    repo: "santoshjammi29/moderndataengineer",
-    path: "assets/visual-atlas",
-    url: GITHUB_VISUAL_REPOS.hub.visualAtlasDirUrl,
-  },
-  {
-    name: "Hub Visual Atlas (52 Whiteboards)",
+    name: "Whiteboard Blueprints (52 WebP)",
     repo: "santoshjammi29/moderndataengineer",
     path: "assets/whiteboards",
     url: GITHUB_VISUAL_REPOS.hub.whiteboardsDirUrl,
@@ -96,23 +86,11 @@ export const VISUAL_ATLAS_REPO_LINKS = [
   },
 ] as const;
 
-/**
- * Resolves a Visual Atlas asset stem (e.g. `01-python-master` or `V00` or
- * `/visual-atlas/ecosystem`) and extension into its GitHub blob URL under
- * `assets/visual-atlas/`.
- */
-export function getVisualAtlasGitHubUrl(fileOrStem: string, ext = ""): string {
-  const stem = fileOrStem.replace(/^\/?visual-atlas\//, "").replace(/^\/+/, "");
-  return `${GITHUB_VISUAL_REPOS.hub.visualAtlasBlobBaseUrl}/${stem}${ext}`;
-}
-
 export interface ResolvedGitHubVisualAsset {
   kind: "whiteboard" | "cheatsheet";
   filename: string;
   repoPath: string;
   blobUrl: string;
-  lightBlobUrl: string;
-  darkBlobUrl: string;
   directoryUrl: string;
   catalogUrl: string;
   repoLabel: string;
@@ -126,13 +104,14 @@ const DIAGRAM_ALIASES: Record<string, string> = {
 };
 
 /**
- * Resolves any legacy `/diagrams/*.webp` or `/cheatsheets/images/*.webp` path
- * into canonical GitHub repository links (light & dark variants + folder + catalog).
+ * Resolves any `/diagrams/*.webp` or `/cheatsheets/images/*.webp` path into its
+ * canonical GitHub repository URL under `assets/whiteboards/` or `assets/cheatsheets/`.
  */
 export function resolveGitHubVisualAsset(
   src: string,
-  theme: DiagramTheme = "dark"
+  _theme: DiagramTheme = "light"
 ): ResolvedGitHubVisualAsset {
+  void _theme;
   const cleanPath = (src || "").split("?")[0];
   const rawName = cleanPath.split("/").pop() || "fabric_onelake_architecture.webp";
   const normalizedName = rawName.replace(/-(?:dark|light)\.webp$/i, ".webp");
@@ -142,20 +121,14 @@ export function resolveGitHubVisualAsset(
     : DIAGRAM_ALIASES[normalizedName] || normalizedName;
 
   const baseDir = isCheatsheet ? "assets/cheatsheets" : "assets/whiteboards";
-  const lightPath = `${baseDir}/${filename}`;
-  const darkPath = `${baseDir}/dark/${filename}`;
-  const blobBase = `${GITHUB_VISUAL_REPOS.hub.repoUrl}/blob/main`;
-
-  const lightBlobUrl = `${blobBase}/${lightPath}`;
-  const darkBlobUrl = `${blobBase}/${darkPath}`;
+  const repoPath = `${baseDir}/${filename}`;
+  const blobUrl = `${GITHUB_VISUAL_REPOS.hub.repoUrl}/blob/main/${repoPath}`;
 
   return {
     kind: isCheatsheet ? "cheatsheet" : "whiteboard",
     filename,
-    repoPath: theme === "dark" ? darkPath : lightPath,
-    blobUrl: theme === "dark" ? darkBlobUrl : lightBlobUrl,
-    lightBlobUrl,
-    darkBlobUrl,
+    repoPath,
+    blobUrl,
     directoryUrl: isCheatsheet
       ? GITHUB_VISUAL_REPOS.hub.cheatsheetsDirUrl
       : GITHUB_VISUAL_REPOS.hub.whiteboardsDirUrl,

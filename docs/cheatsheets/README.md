@@ -1,50 +1,49 @@
-# Visual Cheatsheets & Reference Posters Atlas
+# Visual Cheatsheets & Reference Posters
 
-> **Repository-Hosted Visual Atlas**: All 37 high-resolution cheatsheet posters and reference pages (plus dark-canvas variants in `assets/cheatsheets/dark/`) are hosted exclusively in GitHub rather than published as static web assets on `moderndataengineer.uk`.
+> **Repository-Hosted Visuals**: All 37 high-resolution cheatsheet posters and reference pages are hosted exclusively in GitHub rather than published as static web assets on `moderndataengineer.uk`.
 
-- **Light Canvas (GitHub-friendly)**: [`assets/cheatsheets/`](../../assets/cheatsheets) (37 `.webp` files)
-- **Dark Blueprint Variants**: [`assets/cheatsheets/dark/`](../../assets/cheatsheets/dark) (37 `.webp` files)
+- **Canonical Cheatsheets**: [`assets/cheatsheets/`](../../assets/cheatsheets) (37 `.webp` files)
 - **Databricks Subset**: [`santoshjammi29/databricks-handbook/assets/cheatsheets`](https://github.com/santoshjammi29/databricks-handbook/tree/main/assets/cheatsheets)
 - **PySpark & Spark Subset**: [`santoshjammi29/pyspark-handbook/assets/cheatsheets`](https://github.com/santoshjammi29/pyspark-handbook/tree/main/assets/cheatsheets)
 
 ## Visual Index
 
-| Asset | Light Canvas | Dark Variant |
-| :--- | :--- | :--- |
-| **Data Sdlc Contracts Page 1** | [`data_sdlc_contracts_page_1.webp`](../../assets/cheatsheets/data_sdlc_contracts_page_1.webp) | [`dark/data_sdlc_contracts_page_1.webp`](../../assets/cheatsheets/dark/data_sdlc_contracts_page_1.webp) |
-| **Data Sdlc Contracts Page 2** | [`data_sdlc_contracts_page_2.webp`](../../assets/cheatsheets/data_sdlc_contracts_page_2.webp) | [`dark/data_sdlc_contracts_page_2.webp`](../../assets/cheatsheets/dark/data_sdlc_contracts_page_2.webp) |
-| **Data Sdlc Contracts Poster** | [`data_sdlc_contracts_poster.webp`](../../assets/cheatsheets/data_sdlc_contracts_poster.webp) | [`dark/data_sdlc_contracts_poster.webp`](../../assets/cheatsheets/dark/data_sdlc_contracts_poster.webp) |
-| **Databricks Data Intelligence Platform Technical Manual Page 1** | [`databricks_data_intelligence_platform_technical_manual_page_1.webp`](../../assets/cheatsheets/databricks_data_intelligence_platform_technical_manual_page_1.webp) | [`dark/databricks_data_intelligence_platform_technical_manual_page_1.webp`](../../assets/cheatsheets/dark/databricks_data_intelligence_platform_technical_manual_page_1.webp) |
-| **Databricks Data Intelligence Platform Technical Manual Poster** | [`databricks_data_intelligence_platform_technical_manual_poster.webp`](../../assets/cheatsheets/databricks_data_intelligence_platform_technical_manual_poster.webp) | [`dark/databricks_data_intelligence_platform_technical_manual_poster.webp`](../../assets/cheatsheets/dark/databricks_data_intelligence_platform_technical_manual_poster.webp) |
-| **Databricks Manual Page 1** | [`databricks_manual_page_1.webp`](../../assets/cheatsheets/databricks_manual_page_1.webp) | [`dark/databricks_manual_page_1.webp`](../../assets/cheatsheets/dark/databricks_manual_page_1.webp) |
-| **Databricks Manual Poster** | [`databricks_manual_poster.webp`](../../assets/cheatsheets/databricks_manual_poster.webp) | [`dark/databricks_manual_poster.webp`](../../assets/cheatsheets/dark/databricks_manual_poster.webp) |
-| **Databricks Master Page 1** | [`databricks_master_page_1.webp`](../../assets/cheatsheets/databricks_master_page_1.webp) | [`dark/databricks_master_page_1.webp`](../../assets/cheatsheets/dark/databricks_master_page_1.webp) |
-| **Databricks Master Page 2** | [`databricks_master_page_2.webp`](../../assets/cheatsheets/databricks_master_page_2.webp) | [`dark/databricks_master_page_2.webp`](../../assets/cheatsheets/dark/databricks_master_page_2.webp) |
-| **Databricks Master Page 3** | [`databricks_master_page_3.webp`](../../assets/cheatsheets/databricks_master_page_3.webp) | [`dark/databricks_master_page_3.webp`](../../assets/cheatsheets/dark/databricks_master_page_3.webp) |
-| **Databricks Master Page 4** | [`databricks_master_page_4.webp`](../../assets/cheatsheets/databricks_master_page_4.webp) | [`dark/databricks_master_page_4.webp`](../../assets/cheatsheets/dark/databricks_master_page_4.webp) |
-| **Databricks Master Page 5** | [`databricks_master_page_5.webp`](../../assets/cheatsheets/databricks_master_page_5.webp) | [`dark/databricks_master_page_5.webp`](../../assets/cheatsheets/dark/databricks_master_page_5.webp) |
-| **Databricks Master Page 6** | [`databricks_master_page_6.webp`](../../assets/cheatsheets/databricks_master_page_6.webp) | [`dark/databricks_master_page_6.webp`](../../assets/cheatsheets/dark/databricks_master_page_6.webp) |
-| **Databricks Master Page 7** | [`databricks_master_page_7.webp`](../../assets/cheatsheets/databricks_master_page_7.webp) | [`dark/databricks_master_page_7.webp`](../../assets/cheatsheets/dark/databricks_master_page_7.webp) |
-| **Databricks Master Page 8** | [`databricks_master_page_8.webp`](../../assets/cheatsheets/databricks_master_page_8.webp) | [`dark/databricks_master_page_8.webp`](../../assets/cheatsheets/dark/databricks_master_page_8.webp) |
-| **Databricks Pyspark Page 1** | [`databricks_pyspark_page_1.webp`](../../assets/cheatsheets/databricks_pyspark_page_1.webp) | [`dark/databricks_pyspark_page_1.webp`](../../assets/cheatsheets/dark/databricks_pyspark_page_1.webp) |
-| **Databricks Pyspark Page 2** | [`databricks_pyspark_page_2.webp`](../../assets/cheatsheets/databricks_pyspark_page_2.webp) | [`dark/databricks_pyspark_page_2.webp`](../../assets/cheatsheets/dark/databricks_pyspark_page_2.webp) |
-| **Databricks Pyspark Poster** | [`databricks_pyspark_poster.webp`](../../assets/cheatsheets/databricks_pyspark_poster.webp) | [`dark/databricks_pyspark_poster.webp`](../../assets/cheatsheets/dark/databricks_pyspark_poster.webp) |
-| **Databricks Python Page 1** | [`databricks_python_page_1.webp`](../../assets/cheatsheets/databricks_python_page_1.webp) | [`dark/databricks_python_page_1.webp`](../../assets/cheatsheets/dark/databricks_python_page_1.webp) |
-| **Databricks Python Page 2** | [`databricks_python_page_2.webp`](../../assets/cheatsheets/databricks_python_page_2.webp) | [`dark/databricks_python_page_2.webp`](../../assets/cheatsheets/dark/databricks_python_page_2.webp) |
-| **Databricks Python Poster** | [`databricks_python_poster.webp`](../../assets/cheatsheets/databricks_python_poster.webp) | [`dark/databricks_python_poster.webp`](../../assets/cheatsheets/dark/databricks_python_poster.webp) |
-| **Databricks Spark Core Page 1** | [`databricks_spark_core_page_1.webp`](../../assets/cheatsheets/databricks_spark_core_page_1.webp) | [`dark/databricks_spark_core_page_1.webp`](../../assets/cheatsheets/dark/databricks_spark_core_page_1.webp) |
-| **Databricks Spark Core Page 2** | [`databricks_spark_core_page_2.webp`](../../assets/cheatsheets/databricks_spark_core_page_2.webp) | [`dark/databricks_spark_core_page_2.webp`](../../assets/cheatsheets/dark/databricks_spark_core_page_2.webp) |
-| **Databricks Spark Core Poster** | [`databricks_spark_core_poster.webp`](../../assets/cheatsheets/databricks_spark_core_poster.webp) | [`dark/databricks_spark_core_poster.webp`](../../assets/cheatsheets/dark/databricks_spark_core_poster.webp) |
-| **Databricks Sparksql Page 1** | [`databricks_sparksql_page_1.webp`](../../assets/cheatsheets/databricks_sparksql_page_1.webp) | [`dark/databricks_sparksql_page_1.webp`](../../assets/cheatsheets/dark/databricks_sparksql_page_1.webp) |
-| **Databricks Sparksql Page 2** | [`databricks_sparksql_page_2.webp`](../../assets/cheatsheets/databricks_sparksql_page_2.webp) | [`dark/databricks_sparksql_page_2.webp`](../../assets/cheatsheets/dark/databricks_sparksql_page_2.webp) |
-| **Databricks Sparksql Poster** | [`databricks_sparksql_poster.webp`](../../assets/cheatsheets/databricks_sparksql_poster.webp) | [`dark/databricks_sparksql_poster.webp`](../../assets/cheatsheets/dark/databricks_sparksql_poster.webp) |
-| **Incident Runbooks Page 1** | [`incident_runbooks_page_1.webp`](../../assets/cheatsheets/incident_runbooks_page_1.webp) | [`dark/incident_runbooks_page_1.webp`](../../assets/cheatsheets/dark/incident_runbooks_page_1.webp) |
-| **Lakehouse Table Formats Page 1** | [`lakehouse_table_formats_page_1.webp`](../../assets/cheatsheets/lakehouse_table_formats_page_1.webp) | [`dark/lakehouse_table_formats_page_1.webp`](../../assets/cheatsheets/dark/lakehouse_table_formats_page_1.webp) |
-| **Lakehouse Table Formats Page 2** | [`lakehouse_table_formats_page_2.webp`](../../assets/cheatsheets/lakehouse_table_formats_page_2.webp) | [`dark/lakehouse_table_formats_page_2.webp`](../../assets/cheatsheets/dark/lakehouse_table_formats_page_2.webp) |
-| **Lakehouse Table Formats Poster** | [`lakehouse_table_formats_poster.webp`](../../assets/cheatsheets/lakehouse_table_formats_poster.webp) | [`dark/lakehouse_table_formats_poster.webp`](../../assets/cheatsheets/dark/lakehouse_table_formats_poster.webp) |
-| **Spark Architecture Catalyst Cheatsheet** | [`spark_architecture_catalyst_cheatsheet.webp`](../../assets/cheatsheets/spark_architecture_catalyst_cheatsheet.webp) | [`dark/spark_architecture_catalyst_cheatsheet.webp`](../../assets/cheatsheets/dark/spark_architecture_catalyst_cheatsheet.webp) |
-| **Spark Catalyst Plan Page 1** | [`spark_catalyst_plan_page_1.webp`](../../assets/cheatsheets/spark_catalyst_plan_page_1.webp) | [`dark/spark_catalyst_plan_page_1.webp`](../../assets/cheatsheets/dark/spark_catalyst_plan_page_1.webp) |
-| **Spark Catalyst Plan Page 2** | [`spark_catalyst_plan_page_2.webp`](../../assets/cheatsheets/spark_catalyst_plan_page_2.webp) | [`dark/spark_catalyst_plan_page_2.webp`](../../assets/cheatsheets/dark/spark_catalyst_plan_page_2.webp) |
-| **Spark Catalyst Plan Poster** | [`spark_catalyst_plan_poster.webp`](../../assets/cheatsheets/spark_catalyst_plan_poster.webp) | [`dark/spark_catalyst_plan_poster.webp`](../../assets/cheatsheets/dark/spark_catalyst_plan_poster.webp) |
-| **Spark Join Strategies Decision Matrix** | [`spark_join_strategies_decision_matrix.webp`](../../assets/cheatsheets/spark_join_strategies_decision_matrix.webp) | [`dark/spark_join_strategies_decision_matrix.webp`](../../assets/cheatsheets/dark/spark_join_strategies_decision_matrix.webp) |
-| **Spark Performance Skew Spill Triage** | [`spark_performance_skew_spill_triage.webp`](../../assets/cheatsheets/spark_performance_skew_spill_triage.webp) | [`dark/spark_performance_skew_spill_triage.webp`](../../assets/cheatsheets/dark/spark_performance_skew_spill_triage.webp) |
+| Asset | File |
+| :--- | :--- |
+| **Data Sdlc Contracts Page 1** | [`data_sdlc_contracts_page_1.webp`](../../assets/cheatsheets/data_sdlc_contracts_page_1.webp) |
+| **Data Sdlc Contracts Page 2** | [`data_sdlc_contracts_page_2.webp`](../../assets/cheatsheets/data_sdlc_contracts_page_2.webp) |
+| **Data Sdlc Contracts Poster** | [`data_sdlc_contracts_poster.webp`](../../assets/cheatsheets/data_sdlc_contracts_poster.webp) |
+| **Databricks Data Intelligence Platform Technical Manual Page 1** | [`databricks_data_intelligence_platform_technical_manual_page_1.webp`](../../assets/cheatsheets/databricks_data_intelligence_platform_technical_manual_page_1.webp) |
+| **Databricks Data Intelligence Platform Technical Manual Poster** | [`databricks_data_intelligence_platform_technical_manual_poster.webp`](../../assets/cheatsheets/databricks_data_intelligence_platform_technical_manual_poster.webp) |
+| **Databricks Manual Page 1** | [`databricks_manual_page_1.webp`](../../assets/cheatsheets/databricks_manual_page_1.webp) |
+| **Databricks Manual Poster** | [`databricks_manual_poster.webp`](../../assets/cheatsheets/databricks_manual_poster.webp) |
+| **Databricks Master Page 1** | [`databricks_master_page_1.webp`](../../assets/cheatsheets/databricks_master_page_1.webp) |
+| **Databricks Master Page 2** | [`databricks_master_page_2.webp`](../../assets/cheatsheets/databricks_master_page_2.webp) |
+| **Databricks Master Page 3** | [`databricks_master_page_3.webp`](../../assets/cheatsheets/databricks_master_page_3.webp) |
+| **Databricks Master Page 4** | [`databricks_master_page_4.webp`](../../assets/cheatsheets/databricks_master_page_4.webp) |
+| **Databricks Master Page 5** | [`databricks_master_page_5.webp`](../../assets/cheatsheets/databricks_master_page_5.webp) |
+| **Databricks Master Page 6** | [`databricks_master_page_6.webp`](../../assets/cheatsheets/databricks_master_page_6.webp) |
+| **Databricks Master Page 7** | [`databricks_master_page_7.webp`](../../assets/cheatsheets/databricks_master_page_7.webp) |
+| **Databricks Master Page 8** | [`databricks_master_page_8.webp`](../../assets/cheatsheets/databricks_master_page_8.webp) |
+| **Databricks Pyspark Page 1** | [`databricks_pyspark_page_1.webp`](../../assets/cheatsheets/databricks_pyspark_page_1.webp) |
+| **Databricks Pyspark Page 2** | [`databricks_pyspark_page_2.webp`](../../assets/cheatsheets/databricks_pyspark_page_2.webp) |
+| **Databricks Pyspark Poster** | [`databricks_pyspark_poster.webp`](../../assets/cheatsheets/databricks_pyspark_poster.webp) |
+| **Databricks Python Page 1** | [`databricks_python_page_1.webp`](../../assets/cheatsheets/databricks_python_page_1.webp) |
+| **Databricks Python Page 2** | [`databricks_python_page_2.webp`](../../assets/cheatsheets/databricks_python_page_2.webp) |
+| **Databricks Python Poster** | [`databricks_python_poster.webp`](../../assets/cheatsheets/databricks_python_poster.webp) |
+| **Databricks Spark Core Page 1** | [`databricks_spark_core_page_1.webp`](../../assets/cheatsheets/databricks_spark_core_page_1.webp) |
+| **Databricks Spark Core Page 2** | [`databricks_spark_core_page_2.webp`](../../assets/cheatsheets/databricks_spark_core_page_2.webp) |
+| **Databricks Spark Core Poster** | [`databricks_spark_core_poster.webp`](../../assets/cheatsheets/databricks_spark_core_poster.webp) |
+| **Databricks Sparksql Page 1** | [`databricks_sparksql_page_1.webp`](../../assets/cheatsheets/databricks_sparksql_page_1.webp) |
+| **Databricks Sparksql Page 2** | [`databricks_sparksql_page_2.webp`](../../assets/cheatsheets/databricks_sparksql_page_2.webp) |
+| **Databricks Sparksql Poster** | [`databricks_sparksql_poster.webp`](../../assets/cheatsheets/databricks_sparksql_poster.webp) |
+| **Incident Runbooks Page 1** | [`incident_runbooks_page_1.webp`](../../assets/cheatsheets/incident_runbooks_page_1.webp) |
+| **Lakehouse Table Formats Page 1** | [`lakehouse_table_formats_page_1.webp`](../../assets/cheatsheets/lakehouse_table_formats_page_1.webp) |
+| **Lakehouse Table Formats Page 2** | [`lakehouse_table_formats_page_2.webp`](../../assets/cheatsheets/lakehouse_table_formats_page_2.webp) |
+| **Lakehouse Table Formats Poster** | [`lakehouse_table_formats_poster.webp`](../../assets/cheatsheets/lakehouse_table_formats_poster.webp) |
+| **Spark Architecture Catalyst Cheatsheet** | [`spark_architecture_catalyst_cheatsheet.webp`](../../assets/cheatsheets/spark_architecture_catalyst_cheatsheet.webp) |
+| **Spark Catalyst Plan Page 1** | [`spark_catalyst_plan_page_1.webp`](../../assets/cheatsheets/spark_catalyst_plan_page_1.webp) |
+| **Spark Catalyst Plan Page 2** | [`spark_catalyst_plan_page_2.webp`](../../assets/cheatsheets/spark_catalyst_plan_page_2.webp) |
+| **Spark Catalyst Plan Poster** | [`spark_catalyst_plan_poster.webp`](../../assets/cheatsheets/spark_catalyst_plan_poster.webp) |
+| **Spark Join Strategies Decision Matrix** | [`spark_join_strategies_decision_matrix.webp`](../../assets/cheatsheets/spark_join_strategies_decision_matrix.webp) |
+| **Spark Performance Skew Spill Triage** | [`spark_performance_skew_spill_triage.webp`](../../assets/cheatsheets/spark_performance_skew_spill_triage.webp) |
