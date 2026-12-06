@@ -25,145 +25,145 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="784" fill="#FBFDFD"/>
+    <rect x="0" y="0" width="1376" height="784" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="58.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="37" font-weight="600" letter-spacing="-0.3" fill="#171717">Lakeflow Declarative Pipelines (DLT) Architecture</text>
-    <text x="688.0" y="92.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="25" font-weight="500" letter-spacing="-0.1" fill="#171717">Auto Loader Streaming Tables, Data Quality Expectations, APPLY CHANGES CDC &amp; Materialized Views</text>
+    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="36" font-weight="600" letter-spacing="-0.2" fill="#171717">Lakeflow Declarative Pipelines (DLT) Architecture</text>
+    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">Auto Loader Streaming Tables, Data Quality Expectations, APPLY CHANGES CDC &amp; Materialized Views</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="governance" d="M 49.89 109.03 Q 694.15 108.89 1325.79 108.88 C 1337.74 108.99, 1347.16 118.48, 1346.83 130.16 Q 1347.06 155.09 1347.15 181.90 C 1347.18 193.58, 1337.50 203.17, 1326.03 202.93 Q 711.59 203.03 49.97 202.96 C 38.44 202.83, 28.97 193.72, 28.95 182.05 Q 29.11 155.75 28.91 130.02 C 29.02 118.28, 38.41 109.19, 49.89 108.89 Z" fill="#EBDBF5" stroke="#67418B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path data-shape-id="box-1" data-role="governance" d="M 50.90 109.02 Q 694.15 108.90 1324.82 108.90 C 1337.27 108.99, 1347.13 118.92, 1346.86 131.13 Q 1347.05 155.09 1347.13 180.91 C 1347.15 193.13, 1337.06 203.14, 1325.03 202.94 Q 711.59 203.02 50.97 202.97 C 38.88 202.86, 28.97 193.25, 28.96 181.04 Q 29.09 155.75 28.92 131.01 C 29.02 118.74, 38.86 109.16, 50.91 108.90 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="688.0" y="136.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.2" font-weight="500" fill="#171717">Lakeflow Control Plane — Declarative DAG Resolution, Autoscaling &amp; Event Log</text>
 <circle cx="51.5" cy="163.8" r="2.9" fill="#171717"/>
-<text x="64.0" y="168.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Automatically infers execution dependency graph, manages RocksDB checkpoints, enforces Data Quality Expectations (WARN / DROP / FAIL), and writes</text>
-<text x="64.0" y="189.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">audit telemetry to event_log.</text>
+<text x="64.0" y="168.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Automatically infers execution dependency graph, manages RocksDB checkpoints, enforces Data Quality Expectations (WARN / DROP / FAIL), and writes</text>
+<text x="64.0" y="189.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">audit telemetry to event_log.</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="alternative" d="M 49.95 260.89 Q 156.47 260.60 290.03 260.97 C 301.48 261.17, 310.91 270.43, 311.02 281.82 Q 311.59 435.23 310.74 607.18 C 310.91 618.56, 301.60 628.19, 290.20 627.74 Q 176.17 628.24 49.92 628.24 C 38.54 628.18, 28.97 618.61, 28.97 606.84 Q 29.51 437.47 28.76 282.20 C 28.99 270.41, 38.30 260.85, 49.84 261.06 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="170.0" y="294.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">1. Cloud Landing Zone</text>
-<text x="170.0" y="322.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">ADLS Gen2 / S3 / Kafka</text>
-<circle cx="48.5" cy="347.8" r="2.9" fill="#171717"/>
-<text x="61.0" y="353.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Raw JSON / Parquet / CDC</text>
-<text x="61.0" y="375.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">events</text>
-<circle cx="48.5" cy="397.7" r="2.9" fill="#171717"/>
-<text x="61.0" y="403.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Auto Loader (cloudFiles)</text>
-<text x="61.0" y="425.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">incremental file discovery</text>
-<circle cx="48.5" cy="447.6" r="2.9" fill="#171717"/>
-<text x="61.0" y="453.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Schema inference +</text>
-<text x="61.0" y="475.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">_rescued_data column</text>
-<rect x="44.0" y="495.3" width="252.0" height="31.8" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#C08331" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="53.0" y="510.9" text-anchor="start" font-family="'JetBrains Mono'" font-size="15.5" font-weight="400" fill="#171717">spark.readStream,  .format(&apos;cloudFiles&apos;),  .option(&apos;cloudFiles.format&apos;, &apos;json&apos;),  .load(&apos;/Volumes/raw/orders&apos;)</text>
+<path data-shape-id="box-2" data-role="alternative" d="M 50.96 260.90 Q 156.47 260.66 289.03 260.98 C 301.05 261.14, 310.92 270.87, 311.02 282.84 Q 311.50 435.23 310.78 606.15 C 310.93 618.11, 301.16 628.16, 289.17 627.78 Q 176.17 628.21 50.94 628.20 C 38.97 628.15, 28.98 618.16, 28.97 605.86 Q 29.43 437.47 28.80 283.17 C 28.99 270.86, 38.76 260.87, 50.87 261.05 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="170.0" y="294.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">1. Cloud Landing Zone</text>
+<text x="170.0" y="320.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">ADLS Gen2 / S3 / Kafka</text>
+<circle cx="48.5" cy="344.3" r="2.9" fill="#171717"/>
+<text x="61.0" y="349.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Raw JSON / Parquet / CDC</text>
+<text x="61.0" y="370.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">events</text>
+<circle cx="48.5" cy="393.0" r="2.9" fill="#171717"/>
+<text x="61.0" y="398.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Auto Loader (cloudFiles)</text>
+<text x="61.0" y="419.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">incremental file discovery</text>
+<circle cx="48.5" cy="441.7" r="2.9" fill="#171717"/>
+<text x="61.0" y="447.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Schema inference +</text>
+<text x="61.0" y="468.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">_rescued_data column</text>
+<rect x="44.0" y="488.4" width="252.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="53.0" y="503.7" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">spark.readStream,  .format(&apos;cloudFiles&apos;),  .option(&apos;cloudFiles.format&apos;, &apos;json&apos;),  .load(&apos;/Volumes/raw/orders&apos;)</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="alternative" d="M 394.20 261.25 Q 509.71 260.39 638.79 260.92 C 650.73 261.06, 660.06 270.36, 659.87 281.94 Q 659.98 443.47 659.76 606.93 C 660.09 618.62, 650.71 627.98, 638.97 628.23 Q 522.97 628.36 393.90 628.19 C 382.44 627.94, 373.15 618.72, 372.85 606.82 Q 373.02 435.03 372.78 282.01 C 372.88 270.48, 382.34 261.05, 393.86 261.01 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="516.5" y="294.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">2. Bronze: STREAMING</text>
-<text x="516.5" y="320.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">TABLE</text>
-<text x="516.5" y="348.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">Append-Only Raw Ingestion</text>
-<circle cx="392.5" cy="373.3" r="2.9" fill="#171717"/>
-<text x="405.0" y="378.7" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Processes each source</text>
-<text x="405.0" y="400.7" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">file/offset exactly once</text>
-<circle cx="392.5" cy="423.2" r="2.9" fill="#171717"/>
-<text x="405.0" y="428.6" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Preserves immutable raw</text>
-<text x="405.0" y="450.6" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">payload &amp; ingestion</text>
-<text x="405.0" y="472.5" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">timestamp</text>
-<circle cx="392.5" cy="495.1" r="2.9" fill="#171717"/>
-<text x="405.0" y="500.5" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Invalid rows routed to</text>
-<text x="405.0" y="522.5" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">quarantine expectations</text>
-<rect x="388.0" y="542.8" width="257.0" height="31.8" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#C08331" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="397.0" y="558.4" text-anchor="start" font-family="'JetBrains Mono'" font-size="15.5" font-weight="400" fill="#171717">CREATE OR REFRESH STREAMING TABLE,  bronze_orders AS,SELECT *, current_timestamp() AS ts,FROM STREAM read_files(&apos;/Volumes/raw&apos;)</text>
+<path data-shape-id="box-3" data-role="alternative" d="M 395.17 261.21 Q 509.71 260.48 637.83 260.94 C 650.27 261.05, 660.05 270.81, 659.89 282.95 Q 659.98 443.47 659.80 605.94 C 660.08 618.17, 650.25 627.98, 637.98 628.20 Q 522.97 628.31 394.91 628.16 C 382.88 627.95, 373.13 618.25, 372.87 605.85 Q 373.02 435.03 372.81 283.01 C 372.90 270.92, 382.80 261.04, 394.88 261.01 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="516.5" y="294.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">2. Bronze: STREAMING</text>
+<text x="516.5" y="318.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">TABLE</text>
+<text x="516.5" y="344.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Append-Only Raw Ingestion</text>
+<circle cx="392.5" cy="368.7" r="2.9" fill="#171717"/>
+<text x="405.0" y="373.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Processes each source</text>
+<text x="405.0" y="395.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">file/offset exactly once</text>
+<circle cx="392.5" cy="417.4" r="2.9" fill="#171717"/>
+<text x="405.0" y="422.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Preserves immutable raw</text>
+<text x="405.0" y="444.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">payload &amp; ingestion</text>
+<text x="405.0" y="465.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">timestamp</text>
+<circle cx="392.5" cy="487.4" r="2.9" fill="#171717"/>
+<text x="405.0" y="492.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Invalid rows routed to</text>
+<text x="405.0" y="514.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">quarantine expectations</text>
+<rect x="388.0" y="534.1" width="257.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="397.0" y="549.4" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">CREATE OR REFRESH STREAMING TABLE,  bronze_orders AS,SELECT *, current_timestamp() AS ts,FROM STREAM read_files(&apos;/Volumes/raw&apos;)</text>
 </g>
 <g data-node-id="box-4" data-depth="0">
-<path data-shape-id="box-4" data-role="metadata" d="M 742.86 260.81 Q 865.15 260.48 998.79 261.23 C 1010.53 260.82, 1020.03 270.46, 1019.82 282.17 Q 1019.68 446.35 1020.09 606.97 C 1020.15 618.47, 1010.56 628.01, 999.11 627.79 Q 884.17 627.59 742.82 627.81 C 731.28 628.05, 722.14 618.46, 722.08 606.91 Q 721.68 452.11 721.97 281.84 C 721.83 270.52, 731.55 261.00, 743.09 261.02 Z" fill="#CFE6FB" stroke="#245C83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="871.0" y="294.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21.1" font-weight="500" fill="#171717">3. Silver: STREAMING</text>
-<text x="871.0" y="318.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="21.1" font-weight="500" fill="#171717">TABLE (CDC)</text>
-<text x="871.0" y="345.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.3" font-weight="500" fill="#333333">APPLY CHANGES INTO (SCD 1 /</text>
-<text x="871.0" y="365.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.3" font-weight="500" fill="#333333">2)</text>
-<circle cx="742.5" cy="389.7" r="2.9" fill="#171717"/>
-<text x="755.0" y="394.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">CDC target MUST be a</text>
-<text x="755.0" y="416.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">STREAMING TABLE (not</text>
-<text x="755.0" y="437.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">MV!)</text>
-<circle cx="742.5" cy="459.0" r="2.9" fill="#171717"/>
-<text x="755.0" y="464.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">Expectations: CONSTRAINT</text>
-<text x="755.0" y="485.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">valid_amt EXPECT (amt &gt; 0)</text>
-<text x="755.0" y="506.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">ON VIOLATION DROP ROW</text>
-<circle cx="742.5" cy="528.3" r="2.9" fill="#171717"/>
-<text x="755.0" y="533.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">Handles out-of-order updates</text>
-<text x="755.0" y="554.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">via SEQUENCE BY</text>
-<rect x="738.0" y="574.5" width="266.0" height="31.1" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#245C83" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="747.0" y="589.7" text-anchor="start" font-family="'JetBrains Mono'" font-size="14.9" font-weight="400" fill="#171717">CREATE OR REFRESH STREAMING TABLE silver_clean;,APPLY CHANGES INTO LIVE.silver_clean,FROM STREAM(LIVE.bronze_orders),KEYS (order_id) SEQUENCE BY updated_at,STORED AS SCD TYPE 2;</text>
+<path data-shape-id="box-4" data-role="metadata" d="M 743.88 260.84 Q 865.15 260.56 997.82 261.19 C 1010.10 260.85, 1020.02 270.90, 1019.85 283.15 Q 1019.73 446.35 1020.08 605.98 C 1020.12 618.04, 1010.12 628.01, 998.10 627.82 Q 884.17 627.65 743.84 627.84 C 731.75 628.04, 722.12 618.03, 722.07 605.92 Q 721.73 452.11 721.97 282.87 C 721.86 270.95, 731.97 261.00, 744.07 261.01 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="871.0" y="294.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">3. Silver: STREAMING</text>
+<text x="871.0" y="318.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">TABLE (CDC)</text>
+<text x="871.0" y="344.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">APPLY CHANGES INTO (SCD 1</text>
+<text x="871.0" y="364.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">/ 2)</text>
+<circle cx="742.5" cy="388.8" r="2.9" fill="#171717"/>
+<text x="755.0" y="394.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">CDC target MUST be a</text>
+<text x="755.0" y="415.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">STREAMING TABLE (not</text>
+<text x="755.0" y="436.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">MV!)</text>
+<circle cx="742.5" cy="458.8" r="2.9" fill="#171717"/>
+<text x="755.0" y="464.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Expectations: CONSTRAINT</text>
+<text x="755.0" y="485.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">valid_amt EXPECT (amt &gt; 0)</text>
+<text x="755.0" y="506.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">ON VIOLATION DROP ROW</text>
+<circle cx="742.5" cy="528.9" r="2.9" fill="#171717"/>
+<text x="755.0" y="534.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Handles out-of-order updates</text>
+<text x="755.0" y="555.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">via SEQUENCE BY</text>
+<rect x="738.0" y="575.6" width="266.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="747.0" y="590.8" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">CREATE OR REFRESH STREAMING TABLE silver_clean;,APPLY CHANGES INTO LIVE.silver_clean,FROM STREAM(LIVE.bronze_orders),KEYS (order_id) SEQUENCE BY updated_at,STORED AS SCD TYPE 2;</text>
 </g>
 <g data-node-id="box-5" data-depth="0">
-<path data-shape-id="box-5" data-role="primary" d="M 1103.11 261.23 Q 1216.22 261.23 1325.98 261.11 C 1337.71 260.87, 1347.10 270.26, 1347.11 281.96 Q 1347.43 447.94 1346.88 606.95 C 1346.96 618.59, 1337.71 627.85, 1326.11 628.27 Q 1222.73 627.59 1103.17 627.84 C 1091.34 627.84, 1082.15 618.53, 1081.99 606.78 Q 1082.14 453.99 1082.00 281.91 C 1082.03 270.38, 1091.31 260.94, 1102.89 261.29 Z" fill="#DEF5E6" stroke="#2A6445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1214.5" y="294.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">4. Gold:</text>
-<text x="1214.5" y="320.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">MATERIALIZED VIEW</text>
-<text x="1214.5" y="348.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">Incremental Enzyme</text>
-<text x="1214.5" y="368.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">Aggregations</text>
-<circle cx="1100.5" cy="394.0" r="2.9" fill="#171717"/>
-<text x="1113.0" y="399.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Replaces legacy LIVE</text>
-<text x="1113.0" y="421.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">TABLE syntax</text>
-<circle cx="1100.5" cy="444.0" r="2.9" fill="#171717"/>
-<text x="1113.0" y="449.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Enzyme engine computes</text>
-<text x="1113.0" y="471.3" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">incremental delta</text>
-<text x="1113.0" y="493.3" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">refreshes</text>
-<circle cx="1100.5" cy="515.8" r="2.9" fill="#171717"/>
-<text x="1113.0" y="521.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Liquid Clustered for</text>
-<text x="1113.0" y="543.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">sub-second DBSQL &amp; BI</text>
-<text x="1113.0" y="565.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">serving</text>
-<rect x="1096.0" y="585.5" width="237.0" height="26.7" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#2A6445" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="1105.0" y="601.1" text-anchor="start" font-family="'JetBrains Mono'" font-size="15.5" font-weight="400" fill="#171717">CREATE OR REFRESH,  MATERIALIZED VIEW gold_kpi_summary,AS SELECT region, SUM(amt) AS rev,FROM LIVE.silver_clean,GROUP BY region;</text>
+<path data-shape-id="box-5" data-role="primary" d="M 1104.09 261.20 Q 1216.22 261.20 1324.98 261.09 C 1337.25 260.89, 1347.08 270.73, 1347.10 282.97 Q 1347.37 447.94 1346.90 605.95 C 1346.96 618.14, 1337.24 627.88, 1325.09 628.23 Q 1222.73 627.66 1104.14 627.86 C 1091.80 627.86, 1082.13 618.09, 1081.99 605.81 Q 1082.12 453.99 1082.00 282.92 C 1082.02 270.83, 1091.77 260.95, 1103.91 261.25 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1214.5" y="294.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">4. Gold:</text>
+<text x="1214.5" y="318.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">MATERIALIZED VIEW</text>
+<text x="1214.5" y="344.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Incremental Enzyme</text>
+<text x="1214.5" y="364.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Aggregations</text>
+<circle cx="1100.5" cy="388.8" r="2.9" fill="#171717"/>
+<text x="1113.0" y="394.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Replaces legacy LIVE</text>
+<text x="1113.0" y="415.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">TABLE syntax</text>
+<circle cx="1100.5" cy="437.5" r="2.9" fill="#171717"/>
+<text x="1113.0" y="442.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Enzyme engine computes</text>
+<text x="1113.0" y="464.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">incremental delta</text>
+<text x="1113.0" y="485.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">refreshes</text>
+<circle cx="1100.5" cy="507.5" r="2.9" fill="#171717"/>
+<text x="1113.0" y="512.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Liquid Clustered for</text>
+<text x="1113.0" y="534.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">sub-second DBSQL &amp; BI</text>
+<text x="1113.0" y="555.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">serving</text>
+<rect x="1096.0" y="575.6" width="237.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="1105.0" y="590.8" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">CREATE OR REFRESH,  MATERIALIZED VIEW gold_kpi_summary,AS SELECT region, SUM(amt) AS rev,FROM LIVE.silver_clean,GROUP BY region;</text>
 </g>
   </g>
   <g data-layer="connectors">
 <g data-raw-connector-id="arrow-1" data-connector-kind="data">
-<path d="M 313.00 444.00 Q 341.75 443.75 370.50 444.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 360.76 450.79 L 373.00 444.00 L 360.76 437.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="306.7" y="417.5" width="70.5" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="342.0" y="435.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Stream</text>
+<path d="M 313.00 444.00 Q 341.75 443.78 370.50 444.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 360.64 450.57 L 373.00 444.00 L 360.64 437.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="308.2" y="417.8" width="67.6" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="342.0" y="434.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Stream</text>
 </g>
 <g data-raw-connector-id="arrow-2" data-connector-kind="data">
-<path d="M 662.00 444.00 Q 690.75 444.22 719.50 444.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 709.76 450.79 L 722.00 444.00 L 709.76 437.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="667.8" y="417.5" width="46.5" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="691.0" y="435.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">CDC</text>
+<path d="M 662.00 444.00 Q 690.75 444.19 719.50 444.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 709.64 450.57 L 722.00 444.00 L 709.64 437.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="668.6" y="417.8" width="44.8" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="691.0" y="434.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">CDC</text>
 </g>
 <g data-raw-connector-id="arrow-3" data-connector-kind="data">
-<path d="M 1022.00 444.00 Q 1050.75 444.24 1079.50 444.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 1069.76 450.79 L 1082.00 444.00 L 1069.76 437.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1009.0" y="418.7" width="83.9" height="22.7" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="1051.0" y="434.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Aggregate</text>
+<path d="M 1022.00 444.00 Q 1050.75 444.21 1079.50 444.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1069.64 450.57 L 1082.00 444.00 L 1069.64 437.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1009.7" y="418.7" width="82.5" height="22.7" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1051.0" y="434.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Aggregate</text>
 </g>
 <g data-raw-connector-id="arrow-4" data-connector-kind="control">
-<path d="M 517.00 205.00 Q 517.20 231.75 517.00 258.50" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 510.21 248.76 L 517.00 261.00 L 523.79 248.76" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="467.5" y="217.2" width="98.9" height="22.7" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="517.0" y="232.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Checkpoints</text>
+<path d="M 517.00 205.00 Q 517.18 231.75 517.00 258.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 510.43 248.64 L 517.00 261.00 L 523.57 248.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="468.4" y="217.2" width="97.2" height="22.7" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="517.0" y="232.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Checkpoints</text>
 </g>
 <g data-raw-connector-id="arrow-5" data-connector-kind="control">
-<path d="M 871.00 205.00 Q 871.14 231.75 871.00 258.50" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 864.21 248.76 L 871.00 261.00 L 877.79 248.76" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="818.5" y="217.2" width="105.1" height="22.7" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="871.0" y="232.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Expectations</text>
+<path d="M 871.00 205.00 Q 871.13 231.75 871.00 258.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 864.43 248.64 L 871.00 261.00 L 877.57 248.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="819.4" y="217.2" width="103.2" height="22.7" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="871.0" y="232.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Expectations</text>
 </g>
 <g data-raw-connector-id="arrow-6" data-connector-kind="control">
-<path d="M 1214.00 205.00 Q 1214.00 231.75 1214.00 258.50" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 1207.21 248.76 L 1214.00 261.00 L 1220.79 248.76" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1180.1" y="208.8" width="67.7" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="1214.0" y="224.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Enzyme</text>
-<text x="1214.0" y="241.3" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Refresh</text>
+<path d="M 1214.00 205.00 Q 1214.00 231.75 1214.00 258.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 1207.43 248.64 L 1214.00 261.00 L 1220.57 248.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1180.7" y="208.8" width="66.6" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1214.0" y="224.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Enzyme</text>
+<text x="1214.0" y="241.3" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Refresh</text>
 </g>
   </g>
   <g data-layer="legend">
-<path data-shape-id="legend" data-role="neutral" d="M 51.90 651.92 Q 373.97 651.69 695.85 651.98 C 705.93 652.05, 714.13 660.16, 714.03 669.92 Q 714.26 709.58 713.80 749.95 C 713.87 759.81, 706.02 767.94, 695.82 767.80 Q 401.85 768.50 51.80 768.15 C 41.91 767.87, 33.96 759.86, 34.12 749.81 Q 33.97 707.43 33.77 670.20 C 34.15 660.18, 42.15 651.92, 52.00 652.14 Z" fill="#F3F5F7" stroke="#191919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="52.0" y="683.9" text-anchor="start" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Legend</text>
-<path d="M 52.0 702.6 L 124.0 702.6" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M 114.98 708.71 L 126.00 702.60 L 114.98 696.49" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="707.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Streaming &amp; Incremental Delta Data Flow</text>
-<path d="M 52.0 733.6 L 124.0 733.6" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="10 9"/>
-<path d="M 114.98 739.71 L 126.00 733.60 L 114.98 727.49" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="738.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Declarative DAG Control, Expectations &amp; Event Log</text>
+<path data-shape-id="legend" data-role="neutral" d="M 49.91 651.93 Q 373.97 651.74 697.87 651.98 C 706.82 652.04, 714.11 659.25, 714.02 667.94 Q 714.22 709.58 713.83 751.96 C 713.89 760.73, 706.90 767.95, 697.85 767.83 Q 401.85 768.42 49.83 768.12 C 41.04 767.89, 33.96 760.77, 34.10 751.84 Q 33.98 707.43 33.81 668.17 C 34.13 659.26, 41.24 651.93, 50.00 652.12 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52.0" y="683.0" text-anchor="start" font-family="'Playpen Sans'" font-size="20" font-weight="500" fill="#171717">Legend</text>
+<path d="M 52.0 701.9 L 124.0 701.9" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 114.87 707.82 L 126.00 701.90 L 114.87 695.98" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="707.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Streaming &amp; Incremental Delta Data Flow</text>
+<path d="M 52.0 732.3 L 124.0 732.3" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
+<path d="M 114.87 738.22 L 126.00 732.30 L 114.87 726.38" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="737.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Declarative DAG Control, Expectations &amp; Event Log</text>
 </g>
 </svg>

@@ -25,114 +25,111 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="804" fill="#FBFDFD"/>
+    <rect x="0" y="0" width="1376" height="804" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="58.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="37" font-weight="600" letter-spacing="-0.3" fill="#171717">Apache Spark Adaptive Query Execution (AQE) Runtime Mechanics</text>
-    <text x="688.0" y="92.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="25" font-weight="500" letter-spacing="-0.1" fill="#171717">Post-Shuffle Statistics -&gt; 1) Dynamic Coalescing, 2) Runtime SMJ -&gt; BHJ Switch &amp; 3) Skew Join Split</text>
+    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="36" font-weight="600" letter-spacing="-0.2" fill="#171717">Apache Spark Adaptive Query Execution (AQE) Runtime Mechanics</text>
+    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">Post-Shuffle Statistics -&gt; 1) Dynamic Coalescing, 2) Runtime SMJ -&gt; BHJ Switch &amp; 3) Skew Join Split</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="governance" d="M 50.04 106.86 Q 682.48 106.54 1326.07 107.22 C 1337.55 107.16, 1346.94 116.30, 1347.28 127.96 Q 1347.43 158.91 1347.08 188.06 C 1346.98 199.73, 1337.53 209.15, 1325.81 208.94 Q 704.03 208.85 49.99 209.24 C 38.35 208.94, 28.98 199.59, 28.84 188.08 Q 29.00 155.46 29.08 127.95 C 29.00 116.54, 38.39 106.99, 50.03 106.90 Z" fill="#EBDBF5" stroke="#67418B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="688.0" y="135.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">AQE Runtime Feedback Loop (spark.sql.adaptive.enabled = true)</text>
-<circle cx="51.5" cy="166.0" r="2.9" fill="#171717"/>
-<text x="64.0" y="171.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">After each shuffle stage completes, Spark inspects ACTUAL map output sizes &amp; row counts (eliminating stale/missing table stats) and</text>
-<text x="64.0" y="193.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">dynamically rewrites the remaining physical plan!</text>
+<path data-shape-id="box-1" data-role="governance" d="M 51.03 106.88 Q 682.48 106.61 1325.06 107.18 C 1337.11 107.14, 1346.95 116.76, 1347.24 128.97 Q 1347.36 158.91 1347.07 187.05 C 1346.98 199.27, 1337.09 209.12, 1324.84 208.95 Q 704.03 208.88 50.99 209.20 C 38.80 208.95, 28.98 199.15, 28.86 187.07 Q 29.00 155.46 29.07 128.96 C 29.00 116.96, 38.84 106.99, 51.02 106.92 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="688.0" y="135.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">AQE Runtime Feedback Loop (spark.sql.adaptive.enabled = true)</text>
+<circle cx="51.5" cy="163.2" r="2.9" fill="#171717"/>
+<text x="64.0" y="168.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">After each shuffle stage completes, Spark inspects ACTUAL map output sizes &amp; row counts (eliminating stale/missing table stats) and dynamically</text>
+<text x="64.0" y="189.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">rewrites the remaining physical plan!</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="metadata" d="M 49.98 260.99 Q 237.25 260.74 431.01 260.74 C 442.54 261.19, 452.11 270.49, 451.71 281.89 Q 451.43 447.91 452.15 633.08 C 452.01 644.68, 442.67 653.90, 431.08 653.81 Q 236.30 654.43 49.98 653.77 C 38.43 653.85, 29.18 644.57, 29.28 632.92 Q 29.36 454.47 28.83 281.78 C 29.10 270.37, 38.50 260.98, 49.97 260.86 Z" fill="#CFE6FB" stroke="#245C83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="240.5" y="294.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">1. Dynamically Coalesce Partitions</text>
-<text x="240.5" y="322.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">Eliminates Tiny-Task Overhead</text>
-<circle cx="51.5" cy="347.8" r="2.9" fill="#171717"/>
-<text x="64.0" y="353.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Before AQE: 200 shuffle partitions with</text>
-<text x="64.0" y="375.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">tiny scattered blocks (2MB, 5MB, 3MB...)</text>
-<circle cx="51.5" cy="397.7" r="2.9" fill="#171717"/>
-<text x="64.0" y="403.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">AQE merges adjacent small partitions into</text>
-<text x="64.0" y="425.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">target ~64MB-128MB blocks</text>
-<text x="64.0" y="447.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">(advisoryPartitionSizeInBytes):</text>
-<circle cx="51.5" cy="469.6" r="2.9" fill="#171717"/>
-<text x="64.0" y="475.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Result: Cleanly coalesced Part 0, Part 1,</text>
-<text x="64.0" y="496.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Part 2 (distinct sequential partitions!)</text>
-<circle cx="51.5" cy="519.5" r="2.9" fill="#171717"/>
-<text x="64.0" y="524.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Dramatically reduces task scheduling &amp;</text>
-<text x="64.0" y="546.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">small-file output overhead</text>
+<path data-shape-id="box-2" data-role="metadata" d="M 50.98 260.99 Q 237.25 260.78 430.01 260.78 C 442.10 261.16, 452.09 270.93, 451.76 282.90 Q 451.52 447.91 452.13 632.07 C 452.00 644.22, 442.21 653.92, 430.07 653.84 Q 236.30 654.37 50.99 653.80 C 38.87 653.87, 29.15 644.13, 29.24 631.93 Q 29.31 454.47 28.86 282.82 C 29.08 270.82, 38.93 260.99, 50.97 260.88 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="240.5" y="294.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">1. Dynamically Coalesce Partitions</text>
+<text x="240.5" y="320.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Eliminates Tiny-Task Overhead</text>
+<circle cx="51.5" cy="344.3" r="2.9" fill="#171717"/>
+<text x="64.0" y="349.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Before AQE: 200 shuffle partitions with</text>
+<text x="64.0" y="370.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">tiny scattered blocks (2MB, 5MB, 3MB...)</text>
+<circle cx="51.5" cy="393.0" r="2.9" fill="#171717"/>
+<text x="64.0" y="398.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">AQE merges adjacent small partitions into</text>
+<text x="64.0" y="419.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">target ~64MB-128MB blocks</text>
+<text x="64.0" y="441.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">(advisoryPartitionSizeInBytes):</text>
+<circle cx="51.5" cy="463.1" r="2.9" fill="#171717"/>
+<text x="64.0" y="468.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Result: Cleanly coalesced Part 0, Part 1,</text>
+<text x="64.0" y="489.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Part 2 (distinct sequential partitions!)</text>
+<circle cx="51.5" cy="511.8" r="2.9" fill="#171717"/>
+<text x="64.0" y="517.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Dramatically reduces task scheduling &amp;</text>
+<text x="64.0" y="538.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">small-file output overhead</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="primary" d="M 497.22 261.09 Q 684.02 260.79 877.98 260.99 C 889.70 261.04, 899.16 270.34, 898.80 281.97 Q 899.65 459.99 899.05 633.12 C 899.04 644.57, 889.44 654.06, 878.22 653.86 Q 683.93 654.10 497.02 654.05 C 485.44 654.07, 476.13 644.72, 475.76 633.11 Q 476.64 446.07 476.24 281.99 C 476.01 270.46, 485.31 261.18, 496.91 261.12 Z" fill="#DEF5E6" stroke="#2A6445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="687.5" y="294.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">2. Dynamically Switch Join</text>
-<text x="687.5" y="320.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Strategy</text>
-<text x="687.5" y="348.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">SortMergeJoin -&gt; BroadcastHashJoin</text>
-<circle cx="498.5" cy="373.3" r="2.9" fill="#171717"/>
-<text x="511.0" y="378.7" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Static plan chose SortMergeJoin because</text>
-<text x="511.0" y="400.7" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">table looked &gt;10MB before filters.</text>
-<circle cx="498.5" cy="423.2" r="2.9" fill="#171717"/>
-<text x="511.0" y="428.6" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">After filter executes, filtered table size</text>
-<text x="511.0" y="450.6" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">drops to 8 MB (&lt;=</text>
-<text x="511.0" y="472.5" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">autoBroadcastJoinThreshold).</text>
-<circle cx="498.5" cy="495.1" r="2.9" fill="#171717"/>
-<text x="511.0" y="500.5" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">AQE converts SortMergeJoin to</text>
-<text x="511.0" y="522.5" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">BroadcastHashJoin (or Local Shuffle</text>
-<text x="511.0" y="544.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Reader) at runtime!</text>
-<circle cx="498.5" cy="567.0" r="2.9" fill="#171717"/>
-<text x="511.0" y="572.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Eliminates expensive sort &amp; shuffle</text>
-<text x="511.0" y="594.3" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">exchange on the large fact side</text>
+<path data-shape-id="box-3" data-role="primary" d="M 498.19 261.08 Q 684.02 260.82 876.98 260.99 C 889.23 261.04, 899.13 270.80, 898.83 282.97 Q 899.55 459.99 899.04 632.11 C 899.03 644.12, 889.02 654.05, 877.18 653.89 Q 683.93 654.09 498.01 654.04 C 485.88 654.06, 476.11 644.25, 475.80 632.09 Q 476.54 446.07 476.20 282.99 C 476.01 270.90, 485.77 261.15, 497.92 261.10 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="687.5" y="294.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">2. Dynamically Switch Join Strategy</text>
+<text x="687.5" y="320.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">SortMergeJoin -&gt; BroadcastHashJoin</text>
+<circle cx="498.5" cy="344.3" r="2.9" fill="#171717"/>
+<text x="511.0" y="349.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Static plan chose SortMergeJoin because</text>
+<text x="511.0" y="370.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">table looked &gt;10MB before filters.</text>
+<circle cx="498.5" cy="393.0" r="2.9" fill="#171717"/>
+<text x="511.0" y="398.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">After filter executes, filtered table size</text>
+<text x="511.0" y="419.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">drops to 8 MB (&lt;=</text>
+<text x="511.0" y="441.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">autoBroadcastJoinThreshold).</text>
+<circle cx="498.5" cy="463.1" r="2.9" fill="#171717"/>
+<text x="511.0" y="468.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">AQE converts SortMergeJoin to</text>
+<text x="511.0" y="489.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">BroadcastHashJoin (or Local Shuffle</text>
+<text x="511.0" y="511.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Reader) at runtime!</text>
+<circle cx="498.5" cy="533.1" r="2.9" fill="#171717"/>
+<text x="511.0" y="538.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Eliminates expensive sort &amp; shuffle</text>
+<text x="511.0" y="559.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">exchange on the large fact side</text>
 </g>
 <g data-node-id="box-4" data-depth="0">
-<path data-shape-id="box-4" data-role="alternative" d="M 945.02 261.22 Q 1132.69 261.10 1326.21 260.72 C 1337.64 261.02, 1346.89 270.49, 1347.28 282.15 Q 1347.12 446.65 1346.89 632.94 C 1347.18 644.61, 1337.64 654.00, 1326.10 654.05 Q 1149.57 654.63 945.09 653.72 C 933.27 653.89, 924.17 644.61, 924.06 632.89 Q 924.10 468.23 923.97 281.81 C 923.92 270.43, 933.35 261.17, 945.20 261.07 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1135.5" y="294.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">3. Dynamically Optimize Skew</text>
-<text x="1135.5" y="320.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Joins</text>
-<text x="1135.5" y="348.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">Split Skewed Side + Replicate Matching</text>
-<text x="1135.5" y="368.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">Side</text>
-<circle cx="946.5" cy="394.0" r="2.9" fill="#171717"/>
-<text x="959.0" y="399.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Detects skewed partition P1 exceeding 5x</text>
-<text x="959.0" y="421.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">median AND 256MB threshold.</text>
-<circle cx="946.5" cy="444.0" r="2.9" fill="#171717"/>
-<text x="959.0" y="449.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Splits P1 into 4 balanced sub-partitions:</text>
-<text x="959.0" y="471.3" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">[P1-1, P1-2, P1-3, P1-4] (split</text>
-<text x="959.0" y="493.3" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">sub-partitions!).</text>
-<circle cx="946.5" cy="515.8" r="2.9" fill="#171717"/>
-<text x="959.0" y="521.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Replicates ONLY the matching partition</text>
-<text x="959.0" y="543.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">from the other join side across those 4</text>
-<text x="959.0" y="565.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">tasks.</text>
-<circle cx="946.5" cy="587.7" r="2.9" fill="#171717"/>
-<text x="959.0" y="593.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Eliminates long-tail straggler tasks and</text>
-<text x="959.0" y="615.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">prevents spill OOMs</text>
+<path data-shape-id="box-4" data-role="alternative" d="M 946.02 261.19 Q 1132.69 261.09 1325.18 260.77 C 1337.19 261.02, 1346.90 270.92, 1347.24 283.13 Q 1347.10 446.65 1346.90 631.95 C 1347.15 644.16, 1337.19 654.00, 1325.08 654.04 Q 1149.57 654.53 946.08 653.76 C 933.74 653.91, 924.14 644.16, 924.05 631.90 Q 924.08 468.23 923.98 282.84 C 923.93 270.88, 933.80 261.15, 946.17 261.06 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1135.5" y="294.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">3. Dynamically Optimize Skew Joins</text>
+<text x="1135.5" y="320.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Split Skewed Side + Replicate Matching Side</text>
+<circle cx="946.5" cy="344.3" r="2.9" fill="#171717"/>
+<text x="959.0" y="349.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Detects skewed partition P1 exceeding 5x</text>
+<text x="959.0" y="370.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">median AND 256MB threshold.</text>
+<circle cx="946.5" cy="393.0" r="2.9" fill="#171717"/>
+<text x="959.0" y="398.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Splits P1 into 4 balanced sub-partitions:</text>
+<text x="959.0" y="419.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">[P1-1, P1-2, P1-3, P1-4] (split</text>
+<text x="959.0" y="441.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">sub-partitions!).</text>
+<circle cx="946.5" cy="463.1" r="2.9" fill="#171717"/>
+<text x="959.0" y="468.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Replicates ONLY the matching partition</text>
+<text x="959.0" y="489.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">from the other join side across those 4</text>
+<text x="959.0" y="511.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">tasks.</text>
+<circle cx="946.5" cy="533.1" r="2.9" fill="#171717"/>
+<text x="959.0" y="538.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Eliminates long-tail straggler tasks and</text>
+<text x="959.0" y="559.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">prevents spill OOMs</text>
 </g>
   </g>
   <g data-layer="connectors">
 <g data-raw-connector-id="arrow-1" data-connector-kind="control">
-<path d="M 241.00 212.00 Q 241.33 235.25 241.00 258.50" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 234.21 248.76 L 241.00 261.00 L 247.79 248.76" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="212.2" y="212.8" width="57.6" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="241.0" y="228.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Actual</text>
-<text x="241.0" y="245.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Sizes</text>
+<path d="M 241.00 212.00 Q 241.29 235.25 241.00 258.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 234.43 248.64 L 241.00 261.00 L 247.57 248.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="212.6" y="212.8" width="56.7" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="241.0" y="228.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Actual</text>
+<text x="241.0" y="245.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Sizes</text>
 </g>
 <g data-raw-connector-id="arrow-2" data-connector-kind="control">
-<path d="M 688.00 212.00 Q 688.11 235.25 688.00 258.50" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 681.21 248.76 L 688.00 261.00 L 694.79 248.76" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="653.8" y="212.8" width="68.3" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="688.0" y="228.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Filtered</text>
-<text x="688.0" y="245.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">8MB</text>
+<path d="M 688.00 212.00 Q 688.09 235.25 688.00 258.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 681.43 248.64 L 688.00 261.00 L 694.57 248.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="654.4" y="212.8" width="67.2" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="688.0" y="228.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Filtered</text>
+<text x="688.0" y="245.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">8MB</text>
 </g>
 <g data-raw-connector-id="arrow-3" data-connector-kind="control">
-<path d="M 1135.00 212.00 Q 1134.65 235.25 1135.00 258.50" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 1128.21 248.76 L 1135.00 261.00 L 1141.79 248.76" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1097.2" y="212.8" width="75.7" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="1135.0" y="228.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Skew</text>
-<text x="1135.0" y="245.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Detected</text>
+<path d="M 1135.00 212.00 Q 1134.69 235.25 1135.00 258.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 1128.43 248.64 L 1135.00 261.00 L 1141.57 248.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1097.8" y="212.8" width="74.4" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1135.0" y="228.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Skew</text>
+<text x="1135.0" y="245.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Detected</text>
 </g>
   </g>
   <g data-layer="legend">
-<path data-shape-id="legend" data-role="neutral" d="M 52.13 672.17 Q 361.39 672.09 695.94 672.17 C 705.80 671.87, 713.83 679.97, 714.19 689.85 Q 714.10 728.26 713.97 770.20 C 713.92 779.98, 705.85 788.05, 695.86 788.07 Q 378.16 787.99 51.90 788.05 C 42.19 787.91, 34.00 780.07, 33.74 769.80 Q 33.50 730.66 34.06 690.04 C 34.09 680.07, 41.99 671.91, 51.96 671.82 Z" fill="#F3F5F7" stroke="#191919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="52.0" y="703.9" text-anchor="start" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Legend</text>
-<path d="M 52.0 722.6 L 124.0 722.6" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M 114.98 728.71 L 126.00 722.60 L 114.98 716.49" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="727.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Runtime Physical Plan Re-Optimization Flow</text>
-<path d="M 52.0 753.6 L 124.0 753.6" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="10 9"/>
-<path d="M 114.98 759.71 L 126.00 753.60 L 114.98 747.49" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="758.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Actual Shuffle Map Statistics Feedback</text>
+<path data-shape-id="legend" data-role="neutral" d="M 50.11 672.14 Q 361.39 672.08 697.95 672.14 C 706.72 671.89, 713.86 679.08, 714.16 687.88 Q 714.09 728.26 713.98 772.17 C 713.93 780.87, 706.76 788.04, 697.88 788.06 Q 378.16 787.99 49.92 788.04 C 41.28 787.92, 34.00 780.95, 33.78 771.83 Q 33.58 730.66 34.05 688.03 C 34.08 679.17, 41.10 671.92, 49.97 671.85 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52.0" y="703.0" text-anchor="start" font-family="'Playpen Sans'" font-size="20" font-weight="500" fill="#171717">Legend</text>
+<path d="M 52.0 721.9 L 124.0 721.9" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 114.87 727.82 L 126.00 721.90 L 114.87 715.98" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="727.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Runtime Physical Plan Re-Optimization Flow</text>
+<path d="M 52.0 752.3 L 124.0 752.3" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
+<path d="M 114.87 758.22 L 126.00 752.30 L 114.87 746.38" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="757.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Actual Shuffle Map Statistics Feedback</text>
 </g>
 </svg>

@@ -25,67 +25,67 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="800" fill="#FBFDFD"/>
+    <rect x="0" y="0" width="1376" height="800" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="58.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="31" font-weight="600" letter-spacing="-0.3" fill="#171717">Apache Spark Broadcast Variables (TorrentBroadcast) &amp; Distributed Accumulators</text>
-    <text x="688.0" y="92.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="25" font-weight="500" letter-spacing="-0.1" fill="#171717">Read-Only P2P 4MB Chunk Distribution vs Write-Only Driver Counters (Retry Caveat)</text>
+    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="31" font-weight="600" letter-spacing="-0.2" fill="#171717">Apache Spark Broadcast Variables (TorrentBroadcast) &amp; Distributed Accumulators</text>
+    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">Read-Only P2P 4MB Chunk Distribution vs Write-Only Driver Counters (Retry Caveat)</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="metadata" d="M 49.97 112.10 Q 317.29 111.49 643.97 111.71 C 655.45 111.96, 664.90 121.55, 664.75 132.86 Q 665.53 373.83 665.12 629.07 C 665.14 640.58, 655.62 649.81, 644.01 649.77 Q 344.79 649.92 49.88 650.15 C 38.28 649.89, 29.12 640.54, 28.99 628.87 Q 28.61 375.82 29.10 133.08 C 29.19 121.44, 38.27 112.05, 49.82 111.71 Z" fill="#CFE6FB" stroke="#245C83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="347.0" y="145.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">1. Broadcast Variables (Read-Only Lookup Data)</text>
-<text x="347.0" y="173.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">BitTorrent-Style P2P Distribution (TorrentBroadcast)</text>
-<circle cx="51.5" cy="198.8" r="2.9" fill="#171717"/>
-<text x="64.0" y="204.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Driver BlockManager serializes small lookup table (&lt;=100MB) and</text>
-<text x="64.0" y="226.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">splits it into 4MB chunks (Chunk 1, Chunk 2, Chunk 3...).</text>
-<circle cx="51.5" cy="248.7" r="2.9" fill="#171717"/>
-<text x="64.0" y="254.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Executors download different chunks from Driver and share chunks</text>
-<text x="64.0" y="276.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Peer-to-Peer (P2P), preventing Driver network bottleneck!</text>
-<circle cx="51.5" cy="298.6" r="2.9" fill="#171717"/>
-<text x="64.0" y="304.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Each Executor stores ONE private local copy in Storage Memory</text>
-<text x="64.0" y="326.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">shared across all task threads on that executor.</text>
-<circle cx="51.5" cy="348.5" r="2.9" fill="#171717"/>
-<text x="64.0" y="353.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Zero per-task serialization overhead — ideal for BroadcastHashJoin</text>
-<text x="64.0" y="375.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">&amp; lookup dicts.</text>
-<rect x="47.0" y="396.2" width="600.0" height="31.8" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#245C83" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="56.0" y="411.9" text-anchor="start" font-family="'JetBrains Mono'" font-size="15.5" font-weight="400" fill="#171717">bc_rates = spark.sparkContext.broadcast(fx_dict),# Inside task: read-only lookup via bc_rates.value</text>
+<path data-shape-id="box-1" data-role="metadata" d="M 50.97 112.08 Q 317.29 111.57 642.98 111.75 C 655.02 111.96, 664.91 121.98, 664.79 133.88 Q 665.45 373.83 665.10 628.06 C 665.12 640.13, 655.17 649.84, 643.01 649.80 Q 344.79 649.93 50.90 650.13 C 38.74 649.91, 29.10 640.10, 28.99 627.89 Q 28.67 375.82 29.08 134.07 C 29.16 121.88, 38.73 112.04, 50.85 111.75 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="347.0" y="145.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">1. Broadcast Variables (Read-Only Lookup Data)</text>
+<text x="347.0" y="171.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">BitTorrent-Style P2P Distribution (TorrentBroadcast)</text>
+<circle cx="51.5" cy="195.3" r="2.9" fill="#171717"/>
+<text x="64.0" y="200.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Driver BlockManager serializes small lookup table (&lt;=100MB) and</text>
+<text x="64.0" y="221.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">splits it into 4MB chunks (Chunk 1, Chunk 2, Chunk 3...).</text>
+<circle cx="51.5" cy="244.0" r="2.9" fill="#171717"/>
+<text x="64.0" y="249.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Executors download different chunks from Driver and share chunks</text>
+<text x="64.0" y="270.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Peer-to-Peer (P2P), preventing Driver network bottleneck!</text>
+<circle cx="51.5" cy="292.7" r="2.9" fill="#171717"/>
+<text x="64.0" y="298.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Each Executor stores ONE private local copy in Storage Memory</text>
+<text x="64.0" y="319.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">shared across all task threads on that executor.</text>
+<circle cx="51.5" cy="341.4" r="2.9" fill="#171717"/>
+<text x="64.0" y="346.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Zero per-task serialization overhead — ideal for BroadcastHashJoin</text>
+<text x="64.0" y="368.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">&amp; lookup dicts.</text>
+<rect x="47.0" y="388.1" width="600.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="56.0" y="403.4" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">bc_rates = spark.sparkContext.broadcast(fx_dict),# Inside task: read-only lookup via bc_rates.value</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="alternative" d="M 730.85 111.98 Q 1001.84 112.12 1324.83 111.97 C 1336.74 111.99, 1346.16 121.26, 1345.75 132.93 Q 1346.12 395.60 1345.72 628.84 C 1346.04 640.65, 1336.68 650.11, 1324.89 650.03 Q 1029.27 650.65 730.86 649.72 C 719.25 649.97, 710.18 640.49, 709.99 628.96 Q 710.63 386.51 710.09 133.13 C 709.90 121.28, 719.33 111.81, 730.97 111.82 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1028.0" y="145.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">2. Distributed Accumulators (Write-Only Metrics)</text>
-<text x="1028.0" y="173.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">Driver-Readable Only — Watch Speculation &amp; Retry Double-Counting!</text>
-<circle cx="732.5" cy="198.8" r="2.9" fill="#171717"/>
-<text x="745.0" y="204.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Executors can ONLY call acc.add(1) (calling acc.value inside an</text>
-<text x="745.0" y="226.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">executor throws UnsupportedOperationException).</text>
-<circle cx="732.5" cy="248.7" r="2.9" fill="#171717"/>
-<text x="745.0" y="254.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Driver aggregates partial updates from completed tasks and reads</text>
-<text x="745.0" y="276.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">final total via acc.value.</text>
-<circle cx="732.5" cy="298.6" r="2.9" fill="#171717"/>
-<text x="745.0" y="304.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">CRITICAL CAVEAT: Inside Transformations (map/filter), task</text>
-<text x="745.0" y="326.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">retries or speculative execution can DOUBLE-COUNT values! Only</text>
-<text x="745.0" y="347.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">guaranteed exact inside Actions (foreach).</text>
-<circle cx="732.5" cy="370.5" r="2.9" fill="#171717"/>
-<text x="745.0" y="375.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Prefer Spark SQL aggregates or DLT Expectations for</text>
-<text x="745.0" y="397.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">business-critical counts.</text>
-<rect x="728.0" y="418.2" width="600.0" height="31.8" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#C08331" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="737.0" y="433.8" text-anchor="start" font-family="'JetBrains Mono'" font-size="15.5" font-weight="400" fill="#171717">bad_rows = spark.sparkContext.accumulator(0),# Task: bad_rows.add(1)   (write-only on executor),# Driver: print(bad_rows.value)  (read on driver)</text>
+<path data-shape-id="box-2" data-role="alternative" d="M 731.87 111.99 Q 1001.84 112.10 1323.86 111.97 C 1336.27 111.99, 1346.14 121.73, 1345.79 133.94 Q 1346.10 395.60 1345.76 627.86 C 1346.04 640.20, 1336.22 650.09, 1323.91 650.03 Q 1029.27 650.55 731.88 649.76 C 719.72 649.98, 710.15 640.05, 709.99 627.97 Q 710.53 386.51 710.08 134.11 C 709.92 121.75, 719.78 111.84, 731.98 111.84 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1028.0" y="145.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">2. Distributed Accumulators (Write-Only Metrics)</text>
+<text x="1028.0" y="171.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Driver-Readable Only — Watch Speculation &amp; Retry Double-Counting!</text>
+<circle cx="732.5" cy="195.3" r="2.9" fill="#171717"/>
+<text x="745.0" y="200.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Executors can ONLY call acc.add(1) (calling acc.value inside an</text>
+<text x="745.0" y="221.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">executor throws UnsupportedOperationException).</text>
+<circle cx="732.5" cy="244.0" r="2.9" fill="#171717"/>
+<text x="745.0" y="249.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Driver aggregates partial updates from completed tasks and reads</text>
+<text x="745.0" y="270.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">final total via acc.value.</text>
+<circle cx="732.5" cy="292.7" r="2.9" fill="#171717"/>
+<text x="745.0" y="298.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">CRITICAL CAVEAT: Inside Transformations (map/filter), task retries</text>
+<text x="745.0" y="319.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">or speculative execution can DOUBLE-COUNT values! Only</text>
+<text x="745.0" y="340.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">guaranteed exact inside Actions (foreach).</text>
+<circle cx="732.5" cy="362.8" r="2.9" fill="#171717"/>
+<text x="745.0" y="368.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Prefer Spark SQL aggregates or DLT Expectations for</text>
+<text x="745.0" y="389.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">business-critical counts.</text>
+<rect x="728.0" y="409.5" width="600.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="737.0" y="424.7" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">bad_rows = spark.sparkContext.accumulator(0),# Task: bad_rows.add(1)   (write-only on executor),# Driver: print(bad_rows.value)  (read on driver)</text>
 </g>
   </g>
   <g data-layer="connectors">
 
   </g>
   <g data-layer="legend">
-<path data-shape-id="legend" data-role="neutral" d="M 51.92 668.10 Q 367.97 667.62 696.08 667.91 C 705.82 667.83, 714.05 675.96, 714.05 686.08 Q 713.82 723.99 713.82 765.82 C 714.03 775.98, 705.93 784.05, 696.06 783.77 Q 404.07 783.79 52.03 783.79 C 42.06 784.06, 34.13 776.09, 33.77 766.16 Q 33.59 724.19 33.90 686.15 C 34.00 676.07, 41.95 667.86, 51.97 667.85 Z" fill="#F3F5F7" stroke="#191919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="52.0" y="699.9" text-anchor="start" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Legend</text>
-<path d="M 52.0 718.6 L 124.0 718.6" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M 114.98 724.71 L 126.00 718.60 L 114.98 712.49" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="723.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">TorrentBroadcast P2P Chunk &amp; Accumulator Update Flow</text>
-<path d="M 52.0 749.6 L 124.0 749.6" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="10 9"/>
-<path d="M 114.98 755.71 L 126.00 749.60 L 114.98 743.49" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="754.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Driver Metadata &amp; Task Control</text>
+<path data-shape-id="legend" data-role="neutral" d="M 49.93 668.08 Q 367.97 667.68 698.07 667.92 C 706.73 667.86, 714.05 675.08, 714.04 684.07 Q 713.85 723.99 713.85 767.85 C 714.02 776.87, 706.82 784.05, 698.05 783.80 Q 404.07 783.83 50.02 783.82 C 41.16 784.05, 34.11 776.96, 33.81 768.14 Q 33.65 724.19 33.92 684.12 C 34.00 675.18, 41.08 667.88, 49.98 667.87 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52.0" y="699.0" text-anchor="start" font-family="'Playpen Sans'" font-size="20" font-weight="500" fill="#171717">Legend</text>
+<path d="M 52.0 717.9 L 124.0 717.9" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 114.87 723.82 L 126.00 717.90 L 114.87 711.98" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="723.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">TorrentBroadcast P2P Chunk &amp; Accumulator Update Flow</text>
+<path d="M 52.0 748.3 L 124.0 748.3" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
+<path d="M 114.87 754.22 L 126.00 748.30 L 114.87 742.38" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="753.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Driver Metadata &amp; Task Control</text>
 </g>
 </svg>

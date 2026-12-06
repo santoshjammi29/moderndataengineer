@@ -25,185 +25,182 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="812" fill="#FBFDFD"/>
+    <rect x="0" y="0" width="1376" height="812" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="58.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="37" font-weight="600" letter-spacing="-0.3" fill="#171717">dbt (Data Build Tool) Modern Analytics Engineering DAG</text>
-    <text x="688.0" y="92.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="25" font-weight="500" letter-spacing="-0.1" fill="#171717">Source Freshness, Snapshots (SCD2), Staging -&gt; Intermediate -&gt; Marts, Data Tests &amp; Semantic Layer</text>
+    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="36" font-weight="600" letter-spacing="-0.2" fill="#171717">dbt (Data Build Tool) Modern Analytics Engineering DAG</text>
+    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">Source Freshness, Snapshots (SCD2), Staging -&gt; Intermediate -&gt; Marts, Data Tests &amp; Semantic Layer</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="alternative" d="M 50.01 107.21 Q 155.17 106.51 274.97 107.28 C 286.64 107.15, 296.13 116.52, 295.75 127.79 Q 295.85 170.01 296.15 214.17 C 296.16 225.74, 286.64 234.81, 275.20 235.22 Q 175.73 235.44 50.12 235.15 C 38.25 235.09, 28.94 225.70, 28.87 214.06 Q 29.63 173.07 29.13 127.89 C 28.86 116.28, 38.56 106.88, 50.21 106.77 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="162.5" y="132.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="18.5" font-weight="500" fill="#171717">dbt source freshness</text>
-<circle cx="47.5" cy="158.1" r="2.9" fill="#171717"/>
-<text x="60.0" y="162.4" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">Checks loaded_at_field SLA on</text>
-<text x="60.0" y="179.9" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">Raw Sources</text>
-<circle cx="47.5" cy="198.2" r="2.9" fill="#171717"/>
-<text x="60.0" y="202.5" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">Warns / errors before</text>
-<text x="60.0" y="220.1" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">downstream models run</text>
+<path data-shape-id="box-1" data-role="alternative" d="M 51.01 107.18 Q 155.17 106.59 273.97 107.24 C 286.19 107.13, 296.11 116.95, 295.78 128.82 Q 295.88 170.01 296.12 213.14 C 296.14 225.27, 286.19 234.84, 274.17 235.19 Q 175.73 235.38 51.10 235.13 C 38.72 235.08, 28.95 225.23, 28.89 213.05 Q 29.53 173.07 29.11 128.91 C 28.88 116.75, 38.99 106.90, 51.17 106.81 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="162.5" y="132.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.6" font-weight="500" fill="#171717">dbt source freshness</text>
+<circle cx="47.5" cy="156.1" r="2.9" fill="#171717"/>
+<text x="60.0" y="160.6" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">Checks loaded_at_field SLA on</text>
+<text x="60.0" y="178.5" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">Raw Sources</text>
+<circle cx="47.5" cy="197.0" r="2.9" fill="#171717"/>
+<text x="60.0" y="201.4" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">Warns / errors before</text>
+<text x="60.0" y="219.4" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">downstream models run</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="alternative" d="M 381.95 107.11 Q 487.59 106.71 614.84 106.75 C 626.52 107.08, 635.90 116.41, 636.25 128.21 Q 635.54 170.33 635.71 214.02 C 636.07 225.54, 626.73 235.17, 614.94 235.26 Q 510.73 235.54 381.94 234.72 C 370.39 234.96, 360.87 225.49, 360.92 213.79 Q 360.71 169.75 360.91 127.96 C 360.97 116.45, 370.24 107.18, 382.03 106.89 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="498.5" y="132.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="18.5" font-weight="500" fill="#171717">dbt snapshot (SCD Type 2)</text>
-<circle cx="380.5" cy="158.1" r="2.9" fill="#171717"/>
-<text x="393.0" y="162.4" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">Captures mutable Raw Source</text>
-<text x="393.0" y="179.9" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">history</text>
-<circle cx="380.5" cy="198.2" r="2.9" fill="#171717"/>
-<text x="393.0" y="202.5" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">Adds dbt_valid_from &amp;</text>
-<text x="393.0" y="220.1" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">dbt_valid_to</text>
+<path data-shape-id="box-2" data-role="alternative" d="M 382.96 107.09 Q 487.59 106.75 613.87 106.79 C 626.08 107.07, 635.92 116.85, 636.21 129.18 Q 635.61 170.33 635.76 213.02 C 636.06 225.10, 626.26 235.14, 613.95 235.22 Q 510.73 235.46 382.95 234.76 C 370.84 234.97, 360.89 225.06, 360.93 212.82 Q 360.75 169.75 360.92 128.96 C 360.97 116.89, 370.71 107.15, 383.02 106.91 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="498.5" y="132.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.6" font-weight="500" fill="#171717">dbt snapshot (SCD Type 2)</text>
+<circle cx="380.5" cy="156.1" r="2.9" fill="#171717"/>
+<text x="393.0" y="160.6" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">Captures mutable Raw Source</text>
+<text x="393.0" y="178.5" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">history</text>
+<circle cx="380.5" cy="197.0" r="2.9" fill="#171717"/>
+<text x="393.0" y="201.4" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">Adds dbt_valid_from &amp;</text>
+<text x="393.0" y="219.4" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">dbt_valid_to</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="governance" d="M 725.93 107.03 Q 840.12 106.36 976.04 106.88 C 987.51 107.10, 996.91 116.31, 996.74 128.11 Q 997.01 172.25 996.80 214.07 C 997.04 225.68, 987.69 235.11, 975.80 235.02 Q 855.24 234.46 726.20 234.88 C 714.39 234.97, 704.89 225.60, 705.12 213.81 Q 705.37 169.91 705.16 128.22 C 705.09 116.54, 714.55 107.04, 726.14 106.93 Z" fill="#EBDBF5" stroke="#67418B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="851.0" y="132.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="18.5" font-weight="500" fill="#171717">dbt test &amp; Model Contracts</text>
-<circle cx="725.5" cy="158.1" r="2.9" fill="#171717"/>
-<text x="738.0" y="162.4" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">not_null, unique, accepted_values,</text>
-<text x="738.0" y="179.9" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">relationships</text>
-<circle cx="725.5" cy="198.2" r="2.9" fill="#171717"/>
-<text x="738.0" y="202.5" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">Enforces column data types &amp; unit</text>
-<text x="738.0" y="220.1" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">tests in CI</text>
+<path data-shape-id="box-3" data-role="governance" d="M 726.94 107.02 Q 840.12 106.46 975.03 106.90 C 987.08 107.09, 996.93 116.77, 996.78 129.09 Q 997.01 172.25 996.83 213.06 C 997.03 225.22, 987.23 235.09, 974.83 235.01 Q 855.24 234.55 727.17 234.90 C 714.84 234.97, 704.91 225.15, 705.10 212.84 Q 705.31 169.91 705.13 129.18 C 705.07 116.96, 714.97 107.03, 727.12 106.94 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="851.0" y="132.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.6" font-weight="500" fill="#171717">dbt test &amp; Model Contracts</text>
+<circle cx="725.5" cy="156.1" r="2.9" fill="#171717"/>
+<text x="738.0" y="160.6" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">not_null, unique, accepted_values,</text>
+<text x="738.0" y="178.5" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">relationships</text>
+<circle cx="725.5" cy="197.0" r="2.9" fill="#171717"/>
+<text x="738.0" y="201.4" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">Enforces column data types &amp;</text>
+<text x="738.0" y="219.4" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">unit tests in CI</text>
 </g>
 <g data-node-id="box-4" data-depth="0">
-<path data-shape-id="box-4" data-role="primary" d="M 1078.79 107.03 Q 1204.41 106.70 1325.88 106.72 C 1337.45 106.96, 1346.84 116.31, 1346.88 128.03 Q 1346.40 171.16 1346.97 213.91 C 1346.91 225.66, 1337.61 235.15, 1326.19 235.05 Q 1212.33 234.78 1078.84 234.92 C 1067.26 235.05, 1057.85 225.63, 1058.15 213.80 Q 1058.19 167.79 1058.16 128.20 C 1058.01 116.36, 1067.25 107.14, 1079.04 106.87 Z" fill="#DEF5E6" stroke="#2A6445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1202.5" y="132.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="18.5" font-weight="500" fill="#171717">dbt Semantic Layer</text>
-<text x="1202.5" y="154.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="18.5" font-weight="500" fill="#171717">(MetricFlow)</text>
-<circle cx="1077.5" cy="178.9" r="2.9" fill="#171717"/>
-<text x="1090.0" y="182.8" text-anchor="start" font-family="'Playpen Sans'" font-size="13" font-weight="400" fill="#171717">Centralized governed KPI definitions</text>
-<text x="1090.0" y="198.7" text-anchor="start" font-family="'Playpen Sans'" font-size="13" font-weight="400" fill="#171717">on Marts</text>
-<circle cx="1077.5" cy="214.7" r="2.9" fill="#171717"/>
-<text x="1090.0" y="218.6" text-anchor="start" font-family="'Playpen Sans'" font-size="13" font-weight="400" fill="#171717">Consistent metrics across BI, SQL &amp;</text>
-<text x="1090.0" y="234.4" text-anchor="start" font-family="'Playpen Sans'" font-size="13" font-weight="400" fill="#171717">AI</text>
+<path data-shape-id="box-4" data-role="primary" d="M 1079.82 107.03 Q 1204.41 106.74 1324.90 106.76 C 1337.02 106.96, 1346.86 116.77, 1346.90 129.02 Q 1346.49 171.16 1346.97 212.93 C 1346.92 225.20, 1337.16 235.13, 1325.16 235.04 Q 1212.33 234.82 1079.87 234.93 C 1067.73 235.04, 1057.87 225.18, 1058.13 212.83 Q 1058.16 167.79 1058.14 129.17 C 1058.01 116.82, 1067.72 107.12, 1080.03 106.89 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1202.5" y="132.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.6" font-weight="500" fill="#171717">dbt Semantic Layer</text>
+<text x="1202.5" y="152.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.6" font-weight="500" fill="#171717">(MetricFlow)</text>
+<circle cx="1077.5" cy="175.2" r="2.9" fill="#171717"/>
+<text x="1090.0" y="179.0" text-anchor="start" font-family="'Playpen Sans'" font-size="12.6" font-weight="400" fill="#171717">Centralized governed KPI definitions on</text>
+<text x="1090.0" y="194.3" text-anchor="start" font-family="'Playpen Sans'" font-size="12.6" font-weight="400" fill="#171717">Marts</text>
+<circle cx="1077.5" cy="209.9" r="2.9" fill="#171717"/>
+<text x="1090.0" y="213.7" text-anchor="start" font-family="'Playpen Sans'" font-size="12.6" font-weight="400" fill="#171717">Consistent metrics across BI, SQL &amp; AI</text>
 </g>
 <g data-node-id="box-5" data-depth="0">
-<path data-shape-id="box-5" data-role="alternative" d="M 50.10 304.26 Q 155.59 304.43 274.87 304.14 C 286.53 304.13, 296.12 313.49, 295.91 325.08 Q 295.49 486.74 295.97 640.77 C 296.11 652.49, 286.66 662.18, 274.96 662.22 Q 173.11 661.38 49.82 661.84 C 38.27 661.81, 29.04 652.73, 29.19 640.94 Q 28.99 477.49 29.01 325.19 C 28.83 313.26, 38.39 303.97, 50.17 304.27 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="162.5" y="337.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Raw Sources</text>
-<text x="162.5" y="363.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">(Bronze)</text>
-<text x="162.5" y="391.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">sources.yml declarations</text>
-<circle cx="47.5" cy="416.3" r="2.9" fill="#171717"/>
-<text x="60.0" y="421.7" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">raw.orders,</text>
-<text x="60.0" y="443.7" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">raw.customers,</text>
-<text x="60.0" y="465.6" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">raw.payments</text>
-<circle cx="47.5" cy="488.2" r="2.9" fill="#171717"/>
-<text x="60.0" y="493.6" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Loaded by Auto Loader /</text>
-<text x="60.0" y="515.5" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Fivetran / Debezium</text>
-<circle cx="47.5" cy="538.1" r="2.9" fill="#171717"/>
-<text x="60.0" y="543.5" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Referenced via {{</text>
-<text x="60.0" y="565.5" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">source(&apos;raw&apos;, &apos;orders&apos;) }}</text>
+<path data-shape-id="box-5" data-role="alternative" d="M 51.09 304.22 Q 155.59 304.36 273.89 304.12 C 286.09 304.11, 296.11 313.92, 295.93 326.07 Q 295.57 486.74 295.97 639.81 C 296.10 652.06, 286.21 662.16, 273.97 662.19 Q 173.11 661.48 50.85 661.87 C 38.73 661.84, 29.03 652.27, 29.16 639.95 Q 28.99 477.49 29.01 326.16 C 28.85 313.73, 38.84 303.97, 51.14 304.23 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="162.5" y="337.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Raw Sources (Bronze)</text>
+<text x="162.5" y="363.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">sources.yml declarations</text>
+<circle cx="47.5" cy="387.3" r="2.9" fill="#171717"/>
+<text x="60.0" y="392.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">raw.orders,</text>
+<text x="60.0" y="413.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">raw.customers,</text>
+<text x="60.0" y="435.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">raw.payments</text>
+<circle cx="47.5" cy="457.4" r="2.9" fill="#171717"/>
+<text x="60.0" y="462.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Loaded by Auto Loader /</text>
+<text x="60.0" y="484.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Fivetran / Debezium</text>
+<circle cx="47.5" cy="506.1" r="2.9" fill="#171717"/>
+<text x="60.0" y="511.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Referenced via {{</text>
+<text x="60.0" y="532.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">source(&apos;raw&apos;, &apos;orders&apos;) }}</text>
 </g>
 <g data-node-id="box-6" data-depth="0">
-<path data-shape-id="box-6" data-role="metadata" d="M 382.21 303.92 Q 493.06 304.01 615.23 303.86 C 626.50 303.87, 635.92 313.56, 636.01 324.82 Q 636.38 479.52 636.16 640.95 C 636.09 652.58, 626.67 661.87, 614.89 661.77 Q 510.85 661.76 381.85 661.86 C 370.35 661.82, 361.13 652.75, 361.03 641.17 Q 360.85 481.60 360.98 324.99 C 360.83 313.27, 370.50 304.06, 382.21 304.05 Z" fill="#CFE6FB" stroke="#245C83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="498.5" y="337.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Staging (stg_*)</text>
-<text x="498.5" y="365.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">1:1 Clean Views</text>
-<circle cx="380.5" cy="390.8" r="2.9" fill="#171717"/>
-<text x="393.0" y="396.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Renaming, type casting,</text>
-<text x="393.0" y="418.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">UTC timestamps</text>
-<circle cx="380.5" cy="440.7" r="2.9" fill="#171717"/>
-<text x="393.0" y="446.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Zero joins or</text>
-<text x="393.0" y="468.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">aggregations</text>
-<circle cx="380.5" cy="490.6" r="2.9" fill="#171717"/>
-<text x="393.0" y="496.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Lightweight view</text>
-<text x="393.0" y="518.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">materialization</text>
-<rect x="376.0" y="538.3" width="245.0" height="31.8" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#245C83" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="385.0" y="553.9" text-anchor="start" font-family="'JetBrains Mono'" font-size="15.5" font-weight="400" fill="#171717">{{ config(materialized=&apos;view&apos;) }},SELECT id AS order_id,,  CAST(amt AS DECIMAL(18,2)) AS amt,FROM {{ source(&apos;raw&apos;, &apos;orders&apos;) }}</text>
+<path data-shape-id="box-6" data-role="metadata" d="M 383.18 303.93 Q 493.06 304.01 614.19 303.88 C 626.07 303.89, 635.93 313.98, 636.01 325.85 Q 636.32 479.52 636.14 639.96 C 636.08 652.14, 626.21 661.89, 613.91 661.81 Q 510.85 661.80 382.87 661.88 C 370.81 661.85, 361.11 652.28, 361.02 640.14 Q 360.87 481.60 360.98 325.99 C 360.86 313.74, 370.93 304.05, 383.18 304.04 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="498.5" y="337.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Staging (stg_*)</text>
+<text x="498.5" y="363.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">1:1 Clean Views</text>
+<circle cx="380.5" cy="387.3" r="2.9" fill="#171717"/>
+<text x="393.0" y="392.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Renaming, type casting,</text>
+<text x="393.0" y="413.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">UTC timestamps</text>
+<circle cx="380.5" cy="436.0" r="2.9" fill="#171717"/>
+<text x="393.0" y="441.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Zero joins or aggregations</text>
+<circle cx="380.5" cy="463.4" r="2.9" fill="#171717"/>
+<text x="393.0" y="468.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Lightweight view</text>
+<text x="393.0" y="490.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">materialization</text>
+<rect x="376.0" y="510.1" width="245.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="385.0" y="525.3" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">{{ config(materialized=&apos;view&apos;) }},SELECT id AS order_id,,  CAST(amt AS DECIMAL(18,2)) AS amt,FROM {{ source(&apos;raw&apos;, &apos;orders&apos;) }}</text>
 </g>
 <g data-node-id="box-7" data-depth="0">
-<path data-shape-id="box-7" data-role="governance" d="M 726.07 304.26 Q 842.48 303.60 976.15 304.28 C 987.56 303.86, 997.04 313.50, 997.01 324.79 Q 997.42 472.93 996.78 640.79 C 996.90 652.52, 987.56 662.19, 976.07 661.79 Q 850.98 662.10 726.20 661.99 C 714.53 662.11, 705.06 652.65, 704.99 640.78 Q 705.43 478.18 704.82 325.10 C 704.90 313.32, 714.38 303.94, 725.85 304.03 Z" fill="#EBDBF5" stroke="#67418B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="851.0" y="337.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Intermediate (int_*)</text>
-<text x="851.0" y="365.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">Business Logic &amp; Ephemeral</text>
-<text x="851.0" y="386.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">CTEs</text>
-<circle cx="725.5" cy="411.5" r="2.9" fill="#171717"/>
-<text x="738.0" y="416.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Multi-source joins,</text>
-<text x="738.0" y="438.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">deduplication, pivoting</text>
-<circle cx="725.5" cy="461.4" r="2.9" fill="#171717"/>
-<text x="738.0" y="466.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Materialized as ephemeral</text>
-<text x="738.0" y="488.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">or incremental</text>
-<circle cx="725.5" cy="511.4" r="2.9" fill="#171717"/>
-<text x="738.0" y="516.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Encapsulates reusable</text>
-<text x="738.0" y="538.7" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">domain rules</text>
-<rect x="721.0" y="559.1" width="260.0" height="31.8" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#67418B" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="730.0" y="574.7" text-anchor="start" font-family="'JetBrains Mono'" font-size="15.5" font-weight="400" fill="#171717">{{ config(materialized=&apos;ephemeral&apos;) }},SELECT o.*, p.payment_method,FROM {{ ref(&apos;stg_orders&apos;) }} o,LEFT JOIN {{ ref(&apos;stg_payments&apos;) }} p,  ON o.order_id = p.order_id</text>
+<path data-shape-id="box-7" data-role="governance" d="M 727.06 304.22 Q 842.48 303.66 975.13 304.24 C 987.11 303.88, 997.03 313.94, 997.01 325.83 Q 997.36 472.93 996.81 639.82 C 996.91 652.09, 987.12 662.16, 975.06 661.82 Q 850.98 662.09 727.17 661.99 C 714.95 662.09, 705.05 652.20, 704.99 639.81 Q 705.36 478.18 704.85 326.09 C 704.92 313.78, 714.83 303.95, 726.87 304.02 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="851.0" y="337.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Intermediate (int_*)</text>
+<text x="851.0" y="363.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Business Logic &amp; Ephemeral</text>
+<text x="851.0" y="383.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">CTEs</text>
+<circle cx="725.5" cy="407.4" r="2.9" fill="#171717"/>
+<text x="738.0" y="412.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Multi-source joins,</text>
+<text x="738.0" y="434.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">deduplication, pivoting</text>
+<circle cx="725.5" cy="456.1" r="2.9" fill="#171717"/>
+<text x="738.0" y="461.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Materialized as ephemeral</text>
+<text x="738.0" y="482.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">or incremental</text>
+<circle cx="725.5" cy="504.8" r="2.9" fill="#171717"/>
+<text x="738.0" y="510.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Encapsulates reusable</text>
+<text x="738.0" y="531.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">domain rules</text>
+<rect x="721.0" y="551.5" width="260.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="730.0" y="566.8" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">{{ config(materialized=&apos;ephemeral&apos;) }},SELECT o.*, p.payment_method,FROM {{ ref(&apos;stg_orders&apos;) }} o,LEFT JOIN {{ ref(&apos;stg_payments&apos;) }} p,  ON o.order_id = p.order_id</text>
 </g>
 <g data-node-id="box-8" data-depth="0">
-<path data-shape-id="box-8" data-role="primary" d="M 1078.79 304.27 Q 1197.07 303.94 1326.09 304.10 C 1337.51 303.90, 1346.87 313.54, 1346.82 324.97 Q 1346.71 473.61 1346.91 640.94 C 1347.19 652.73, 1337.52 661.84, 1326.17 661.93 Q 1213.88 661.73 1078.90 662.15 C 1067.24 662.09, 1057.93 652.55, 1057.83 641.20 Q 1057.42 491.60 1058.02 325.01 C 1057.97 313.46, 1067.49 304.02, 1079.12 304.08 Z" fill="#DEF5E6" stroke="#2A6445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1202.5" y="337.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Marts (fct_* / dim_*)</text>
-<text x="1202.5" y="365.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">Incremental &amp; Microbatch</text>
-<text x="1202.5" y="386.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">Tables</text>
-<circle cx="1077.5" cy="411.5" r="2.9" fill="#171717"/>
-<text x="1090.0" y="416.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Star schema facts &amp;</text>
-<text x="1090.0" y="438.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">dimensions for BI</text>
-<circle cx="1077.5" cy="461.4" r="2.9" fill="#171717"/>
-<text x="1090.0" y="466.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Atomic MERGE via</text>
-<text x="1090.0" y="488.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">unique_key=&apos;order_id&apos;</text>
-<circle cx="1077.5" cy="511.4" r="2.9" fill="#171717"/>
-<text x="1090.0" y="516.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Versioned public model</text>
-<text x="1090.0" y="538.7" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">contracts (dbt Mesh)</text>
-<rect x="1073.0" y="559.1" width="259.0" height="31.8" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#2A6445" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="1082.0" y="574.7" text-anchor="start" font-family="'JetBrains Mono'" font-size="15.5" font-weight="400" fill="#171717">{{ config(,  materialized=&apos;incremental&apos;,,  unique_key=&apos;order_id&apos;,) }},{% if is_incremental() %},WHERE updated_at &gt; (SELECT max(updated_at) FROM {{ this }}),{% endif %}</text>
+<path data-shape-id="box-8" data-role="primary" d="M 1079.82 304.23 Q 1197.07 303.95 1325.08 304.08 C 1337.07 303.92, 1346.89 313.97, 1346.85 325.98 Q 1346.76 473.61 1346.92 639.95 C 1347.16 652.27, 1337.09 661.87, 1325.14 661.94 Q 1213.88 661.77 1079.92 662.12 C 1067.72 662.08, 1057.94 652.11, 1057.86 640.17 Q 1057.51 491.60 1058.01 326.01 C 1057.98 313.90, 1067.92 304.02, 1080.10 304.07 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1202.5" y="337.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Marts (fct_* / dim_*)</text>
+<text x="1202.5" y="363.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Incremental &amp; Microbatch</text>
+<text x="1202.5" y="383.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Tables</text>
+<circle cx="1077.5" cy="407.4" r="2.9" fill="#171717"/>
+<text x="1090.0" y="412.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Star schema facts &amp;</text>
+<text x="1090.0" y="434.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">dimensions for BI</text>
+<circle cx="1077.5" cy="456.1" r="2.9" fill="#171717"/>
+<text x="1090.0" y="461.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Atomic MERGE via</text>
+<text x="1090.0" y="482.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">unique_key=&apos;order_id&apos;</text>
+<circle cx="1077.5" cy="504.8" r="2.9" fill="#171717"/>
+<text x="1090.0" y="510.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Versioned public model</text>
+<text x="1090.0" y="531.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">contracts (dbt Mesh)</text>
+<rect x="1073.0" y="551.5" width="259.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="1082.0" y="566.8" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">{{ config(,  materialized=&apos;incremental&apos;,,  unique_key=&apos;order_id&apos;,) }},{% if is_incremental() %},WHERE updated_at &gt; (SELECT max(updated_at) FROM {{ this }}),{% endif %}</text>
 </g>
   </g>
   <g data-layer="connectors">
 <g data-raw-connector-id="arrow-1" data-connector-kind="control">
-<path d="M 163.00 237.00 Q 162.71 269.25 163.00 301.50" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 156.21 291.76 L 163.00 304.00 L 169.79 291.76" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="117.9" y="254.0" width="90.2" height="22.7" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="163.0" y="269.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">SLA Check</text>
+<path d="M 163.00 237.00 Q 162.74 269.25 163.00 301.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 156.43 291.64 L 163.00 304.00 L 169.57 291.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="118.7" y="254.0" width="88.7" height="22.7" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="163.0" y="269.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">SLA Check</text>
 </g>
 <g data-raw-connector-id="arrow-2" data-connector-kind="data">
-<path d="M 225.89 303.34 Q 322.38 269.91 418.64 235.83" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 411.69 245.45 L 421.00 235.00 L 407.20 232.64" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="252.8" y="243.0" width="139.3" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="322.5" y="260.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Capture History</text>
+<path d="M 225.89 303.34 Q 322.37 269.87 418.64 235.83" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 411.51 245.29 L 421.00 235.00 L 407.16 232.88" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="256.0" y="243.3" width="133.1" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="322.5" y="260.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Capture History</text>
 </g>
 <g data-raw-connector-id="arrow-3" data-connector-kind="data">
-<path d="M 298.00 483.00 Q 328.25 482.67 358.50 483.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 348.76 489.79 L 361.00 483.00 L 348.76 476.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="288.5" y="456.5" width="79.9" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="328.5" y="474.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">source()</text>
+<path d="M 298.00 483.00 Q 328.25 482.70 358.50 483.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 348.64 489.57 L 361.00 483.00 L 348.64 476.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="290.2" y="456.8" width="76.6" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="328.5" y="473.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">source()</text>
 </g>
 <g data-raw-connector-id="arrow-4" data-connector-kind="data">
-<path d="M 638.00 483.00 Q 670.25 482.78 702.50 483.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 692.76 489.79 L 705.00 483.00 L 692.76 476.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="645.9" y="456.5" width="49.3" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="670.5" y="474.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">ref()</text>
+<path d="M 638.00 483.00 Q 670.25 482.81 702.50 483.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 692.64 489.57 L 705.00 483.00 L 692.64 476.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="646.8" y="456.8" width="47.4" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="670.5" y="473.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">ref()</text>
 </g>
 <g data-raw-connector-id="arrow-5" data-connector-kind="data">
-<path d="M 1000.00 483.00 Q 1027.75 483.32 1055.50 483.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 1045.76 489.79 L 1058.00 483.00 L 1045.76 476.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1003.4" y="456.5" width="49.3" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="1028.0" y="474.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">ref()</text>
+<path d="M 1000.00 483.00 Q 1027.75 483.29 1055.50 483.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1045.64 489.57 L 1058.00 483.00 L 1045.64 476.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1004.3" y="456.8" width="47.4" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1028.0" y="473.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">ref()</text>
 </g>
 <g data-raw-connector-id="arrow-6" data-connector-kind="control">
-<path d="M 806.05 235.44 Q 653.78 269.60 501.44 303.46" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 509.47 294.71 L 499.00 304.00 L 512.43 307.96" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 806.05 235.44 Q 653.78 269.59 501.44 303.46" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 509.63 294.89 L 499.00 304.00 L 512.50 307.72" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g data-raw-connector-id="arrow-7" data-connector-kind="control">
-<path d="M 851.00 237.00 Q 850.79 269.25 851.00 301.50" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 844.21 291.76 L 851.00 304.00 L 857.79 291.76" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="818.2" y="252.9" width="65.7" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="851.0" y="270.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#245C83">Assert</text>
+<path d="M 851.00 237.00 Q 850.81 269.25 851.00 301.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 844.43 291.64 L 851.00 304.00 L 857.57 291.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="819.5" y="253.2" width="63.0" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="851.0" y="270.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Assert</text>
 </g>
 <g data-raw-connector-id="arrow-8" data-connector-kind="control">
-<path d="M 904.91 235.59 Q 1014.67 269.73 1124.61 303.26" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 1113.30 306.88 L 1127.00 304.00 L 1117.30 293.91" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 904.91 235.59 Q 1014.68 269.70 1124.61 303.26" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 1113.25 306.64 L 1127.00 304.00 L 1117.12 294.08" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g data-raw-connector-id="arrow-9" data-connector-kind="data">
-<path d="M 1202.00 302.00 Q 1202.37 269.75 1202.00 237.50" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 1208.79 247.24 L 1202.00 235.00 L 1195.21 247.24" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1163.1" y="254.0" width="77.8" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="1202.0" y="269.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Governed</text>
-<text x="1202.0" y="286.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Metrics</text>
+<path d="M 1202.00 302.00 Q 1202.33 269.75 1202.00 237.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1208.57 247.36 L 1202.00 235.00 L 1195.43 247.36" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1163.7" y="254.0" width="76.5" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1202.0" y="269.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Governed</text>
+<text x="1202.0" y="286.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Metrics</text>
 </g>
   </g>
   <g data-layer="legend">
-<path data-shape-id="legend" data-role="neutral" d="M 51.97 679.80 Q 379.65 680.29 695.88 679.88 C 705.92 679.91, 714.00 688.12, 713.85 698.16 Q 714.00 739.18 713.86 778.15 C 714.13 788.09, 705.99 796.09, 695.87 796.20 Q 379.08 796.45 51.87 795.92 C 41.99 795.94, 33.98 787.89, 33.88 777.99 Q 34.09 737.38 33.98 697.89 C 34.04 688.11, 41.91 679.93, 52.12 680.25 Z" fill="#F3F5F7" stroke="#191919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="52.0" y="711.9" text-anchor="start" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Legend</text>
-<path d="M 52.0 730.6 L 124.0 730.6" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M 114.98 736.71 L 126.00 730.60 L 114.98 724.49" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="735.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">SQL Model Transformation DAG (ref() / source())</text>
-<path d="M 52.0 761.6 L 124.0 761.6" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="10 9"/>
-<path d="M 114.98 767.71 L 126.00 761.60 L 114.98 755.49" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="766.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Freshness Checks, Data Tests &amp; Governance Contracts</text>
+<path data-shape-id="legend" data-role="neutral" d="M 49.98 679.83 Q 379.65 680.25 697.90 679.90 C 706.82 679.92, 714.00 687.21, 713.87 696.14 Q 714.00 739.18 713.88 780.12 C 714.11 788.96, 706.88 796.08, 697.89 796.17 Q 379.08 796.38 49.89 795.93 C 41.10 795.95, 33.98 788.80, 33.90 780.00 Q 34.08 737.38 33.98 695.90 C 34.04 687.21, 41.04 679.94, 50.10 680.21 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52.0" y="711.0" text-anchor="start" font-family="'Playpen Sans'" font-size="20" font-weight="500" fill="#171717">Legend</text>
+<path d="M 52.0 729.9 L 124.0 729.9" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 114.87 735.82 L 126.00 729.90 L 114.87 723.98" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="735.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">SQL Model Transformation DAG (ref() / source())</text>
+<path d="M 52.0 760.3 L 124.0 760.3" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
+<path d="M 114.87 766.22 L 126.00 760.30 L 114.87 754.38" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="765.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Freshness Checks, Data Tests &amp; Governance Contracts</text>
 </g>
 </svg>

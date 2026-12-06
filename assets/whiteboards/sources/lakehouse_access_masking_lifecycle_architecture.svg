@@ -25,167 +25,167 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="808" fill="#FBFDFD"/>
+    <rect x="0" y="0" width="1376" height="808" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="58.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="32" font-weight="600" letter-spacing="-0.3" fill="#171717">Unity Catalog Fine-Grained Governance: Row Filters &amp; Dynamic Column Masking</text>
-    <text x="688.0" y="92.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="25" font-weight="500" letter-spacing="-0.1" fill="#171717">Zero-Copy SQL Policy Evaluation by Identity Group (Entra ID / Okta) + Immutable system.access.audit</text>
+    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="32" font-weight="600" letter-spacing="-0.2" fill="#171717">Unity Catalog Fine-Grained Governance: Row Filters &amp; Dynamic Column Masking</text>
+    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">Zero-Copy SQL Policy Evaluation by Identity Group (Entra ID / Okta) + Immutable system.access.audit</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="metadata" d="M 49.93 111.81 Q 173.43 111.66 318.03 112.21 C 329.67 111.94, 339.10 121.45, 339.19 133.06 Q 339.45 213.83 339.10 303.81 C 339.05 315.46, 329.65 325.18, 318.04 325.25 Q 196.21 324.71 50.08 324.84 C 38.39 324.97, 29.17 315.58, 28.94 304.07 Q 29.27 215.83 28.72 132.88 C 28.97 121.56, 38.47 112.15, 49.86 111.86 Z" fill="#CFE6FB" stroke="#245C83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="184.0" y="142.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.4" font-weight="500" fill="#171717">1. Authenticated Identities</text>
-<text x="184.0" y="167.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.8" font-weight="500" fill="#333333">Entra ID / Okta / SCIM Groups</text>
-<circle cx="50.5" cy="189.5" r="2.9" fill="#171717"/>
-<text x="63.0" y="194.2" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">finance_admin: Full global access</text>
-<text x="63.0" y="213.5" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">+ unmasked PII</text>
-<circle cx="50.5" cy="233.1" r="2.9" fill="#171717"/>
-<text x="63.0" y="237.8" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">eu_sales_analyst: Filtered to</text>
-<text x="63.0" y="257.1" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">region=&apos;EU&apos;, SSN masked</text>
-<circle cx="50.5" cy="276.6" r="2.9" fill="#171717"/>
-<text x="63.0" y="281.3" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">external_partner: Restricted to</text>
-<text x="63.0" y="300.6" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">anonymized aggregates only</text>
+<path data-shape-id="box-1" data-role="metadata" d="M 50.94 111.84 Q 173.43 111.71 317.03 112.18 C 329.21 111.95, 339.08 121.89, 339.16 134.05 Q 339.38 213.83 339.08 302.84 C 339.04 315.03, 329.19 325.15, 317.04 325.21 Q 196.21 324.75 51.06 324.87 C 38.84 324.97, 29.15 315.13, 28.95 303.06 Q 29.23 215.83 28.77 133.90 C 28.98 121.98, 38.90 112.13, 50.88 111.88 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="184.0" y="142.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="500" fill="#171717">1. Authenticated Identities</text>
+<text x="184.0" y="167.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.1" font-weight="500" fill="#2A2A2A">Entra ID / Okta / SCIM Groups</text>
+<circle cx="50.5" cy="188.6" r="2.9" fill="#171717"/>
+<text x="63.0" y="193.4" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">finance_admin: Full global</text>
+<text x="63.0" y="213.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">access + unmasked PII</text>
+<circle cx="50.5" cy="233.9" r="2.9" fill="#171717"/>
+<text x="63.0" y="238.7" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">eu_sales_analyst: Filtered to</text>
+<text x="63.0" y="258.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">region=&apos;EU&apos;, SSN masked</text>
+<circle cx="50.5" cy="279.1" r="2.9" fill="#171717"/>
+<text x="63.0" y="284.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">external_partner: Restricted to</text>
+<text x="63.0" y="303.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">anonymized aggregates only</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="governance" d="M 410.86 112.22 Q 659.29 112.34 961.97 112.13 C 973.65 111.84, 983.13 121.30, 982.93 133.05 Q 983.25 218.88 982.78 303.90 C 983.03 315.75, 973.48 325.06, 962.20 325.18 Q 708.04 324.80 410.99 325.03 C 399.56 325.17, 390.03 315.75, 389.88 303.93 Q 389.39 212.47 389.72 133.06 C 389.82 121.30, 399.28 112.04, 410.81 112.28 Z" fill="#EBDBF5" stroke="#67418B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="686.5" y="144.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">2. Unity Catalog Policy Engine (Evaluated at Query</text>
-<text x="686.5" y="170.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Plan Time)</text>
-<text x="686.5" y="198.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">Single Source Table — Zero Duplicate Views or Data Copies</text>
-<rect x="408.0" y="211.1" width="557.0" height="31.8" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#67418B" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="417.0" y="226.7" text-anchor="start" font-family="'JetBrains Mono'" font-size="15.5" font-weight="400" fill="#171717">-- Column Mask UDF (applied transparently to ssn column),CREATE FUNCTION mask_ssn(ssn STRING) RETURN,  CASE WHEN is_account_group_member(&apos;finance_admin&apos;) THEN ssn,       ELSE CONCAT(&apos;XXX-XX-&apos;, RIGHT(ssn, 4)) END;,-- Row Filter UDF (injected as WHERE predicate by Catalyst),CREATE FUNCTION eu_filter(region STRING) RETURN,  is_account_group_member(&apos;finance_admin&apos;) OR region = &apos;EU&apos;;</text>
+<path data-shape-id="box-2" data-role="governance" d="M 411.88 112.18 Q 659.29 112.29 960.98 112.11 C 973.20 111.86, 983.11 121.76, 982.94 134.04 Q 983.21 218.88 982.81 302.92 C 983.03 315.28, 973.05 325.05, 961.17 325.15 Q 708.04 324.83 411.99 325.02 C 399.99 325.14, 390.03 315.28, 389.90 302.94 Q 389.49 212.47 389.77 134.05 C 389.85 121.77, 399.74 112.03, 411.84 112.23 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="686.5" y="144.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">2. Unity Catalog Policy Engine (Evaluated at Query</text>
+<text x="686.5" y="168.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Plan Time)</text>
+<text x="686.5" y="194.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Single Source Table — Zero Duplicate Views or Data Copies</text>
+<rect x="408.0" y="207.7" width="557.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="417.0" y="222.9" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">-- Column Mask UDF (applied transparently to ssn column),CREATE FUNCTION mask_ssn(ssn STRING) RETURN,  CASE WHEN is_account_group_member(&apos;finance_admin&apos;) THEN ssn,       ELSE CONCAT(&apos;XXX-XX-&apos;, RIGHT(ssn, 4)) END;,-- Row Filter UDF (injected as WHERE predicate by Catalyst),CREATE FUNCTION eu_filter(region STRING) RETURN,  is_account_group_member(&apos;finance_admin&apos;) OR region = &apos;EU&apos;;</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="neutral" d="M 1056.13 111.75 Q 1192.73 111.88 1324.94 111.84 C 1336.47 111.99, 1346.15 121.38, 1345.94 132.88 Q 1345.95 221.46 1346.14 303.99 C 1345.98 315.47, 1336.55 324.88, 1324.95 324.73 Q 1201.74 324.78 1056.20 324.92 C 1044.44 324.92, 1035.11 315.46, 1035.22 304.05 Q 1034.44 224.09 1034.82 132.97 C 1035.09 121.48, 1044.35 112.06, 1056.09 111.94 Z" fill="#F3F5F7" stroke="#191919" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1190.5" y="141.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="18.5" font-weight="500" fill="#171717">3. Immutable Audit Log</text>
-<text x="1190.5" y="165.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.4" font-weight="500" fill="#333333">system.access.audit</text>
-<circle cx="1056.5" cy="185.4" r="2.9" fill="#171717"/>
-<text x="1069.0" y="189.7" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">Records user identity, query SQL,</text>
-<text x="1069.0" y="207.3" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">table accessed &amp; policy applied</text>
-<circle cx="1056.5" cy="225.5" r="2.9" fill="#171717"/>
-<text x="1069.0" y="229.9" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">All 3 personas (including External</text>
-<text x="1069.0" y="247.4" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">Partner) pass through Policy Engine</text>
-<circle cx="1056.5" cy="265.7" r="2.9" fill="#171717"/>
-<text x="1069.0" y="270.0" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">Tamper-evident Delta logs for GDPR</text>
-<text x="1069.0" y="287.6" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">/ SOC 2 audits</text>
+<path data-shape-id="box-3" data-role="neutral" d="M 1057.11 111.79 Q 1192.73 111.89 1323.95 111.87 C 1336.04 111.99, 1346.13 121.83, 1345.95 133.90 Q 1345.96 221.46 1346.12 302.99 C 1345.98 315.05, 1336.11 324.89, 1323.96 324.77 Q 1201.74 324.81 1057.17 324.93 C 1044.88 324.93, 1035.09 315.03, 1035.19 303.05 Q 1034.53 224.09 1034.84 133.97 C 1035.07 121.92, 1044.81 112.05, 1057.08 111.95 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1190.5" y="141.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.6" font-weight="500" fill="#171717">3. Immutable Audit Log</text>
+<text x="1190.5" y="163.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.7" font-weight="500" fill="#2A2A2A">system.access.audit</text>
+<circle cx="1056.5" cy="183.9" r="2.9" fill="#171717"/>
+<text x="1069.0" y="188.3" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">Records user identity, query SQL,</text>
+<text x="1069.0" y="206.2" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">table accessed &amp; policy applied</text>
+<circle cx="1056.5" cy="224.7" r="2.9" fill="#171717"/>
+<text x="1069.0" y="229.1" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">All 3 personas (including External</text>
+<text x="1069.0" y="247.1" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">Partner) pass through Policy Engine</text>
+<circle cx="1056.5" cy="265.6" r="2.9" fill="#171717"/>
+<text x="1069.0" y="270.0" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">Tamper-evident Delta logs for GDPR</text>
+<text x="1069.0" y="287.9" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">/ SOC 2 audits</text>
 </g>
 <g data-node-id="box-4" data-depth="0">
-<path data-shape-id="box-4" data-role="primary" d="M 49.82 384.84 Q 215.23 384.69 420.86 385.11 C 432.47 384.92, 441.97 394.45, 442.21 406.03 Q 442.18 527.27 441.73 636.88 C 442.08 648.55, 432.67 658.07, 420.92 657.82 Q 248.33 658.28 50.15 657.99 C 38.47 657.84, 29.12 648.50, 28.86 637.02 Q 28.59 514.86 28.98 406.20 C 29.17 394.55, 38.28 385.15, 50.13 384.89 Z" fill="#DEF5E6" stroke="#2A6445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="235.5" y="418.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Result A: finance_admin (Full</text>
-<text x="235.5" y="444.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Unmasked)</text>
-<rect x="47.0" y="476.0" width="377.0" height="136.0" rx="8" fill="#FFFFFF" fill-opacity="0.72" stroke="#2A6445" stroke-width="1.2" stroke-opacity="0.5"/>
-<rect x="47.0" y="476.0" width="377.0" height="34.0" rx="8" fill="#DEF5E6" fill-opacity="0.8"/>
-<text x="94.1" y="499.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="600" fill="#171717">CustID</text>
-<text x="188.4" y="499.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="600" fill="#171717">Name</text>
-<text x="282.6" y="499.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="600" fill="#171717">Region</text>
-<text x="376.9" y="499.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="600" fill="#171717">SSN</text>
-<line x1="47.0" y1="510.0" x2="424.0" y2="510.0" stroke="#2A6445" stroke-width="0.9" stroke-opacity="0.35"/>
-<text x="94.1" y="533.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">101</text>
-<text x="188.4" y="533.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">Alice Smith</text>
-<text x="282.6" y="533.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">EU</text>
-<text x="376.9" y="533.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">123-45-6789</text>
-<line x1="47.0" y1="544.0" x2="424.0" y2="544.0" stroke="#2A6445" stroke-width="0.9" stroke-opacity="0.35"/>
-<text x="94.1" y="567.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">102</text>
-<text x="188.4" y="567.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">Bob Jones</text>
-<text x="282.6" y="567.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">US</text>
-<text x="376.9" y="567.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">987-65-4321</text>
-<line x1="47.0" y1="578.0" x2="424.0" y2="578.0" stroke="#2A6445" stroke-width="0.9" stroke-opacity="0.35"/>
-<text x="94.1" y="601.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">103</text>
-<text x="188.4" y="601.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">Clara Weber</text>
-<text x="282.6" y="601.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">EU</text>
-<text x="376.9" y="601.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">555-12-3456</text>
+<path data-shape-id="box-4" data-role="primary" d="M 50.85 384.86 Q 215.23 384.73 419.89 385.09 C 432.04 384.93, 441.97 394.89, 442.18 407.02 Q 442.15 527.27 441.77 635.89 C 442.06 648.11, 432.21 658.06, 419.94 657.85 Q 248.33 658.24 51.13 658.00 C 38.91 657.87, 29.11 648.06, 28.88 636.02 Q 28.66 514.86 28.98 407.17 C 29.14 394.97, 38.74 385.12, 51.11 384.91 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="235.5" y="418.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Result A: finance_admin (Full</text>
+<text x="235.5" y="442.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Unmasked)</text>
+<rect x="47.0" y="472.8" width="377.0" height="136.0" rx="8" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.5"/>
+<rect x="47.0" y="472.8" width="377.0" height="34.0" rx="8" fill="#B9E7CD" fill-opacity="0.8"/>
+<text x="94.1" y="495.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="600" fill="#171717">CustID</text>
+<text x="188.4" y="495.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="600" fill="#171717">Name</text>
+<text x="282.6" y="495.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="600" fill="#171717">Region</text>
+<text x="376.9" y="495.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="600" fill="#171717">SSN</text>
+<line x1="47.0" y1="506.8" x2="424.0" y2="506.8" stroke="#1A1A1A" stroke-width="0.9" stroke-opacity="0.35"/>
+<text x="94.1" y="529.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">101</text>
+<text x="188.4" y="529.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">Alice Smith</text>
+<text x="282.6" y="529.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">EU</text>
+<text x="376.9" y="529.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">123-45-6789</text>
+<line x1="47.0" y1="540.8" x2="424.0" y2="540.8" stroke="#1A1A1A" stroke-width="0.9" stroke-opacity="0.35"/>
+<text x="94.1" y="563.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">102</text>
+<text x="188.4" y="563.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">Bob Jones</text>
+<text x="282.6" y="563.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">US</text>
+<text x="376.9" y="563.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">987-65-4321</text>
+<line x1="47.0" y1="574.8" x2="424.0" y2="574.8" stroke="#1A1A1A" stroke-width="0.9" stroke-opacity="0.35"/>
+<text x="94.1" y="597.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">103</text>
+<text x="188.4" y="597.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">Clara Weber</text>
+<text x="282.6" y="597.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">EU</text>
+<text x="376.9" y="597.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">555-12-3456</text>
 </g>
 <g data-node-id="box-5" data-depth="0">
-<path data-shape-id="box-5" data-role="alternative" d="M 499.21 384.92 Q 686.38 385.62 878.01 385.18 C 889.48 385.03, 899.17 394.36, 899.08 406.17 Q 898.75 529.44 899.17 636.97 C 899.18 648.45, 889.65 658.05, 877.96 657.82 Q 698.85 658.33 498.85 657.78 C 487.30 658.08, 478.04 648.48, 478.03 637.14 Q 478.15 529.63 477.79 406.00 C 478.01 394.39, 487.43 385.05, 498.80 385.08 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="688.5" y="418.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Result B: eu_sales_analyst (RLS +</text>
-<text x="688.5" y="444.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Masked)</text>
-<circle cx="500.5" cy="474.6" r="2.9" fill="#171717"/>
-<text x="513.0" y="480.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">US row (102) hidden by Row Filter; ALL</text>
-<text x="513.0" y="501.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">SSN rows consistently masked.</text>
-<rect x="496.0" y="535.9" width="385.0" height="102.0" rx="8" fill="#FFFFFF" fill-opacity="0.72" stroke="#C08331" stroke-width="1.2" stroke-opacity="0.5"/>
-<rect x="496.0" y="535.9" width="385.0" height="34.0" rx="8" fill="#FCEBC9" fill-opacity="0.8"/>
-<text x="544.1" y="559.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="600" fill="#171717">CustID</text>
-<text x="640.4" y="559.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="600" fill="#171717">Name</text>
-<text x="736.6" y="559.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="600" fill="#171717">Region</text>
-<text x="832.9" y="559.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="600" fill="#171717">SSN (Masked)</text>
-<line x1="496.0" y1="569.9" x2="881.0" y2="569.9" stroke="#C08331" stroke-width="0.9" stroke-opacity="0.35"/>
-<text x="544.1" y="593.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">101</text>
-<text x="640.4" y="593.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">Alice Smith</text>
-<text x="736.6" y="593.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">EU</text>
-<text x="832.9" y="593.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">XXX-XX-6789</text>
-<line x1="496.0" y1="603.9" x2="881.0" y2="603.9" stroke="#C08331" stroke-width="0.9" stroke-opacity="0.35"/>
-<text x="544.1" y="627.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">103</text>
-<text x="640.4" y="627.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">Clara Weber</text>
-<text x="736.6" y="627.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">EU</text>
-<text x="832.9" y="627.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">XXX-XX-3456</text>
+<path data-shape-id="box-5" data-role="alternative" d="M 500.18 384.93 Q 686.38 385.52 877.01 385.15 C 889.05 385.03, 899.14 394.82, 899.07 407.14 Q 898.79 529.44 899.15 635.97 C 899.15 648.02, 889.19 658.05, 876.97 657.85 Q 698.85 658.28 499.87 657.81 C 487.76 658.06, 478.03 648.05, 478.03 636.12 Q 478.13 529.63 477.83 407.00 C 478.01 394.84, 487.88 385.04, 499.83 385.06 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="688.5" y="418.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Result B: eu_sales_analyst (RLS +</text>
+<text x="688.5" y="442.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Masked)</text>
+<circle cx="500.5" cy="470.5" r="2.9" fill="#171717"/>
+<text x="513.0" y="475.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">US row (102) hidden by Row Filter; ALL</text>
+<text x="513.0" y="497.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">SSN rows consistently masked.</text>
+<rect x="496.0" y="530.5" width="385.0" height="102.0" rx="8" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.5"/>
+<rect x="496.0" y="530.5" width="385.0" height="34.0" rx="8" fill="#FDDA88" fill-opacity="0.8"/>
+<text x="544.1" y="553.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="600" fill="#171717">CustID</text>
+<text x="640.4" y="553.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="600" fill="#171717">Name</text>
+<text x="736.6" y="553.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="600" fill="#171717">Region</text>
+<text x="832.9" y="553.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="600" fill="#171717">SSN (Masked)</text>
+<line x1="496.0" y1="564.5" x2="881.0" y2="564.5" stroke="#1A1A1A" stroke-width="0.9" stroke-opacity="0.35"/>
+<text x="544.1" y="587.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">101</text>
+<text x="640.4" y="587.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">Alice Smith</text>
+<text x="736.6" y="587.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">EU</text>
+<text x="832.9" y="587.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">XXX-XX-6789</text>
+<line x1="496.0" y1="598.5" x2="881.0" y2="598.5" stroke="#1A1A1A" stroke-width="0.9" stroke-opacity="0.35"/>
+<text x="544.1" y="621.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">103</text>
+<text x="640.4" y="621.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">Clara Weber</text>
+<text x="736.6" y="621.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">EU</text>
+<text x="832.9" y="621.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">XXX-XX-3456</text>
 </g>
 <g data-node-id="box-6" data-depth="0">
-<path data-shape-id="box-6" data-role="alternative" d="M 957.22 385.20 Q 1125.46 384.79 1325.91 384.87 C 1337.51 385.02, 1347.15 394.29, 1346.83 406.11 Q 1347.24 519.57 1346.99 636.95 C 1346.99 648.74, 1337.52 657.83, 1326.08 658.23 Q 1138.19 658.54 956.92 658.05 C 945.27 658.17, 936.02 648.61, 935.99 637.02 Q 936.47 516.89 935.75 406.02 C 936.07 394.28, 945.35 384.84, 956.77 384.83 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1141.5" y="418.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Result C: external_partner</text>
-<text x="1141.5" y="444.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">(Aggregated Only)</text>
-<circle cx="958.5" cy="474.6" r="2.9" fill="#171717"/>
-<text x="971.0" y="480.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Direct table SELECT denied; granted</text>
-<text x="971.0" y="501.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">SELECT only on anonymized Gold view.</text>
-<rect x="954.0" y="535.9" width="375.0" height="102.0" rx="8" fill="#FFFFFF" fill-opacity="0.72" stroke="#C08331" stroke-width="1.2" stroke-opacity="0.5"/>
-<rect x="954.0" y="535.9" width="375.0" height="34.0" rx="8" fill="#FCEBC9" fill-opacity="0.8"/>
-<text x="1016.5" y="559.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="600" fill="#171717">Region</text>
-<text x="1141.5" y="559.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="600" fill="#171717">Active Customers</text>
-<text x="1266.5" y="559.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="600" fill="#171717">Avg Order Value</text>
-<line x1="954.0" y1="569.9" x2="1329.0" y2="569.9" stroke="#C08331" stroke-width="0.9" stroke-opacity="0.35"/>
-<text x="1016.5" y="593.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">EU</text>
-<text x="1141.5" y="593.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">14,280</text>
-<text x="1266.5" y="593.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">EUR 245.50</text>
-<line x1="954.0" y1="603.9" x2="1329.0" y2="603.9" stroke="#C08331" stroke-width="0.9" stroke-opacity="0.35"/>
-<text x="1016.5" y="627.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">US</text>
-<text x="1141.5" y="627.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">22,910</text>
-<text x="1266.5" y="627.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">USD 289.00</text>
+<path data-shape-id="box-6" data-role="alternative" d="M 958.19 385.17 Q 1125.46 384.83 1324.93 384.89 C 1337.07 385.02, 1347.12 394.76, 1346.85 407.09 Q 1347.20 519.57 1346.99 635.96 C 1346.99 648.27, 1337.08 657.86, 1325.06 658.19 Q 1138.19 658.45 957.94 658.04 C 945.74 658.15, 936.01 648.16, 935.99 636.02 Q 936.40 516.89 935.79 407.02 C 936.06 394.75, 945.81 384.86, 957.81 384.85 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1141.5" y="418.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Result C: external_partner</text>
+<text x="1141.5" y="442.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">(Aggregated Only)</text>
+<circle cx="958.5" cy="470.5" r="2.9" fill="#171717"/>
+<text x="971.0" y="475.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Direct table SELECT denied; granted</text>
+<text x="971.0" y="497.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">SELECT only on anonymized Gold view.</text>
+<rect x="954.0" y="530.5" width="375.0" height="102.0" rx="8" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.5"/>
+<rect x="954.0" y="530.5" width="375.0" height="34.0" rx="8" fill="#FDDA88" fill-opacity="0.8"/>
+<text x="1016.5" y="553.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="600" fill="#171717">Region</text>
+<text x="1141.5" y="553.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="600" fill="#171717">Active Customers</text>
+<text x="1266.5" y="553.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="600" fill="#171717">Avg Order Value</text>
+<line x1="954.0" y1="564.5" x2="1329.0" y2="564.5" stroke="#1A1A1A" stroke-width="0.9" stroke-opacity="0.35"/>
+<text x="1016.5" y="587.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">EU</text>
+<text x="1141.5" y="587.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">14,280</text>
+<text x="1266.5" y="587.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">EUR 245.50</text>
+<line x1="954.0" y1="598.5" x2="1329.0" y2="598.5" stroke="#1A1A1A" stroke-width="0.9" stroke-opacity="0.35"/>
+<text x="1016.5" y="621.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">US</text>
+<text x="1141.5" y="621.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">22,910</text>
+<text x="1266.5" y="621.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">USD 289.00</text>
 </g>
   </g>
   <g data-layer="connectors">
 <g data-raw-connector-id="arrow-1" data-connector-kind="data">
-<path d="M 341.00 218.00 Q 364.25 218.42 387.50 218.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 377.76 224.79 L 390.00 218.00 L 377.76 211.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="331.5" y="184.3" width="66.0" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="364.5" y="200.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Query +</text>
-<text x="364.5" y="216.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">JWT</text>
+<path d="M 341.00 218.00 Q 364.25 218.38 387.50 218.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 377.64 224.57 L 390.00 218.00 L 377.64 211.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="332.0" y="184.3" width="65.0" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="364.5" y="200.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Query +</text>
+<text x="364.5" y="216.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">JWT</text>
 </g>
 <g data-raw-connector-id="arrow-2" data-connector-kind="control">
-<path d="M 986.00 218.00 Q 1009.25 217.67 1032.50 218.00" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 1022.76 224.79 L 1035.00 218.00 L 1022.76 211.21" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="983.0" y="184.3" width="53.0" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="1009.5" y="200.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Audit</text>
-<text x="1009.5" y="216.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Event</text>
+<path d="M 986.00 218.00 Q 1009.25 217.70 1032.50 218.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 1022.64 224.57 L 1035.00 218.00 L 1022.64 211.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="983.4" y="184.3" width="52.2" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1009.5" y="200.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Audit</text>
+<text x="1009.5" y="216.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Event</text>
 </g>
 <g data-raw-connector-id="arrow-3" data-connector-kind="data">
-<path d="M 514.04 325.42 Q 376.19 354.68 238.44 384.48" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 246.55 375.80 L 236.00 385.00 L 249.40 389.07" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="322.2" y="328.5" width="107.6" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="376.0" y="346.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Admin View</text>
+<path d="M 514.04 325.42 Q 376.19 354.71 238.44 384.48" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 246.71 375.98 L 236.00 385.00 L 249.46 388.84" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="324.5" y="328.8" width="102.9" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="376.0" y="345.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Admin View</text>
 </g>
 <g data-raw-connector-id="arrow-4" data-connector-kind="data">
-<path d="M 688.00 327.00 Q 688.29 354.75 688.00 382.50" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 681.21 372.76 L 688.00 385.00 L 694.79 372.76" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="660.3" y="331.7" width="55.3" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="688.0" y="347.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">RLS +</text>
-<text x="688.0" y="364.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Mask</text>
+<path d="M 688.00 327.00 Q 688.26 354.75 688.00 382.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 681.43 372.64 L 688.00 385.00 L 694.57 372.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="660.8" y="331.7" width="54.5" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="688.0" y="347.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">RLS +</text>
+<text x="688.0" y="364.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Mask</text>
 </g>
 <g data-raw-connector-id="arrow-5" data-connector-kind="data">
-<path d="M 861.96 325.42 Q 1000.29 354.78 1138.56 384.48" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 1127.61 389.08 L 1141.00 385.00 L 1130.44 375.81" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="953.0" y="328.5" width="95.1" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="1000.5" y="346.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Safe View</text>
+<path d="M 861.96 325.42 Q 1000.29 354.80 1138.56 384.48" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1127.54 388.85 L 1141.00 385.00 L 1130.28 375.99" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="955.0" y="328.8" width="91.0" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1000.5" y="345.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Safe View</text>
 </g>
   </g>
   <g data-layer="legend">
-<path data-shape-id="legend" data-role="neutral" d="M 51.80 676.17 Q 346.53 676.38 696.20 676.07 C 705.94 675.99, 714.06 684.03, 714.18 693.81 Q 714.08 731.01 713.82 773.99 C 713.93 784.08, 705.98 792.13, 696.10 791.93 Q 377.75 791.61 51.91 792.06 C 42.20 792.04, 33.85 783.95, 34.26 773.89 Q 34.47 731.24 33.99 694.15 C 34.04 684.06, 42.07 675.95, 52.16 676.17 Z" fill="#F3F5F7" stroke="#191919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="52.0" y="707.9" text-anchor="start" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Legend</text>
-<path d="M 52.0 726.6 L 124.0 726.6" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M 114.98 732.71 L 126.00 726.60 L 114.98 720.49" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="731.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Governed Query &amp; Filtered Result Flow</text>
-<path d="M 52.0 757.6 L 124.0 757.6" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="10 9"/>
-<path d="M 114.98 763.71 L 126.00 757.60 L 114.98 751.49" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="762.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Policy Enforcement &amp; Audit Log Telemetry</text>
+<path data-shape-id="legend" data-role="neutral" d="M 49.83 676.15 Q 346.53 676.33 698.17 676.06 C 706.84 675.99, 714.05 683.14, 714.15 691.84 Q 714.07 731.01 713.85 775.99 C 713.94 784.95, 706.87 792.11, 698.08 791.94 Q 377.75 791.67 49.92 792.05 C 41.28 792.03, 33.87 784.84, 34.22 775.91 Q 34.40 731.24 33.99 692.12 C 34.03 683.17, 41.17 675.96, 50.14 676.14 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52.0" y="707.0" text-anchor="start" font-family="'Playpen Sans'" font-size="20" font-weight="500" fill="#171717">Legend</text>
+<path d="M 52.0 725.9 L 124.0 725.9" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 114.87 731.82 L 126.00 725.90 L 114.87 719.98" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="731.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Governed Query &amp; Filtered Result Flow</text>
+<path d="M 52.0 756.3 L 124.0 756.3" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
+<path d="M 114.87 762.22 L 126.00 756.30 L 114.87 750.38" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="761.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Policy Enforcement &amp; Audit Log Telemetry</text>
 </g>
 </svg>

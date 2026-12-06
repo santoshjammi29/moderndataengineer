@@ -25,72 +25,72 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="859" fill="#FBFDFD"/>
+    <rect x="0" y="0" width="1376" height="859" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="58.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="35" font-weight="600" letter-spacing="-0.3" fill="#171717">Delta Lake 3.2+ vs Apache Iceberg 1.5+ — Metadata &amp; Storage Architecture</text>
-    <text x="688.0" y="92.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="25" font-weight="500" letter-spacing="-0.1" fill="#171717">Linear Transaction Log + Liquid Clustering + UniForm vs 3-Tier Snapshot Tree + Hidden Partitioning</text>
+    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="34" font-weight="600" letter-spacing="-0.2" fill="#171717">Delta Lake 3.2+ vs Apache Iceberg 1.5+ — Metadata &amp; Storage Architecture</text>
+    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">Linear Transaction Log + Liquid Clustering + UniForm vs 3-Tier Snapshot Tree + Hidden Partitioning</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="metadata" d="M 49.78 107.17 Q 343.90 106.82 652.79 107.21 C 664.59 106.90, 674.13 116.50, 674.11 127.93 Q 674.20 337.43 673.87 530.20 C 674.16 541.58, 664.63 551.10, 652.91 551.09 Q 371.01 550.68 50.15 550.76 C 38.35 550.98, 28.81 541.61, 29.11 530.15 Q 28.53 337.12 28.92 128.16 C 29.07 116.42, 38.35 107.01, 49.85 106.85 Z" fill="#CFE6FB" stroke="#245C83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="351.5" y="140.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Delta Lake 3.2+ Architecture</text>
-<text x="351.5" y="168.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">Linear _delta_log + Liquid Clustering + Deletion Vectors</text>
-<circle cx="51.5" cy="193.8" r="2.9" fill="#171717"/>
-<text x="64.0" y="199.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Pointer: _last_checkpoint points to latest checkpoint.parquet (every</text>
-<text x="64.0" y="221.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">100 commits in Delta 3.x)</text>
-<circle cx="51.5" cy="243.7" r="2.9" fill="#171717"/>
-<text x="64.0" y="249.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Commits: 20-digit JSON files (00000000000000000000.json)</text>
-<text x="64.0" y="271.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">listing AddFile / RemoveFile actions</text>
-<circle cx="51.5" cy="293.6" r="2.9" fill="#171717"/>
-<text x="64.0" y="299.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Deletes: Deletion Vectors (compact .bin Roaring Bitmaps) for fast</text>
-<text x="64.0" y="321.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Merge-on-Read</text>
-<circle cx="51.5" cy="343.5" r="2.9" fill="#171717"/>
-<text x="64.0" y="348.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Layout Evolution: Liquid Clustering (CLUSTER BY) evolves keys</text>
-<text x="64.0" y="370.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">in-place without full rewrite</text>
-<circle cx="51.5" cy="393.5" r="2.9" fill="#171717"/>
-<text x="64.0" y="398.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Interoperability: Delta UniForm auto-generates Iceberg metadata for</text>
-<text x="64.0" y="420.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Snowflake / Trino / BigQuery</text>
+<path data-shape-id="box-1" data-role="metadata" d="M 50.81 107.14 Q 343.90 106.85 651.82 107.18 C 664.14 106.92, 674.11 116.93, 674.09 128.94 Q 674.17 337.43 673.89 529.17 C 674.13 541.13, 664.18 551.08, 651.92 551.08 Q 371.01 550.73 51.12 550.79 C 38.81 550.98, 28.84 541.16, 29.09 529.12 Q 28.60 337.12 28.93 129.13 C 29.06 116.87, 38.81 107.01, 50.87 106.87 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="351.5" y="140.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Delta Lake 3.2+ Architecture</text>
+<text x="351.5" y="166.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Linear _delta_log + Liquid Clustering + Deletion Vectors</text>
+<circle cx="51.5" cy="190.3" r="2.9" fill="#171717"/>
+<text x="64.0" y="195.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Pointer: _last_checkpoint points to latest checkpoint.parquet (every</text>
+<text x="64.0" y="216.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">100 commits in Delta 3.x)</text>
+<circle cx="51.5" cy="239.0" r="2.9" fill="#171717"/>
+<text x="64.0" y="244.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Commits: 20-digit JSON files (00000000000000000000.json) listing</text>
+<text x="64.0" y="265.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">AddFile / RemoveFile actions</text>
+<circle cx="51.5" cy="287.7" r="2.9" fill="#171717"/>
+<text x="64.0" y="293.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Deletes: Deletion Vectors (compact .bin Roaring Bitmaps) for fast</text>
+<text x="64.0" y="314.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Merge-on-Read</text>
+<circle cx="51.5" cy="336.4" r="2.9" fill="#171717"/>
+<text x="64.0" y="341.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Layout Evolution: Liquid Clustering (CLUSTER BY) evolves keys</text>
+<text x="64.0" y="363.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">in-place without full rewrite</text>
+<circle cx="51.5" cy="385.1" r="2.9" fill="#171717"/>
+<text x="64.0" y="390.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Interoperability: Delta UniForm auto-generates Iceberg metadata for</text>
+<text x="64.0" y="411.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Snowflake / Trino / BigQuery</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="governance" d="M 722.97 107.26 Q 1007.74 106.59 1326.11 107.10 C 1337.76 106.92, 1347.10 116.42, 1346.72 128.18 Q 1347.00 318.97 1346.71 529.91 C 1346.98 541.50, 1337.72 551.12, 1325.97 551.19 Q 1028.32 550.67 723.13 551.13 C 711.45 551.16, 701.94 541.66, 702.12 530.12 Q 702.62 338.11 702.15 128.12 C 701.81 116.41, 711.40 107.14, 722.83 107.09 Z" fill="#EBDBF5" stroke="#67418B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1024.5" y="140.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Apache Iceberg 1.5+ Architecture</text>
-<text x="1024.5" y="168.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">3-Tier Snapshot Tree + Hidden Partitioning + REST Catalog</text>
-<circle cx="724.5" cy="193.8" r="2.9" fill="#171717"/>
-<text x="737.0" y="199.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Pointer: Catalog (REST / Glue / Unity Catalog) atomically swaps</text>
-<text x="737.0" y="221.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">pointer to current metadata.json</text>
-<circle cx="724.5" cy="243.7" r="2.9" fill="#171717"/>
-<text x="737.0" y="249.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Metadata Tree: metadata.json -&gt; Manifest List (Avro) -&gt; Manifest</text>
-<text x="737.0" y="271.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Files (Avro) -&gt; *.parquet data files</text>
-<circle cx="724.5" cy="293.6" r="2.9" fill="#171717"/>
-<text x="737.0" y="299.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Deletes: Positional &amp; Equality Delete Files (Parquet/ORC/Avro,</text>
-<text x="737.0" y="321.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">defaulting to Parquet)</text>
-<circle cx="724.5" cy="343.5" r="2.9" fill="#171717"/>
-<text x="737.0" y="348.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Schema &amp; Partition Evolution: Field-ID based, 100% metadata-only</text>
-<text x="737.0" y="370.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">(zero rewrite)</text>
-<circle cx="724.5" cy="393.5" r="2.9" fill="#171717"/>
-<text x="737.0" y="398.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Interoperability: Native multi-engine ecosystem (Spark, Trino,</text>
-<text x="737.0" y="420.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Flink, Snowflake, BigQuery, DuckDB)</text>
+<path data-shape-id="box-2" data-role="governance" d="M 723.98 107.22 Q 1007.74 106.65 1325.10 107.09 C 1337.29 106.93, 1347.09 116.87, 1346.77 129.15 Q 1347.00 318.97 1346.76 528.93 C 1346.98 541.07, 1337.25 551.10, 1324.98 551.16 Q 1028.32 550.72 724.11 551.11 C 711.89 551.14, 701.95 541.21, 702.10 529.10 Q 702.52 338.11 702.13 129.11 C 701.84 116.85, 711.85 107.12, 723.86 107.08 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1024.5" y="140.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Apache Iceberg 1.5+ Architecture</text>
+<text x="1024.5" y="166.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">3-Tier Snapshot Tree + Hidden Partitioning + REST Catalog</text>
+<circle cx="724.5" cy="190.3" r="2.9" fill="#171717"/>
+<text x="737.0" y="195.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Pointer: Catalog (REST / Glue / Unity Catalog) atomically swaps</text>
+<text x="737.0" y="216.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">pointer to current metadata.json</text>
+<circle cx="724.5" cy="239.0" r="2.9" fill="#171717"/>
+<text x="737.0" y="244.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Metadata Tree: metadata.json -&gt; Manifest List (Avro) -&gt; Manifest</text>
+<text x="737.0" y="265.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Files (Avro) -&gt; *.parquet data files</text>
+<circle cx="724.5" cy="287.7" r="2.9" fill="#171717"/>
+<text x="737.0" y="293.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Deletes: Positional &amp; Equality Delete Files (Parquet/ORC/Avro,</text>
+<text x="737.0" y="314.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">defaulting to Parquet)</text>
+<circle cx="724.5" cy="336.4" r="2.9" fill="#171717"/>
+<text x="737.0" y="341.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Schema &amp; Partition Evolution: Field-ID based, 100% metadata-only</text>
+<text x="737.0" y="363.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">(zero rewrite)</text>
+<circle cx="724.5" cy="385.1" r="2.9" fill="#171717"/>
+<text x="737.0" y="390.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Interoperability: Native multi-engine ecosystem (Spark, Trino, Flink,</text>
+<text x="737.0" y="411.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Snowflake, BigQuery, DuckDB)</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="primary" d="M 49.79 576.78 Q 653.33 576.53 1325.83 576.86 C 1337.65 576.94, 1347.04 586.53, 1346.96 598.21 Q 1347.58 664.48 1347.01 722.04 C 1347.07 733.48, 1337.45 742.97, 1325.81 742.77 Q 733.62 742.87 50.12 743.26 C 38.42 742.89, 28.98 733.44, 28.72 722.15 Q 28.84 663.25 29.20 597.89 C 29.05 586.32, 38.33 576.91, 49.91 576.75 Z" fill="#DEF5E6" stroke="#2A6445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="688.0" y="606.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Convergence: Delta UniForm &amp; Apache XTable — One Parquet Copy, Multiple Table Format Views</text>
-<circle cx="51.5" cy="637.0" r="2.9" fill="#171717"/>
-<text x="64.0" y="642.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Both formats store open *.parquet files on ADLS Gen2 / S3 / GCS. Choose Delta Lake when Databricks/Photon/Fabric is primary (enable UniForm</text>
-<text x="64.0" y="664.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">for Iceberg readers); choose Iceberg for heterogeneous Trino/Flink/Snowflake/BigQuery estates.</text>
+<path data-shape-id="box-3" data-role="primary" d="M 50.82 576.81 Q 653.33 576.60 1324.85 576.88 C 1337.20 576.95, 1347.03 586.96, 1346.96 599.18 Q 1347.49 664.48 1347.00 721.03 C 1347.06 733.05, 1337.02 742.97, 1324.84 742.80 Q 733.62 742.89 51.10 743.22 C 38.87 742.90, 28.98 733.02, 28.77 721.13 Q 28.87 663.25 29.17 598.90 C 29.04 586.78, 38.79 576.92, 50.93 576.79 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="688.0" y="606.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Convergence: Delta UniForm &amp; Apache XTable — One Parquet Copy, Multiple Table Format Views</text>
+<circle cx="51.5" cy="634.2" r="2.9" fill="#171717"/>
+<text x="64.0" y="639.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Both formats store open *.parquet files on ADLS Gen2 / S3 / GCS. Choose Delta Lake when Databricks/Photon/Fabric is primary (enable UniForm for</text>
+<text x="64.0" y="660.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Iceberg readers); choose Iceberg for heterogeneous Trino/Flink/Snowflake/BigQuery estates.</text>
 </g>
   </g>
   <g data-layer="connectors">
 <g data-raw-connector-id="arrow-1" data-connector-kind="data">
-<path d="M 352.00 553.00 Q 352.33 563.75 352.00 574.50" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 345.21 564.76 L 352.00 577.00 L 358.79 564.76" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 352.00 553.00 Q 352.29 563.75 352.00 574.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 345.43 564.64 L 352.00 577.00 L 358.57 564.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g data-raw-connector-id="arrow-2" data-connector-kind="data">
-<path d="M 1024.00 553.00 Q 1023.87 563.75 1024.00 574.50" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 1017.21 564.76 L 1024.00 577.00 L 1030.79 564.76" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1024.00 553.00 Q 1023.89 563.75 1024.00 574.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1017.43 564.64 L 1024.00 577.00 L 1030.57 564.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
   </g>
   

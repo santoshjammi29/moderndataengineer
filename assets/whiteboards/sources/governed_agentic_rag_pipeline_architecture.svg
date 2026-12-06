@@ -25,156 +25,155 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="795" fill="#FBFDFD"/>
+    <rect x="0" y="0" width="1376" height="795" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="58.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="32" font-weight="600" letter-spacing="-0.3" fill="#171717">Governed Agentic AI &amp; Enterprise Vector Search Pipeline with ACL Propagation</text>
-    <text x="688.0" y="92.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="25" font-weight="500" letter-spacing="-0.1" fill="#171717">Source ACL Extraction, Delta Sync Embeddings, Pre-Retrieval Security Filtering &amp; MLflow Tracing</text>
+    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="32" font-weight="600" letter-spacing="-0.2" fill="#171717">Governed Agentic AI &amp; Enterprise Vector Search Pipeline with ACL Propagation</text>
+    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">Source ACL Extraction, Delta Sync Embeddings, Pre-Retrieval Security Filtering &amp; MLflow Tracing</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="governance" d="M 49.94 106.75 Q 637.45 107.55 1325.82 107.17 C 1337.63 106.88, 1347.03 116.33, 1347.26 127.86 Q 1347.43 156.76 1347.17 184.03 C 1347.19 195.72, 1337.70 204.95, 1325.84 204.77 Q 705.26 205.32 50.13 204.99 C 38.33 204.88, 28.83 195.74, 28.76 183.86 Q 29.20 157.09 28.89 127.98 C 28.85 116.40, 38.38 106.81, 49.89 107.02 Z" fill="#EBDBF5" stroke="#67418B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="688.0" y="135.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21.1" font-weight="500" fill="#171717">Enterprise Identity &amp; Governance Plane — Entra ID / Okta ACLs + Unity Catalog + MLflow Tracing</text>
-<circle cx="51.5" cy="164.4" r="2.9" fill="#171717"/>
-<text x="64.0" y="169.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">Preserves source document Access Control Lists (ACLs) onto every vector chunk • Enforces Pre-Retrieval Security Filtering BEFORE LLM context</text>
-<text x="64.0" y="190.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">assembly • Logs prompt, citations &amp; faithfulness metrics in MLflow.</text>
+<path data-shape-id="box-1" data-role="governance" d="M 50.95 106.78 Q 637.45 107.47 1324.85 107.14 C 1337.17 106.90, 1347.03 116.79, 1347.22 128.88 Q 1347.36 156.76 1347.15 183.02 C 1347.16 195.26, 1337.23 204.95, 1324.87 204.80 Q 705.26 205.27 51.11 204.99 C 38.79 204.90, 28.86 195.27, 28.80 182.89 Q 29.17 157.09 28.91 128.98 C 28.87 116.84, 38.83 106.84, 50.91 107.02 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="688.0" y="135.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Enterprise Identity &amp; Governance Plane — Entra ID / Okta ACLs + Unity Catalog + MLflow Tracing</text>
+<circle cx="51.5" cy="163.2" r="2.9" fill="#171717"/>
+<text x="64.0" y="168.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Preserves source document Access Control Lists (ACLs) onto every vector chunk • Enforces Pre-Retrieval Security Filtering BEFORE LLM context</text>
+<text x="64.0" y="189.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">assembly • Logs prompt, citations &amp; faithfulness metrics in MLflow.</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="alternative" d="M 49.81 251.83 Q 169.21 251.81 300.09 251.87 C 311.51 252.15, 321.15 261.25, 320.82 273.11 Q 321.45 456.93 321.14 624.09 C 320.99 635.56, 311.75 644.96, 299.96 644.97 Q 182.52 645.24 49.81 644.97 C 38.40 645.06, 29.17 635.60, 29.27 624.22 Q 29.10 440.46 28.81 272.98 C 29.19 261.43, 38.42 251.97, 50.11 252.25 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="175.0" y="285.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">1. Ingestion &amp; Chunking</text>
-<text x="175.0" y="313.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">Offline Sync Pipeline</text>
-<circle cx="49.5" cy="338.8" r="2.9" fill="#171717"/>
-<text x="62.0" y="344.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Unstructured PDFs, Wikis,</text>
-<text x="62.0" y="366.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Contracts + Structured</text>
-<text x="62.0" y="388.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Delta Tables</text>
-<circle cx="49.5" cy="410.7" r="2.9" fill="#171717"/>
-<text x="62.0" y="416.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Extracts source ACL</text>
-<text x="62.0" y="438.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">groups (Entra ID SIDs / UC</text>
-<text x="62.0" y="460.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Grants)</text>
-<circle cx="49.5" cy="482.5" r="2.9" fill="#171717"/>
-<text x="62.0" y="487.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Semantic chunking (512</text>
-<text x="62.0" y="509.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">tokens, 10% overlap)</text>
-<circle cx="49.5" cy="532.5" r="2.9" fill="#171717"/>
-<text x="62.0" y="537.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Attaches acl_groups[]</text>
-<text x="62.0" y="559.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">metadata to every chunk</text>
-<text x="62.0" y="581.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">row</text>
+<path data-shape-id="box-2" data-role="alternative" d="M 50.84 251.86 Q 169.21 251.84 299.07 251.89 C 311.08 252.13, 321.13 261.72, 320.85 274.09 Q 321.38 456.93 321.12 623.08 C 320.99 635.12, 311.28 644.96, 298.97 644.98 Q 182.52 645.20 50.84 644.98 C 38.85 645.05, 29.14 635.15, 29.23 623.18 Q 29.09 440.46 28.84 273.98 C 29.16 261.87, 38.87 251.97, 51.09 252.21 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="175.0" y="285.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">1. Ingestion &amp; Chunking</text>
+<text x="175.0" y="311.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Offline Sync Pipeline</text>
+<circle cx="49.5" cy="335.3" r="2.9" fill="#171717"/>
+<text x="62.0" y="340.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Unstructured PDFs, Wikis,</text>
+<text x="62.0" y="361.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Contracts + Structured</text>
+<text x="62.0" y="383.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Delta Tables</text>
+<circle cx="49.5" cy="405.4" r="2.9" fill="#171717"/>
+<text x="62.0" y="410.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Extracts source ACL groups</text>
+<text x="62.0" y="432.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">(Entra ID SIDs / UC Grants)</text>
+<circle cx="49.5" cy="454.1" r="2.9" fill="#171717"/>
+<text x="62.0" y="459.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Semantic chunking (512</text>
+<text x="62.0" y="480.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">tokens, 10% overlap)</text>
+<circle cx="49.5" cy="502.8" r="2.9" fill="#171717"/>
+<text x="62.0" y="508.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Attaches acl_groups[]</text>
+<text x="62.0" y="529.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">metadata to every chunk</text>
+<text x="62.0" y="550.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">row</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="metadata" d="M 386.85 252.19 Q 512.58 252.19 646.10 251.95 C 657.44 251.98, 667.06 261.54, 667.12 273.15 Q 667.03 440.45 666.97 624.20 C 666.91 635.59, 657.64 645.05, 645.87 644.72 Q 516.02 644.39 387.07 644.72 C 375.29 644.90, 365.86 635.54, 365.74 624.11 Q 365.35 444.23 365.98 272.95 C 365.95 261.43, 375.49 251.99, 387.21 251.86 Z" fill="#CFE6FB" stroke="#245C83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="516.5" y="285.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">2. Embeddings &amp; Vector</text>
-<text x="516.5" y="311.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Index</text>
-<text x="516.5" y="339.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">Delta Sync Continuous Index</text>
-<circle cx="386.5" cy="364.3" r="2.9" fill="#171717"/>
-<text x="399.0" y="369.7" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Embedding model emits</text>
-<text x="399.0" y="391.7" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">1536/3072-dim dense</text>
-<text x="399.0" y="413.6" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">vectors</text>
-<circle cx="386.5" cy="436.2" r="2.9" fill="#171717"/>
-<text x="399.0" y="441.6" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Delta Sync automatically</text>
-<text x="399.0" y="463.5" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">updates HNSW + BM25</text>
-<text x="399.0" y="485.5" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">hybrid index</text>
-<circle cx="386.5" cy="508.1" r="2.9" fill="#171717"/>
-<text x="399.0" y="513.5" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Zero security stripping:</text>
-<text x="399.0" y="535.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">acl_groups stored as</text>
-<text x="399.0" y="557.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">filterable attributes</text>
-<rect x="382.0" y="577.7" width="269.0" height="31.8" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#245C83" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="391.0" y="593.3" text-anchor="start" font-family="'JetBrains Mono'" font-size="15.5" font-weight="400" fill="#171717">-- Pre-Retrieval Filter Predicate,WHERE array_intersect(,  chunk.acl_groups, :user_groups,) != array()</text>
+<path data-shape-id="box-3" data-role="metadata" d="M 387.87 252.16 Q 512.58 252.16 645.08 251.96 C 657.02 251.99, 667.05 261.97, 667.11 274.13 Q 667.02 440.45 666.98 623.17 C 666.92 635.15, 657.19 645.04, 644.89 644.77 Q 516.02 644.49 388.06 644.76 C 375.75 644.91, 365.88 635.10, 365.78 623.09 Q 365.45 444.23 365.98 273.96 C 365.96 261.88, 375.93 251.99, 388.17 251.88 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="516.5" y="285.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">2. Embeddings &amp; Vector</text>
+<text x="516.5" y="309.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Index</text>
+<text x="516.5" y="335.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Delta Sync Continuous Index</text>
+<circle cx="386.5" cy="359.7" r="2.9" fill="#171717"/>
+<text x="399.0" y="364.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Embedding model emits</text>
+<text x="399.0" y="386.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">1536/3072-dim dense vectors</text>
+<circle cx="386.5" cy="408.4" r="2.9" fill="#171717"/>
+<text x="399.0" y="413.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Delta Sync automatically</text>
+<text x="399.0" y="435.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">updates HNSW + BM25 hybrid</text>
+<text x="399.0" y="456.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">index</text>
+<circle cx="386.5" cy="478.4" r="2.9" fill="#171717"/>
+<text x="399.0" y="483.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Zero security stripping:</text>
+<text x="399.0" y="505.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">acl_groups stored as</text>
+<text x="399.0" y="526.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">filterable attributes</text>
+<rect x="382.0" y="546.5" width="269.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="391.0" y="561.7" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">-- Pre-Retrieval Filter Predicate,WHERE array_intersect(,  chunk.acl_groups, :user_groups,) != array()</text>
 </g>
 <g data-node-id="box-4" data-depth="0">
-<path data-shape-id="box-4" data-role="legacy" d="M 732.91 251.94 Q 853.93 252.59 1000.88 252.05 C 1012.54 251.94, 1021.89 261.49, 1022.08 273.10 Q 1022.11 455.97 1021.83 623.86 C 1021.90 635.74, 1012.71 644.99, 1000.88 645.03 Q 869.44 644.40 732.95 644.93 C 721.43 645.16, 712.03 635.69, 712.27 624.23 Q 711.92 445.50 711.85 273.20 C 711.81 261.53, 721.43 252.02, 733.00 252.25 Z" fill="#FBD9D7" stroke="#963A37" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="867.0" y="285.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21.1" font-weight="500" fill="#171717">3. Pre-Retrieval ACL +</text>
-<text x="867.0" y="309.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="21.1" font-weight="500" fill="#171717">Hybrid Search</text>
-<text x="867.0" y="336.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.3" font-weight="500" fill="#333333">Zero Data Leakage Gate</text>
-<circle cx="733.5" cy="360.8" r="2.9" fill="#171717"/>
-<text x="746.0" y="366.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">Step A: Evaluates user Entra</text>
-<text x="746.0" y="387.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">ID groups FIRST (pre-retrieval</text>
-<text x="746.0" y="408.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">filter)</text>
-<circle cx="733.5" cy="430.1" r="2.9" fill="#171717"/>
-<text x="746.0" y="435.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">Step B: Hybrid Dense Vector +</text>
-<text x="746.0" y="456.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">BM25 Keyword Search (RRF)</text>
-<circle cx="733.5" cy="478.3" r="2.9" fill="#171717"/>
-<text x="746.0" y="483.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">Step C: Cross-Encoder</text>
-<text x="746.0" y="504.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">Reranker selects top-K</text>
-<text x="746.0" y="525.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">authorized passages</text>
-<circle cx="733.5" cy="547.6" r="2.9" fill="#171717"/>
-<text x="746.0" y="552.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">Unauthorized chunks NEVER</text>
-<text x="746.0" y="573.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">reach the LLM prompt window</text>
+<path data-shape-id="box-4" data-role="legacy" d="M 733.93 251.95 Q 853.93 252.50 999.90 252.04 C 1012.10 251.95, 1021.90 261.92, 1022.07 274.09 Q 1022.09 455.97 1021.86 622.88 C 1021.91 635.27, 1012.25 644.99, 999.90 645.02 Q 869.44 644.49 733.96 644.94 C 721.87 645.14, 712.03 635.23, 712.23 623.19 Q 711.93 445.50 711.88 274.17 C 711.84 261.96, 721.87 252.01, 734.00 252.21 Z" fill="#FE9685" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="867.0" y="285.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">3. Pre-Retrieval ACL +</text>
+<text x="867.0" y="309.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Hybrid Search</text>
+<text x="867.0" y="335.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Zero Data Leakage Gate</text>
+<circle cx="733.5" cy="359.7" r="2.9" fill="#171717"/>
+<text x="746.0" y="364.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Step A: Evaluates user Entra</text>
+<text x="746.0" y="386.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">ID groups FIRST (pre-retrieval</text>
+<text x="746.0" y="407.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">filter)</text>
+<circle cx="733.5" cy="429.7" r="2.9" fill="#171717"/>
+<text x="746.0" y="435.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Step B: Hybrid Dense Vector +</text>
+<text x="746.0" y="456.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">BM25 Keyword Search (RRF)</text>
+<circle cx="733.5" cy="478.4" r="2.9" fill="#171717"/>
+<text x="746.0" y="483.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Step C: Cross-Encoder</text>
+<text x="746.0" y="505.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Reranker selects top-K</text>
+<text x="746.0" y="526.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">authorized passages</text>
+<circle cx="733.5" cy="548.5" r="2.9" fill="#171717"/>
+<text x="746.0" y="553.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Unauthorized chunks NEVER</text>
+<text x="746.0" y="575.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">reach the LLM prompt window</text>
 </g>
 <g data-node-id="box-5" data-depth="0">
-<path data-shape-id="box-5" data-role="primary" d="M 1086.91 252.15 Q 1205.60 252.09 1325.10 251.94 C 1336.55 251.85, 1346.17 261.29, 1345.84 272.83 Q 1345.89 441.57 1346.22 624.20 C 1346.07 635.47, 1336.70 645.11, 1325.09 644.75 Q 1207.05 645.07 1086.91 644.88 C 1075.40 645.15, 1066.16 635.46, 1066.13 624.06 Q 1066.10 456.44 1065.86 272.78 C 1066.10 261.43, 1075.25 252.12, 1086.81 252.11 Z" fill="#DEF5E6" stroke="#2A6445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path data-shape-id="box-5" data-role="primary" d="M 1087.92 252.13 Q 1205.60 252.08 1324.09 251.95 C 1336.11 251.87, 1346.14 261.75, 1345.86 273.86 Q 1345.91 441.57 1346.19 623.17 C 1346.06 635.04, 1336.24 645.09, 1324.07 644.79 Q 1207.05 645.06 1087.92 644.90 C 1075.85 645.13, 1066.13 635.03, 1066.11 623.05 Q 1066.08 456.44 1065.89 273.81 C 1066.09 261.88, 1075.72 252.10, 1087.84 252.09 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="1206.0" y="284.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.2" font-weight="500" fill="#171717">4. Agentic LLM &amp;</text>
 <text x="1206.0" y="307.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.2" font-weight="500" fill="#171717">Grounding</text>
-<text x="1206.0" y="333.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.6" font-weight="500" fill="#333333">Verified Citations &amp; Guardrails</text>
-<circle cx="1085.5" cy="356.3" r="2.9" fill="#171717"/>
-<text x="1098.0" y="361.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Combines retrieved chunks</text>
-<text x="1098.0" y="381.5" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">with governed UC SQL tools</text>
-<circle cx="1085.5" cy="402.8" r="2.9" fill="#171717"/>
-<text x="1098.0" y="407.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Input/output guardrails block</text>
-<text x="1098.0" y="428.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">prompt injection &amp; PII leaks</text>
-<circle cx="1085.5" cy="449.3" r="2.9" fill="#171717"/>
-<text x="1098.0" y="454.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Returns grounded answer</text>
-<text x="1098.0" y="474.5" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">with exact source doc &amp;</text>
-<text x="1098.0" y="494.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">chunk citations</text>
-<circle cx="1085.5" cy="516.1" r="2.9" fill="#171717"/>
-<text x="1098.0" y="521.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Traces latency, tokens &amp;</text>
-<text x="1098.0" y="541.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">hallucination scores to</text>
-<text x="1098.0" y="561.5" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">MLflow</text>
+<text x="1206.0" y="333.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.8" font-weight="500" fill="#2A2A2A">Verified Citations &amp;</text>
+<text x="1206.0" y="352.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.8" font-weight="500" fill="#2A2A2A">Guardrails</text>
+<circle cx="1085.5" cy="375.7" r="2.9" fill="#171717"/>
+<text x="1098.0" y="380.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Combines retrieved chunks</text>
+<text x="1098.0" y="401.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">with governed UC SQL tools</text>
+<circle cx="1085.5" cy="422.7" r="2.9" fill="#171717"/>
+<text x="1098.0" y="427.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Input/output guardrails block</text>
+<text x="1098.0" y="448.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">prompt injection &amp; PII leaks</text>
+<circle cx="1085.5" cy="469.7" r="2.9" fill="#171717"/>
+<text x="1098.0" y="474.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Returns grounded answer</text>
+<text x="1098.0" y="495.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">with exact source doc &amp;</text>
+<text x="1098.0" y="515.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">chunk citations</text>
+<circle cx="1085.5" cy="537.2" r="2.9" fill="#171717"/>
+<text x="1098.0" y="542.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Traces latency, tokens &amp;</text>
+<text x="1098.0" y="562.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">hallucination scores to</text>
+<text x="1098.0" y="583.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">MLflow</text>
 </g>
   </g>
   <g data-layer="connectors">
 <g data-raw-connector-id="arrow-1" data-connector-kind="data">
-<path d="M 324.00 449.00 Q 343.75 449.11 363.50 449.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 353.76 455.79 L 366.00 449.00 L 353.76 442.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="319.3" y="415.3" width="49.4" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="344.0" y="431.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Delta</text>
-<text x="344.0" y="447.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Sync</text>
+<path d="M 324.00 449.00 Q 343.75 449.10 363.50 449.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 353.64 455.57 L 366.00 449.00 L 353.64 442.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="319.7" y="415.3" width="48.6" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="344.0" y="431.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Delta</text>
+<text x="344.0" y="447.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Sync</text>
 </g>
 <g data-raw-connector-id="arrow-2" data-connector-kind="data">
-<path d="M 669.00 449.00 Q 689.25 448.66 709.50 449.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 699.76 455.79 L 712.00 449.00 L 699.76 442.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="655.3" y="415.3" width="68.3" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="689.5" y="431.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Filtered</text>
-<text x="689.5" y="447.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Top-K</text>
+<path d="M 669.00 449.00 Q 689.25 448.70 709.50 449.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 699.64 455.57 L 712.00 449.00 L 699.64 442.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="655.9" y="415.3" width="67.2" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="689.5" y="431.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Filtered</text>
+<text x="689.5" y="447.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Top-K</text>
 </g>
 <g data-raw-connector-id="arrow-3" data-connector-kind="data">
-<path d="M 1024.00 449.00 Q 1043.75 448.83 1063.50 449.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 1053.76 455.79 L 1066.00 449.00 L 1053.76 442.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1005.1" y="415.3" width="77.8" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="1044.0" y="431.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Grounded</text>
-<text x="1044.0" y="447.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Context</text>
+<path d="M 1024.00 449.00 Q 1043.75 448.85 1063.50 449.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1053.64 455.57 L 1066.00 449.00 L 1053.64 442.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1005.7" y="415.3" width="76.5" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1044.0" y="431.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Grounded</text>
+<text x="1044.0" y="447.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Context</text>
 </g>
 <g data-raw-connector-id="arrow-4" data-connector-kind="control">
-<path d="M 175.00 207.00 Q 175.09 228.25 175.00 249.50" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 168.21 239.76 L 175.00 252.00 L 181.79 239.76" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="142.4" y="206.0" width="65.3" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="175.0" y="221.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Extract</text>
-<text x="175.0" y="238.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">ACLs</text>
+<path d="M 175.00 207.00 Q 175.08 228.25 175.00 249.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 168.43 239.64 L 175.00 252.00 L 181.57 239.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="142.9" y="206.0" width="64.2" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="175.0" y="221.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Extract</text>
+<text x="175.0" y="238.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">ACLs</text>
 </g>
 <g data-raw-connector-id="arrow-5" data-connector-kind="control">
-<path d="M 867.00 207.00 Q 866.90 228.25 867.00 249.50" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 860.21 239.76 L 867.00 252.00 L 873.79 239.76" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="813.4" y="206.0" width="107.2" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="867.0" y="221.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Pre-Retrieval</text>
-<text x="867.0" y="238.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">ACL</text>
+<path d="M 867.00 207.00 Q 866.91 228.25 867.00 249.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 860.43 239.64 L 867.00 252.00 L 873.57 239.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="814.3" y="206.0" width="105.3" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="867.0" y="221.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Pre-Retrieval</text>
+<text x="867.0" y="238.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">ACL</text>
 </g>
 <g data-raw-connector-id="arrow-6" data-connector-kind="control">
-<path d="M 1207.00 250.00 Q 1206.58 228.75 1207.00 207.50" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 1213.79 217.24 L 1207.00 205.00 L 1200.21 217.24" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1173.9" y="211.6" width="66.2" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="1207.0" y="227.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">MLflow</text>
-<text x="1207.0" y="244.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Trace</text>
+<path d="M 1207.00 250.00 Q 1206.63 228.75 1207.00 207.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 1213.57 217.36 L 1207.00 205.00 L 1200.43 217.36" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1174.4" y="211.6" width="65.1" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1207.0" y="227.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">MLflow</text>
+<text x="1207.0" y="244.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Trace</text>
 </g>
   </g>
   <g data-layer="legend">
-<path data-shape-id="legend" data-role="neutral" d="M 51.96 662.88 Q 379.97 662.91 696.06 663.26 C 705.93 663.14, 713.98 671.15, 713.89 680.97 Q 713.53 718.00 714.10 760.82 C 713.92 770.94, 706.07 779.02, 696.03 778.99 Q 382.70 779.56 51.90 778.77 C 42.07 779.08, 33.98 770.80, 33.89 760.89 Q 33.89 718.95 33.81 681.14 C 34.15 670.96, 42.02 663.08, 52.14 663.04 Z" fill="#F3F5F7" stroke="#191919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="52.0" y="694.9" text-anchor="start" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Legend</text>
-<path d="M 52.0 713.6 L 124.0 713.6" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M 114.98 719.71 L 126.00 713.60 L 114.98 707.49" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="718.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Document Chunking, Vector Sync &amp; Retrieval Flow</text>
-<path d="M 52.0 744.6 L 124.0 744.6" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="10 9"/>
-<path d="M 114.98 750.71 L 126.00 744.60 L 114.98 738.49" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="749.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Entra ID / Unity Catalog ACL &amp; MLflow Observability</text>
+<path data-shape-id="legend" data-role="neutral" d="M 49.96 662.90 Q 379.97 662.92 698.05 663.22 C 706.83 663.12, 713.98 670.24, 713.90 678.97 Q 713.60 718.00 714.08 762.84 C 713.94 771.84, 706.95 779.02, 698.03 778.99 Q 382.70 779.47 49.92 778.81 C 41.17 779.07, 33.98 771.72, 33.91 762.90 Q 33.91 718.95 33.84 679.12 C 34.12 670.08, 41.13 663.07, 50.12 663.04 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52.0" y="694.0" text-anchor="start" font-family="'Playpen Sans'" font-size="20" font-weight="500" fill="#171717">Legend</text>
+<path d="M 52.0 712.9 L 124.0 712.9" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 114.87 718.82 L 126.00 712.90 L 114.87 706.98" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="718.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Document Chunking, Vector Sync &amp; Retrieval Flow</text>
+<path d="M 52.0 743.3 L 124.0 743.3" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
+<path d="M 114.87 749.22 L 126.00 743.30 L 114.87 737.38" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="748.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Entra ID / Unity Catalog ACL &amp; MLflow Observability</text>
 </g>
 </svg>

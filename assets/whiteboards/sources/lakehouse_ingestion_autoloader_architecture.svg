@@ -25,129 +25,130 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="784" fill="#FBFDFD"/>
+    <rect x="0" y="0" width="1376" height="784" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="58.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="37" font-weight="600" letter-spacing="-0.3" fill="#171717">Enterprise Incremental Ingestion: Databricks Auto Loader (cloudFiles)</text>
-    <text x="688.0" y="92.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="24" font-weight="500" letter-spacing="-0.1" fill="#171717">Two Independent Discovery Modes (Directory Listing vs File Notification), RocksDB State &amp; Schema Evolution</text>
+    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="36" font-weight="600" letter-spacing="-0.2" fill="#171717">Enterprise Incremental Ingestion: Databricks Auto Loader (cloudFiles)</text>
+    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">Two Independent Discovery Modes (Directory Listing vs File Notification), RocksDB State &amp; Schema Evolution</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="alternative" d="M 50.20 116.09 Q 173.70 116.60 300.03 116.25 C 311.69 116.15, 320.90 125.50, 321.25 136.90 Q 320.59 228.69 320.94 308.12 C 321.18 319.50, 311.59 328.84, 299.80 328.72 Q 178.60 328.79 49.82 328.76 C 38.55 329.06, 29.01 319.62, 28.76 307.91 Q 28.52 222.35 29.09 136.91 C 28.90 125.51, 38.49 115.81, 50.02 115.75 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="175.0" y="146.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.4" font-weight="500" fill="#171717">Mode A: Directory Listing</text>
-<text x="175.0" y="171.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.8" font-weight="500" fill="#333333">Default (Zero Cloud Infra Setup)</text>
-<circle cx="49.5" cy="193.5" r="2.9" fill="#171717"/>
-<text x="62.0" y="198.2" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">Incrementally lists cloud</text>
-<text x="62.0" y="217.5" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">storage prefixes</text>
-<circle cx="49.5" cy="237.1" r="2.9" fill="#171717"/>
-<text x="62.0" y="241.8" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">Lexical file ordering avoids full</text>
-<text x="62.0" y="261.1" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">bucket scans</text>
-<circle cx="49.5" cy="280.6" r="2.9" fill="#171717"/>
-<text x="62.0" y="285.3" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">Best for &lt; 1M files/day &amp; rapid</text>
-<text x="62.0" y="304.6" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">onboarding</text>
+<path data-shape-id="box-1" data-role="alternative" d="M 51.17 116.08 Q 173.70 116.51 299.02 116.21 C 311.23 116.12, 320.91 125.93, 321.21 137.91 Q 320.65 228.69 320.95 307.10 C 321.15 319.07, 311.14 328.86, 298.83 328.76 Q 178.60 328.82 50.84 328.80 C 38.97 329.05, 29.01 319.17, 28.80 306.93 Q 28.60 222.35 29.07 137.92 C 28.91 125.94, 38.92 115.84, 51.02 115.79 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="175.0" y="146.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="500" fill="#171717">Mode A: Directory Listing</text>
+<text x="175.0" y="171.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.1" font-weight="500" fill="#2A2A2A">Default (Zero Cloud Infra Setup)</text>
+<circle cx="49.5" cy="192.6" r="2.9" fill="#171717"/>
+<text x="62.0" y="197.4" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Incrementally lists cloud</text>
+<text x="62.0" y="217.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">storage prefixes</text>
+<circle cx="49.5" cy="237.9" r="2.9" fill="#171717"/>
+<text x="62.0" y="242.7" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Lexical file ordering avoids full</text>
+<text x="62.0" y="262.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">bucket scans</text>
+<circle cx="49.5" cy="283.1" r="2.9" fill="#171717"/>
+<text x="62.0" y="288.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Best for &lt; 1M files/day &amp; rapid</text>
+<text x="62.0" y="307.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">onboarding</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="alternative" d="M 50.10 372.12 Q 174.13 371.54 300.11 372.20 C 311.65 372.17, 320.93 381.25, 320.72 392.85 Q 321.58 491.20 320.73 590.22 C 321.18 601.47, 311.55 611.17, 300.18 611.20 Q 177.82 610.90 50.18 610.98 C 38.33 611.07, 28.93 601.54, 28.86 590.08 Q 29.46 496.44 29.22 392.80 C 29.11 381.39, 38.28 371.87, 49.89 371.80 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="175.0" y="402.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="18.5" font-weight="500" fill="#171717">Mode B: File Notification</text>
-<text x="175.0" y="424.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="18.5" font-weight="500" fill="#171717">Queue</text>
-<text x="175.0" y="447.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.4" font-weight="500" fill="#333333">Event-Driven (SQS / Azure Queue)</text>
-<circle cx="49.5" cy="467.9" r="2.9" fill="#171717"/>
-<text x="62.0" y="472.2" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">Mutually exclusive with Directory</text>
-<text x="62.0" y="489.7" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">Listing!</text>
-<circle cx="49.5" cy="508.0" r="2.9" fill="#171717"/>
-<text x="62.0" y="512.3" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">Storage events (Event Grid / SNS)</text>
-<text x="62.0" y="529.9" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">push new file paths to Queue</text>
-<circle cx="49.5" cy="548.1" r="2.9" fill="#171717"/>
-<text x="62.0" y="552.4" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">Scales to billions of files with</text>
-<text x="62.0" y="570.0" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">zero LIST API cost</text>
+<path data-shape-id="box-2" data-role="alternative" d="M 51.09 372.10 Q 174.13 371.61 299.09 372.17 C 311.20 372.14, 320.94 381.72, 320.76 393.87 Q 321.49 491.20 320.77 589.18 C 321.15 601.04, 311.11 611.15, 299.15 611.17 Q 177.82 610.91 51.15 610.98 C 38.79 611.06, 28.94 601.10, 28.88 589.07 Q 29.39 496.44 29.19 393.83 C 29.09 381.84, 38.75 371.89, 50.91 371.83 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="175.0" y="402.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.6" font-weight="500" fill="#171717">Mode B: File Notification</text>
+<text x="175.0" y="422.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.6" font-weight="500" fill="#171717">Queue</text>
+<text x="175.0" y="445.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.7" font-weight="500" fill="#2A2A2A">Event-Driven (SQS / Azure Queue)</text>
+<circle cx="49.5" cy="465.3" r="2.9" fill="#171717"/>
+<text x="62.0" y="469.7" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">Mutually exclusive with Directory</text>
+<text x="62.0" y="487.6" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">Listing!</text>
+<circle cx="49.5" cy="506.1" r="2.9" fill="#171717"/>
+<text x="62.0" y="510.5" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">Storage events (Event Grid /</text>
+<text x="62.0" y="528.5" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">SNS) push new file paths to</text>
+<text x="62.0" y="546.4" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">Queue</text>
+<circle cx="49.5" cy="564.9" r="2.9" fill="#171717"/>
+<text x="62.0" y="569.4" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">Scales to billions of files with</text>
+<text x="62.0" y="587.3" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">zero LIST API cost</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="metadata" d="M 403.07 154.22 Q 576.81 153.44 774.02 154.22 C 785.59 154.03, 795.11 163.54, 795.00 175.12 Q 795.21 367.46 794.89 551.15 C 795.17 562.50, 785.65 572.00, 774.16 571.94 Q 605.10 571.60 402.80 571.75 C 391.55 571.93, 381.82 562.74, 382.26 550.85 Q 382.46 368.12 382.23 175.07 C 381.99 163.40, 391.48 154.03, 402.96 154.04 Z" fill="#CFE6FB" stroke="#245C83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="588.5" y="187.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Databricks Auto Loader</text>
-<text x="588.5" y="213.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">(cloudFiles)</text>
-<text x="588.5" y="241.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">Exactly-Once Stateful Micro-Batch Engine</text>
-<circle cx="404.5" cy="266.3" r="2.9" fill="#171717"/>
-<text x="417.0" y="271.7" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Deduplicates already-ingested file paths</text>
-<text x="417.0" y="293.7" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">via scalable RocksDB state store in</text>
-<text x="417.0" y="315.6" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">checkpointLocation</text>
-<circle cx="404.5" cy="338.2" r="2.9" fill="#171717"/>
-<text x="417.0" y="343.6" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Schema Inference + Evolution:</text>
-<text x="417.0" y="365.5" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">addNewColumns, rescue,</text>
-<text x="417.0" y="387.5" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">failOnNewColumns</text>
-<circle cx="404.5" cy="410.1" r="2.9" fill="#171717"/>
-<text x="417.0" y="415.5" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Captures unexpected/malformed columns</text>
-<text x="417.0" y="437.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">into _rescued_data JSON column (zero</text>
-<text x="417.0" y="459.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">data loss!)</text>
-<circle cx="404.5" cy="481.9" r="2.9" fill="#171717"/>
-<text x="417.0" y="487.3" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Supports Trigger.AvailableNow() for</text>
-<text x="417.0" y="509.3" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">cost-effective scheduled batch runs</text>
-<rect x="400.0" y="529.6" width="377.0" height="26.6" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#245C83" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="409.0" y="545.3" text-anchor="start" font-family="'JetBrains Mono'" font-size="15.5" font-weight="400" fill="#171717">spark.readStream.format(&apos;cloudFiles&apos;),  .option(&apos;cloudFiles.format&apos;, &apos;json&apos;),  .option(&apos;cloudFiles.schemaLocation&apos;, chk),  .option(&apos;cloudFiles.schemaEvolutionMode&apos;,,          &apos;addNewColumns&apos;),  .load(&apos;/Volumes/prod/raw/events&apos;)</text>
+<path data-shape-id="box-3" data-role="metadata" d="M 404.06 154.19 Q 576.81 153.52 773.01 154.18 C 785.14 154.03, 795.09 163.97, 795.00 176.10 Q 795.18 367.46 794.91 550.12 C 795.14 562.07, 785.19 572.00, 773.14 571.95 Q 605.10 571.67 403.83 571.78 C 391.98 571.94, 381.85 562.27, 382.22 549.87 Q 382.39 368.12 382.19 176.06 C 381.99 163.84, 391.92 154.03, 403.96 154.03 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="588.5" y="187.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Databricks Auto Loader (cloudFiles)</text>
+<text x="588.5" y="213.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Exactly-Once Stateful Micro-Batch Engine</text>
+<circle cx="404.5" cy="237.3" r="2.9" fill="#171717"/>
+<text x="417.0" y="242.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Deduplicates already-ingested file paths</text>
+<text x="417.0" y="263.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">via scalable RocksDB state store in</text>
+<text x="417.0" y="285.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">checkpointLocation</text>
+<circle cx="404.5" cy="307.4" r="2.9" fill="#171717"/>
+<text x="417.0" y="312.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Schema Inference + Evolution:</text>
+<text x="417.0" y="334.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">addNewColumns, rescue,</text>
+<text x="417.0" y="355.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">failOnNewColumns</text>
+<circle cx="404.5" cy="377.4" r="2.9" fill="#171717"/>
+<text x="417.0" y="382.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Captures unexpected/malformed columns</text>
+<text x="417.0" y="404.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">into _rescued_data JSON column (zero</text>
+<text x="417.0" y="425.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">data loss!)</text>
+<circle cx="404.5" cy="447.5" r="2.9" fill="#171717"/>
+<text x="417.0" y="452.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Supports Trigger.AvailableNow() for</text>
+<text x="417.0" y="474.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">cost-effective scheduled batch runs</text>
+<rect x="400.0" y="494.2" width="377.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="409.0" y="509.4" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">spark.readStream.format(&apos;cloudFiles&apos;),  .option(&apos;cloudFiles.format&apos;, &apos;json&apos;),  .option(&apos;cloudFiles.schemaLocation&apos;, chk),  .option(&apos;cloudFiles.schemaEvolutionMode&apos;,,          &apos;addNewColumns&apos;),  .load(&apos;/Volumes/prod/raw/events&apos;)</text>
 </g>
 <g data-node-id="box-4" data-depth="0">
-<path data-shape-id="box-4" data-role="governance" d="M 876.16 154.21 Q 1082.71 153.47 1325.88 153.74 C 1337.64 153.98, 1346.92 163.42, 1347.09 174.97 Q 1347.27 248.08 1347.22 315.82 C 1346.97 327.61, 1337.64 337.05, 1325.97 337.19 Q 1112.75 336.77 876.22 336.97 C 864.56 336.85, 854.95 327.62, 855.07 315.83 Q 855.60 247.96 854.84 175.15 C 854.89 163.37, 864.41 153.88, 876.21 154.02 Z" fill="#EBDBF5" stroke="#67418B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1101.0" y="184.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Checkpoint &amp; Schema Location (ADLS /</text>
-<text x="1101.0" y="210.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">S3)</text>
-<circle cx="877.5" cy="240.6" r="2.9" fill="#171717"/>
-<text x="890.0" y="246.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Persists RocksDB ingested-file state &amp; inferred</text>
-<text x="890.0" y="267.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">schema versions</text>
-<circle cx="877.5" cy="290.5" r="2.9" fill="#171717"/>
-<text x="890.0" y="295.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Guarantees exactly-once file ingestion across</text>
-<text x="890.0" y="317.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">cluster restarts</text>
+<path data-shape-id="box-4" data-role="governance" d="M 877.13 154.18 Q 1082.71 153.55 1324.90 153.78 C 1337.18 153.98, 1346.94 163.87, 1347.07 175.98 Q 1347.23 248.08 1347.19 314.85 C 1346.98 327.16, 1337.19 337.04, 1324.98 337.16 Q 1112.75 336.81 877.19 336.97 C 864.98 336.88, 854.95 327.17, 855.06 314.85 Q 855.51 247.96 854.86 176.13 C 854.90 163.82, 864.85 153.90, 877.17 154.02 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1101.0" y="184.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Checkpoint &amp; Schema Location (ADLS /</text>
+<text x="1101.0" y="208.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">S3)</text>
+<circle cx="877.5" cy="236.5" r="2.9" fill="#171717"/>
+<text x="890.0" y="241.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Persists RocksDB ingested-file state &amp; inferred</text>
+<text x="890.0" y="263.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">schema versions</text>
+<circle cx="877.5" cy="285.2" r="2.9" fill="#171717"/>
+<text x="890.0" y="290.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Guarantees exactly-once file ingestion across</text>
+<text x="890.0" y="311.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">cluster restarts</text>
 </g>
 <g data-node-id="box-5" data-depth="0">
-<path data-shape-id="box-5" data-role="primary" d="M 875.83 384.92 Q 1088.40 385.30 1326.11 385.14 C 1337.44 384.85, 1346.92 394.46, 1346.92 406.21 Q 1346.84 480.46 1347.13 551.92 C 1347.14 563.49, 1337.75 572.92, 1325.89 572.91 Q 1099.64 572.82 876.14 572.90 C 864.35 573.14, 854.96 563.49, 854.73 552.20 Q 855.00 479.94 855.08 405.78 C 855.13 394.46, 864.46 385.00, 875.83 385.23 Z" fill="#DEF5E6" stroke="#2A6445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1101.0" y="414.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.4" font-weight="500" fill="#171717">Bronze Delta Table (Unity Catalog)</text>
-<circle cx="877.5" cy="441.4" r="2.9" fill="#171717"/>
-<text x="890.0" y="446.2" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">Appends clean typed rows + _rescued_data +</text>
-<text x="890.0" y="465.5" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">_metadata.file_path</text>
-<circle cx="877.5" cy="485.0" r="2.9" fill="#171717"/>
-<text x="890.0" y="489.7" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">Atomic Delta commits with optional mergeSchema=true</text>
-<circle cx="877.5" cy="509.3" r="2.9" fill="#171717"/>
-<text x="890.0" y="514.0" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">Feeds Silver Lakeflow DLT / dbt transformations cleanly</text>
+<path data-shape-id="box-5" data-role="primary" d="M 876.85 384.93 Q 1088.40 385.25 1325.09 385.12 C 1337.02 384.87, 1346.94 394.89, 1346.93 407.18 Q 1346.87 480.46 1347.11 550.94 C 1347.12 563.06, 1337.28 572.93, 1324.91 572.93 Q 1099.64 572.85 877.12 572.92 C 864.81 573.12, 854.97 563.06, 854.77 551.17 Q 855.00 479.94 855.07 406.82 C 855.11 394.90, 864.90 385.00, 876.86 385.20 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1101.0" y="414.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="500" fill="#171717">Bronze Delta Table (Unity Catalog)</text>
+<circle cx="877.5" cy="440.2" r="2.9" fill="#171717"/>
+<text x="890.0" y="445.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Appends clean typed rows + _rescued_data +</text>
+<text x="890.0" y="464.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">_metadata.file_path</text>
+<circle cx="877.5" cy="485.4" r="2.9" fill="#171717"/>
+<text x="890.0" y="490.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Atomic Delta commits with optional mergeSchema=true</text>
+<circle cx="877.5" cy="511.1" r="2.9" fill="#171717"/>
+<text x="890.0" y="515.9" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Feeds Silver Lakeflow DLT / dbt transformations</text>
+<text x="890.0" y="535.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">cleanly</text>
 </g>
   </g>
   <g data-layer="connectors">
 <g data-raw-connector-id="arrow-1" data-connector-kind="data">
-<path d="M 323.59 224.22 Q 351.97 245.63 380.02 267.48" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 368.15 266.94 L 382.00 269.00 L 376.41 256.16" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="322.7" y="210.0" width="58.7" height="43.9" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="352.0" y="227.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">LIST</text>
-<text x="352.0" y="246.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Paths</text>
+<path d="M 323.59 224.22 Q 351.95 245.65 380.02 267.48" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 368.19 266.70 L 382.00 269.00 L 376.19 256.26" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="323.8" y="210.6" width="56.4" height="42.8" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="352.0" y="227.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">LIST</text>
+<text x="352.0" y="246.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Paths</text>
 </g>
 <g data-raw-connector-id="arrow-2" data-connector-kind="data">
-<path d="M 323.57 489.77 Q 351.85 467.71 380.03 445.54" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 376.55 456.89 L 382.00 444.00 L 368.18 446.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="318.0" y="431.5" width="68.1" height="43.9" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="352.0" y="449.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Queue</text>
-<text x="352.0" y="468.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Events</text>
+<path d="M 323.57 489.77 Q 351.85 467.71 380.03 445.54" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 376.32 456.80 L 382.00 444.00 L 368.22 446.45" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="319.3" y="432.1" width="65.3" height="42.8" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="352.0" y="449.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Queue</text>
+<text x="352.0" y="467.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Events</text>
 </g>
 <g data-raw-connector-id="arrow-3" data-connector-kind="control">
-<path d="M 797.00 244.00 Q 824.75 244.05 852.50 244.00" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 842.76 250.79 L 855.00 244.00 L 842.76 237.21" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="787.3" y="210.3" width="75.4" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="825.0" y="226.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">RocksDB</text>
-<text x="825.0" y="242.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">State</text>
+<path d="M 797.00 244.00 Q 824.75 244.04 852.50 244.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 842.64 250.57 L 855.00 244.00 L 842.64 237.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="787.9" y="210.3" width="74.1" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="825.0" y="226.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">RocksDB</text>
+<text x="825.0" y="242.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">State</text>
 </g>
 <g data-raw-connector-id="arrow-4" data-connector-kind="data">
-<path d="M 797.00 479.00 Q 824.75 479.07 852.50 479.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 842.76 485.79 L 855.00 479.00 L 842.76 472.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="794.4" y="445.3" width="61.3" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="825.0" y="461.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Write</text>
-<text x="825.0" y="477.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Bronze</text>
+<path d="M 797.00 479.00 Q 824.75 479.06 852.50 479.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 842.64 485.57 L 855.00 479.00 L 842.64 472.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="794.8" y="445.3" width="60.3" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="825.0" y="461.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Write</text>
+<text x="825.0" y="477.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Bronze</text>
 </g>
   </g>
   <g data-layer="legend">
-<path data-shape-id="legend" data-role="neutral" d="M 51.83 651.77 Q 363.01 651.65 695.85 652.09 C 705.94 651.88, 713.91 660.08, 714.02 670.06 Q 713.67 708.74 714.05 749.88 C 713.98 759.90, 706.03 767.98, 696.17 768.14 Q 374.62 767.49 52.12 767.74 C 42.01 768.02, 33.86 760.08, 33.99 749.91 Q 34.51 709.14 34.21 670.13 C 33.91 660.02, 42.18 651.84, 52.12 652.10 Z" fill="#F3F5F7" stroke="#191919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="52.0" y="683.9" text-anchor="start" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Legend</text>
-<path d="M 52.0 702.6 L 124.0 702.6" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M 114.98 708.71 L 126.00 702.60 L 114.98 696.49" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="707.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Incremental File Discovery &amp; Bronze Delta Write Flow</text>
-<path d="M 52.0 733.6 L 124.0 733.6" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="10 9"/>
-<path d="M 114.98 739.71 L 126.00 733.60 L 114.98 727.49" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="738.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">RocksDB Checkpoint &amp; Schema Tracking Metadata</text>
+<path data-shape-id="legend" data-role="neutral" d="M 49.85 651.81 Q 363.01 651.71 697.87 652.08 C 706.83 651.90, 713.92 659.18, 714.02 668.05 Q 713.72 708.74 714.04 751.90 C 713.99 760.80, 706.91 767.98, 698.14 768.11 Q 374.62 767.57 50.10 767.78 C 41.12 768.01, 33.88 760.95, 33.99 751.92 Q 34.43 709.14 34.18 668.11 C 33.92 659.13, 41.27 651.87, 50.10 652.09 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52.0" y="683.0" text-anchor="start" font-family="'Playpen Sans'" font-size="20" font-weight="500" fill="#171717">Legend</text>
+<path d="M 52.0 701.9 L 124.0 701.9" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 114.87 707.82 L 126.00 701.90 L 114.87 695.98" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="707.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Incremental File Discovery &amp; Bronze Delta Write Flow</text>
+<path d="M 52.0 732.3 L 124.0 732.3" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
+<path d="M 114.87 738.22 L 126.00 732.30 L 114.87 726.38" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="737.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">RocksDB Checkpoint &amp; Schema Tracking Metadata</text>
 </g>
 </svg>

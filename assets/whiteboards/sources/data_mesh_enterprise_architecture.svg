@@ -25,158 +25,157 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="816" fill="#FBFDFD"/>
+    <rect x="0" y="0" width="1376" height="816" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="58.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="37" font-weight="600" letter-spacing="-0.3" fill="#171717">Enterprise Data Mesh Architecture (4 Core Principles)</text>
-    <text x="688.0" y="92.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="25" font-weight="500" letter-spacing="-0.1" fill="#171717">Domain Ownership, Data as a Product, Self-Serve Platform &amp; Federated Computational Governance</text>
+    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="36" font-weight="600" letter-spacing="-0.2" fill="#171717">Enterprise Data Mesh Architecture (4 Core Principles)</text>
+    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">Domain Ownership, Data as a Product, Self-Serve Platform &amp; Federated Computational Governance</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="governance" d="M 49.82 106.78 Q 667.44 107.20 1325.98 107.01 C 1337.48 107.07, 1346.89 116.56, 1346.82 127.97 Q 1347.18 154.81 1347.03 184.23 C 1346.95 195.55, 1337.63 205.18, 1326.08 204.80 Q 707.12 204.37 49.93 205.08 C 38.36 205.00, 28.84 195.46, 29.18 183.95 Q 29.33 154.16 29.27 128.12 C 28.93 116.43, 38.49 107.00, 50.06 107.24 Z" fill="#EBDBF5" stroke="#67418B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="688.0" y="135.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21.1" font-weight="500" fill="#171717">Federated Computational Governance — Unity Catalog / Purview Global Policies, Lineage &amp; ODCS Contracts</text>
-<circle cx="51.5" cy="164.4" r="2.9" fill="#171717"/>
-<text x="64.0" y="169.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.3" font-weight="400" fill="#171717">Automated PII classification, global RBAC/ABAC, interoperability standards, and SLA enforcement evaluated computationally across every domain.</text>
+<path data-shape-id="box-1" data-role="governance" d="M 50.85 106.82 Q 667.44 107.17 1324.99 107.01 C 1337.05 107.06, 1346.90 116.99, 1346.85 128.97 Q 1347.15 154.81 1347.02 183.19 C 1346.96 195.11, 1337.18 205.15, 1325.07 204.83 Q 707.12 204.47 50.94 205.06 C 38.82 205.00, 28.87 195.04, 29.16 182.95 Q 29.28 154.16 29.23 129.10 C 28.94 116.87, 38.92 107.00, 51.05 107.21 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="688.0" y="135.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Federated Computational Governance — Unity Catalog / Purview Global Policies, Lineage &amp; ODCS Contracts</text>
+<circle cx="51.5" cy="163.2" r="2.9" fill="#171717"/>
+<text x="64.0" y="168.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Automated PII classification, global RBAC/ABAC, interoperability standards, and SLA enforcement evaluated computationally across every domain.</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="alternative" d="M 50.00 251.74 Q 231.17 251.55 420.85 252.14 C 432.71 251.90, 442.19 261.55, 442.09 272.98 Q 442.05 366.22 442.20 449.09 C 442.12 460.64, 432.51 469.82, 420.93 469.97 Q 243.64 470.52 50.08 469.93 C 38.53 469.83, 28.87 460.46, 28.86 449.04 Q 28.71 365.77 29.02 273.03 C 29.06 261.45, 38.45 251.81, 50.07 251.80 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="235.5" y="284.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.2" font-weight="500" fill="#171717">Domain 1: Orders Data Product</text>
-<text x="235.5" y="309.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.6" font-weight="500" fill="#333333">Owned by Orders Engineering Team</text>
-<circle cx="51.5" cy="332.9" r="2.9" fill="#171717"/>
-<text x="64.0" y="337.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Input Ports: Debezium CDC + Payment</text>
-<text x="64.0" y="358.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Events</text>
-<circle cx="51.5" cy="379.4" r="2.9" fill="#171717"/>
-<text x="64.0" y="384.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Output Port: gold.orders_v2 (Delta + Data</text>
-<text x="64.0" y="404.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Contract)</text>
-<circle cx="51.5" cy="425.9" r="2.9" fill="#171717"/>
-<text x="64.0" y="430.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Published SLA: 99.9% freshness &lt; 15m, zero</text>
-<text x="64.0" y="451.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">null PKs</text>
+<path data-shape-id="box-2" data-role="alternative" d="M 51.00 251.78 Q 231.17 251.62 419.88 252.12 C 432.24 251.91, 442.16 261.97, 442.08 273.98 Q 442.04 366.22 442.17 448.07 C 442.10 460.19, 432.07 469.85, 419.94 469.97 Q 243.64 470.44 51.06 469.94 C 38.96 469.86, 28.89 460.03, 28.88 448.04 Q 28.75 365.77 29.02 274.02 C 29.05 261.89, 38.89 251.84, 51.06 251.83 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="235.5" y="283.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="500" fill="#171717">Domain 1: Orders Data Product</text>
+<text x="235.5" y="308.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.1" font-weight="500" fill="#2A2A2A">Owned by Orders Engineering Team</text>
+<circle cx="51.5" cy="329.6" r="2.9" fill="#171717"/>
+<text x="64.0" y="334.4" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Input Ports: Debezium CDC + Payment Events</text>
+<circle cx="51.5" cy="355.2" r="2.9" fill="#171717"/>
+<text x="64.0" y="360.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Output Port: gold.orders_v2 (Delta + Data</text>
+<text x="64.0" y="379.7" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Contract)</text>
+<circle cx="51.5" cy="400.5" r="2.9" fill="#171717"/>
+<text x="64.0" y="405.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Published SLA: 99.9% freshness &lt; 15m, zero</text>
+<text x="64.0" y="425.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">null PKs</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="metadata" d="M 502.87 251.92 Q 674.68 252.20 873.85 252.04 C 885.75 251.92, 895.01 261.44, 895.23 272.96 Q 895.63 365.42 894.98 449.21 C 894.98 460.68, 885.50 470.10, 873.94 469.84 Q 694.33 470.54 503.10 470.15 C 491.53 470.00, 481.96 460.52, 482.23 449.20 Q 482.41 357.61 481.85 272.78 C 482.00 261.45, 491.27 251.84, 503.22 251.80 Z" fill="#CFE6FB" stroke="#245C83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="688.5" y="283.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.4" font-weight="500" fill="#171717">Domain 2: Customer 360 Data Product</text>
-<text x="688.5" y="308.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.8" font-weight="500" fill="#333333">Owned by CRM / Identity Domain</text>
-<circle cx="504.5" cy="330.5" r="2.9" fill="#171717"/>
-<text x="517.0" y="335.2" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">Input Ports: CRM Events + KYC Master</text>
-<circle cx="504.5" cy="354.8" r="2.9" fill="#171717"/>
-<text x="517.0" y="359.5" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">Output Port: gold.customer_360_v1 (SCD2 + PII</text>
-<text x="517.0" y="378.8" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">Mask)</text>
-<circle cx="504.5" cy="398.3" r="2.9" fill="#171717"/>
-<text x="517.0" y="403.1" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">Published SLA: Hourly refresh, GDPR delete</text>
-<text x="517.0" y="422.3" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">compliance</text>
+<path data-shape-id="box-3" data-role="metadata" d="M 503.89 251.93 Q 674.68 252.17 872.87 252.03 C 885.28 251.93, 895.01 261.88, 895.19 273.97 Q 895.53 365.42 894.98 448.18 C 894.98 460.22, 885.06 470.09, 872.95 469.87 Q 694.33 470.46 504.08 470.13 C 491.96 470.00, 481.97 460.08, 482.20 448.17 Q 482.35 357.61 481.87 273.81 C 482.00 261.89, 491.74 251.86, 504.19 251.83 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="688.5" y="283.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="500" fill="#171717">Domain 2: Customer 360 Data Product</text>
+<text x="688.5" y="308.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.1" font-weight="500" fill="#2A2A2A">Owned by CRM / Identity Domain</text>
+<circle cx="504.5" cy="329.6" r="2.9" fill="#171717"/>
+<text x="517.0" y="334.4" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Input Ports: CRM Events + KYC Master</text>
+<circle cx="504.5" cy="355.2" r="2.9" fill="#171717"/>
+<text x="517.0" y="360.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Output Port: gold.customer_360_v1 (SCD2 +</text>
+<text x="517.0" y="379.7" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">PII Mask)</text>
+<circle cx="504.5" cy="400.5" r="2.9" fill="#171717"/>
+<text x="517.0" y="405.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Published SLA: Hourly refresh, GDPR delete</text>
+<text x="517.0" y="425.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">compliance</text>
 </g>
 <g data-node-id="box-4" data-depth="0">
-<path data-shape-id="box-4" data-role="primary" d="M 954.83 251.73 Q 1141.79 252.24 1326.02 252.26 C 1337.47 251.96, 1347.08 261.51, 1346.79 273.09 Q 1347.08 360.12 1346.81 448.94 C 1347.07 460.44, 1337.60 470.19, 1325.93 470.19 Q 1140.20 469.81 954.87 470.03 C 943.32 470.14, 934.06 460.56, 934.24 449.13 Q 934.12 366.73 933.96 272.99 C 933.94 261.32, 943.50 252.04, 954.86 252.19 Z" fill="#DEF5E6" stroke="#2A6445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1140.5" y="284.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.2" font-weight="500" fill="#171717">Domain 3: Executive Analytics &amp; AI</text>
-<text x="1140.5" y="309.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.6" font-weight="500" fill="#333333">Cross-Domain Consumer Product</text>
-<circle cx="956.5" cy="332.9" r="2.9" fill="#171717"/>
-<text x="969.0" y="337.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Consumes Orders &amp; Customer 360 via</text>
-<text x="969.0" y="358.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">governed Output Ports</text>
-<circle cx="956.5" cy="379.4" r="2.9" fill="#171717"/>
-<text x="969.0" y="384.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Zero direct access to internal domain</text>
-<text x="969.0" y="404.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Bronze/Silver tables</text>
-<circle cx="956.5" cy="425.9" r="2.9" fill="#171717"/>
-<text x="969.0" y="430.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Serves BI dashboards, Risk marts &amp; ML</text>
-<text x="969.0" y="451.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Feature Stores</text>
+<path data-shape-id="box-4" data-role="primary" d="M 955.86 251.78 Q 1141.79 252.21 1325.01 252.22 C 1337.04 251.97, 1347.06 261.94, 1346.83 274.08 Q 1347.07 360.12 1346.84 447.95 C 1347.06 460.02, 1337.15 470.16, 1324.94 470.16 Q 1140.20 469.84 955.89 470.03 C 943.78 470.11, 934.05 460.12, 934.20 448.11 Q 934.10 366.73 933.97 273.99 C 933.95 261.78, 943.94 252.04, 955.88 252.16 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1140.5" y="283.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="500" fill="#171717">Domain 3: Executive Analytics &amp; AI</text>
+<text x="1140.5" y="308.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.1" font-weight="500" fill="#2A2A2A">Cross-Domain Consumer Product</text>
+<circle cx="956.5" cy="329.6" r="2.9" fill="#171717"/>
+<text x="969.0" y="334.4" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Consumes Orders &amp; Customer 360 via</text>
+<text x="969.0" y="354.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">governed Output Ports</text>
+<circle cx="956.5" cy="374.9" r="2.9" fill="#171717"/>
+<text x="969.0" y="379.7" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Zero direct access to internal domain</text>
+<text x="969.0" y="399.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Bronze/Silver tables</text>
+<circle cx="956.5" cy="420.1" r="2.9" fill="#171717"/>
+<text x="969.0" y="425.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Serves BI dashboards, Risk marts &amp; ML</text>
+<text x="969.0" y="444.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Feature Stores</text>
 </g>
 <g data-node-id="box-5" data-depth="0">
-<path data-shape-id="box-5" data-role="neutral" d="M 50.06 524.76 Q 217.56 525.43 420.79 524.79 C 432.61 524.98, 442.08 534.26, 442.24 546.14 Q 442.01 592.57 442.25 644.91 C 442.18 656.64, 432.44 666.02, 421.20 665.84 Q 232.66 666.06 49.84 665.84 C 38.50 665.92, 28.89 656.71, 28.82 644.92 Q 29.32 594.63 29.16 546.16 C 28.97 534.34, 38.25 525.12, 50.22 524.82 Z" fill="#F3F5F7" stroke="#191919" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path data-shape-id="box-5" data-role="neutral" d="M 51.05 524.79 Q 217.56 525.36 419.82 524.82 C 432.16 524.98, 442.06 534.73, 442.20 547.12 Q 442.01 592.57 442.21 643.92 C 442.16 656.18, 432.02 666.01, 420.17 665.87 Q 232.66 666.05 50.86 665.87 C 38.93 665.93, 28.90 656.25, 28.85 643.93 Q 29.27 594.63 29.14 547.14 C 28.98 534.79, 38.72 525.10, 51.18 524.85 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="235.5" y="552.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.2" font-weight="500" fill="#171717">Self-Serve Storage &amp; Compute</text>
 <text x="235.5" y="575.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.2" font-weight="500" fill="#171717">Templates</text>
-<circle cx="51.5" cy="603.3" r="2.9" fill="#171717"/>
-<text x="64.0" y="608.2" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Terraform / Bicep + DABs blueprints</text>
-<text x="64.0" y="628.5" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">provision isolated domain catalogs &amp;</text>
-<text x="64.0" y="648.7" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">serverless compute in minutes</text>
+<circle cx="51.5" cy="603.2" r="2.9" fill="#171717"/>
+<text x="64.0" y="608.2" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Terraform / Bicep + DABs blueprints</text>
+<text x="64.0" y="628.7" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">provision isolated domain catalogs &amp;</text>
+<text x="64.0" y="649.2" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">serverless compute in minutes</text>
 </g>
 <g data-node-id="box-6" data-depth="0">
-<path data-shape-id="box-6" data-role="alternative" d="M 503.00 524.79 Q 689.00 524.46 874.09 525.23 C 885.44 524.81, 894.98 534.44, 895.13 546.01 Q 894.35 596.16 895.19 644.89 C 894.96 656.50, 885.72 665.97, 874.09 665.82 Q 700.57 666.53 502.98 666.29 C 491.24 665.85, 481.86 656.57, 481.79 644.88 Q 482.52 591.70 482.05 546.13 C 482.09 534.41, 491.50 524.87, 503.11 525.01 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="688.5" y="553.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">CI/CD, Data Contracts &amp; DQ Gate</text>
-<circle cx="504.5" cy="584.0" r="2.9" fill="#171717"/>
-<text x="517.0" y="589.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Automated dbt / pytest / ODCS contract</text>
-<text x="517.0" y="611.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">validation blocks breaking schema</text>
-<text x="517.0" y="633.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">changes in PRs</text>
+<path data-shape-id="box-6" data-role="alternative" d="M 504.00 524.82 Q 689.00 524.54 873.08 525.19 C 885.02 524.84, 894.98 534.89, 895.11 547.01 Q 894.45 596.16 895.16 643.91 C 894.96 656.06, 885.25 665.98, 873.08 665.85 Q 700.57 666.45 503.99 666.24 C 491.71 665.88, 481.88 656.13, 481.82 643.90 Q 482.44 591.70 482.04 547.11 C 482.08 534.86, 491.93 524.89, 504.09 525.01 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="688.5" y="553.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">CI/CD, Data Contracts &amp; DQ Gate</text>
+<circle cx="504.5" cy="581.2" r="2.9" fill="#171717"/>
+<text x="517.0" y="586.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Automated dbt / pytest / ODCS contract</text>
+<text x="517.0" y="607.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">validation blocks breaking schema</text>
+<text x="517.0" y="629.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">changes in PRs</text>
 </g>
 <g data-node-id="box-7" data-depth="0">
-<path data-shape-id="box-7" data-role="legacy" d="M 954.85 525.26 Q 1134.19 525.13 1326.10 525.03 C 1337.75 524.95, 1346.91 534.36, 1347.16 546.15 Q 1347.54 599.18 1347.11 645.00 C 1347.01 656.64, 1337.44 665.81, 1326.02 665.84 Q 1152.98 666.44 954.91 666.06 C 943.37 666.04, 934.05 656.63, 934.09 645.21 Q 933.90 598.29 934.19 545.91 C 933.88 534.50, 943.50 525.15, 954.95 524.73 Z" fill="#FBD9D7" stroke="#963A37" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1140.5" y="553.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Observability &amp; FinOps Telemetry</text>
-<circle cx="956.5" cy="584.0" r="2.9" fill="#171717"/>
-<text x="969.0" y="589.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Centralized lineage, freshness SLO</text>
-<text x="969.0" y="611.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">alerts &amp; domain-level chargeback via</text>
-<text x="969.0" y="633.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">system.billing.usage</text>
+<path data-shape-id="box-7" data-role="legacy" d="M 955.87 525.22 Q 1134.19 525.11 1325.09 525.02 C 1337.28 524.96, 1346.92 534.81, 1347.14 547.13 Q 1347.46 599.18 1347.09 644.00 C 1347.01 656.18, 1337.02 665.84, 1325.01 665.87 Q 1152.98 666.37 955.93 666.05 C 943.82 666.04, 934.04 656.18, 934.08 644.18 Q 933.92 598.29 934.16 546.92 C 933.90 534.94, 943.93 525.13, 955.96 524.77 Z" fill="#FE9685" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1140.5" y="553.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Observability &amp; FinOps Telemetry</text>
+<circle cx="956.5" cy="581.2" r="2.9" fill="#171717"/>
+<text x="969.0" y="586.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Centralized lineage, freshness SLO alerts</text>
+<text x="969.0" y="607.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">&amp; domain-level chargeback via</text>
+<text x="969.0" y="629.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">system.billing.usage</text>
 </g>
   </g>
   <g data-layer="connectors">
 <g data-raw-connector-id="arrow-1" data-connector-kind="data">
-<path d="M 444.00 359.00 Q 461.75 358.93 479.50 359.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 469.76 365.79 L 482.00 359.00 L 469.76 352.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="432.4" y="325.3" width="59.1" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="462.0" y="341.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Output</text>
-<text x="462.0" y="357.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Port</text>
+<path d="M 444.00 359.00 Q 461.75 358.94 479.50 359.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 469.64 365.57 L 482.00 359.00 L 469.64 352.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="432.9" y="325.3" width="58.2" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="462.0" y="341.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Output</text>
+<text x="462.0" y="357.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Port</text>
 </g>
 <g data-raw-connector-id="arrow-2" data-connector-kind="data">
-<path d="M 896.00 359.00 Q 913.75 359.03 931.50 359.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 921.76 365.79 L 934.00 359.00 L 921.76 352.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="884.4" y="325.3" width="59.1" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="914.0" y="341.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Output</text>
-<text x="914.0" y="357.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Port</text>
+<path d="M 896.00 359.00 Q 913.75 359.03 931.50 359.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 921.64 365.57 L 934.00 359.00 L 921.64 352.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="884.9" y="325.3" width="58.2" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="914.0" y="341.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Output</text>
+<text x="914.0" y="357.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Port</text>
 </g>
 <g data-raw-connector-id="arrow-3" data-connector-kind="control">
-<path d="M 236.00 207.00 Q 235.61 228.25 236.00 249.50" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 229.21 239.76 L 236.00 252.00 L 242.79 239.76" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="197.6" y="213.2" width="76.8" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="236.0" y="230.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#245C83">Policies</text>
+<path d="M 236.00 207.00 Q 235.65 228.25 236.00 249.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 229.43 239.64 L 236.00 252.00 L 242.57 239.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="199.2" y="213.5" width="73.6" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="236.0" y="230.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Policies</text>
 </g>
 <g data-raw-connector-id="arrow-4" data-connector-kind="control">
-<path d="M 688.00 207.00 Q 688.30 228.25 688.00 249.50" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 681.21 239.76 L 688.00 252.00 L 694.79 239.76" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="651.3" y="213.2" width="73.3" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="688.0" y="230.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#245C83">Catalog</text>
+<path d="M 688.00 207.00 Q 688.27 228.25 688.00 249.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 681.43 239.64 L 688.00 252.00 L 694.57 239.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="652.9" y="213.5" width="70.3" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="688.0" y="230.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Catalog</text>
 </g>
 <g data-raw-connector-id="arrow-5" data-connector-kind="control">
-<path d="M 1140.00 207.00 Q 1140.34 228.25 1140.00 249.50" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 1133.21 239.76 L 1140.00 252.00 L 1146.79 239.76" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1111.0" y="213.2" width="58.0" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="1140.0" y="230.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#245C83">RBAC</text>
+<path d="M 1140.00 207.00 Q 1140.31 228.25 1140.00 249.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 1133.43 239.64 L 1140.00 252.00 L 1146.57 239.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1112.1" y="213.5" width="55.7" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1140.0" y="230.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">RBAC</text>
 </g>
 <g data-raw-connector-id="arrow-6" data-connector-kind="control">
-<path d="M 236.00 523.00 Q 236.30 497.75 236.00 472.50" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 242.79 482.24 L 236.00 470.00 L 229.21 482.24" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="196.6" y="464.5" width="78.7" height="72.7" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="236.0" y="480.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Provision</text>
-<text x="236.0" y="496.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Storage</text>
-<text x="236.0" y="513.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">&amp;</text>
-<text x="236.0" y="530.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Compute</text>
+<path d="M 236.00 523.00 Q 236.26 497.75 236.00 472.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 242.57 482.36 L 236.00 470.00 L 229.43 482.36" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="197.3" y="464.5" width="77.4" height="72.7" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="236.0" y="480.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Provision</text>
+<text x="236.0" y="496.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Storage</text>
+<text x="236.0" y="513.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">&amp;</text>
+<text x="236.0" y="530.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Compute</text>
 </g>
 <g data-raw-connector-id="arrow-7" data-connector-kind="control">
-<path d="M 688.00 523.00 Q 687.73 497.75 688.00 472.50" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 694.79 482.24 L 688.00 470.00 L 681.21 482.24" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="651.2" y="464.5" width="73.5" height="72.7" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="688.0" y="480.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Run</text>
-<text x="688.0" y="496.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Contract</text>
-<text x="688.0" y="513.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">&amp; DQ</text>
-<text x="688.0" y="530.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Gates</text>
+<path d="M 688.00 523.00 Q 687.76 497.75 688.00 472.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 694.57 482.36 L 688.00 470.00 L 681.43 482.36" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="651.8" y="464.5" width="72.3" height="72.7" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="688.0" y="480.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Run</text>
+<text x="688.0" y="496.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Contract</text>
+<text x="688.0" y="513.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">&amp; DQ</text>
+<text x="688.0" y="530.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Gates</text>
 </g>
 <g data-raw-connector-id="arrow-8" data-connector-kind="control">
-<path d="M 1140.00 472.00 Q 1139.84 497.25 1140.00 522.50" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 1133.21 512.76 L 1140.00 525.00 L 1146.79 512.76" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1097.7" y="457.9" width="84.6" height="72.7" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="1140.0" y="473.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Emit</text>
-<text x="1140.0" y="490.3" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">FinOps</text>
-<text x="1140.0" y="507.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">&amp; SLA</text>
-<text x="1140.0" y="523.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#245C83">Telemetry</text>
+<path d="M 1140.00 472.00 Q 1139.86 497.25 1140.00 522.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 1133.43 512.64 L 1140.00 525.00 L 1146.57 512.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1098.4" y="457.9" width="83.1" height="72.7" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1140.0" y="473.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Emit</text>
+<text x="1140.0" y="490.3" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">FinOps</text>
+<text x="1140.0" y="507.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">&amp; SLA</text>
+<text x="1140.0" y="523.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Telemetry</text>
 </g>
   </g>
   <g data-layer="legend">
-<path data-shape-id="legend" data-role="neutral" d="M 52.17 684.05 Q 340.44 683.67 696.15 684.15 C 705.91 683.94, 714.11 692.03, 713.98 701.94 Q 714.26 744.08 714.12 782.15 C 714.03 791.99, 705.94 800.04, 696.19 800.12 Q 405.74 799.65 52.12 800.17 C 42.07 800.06, 34.02 791.96, 34.25 781.98 Q 34.44 742.19 34.26 701.83 C 33.93 692.06, 42.17 684.10, 51.81 683.85 Z" fill="#F3F5F7" stroke="#191919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="52.0" y="715.9" text-anchor="start" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Legend</text>
-<path d="M 52.0 734.6 L 124.0 734.6" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M 114.98 740.71 L 126.00 734.60 L 114.98 728.49" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="739.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Governed Data Product Consumption Flow</text>
-<path d="M 52.0 765.6 L 124.0 765.6" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="10 9"/>
-<path d="M 114.98 771.71 L 126.00 765.60 L 114.98 759.49" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="770.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Self-Serve Platform Provisioning, Contracts &amp; Telemetry</text>
+<path data-shape-id="legend" data-role="neutral" d="M 50.14 684.04 Q 340.44 683.72 698.12 684.12 C 706.81 683.95, 714.10 691.14, 713.98 699.95 Q 714.22 744.08 714.10 784.13 C 714.03 792.88, 706.83 800.03, 698.16 800.10 Q 405.74 799.70 50.10 800.14 C 41.17 800.05, 34.02 792.85, 34.22 783.98 Q 34.37 742.19 34.22 699.85 C 33.94 691.16, 41.26 684.08, 49.84 683.87 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52.0" y="715.0" text-anchor="start" font-family="'Playpen Sans'" font-size="20" font-weight="500" fill="#171717">Legend</text>
+<path d="M 52.0 733.9 L 124.0 733.9" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 114.87 739.82 L 126.00 733.90 L 114.87 727.98" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="739.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Governed Data Product Consumption Flow</text>
+<path d="M 52.0 764.3 L 124.0 764.3" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
+<path d="M 114.87 770.22 L 126.00 764.30 L 114.87 758.38" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="769.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Self-Serve Platform Provisioning, Contracts &amp; Telemetry</text>
 </g>
 </svg>

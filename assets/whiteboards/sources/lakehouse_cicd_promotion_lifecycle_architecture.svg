@@ -25,135 +25,135 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="807" fill="#FBFDFD"/>
+    <rect x="0" y="0" width="1376" height="807" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="58.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="34" font-weight="600" letter-spacing="-0.3" fill="#171717">Enterprise Lakehouse CI/CD Multi-Environment Promotion &amp; Rollback Flow</text>
-    <text x="688.0" y="92.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="25" font-weight="500" letter-spacing="-0.1" fill="#171717">Git Feature Branch -&gt; PR Validation &amp; Secret Scan -&gt; Staging Integration -&gt; Prod Deploy &amp; Dual Rollback</text>
+    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="34" font-weight="600" letter-spacing="-0.2" fill="#171717">Enterprise Lakehouse CI/CD Multi-Environment Promotion &amp; Rollback Flow</text>
+    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">Git Feature Branch -&gt; PR Validation &amp; Secret Scan -&gt; Staging Integration -&gt; Prod Deploy &amp; Dual Rollback</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="alternative" d="M 49.88 115.71 Q 176.83 115.66 300.21 116.16 C 311.59 116.13, 321.04 125.30, 320.90 137.04 Q 320.49 310.41 320.78 462.10 C 321.08 473.45, 311.52 482.88, 300.13 483.18 Q 185.87 482.39 50.03 482.83 C 38.56 483.13, 28.99 473.67, 28.82 461.88 Q 29.40 307.78 29.12 137.19 C 28.99 125.46, 38.32 116.02, 49.96 116.25 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="175.0" y="149.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">1. Local Dev &amp; PR</text>
-<text x="175.0" y="177.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">Single Branch: feat/new-logic</text>
-<circle cx="49.5" cy="202.8" r="2.9" fill="#171717"/>
-<text x="62.0" y="208.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">1. Edit notebooks, dbt</text>
-<text x="62.0" y="230.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">models &amp; databricks.yml</text>
-<circle cx="49.5" cy="252.7" r="2.9" fill="#171717"/>
-<text x="62.0" y="258.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">2. Run local check:</text>
-<text x="62.0" y="280.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">databricks bundle validate</text>
-<text x="62.0" y="302.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">-t dev</text>
-<circle cx="49.5" cy="324.6" r="2.9" fill="#171717"/>
-<text x="62.0" y="330.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">3. Open Pull Request -&gt;</text>
-<text x="62.0" y="351.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">triggers GitHub Actions CI</text>
+<path data-shape-id="box-1" data-role="alternative" d="M 50.89 115.76 Q 176.83 115.71 299.18 116.14 C 311.14 116.11, 321.03 125.77, 320.92 138.04 Q 320.56 310.41 320.82 461.08 C 321.07 473.03, 311.09 482.90, 299.11 483.15 Q 185.87 482.49 51.03 482.86 C 38.98 483.11, 28.99 473.21, 28.85 460.90 Q 29.34 307.78 29.10 138.16 C 28.99 125.90, 38.78 116.01, 50.96 116.21 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="175.0" y="149.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">1. Local Dev &amp; PR</text>
+<text x="175.0" y="175.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Single Branch: feat/new-logic</text>
+<circle cx="49.5" cy="199.3" r="2.9" fill="#171717"/>
+<text x="62.0" y="204.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">1. Edit notebooks, dbt</text>
+<text x="62.0" y="225.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">models &amp; databricks.yml</text>
+<circle cx="49.5" cy="248.0" r="2.9" fill="#171717"/>
+<text x="62.0" y="253.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">2. Run local check:</text>
+<text x="62.0" y="274.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">databricks bundle validate -t</text>
+<text x="62.0" y="296.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">dev</text>
+<circle cx="49.5" cy="318.1" r="2.9" fill="#171717"/>
+<text x="62.0" y="323.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">3. Open Pull Request -&gt;</text>
+<text x="62.0" y="344.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">triggers GitHub Actions CI</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="metadata" d="M 394.18 115.76 Q 517.31 116.32 653.15 116.21 C 664.59 116.12, 673.85 125.51, 673.96 136.96 Q 673.92 306.84 674.10 462.02 C 674.10 473.58, 664.53 483.08, 652.87 483.24 Q 527.29 483.56 393.94 483.08 C 382.33 482.82, 373.05 473.45, 373.12 461.85 Q 373.24 302.07 373.20 136.78 C 372.93 125.28, 382.54 115.85, 393.81 115.92 Z" fill="#CFE6FB" stroke="#245C83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="523.5" y="149.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">2. Automated CI Gate</text>
-<text x="523.5" y="177.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">Gitleaks + Pytest + dbt Slim CI</text>
-<circle cx="393.5" cy="202.8" r="2.9" fill="#171717"/>
-<text x="406.0" y="208.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Secret scan (Gitleaks) +</text>
-<text x="406.0" y="230.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Ruff lint + SQLFluff</text>
-<circle cx="393.5" cy="252.7" r="2.9" fill="#171717"/>
-<text x="406.0" y="258.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Unit tests &amp; ODCS schema</text>
-<text x="406.0" y="280.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">contract checks</text>
-<circle cx="393.5" cy="302.6" r="2.9" fill="#171717"/>
-<text x="406.0" y="308.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">dbt build --select</text>
-<text x="406.0" y="330.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">state:modified+ --defer</text>
-<circle cx="393.5" cy="352.5" r="2.9" fill="#171717"/>
-<text x="406.0" y="357.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Blocks merge on any test or</text>
-<text x="406.0" y="379.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">contract failure</text>
+<path data-shape-id="box-2" data-role="metadata" d="M 395.15 115.80 Q 517.31 116.27 652.13 116.18 C 664.14 116.10, 673.87 125.94, 673.96 137.97 Q 673.93 306.84 674.08 461.02 C 674.08 473.13, 664.10 483.07, 651.89 483.20 Q 527.29 483.47 394.95 483.06 C 382.79 482.85, 373.05 473.02, 373.10 460.87 Q 373.20 302.07 373.17 137.82 C 372.94 125.75, 382.97 115.87, 394.84 115.93 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="523.5" y="149.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">2. Automated CI Gate</text>
+<text x="523.5" y="175.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Gitleaks + Pytest + dbt Slim CI</text>
+<circle cx="393.5" cy="199.3" r="2.9" fill="#171717"/>
+<text x="406.0" y="204.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Secret scan (Gitleaks) + Ruff</text>
+<text x="406.0" y="225.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">lint + SQLFluff</text>
+<circle cx="393.5" cy="248.0" r="2.9" fill="#171717"/>
+<text x="406.0" y="253.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Unit tests &amp; ODCS schema</text>
+<text x="406.0" y="274.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">contract checks</text>
+<circle cx="393.5" cy="296.7" r="2.9" fill="#171717"/>
+<text x="406.0" y="302.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">dbt build --select</text>
+<text x="406.0" y="323.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">state:modified+ --defer</text>
+<circle cx="393.5" cy="345.4" r="2.9" fill="#171717"/>
+<text x="406.0" y="350.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Blocks merge on any test or</text>
+<text x="406.0" y="372.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">contract failure</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="governance" d="M 746.83 116.03 Q 864.75 115.87 997.13 115.87 C 1008.70 116.03, 1017.95 125.35, 1017.76 137.16 Q 1017.58 294.69 1017.81 462.03 C 1017.88 473.48, 1008.57 483.01, 997.16 483.27 Q 877.17 483.42 747.16 483.10 C 735.48 482.97, 726.19 473.44, 726.15 461.79 Q 726.24 299.03 726.16 137.16 C 725.84 125.29, 735.48 115.95, 747.05 116.11 Z" fill="#EBDBF5" stroke="#67418B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="872.0" y="149.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">3. Staging Deployment</text>
-<text x="872.0" y="177.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">sp-staging Service Principal</text>
-<circle cx="746.5" cy="202.8" r="2.9" fill="#171717"/>
-<text x="759.0" y="208.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">databricks bundle deploy -t</text>
-<text x="759.0" y="230.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">staging</text>
-<circle cx="746.5" cy="252.7" r="2.9" fill="#171717"/>
-<text x="759.0" y="258.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Runs end-to-end integration</text>
-<text x="759.0" y="280.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">tests on staging_catalog</text>
-<circle cx="746.5" cy="302.6" r="2.9" fill="#171717"/>
-<text x="759.0" y="308.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Verifies data quality</text>
-<text x="759.0" y="330.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">assertions &amp; row-count</text>
-<text x="759.0" y="351.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">bounds</text>
+<path data-shape-id="box-3" data-role="governance" d="M 747.85 116.02 Q 864.75 115.89 996.11 115.89 C 1008.23 116.02, 1017.96 125.80, 1017.80 138.13 Q 1017.65 294.69 1017.84 461.03 C 1017.90 473.05, 1008.13 483.01, 996.13 483.23 Q 877.17 483.35 748.13 483.09 C 735.91 482.97, 726.16 473.02, 726.13 460.82 Q 726.20 299.03 726.14 138.14 C 725.87 125.75, 735.92 115.96, 748.05 116.09 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="872.0" y="149.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">3. Staging Deployment</text>
+<text x="872.0" y="175.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">sp-staging Service Principal</text>
+<circle cx="746.5" cy="199.3" r="2.9" fill="#171717"/>
+<text x="759.0" y="204.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">databricks bundle deploy -t</text>
+<text x="759.0" y="225.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">staging</text>
+<circle cx="746.5" cy="248.0" r="2.9" fill="#171717"/>
+<text x="759.0" y="253.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Runs end-to-end integration</text>
+<text x="759.0" y="274.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">tests on staging_catalog</text>
+<circle cx="746.5" cy="296.7" r="2.9" fill="#171717"/>
+<text x="759.0" y="302.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Verifies data quality</text>
+<text x="759.0" y="323.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">assertions &amp; row-count</text>
+<text x="759.0" y="344.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">bounds</text>
 </g>
 <g data-node-id="box-4" data-depth="0">
-<path data-shape-id="box-4" data-role="primary" d="M 1091.05 116.03 Q 1206.40 116.02 1326.21 115.94 C 1337.66 116.04, 1347.17 125.28, 1347.22 136.88 Q 1347.22 294.04 1347.28 461.89 C 1347.13 473.73, 1337.66 482.96, 1325.93 482.87 Q 1205.74 482.38 1090.79 483.03 C 1079.39 483.19, 1070.17 473.68, 1069.76 461.87 Q 1070.13 303.29 1069.74 137.05 C 1069.95 125.42, 1079.50 116.01, 1091.19 116.20 Z" fill="#DEF5E6" stroke="#2A6445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1208.5" y="149.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">4. Production Release</text>
-<text x="1208.5" y="177.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">Approval Gate + sp-prod</text>
-<circle cx="1089.5" cy="202.8" r="2.9" fill="#171717"/>
-<text x="1102.0" y="208.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Manual release approval +</text>
-<text x="1102.0" y="230.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">OIDC short-lived token</text>
-<circle cx="1089.5" cy="252.7" r="2.9" fill="#171717"/>
-<text x="1102.0" y="258.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">databricks bundle deploy</text>
-<text x="1102.0" y="280.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">-t prod (valid CLI flag!)</text>
-<circle cx="1089.5" cy="302.6" r="2.9" fill="#171717"/>
-<text x="1102.0" y="308.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Deploys to prod_catalog</text>
-<text x="1102.0" y="330.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">with automated smoke</text>
-<text x="1102.0" y="351.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">tests</text>
+<path data-shape-id="box-4" data-role="primary" d="M 1092.04 116.03 Q 1206.40 116.02 1325.18 115.95 C 1337.20 116.03, 1347.14 125.75, 1347.19 137.89 Q 1347.18 294.04 1347.24 460.91 C 1347.11 473.26, 1337.20 482.97, 1324.94 482.89 Q 1205.74 482.47 1091.82 483.02 C 1079.84 483.16, 1070.14 473.22, 1069.79 460.89 Q 1070.11 303.29 1069.78 138.04 C 1069.96 125.86, 1079.93 116.01, 1092.16 116.17 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1208.5" y="149.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">4. Production Release</text>
+<text x="1208.5" y="175.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Approval Gate + sp-prod</text>
+<circle cx="1089.5" cy="199.3" r="2.9" fill="#171717"/>
+<text x="1102.0" y="204.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Manual release approval +</text>
+<text x="1102.0" y="225.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">OIDC short-lived token</text>
+<circle cx="1089.5" cy="248.0" r="2.9" fill="#171717"/>
+<text x="1102.0" y="253.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">databricks bundle deploy -t</text>
+<text x="1102.0" y="274.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">prod (valid CLI flag!)</text>
+<circle cx="1089.5" cy="296.7" r="2.9" fill="#171717"/>
+<text x="1102.0" y="302.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Deploys to prod_catalog</text>
+<text x="1102.0" y="323.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">with automated smoke</text>
+<text x="1102.0" y="344.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">tests</text>
 </g>
 <g data-node-id="box-5" data-depth="0">
-<path data-shape-id="box-5" data-role="legacy" d="M 49.93 525.05 Q 352.73 525.30 653.23 524.95 C 664.61 525.04, 674.11 534.54, 674.18 545.79 Q 673.97 590.56 673.96 636.16 C 674.03 647.75, 664.51 656.91, 653.21 656.74 Q 372.68 657.06 49.81 656.95 C 38.27 656.86, 28.99 647.70, 28.97 636.02 Q 29.38 594.75 28.76 545.81 C 28.94 534.47, 38.31 525.19, 50.04 524.84 Z" fill="#FBD9D7" stroke="#963A37" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="351.5" y="553.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Code Rollback: Instant Git Revert + Bundle Redeploy</text>
-<circle cx="51.5" cy="584.0" r="2.9" fill="#171717"/>
-<text x="64.0" y="589.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Revert commit on main -&gt; CI redeploys prior immutable artifact via</text>
-<text x="64.0" y="611.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">databricks bundle deploy -t prod.</text>
+<path data-shape-id="box-5" data-role="legacy" d="M 50.94 525.05 Q 352.73 525.25 652.19 524.96 C 664.16 525.04, 674.10 534.96, 674.16 546.82 Q 673.98 590.56 673.96 635.14 C 674.03 647.28, 664.08 656.92, 652.18 656.78 Q 372.68 657.05 50.84 656.96 C 38.73 656.88, 28.99 647.23, 28.98 635.01 Q 29.32 594.75 28.80 546.84 C 28.95 534.91, 38.77 525.16, 51.03 524.87 Z" fill="#FE9685" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="351.5" y="553.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Code Rollback: Instant Git Revert + Bundle Redeploy</text>
+<circle cx="51.5" cy="581.2" r="2.9" fill="#171717"/>
+<text x="64.0" y="586.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Revert commit on main -&gt; CI redeploys prior immutable artifact via</text>
+<text x="64.0" y="607.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">databricks bundle deploy -t prod.</text>
 </g>
 <g data-node-id="box-6" data-depth="0">
-<path data-shape-id="box-6" data-role="alternative" d="M 722.97 524.82 Q 1011.72 525.07 1325.99 524.73 C 1337.45 524.97, 1346.85 534.32, 1346.95 545.80 Q 1346.91 588.58 1347.06 635.94 C 1346.88 647.57, 1337.71 656.97, 1326.06 656.89 Q 1035.31 657.17 722.81 656.84 C 711.48 657.15, 702.09 647.63, 701.93 635.89 Q 702.17 591.14 702.24 545.96 C 702.01 534.24, 711.27 524.94, 723.09 524.96 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1024.5" y="552.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.2" font-weight="500" fill="#171717">Data Rollback (Distinct!): Delta RESTORE vs Blue/Green</text>
-<text x="1024.5" y="575.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.2" font-weight="500" fill="#171717">Alias Swap</text>
-<circle cx="724.5" cy="603.3" r="2.9" fill="#171717"/>
-<text x="737.0" y="608.2" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">In-place rollback: RESTORE TABLE prod.orders TO VERSION AS OF</text>
-<text x="737.0" y="628.5" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">&lt;good_ver&gt; • Zero-downtime swap: Blue/Green table alias pointer switch.</text>
+<path data-shape-id="box-6" data-role="alternative" d="M 723.97 524.85 Q 1011.72 525.06 1324.99 524.77 C 1337.03 524.98, 1346.88 534.78, 1346.96 546.83 Q 1346.92 588.58 1347.05 634.95 C 1346.90 647.12, 1337.24 656.97, 1325.05 656.91 Q 1035.31 657.14 723.84 656.86 C 711.92 657.13, 702.08 647.18, 701.94 634.91 Q 702.15 591.14 702.20 546.96 C 702.01 534.71, 711.74 524.95, 724.08 524.97 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1024.5" y="551.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="500" fill="#171717">Data Rollback (Distinct!): Delta RESTORE vs Blue/Green Alias</text>
+<text x="1024.5" y="574.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="500" fill="#171717">Swap</text>
+<circle cx="724.5" cy="599.5" r="2.9" fill="#171717"/>
+<text x="737.0" y="604.4" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">In-place rollback: RESTORE TABLE prod.orders TO VERSION AS OF</text>
+<text x="737.0" y="624.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">&lt;good_ver&gt; • Zero-downtime swap: Blue/Green table alias pointer switch.</text>
 </g>
   </g>
   <g data-layer="connectors">
 <g data-raw-connector-id="arrow-1" data-connector-kind="data">
-<path d="M 324.00 299.00 Q 347.25 299.20 370.50 299.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 360.76 305.79 L 373.00 299.00 L 360.76 292.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="315.6" y="265.3" width="63.7" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="347.5" y="281.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">PR</text>
-<text x="347.5" y="297.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Trigger</text>
+<path d="M 324.00 299.00 Q 347.25 299.18 370.50 299.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 360.64 305.57 L 373.00 299.00 L 360.64 292.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="316.1" y="265.3" width="62.7" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="347.5" y="281.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">PR</text>
+<text x="347.5" y="297.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Trigger</text>
 </g>
 <g data-raw-connector-id="arrow-2" data-connector-kind="data">
-<path d="M 676.00 299.00 Q 699.75 298.99 723.50 299.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 713.76 305.79 L 726.00 299.00 L 713.76 292.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="669.3" y="272.5" width="61.5" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="700.0" y="290.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Merge</text>
+<path d="M 676.00 299.00 Q 699.75 298.99 723.50 299.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 713.64 305.57 L 726.00 299.00 L 713.64 292.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="670.5" y="272.8" width="59.0" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="700.0" y="289.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Merge</text>
 </g>
 <g data-raw-connector-id="arrow-3" data-connector-kind="data">
-<path d="M 1020.00 299.00 Q 1043.75 299.15 1067.50 299.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 1057.76 305.79 L 1070.00 299.00 L 1057.76 292.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1004.0" y="272.5" width="79.9" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="1044.0" y="290.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Promote</text>
+<path d="M 1020.00 299.00 Q 1043.75 299.13 1067.50 299.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1057.64 305.57 L 1070.00 299.00 L 1057.64 292.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1005.7" y="272.8" width="76.6" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1044.0" y="289.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Promote</text>
 </g>
 <g data-raw-connector-id="arrow-4" data-connector-kind="control">
-<path d="M 1206.05 483.45 Q 1116.28 504.12 1026.44 524.44" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 1034.43 515.66 L 1024.00 525.00 L 1037.45 528.89" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1056.4" y="477.5" width="119.1" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="1116.0" y="495.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#245C83">Data Incident</text>
+<path d="M 1206.05 483.45 Q 1116.28 504.10 1026.44 524.44" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 1034.59 515.84 L 1024.00 525.00 L 1037.51 528.66" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1059.1" y="477.8" width="113.8" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1116.0" y="494.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Data Incident</text>
 </g>
 <g data-raw-connector-id="arrow-5" data-connector-kind="control">
-<path d="M 1133.00 483.11 Q 743.76 504.10 354.50 524.87" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 363.86 517.57 L 352.00 525.00 L 364.59 531.12" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="699.8" y="477.5" width="87.4" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="743.5" y="495.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#245C83">Code Bug</text>
+<path d="M 1133.00 483.11 Q 743.76 504.09 354.50 524.87" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 363.99 517.77 L 352.00 525.00 L 364.70 530.90" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="701.6" y="477.8" width="83.7" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="743.5" y="494.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Code Bug</text>
 </g>
   </g>
   <g data-layer="legend">
-<path data-shape-id="legend" data-role="neutral" d="M 52.20 674.85 Q 365.78 675.27 696.08 675.18 C 705.82 674.91, 714.16 682.95, 714.17 693.09 Q 713.54 731.09 714.25 773.01 C 713.92 782.90, 706.06 791.04, 696.17 790.84 Q 390.72 791.20 52.01 791.15 C 41.92 790.97, 33.88 783.06, 34.06 773.09 Q 34.08 731.66 33.87 693.03 C 34.10 683.14, 42.16 675.14, 51.87 674.87 Z" fill="#F3F5F7" stroke="#191919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="52.0" y="706.9" text-anchor="start" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Legend</text>
-<path d="M 52.0 725.6 L 124.0 725.6" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M 114.98 731.71 L 126.00 725.60 L 114.98 719.49" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="730.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Code &amp; Bundle Promotion Flow</text>
-<path d="M 52.0 756.6 L 124.0 756.6" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="10 9"/>
-<path d="M 114.98 762.71 L 126.00 756.60 L 114.98 750.49" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="761.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Validation Gates, Service Principal Auth &amp; Rollback</text>
+<path data-shape-id="legend" data-role="neutral" d="M 50.17 674.87 Q 365.78 675.23 698.06 675.15 C 706.74 674.92, 714.13 682.08, 714.14 691.07 Q 713.61 731.09 714.21 775.01 C 713.93 783.80, 706.94 791.04, 698.14 790.86 Q 390.72 791.17 50.01 791.13 C 41.05 790.98, 33.90 783.94, 34.05 775.07 Q 34.07 731.66 33.89 691.03 C 34.09 682.23, 41.25 675.12, 49.89 674.89 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52.0" y="706.0" text-anchor="start" font-family="'Playpen Sans'" font-size="20" font-weight="500" fill="#171717">Legend</text>
+<path d="M 52.0 724.9 L 124.0 724.9" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 114.87 730.82 L 126.00 724.90 L 114.87 718.98" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="730.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Code &amp; Bundle Promotion Flow</text>
+<path d="M 52.0 755.3 L 124.0 755.3" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
+<path d="M 114.87 761.22 L 126.00 755.30 L 114.87 749.38" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="760.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Validation Gates, Service Principal Auth &amp; Rollback</text>
 </g>
 </svg>

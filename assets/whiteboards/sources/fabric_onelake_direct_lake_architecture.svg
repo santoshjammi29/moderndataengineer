@@ -25,132 +25,133 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="911" fill="#FBFDFD"/>
+    <rect x="0" y="0" width="1376" height="911" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="58.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="37" font-weight="600" letter-spacing="-0.3" fill="#171717">Microsoft Fabric OneLake &amp; Power BI Direct Lake Mode</text>
-    <text x="688.0" y="92.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="25" font-weight="500" letter-spacing="-0.1" fill="#171717">Zero-Copy Shortcuts, V-Order Delta Parquet, Framing vs On-Demand VertiPaq Loading &amp; Fallback</text>
+    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="36" font-weight="600" letter-spacing="-0.2" fill="#171717">Microsoft Fabric OneLake &amp; Power BI Direct Lake Mode</text>
+    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">Zero-Copy Shortcuts, V-Order Delta Parquet, Framing vs On-Demand VertiPaq Loading &amp; Fallback</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="legacy" d="M 66.11 167.10 Q 222.09 167.58 394.08 167.05 C 405.67 167.18, 415.18 176.31, 414.90 188.00 Q 415.51 271.57 414.86 365.98 C 414.93 377.69, 405.67 386.96, 393.81 386.75 Q 238.49 386.89 66.05 386.78 C 54.46 387.11, 45.19 377.47, 45.23 365.79 Q 45.53 279.03 45.16 187.80 C 45.03 176.35, 54.44 166.88, 66.10 167.29 Z" fill="#FBD9D7" stroke="#963A37" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="230.0" y="198.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.4" font-weight="500" fill="#171717">Import Mode (Legacy Semantic</text>
-<text x="230.0" y="221.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.4" font-weight="500" fill="#171717">Copy)</text>
-<circle cx="67.5" cy="248.0" r="2.9" fill="#171717"/>
-<text x="80.0" y="252.7" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">Full data copy into Power BI cache</text>
+<path data-shape-id="box-1" data-role="legacy" d="M 67.10 167.09 Q 222.09 167.49 393.07 167.04 C 405.21 167.16, 415.16 176.78, 414.91 189.00 Q 415.43 271.57 414.89 364.99 C 414.94 377.23, 405.21 386.97, 392.84 386.79 Q 238.49 386.91 67.04 386.82 C 54.90 387.09, 45.16 377.04, 45.20 364.82 Q 45.45 279.03 45.13 188.83 C 45.02 176.80, 54.88 166.90, 67.08 167.25 Z" fill="#FE9685" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="230.0" y="198.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="500" fill="#171717">Import Mode (Legacy Semantic</text>
+<text x="230.0" y="221.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="500" fill="#171717">Copy)</text>
+<circle cx="67.5" cy="246.5" r="2.9" fill="#171717"/>
+<text x="80.0" y="251.4" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Full data copy into Power BI cache</text>
 <circle cx="67.5" cy="272.2" r="2.9" fill="#171717"/>
-<text x="80.0" y="277.0" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">High CU consumption during scheduled</text>
-<text x="80.0" y="296.2" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">refresh</text>
-<circle cx="67.5" cy="315.8" r="2.9" fill="#171717"/>
-<text x="80.0" y="320.5" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">Semantic-layer data duplication across</text>
-<text x="80.0" y="339.8" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">stores</text>
-<circle cx="67.5" cy="359.3" r="2.9" fill="#171717"/>
-<text x="80.0" y="364.1" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">Scheduled refresh latency lag</text>
+<text x="80.0" y="277.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">High CU consumption during scheduled</text>
+<text x="80.0" y="296.7" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">refresh</text>
+<circle cx="67.5" cy="317.5" r="2.9" fill="#171717"/>
+<text x="80.0" y="322.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Semantic-layer data duplication across</text>
+<text x="80.0" y="341.9" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">stores</text>
+<circle cx="67.5" cy="362.8" r="2.9" fill="#171717"/>
+<text x="80.0" y="367.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Scheduled refresh latency lag</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="alternative" d="M 66.22 408.98 Q 227.08 408.52 393.78 408.94 C 405.72 409.16, 414.89 418.38, 414.97 430.19 Q 414.96 505.46 414.73 592.88 C 414.90 604.75, 405.61 614.00, 393.98 613.92 Q 240.69 613.53 65.97 613.98 C 54.42 613.94, 44.98 604.47, 45.01 592.88 Q 45.20 514.99 45.05 429.80 C 45.18 418.44, 54.36 409.05, 66.08 408.88 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path data-shape-id="box-2" data-role="alternative" d="M 67.19 408.99 Q 227.08 408.60 392.81 408.95 C 405.25 409.13, 414.91 418.83, 414.97 431.16 Q 414.96 505.46 414.77 591.90 C 414.92 604.28, 405.16 614.00, 392.99 613.94 Q 240.69 613.60 66.97 613.98 C 54.86 613.95, 44.99 604.04, 45.01 591.90 Q 45.17 514.99 45.05 430.83 C 45.15 418.88, 54.81 409.04, 67.07 408.90 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="230.0" y="440.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.2" font-weight="500" fill="#171717">DirectQuery Mode (No Cache)</text>
 <circle cx="67.5" cy="467.8" r="2.9" fill="#171717"/>
-<text x="80.0" y="472.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">No data copy (queries push down to</text>
-<text x="80.0" y="493.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">SQL)</text>
-<circle cx="67.5" cy="514.3" r="2.9" fill="#171717"/>
-<text x="80.0" y="519.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Slow DAX query translation to SQL</text>
-<circle cx="67.5" cy="540.6" r="2.9" fill="#171717"/>
-<text x="80.0" y="545.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">High warehouse / SQL endpoint</text>
-<text x="80.0" y="565.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">compute load</text>
-<circle cx="67.5" cy="587.1" r="2.9" fill="#171717"/>
-<text x="80.0" y="592.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Concurrency bottlenecks under BI load</text>
+<text x="80.0" y="472.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">No data copy (queries push down to</text>
+<text x="80.0" y="493.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">SQL)</text>
+<circle cx="67.5" cy="514.8" r="2.9" fill="#171717"/>
+<text x="80.0" y="519.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Slow DAX query translation to SQL</text>
+<circle cx="67.5" cy="541.3" r="2.9" fill="#171717"/>
+<text x="80.0" y="546.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">High warehouse / SQL endpoint</text>
+<text x="80.0" y="566.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">compute load</text>
+<circle cx="67.5" cy="588.2" r="2.9" fill="#171717"/>
+<text x="80.0" y="593.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Concurrency bottlenecks under BI load</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="primary" d="M 484.11 166.85 Q 690.47 167.03 892.95 167.14 C 904.49 167.16, 913.89 176.54, 913.87 188.20 Q 913.45 453.34 913.75 739.95 C 913.91 751.75, 904.53 761.19, 893.17 761.16 Q 694.14 760.83 484.05 761.10 C 472.48 761.15, 463.05 751.60, 463.25 739.95 Q 462.70 453.78 462.99 187.86 C 462.87 176.54, 472.46 166.87, 484.13 166.75 Z" fill="#DEF5E6" stroke="#2A6445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="688.5" y="200.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Direct Lake Mode (Gold Standard)</text>
+<path data-shape-id="box-3" data-role="primary" d="M 485.09 166.87 Q 690.47 167.03 891.96 167.12 C 904.06 167.13, 913.91 176.96, 913.89 189.17 Q 913.53 453.34 913.79 738.96 C 913.93 751.28, 904.10 761.16, 892.14 761.14 Q 694.14 760.86 485.04 761.08 C 472.92 761.13, 463.04 751.15, 463.21 738.96 Q 462.75 453.78 462.99 188.88 C 462.89 176.96, 472.90 166.89, 485.11 166.79 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="688.5" y="200.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Direct Lake Mode (Gold Standard)</text>
 <g data-node-id="box-4" data-depth="1">
-<path data-shape-id="box-4" data-role="nestedPrimary" d="M 508.85 221.97 Q 671.87 221.42 867.00 221.90 C 876.27 221.87, 884.18 229.77, 884.11 238.89 Q 884.12 280.91 883.90 329.86 C 883.85 339.42, 876.30 347.15, 866.87 346.85 Q 690.96 347.59 508.85 346.85 C 499.51 347.19, 491.88 339.52, 491.74 329.86 Q 491.49 283.00 491.83 238.87 C 491.93 229.71, 499.48 221.81, 509.01 221.80 Z" fill="#C4EBCC" stroke="#247E4D" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="688.0" y="247.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.6" font-weight="500" fill="#171717">Zero-Copy OneLake Shortcuts</text>
-<text x="688.0" y="273.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.1" font-weight="400" fill="#171717">Virtual symlinks to ADLS Gen2 / S3 / GCS Delta</text>
-<text x="688.0" y="292.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.1" font-weight="400" fill="#171717">Parquet files (V-Order optimized) — no semantic</text>
-<text x="688.0" y="310.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.1" font-weight="400" fill="#171717">copy; upstream Bronze -&gt; Silver -&gt; Gold ETL</text>
-<text x="688.0" y="328.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.1" font-weight="400" fill="#171717">still runs in Spark/dbt</text>
+<path data-shape-id="box-4" data-role="nestedPrimary" d="M 507.87 221.98 Q 671.87 221.51 868.00 221.91 C 876.74 221.89, 884.15 229.30, 884.09 237.91 Q 884.10 280.91 883.92 330.88 C 883.87 339.86, 876.76 347.12, 867.89 346.87 Q 690.96 347.50 507.87 346.88 C 499.08 347.16, 491.90 339.95, 491.78 330.88 Q 491.57 283.00 491.86 237.89 C 491.94 229.25, 499.05 221.84, 508.01 221.83 Z" fill="#E2F6EB" stroke="#1A1A1A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="688.0" y="246.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.2" font-weight="500" fill="#171717">Zero-Copy OneLake Shortcuts</text>
+<text x="688.0" y="272.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.4" font-weight="400" fill="#171717">Virtual symlinks to ADLS Gen2 / S3 / GCS</text>
+<text x="688.0" y="291.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.4" font-weight="400" fill="#171717">Delta Parquet files (V-Order optimized) — no</text>
+<text x="688.0" y="310.3" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.4" font-weight="400" fill="#171717">semantic copy; upstream Bronze -&gt; Silver -&gt;</text>
+<text x="688.0" y="329.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.4" font-weight="400" fill="#171717">Gold ETL still runs in Spark/dbt</text>
 </g>
 <g data-node-id="box-5" data-depth="1">
-<path data-shape-id="box-5" data-role="nestedPrimary" d="M 509.14 402.78 Q 681.05 403.03 867.04 402.99 C 876.42 403.04, 884.00 410.54, 883.84 420.12 Q 883.65 469.43 884.10 520.92 C 884.19 530.34, 876.42 538.13, 867.14 537.72 Q 696.50 538.03 508.85 537.96 C 499.56 538.10, 491.82 530.49, 492.27 520.94 Q 492.50 472.77 492.23 419.92 C 491.81 410.58, 499.77 403.03, 508.82 402.85 Z" fill="#C4EBCC" stroke="#247E4D" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="688.0" y="428.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="18.5" font-weight="500" fill="#171717">VertiPaq On-Demand Column Loading</text>
-<text x="688.0" y="457.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">First DAX query transcodes ONLY referenced</text>
-<text x="688.0" y="476.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">Delta Parquet columns into VertiPaq RAM</text>
-<text x="688.0" y="495.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">on-demand, delivering Import-mode speed with</text>
-<text x="688.0" y="515.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">near real-time freshness</text>
+<path data-shape-id="box-5" data-role="nestedPrimary" d="M 508.12 402.81 Q 681.05 403.02 868.03 402.99 C 876.86 403.03, 884.00 410.10, 883.86 419.10 Q 883.70 469.43 884.08 521.93 C 884.16 530.80, 876.86 538.11, 868.12 537.76 Q 696.50 538.03 507.88 537.96 C 499.12 538.08, 491.85 530.92, 492.23 521.95 Q 492.42 472.77 492.19 418.93 C 491.84 410.14, 499.30 403.02, 507.85 402.88 Z" fill="#E2F6EB" stroke="#1A1A1A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="688.0" y="428.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.9" font-weight="500" fill="#171717">VertiPaq On-Demand Column Loading</text>
+<text x="688.0" y="455.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">First DAX query transcodes ONLY referenced</text>
+<text x="688.0" y="474.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Delta Parquet columns into VertiPaq RAM</text>
+<text x="688.0" y="494.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">on-demand, delivering Import-mode speed</text>
+<text x="688.0" y="514.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">with near real-time freshness</text>
 </g>
 <g data-node-id="box-6" data-depth="1">
-<path data-shape-id="box-6" data-role="metadata" d="M 509.03 594.78 Q 668.68 594.65 867.15 595.25 C 876.39 594.81, 884.19 602.56, 883.85 611.84 Q 883.49 666.19 883.89 718.00 C 884.03 727.27, 876.38 735.09, 866.86 735.06 Q 707.11 735.05 508.90 735.04 C 499.58 735.04, 492.09 727.45, 492.13 717.88 Q 491.78 668.27 491.96 612.18 C 492.14 602.76, 499.59 595.12, 508.83 594.84 Z" fill="#CFE6FB" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="688.0" y="621.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="500" fill="#171717">Metadata Framing Operation</text>
-<text x="688.0" y="651.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Lightweight metadata sync binds Semantic</text>
-<text x="688.0" y="671.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Model to latest Delta commit version in</text>
-<text x="688.0" y="691.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">milliseconds (separate from column loading</text>
-<text x="688.0" y="711.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">— does NOT load data into RAM)</text>
+<path data-shape-id="box-6" data-role="metadata" d="M 508.02 594.81 Q 668.68 594.70 868.12 595.21 C 876.84 594.84, 884.16 602.12, 883.88 610.87 Q 883.57 666.19 883.91 719.00 C 884.03 727.74, 876.83 735.07, 867.88 735.05 Q 707.11 735.04 507.91 735.03 C 499.14 735.03, 492.07 727.89, 492.11 718.90 Q 491.82 668.27 491.97 611.15 C 492.12 602.29, 499.15 595.10, 507.85 594.86 Z" fill="#DFEFFB" stroke="#1A1A1A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="688.0" y="621.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="18.7" font-weight="500" fill="#171717">Metadata Framing Operation</text>
+<text x="688.0" y="649.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Lightweight metadata sync binds Semantic</text>
+<text x="688.0" y="670.3" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Model to latest Delta commit version in</text>
+<text x="688.0" y="690.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">milliseconds (separate from column loading</text>
+<text x="688.0" y="711.3" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">— does NOT load data into RAM)</text>
 </g>
 </g>
 <g data-node-id="box-7" data-depth="0">
-<path data-shape-id="box-7" data-role="governance" d="M 982.11 167.27 Q 1144.96 167.55 1309.80 166.71 C 1321.58 166.87, 1330.88 176.37, 1331.18 187.95 Q 1330.68 277.08 1331.01 366.21 C 1331.05 377.60, 1321.53 386.99, 1309.91 386.72 Q 1145.73 387.42 982.02 386.87 C 970.56 387.07, 960.82 377.66, 961.26 365.84 Q 960.88 271.25 960.84 187.80 C 960.83 176.54, 970.52 166.87, 982.20 167.03 Z" fill="#EBDBF5" stroke="#67418B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path data-shape-id="box-7" data-role="governance" d="M 983.10 167.22 Q 1144.96 167.46 1308.83 166.75 C 1321.14 166.89, 1330.90 176.82, 1331.15 188.96 Q 1330.73 277.08 1331.01 365.18 C 1331.04 377.15, 1321.09 387.00, 1308.93 386.76 Q 1145.73 387.35 983.02 386.89 C 970.98 387.06, 960.84 377.21, 961.22 364.87 Q 960.90 271.25 960.86 188.83 C 960.85 176.97, 970.95 166.89, 983.17 167.03 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="1146.0" y="197.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="18.5" font-weight="500" fill="#171717">Decoupled FinOps</text>
 <circle cx="983.5" cy="222.8" r="2.9" fill="#171717"/>
-<text x="996.0" y="227.4" text-anchor="start" font-family="'Playpen Sans'" font-size="15.1" font-weight="400" fill="#171717">OneLake storage costs remain constant</text>
-<text x="996.0" y="245.8" text-anchor="start" font-family="'Playpen Sans'" font-size="15.1" font-weight="400" fill="#171717">per GB</text>
-<circle cx="983.5" cy="264.7" r="2.9" fill="#171717"/>
-<text x="996.0" y="269.2" text-anchor="start" font-family="'Playpen Sans'" font-size="15.1" font-weight="400" fill="#171717">Decoupled from query-time compute</text>
-<text x="996.0" y="287.6" text-anchor="start" font-family="'Playpen Sans'" font-size="15.1" font-weight="400" fill="#171717">Capacity Units (CUs)</text>
-<circle cx="983.5" cy="306.5" r="2.9" fill="#171717"/>
-<text x="996.0" y="311.1" text-anchor="start" font-family="'Playpen Sans'" font-size="15.1" font-weight="400" fill="#171717">Eliminates duplicate semantic-model</text>
-<text x="996.0" y="329.5" text-anchor="start" font-family="'Playpen Sans'" font-size="15.1" font-weight="400" fill="#171717">storage</text>
-<circle cx="983.5" cy="348.4" r="2.9" fill="#171717"/>
-<text x="996.0" y="352.9" text-anchor="start" font-family="'Playpen Sans'" font-size="15.1" font-weight="400" fill="#171717">Predictable enterprise capacity budgeting</text>
+<text x="996.0" y="227.4" text-anchor="start" font-family="'Playpen Sans'" font-size="15.4" font-weight="400" fill="#171717">OneLake storage costs remain constant</text>
+<text x="996.0" y="246.2" text-anchor="start" font-family="'Playpen Sans'" font-size="15.4" font-weight="400" fill="#171717">per GB</text>
+<circle cx="983.5" cy="265.3" r="2.9" fill="#171717"/>
+<text x="996.0" y="269.9" text-anchor="start" font-family="'Playpen Sans'" font-size="15.4" font-weight="400" fill="#171717">Decoupled from query-time compute</text>
+<text x="996.0" y="288.7" text-anchor="start" font-family="'Playpen Sans'" font-size="15.4" font-weight="400" fill="#171717">Capacity Units (CUs)</text>
+<circle cx="983.5" cy="307.9" r="2.9" fill="#171717"/>
+<text x="996.0" y="312.5" text-anchor="start" font-family="'Playpen Sans'" font-size="15.4" font-weight="400" fill="#171717">Eliminates duplicate semantic-model</text>
+<text x="996.0" y="331.3" text-anchor="start" font-family="'Playpen Sans'" font-size="15.4" font-weight="400" fill="#171717">storage</text>
+<circle cx="983.5" cy="350.5" r="2.9" fill="#171717"/>
+<text x="996.0" y="355.1" text-anchor="start" font-family="'Playpen Sans'" font-size="15.4" font-weight="400" fill="#171717">Predictable enterprise capacity budgeting</text>
 </g>
 <g data-node-id="box-8" data-depth="0">
-<path data-shape-id="box-8" data-role="metadata" d="M 981.80 408.71 Q 1134.21 409.64 1310.16 408.75 C 1321.73 409.02, 1331.02 418.36, 1330.76 430.07 Q 1331.20 516.19 1330.96 596.10 C 1331.00 607.66, 1321.61 617.02, 1309.82 617.15 Q 1145.15 616.70 981.91 616.96 C 970.35 617.11, 961.03 607.69, 961.19 596.19 Q 961.33 509.05 960.88 430.13 C 961.14 418.53, 970.44 409.10, 981.78 408.78 Z" fill="#CFE6FB" stroke="#245C83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path data-shape-id="box-8" data-role="metadata" d="M 982.83 408.76 Q 1134.21 409.55 1309.14 408.79 C 1321.26 409.02, 1331.02 418.82, 1330.79 431.06 Q 1331.17 516.19 1330.96 595.09 C 1331.00 607.20, 1321.16 617.02, 1308.85 617.13 Q 1145.15 616.75 982.93 616.96 C 970.81 617.09, 961.03 607.23, 961.16 595.16 Q 961.28 509.05 960.90 431.11 C 961.12 418.96, 970.88 409.09, 982.82 408.81 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="1146.0" y="438.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="18.5" font-weight="500" fill="#171717">Automatic Fallback Guardrail</text>
 <circle cx="983.5" cy="463.8" r="2.9" fill="#171717"/>
-<text x="996.0" y="468.4" text-anchor="start" font-family="'Playpen Sans'" font-size="15.1" font-weight="400" fill="#171717">Graceful fallback to DirectQuery (SQL</text>
-<text x="996.0" y="486.8" text-anchor="start" font-family="'Playpen Sans'" font-size="15.1" font-weight="400" fill="#171717">Endpoint)</text>
-<circle cx="983.5" cy="505.7" r="2.9" fill="#171717"/>
-<text x="996.0" y="510.2" text-anchor="start" font-family="'Playpen Sans'" font-size="15.1" font-weight="400" fill="#171717">Triggers ONLY if F-SKU row/memory</text>
-<text x="996.0" y="528.6" text-anchor="start" font-family="'Playpen Sans'" font-size="15.1" font-weight="400" fill="#171717">guardrails exceeded or SQL views queried</text>
-<circle cx="983.5" cy="547.5" r="2.9" fill="#171717"/>
-<text x="996.0" y="552.1" text-anchor="start" font-family="'Playpen Sans'" font-size="15.1" font-weight="400" fill="#171717">Model-level RLS stays in Direct Lake;</text>
-<text x="996.0" y="570.5" text-anchor="start" font-family="'Playpen Sans'" font-size="15.1" font-weight="400" fill="#171717">Lakehouse SQL RLS/OLS triggers fallback</text>
+<text x="996.0" y="468.4" text-anchor="start" font-family="'Playpen Sans'" font-size="15.4" font-weight="400" fill="#171717">Graceful fallback to DirectQuery (SQL</text>
+<text x="996.0" y="487.2" text-anchor="start" font-family="'Playpen Sans'" font-size="15.4" font-weight="400" fill="#171717">Endpoint)</text>
+<circle cx="983.5" cy="506.3" r="2.9" fill="#171717"/>
+<text x="996.0" y="510.9" text-anchor="start" font-family="'Playpen Sans'" font-size="15.4" font-weight="400" fill="#171717">Triggers ONLY if F-SKU row/memory</text>
+<text x="996.0" y="529.7" text-anchor="start" font-family="'Playpen Sans'" font-size="15.4" font-weight="400" fill="#171717">guardrails exceeded or SQL views queried</text>
+<circle cx="983.5" cy="548.9" r="2.9" fill="#171717"/>
+<text x="996.0" y="553.5" text-anchor="start" font-family="'Playpen Sans'" font-size="15.4" font-weight="400" fill="#171717">Model-level RLS stays in Direct Lake;</text>
+<text x="996.0" y="572.3" text-anchor="start" font-family="'Playpen Sans'" font-size="15.4" font-weight="400" fill="#171717">Lakehouse SQL RLS/OLS triggers</text>
+<text x="996.0" y="591.1" text-anchor="start" font-family="'Playpen Sans'" font-size="15.4" font-weight="400" fill="#171717">fallback</text>
 </g>
   </g>
   <g data-layer="connectors">
 <g data-raw-connector-id="arrow-1" data-connector-kind="data">
-<path d="M 664.00 348.00 Q 663.57 374.25 664.00 400.50" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 657.21 390.76 L 664.00 403.00 L 670.79 390.76" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 664.00 348.00 Q 663.62 374.25 664.00 400.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 657.43 390.64 L 664.00 403.00 L 670.57 390.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g data-raw-connector-id="arrow-2" data-connector-kind="data">
-<path d="M 712.00 401.00 Q 711.92 374.75 712.00 348.50" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 718.79 358.24 L 712.00 346.00 L 705.21 358.24" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 712.00 401.00 Q 711.93 374.75 712.00 348.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 718.57 358.36 L 712.00 346.00 L 705.43 358.36" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g data-raw-connector-id="arrow-3" data-connector-kind="control">
-<path d="M 664.00 539.00 Q 663.82 565.75 664.00 592.50" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 657.21 582.76 L 664.00 595.00 L 670.79 582.76" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 664.00 539.00 Q 663.84 565.75 664.00 592.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 657.43 582.64 L 664.00 595.00 L 670.57 582.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g data-raw-connector-id="arrow-4" data-connector-kind="control">
-<path d="M 712.00 593.00 Q 712.06 566.25 712.00 539.50" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 718.79 549.24 L 712.00 537.00 L 705.21 549.24" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 712.00 593.00 Q 712.06 566.25 712.00 539.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 718.57 549.36 L 712.00 537.00 L 705.43 549.36" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g data-raw-connector-id="arrow-5" data-connector-kind="control">
-<path d="M 1146.00 620.00 L 1146.00 653.00 Q 1146.00 665.00 1134.00 665.00 L 886.50 665.00" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 9"/>
-<path d="M 896.24 658.21 L 884.00 665.00 L 896.24 671.79" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1146.00 620.00 L 1146.00 649.00 Q 1146.00 665.00 1130.00 665.00 L 886.50 665.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 896.36 658.43 L 884.00 665.00 L 896.36 671.57" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
   </g>
   <g data-layer="legend">
-<path data-shape-id="legend" data-role="neutral" d="M 51.88 779.15 Q 345.47 779.53 695.81 778.80 C 705.89 779.00, 714.05 787.01, 714.24 797.10 Q 714.36 837.92 714.14 877.08 C 713.84 886.98, 705.98 895.05, 696.09 894.91 Q 390.01 895.07 51.93 894.75 C 42.14 895.06, 34.08 886.89, 33.89 876.95 Q 34.16 839.65 33.76 797.14 C 33.95 787.14, 42.01 779.06, 51.81 778.98 Z" fill="#F3F5F7" stroke="#191919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="52.0" y="810.9" text-anchor="start" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Legend</text>
-<path d="M 52.0 829.6 L 124.0 829.6" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M 114.98 835.71 L 126.00 829.60 L 114.98 823.49" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="834.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Data Flow</text>
-<path d="M 52.0 860.6 L 124.0 860.6" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="10 9"/>
-<path d="M 114.98 866.71 L 126.00 860.60 L 114.98 854.49" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="865.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Control Flow / Framing Sync / Fallback</text>
+<path data-shape-id="legend" data-role="neutral" d="M 49.90 779.13 Q 345.47 779.45 697.84 778.83 C 706.80 779.00, 714.05 786.12, 714.20 795.09 Q 714.30 837.92 714.12 879.06 C 713.86 887.87, 706.87 895.04, 698.07 894.92 Q 390.01 895.06 49.94 894.78 C 41.23 895.05, 34.07 887.79, 33.91 878.96 Q 34.14 839.65 33.80 795.12 C 33.96 786.23, 41.12 779.05, 49.84 778.98 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52.0" y="810.0" text-anchor="start" font-family="'Playpen Sans'" font-size="20" font-weight="500" fill="#171717">Legend</text>
+<path d="M 52.0 828.9 L 124.0 828.9" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 114.87 834.82 L 126.00 828.90 L 114.87 822.98" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="834.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Data Flow</text>
+<path d="M 52.0 859.3 L 124.0 859.3" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
+<path d="M 114.87 865.22 L 126.00 859.30 L 114.87 853.38" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="864.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Control Flow / Framing Sync / Fallback</text>
 </g>
 </svg>

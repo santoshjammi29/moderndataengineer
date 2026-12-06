@@ -25,96 +25,95 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="859" fill="#FBFDFD"/>
+    <rect x="0" y="0" width="1376" height="859" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="58.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="37" font-weight="600" letter-spacing="-0.3" fill="#171717">Enterprise Data Ingestion Strategy — Decision Matrix</text>
-    <text x="688.0" y="92.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="25" font-weight="500" letter-spacing="-0.1" fill="#171717">Latency SLAs, OLTP Source Impact, Egress Cost &amp; Complexity Across 5 Production Patterns</text>
+    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="36" font-weight="600" letter-spacing="-0.2" fill="#171717">Enterprise Data Ingestion Strategy — Decision Matrix</text>
+    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">Latency SLAs, OLTP Source Impact, Egress Cost &amp; Complexity Across 5 Production Patterns</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="neutral" d="M 49.97 107.16 Q 688.86 107.60 1326.13 106.97 C 1337.71 107.11, 1347.11 116.38, 1346.87 128.06 Q 1347.63 329.29 1346.80 529.97 C 1346.93 541.48, 1337.64 551.09, 1326.00 550.90 Q 682.81 550.92 50.06 551.29 C 38.31 550.98, 29.07 541.51, 28.97 529.80 Q 29.28 333.57 29.08 127.89 C 28.94 116.44, 38.53 106.81, 49.89 107.06 Z" fill="#F3F5F7" stroke="#191919" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="688.0" y="140.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">5 Production Ingestion Archetypes — Accurate Trade-Off Matrix</text>
-<rect x="47.0" y="172.4" width="1282.0" height="204.0" rx="8" fill="#FFFFFF" fill-opacity="0.72" stroke="#191919" stroke-width="1.2" stroke-opacity="0.5"/>
-<rect x="47.0" y="172.4" width="1282.0" height="34.0" rx="8" fill="#F3F5F7" fill-opacity="0.8"/>
-<text x="153.8" y="195.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="600" fill="#171717">Ingestion Pattern</text>
-<text x="367.5" y="195.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="600" fill="#171717">End-to-End Latency</text>
-<text x="581.2" y="195.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="600" fill="#171717">OLTP Source Impact</text>
-<text x="794.8" y="195.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="600" fill="#171717">Compute &amp; Egress Cost</text>
-<text x="1008.5" y="195.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="600" fill="#171717">Operational Complexity</text>
-<text x="1222.2" y="195.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="600" fill="#171717">Best Production Fit</text>
-<line x1="47.0" y1="206.4" x2="1329.0" y2="206.4" stroke="#191919" stroke-width="0.9" stroke-opacity="0.35"/>
-<text x="153.8" y="229.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="367.5" y="229.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="581.2" y="229.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">None (Event Push)</text>
-<text x="794.8" y="229.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="1008.5" y="229.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="1222.2" y="229.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">Fraud detection, payments, clickstreams</text>
-<line x1="47.0" y1="240.4" x2="1329.0" y2="240.4" stroke="#191919" stroke-width="0.9" stroke-opacity="0.35"/>
-<text x="153.8" y="263.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="367.5" y="263.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="581.2" y="263.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="794.8" y="263.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">Medium (CDC Connectors)</text>
-<text x="1008.5" y="263.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="1222.2" y="263.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">OLTP replication (Postgres, SQL Server, Oracle)</text>
-<line x1="47.0" y1="274.4" x2="1329.0" y2="274.4" stroke="#191919" stroke-width="0.9" stroke-opacity="0.35"/>
-<text x="153.8" y="297.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="367.5" y="297.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="581.2" y="297.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">None (Object Storage)</text>
-<text x="794.8" y="297.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="1008.5" y="297.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="1222.2" y="297.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">Cloud landing zones (JSON, Parquet, CSV on ADLS/S3)</text>
-<line x1="47.0" y1="308.4" x2="1329.0" y2="308.4" stroke="#191919" stroke-width="0.9" stroke-opacity="0.35"/>
-<text x="153.8" y="331.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="367.5" y="331.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="581.2" y="331.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="794.8" y="331.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="1008.5" y="331.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="1222.2" y="331.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">ERP snapshots, SaaS APIs, nightly reporting</text>
-<line x1="47.0" y1="342.4" x2="1329.0" y2="342.4" stroke="#191919" stroke-width="0.9" stroke-opacity="0.35"/>
-<text x="153.8" y="365.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="367.5" y="365.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="581.2" y="365.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">None (No Copy)</text>
-<text x="794.8" y="365.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="1008.5" y="365.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">[object Object]</text>
-<text x="1222.2" y="365.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="400" fill="#171717">Cross-cloud sharing, federated analytics (*same-region)</text>
+<path data-shape-id="box-1" data-role="neutral" d="M 50.97 107.14 Q 688.86 107.51 1325.11 106.97 C 1337.25 107.09, 1347.09 116.83, 1346.89 129.05 Q 1347.53 329.29 1346.83 528.97 C 1346.94 541.05, 1337.19 551.08, 1325.00 550.92 Q 682.81 550.93 51.05 551.25 C 38.77 550.98, 29.06 541.07, 28.97 528.83 Q 29.24 333.57 29.07 128.90 C 28.95 116.88, 38.96 106.84, 50.91 107.05 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="688.0" y="140.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">5 Production Ingestion Archetypes — Accurate Trade-Off Matrix</text>
+<rect x="47.0" y="170.4" width="1282.0" height="204.0" rx="8" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.5"/>
+<rect x="47.0" y="170.4" width="1282.0" height="34.0" rx="8" fill="#FCFCFC" fill-opacity="0.8"/>
+<text x="153.8" y="193.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="600" fill="#171717">Ingestion Pattern</text>
+<text x="367.5" y="193.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="600" fill="#171717">End-to-End Latency</text>
+<text x="581.2" y="193.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="600" fill="#171717">OLTP Source Impact</text>
+<text x="794.8" y="193.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="600" fill="#171717">Compute &amp; Egress Cost</text>
+<text x="1008.5" y="193.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="600" fill="#171717">Operational Complexity</text>
+<text x="1222.2" y="193.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="600" fill="#171717">Best Production Fit</text>
+<line x1="47.0" y1="204.4" x2="1329.0" y2="204.4" stroke="#1A1A1A" stroke-width="0.9" stroke-opacity="0.35"/>
+<text x="153.8" y="227.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="367.5" y="227.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="581.2" y="227.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">None (Event Push)</text>
+<text x="794.8" y="227.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="1008.5" y="227.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="1222.2" y="227.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">Fraud detection, payments, clickstreams</text>
+<line x1="47.0" y1="238.4" x2="1329.0" y2="238.4" stroke="#1A1A1A" stroke-width="0.9" stroke-opacity="0.35"/>
+<text x="153.8" y="261.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="367.5" y="261.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="581.2" y="261.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="794.8" y="261.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">Medium (CDC Connectors)</text>
+<text x="1008.5" y="261.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="1222.2" y="261.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">OLTP replication (Postgres, SQL Server, Oracle)</text>
+<line x1="47.0" y1="272.4" x2="1329.0" y2="272.4" stroke="#1A1A1A" stroke-width="0.9" stroke-opacity="0.35"/>
+<text x="153.8" y="295.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="367.5" y="295.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="581.2" y="295.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">None (Object Storage)</text>
+<text x="794.8" y="295.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="1008.5" y="295.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="1222.2" y="295.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">Cloud landing zones (JSON, Parquet, CSV on ADLS/S3)</text>
+<line x1="47.0" y1="306.4" x2="1329.0" y2="306.4" stroke="#1A1A1A" stroke-width="0.9" stroke-opacity="0.35"/>
+<text x="153.8" y="329.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="367.5" y="329.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="581.2" y="329.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="794.8" y="329.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="1008.5" y="329.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="1222.2" y="329.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">ERP snapshots, SaaS APIs, nightly reporting</text>
+<line x1="47.0" y1="340.4" x2="1329.0" y2="340.4" stroke="#1A1A1A" stroke-width="0.9" stroke-opacity="0.35"/>
+<text x="153.8" y="363.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="367.5" y="363.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="581.2" y="363.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">None (No Copy)</text>
+<text x="794.8" y="363.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="1008.5" y="363.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">[object Object]</text>
+<text x="1222.2" y="363.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="400" fill="#171717">Cross-cloud sharing, federated analytics (*same-region)</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="primary" d="M 50.01 577.06 Q 225.62 577.63 430.95 577.06 C 442.50 576.87, 451.93 586.28, 452.01 598.11 Q 451.53 664.64 451.83 722.22 C 452.12 733.72, 442.57 743.17, 430.96 742.81 Q 252.00 743.44 50.12 743.03 C 38.29 742.84, 28.88 733.50, 29.02 722.17 Q 29.29 658.43 29.20 598.21 C 28.98 586.29, 38.42 577.00, 49.85 577.20 Z" fill="#DEF5E6" stroke="#2A6445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path data-shape-id="box-2" data-role="primary" d="M 51.01 577.05 Q 225.62 577.54 429.96 577.05 C 442.06 576.89, 451.94 586.75, 452.01 599.09 Q 451.61 664.64 451.85 721.18 C 452.10 733.25, 442.13 743.14, 429.97 742.84 Q 252.00 743.37 51.10 743.03 C 38.75 742.86, 28.90 733.07, 29.02 721.15 Q 29.24 658.43 29.17 599.18 C 28.98 586.76, 38.87 577.00, 50.87 577.17 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="240.5" y="605.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.2" font-weight="500" fill="#171717">Rule 1: Never Over-Engineer Latency</text>
 <circle cx="51.5" cy="632.8" r="2.9" fill="#171717"/>
-<text x="64.0" y="637.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Default to Incremental Micro-Batch (Auto</text>
-<text x="64.0" y="658.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Loader) or Batch ELT unless a business SLA</text>
-<text x="64.0" y="678.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">strictly requires &lt; 1 minute.</text>
-<circle cx="51.5" cy="699.6" r="2.9" fill="#171717"/>
-<text x="64.0" y="704.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">24/7 streaming clusters cost 5x-10x more</text>
-<text x="64.0" y="724.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">than triggered serverless micro-batches.</text>
+<text x="64.0" y="637.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Default to Incremental Micro-Batch (Auto</text>
+<text x="64.0" y="658.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Loader) or Batch ELT unless a business SLA</text>
+<text x="64.0" y="678.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">strictly requires &lt; 1 minute.</text>
+<circle cx="51.5" cy="700.3" r="2.9" fill="#171717"/>
+<text x="64.0" y="705.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">24/7 streaming clusters cost 5x-10x more</text>
+<text x="64.0" y="725.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">than triggered serverless micro-batches.</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="metadata" d="M 496.98 576.95 Q 676.44 577.57 877.86 577.10 C 889.62 577.18, 898.88 586.40, 899.19 597.95 Q 899.18 659.80 899.25 721.92 C 899.04 733.46, 889.45 743.15, 878.17 743.20 Q 701.04 743.05 496.85 742.98 C 485.46 742.96, 475.99 733.46, 476.09 721.91 Q 475.71 658.45 475.89 598.05 C 475.97 586.54, 485.30 576.98, 497.00 576.89 Z" fill="#CFE6FB" stroke="#245C83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path data-shape-id="box-3" data-role="metadata" d="M 497.99 576.96 Q 676.44 577.48 876.89 577.09 C 889.17 577.15, 898.90 586.85, 899.16 598.96 Q 899.15 659.80 899.21 720.93 C 899.03 733.03, 889.02 743.12, 877.15 743.17 Q 701.04 743.04 497.87 742.98 C 485.90 742.97, 475.99 733.03, 476.08 720.93 Q 475.76 658.45 475.91 599.04 C 475.98 586.96, 485.76 576.98, 498.00 576.91 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="687.5" y="605.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.2" font-weight="500" fill="#171717">Rule 2: Protect Production OLTP</text>
 <circle cx="498.5" cy="632.8" r="2.9" fill="#171717"/>
-<text x="511.0" y="637.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Replace heavy JDBC full-table SELECTs with</text>
-<text x="511.0" y="658.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Log-Based CDC (Debezium WAL/Binlog) to</text>
-<text x="511.0" y="678.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">avoid lock contention.</text>
-<circle cx="498.5" cy="699.6" r="2.9" fill="#171717"/>
-<text x="511.0" y="704.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">Always capture deletes via tombstones and</text>
-<text x="511.0" y="724.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.6" font-weight="400" fill="#171717">sequence LSNs for idempotent MERGE.</text>
+<text x="511.0" y="637.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Replace heavy JDBC full-table SELECTs</text>
+<text x="511.0" y="658.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">with Log-Based CDC (Debezium WAL/Binlog)</text>
+<text x="511.0" y="678.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">to avoid lock contention.</text>
+<circle cx="498.5" cy="700.3" r="2.9" fill="#171717"/>
+<text x="511.0" y="705.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Always capture deletes via tombstones and</text>
+<text x="511.0" y="725.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">sequence LSNs for idempotent MERGE.</text>
 </g>
 <g data-node-id="box-4" data-depth="0">
-<path data-shape-id="box-4" data-role="governance" d="M 945.07 576.87 Q 1114.85 577.63 1326.02 576.91 C 1337.69 577.14, 1346.84 586.32, 1346.72 597.84 Q 1346.96 663.03 1347.09 722.04 C 1347.05 733.55, 1337.59 743.17, 1326.03 743.12 Q 1151.87 743.54 945.20 742.90 C 933.38 743.11, 923.87 733.75, 923.73 722.21 Q 923.90 661.78 923.99 598.00 C 924.07 586.50, 933.25 576.81, 944.83 577.15 Z" fill="#EBDBF5" stroke="#67418B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1135.5" y="603.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="18.5" font-weight="500" fill="#171717">Rule 3: Prefer Zero-Copy When</text>
-<text x="1135.5" y="625.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="18.5" font-weight="500" fill="#171717">Co-Located</text>
-<circle cx="946.5" cy="650.5" r="2.9" fill="#171717"/>
-<text x="959.0" y="654.8" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">Use OneLake Shortcuts, Delta Sharing, or Unity</text>
-<text x="959.0" y="672.4" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">Catalog Lakehouse Federation to avoid redundant</text>
-<text x="959.0" y="690.0" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">ETL copies.</text>
-<circle cx="946.5" cy="708.2" r="2.9" fill="#171717"/>
-<text x="959.0" y="712.5" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">Watch cross-region cloud egress fees when</text>
-<text x="959.0" y="730.1" text-anchor="start" font-family="'Playpen Sans'" font-size="14.4" font-weight="400" fill="#171717">federating across AWS / Azure / GCP.</text>
+<path data-shape-id="box-4" data-role="governance" d="M 946.06 576.89 Q 1114.85 577.53 1325.01 576.92 C 1337.23 577.12, 1346.87 586.78, 1346.76 598.86 Q 1346.97 663.03 1347.08 721.04 C 1347.04 733.11, 1337.15 743.15, 1325.03 743.10 Q 1151.87 743.46 946.17 742.92 C 933.83 743.09, 923.89 733.28, 923.77 721.18 Q 923.92 661.78 923.99 599.00 C 924.06 586.93, 933.72 576.84, 945.86 577.13 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1135.5" y="603.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.6" font-weight="500" fill="#171717">Rule 3: Prefer Zero-Copy When Co-Located</text>
+<circle cx="946.5" cy="627.1" r="2.9" fill="#171717"/>
+<text x="959.0" y="631.6" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">Use OneLake Shortcuts, Delta Sharing, or Unity</text>
+<text x="959.0" y="649.5" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">Catalog Lakehouse Federation to avoid redundant</text>
+<text x="959.0" y="667.4" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">ETL copies.</text>
+<circle cx="946.5" cy="685.9" r="2.9" fill="#171717"/>
+<text x="959.0" y="690.4" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">Watch cross-region cloud egress fees when</text>
+<text x="959.0" y="708.3" text-anchor="start" font-family="'Playpen Sans'" font-size="14.7" font-weight="400" fill="#171717">federating across AWS / Azure / GCP.</text>
 </g>
   </g>
   <g data-layer="connectors">

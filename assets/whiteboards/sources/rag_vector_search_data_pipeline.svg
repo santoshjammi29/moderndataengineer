@@ -25,154 +25,151 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="799" fill="#FBFDFD"/>
+    <rect x="0" y="0" width="1376" height="799" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="58.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="37" font-weight="600" letter-spacing="-0.3" fill="#171717">Enterprise RAG &amp; Hybrid Vector Search Data Pipeline</text>
-    <text x="688.0" y="92.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="25" font-weight="500" letter-spacing="-0.1" fill="#171717">Offline Delta-to-Vector Streaming Sync + Online Hybrid Retrieval (BM25 + Dense RRF) -&gt; Reranker -&gt; LLM</text>
+    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="36" font-weight="600" letter-spacing="-0.2" fill="#171717">Enterprise RAG &amp; Hybrid Vector Search Data Pipeline</text>
+    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">Offline Delta-to-Vector Streaming Sync + Online Hybrid Retrieval (BM25 + Dense RRF) -&gt; Reranker -&gt; LLM</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="alternative" d="M 50.09 111.87 Q 172.95 112.32 309.06 112.11 C 320.72 112.09, 330.09 121.53, 329.94 132.78 Q 329.59 216.64 330.12 308.88 C 329.97 320.68, 320.67 329.85, 308.78 330.03 Q 182.67 329.45 49.83 330.26 C 38.25 329.88, 28.92 320.75, 29.04 309.13 Q 29.41 219.33 29.14 132.81 C 28.83 121.47, 38.44 111.90, 49.82 112.03 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="179.5" y="143.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.4" font-weight="500" fill="#171717">1. Offline: Document</text>
-<text x="179.5" y="166.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.4" font-weight="500" fill="#171717">Ingestion</text>
-<circle cx="49.5" cy="193.0" r="2.9" fill="#171717"/>
-<text x="62.0" y="197.7" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">PDFs, Docs, Code &amp; Delta Lake</text>
-<text x="62.0" y="217.0" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">tables</text>
-<circle cx="49.5" cy="236.5" r="2.9" fill="#171717"/>
-<text x="62.0" y="241.2" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">Semantic chunking (512 tokens,</text>
-<text x="62.0" y="260.5" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">10% overlap)</text>
-<circle cx="49.5" cy="280.1" r="2.9" fill="#171717"/>
-<text x="62.0" y="284.8" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">Delta Change Data Feed (CDF)</text>
-<text x="62.0" y="304.1" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">tracks modified docs</text>
+<path data-shape-id="box-1" data-role="alternative" d="M 51.07 111.89 Q 172.95 112.27 308.05 112.09 C 320.25 112.07, 330.08 121.96, 329.95 133.81 Q 329.65 216.64 330.10 307.90 C 329.98 320.22, 320.21 329.87, 307.81 330.03 Q 182.67 329.53 50.86 330.22 C 38.72 329.90, 28.93 320.28, 29.03 308.11 Q 29.34 219.33 29.12 133.84 C 28.86 121.91, 38.88 111.91, 50.85 112.02 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="179.5" y="143.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="500" fill="#171717">1. Offline: Document</text>
+<text x="179.5" y="166.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="500" fill="#171717">Ingestion</text>
+<circle cx="49.5" cy="191.5" r="2.9" fill="#171717"/>
+<text x="62.0" y="196.4" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">PDFs, Docs, Code &amp; Delta Lake</text>
+<text x="62.0" y="216.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">tables</text>
+<circle cx="49.5" cy="236.8" r="2.9" fill="#171717"/>
+<text x="62.0" y="241.7" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Semantic chunking (512 tokens,</text>
+<text x="62.0" y="261.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">10% overlap)</text>
+<circle cx="49.5" cy="282.1" r="2.9" fill="#171717"/>
+<text x="62.0" y="286.9" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Delta Change Data Feed (CDF)</text>
+<text x="62.0" y="306.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">tracks modified docs</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="metadata" d="M 410.95 111.92 Q 555.61 112.17 722.13 112.09 C 733.67 111.99, 742.98 121.37, 742.97 133.06 Q 743.07 223.46 742.82 309.21 C 742.98 320.64, 733.44 329.82, 721.98 330.08 Q 581.78 330.07 410.90 330.21 C 399.50 330.12, 389.93 320.66, 389.73 309.07 Q 390.43 216.85 389.71 132.91 C 389.94 121.53, 399.31 111.95, 411.22 111.92 Z" fill="#CFE6FB" stroke="#245C83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="566.5" y="143.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.4" font-weight="500" fill="#171717">2. Offline: Embedding &amp; Delta</text>
-<text x="566.5" y="166.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.4" font-weight="500" fill="#171717">Sync</text>
-<circle cx="412.5" cy="193.0" r="2.9" fill="#171717"/>
-<text x="425.0" y="197.7" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">Embedding model encodes chunks into</text>
-<text x="425.0" y="217.0" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">dense vectors</text>
-<circle cx="412.5" cy="236.5" r="2.9" fill="#171717"/>
-<text x="425.0" y="241.2" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">Delta-to-Vector Streaming Sync</text>
-<text x="425.0" y="260.5" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">upserts ONLY changed chunks</text>
-<circle cx="412.5" cy="280.1" r="2.9" fill="#171717"/>
-<text x="425.0" y="284.8" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">Maintains metadata filters (doc_id,</text>
-<text x="425.0" y="304.1" text-anchor="start" font-family="'Playpen Sans'" font-size="15.8" font-weight="400" fill="#171717">date, acl_groups)</text>
+<path data-shape-id="box-2" data-role="metadata" d="M 411.96 111.93 Q 555.61 112.14 721.11 112.07 C 733.21 111.99, 742.98 121.82, 742.97 134.05 Q 743.06 223.46 742.85 308.18 C 742.98 320.19, 733.02 329.85, 720.98 330.07 Q 581.78 330.06 411.91 330.18 C 399.94 330.10, 389.94 320.21, 389.77 308.06 Q 390.37 216.85 389.76 133.92 C 389.95 121.96, 399.77 111.96, 412.19 111.93 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="566.5" y="143.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="500" fill="#171717">2. Offline: Embedding &amp; Delta</text>
+<text x="566.5" y="166.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="500" fill="#171717">Sync</text>
+<circle cx="412.5" cy="191.5" r="2.9" fill="#171717"/>
+<text x="425.0" y="196.4" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Embedding model encodes chunks into</text>
+<text x="425.0" y="216.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">dense vectors</text>
+<circle cx="412.5" cy="236.8" r="2.9" fill="#171717"/>
+<text x="425.0" y="241.7" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Delta-to-Vector Streaming Sync</text>
+<text x="425.0" y="261.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">upserts ONLY changed chunks</text>
+<circle cx="412.5" cy="282.1" r="2.9" fill="#171717"/>
+<text x="425.0" y="286.9" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Maintains metadata filters (doc_id,</text>
+<text x="425.0" y="306.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">date, acl_groups)</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="governance" d="M 824.06 111.73 Q 1064.67 111.99 1325.95 112.22 C 1337.73 111.94, 1346.89 121.25, 1347.26 133.12 Q 1346.43 215.07 1347.05 308.90 C 1347.15 320.64, 1337.56 330.18, 1325.89 329.85 Q 1078.54 330.45 823.82 329.75 C 812.42 330.13, 803.10 320.49, 802.76 308.92 Q 803.10 217.20 802.77 133.11 C 802.87 121.29, 812.34 111.86, 824.04 112.01 Z" fill="#EBDBF5" stroke="#67418B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1075.0" y="145.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">3. Hybrid Vector &amp; Lexical Index (HNSW +</text>
-<text x="1075.0" y="171.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">BM25)</text>
-<circle cx="825.5" cy="201.6" r="2.9" fill="#171717"/>
-<text x="838.0" y="207.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Stores dense semantic embeddings (ANN / HNSW graph)</text>
-<text x="838.0" y="228.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">+ sparse BM25 inverted keyword index</text>
-<circle cx="825.5" cy="251.5" r="2.9" fill="#171717"/>
-<text x="838.0" y="256.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Directly serves the Online Retrieval Engine with &lt;20ms</text>
-<text x="838.0" y="278.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">p99 latency!</text>
+<path data-shape-id="box-3" data-role="governance" d="M 825.05 111.77 Q 1064.67 111.99 1324.96 112.18 C 1337.26 111.95, 1346.91 121.72, 1347.22 134.10 Q 1346.52 215.07 1347.04 307.92 C 1347.13 320.19, 1337.11 330.15, 1324.91 329.87 Q 1078.54 330.38 824.85 329.79 C 812.86 330.11, 803.08 320.06, 802.79 307.94 Q 803.08 217.20 802.80 134.09 C 802.89 121.75, 812.80 111.88, 825.04 112.01 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1075.0" y="145.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">3. Hybrid Vector &amp; Lexical Index (HNSW + BM25)</text>
+<circle cx="825.5" cy="173.2" r="2.9" fill="#171717"/>
+<text x="838.0" y="178.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Stores dense semantic embeddings (ANN / HNSW graph) +</text>
+<text x="838.0" y="199.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">sparse BM25 inverted keyword index</text>
+<circle cx="825.5" cy="221.9" r="2.9" fill="#171717"/>
+<text x="838.0" y="227.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Directly serves the Online Retrieval Engine with &lt;20ms</text>
+<text x="838.0" y="248.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">p99 latency!</text>
 </g>
 <g data-node-id="box-4" data-depth="0">
-<path data-shape-id="box-4" data-role="alternative" d="M 49.82 396.79 Q 164.19 396.51 282.94 397.29 C 294.63 396.82, 304.05 406.29, 304.27 417.82 Q 303.36 527.63 304.21 628.09 C 304.10 639.55, 294.63 648.95, 282.89 648.83 Q 176.28 649.35 50.02 649.16 C 38.48 648.98, 29.04 639.63, 28.96 628.04 Q 28.97 526.64 28.74 418.04 C 28.81 406.49, 38.40 396.95, 50.00 397.28 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="166.5" y="430.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">4. Online: User Query</text>
-<circle cx="48.5" cy="461.0" r="2.9" fill="#171717"/>
-<text x="61.0" y="466.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">User submits natural</text>
-<text x="61.0" y="488.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">language question</text>
-<circle cx="48.5" cy="511.0" r="2.9" fill="#171717"/>
-<text x="61.0" y="516.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Embedded at runtime +</text>
-<text x="61.0" y="538.3" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">tokenized for BM25</text>
-<text x="61.0" y="560.3" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">keyword match</text>
+<path data-shape-id="box-4" data-role="alternative" d="M 50.85 396.82 Q 164.19 396.58 281.95 397.24 C 294.18 396.85, 304.04 406.75, 304.23 418.85 Q 303.46 527.63 304.18 627.07 C 304.09 639.11, 294.18 648.96, 281.91 648.85 Q 176.28 649.29 51.02 649.14 C 38.92 648.98, 29.04 639.18, 28.97 627.04 Q 28.98 526.64 28.78 419.03 C 28.84 406.92, 38.85 396.96, 51.00 397.23 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166.5" y="430.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">4. Online: User Query</text>
+<circle cx="48.5" cy="458.2" r="2.9" fill="#171717"/>
+<text x="61.0" y="463.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">User submits natural</text>
+<text x="61.0" y="484.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">language question</text>
+<circle cx="48.5" cy="506.9" r="2.9" fill="#171717"/>
+<text x="61.0" y="512.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Embedded at runtime +</text>
+<text x="61.0" y="533.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">tokenized for BM25</text>
+<text x="61.0" y="554.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">keyword match</text>
 </g>
 <g data-node-id="box-5" data-depth="0">
-<path data-shape-id="box-5" data-role="metadata" d="M 377.15 397.26 Q 502.79 397.39 653.10 396.77 C 664.62 396.85, 674.01 406.36, 674.08 418.07 Q 674.29 530.52 674.24 627.80 C 673.98 639.65, 664.67 649.17, 652.94 648.74 Q 520.52 648.59 377.09 648.78 C 365.30 649.00, 355.92 639.68, 355.73 627.82 Q 356.61 515.61 355.81 418.11 C 356.02 406.51, 365.51 396.81, 376.88 396.76 Z" fill="#CFE6FB" stroke="#245C83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="515.0" y="430.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">5. Hybrid Search + RRF</text>
-<circle cx="377.5" cy="461.0" r="2.9" fill="#171717"/>
-<text x="390.0" y="466.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Queries Vector &amp; BM25 Index</text>
-<text x="390.0" y="488.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">in parallel</text>
-<circle cx="377.5" cy="511.0" r="2.9" fill="#171717"/>
-<text x="390.0" y="516.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Reciprocal Rank Fusion (RRF)</text>
-<text x="390.0" y="538.3" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">merges dense semantic +</text>
-<text x="390.0" y="560.3" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">exact keyword hits</text>
-<circle cx="377.5" cy="582.8" r="2.9" fill="#171717"/>
-<text x="390.0" y="588.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Returns Top-50 candidate</text>
-<text x="390.0" y="610.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">passages</text>
+<path data-shape-id="box-5" data-role="metadata" d="M 378.13 397.22 Q 502.79 397.33 652.08 396.81 C 664.17 396.87, 674.01 406.82, 674.07 419.06 Q 674.24 530.52 674.20 626.83 C 673.98 639.20, 664.21 649.14, 651.95 648.78 Q 520.52 648.65 378.08 648.82 C 365.76 649.00, 355.94 639.22, 355.77 626.85 Q 356.51 515.61 355.84 419.09 C 356.01 406.94, 365.94 396.84, 377.90 396.80 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="515.0" y="430.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">5. Hybrid Search + RRF</text>
+<circle cx="377.5" cy="458.2" r="2.9" fill="#171717"/>
+<text x="390.0" y="463.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Queries Vector &amp; BM25 Index</text>
+<text x="390.0" y="484.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">in parallel</text>
+<circle cx="377.5" cy="506.9" r="2.9" fill="#171717"/>
+<text x="390.0" y="512.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Reciprocal Rank Fusion (RRF)</text>
+<text x="390.0" y="533.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">merges dense semantic + exact</text>
+<text x="390.0" y="554.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">keyword hits</text>
+<circle cx="377.5" cy="576.9" r="2.9" fill="#171717"/>
+<text x="390.0" y="582.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Returns Top-50 candidate</text>
+<text x="390.0" y="603.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">passages</text>
 </g>
 <g data-node-id="box-6" data-depth="0">
-<path data-shape-id="box-6" data-role="legacy" d="M 746.98 396.92 Q 866.37 396.76 988.86 396.86 C 1000.57 397.00, 1010.16 406.35, 1009.73 418.04 Q 1010.57 526.97 1009.98 628.19 C 1009.91 639.49, 1000.57 648.97, 989.09 648.96 Q 870.60 649.50 746.97 649.15 C 735.25 649.09, 726.11 639.65, 726.18 628.20 Q 726.64 528.47 725.81 417.95 C 725.94 406.26, 735.54 396.86, 747.11 396.77 Z" fill="#FBD9D7" stroke="#963A37" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="868.0" y="430.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">6. Cross-Encoder</text>
-<text x="868.0" y="456.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Reranker</text>
-<circle cx="745.5" cy="486.6" r="2.9" fill="#171717"/>
-<text x="758.0" y="492.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Deeply scores (query,</text>
-<text x="758.0" y="513.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">passage) pairs</text>
-<circle cx="745.5" cy="536.5" r="2.9" fill="#171717"/>
-<text x="758.0" y="541.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Prunes noise -&gt; passes</text>
-<text x="758.0" y="563.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Top-5 highest-precision</text>
-<text x="758.0" y="585.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">chunks to LLM</text>
+<path data-shape-id="box-6" data-role="legacy" d="M 747.98 396.93 Q 866.37 396.80 987.89 396.88 C 1000.12 397.00, 1010.14 406.81, 1009.77 419.04 Q 1010.48 526.97 1009.98 627.16 C 1009.93 639.06, 1000.13 648.97, 988.08 648.96 Q 870.60 649.42 747.97 649.13 C 735.72 649.07, 726.09 639.19, 726.15 627.17 Q 726.54 528.47 725.84 418.96 C 725.95 406.73, 735.97 396.88, 748.09 396.81 Z" fill="#FE9685" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="868.0" y="430.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">6. Cross-Encoder</text>
+<text x="868.0" y="454.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Reranker</text>
+<circle cx="745.5" cy="482.5" r="2.9" fill="#171717"/>
+<text x="758.0" y="487.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Deeply scores (query,</text>
+<text x="758.0" y="509.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">passage) pairs</text>
+<circle cx="745.5" cy="531.2" r="2.9" fill="#171717"/>
+<text x="758.0" y="536.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Prunes noise -&gt; passes</text>
+<text x="758.0" y="557.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Top-5 highest-precision</text>
+<text x="758.0" y="579.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">chunks to LLM</text>
 </g>
 <g data-node-id="box-7" data-depth="0">
-<path data-shape-id="box-7" data-role="primary" d="M 1081.90 396.94 Q 1202.25 397.10 1326.07 397.12 C 1337.53 396.82, 1347.01 406.34, 1347.06 418.16 Q 1346.84 518.50 1346.97 627.78 C 1346.82 639.47, 1337.56 649.13, 1326.01 648.71 Q 1211.36 648.99 1082.16 649.02 C 1070.26 649.10, 1060.82 639.45, 1060.89 628.05 Q 1061.37 526.87 1060.92 417.79 C 1060.87 406.24, 1070.47 397.16, 1081.91 397.27 Z" fill="#DEF5E6" stroke="#2A6445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1204.0" y="430.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">7. Grounded LLM &amp;</text>
-<text x="1204.0" y="456.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Eval</text>
-<circle cx="1080.5" cy="486.6" r="2.9" fill="#171717"/>
-<text x="1093.0" y="492.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Generates cited answer</text>
-<text x="1093.0" y="513.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">grounded in Top-5 chunks</text>
-<circle cx="1080.5" cy="536.5" r="2.9" fill="#171717"/>
-<text x="1093.0" y="541.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">MLflow evaluates</text>
-<text x="1093.0" y="563.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Faithfulness, Context</text>
-<text x="1093.0" y="585.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Recall &amp; Answer</text>
-<text x="1093.0" y="607.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Relevance</text>
+<path data-shape-id="box-7" data-role="primary" d="M 1082.92 396.95 Q 1202.25 397.08 1325.06 397.10 C 1337.10 396.85, 1347.01 406.79, 1347.05 419.13 Q 1346.86 518.50 1346.97 626.81 C 1346.84 639.04, 1337.12 649.11, 1325.01 648.76 Q 1211.36 648.99 1083.13 649.02 C 1070.73 649.08, 1060.85 639.02, 1060.90 627.04 Q 1061.31 526.87 1060.93 418.82 C 1060.89 406.71, 1070.91 397.14, 1082.92 397.23 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1204.0" y="430.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">7. Grounded LLM &amp; Eval</text>
+<circle cx="1080.5" cy="458.2" r="2.9" fill="#171717"/>
+<text x="1093.0" y="463.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Generates cited answer</text>
+<text x="1093.0" y="484.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">grounded in Top-5 chunks</text>
+<circle cx="1080.5" cy="506.9" r="2.9" fill="#171717"/>
+<text x="1093.0" y="512.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">MLflow evaluates</text>
+<text x="1093.0" y="533.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Faithfulness, Context</text>
+<text x="1093.0" y="554.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Recall &amp; Answer Relevance</text>
 </g>
   </g>
   <g data-layer="connectors">
 <g data-raw-connector-id="arrow-1" data-connector-kind="data">
-<path d="M 332.00 218.00 Q 359.75 217.80 387.50 218.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 377.76 224.79 L 390.00 218.00 L 377.76 211.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="328.3" y="184.3" width="63.4" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="360.0" y="200.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">CDF</text>
-<text x="360.0" y="216.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Chunks</text>
+<path d="M 332.00 218.00 Q 359.75 217.82 387.50 218.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 377.64 224.57 L 390.00 218.00 L 377.64 211.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="328.8" y="184.3" width="62.4" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="360.0" y="200.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">CDF</text>
+<text x="360.0" y="216.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Chunks</text>
 </g>
 <g data-raw-connector-id="arrow-2" data-connector-kind="data">
-<path d="M 745.00 218.00 Q 772.75 217.98 800.50 218.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 790.76 224.79 L 803.00 218.00 L 790.76 211.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="748.3" y="184.3" width="49.4" height="39.3" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="773.0" y="200.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Delta</text>
-<text x="773.0" y="216.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="500" fill="#171717">Sync</text>
+<path d="M 745.00 218.00 Q 772.75 217.98 800.50 218.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 790.64 224.57 L 803.00 218.00 L 790.64 211.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="748.7" y="184.3" width="48.6" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="773.0" y="200.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Delta</text>
+<text x="773.0" y="216.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Sync</text>
 </g>
 <g data-raw-connector-id="arrow-3" data-connector-kind="data">
-<path d="M 961.03 329.32 Q 756.80 363.29 552.47 396.59" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 560.98 388.31 L 550.00 397.00 L 563.18 401.71" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="635.9" y="336.5" width="241.2" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="756.5" y="354.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Query Index (HNSW + BM25)</text>
+<path d="M 961.03 329.32 Q 756.79 363.25 552.47 396.59" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 561.13 388.51 L 550.00 397.00 L 563.26 401.48" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="641.5" y="336.8" width="229.9" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="756.5" y="353.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Query Index (HNSW + BM25)</text>
 </g>
 <g data-raw-connector-id="arrow-4" data-connector-kind="data">
-<path d="M 306.00 521.00 Q 329.75 521.41 353.50 521.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 343.76 527.79 L 356.00 521.00 L 343.76 514.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="297.0" y="494.5" width="66.0" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="330.0" y="512.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Embed</text>
+<path d="M 306.00 521.00 Q 329.75 521.36 353.50 521.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 343.64 527.57 L 356.00 521.00 L 343.64 514.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="298.3" y="494.8" width="63.3" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="330.0" y="511.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Embed</text>
 </g>
 <g data-raw-connector-id="arrow-5" data-connector-kind="data">
-<path d="M 676.00 521.00 Q 699.75 521.02 723.50 521.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 713.76 527.79 L 726.00 521.00 L 713.76 514.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="665.3" y="494.5" width="69.5" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="700.0" y="512.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Top-50</text>
+<path d="M 676.00 521.00 Q 699.75 521.02 723.50 521.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 713.64 527.57 L 726.00 521.00 L 713.64 514.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="666.7" y="494.8" width="66.6" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="700.0" y="511.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Top-50</text>
 </g>
 <g data-raw-connector-id="arrow-6" data-connector-kind="data">
-<path d="M 1012.00 521.00 Q 1035.25 520.85 1058.50 521.00" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 1048.76 527.79 L 1061.00 521.00 L 1048.76 514.21" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1005.8" y="494.5" width="59.4" height="25.0" rx="6" fill="#FBFDFD" fill-opacity="0.94"/>
-<text x="1035.5" y="512.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Top-5</text>
+<path d="M 1012.00 521.00 Q 1035.25 520.87 1058.50 521.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1048.64 527.57 L 1061.00 521.00 L 1048.64 514.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1007.0" y="494.8" width="57.0" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
+<text x="1035.5" y="511.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Top-5</text>
 </g>
   </g>
   <g data-layer="legend">
-<path data-shape-id="legend" data-role="neutral" d="M 52.08 666.86 Q 366.19 666.73 696.12 666.74 C 706.03 666.88, 713.97 675.08, 714.05 685.04 Q 714.55 723.54 713.83 765.17 C 714.06 774.94, 705.83 783.01, 695.86 783.14 Q 398.10 782.75 52.14 783.20 C 42.01 782.90, 34.12 774.83, 34.24 764.88 Q 33.48 724.57 34.22 684.98 C 34.02 674.94, 42.09 666.86, 52.12 667.19 Z" fill="#F3F5F7" stroke="#191919" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="52.0" y="698.9" text-anchor="start" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Legend</text>
-<path d="M 52.0 717.6 L 124.0 717.6" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round"/>
-<path d="M 114.98 723.71 L 126.00 717.60 L 114.98 711.49" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="722.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Document Sync, Hybrid Retrieval &amp; LLM Grounding Flow</text>
-<path d="M 52.0 748.6 L 124.0 748.6" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="10 9"/>
-<path d="M 114.98 754.71 L 126.00 748.60 L 114.98 742.49" fill="none" stroke="#245C83" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="753.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">RAG Evaluation Telemetry (Faithfulness &amp; Context Recall)</text>
+<path data-shape-id="legend" data-role="neutral" d="M 50.07 666.88 Q 366.19 666.77 698.10 666.78 C 706.91 666.90, 713.98 674.18, 714.04 683.03 Q 714.46 723.54 713.85 767.14 C 714.05 775.83, 706.74 783.00, 697.88 783.12 Q 398.10 782.78 50.12 783.17 C 41.12 782.91, 34.10 775.74, 34.20 766.90 Q 33.56 724.57 34.19 682.99 C 34.02 674.07, 41.19 666.88, 50.10 667.16 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52.0" y="698.0" text-anchor="start" font-family="'Playpen Sans'" font-size="20" font-weight="500" fill="#171717">Legend</text>
+<path d="M 52.0 716.9 L 124.0 716.9" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 114.87 722.82 L 126.00 716.90 L 114.87 710.98" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="722.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Document Sync, Hybrid Retrieval &amp; LLM Grounding Flow</text>
+<path d="M 52.0 747.3 L 124.0 747.3" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
+<path d="M 114.87 753.22 L 126.00 747.30 L 114.87 741.38" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140.0" y="752.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">RAG Evaluation Telemetry (Faithfulness &amp; Context Recall)</text>
 </g>
 </svg>

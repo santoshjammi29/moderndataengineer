@@ -25,98 +25,97 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="859" fill="#FBFDFD"/>
+    <rect x="0" y="0" width="1376" height="859" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="58.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="34" font-weight="600" letter-spacing="-0.3" fill="#171717">Open Table Formats Blueprint: Delta Lake vs Apache Iceberg vs Apache Hudi</text>
-    <text x="688.0" y="92.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="25" font-weight="500" letter-spacing="-0.1" fill="#171717">Metadata Architecture, 20-Digit Transaction Logs, Delete Mechanisms &amp; Multi-Engine Interoperability</text>
+    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="33" font-weight="600" letter-spacing="-0.2" fill="#171717">Open Table Formats Blueprint: Delta Lake vs Apache Iceberg vs Apache Hudi</text>
+    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">Metadata Architecture, 20-Digit Transaction Logs, Delete Mechanisms &amp; Multi-Engine Interoperability</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="metadata" d="M 50.12 107.26 Q 219.62 107.24 430.93 107.01 C 442.61 107.01, 451.94 116.48, 452.18 127.99 Q 451.92 334.41 452.00 555.01 C 452.18 566.71, 442.50 576.07, 431.17 575.91 Q 243.10 576.47 50.22 575.81 C 38.51 575.81, 29.01 566.55, 28.85 554.97 Q 28.70 341.58 29.07 128.20 C 29.08 116.53, 38.51 107.08, 49.85 107.24 Z" fill="#CFE6FB" stroke="#245C83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="240.5" y="140.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Delta Lake 3.2+ (Linux Foundation)</text>
-<text x="240.5" y="168.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">JSON Transaction Log + Liquid Clustering</text>
-<circle cx="51.5" cy="193.8" r="2.9" fill="#171717"/>
-<text x="64.0" y="199.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Metadata: 20-digit zero-padded JSON</text>
-<text x="64.0" y="221.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">commits</text>
-<text x="64.0" y="243.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">(_delta_log/00000000000000000000.json)</text>
-<text x="64.0" y="265.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">+ Parquet checkpoints</text>
-<circle cx="51.5" cy="287.6" r="2.9" fill="#171717"/>
-<text x="64.0" y="293.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Deletes: Deletion Vectors (compact .bin</text>
-<text x="64.0" y="315.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Roaring Bitmaps) for fast Merge-on-Read</text>
-<circle cx="51.5" cy="337.5" r="2.9" fill="#171717"/>
-<text x="64.0" y="342.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Layout: Liquid Clustering (Hilbert curves,</text>
-<text x="64.0" y="364.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">metadata-only evolution, zero full-table</text>
-<text x="64.0" y="386.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">rewrite)</text>
-<circle cx="51.5" cy="409.4" r="2.9" fill="#171717"/>
-<text x="64.0" y="414.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Interoperability: Delta UniForm</text>
-<text x="64.0" y="436.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">auto-generates Iceberg &amp; Hudi metadata</text>
-<text x="64.0" y="458.7" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">with zero data copy</text>
+<path data-shape-id="box-1" data-role="metadata" d="M 51.10 107.22 Q 219.62 107.20 429.94 107.00 C 442.16 107.01, 451.95 116.91, 452.15 128.99 Q 451.94 334.41 452.00 554.01 C 452.15 566.24, 442.06 576.06, 430.15 575.92 Q 243.10 576.39 51.19 575.84 C 38.94 575.84, 29.01 566.11, 28.87 553.98 Q 28.74 341.58 29.06 129.17 C 29.07 116.96, 38.94 107.07, 50.87 107.20 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="240.5" y="140.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Delta Lake 3.2+ (Linux Foundation)</text>
+<text x="240.5" y="166.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">JSON Transaction Log + Liquid Clustering</text>
+<circle cx="51.5" cy="190.3" r="2.9" fill="#171717"/>
+<text x="64.0" y="195.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Metadata: 20-digit zero-padded JSON</text>
+<text x="64.0" y="216.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">commits</text>
+<text x="64.0" y="238.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">(_delta_log/00000000000000000000.json)</text>
+<text x="64.0" y="259.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">+ Parquet checkpoints</text>
+<circle cx="51.5" cy="281.7" r="2.9" fill="#171717"/>
+<text x="64.0" y="287.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Deletes: Deletion Vectors (compact .bin</text>
+<text x="64.0" y="308.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Roaring Bitmaps) for fast Merge-on-Read</text>
+<circle cx="51.5" cy="330.4" r="2.9" fill="#171717"/>
+<text x="64.0" y="335.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Layout: Liquid Clustering (Hilbert curves,</text>
+<text x="64.0" y="357.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">metadata-only evolution, zero full-table</text>
+<text x="64.0" y="378.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">rewrite)</text>
+<circle cx="51.5" cy="400.5" r="2.9" fill="#171717"/>
+<text x="64.0" y="405.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Interoperability: Delta UniForm</text>
+<text x="64.0" y="427.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">auto-generates Iceberg &amp; Hudi metadata</text>
+<text x="64.0" y="448.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">with zero data copy</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="governance" d="M 496.87 106.76 Q 672.68 107.20 877.88 106.89 C 889.45 107.18, 898.90 116.51, 899.28 128.12 Q 898.47 349.31 899.05 555.09 C 899.01 566.61, 889.51 575.81, 878.05 575.94 Q 703.15 575.84 496.85 575.79 C 485.45 576.02, 475.83 566.61, 475.88 554.90 Q 476.61 329.40 476.27 128.06 C 475.84 116.40, 485.31 106.85, 496.90 106.73 Z" fill="#EBDBF5" stroke="#67418B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="687.5" y="140.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Apache Iceberg 1.5+ (ASF)</text>
-<text x="687.5" y="168.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">3-Tier Snapshot Tree + Hidden Partitioning</text>
-<circle cx="498.5" cy="193.8" r="2.9" fill="#171717"/>
-<text x="511.0" y="199.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Metadata: Catalog Pointer -&gt;</text>
-<text x="511.0" y="221.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">metadata.json -&gt; Manifest List (Avro) -&gt;</text>
-<text x="511.0" y="243.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Manifest Files (Avro) -&gt; Data Files</text>
-<circle cx="498.5" cy="265.7" r="2.9" fill="#171717"/>
-<text x="511.0" y="271.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Deletes: Positional &amp; Equality Delete</text>
-<text x="511.0" y="293.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Files (Parquet/ORC/Avro, defaulting to</text>
-<text x="511.0" y="315.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Parquet)</text>
-<circle cx="498.5" cy="337.5" r="2.9" fill="#171717"/>
-<text x="511.0" y="342.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Schema &amp; Partition Evolution: Field-ID</text>
-<text x="511.0" y="364.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">based, 100% metadata-only (no data</text>
-<text x="511.0" y="386.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">rewrite)</text>
-<circle cx="498.5" cy="409.4" r="2.9" fill="#171717"/>
-<text x="511.0" y="414.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Interoperability: REST Catalog standard</text>
-<text x="511.0" y="436.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">across Spark, Trino, Flink, Snowflake,</text>
-<text x="511.0" y="458.7" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">BigQuery &amp; DuckDB</text>
+<path data-shape-id="box-2" data-role="governance" d="M 497.89 106.80 Q 672.68 107.17 876.90 106.91 C 889.03 107.15, 898.91 116.94, 899.24 129.10 Q 898.55 349.31 899.05 554.07 C 899.01 566.16, 889.07 575.84, 877.05 575.95 Q 703.15 575.87 497.88 575.82 C 485.89 576.02, 475.86 566.16, 475.90 553.92 Q 476.52 329.40 476.23 129.05 C 475.86 116.85, 485.77 106.87, 497.92 106.77 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="687.5" y="140.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Apache Iceberg 1.5+ (ASF)</text>
+<text x="687.5" y="166.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">3-Tier Snapshot Tree + Hidden Partitioning</text>
+<circle cx="498.5" cy="190.3" r="2.9" fill="#171717"/>
+<text x="511.0" y="195.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Metadata: Catalog Pointer -&gt; metadata.json</text>
+<text x="511.0" y="216.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">-&gt; Manifest List (Avro) -&gt; Manifest Files</text>
+<text x="511.0" y="238.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">(Avro) -&gt; Data Files</text>
+<circle cx="498.5" cy="260.4" r="2.9" fill="#171717"/>
+<text x="511.0" y="265.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Deletes: Positional &amp; Equality Delete Files</text>
+<text x="511.0" y="287.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">(Parquet/ORC/Avro, defaulting to Parquet)</text>
+<circle cx="498.5" cy="309.1" r="2.9" fill="#171717"/>
+<text x="511.0" y="314.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Schema &amp; Partition Evolution: Field-ID</text>
+<text x="511.0" y="335.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">based, 100% metadata-only (no data</text>
+<text x="511.0" y="357.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">rewrite)</text>
+<circle cx="498.5" cy="379.1" r="2.9" fill="#171717"/>
+<text x="511.0" y="384.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Interoperability: REST Catalog standard</text>
+<text x="511.0" y="405.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">across Spark, Trino, Flink, Snowflake,</text>
+<text x="511.0" y="427.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">BigQuery &amp; DuckDB</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="alternative" d="M 945.13 106.81 Q 1120.88 107.63 1325.89 106.90 C 1337.65 106.85, 1346.83 116.43, 1346.75 128.20 Q 1347.39 340.80 1347.21 555.20 C 1347.11 566.72, 1337.51 576.16, 1326.16 576.24 Q 1150.25 576.37 945.07 576.17 C 933.39 575.88, 924.17 566.71, 924.02 554.93 Q 923.48 340.58 924.12 128.16 C 924.13 116.40, 933.49 106.83, 944.87 107.09 Z" fill="#FCEBC9" stroke="#C08331" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1135.5" y="140.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Apache Hudi 1.0+ (ASF)</text>
-<text x="1135.5" y="168.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.0" font-weight="500" fill="#333333">Timeline Log + Record-Level Indexing</text>
-<circle cx="946.5" cy="193.8" r="2.9" fill="#171717"/>
-<text x="959.0" y="199.2" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Metadata: .hoodie/ timeline of instants</text>
-<text x="959.0" y="221.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">(commits, compactions, cleans) +</text>
-<text x="959.0" y="243.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Metadata Table</text>
-<circle cx="946.5" cy="265.7" r="2.9" fill="#171717"/>
-<text x="959.0" y="271.1" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Table Types: Copy-on-Write (CoW) for</text>
-<text x="959.0" y="293.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">read-heavy &amp; Merge-on-Read (MoR) for</text>
-<text x="959.0" y="315.0" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">high-frequency upserts</text>
-<circle cx="946.5" cy="337.5" r="2.9" fill="#171717"/>
-<text x="959.0" y="342.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Indexing: Record-level Bloom, Bucket &amp;</text>
-<text x="959.0" y="364.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Secondary indexes accelerate streaming</text>
-<text x="959.0" y="386.9" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">CDC upserts</text>
-<circle cx="946.5" cy="409.4" r="2.9" fill="#171717"/>
-<text x="959.0" y="414.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Interoperability: Apache XTable translates</text>
-<text x="959.0" y="436.8" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">metadata between Hudi, Delta &amp; Iceberg</text>
+<path data-shape-id="box-3" data-role="alternative" d="M 946.11 106.84 Q 1120.88 107.53 1324.91 106.91 C 1337.20 106.88, 1346.85 116.87, 1346.79 129.17 Q 1347.33 340.80 1347.18 554.17 C 1347.09 566.26, 1337.08 576.14, 1325.14 576.20 Q 1150.25 576.31 946.06 576.14 C 933.84 575.90, 924.14 566.25, 924.01 553.94 Q 923.56 340.58 924.10 129.14 C 924.11 116.85, 933.93 106.86, 945.89 107.08 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1135.5" y="140.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Apache Hudi 1.0+ (ASF)</text>
+<text x="1135.5" y="166.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Timeline Log + Record-Level Indexing</text>
+<circle cx="946.5" cy="190.3" r="2.9" fill="#171717"/>
+<text x="959.0" y="195.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Metadata: .hoodie/ timeline of instants</text>
+<text x="959.0" y="216.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">(commits, compactions, cleans) + Metadata</text>
+<text x="959.0" y="238.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Table</text>
+<circle cx="946.5" cy="260.4" r="2.9" fill="#171717"/>
+<text x="959.0" y="265.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Table Types: Copy-on-Write (CoW) for</text>
+<text x="959.0" y="287.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">read-heavy &amp; Merge-on-Read (MoR) for</text>
+<text x="959.0" y="308.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">high-frequency upserts</text>
+<circle cx="946.5" cy="330.4" r="2.9" fill="#171717"/>
+<text x="959.0" y="335.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Indexing: Record-level Bloom, Bucket &amp;</text>
+<text x="959.0" y="357.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Secondary indexes accelerate streaming</text>
+<text x="959.0" y="378.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">CDC upserts</text>
+<circle cx="946.5" cy="400.5" r="2.9" fill="#171717"/>
+<text x="959.0" y="405.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Interoperability: Apache XTable translates</text>
+<text x="959.0" y="427.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">metadata between Hudi, Delta &amp; Iceberg</text>
 </g>
 <g data-node-id="box-4" data-depth="0">
-<path data-shape-id="box-4" data-role="primary" d="M 49.83 602.10 Q 660.63 602.09 1325.98 602.01 C 1337.67 602.17, 1347.11 611.48, 1346.88 623.08 Q 1346.56 670.59 1346.81 721.99 C 1347.11 733.60, 1337.58 742.97, 1326.08 743.20 Q 731.68 743.50 49.79 742.75 C 38.54 742.98, 29.02 733.48, 28.99 722.19 Q 29.46 669.23 28.88 623.17 C 29.04 611.37, 38.43 601.89, 50.06 602.17 Z" fill="#DEF5E6" stroke="#2A6445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="688.0" y="630.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="500" fill="#171717">Shared Open Storage Foundation — Cloud Object Storage (ADLS Gen2 / AWS S3 / GCS)</text>
-<circle cx="51.5" cy="661.0" r="2.9" fill="#171717"/>
-<text x="64.0" y="666.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Data Files: Parquet, ORC, Avro (Zero Vendor Lock-In) • All three formats provide ACID Transactions, Time Travel, Schema Enforcement &amp;</text>
-<text x="64.0" y="688.4" text-anchor="start" font-family="'Playpen Sans'" font-size="18" font-weight="400" fill="#171717">Scalable Metadata Pruning without O(N) object-store directory listing.</text>
+<path data-shape-id="box-4" data-role="primary" d="M 50.86 602.08 Q 660.63 602.08 1324.98 602.01 C 1337.21 602.15, 1347.09 611.92, 1346.90 624.07 Q 1346.63 670.59 1346.84 721.00 C 1347.10 733.16, 1337.14 742.97, 1325.06 743.17 Q 731.68 743.43 50.82 742.79 C 38.96 742.99, 29.02 733.05, 28.99 721.16 Q 29.39 669.23 28.90 624.14 C 29.03 611.82, 38.87 601.90, 51.05 602.15 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="688.0" y="630.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Shared Open Storage Foundation — Cloud Object Storage (ADLS Gen2 / AWS S3 / GCS)</text>
+<circle cx="51.5" cy="658.2" r="2.9" fill="#171717"/>
+<text x="64.0" y="663.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Data Files: Parquet, ORC, Avro (Zero Vendor Lock-In) • All three formats provide ACID Transactions, Time Travel, Schema Enforcement &amp; Scalable</text>
+<text x="64.0" y="684.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Metadata Pruning without O(N) object-store directory listing.</text>
 </g>
   </g>
   <g data-layer="connectors">
 <g data-raw-connector-id="arrow-1" data-connector-kind="data">
-<path d="M 241.00 579.00 Q 240.60 589.25 241.00 599.50" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 234.21 589.76 L 241.00 602.00 L 247.79 589.76" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 241.00 579.00 Q 240.64 589.25 241.00 599.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 234.43 589.64 L 241.00 602.00 L 247.57 589.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g data-raw-connector-id="arrow-2" data-connector-kind="data">
-<path d="M 688.00 579.00 Q 687.79 589.25 688.00 599.50" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 681.21 589.76 L 688.00 602.00 L 694.79 589.76" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 688.00 579.00 Q 687.81 589.25 688.00 599.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 681.43 589.64 L 688.00 602.00 L 694.57 589.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g data-raw-connector-id="arrow-3" data-connector-kind="data">
-<path d="M 1135.00 579.00 Q 1135.22 589.25 1135.00 599.50" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 1128.21 589.76 L 1135.00 602.00 L 1141.79 589.76" fill="none" stroke="#171717" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1135.00 579.00 Q 1135.19 589.25 1135.00 599.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1128.43 589.64 L 1135.00 602.00 L 1141.57 589.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
   </g>
   
