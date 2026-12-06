@@ -97,7 +97,7 @@ The knowledge base is continuously validated via strict Zod schemas in CI/CD, gu
 | **Core Concepts** | **921** | `src/data/json/data_concepts.json` | Theoretical principles, internal engine mechanisms, and architectural definitions |
 | **Architecture Scenarios** | **3,307** | `src/data/json/data_architecture.json` | Real-world lakehouse design dilemmas, cross-cloud trade-offs, and failure recovery |
 | **QA Bank Items** | **7,140** | `src/data/json/questions.json` | Deep-dive interview questions, staff-level architectural defense, and code snippets |
-| **Whiteboard Blueprints** | **52** | `public/diagrams/` | High-resolution architectural schematics covering enterprise ingestion and Medallion flows |
+| **Whiteboard Blueprints** | **55** | `assets/whiteboards/` | High-resolution architectural schematics covering enterprise ingestion and Medallion flows |
 | **Technical Manuals (PDF)** | **11** | `docs/pdf/` *(Git Repository Only)* | Vector A4 printable technical reference manuals and 91 incident runbooks |
 | **Total Validated Assets** | **11,368** | Verified in CI | 100% compliant with automated Zod schemas (`content:validate`) |
 
