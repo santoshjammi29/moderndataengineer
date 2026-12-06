@@ -1,0 +1,190 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "kafka_event_streaming_pipeline",
+  "version": "1.0.0",
+  "seed": 71096,
+  "title": "Apache Kafka 3.9+ KRaft Internals & Event Streaming Architecture",
+  "subtitle": "KRaft Quorum, Partition Leader/ISR, acks=all, Zero-Copy sendfile() & Cooperative Sticky Consumers",
+  "altText": "Apache Kafka 3.9+ KRaft Internals & Event Streaming Architecture: KRaft Quorum, Partition Leader/ISR, acks=all, Zero-Copy sendfile() & Cooperative Sticky Consumers",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 804
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "KRaft Controller Quorum (Raft Consensus — Zero ZooKeeper)",
+      "role": "governance",
+      "x": 29,
+      "y": 107,
+      "width": 1318,
+      "height": 98,
+      "bullets": [
+        "Manages cluster metadata log (__cluster_metadata), partition leader elections, ISR membership, and topic ACLs with sub-second failover."
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "1. Idempotent Producers",
+      "subtitle": "Ordered, Zero-Duplicate Writes",
+      "role": "alternative",
+      "x": 29,
+      "y": 257,
+      "width": 275,
+      "height": 397,
+      "bullets": [
+        "enable.idempotence=true (PID + Sequence #)",
+        "acks=all waits for full In-Sync Replica (ISR) ack",
+        "Key-based murmur2 hashing guarantees per-key partition order",
+        "Batching (linger.ms) + LZ4/Zstd compression"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "2. Kafka Brokers & Partition Logs",
+      "subtitle": "Zero-Copy OS Page Cache Engine",
+      "role": "legacy",
+      "x": 358,
+      "y": 257,
+      "width": 404,
+      "height": 397,
+      "bullets": [
+        "Partition 0 Leader (Broker 1) -> Followers (Brokers 2 & 3 in ISR)",
+        "min.insync.replicas=2 prevents acknowledged data loss",
+        "Sequential disk append + OS Page Cache = GB/s throughput",
+        "Linux sendfile() zero-copy transfers page cache -> NIC directly (bypasses JVM heap)",
+        "Log Compaction retains latest value per key for stateful topics"
+      ]
+    },
+    {
+      "id": "box-4",
+      "title": "3. Consumer Groups",
+      "subtitle": "Cooperative Sticky Rebalance",
+      "role": "metadata",
+      "x": 815,
+      "y": 257,
+      "width": 267,
+      "height": 397,
+      "bullets": [
+        "1 Partition -> 1 Consumer instance per group",
+        "CooperativeStickyAssignor avoids stop-the-world rebalances",
+        "Commits offsets to __consumer_offsets topic",
+        "Spark / Flink keep independent checkpoints in RocksDB/S3 (NOT written by Kafka)"
+      ]
+    },
+    {
+      "id": "box-5",
+      "title": "4. Downstream Sinks",
+      "subtitle": "Lakehouse & Real-Time",
+      "role": "primary",
+      "x": 1135,
+      "y": 257,
+      "width": 212,
+      "height": 397,
+      "bullets": [
+        "Spark Structured Streaming / Flink -> Delta Lake & Iceberg",
+        "Valid PySpark Watermark: .withWatermark('event_time', '10 minutes')",
+        "Elasticsearch / ClickHouse (via idempotent doc IDs)",
+        "Dead-Letter Topic for poison pills"
+      ]
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          304,
+          449
+        ],
+        [
+          358,
+          449
+        ]
+      ],
+      "kind": "data",
+      "label": "acks=all"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          762,
+          449
+        ],
+        [
+          815,
+          449
+        ]
+      ],
+      "kind": "data",
+      "label": "sendfile()"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          1082,
+          449
+        ],
+        [
+          1135,
+          449
+        ]
+      ],
+      "kind": "data",
+      "label": "Sink Write"
+    },
+    {
+      "id": "arrow-4",
+      "points": [
+        [
+          560,
+          205
+        ],
+        [
+          560,
+          257
+        ]
+      ],
+      "kind": "control",
+      "label": "Leader & ISR"
+    },
+    {
+      "id": "arrow-5",
+      "points": [
+        [
+          949,
+          205
+        ],
+        [
+          949,
+          257
+        ]
+      ],
+      "kind": "control",
+      "label": "Group Coord"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 672,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Append-Only Log & Zero-Copy Event Data Flow"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "KRaft Metadata Quorum, Replication & Consumer Offsets"
+      }
+    ]
+  }
+}

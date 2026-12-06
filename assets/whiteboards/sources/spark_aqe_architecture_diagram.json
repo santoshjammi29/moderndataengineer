@@ -1,0 +1,143 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "spark_aqe_architecture_diagram",
+  "version": "1.0.0",
+  "seed": 47424,
+  "title": "Apache Spark Adaptive Query Execution (AQE) Runtime Mechanics",
+  "subtitle": "Post-Shuffle Statistics -> 1) Dynamic Coalescing, 2) Runtime SMJ -> BHJ Switch & 3) Skew Join Split",
+  "altText": "Apache Spark Adaptive Query Execution (AQE) Runtime Mechanics: Post-Shuffle Statistics -> 1) Dynamic Coalescing, 2) Runtime SMJ -> BHJ Switch & 3) Skew Join Split",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 804
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "AQE Runtime Feedback Loop (spark.sql.adaptive.enabled = true)",
+      "role": "governance",
+      "x": 29,
+      "y": 107,
+      "width": 1318,
+      "height": 102,
+      "bullets": [
+        "After each shuffle stage completes, Spark inspects ACTUAL map output sizes & row counts (eliminating stale/missing table stats) and dynamically rewrites the remaining physical plan!"
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "1. Dynamically Coalesce Partitions",
+      "subtitle": "Eliminates Tiny-Task Overhead",
+      "role": "metadata",
+      "x": 29,
+      "y": 261,
+      "width": 423,
+      "height": 393,
+      "bullets": [
+        "Before AQE: 200 shuffle partitions with tiny scattered blocks (2MB, 5MB, 3MB...)",
+        "AQE merges adjacent small partitions into target ~64MB-128MB blocks (advisoryPartitionSizeInBytes):",
+        "Result: Cleanly coalesced Part 0, Part 1, Part 2 (distinct sequential partitions!)",
+        "Dramatically reduces task scheduling & small-file output overhead"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "2. Dynamically Switch Join Strategy",
+      "subtitle": "SortMergeJoin -> BroadcastHashJoin",
+      "role": "primary",
+      "x": 476,
+      "y": 261,
+      "width": 423,
+      "height": 393,
+      "bullets": [
+        "Static plan chose SortMergeJoin because table looked >10MB before filters.",
+        "After filter executes, filtered table size drops to 8 MB (<= autoBroadcastJoinThreshold).",
+        "AQE converts SortMergeJoin to BroadcastHashJoin (or Local Shuffle Reader) at runtime!",
+        "Eliminates expensive sort & shuffle exchange on the large fact side"
+      ]
+    },
+    {
+      "id": "box-4",
+      "title": "3. Dynamically Optimize Skew Joins",
+      "subtitle": "Split Skewed Side + Replicate Matching Side",
+      "role": "alternative",
+      "x": 924,
+      "y": 261,
+      "width": 423,
+      "height": 393,
+      "bullets": [
+        "Detects skewed partition P1 exceeding 5x median AND 256MB threshold.",
+        "Splits P1 into 4 balanced sub-partitions: [P1-1, P1-2, P1-3, P1-4] (split sub-partitions!).",
+        "Replicates ONLY the matching partition from the other join side across those 4 tasks.",
+        "Eliminates long-tail straggler tasks and prevents spill OOMs"
+      ]
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          241,
+          210
+        ],
+        [
+          241,
+          261
+        ]
+      ],
+      "kind": "control",
+      "label": "Actual Sizes"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          688,
+          210
+        ],
+        [
+          688,
+          261
+        ]
+      ],
+      "kind": "control",
+      "label": "Filtered 8MB"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          1135,
+          210
+        ],
+        [
+          1135,
+          261
+        ]
+      ],
+      "kind": "control",
+      "label": "Skew Detected"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 672,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Runtime Physical Plan Re-Optimization Flow"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "Actual Shuffle Map Statistics Feedback"
+      }
+    ]
+  }
+}

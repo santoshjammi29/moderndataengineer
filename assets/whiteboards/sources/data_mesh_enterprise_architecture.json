@@ -1,0 +1,251 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "data_mesh_enterprise_architecture",
+  "version": "1.0.0",
+  "seed": 18187,
+  "title": "Enterprise Data Mesh Architecture (4 Core Principles)",
+  "subtitle": "Domain Ownership, Data as a Product, Self-Serve Platform & Federated Computational Governance",
+  "altText": "Enterprise Data Mesh Architecture (4 Core Principles): Domain Ownership, Data as a Product, Self-Serve Platform & Federated Computational Governance",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 816
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "Federated Computational Governance — Unity Catalog / Purview Global Policies, Lineage & ODCS Contracts",
+      "role": "governance",
+      "x": 29,
+      "y": 107,
+      "width": 1318,
+      "height": 98,
+      "bullets": [
+        "Automated PII classification, global RBAC/ABAC, interoperability standards, and SLA enforcement evaluated computationally across every domain."
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "Domain 1: Orders Data Product",
+      "subtitle": "Owned by Orders Engineering Team",
+      "role": "alternative",
+      "x": 29,
+      "y": 252,
+      "width": 413,
+      "height": 218,
+      "bullets": [
+        "Input Ports: Debezium CDC + Payment Events",
+        "Output Port: gold.orders_v2 (Delta + Data Contract)",
+        "Published SLA: 99.9% freshness < 15m, zero null PKs"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "Domain 2: Customer 360 Data Product",
+      "subtitle": "Owned by CRM / Identity Domain",
+      "role": "metadata",
+      "x": 482,
+      "y": 252,
+      "width": 413,
+      "height": 218,
+      "bullets": [
+        "Input Ports: CRM Events + KYC Master",
+        "Output Port: gold.customer_360_v1 (SCD2 + PII Mask)",
+        "Published SLA: Hourly refresh, GDPR delete compliance"
+      ]
+    },
+    {
+      "id": "box-4",
+      "title": "Domain 3: Executive Analytics & AI",
+      "subtitle": "Cross-Domain Consumer Product",
+      "role": "primary",
+      "x": 934,
+      "y": 252,
+      "width": 413,
+      "height": 218,
+      "bullets": [
+        "Consumes Orders & Customer 360 via governed Output Ports",
+        "Zero direct access to internal domain Bronze/Silver tables",
+        "Serves BI dashboards, Risk marts & ML Feature Stores"
+      ]
+    },
+    {
+      "id": "box-5",
+      "title": "Self-Serve Storage & Compute Templates",
+      "role": "neutral",
+      "x": 29,
+      "y": 525,
+      "width": 413,
+      "height": 141,
+      "bullets": [
+        "Terraform / Bicep + DABs blueprints provision isolated domain catalogs & serverless compute in minutes"
+      ]
+    },
+    {
+      "id": "box-6",
+      "title": "CI/CD, Data Contracts & DQ Gate",
+      "role": "alternative",
+      "x": 482,
+      "y": 525,
+      "width": 413,
+      "height": 141,
+      "bullets": [
+        "Automated dbt / pytest / ODCS contract validation blocks breaking schema changes in PRs"
+      ]
+    },
+    {
+      "id": "box-7",
+      "title": "Observability & FinOps Telemetry",
+      "role": "legacy",
+      "x": 934,
+      "y": 525,
+      "width": 413,
+      "height": 141,
+      "bullets": [
+        "Centralized lineage, freshness SLO alerts & domain-level chargeback via system.billing.usage"
+      ]
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          442,
+          359
+        ],
+        [
+          482,
+          359
+        ]
+      ],
+      "kind": "data",
+      "label": "Output Port"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          894,
+          359
+        ],
+        [
+          934,
+          359
+        ]
+      ],
+      "kind": "data",
+      "label": "Output Port"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          236,
+          205
+        ],
+        [
+          236,
+          252
+        ]
+      ],
+      "kind": "control",
+      "label": "Policies"
+    },
+    {
+      "id": "arrow-4",
+      "points": [
+        [
+          688,
+          205
+        ],
+        [
+          688,
+          252
+        ]
+      ],
+      "kind": "control",
+      "label": "Catalog"
+    },
+    {
+      "id": "arrow-5",
+      "points": [
+        [
+          1140,
+          205
+        ],
+        [
+          1140,
+          252
+        ]
+      ],
+      "kind": "control",
+      "label": "RBAC"
+    },
+    {
+      "id": "arrow-6",
+      "points": [
+        [
+          236,
+          525
+        ],
+        [
+          236,
+          470
+        ]
+      ],
+      "kind": "control",
+      "label": "Provision Storage & Compute"
+    },
+    {
+      "id": "arrow-7",
+      "points": [
+        [
+          688,
+          525
+        ],
+        [
+          688,
+          470
+        ]
+      ],
+      "kind": "control",
+      "label": "Run Contract & DQ Gates"
+    },
+    {
+      "id": "arrow-8",
+      "points": [
+        [
+          1140,
+          470
+        ],
+        [
+          1140,
+          525
+        ]
+      ],
+      "kind": "control",
+      "label": "Emit FinOps & SLA Telemetry"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 684,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Governed Data Product Consumption Flow"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "Self-Serve Platform Provisioning, Contracts & Telemetry"
+      }
+    ]
+  }
+}

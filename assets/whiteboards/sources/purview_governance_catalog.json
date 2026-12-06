@@ -1,0 +1,157 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "purview_governance_catalog",
+  "version": "1.0.0",
+  "seed": 22774,
+  "title": "Microsoft Purview Enterprise Multi-Cloud Governance & Data Map",
+  "subtitle": "Apache Atlas Data Map, Multi-Cloud Scanners, Business Glossary, Lineage & OneLake/SQL Policy Enforcement",
+  "altText": "Microsoft Purview Enterprise Multi-Cloud Governance & Data Map: Apache Atlas Data Map, Multi-Cloud Scanners, Business Glossary, Lineage & OneLake/SQL Policy Enforcement",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 800
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "1. Multi-Cloud Data Estate",
+      "subtitle": "Heterogeneous Sources",
+      "role": "alternative",
+      "x": 29,
+      "y": 112,
+      "width": 292,
+      "height": 538,
+      "bullets": [
+        "Microsoft Fabric OneLake & SQL Warehouses",
+        "Azure ADLS Gen2, SQL DB & Databricks Unity Catalog",
+        "AWS S3 / Redshift, GCP BigQuery, Snowflake & SAP",
+        "On-Premises SQL Server & Oracle via SHIR"
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "2. Unified Data Map (Apache Atlas Graph)",
+      "role": "governance",
+      "x": 378,
+      "y": 112,
+      "width": 464,
+      "height": 256,
+      "bullets": [
+        "Automated Metadata & Schema Scanners crawl multi-cloud assets",
+        "Automated PII Classification Engine tags SSN, IBAN, Email & applies Microsoft Information Protection (MIP) Sensitivity Labels",
+        "OpenLineage / Atlas REST API ingests end-to-end column lineage"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "3. Unified Catalog & Business Glossary",
+      "role": "metadata",
+      "x": 378,
+      "y": 402,
+      "width": 464,
+      "height": 247,
+      "bullets": [
+        "Enterprise Business Glossary maps certified KPIs to physical tables",
+        "Data Quality Scorecards & Data Estate Insights (governance posture)",
+        "Self-service Data Access Requests with automated owner approval"
+      ]
+    },
+    {
+      "id": "box-4",
+      "title": "4. Policy Enforcement & Consumption",
+      "subtitle": "Enforced at Storage, SQL & BI Layers",
+      "role": "primary",
+      "x": 900,
+      "y": 112,
+      "width": 447,
+      "height": 538,
+      "bullets": [
+        "OneLake Lakehouses & SQL Warehouses: Enforces ABAC access policies & Dynamic Data Masking directly at the data/SQL layer",
+        "Power BI Reports & Exports: Inherits MIP Sensitivity Labels (Confidential / Highly Confidential) downstream to Excel & PDF",
+        "Compliance Audit Trail: Unified visibility across GDPR, HIPAA & BCBS 239 regulatory reviews"
+      ]
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          322,
+          240
+        ],
+        [
+          378,
+          240
+        ]
+      ],
+      "kind": "data",
+      "label": "Scan & Lineage"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          611,
+          368
+        ],
+        [
+          611,
+          402
+        ]
+      ],
+      "kind": "data",
+      "label": "Curate"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          843,
+          240
+        ],
+        [
+          900,
+          240
+        ]
+      ],
+      "kind": "control",
+      "label": "ABAC & Masking"
+    },
+    {
+      "id": "arrow-4",
+      "points": [
+        [
+          843,
+          521
+        ],
+        [
+          900,
+          521
+        ]
+      ],
+      "kind": "control",
+      "label": "MIP Labels"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 668,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Metadata Scanning, Lineage & Asset Discovery"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "Sensitivity Labels, ABAC & Dynamic Masking Enforcement"
+      }
+    ]
+  }
+}

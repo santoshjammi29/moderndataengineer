@@ -1,0 +1,117 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "delta_lake_mechanism",
+  "version": "1.0.0",
+  "seed": 99679,
+  "title": "How Delta Lake Works Under the Hood",
+  "subtitle": "20-Digit Atomic Transaction Log, _last_checkpoint, Snapshot State Reconstruction, OCC & Time Travel",
+  "altText": "How Delta Lake Works Under the Hood: 20-Digit Atomic Transaction Log, _last_checkpoint, Snapshot State Reconstruction, OCC & Time Travel",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 799
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "1. Atomic Commit Protocol (OCC)",
+      "subtitle": "Zero Partial Writes on Object Storage",
+      "role": "alternative",
+      "x": 29,
+      "y": 116,
+      "width": 404,
+      "height": 533,
+      "bullets": [
+        "Step A: Writer writes new Parquet data files + optional Deletion Vector (.bin) files to cloud storage.",
+        "Step B: Writer attempts atomic putIfAbsent / conditional write of next 20-digit commit JSON (000...00101.json).",
+        "Step C: If another writer won v101, OCC checks conflict rules (WriteSerializable / Row-Level Concurrency) and retries as v102.",
+        "Uncommitted orphan files are invisible to readers & cleaned by VACUUM."
+      ],
+      "code": "_delta_log/,  00000000000000000099.json,  00000000000000000100.checkpoint.parquet,  00000000000000000101.json,  _last_checkpoint  -> { version: 100 }"
+    },
+    {
+      "id": "box-2",
+      "title": "2. Snapshot State Reconstruction",
+      "subtitle": "Fast Metadata Replay (No Full Directory Scan)",
+      "role": "metadata",
+      "x": 485,
+      "y": 116,
+      "width": 421,
+      "height": 533,
+      "bullets": [
+        "Step 1: Reader reads tiny _last_checkpoint pointer (e.g., version 100; Delta 3.x default checkpoint interval = 100 commits).",
+        "Step 2: Loads Parquet checkpoint (all active AddFile actions & min/max stats up to v100).",
+        "Step 3: Replays only delta JSON commits after v100 (e.g. v101) to materialize exact current table state.",
+        "Step 4: Applies min/max Data Skipping to prune 95%+ of Parquet files before opening a single byte of data!"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "3. Time Travel & Instant Rollback",
+      "subtitle": "Immutable Historical Snapshots",
+      "role": "primary",
+      "x": 958,
+      "y": 116,
+      "width": 389,
+      "height": 533,
+      "bullets": [
+        "Reconstructing state at any historical version N replays _delta_log only up to N.json.",
+        "Enables reproducible ML training, regulatory audits & 1-second bad-deploy recovery.",
+        "RESTORE TABLE appends a new commit restoring prior AddFile pointers (zero data copy!)."
+      ],
+      "code": "-- Audit historical snapshot,SELECT * FROM silver.orders VERSION AS OF 95;,SELECT * FROM silver.orders,  TIMESTAMP AS OF '2026-11-01 00:00:00';,,-- Instant zero-copy rollback,RESTORE TABLE silver.orders TO VERSION AS OF 95;"
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          433,
+          380
+        ],
+        [
+          485,
+          380
+        ]
+      ],
+      "kind": "data",
+      "label": "putIfAbsent"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          906,
+          380
+        ],
+        [
+          958,
+          380
+        ]
+      ],
+      "kind": "control",
+      "label": "Replay to vN"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 667,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Atomic Write, State Reconstruction & Query Flow"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "Checkpoint Pointer & Time Travel Snapshot Lookup"
+      }
+    ]
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "data_vault_enterprise_architecture",
+  "version": "1.0.0",
+  "seed": 67806,
+  "title": "Data Vault 2.0 Architecture & Parallel Lakehouse Modeling",
+  "subtitle": "Hash-Key Parallel Loading of Raw Vault (Hubs, Links, Insert-Only Satellites) -> Business Vault -> Marts",
+  "altText": "Data Vault 2.0 Architecture & Parallel Lakehouse Modeling: Hash-Key Parallel Loading of Raw Vault (Hubs, Links, Insert-Only Satellites) -> Business Vault -> Marts",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 795
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "1. Raw Staging (PSA)",
+      "subtitle": "Deterministic Hash Keys",
+      "role": "alternative",
+      "x": 29,
+      "y": 124,
+      "width": 249,
+      "height": 521,
+      "bullets": [
+        "Ingests raw source feeds as-is (Zero business logic)",
+        "Computes SHA-256 / MD5 Business Hash Keys (HK_Customer, HK_Order)",
+        "Computes HashDiff over tracked descriptive attributes",
+        "Stamps Load_DTS & Record_Source metadata",
+        "Enables 100% PARALLEL loading of Hubs, Links & Satellites!"
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "Hub_Customer (Business Key)",
+      "role": "metadata",
+      "x": 335,
+      "y": 124,
+      "width": 327,
+      "height": 158,
+      "bullets": [
+        "PK: HK_Customer (Hash of Customer_BK)",
+        "Customer_BK, Load_DTS, Record_Source",
+        "Insert-only unique business keys (zero attributes)"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "Sat_Customer_Details (Insert-Only)",
+      "role": "governance",
+      "x": 335,
+      "y": 305,
+      "width": 327,
+      "height": 158,
+      "bullets": [
+        "PK: (HK_Customer, Load_DTS) — Attached to Hub!",
+        "HashDiff, Name, Tier, Region, Record_Source",
+        "NO Load_End_DTS stored in Raw Vault (insert-only!)"
+      ]
+    },
+    {
+      "id": "box-4",
+      "title": "Link_Customer_Order (Many-to-Many)",
+      "role": "legacy",
+      "x": 335,
+      "y": 487,
+      "width": 327,
+      "height": 158,
+      "bullets": [
+        "PK: HK_Customer_Order (Hash of HK_Cust + HK_Ord)",
+        "FKs: HK_Customer, HK_Order, Load_DTS, Record_Source",
+        "Loaded in PARALLEL with Hubs (zero FK wait!)"
+      ]
+    },
+    {
+      "id": "box-5",
+      "title": "2. Business Vault",
+      "subtitle": "Query-Acceleration & Rules",
+      "role": "alternative",
+      "x": 727,
+      "y": 167,
+      "width": 292,
+      "height": 435,
+      "bullets": [
+        "Point-in-Time (PIT) Tables: Pre-joined snapshot keys across multiple Satellites for fast O(1) as-of queries",
+        "Bridge Tables: Flatten multi-hop Hub-Link-Hub traversals",
+        "Computed Business Satellites: Soft business rules, FX normalization, derived KPIs",
+        "End-dates derived dynamically via LEAD(Load_DTS) in views/PITs"
+      ]
+    },
+    {
+      "id": "box-6",
+      "title": "3. Information Marts",
+      "subtitle": "Kimball Star Schemas",
+      "role": "primary",
+      "x": 1079,
+      "y": 167,
+      "width": 267,
+      "height": 435,
+      "bullets": [
+        "Virtual or Materialized Gold Views on Delta / Iceberg",
+        "Dim_Customer (SCD Type 2 via PIT + Sat)",
+        "Fact_Orders (via Bridge + Link + Effectivity Sat)",
+        "Serves Power BI, DBSQL, and ML Feature Stores"
+      ]
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          279,
+          201
+        ],
+        [
+          335,
+          201
+        ]
+      ],
+      "kind": "data",
+      "label": "Parallel"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          279,
+          385
+        ],
+        [
+          335,
+          385
+        ]
+      ],
+      "kind": "data",
+      "label": "Parallel"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          279,
+          564
+        ],
+        [
+          335,
+          564
+        ]
+      ],
+      "kind": "data",
+      "label": "Parallel"
+    },
+    {
+      "id": "arrow-4",
+      "points": [
+        [
+          499,
+          305
+        ],
+        [
+          499,
+          282
+        ]
+      ],
+      "kind": "control",
+      "label": "Describes Hub"
+    },
+    {
+      "id": "arrow-5",
+      "points": [
+        [
+          662,
+          201
+        ],
+        [
+          727,
+          261
+        ]
+      ],
+      "kind": "data",
+      "label": "Hub Keys"
+    },
+    {
+      "id": "arrow-6",
+      "points": [
+        [
+          662,
+          385
+        ],
+        [
+          727,
+          385
+        ]
+      ],
+      "kind": "data",
+      "label": "Context History"
+    },
+    {
+      "id": "arrow-7",
+      "points": [
+        [
+          662,
+          564
+        ],
+        [
+          727,
+          500
+        ]
+      ],
+      "kind": "data",
+      "label": "Relationships"
+    },
+    {
+      "id": "arrow-8",
+      "points": [
+        [
+          1019,
+          385
+        ],
+        [
+          1079,
+          385
+        ]
+      ],
+      "kind": "data",
+      "label": "Star Views"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 663,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Parallel Hash-Key Data Flow"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "Foreign-Key Structural Association (No Load Dependency)"
+      }
+    ]
+  }
+}

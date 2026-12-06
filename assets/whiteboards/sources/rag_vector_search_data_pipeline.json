@@ -1,0 +1,222 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "rag_vector_search_data_pipeline",
+  "version": "1.0.0",
+  "seed": 17966,
+  "title": "Enterprise RAG & Hybrid Vector Search Data Pipeline",
+  "subtitle": "Offline Delta-to-Vector Streaming Sync + Online Hybrid Retrieval (BM25 + Dense RRF) -> Reranker -> LLM",
+  "altText": "Enterprise RAG & Hybrid Vector Search Data Pipeline: Offline Delta-to-Vector Streaming Sync + Online Hybrid Retrieval (BM25 + Dense RRF) -> Reranker -> LLM",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 799
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "1. Offline: Document Ingestion",
+      "role": "alternative",
+      "x": 29,
+      "y": 112,
+      "width": 301,
+      "height": 218,
+      "bullets": [
+        "PDFs, Docs, Code & Delta Lake tables",
+        "Semantic chunking (512 tokens, 10% overlap)",
+        "Delta Change Data Feed (CDF) tracks modified docs"
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "2. Offline: Embedding & Delta Sync",
+      "role": "metadata",
+      "x": 390,
+      "y": 112,
+      "width": 353,
+      "height": 218,
+      "bullets": [
+        "Embedding model encodes chunks into dense vectors",
+        "Delta-to-Vector Streaming Sync upserts ONLY changed chunks",
+        "Maintains metadata filters (doc_id, date, acl_groups)"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "3. Hybrid Vector & Lexical Index (HNSW + BM25)",
+      "role": "governance",
+      "x": 803,
+      "y": 112,
+      "width": 544,
+      "height": 218,
+      "bullets": [
+        "Stores dense semantic embeddings (ANN / HNSW graph) + sparse BM25 inverted keyword index",
+        "Directly serves the Online Retrieval Engine with <20ms p99 latency!"
+      ]
+    },
+    {
+      "id": "box-4",
+      "title": "4. Online: User Query",
+      "role": "alternative",
+      "x": 29,
+      "y": 397,
+      "width": 275,
+      "height": 252,
+      "bullets": [
+        "User submits natural language question",
+        "Embedded at runtime + tokenized for BM25 keyword match"
+      ]
+    },
+    {
+      "id": "box-5",
+      "title": "5. Hybrid Search + RRF",
+      "role": "metadata",
+      "x": 356,
+      "y": 397,
+      "width": 318,
+      "height": 252,
+      "bullets": [
+        "Queries Vector & BM25 Index in parallel",
+        "Reciprocal Rank Fusion (RRF) merges dense semantic + exact keyword hits",
+        "Returns Top-50 candidate passages"
+      ]
+    },
+    {
+      "id": "box-6",
+      "title": "6. Cross-Encoder Reranker",
+      "role": "legacy",
+      "x": 726,
+      "y": 397,
+      "width": 284,
+      "height": 252,
+      "bullets": [
+        "Deeply scores (query, passage) pairs",
+        "Prunes noise -> passes Top-5 highest-precision chunks to LLM"
+      ]
+    },
+    {
+      "id": "box-7",
+      "title": "7. Grounded LLM & Eval",
+      "role": "primary",
+      "x": 1061,
+      "y": 397,
+      "width": 286,
+      "height": 252,
+      "bullets": [
+        "Generates cited answer grounded in Top-5 chunks",
+        "MLflow evaluates Faithfulness, Context Recall & Answer Relevance"
+      ]
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          330,
+          218
+        ],
+        [
+          390,
+          218
+        ]
+      ],
+      "kind": "data",
+      "label": "CDF Chunks"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          743,
+          218
+        ],
+        [
+          803,
+          218
+        ]
+      ],
+      "kind": "data",
+      "label": "Delta Sync"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          963,
+          329
+        ],
+        [
+          550,
+          397
+        ]
+      ],
+      "kind": "data",
+      "label": "Query Index (HNSW + BM25)"
+    },
+    {
+      "id": "arrow-4",
+      "points": [
+        [
+          304,
+          521
+        ],
+        [
+          356,
+          521
+        ]
+      ],
+      "kind": "data",
+      "label": "Embed"
+    },
+    {
+      "id": "arrow-5",
+      "points": [
+        [
+          674,
+          521
+        ],
+        [
+          726,
+          521
+        ]
+      ],
+      "kind": "data",
+      "label": "Top-50"
+    },
+    {
+      "id": "arrow-6",
+      "points": [
+        [
+          1010,
+          521
+        ],
+        [
+          1061,
+          521
+        ]
+      ],
+      "kind": "data",
+      "label": "Top-5"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 667,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Document Sync, Hybrid Retrieval & LLM Grounding Flow"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "RAG Evaluation Telemetry (Faithfulness & Context Recall)"
+      }
+    ]
+  }
+}

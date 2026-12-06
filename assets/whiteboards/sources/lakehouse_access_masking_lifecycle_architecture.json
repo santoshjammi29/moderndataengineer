@@ -1,0 +1,256 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "lakehouse_access_masking_lifecycle_architecture",
+  "version": "1.0.0",
+  "seed": 48857,
+  "title": "Unity Catalog Fine-Grained Governance: Row Filters & Dynamic Column Masking",
+  "subtitle": "Zero-Copy SQL Policy Evaluation by Identity Group (Entra ID / Okta) + Immutable system.access.audit",
+  "altText": "Unity Catalog Fine-Grained Governance: Row Filters & Dynamic Column Masking: Zero-Copy SQL Policy Evaluation by Identity Group (Entra ID / Okta) + Immutable system.access.audit",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 808
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "1. Authenticated Identities",
+      "subtitle": "Entra ID / Okta / SCIM Groups",
+      "role": "metadata",
+      "x": 29,
+      "y": 112,
+      "width": 310,
+      "height": 213,
+      "bullets": [
+        "finance_admin: Full global access + unmasked PII",
+        "eu_sales_analyst: Filtered to region='EU', SSN masked",
+        "external_partner: Restricted to anonymized aggregates only"
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "2. Unity Catalog Policy Engine (Evaluated at Query Plan Time)",
+      "subtitle": "Single Source Table — Zero Duplicate Views or Data Copies",
+      "role": "governance",
+      "x": 390,
+      "y": 112,
+      "width": 593,
+      "height": 213,
+      "code": "-- Column Mask UDF (applied transparently to ssn column),CREATE FUNCTION mask_ssn(ssn STRING) RETURN,  CASE WHEN is_account_group_member('finance_admin') THEN ssn,       ELSE CONCAT('XXX-XX-', RIGHT(ssn, 4)) END;,-- Row Filter UDF (injected as WHERE predicate by Catalyst),CREATE FUNCTION eu_filter(region STRING) RETURN,  is_account_group_member('finance_admin') OR region = 'EU';"
+    },
+    {
+      "id": "box-3",
+      "title": "3. Immutable Audit Log",
+      "subtitle": "system.access.audit",
+      "role": "neutral",
+      "x": 1035,
+      "y": 112,
+      "width": 311,
+      "height": 213,
+      "bullets": [
+        "Records user identity, query SQL, table accessed & policy applied",
+        "All 3 personas (including External Partner) pass through Policy Engine",
+        "Tamper-evident Delta logs for GDPR / SOC 2 audits"
+      ]
+    },
+    {
+      "id": "box-4",
+      "title": "Result A: finance_admin (Full Unmasked)",
+      "role": "primary",
+      "x": 29,
+      "y": 385,
+      "width": 413,
+      "height": 273,
+      "table": {
+        "headers": [
+          "CustID",
+          "Name",
+          "Region",
+          "SSN"
+        ],
+        "rows": [
+          [
+            "101",
+            "Alice Smith",
+            "EU",
+            "123-45-6789"
+          ],
+          [
+            "102",
+            "Bob Jones",
+            "US",
+            "987-65-4321"
+          ],
+          [
+            "103",
+            "Clara Weber",
+            "EU",
+            "555-12-3456"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "box-5",
+      "title": "Result B: eu_sales_analyst (RLS + Masked)",
+      "role": "alternative",
+      "x": 478,
+      "y": 385,
+      "width": 421,
+      "height": 273,
+      "bullets": [
+        "US row (102) hidden by Row Filter; ALL SSN rows consistently masked."
+      ],
+      "table": {
+        "headers": [
+          "CustID",
+          "Name",
+          "Region",
+          "SSN (Masked)"
+        ],
+        "rows": [
+          [
+            "101",
+            "Alice Smith",
+            "EU",
+            "XXX-XX-6789"
+          ],
+          [
+            "103",
+            "Clara Weber",
+            "EU",
+            "XXX-XX-3456"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "box-6",
+      "title": "Result C: external_partner (Aggregated Only)",
+      "role": "alternative",
+      "x": 936,
+      "y": 385,
+      "width": 411,
+      "height": 273,
+      "bullets": [
+        "Direct table SELECT denied; granted SELECT only on anonymized Gold view."
+      ],
+      "table": {
+        "headers": [
+          "Region",
+          "Active Customers",
+          "Avg Order Value"
+        ],
+        "rows": [
+          [
+            "EU",
+            "14,280",
+            "EUR 245.50"
+          ],
+          [
+            "US",
+            "22,910",
+            "USD 289.00"
+          ]
+        ]
+      }
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          339,
+          218
+        ],
+        [
+          390,
+          218
+        ]
+      ],
+      "kind": "data",
+      "label": "Query + JWT"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          984,
+          218
+        ],
+        [
+          1035,
+          218
+        ]
+      ],
+      "kind": "control",
+      "label": "Audit Event"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          516,
+          325
+        ],
+        [
+          236,
+          385
+        ]
+      ],
+      "kind": "data",
+      "label": "Admin View"
+    },
+    {
+      "id": "arrow-4",
+      "points": [
+        [
+          688,
+          325
+        ],
+        [
+          688,
+          385
+        ]
+      ],
+      "kind": "data",
+      "label": "RLS + Mask"
+    },
+    {
+      "id": "arrow-5",
+      "points": [
+        [
+          860,
+          325
+        ],
+        [
+          1141,
+          385
+        ]
+      ],
+      "kind": "data",
+      "label": "Safe View"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 676,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Governed Query & Filtered Result Flow"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "Policy Enforcement & Audit Log Telemetry"
+      }
+    ]
+  }
+}

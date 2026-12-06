@@ -1,0 +1,198 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "lakehouse_cicd_promotion_lifecycle_architecture",
+  "version": "1.0.0",
+  "seed": 65585,
+  "title": "Enterprise Lakehouse CI/CD Multi-Environment Promotion & Rollback Flow",
+  "subtitle": "Git Feature Branch -> PR Validation & Secret Scan -> Staging Integration -> Prod Deploy & Dual Rollback",
+  "altText": "Enterprise Lakehouse CI/CD Multi-Environment Promotion & Rollback Flow: Git Feature Branch -> PR Validation & Secret Scan -> Staging Integration -> Prod Deploy & Dual Rollback",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 807
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "1. Local Dev & PR",
+      "subtitle": "Single Branch: feat/new-logic",
+      "role": "alternative",
+      "x": 29,
+      "y": 116,
+      "width": 292,
+      "height": 367,
+      "bullets": [
+        "1. Edit notebooks, dbt models & databricks.yml",
+        "2. Run local check: databricks bundle validate -t dev",
+        "3. Open Pull Request -> triggers GitHub Actions CI"
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "2. Automated CI Gate",
+      "subtitle": "Gitleaks + Pytest + dbt Slim CI",
+      "role": "metadata",
+      "x": 373,
+      "y": 116,
+      "width": 301,
+      "height": 367,
+      "bullets": [
+        "Secret scan (Gitleaks) + Ruff lint + SQLFluff",
+        "Unit tests & ODCS schema contract checks",
+        "dbt build --select state:modified+ --defer",
+        "Blocks merge on any test or contract failure"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "3. Staging Deployment",
+      "subtitle": "sp-staging Service Principal",
+      "role": "governance",
+      "x": 726,
+      "y": 116,
+      "width": 292,
+      "height": 367,
+      "bullets": [
+        "databricks bundle deploy -t staging",
+        "Runs end-to-end integration tests on staging_catalog",
+        "Verifies data quality assertions & row-count bounds"
+      ]
+    },
+    {
+      "id": "box-4",
+      "title": "4. Production Release",
+      "subtitle": "Approval Gate + sp-prod",
+      "role": "primary",
+      "x": 1070,
+      "y": 116,
+      "width": 277,
+      "height": 367,
+      "bullets": [
+        "Manual release approval + OIDC short-lived token",
+        "databricks bundle deploy -t prod (valid CLI flag!)",
+        "Deploys to prod_catalog with automated smoke tests"
+      ]
+    },
+    {
+      "id": "box-5",
+      "title": "Code Rollback: Instant Git Revert + Bundle Redeploy",
+      "role": "legacy",
+      "x": 29,
+      "y": 525,
+      "width": 645,
+      "height": 132,
+      "bullets": [
+        "Revert commit on main -> CI redeploys prior immutable artifact via databricks bundle deploy -t prod."
+      ]
+    },
+    {
+      "id": "box-6",
+      "title": "Data Rollback (Distinct!): Delta RESTORE vs Blue/Green Alias Swap",
+      "role": "alternative",
+      "x": 702,
+      "y": 525,
+      "width": 645,
+      "height": 132,
+      "bullets": [
+        "In-place rollback: RESTORE TABLE prod.orders TO VERSION AS OF <good_ver> • Zero-downtime swap: Blue/Green table alias pointer switch."
+      ]
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          322,
+          299
+        ],
+        [
+          373,
+          299
+        ]
+      ],
+      "kind": "data",
+      "label": "PR Trigger"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          674,
+          299
+        ],
+        [
+          726,
+          299
+        ]
+      ],
+      "kind": "data",
+      "label": "Merge"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          1018,
+          299
+        ],
+        [
+          1070,
+          299
+        ]
+      ],
+      "kind": "data",
+      "label": "Promote"
+    },
+    {
+      "id": "arrow-4",
+      "points": [
+        [
+          1208,
+          483
+        ],
+        [
+          1024,
+          525
+        ]
+      ],
+      "kind": "control",
+      "label": "Data Incident"
+    },
+    {
+      "id": "arrow-5",
+      "points": [
+        [
+          1135,
+          483
+        ],
+        [
+          352,
+          525
+        ]
+      ],
+      "kind": "control",
+      "label": "Code Bug"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 675,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Code & Bundle Promotion Flow"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "Validation Gates, Service Principal Auth & Rollback"
+      }
+    ]
+  }
+}

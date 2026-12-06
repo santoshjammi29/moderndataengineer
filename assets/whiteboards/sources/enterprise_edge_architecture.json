@@ -1,0 +1,191 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "enterprise_edge_architecture",
+  "version": "1.0.0",
+  "seed": 49948,
+  "title": "Enterprise Edge-to-Lakehouse & Bidirectional Client Architecture",
+  "subtitle": "IoT Edge Gateways, Store-and-Forward Buffer, Cloud Ingestion, Delta Lakehouse & WebSocket / PWA Sync",
+  "altText": "Enterprise Edge-to-Lakehouse & Bidirectional Client Architecture: IoT Edge Gateways, Store-and-Forward Buffer, Cloud Ingestion, Delta Lakehouse & WebSocket / PWA Sync",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 784
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "1. Edge Field & Gateways",
+      "subtitle": "Azure IoT Edge / AWS Greengrass",
+      "role": "alternative",
+      "x": 29,
+      "y": 116,
+      "width": 280,
+      "height": 508,
+      "bullets": [
+        "Industrial protocols: MQTT, OPC-UA, Modbus",
+        "Local Store-and-Forward buffer (SQLite / RocksDB) survives WAN outages",
+        "Edge ML inference & pre-aggregation filters noise before uplink",
+        "X.509 mTLS device identity & certificate rotation"
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "2. Cloud Ingestion Gateway",
+      "subtitle": "Azure IoT Hub / Event Hubs / Kafka",
+      "role": "metadata",
+      "x": 365,
+      "y": 116,
+      "width": 288,
+      "height": 239,
+      "bullets": [
+        "Bidirectional D2C telemetry & C2D command routing",
+        "Partitioned ingestion handles millions of concurrent sockets",
+        "Dead-letter routing for malformed device payloads"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "Device Twin & C2D Control",
+      "subtitle": "Fleet State & OTA Updates",
+      "role": "governance",
+      "x": 365,
+      "y": 385,
+      "width": 288,
+      "height": 239,
+      "bullets": [
+        "Desired vs Reported state synchronization",
+        "Signed container & ML model OTA rollouts",
+        "Remote kill-switch & threshold tuning"
+      ]
+    },
+    {
+      "id": "box-4",
+      "title": "3. Streaming & Lakehouse",
+      "subtitle": "Spark / Flink + Medallion Delta Lake",
+      "role": "legacy",
+      "x": 709,
+      "y": 116,
+      "width": 301,
+      "height": 508,
+      "bullets": [
+        "Hot Path (<1s): Real-time anomaly detection & alerting",
+        "Warm Path: Silver deduplicated device telemetry in Delta / Iceberg",
+        "Cold Path: Gold fleet reliability marts & ML retraining datasets",
+        "Unity Catalog governance & immutable audit logs"
+      ]
+    },
+    {
+      "id": "box-5",
+      "title": "4. Real-Time Clients & PWA",
+      "subtitle": "WebSockets, SSE & Offline Sync",
+      "role": "primary",
+      "x": 1065,
+      "y": 116,
+      "width": 282,
+      "height": 508,
+      "bullets": [
+        "Edge CDN + API Gateway serves low-latency Gold views",
+        "WebSockets / Server-Sent Events push live alerts to operator consoles",
+        "PWA IndexedDB local cache + optimistic sync for field technicians",
+        "Zero-trust OIDC auth on every client session"
+      ]
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          309,
+          227
+        ],
+        [
+          365,
+          227
+        ]
+      ],
+      "kind": "data",
+      "label": "MQTT / TLS"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          365,
+          500
+        ],
+        [
+          309,
+          500
+        ]
+      ],
+      "kind": "control",
+      "label": "C2D / OTA"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          653,
+          227
+        ],
+        [
+          709,
+          227
+        ]
+      ],
+      "kind": "data",
+      "label": "Stream"
+    },
+    {
+      "id": "arrow-4",
+      "points": [
+        [
+          709,
+          500
+        ],
+        [
+          653,
+          500
+        ]
+      ],
+      "kind": "control",
+      "label": "Alert Action"
+    },
+    {
+      "id": "arrow-5",
+      "points": [
+        [
+          1010,
+          363
+        ],
+        [
+          1065,
+          363
+        ]
+      ],
+      "kind": "data",
+      "label": "Push / API"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 652,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Telemetry, Store-and-Forward & Analytics Data Flow"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "Cloud-to-Device (C2D) Commands, Config & Auth"
+      }
+    ]
+  }
+}

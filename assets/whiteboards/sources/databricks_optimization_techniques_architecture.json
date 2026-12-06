@@ -1,0 +1,110 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "databricks_optimization_techniques_architecture",
+  "version": "1.0.0",
+  "seed": 14201,
+  "title": "6 Delta Lake 3.2+ Optimization Techniques: Performance & Storage Hygiene",
+  "subtitle": "Liquid Clustering, Deletion Vectors, OPTIMIZE Compaction, VACUUM, Data Skipping & Predictive Optimization",
+  "altText": "6 Delta Lake 3.2+ Optimization Techniques: Performance & Storage Hygiene: Liquid Clustering, Deletion Vectors, OPTIMIZE Compaction, VACUUM, Data Skipping & Predictive Optimization",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 847
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "1. Liquid Clustering (CLUSTER BY)",
+      "role": "metadata",
+      "x": 29,
+      "y": 107,
+      "width": 423,
+      "height": 299,
+      "bullets": [
+        "Replaces legacy Hive Partitioning + Z-ORDER BY",
+        "Hilbert space-filling curves cluster data incrementally",
+        "Metadata-only key evolution (ALTER TABLE ... CLUSTER BY) with zero full-table rewrite"
+      ],
+      "code": "CREATE TABLE silver.orders (...),CLUSTER BY (customer_id, order_date);"
+    },
+    {
+      "id": "box-2",
+      "title": "2. Deletion Vectors (Roaring Bitmaps)",
+      "role": "governance",
+      "x": 476,
+      "y": 107,
+      "width": 423,
+      "height": 299,
+      "bullets": [
+        "Marks deleted/updated rows in tiny .bin files instead of rewriting 128MB Parquet files",
+        "5x-10x faster MERGE, UPDATE & DELETE (Merge-on-Read)",
+        "Enables Row-Level Concurrency; materialized during OPTIMIZE"
+      ],
+      "code": "ALTER TABLE silver.orders SET TBLPROPERTIES,  ('delta.enableDeletionVectors' = 'true');"
+    },
+    {
+      "id": "box-3",
+      "title": "3. OPTIMIZE Bin-Packing Compaction",
+      "role": "primary",
+      "x": 924,
+      "y": 107,
+      "width": 423,
+      "height": 299,
+      "bullets": [
+        "Merges thousands of small 1MB-10MB streaming files into optimal 128MB-1GB Parquet files",
+        "Eliminates cloud object storage LIST/GET API overhead",
+        "Physically purges soft-deleted Deletion Vector rows"
+      ],
+      "code": "OPTIMIZE silver.orders,WHERE order_date >= current_date() - 7;"
+    },
+    {
+      "id": "box-4",
+      "title": "4. VACUUM Storage Hygiene",
+      "role": "alternative",
+      "x": 29,
+      "y": 432,
+      "width": 423,
+      "height": 299,
+      "bullets": [
+        "Deletes unreferenced stale Parquet files older than retention threshold (default 168 hours / 7 days)",
+        "Never run RETAIN 0 HOURS on active tables (corrupts concurrent readers & breaks Time Travel)",
+        "Always preview first with VACUUM ... DRY RUN"
+      ],
+      "code": "VACUUM silver.orders RETAIN 168 HOURS DRY RUN;,VACUUM silver.orders RETAIN 168 HOURS;"
+    },
+    {
+      "id": "box-5",
+      "title": "5. Data Skipping & Column Statistics",
+      "role": "alternative",
+      "x": 476,
+      "y": 432,
+      "width": 423,
+      "height": 299,
+      "bullets": [
+        "Delta automatically records min/max/null counts for first 32 columns per Parquet file in _delta_log",
+        "Put high-selectivity filter keys in first 32 columns; avoid stats on wide JSON/TEXT blobs",
+        "ANALYZE TABLE computes CBO table stats for Catalyst joins"
+      ],
+      "code": "ANALYZE TABLE silver.orders,COMPUTE STATISTICS FOR ALL COLUMNS;"
+    },
+    {
+      "id": "box-6",
+      "title": "6. Predictive Optimization (Unity Catalog)",
+      "role": "legacy",
+      "x": 924,
+      "y": 432,
+      "width": 423,
+      "height": 299,
+      "bullets": [
+        "Autonomous serverless maintenance for UC Managed Tables",
+        "Automatically schedules OPTIMIZE, Liquid Clustering, VACUUM & ANALYZE based on query workload",
+        "Zero manual cron tuning; billed transparently in system.billing.usage"
+      ],
+      "code": "ALTER CATALOG prod_lakehouse,ENABLE PREDICTIVE OPTIMIZATION;"
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": []
+}

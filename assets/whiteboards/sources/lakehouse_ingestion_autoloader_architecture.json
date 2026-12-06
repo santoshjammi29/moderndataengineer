@@ -1,0 +1,172 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "lakehouse_ingestion_autoloader_architecture",
+  "version": "1.0.0",
+  "seed": 51802,
+  "title": "Enterprise Incremental Ingestion: Databricks Auto Loader (cloudFiles)",
+  "subtitle": "Two Independent Discovery Modes (Directory Listing vs File Notification), RocksDB State & Schema Evolution",
+  "altText": "Enterprise Incremental Ingestion: Databricks Auto Loader (cloudFiles): Two Independent Discovery Modes (Directory Listing vs File Notification), RocksDB State & Schema Evolution",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 784
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "Mode A: Directory Listing",
+      "subtitle": "Default (Zero Cloud Infra Setup)",
+      "role": "alternative",
+      "x": 29,
+      "y": 116,
+      "width": 292,
+      "height": 213,
+      "bullets": [
+        "Incrementally lists cloud storage prefixes",
+        "Lexical file ordering avoids full bucket scans",
+        "Best for < 1M files/day & rapid onboarding"
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "Mode B: File Notification Queue",
+      "subtitle": "Event-Driven (SQS / Azure Queue)",
+      "role": "alternative",
+      "x": 29,
+      "y": 372,
+      "width": 292,
+      "height": 239,
+      "bullets": [
+        "Mutually exclusive with Directory Listing!",
+        "Storage events (Event Grid / SNS) push new file paths to Queue",
+        "Scales to billions of files with zero LIST API cost"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "Databricks Auto Loader (cloudFiles)",
+      "subtitle": "Exactly-Once Stateful Micro-Batch Engine",
+      "role": "metadata",
+      "x": 382,
+      "y": 154,
+      "width": 413,
+      "height": 418,
+      "bullets": [
+        "Deduplicates already-ingested file paths via scalable RocksDB state store in checkpointLocation",
+        "Schema Inference + Evolution: addNewColumns, rescue, failOnNewColumns",
+        "Captures unexpected/malformed columns into _rescued_data JSON column (zero data loss!)",
+        "Supports Trigger.AvailableNow() for cost-effective scheduled batch runs"
+      ],
+      "code": "spark.readStream.format('cloudFiles'),  .option('cloudFiles.format', 'json'),  .option('cloudFiles.schemaLocation', chk),  .option('cloudFiles.schemaEvolutionMode',,          'addNewColumns'),  .load('/Volumes/prod/raw/events')"
+    },
+    {
+      "id": "box-4",
+      "title": "Checkpoint & Schema Location (ADLS / S3)",
+      "role": "governance",
+      "x": 855,
+      "y": 154,
+      "width": 492,
+      "height": 183,
+      "bullets": [
+        "Persists RocksDB ingested-file state & inferred schema versions",
+        "Guarantees exactly-once file ingestion across cluster restarts"
+      ]
+    },
+    {
+      "id": "box-5",
+      "title": "Bronze Delta Table (Unity Catalog)",
+      "role": "primary",
+      "x": 855,
+      "y": 385,
+      "width": 492,
+      "height": 188,
+      "bullets": [
+        "Appends clean typed rows + _rescued_data + _metadata.file_path",
+        "Atomic Delta commits with optional mergeSchema=true",
+        "Feeds Silver Lakeflow DLT / dbt transformations cleanly"
+      ]
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          322,
+          223
+        ],
+        [
+          382,
+          269
+        ]
+      ],
+      "kind": "data",
+      "label": "LIST Paths"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          322,
+          491
+        ],
+        [
+          382,
+          444
+        ]
+      ],
+      "kind": "data",
+      "label": "Queue Events"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          795,
+          244
+        ],
+        [
+          855,
+          244
+        ]
+      ],
+      "kind": "control",
+      "label": "RocksDB State"
+    },
+    {
+      "id": "arrow-4",
+      "points": [
+        [
+          795,
+          479
+        ],
+        [
+          855,
+          479
+        ]
+      ],
+      "kind": "data",
+      "label": "Write Bronze"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 652,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Incremental File Discovery & Bronze Delta Write Flow"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "RocksDB Checkpoint & Schema Tracking Metadata"
+      }
+    ]
+  }
+}

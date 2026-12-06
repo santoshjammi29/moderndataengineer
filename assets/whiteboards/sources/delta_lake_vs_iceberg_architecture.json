@@ -1,0 +1,95 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "delta_lake_vs_iceberg_architecture",
+  "version": "1.0.0",
+  "seed": 59871,
+  "title": "Delta Lake 3.2+ vs Apache Iceberg 1.5+ — Metadata & Storage Architecture",
+  "subtitle": "Linear Transaction Log + Liquid Clustering + UniForm vs 3-Tier Snapshot Tree + Hidden Partitioning",
+  "altText": "Delta Lake 3.2+ vs Apache Iceberg 1.5+ — Metadata & Storage Architecture: Linear Transaction Log + Liquid Clustering + UniForm vs 3-Tier Snapshot Tree + Hidden Partitioning",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 859
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "Delta Lake 3.2+ Architecture",
+      "subtitle": "Linear _delta_log + Liquid Clustering + Deletion Vectors",
+      "role": "metadata",
+      "x": 29,
+      "y": 107,
+      "width": 645,
+      "height": 444,
+      "bullets": [
+        "Pointer: _last_checkpoint points to latest checkpoint.parquet (every 100 commits in Delta 3.x)",
+        "Commits: 20-digit JSON files (00000000000000000000.json) listing AddFile / RemoveFile actions",
+        "Deletes: Deletion Vectors (compact .bin Roaring Bitmaps) for fast Merge-on-Read",
+        "Layout Evolution: Liquid Clustering (CLUSTER BY) evolves keys in-place without full rewrite",
+        "Interoperability: Delta UniForm auto-generates Iceberg metadata for Snowflake / Trino / BigQuery"
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "Apache Iceberg 1.5+ Architecture",
+      "subtitle": "3-Tier Snapshot Tree + Hidden Partitioning + REST Catalog",
+      "role": "governance",
+      "x": 702,
+      "y": 107,
+      "width": 645,
+      "height": 444,
+      "bullets": [
+        "Pointer: Catalog (REST / Glue / Unity Catalog) atomically swaps pointer to current metadata.json",
+        "Metadata Tree: metadata.json -> Manifest List (Avro) -> Manifest Files (Avro) -> *.parquet data files",
+        "Deletes: Positional & Equality Delete Files (Parquet/ORC/Avro, defaulting to Parquet)",
+        "Schema & Partition Evolution: Field-ID based, 100% metadata-only (zero rewrite)",
+        "Interoperability: Native multi-engine ecosystem (Spark, Trino, Flink, Snowflake, BigQuery, DuckDB)"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "Convergence: Delta UniForm & Apache XTable — One Parquet Copy, Multiple Table Format Views",
+      "role": "primary",
+      "x": 29,
+      "y": 577,
+      "width": 1318,
+      "height": 166,
+      "bullets": [
+        "Both formats store open *.parquet files on ADLS Gen2 / S3 / GCS. Choose Delta Lake when Databricks/Photon/Fabric is primary (enable UniForm for Iceberg readers); choose Iceberg for heterogeneous Trino/Flink/Snowflake/BigQuery estates."
+      ]
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          352,
+          551
+        ],
+        [
+          352,
+          577
+        ]
+      ],
+      "kind": "data"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          1024,
+          551
+        ],
+        [
+          1024,
+          577
+        ]
+      ],
+      "kind": "data"
+    }
+  ]
+}

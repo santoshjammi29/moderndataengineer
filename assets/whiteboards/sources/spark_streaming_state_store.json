@@ -1,0 +1,169 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "spark_streaming_state_store",
+  "version": "1.0.0",
+  "seed": 59945,
+  "title": "Spark Structured Streaming Stateful Processing, Watermarks & RocksDB",
+  "subtitle": "Event-Time Watermark Formula, Exact Late-Data Boundary, RocksDB State Store & Output Modes",
+  "altText": "Spark Structured Streaming Stateful Processing, Watermarks & RocksDB: Event-Time Watermark Formula, Exact Late-Data Boundary, RocksDB State Store & Output Modes",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 803
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "1. Event-Time Watermark Engine",
+      "subtitle": "Bounds Stateful Memory Growth",
+      "role": "alternative",
+      "x": 29,
+      "y": 112,
+      "width": 421,
+      "height": 277,
+      "bullets": [
+        "Formula: Watermark = max(event_time) - delay_threshold (e.g., 10 mins)",
+        "Exact Boundary Rule (Spark Semantics):",
+        "  • Accepted: event_time > Watermark (updates state)",
+        "  • Dropped: event_time <= Watermark (late event discarded, expired state evicted!)"
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "2. RocksDB State Store Provider",
+      "subtitle": "Millions of Keys Without JVM Heap OOM",
+      "role": "governance",
+      "x": 502,
+      "y": 112,
+      "width": 430,
+      "height": 277,
+      "bullets": [
+        "Moves stateful operator state (window aggs, stream-stream joins, dropDuplicates) off JVM heap into native C++ RocksDB on local NVMe SSD.",
+        "Asynchronously uploads incremental SST changelog deltas to checkpointLocation/state/ on ADLS/S3."
+      ],
+      "code": "spark.conf.set(,  'spark.sql.streaming.stateStore.providerClass',,  'com.databricks.sql.streaming.state.RocksDBStateStoreProvider')"
+    },
+    {
+      "id": "box-3",
+      "title": "3. Durable Checkpoint Store",
+      "subtitle": "checkpointLocation/ (ADLS / S3)",
+      "role": "metadata",
+      "x": 984,
+      "y": 112,
+      "width": 363,
+      "height": 277,
+      "bullets": [
+        "offsets/ : Kafka/Auto Loader batch offsets",
+        "commits/ : Exactly-once committed batch IDs",
+        "state/ : RocksDB incremental SST snapshots",
+        "Enables zero-data-loss failover recovery"
+      ]
+    },
+    {
+      "id": "box-4",
+      "title": "Output Mode: Append",
+      "role": "primary",
+      "x": 29,
+      "y": 440,
+      "width": 423,
+      "height": 213,
+      "bullets": [
+        "Emits each finalized window row ONCE after Watermark passes window end.",
+        "Requires Watermark for stateful aggregations; ideal for Delta Lake Silver/Gold."
+      ]
+    },
+    {
+      "id": "box-5",
+      "title": "Output Mode: Update",
+      "role": "alternative",
+      "x": 476,
+      "y": 440,
+      "width": 423,
+      "height": 213,
+      "bullets": [
+        "Emits ONLY rows modified in the current micro-batch.",
+        "Ideal for low-latency upsert sinks (foreachBatch + Delta MERGE)."
+      ]
+    },
+    {
+      "id": "box-6",
+      "title": "Output Mode: Complete",
+      "role": "legacy",
+      "x": 924,
+      "y": 440,
+      "width": 423,
+      "height": 213,
+      "bullets": [
+        "Re-emits the ENTIRE result table every micro-batch.",
+        "Only safe for small bounded aggregations (no watermark state eviction!)."
+      ]
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          451,
+          248
+        ],
+        [
+          502,
+          248
+        ]
+      ],
+      "kind": "data",
+      "label": "State Update"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          932,
+          248
+        ],
+        [
+          984,
+          248
+        ]
+      ],
+      "kind": "control",
+      "label": "Async SST"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          717,
+          389
+        ],
+        [
+          688,
+          440
+        ]
+      ],
+      "kind": "data",
+      "label": "Emit Micro-Batch"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 671,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Streaming Micro-Batch, Watermark & Output Flow"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "RocksDB Incremental State Snapshot to Checkpoint Store"
+      }
+    ]
+  }
+}

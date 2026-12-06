@@ -1,0 +1,173 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "lakehouse_acid_concurrency",
+  "version": "1.0.0",
+  "seed": 16422,
+  "title": "Delta Lake ACID Concurrency & Optimistic Conflict Resolution Matrix",
+  "subtitle": "WriteSerializable vs Serializable Isolation, Deletion Vectors, Row-Level Concurrency & Complete 4x4 Matrix",
+  "altText": "Delta Lake ACID Concurrency & Optimistic Conflict Resolution Matrix: WriteSerializable vs Serializable Isolation, Deletion Vectors, Row-Level Concurrency & Complete 4x4 Matrix",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 800
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "Optimistic Concurrency Control (OCC) 4-Step Commit Protocol",
+      "role": "metadata",
+      "x": 29,
+      "y": 107,
+      "width": 1318,
+      "height": 149,
+      "bullets": [
+        "1. Read Snapshot (v10) from _delta_log  ->  2. Write new Parquet / Deletion Vector (.bin) files to Cloud Object Storage (ADLS / S3)  ->  3. Check concurrent commits (v11+) for overlapping file/row conflicts  ->  4. Atomic Commit (000...0012.json) via putIfAbsent / conditional write.",
+        "Isolation Levels: WriteSerializable (default — allows blind appends concurrently with updates) vs Serializable (strictest — checks read predicates against all concurrent appends)."
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "Complete 4x4 Concurrent Operation Compatibility Matrix (All 16 Cells)",
+      "role": "neutral",
+      "x": 29,
+      "y": 287,
+      "width": 826,
+      "height": 363,
+      "table": {
+        "headers": [
+          "Tx 1 \\ Tx 2",
+          "APPEND (Insert)",
+          "UPDATE / DELETE / MERGE",
+          "OPTIMIZE (Compaction)",
+          "VACUUM (Cleanup)"
+        ],
+        "rows": [
+          [
+            {
+              "text": "APPEND",
+              "color": "green"
+            },
+            {
+              "text": "PASS (No Conflict)",
+              "color": "green"
+            },
+            {
+              "text": "PASS (WriteSerializable)",
+              "color": "green"
+            },
+            {
+              "text": "PASS (No Conflict)",
+              "color": "green"
+            },
+            {
+              "text": "PASS (If >= 7d Retention)",
+              "color": "green"
+            }
+          ],
+          [
+            {
+              "text": "UPDATE / MERGE",
+              "color": "yellow"
+            },
+            {
+              "text": "PASS (WriteSerializable)",
+              "color": "green"
+            },
+            {
+              "text": "PASS w/ Row-Level Concurrency; FAIL if same row",
+              "color": "yellow"
+            },
+            {
+              "text": "PASS w/ Deletion Vectors; FAIL w/o DVs on same file",
+              "color": "yellow"
+            },
+            {
+              "text": "PASS (Safe >= 7d)",
+              "color": "green"
+            }
+          ],
+          [
+            {
+              "text": "OPTIMIZE",
+              "color": "blue"
+            },
+            {
+              "text": "PASS (No Conflict)",
+              "color": "green"
+            },
+            {
+              "text": "PASS w/ DVs & Liquid Clustering; FAIL w/o DVs",
+              "color": "yellow"
+            },
+            {
+              "text": "CONFLICT if overlapping file bins",
+              "color": "red"
+            },
+            {
+              "text": "PASS (Safe >= 7d)",
+              "color": "green"
+            }
+          ],
+          [
+            {
+              "text": "VACUUM",
+              "color": "purple"
+            },
+            {
+              "text": "PASS (Safe >= 7d)",
+              "color": "green"
+            },
+            {
+              "text": "PASS (Safe >= 7d)",
+              "color": "green"
+            },
+            {
+              "text": "PASS (Safe >= 7d)",
+              "color": "green"
+            },
+            {
+              "text": "PASS (Idempotent)",
+              "color": "green"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "box-3",
+      "title": "Verified Concurrency Accelerators (Delta 3.2+)",
+      "role": "primary",
+      "x": 881,
+      "y": 287,
+      "width": 466,
+      "height": 363,
+      "bullets": [
+        "Deletion Vectors + Row-Level Concurrency: Eliminates file-level ConcurrentDeleteReadException when concurrent MERGE/UPDATE/OPTIMIZE touch different rows in the same Parquet file.",
+        "Low-Shuffle MERGE: Isolates unmodified rows from shuffled rewrite passes.",
+        "Disjoint Partition / Liquid Clustering Isolation: Separate jobs targeting disjoint dates never conflict."
+      ],
+      "code": "-- Verified Delta 3.2+ Concurrency Settings,ALTER TABLE prod.orders SET TBLPROPERTIES (,  'delta.enableDeletionVectors' = 'true',,  'delta.enableRowTracking' = 'true',);,SET spark.databricks.delta.merge,    .enableLowShuffle = true;"
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 668,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Optimistic Concurrency Control (OCC) Lifecycle"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "Conflict Validation Against _delta_log"
+      }
+    ]
+  }
+}

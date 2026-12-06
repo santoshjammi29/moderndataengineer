@@ -1,0 +1,204 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "governed_agentic_rag_pipeline_architecture",
+  "version": "1.0.0",
+  "seed": 95091,
+  "title": "Governed Agentic AI & Enterprise Vector Search Pipeline with ACL Propagation",
+  "subtitle": "Source ACL Extraction, Delta Sync Embeddings, Pre-Retrieval Security Filtering & MLflow Tracing",
+  "altText": "Governed Agentic AI & Enterprise Vector Search Pipeline with ACL Propagation: Source ACL Extraction, Delta Sync Embeddings, Pre-Retrieval Security Filtering & MLflow Tracing",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 795
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "Enterprise Identity & Governance Plane — Entra ID / Okta ACLs + Unity Catalog + MLflow Tracing",
+      "role": "governance",
+      "x": 29,
+      "y": 107,
+      "width": 1318,
+      "height": 98,
+      "bullets": [
+        "Preserves source document Access Control Lists (ACLs) onto every vector chunk • Enforces Pre-Retrieval Security Filtering BEFORE LLM context assembly • Logs prompt, citations & faithfulness metrics in MLflow."
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "1. Ingestion & Chunking",
+      "subtitle": "Offline Sync Pipeline",
+      "role": "alternative",
+      "x": 29,
+      "y": 252,
+      "width": 292,
+      "height": 393,
+      "bullets": [
+        "Unstructured PDFs, Wikis, Contracts + Structured Delta Tables",
+        "Extracts source ACL groups (Entra ID SIDs / UC Grants)",
+        "Semantic chunking (512 tokens, 10% overlap)",
+        "Attaches acl_groups[] metadata to every chunk row"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "2. Embeddings & Vector Index",
+      "subtitle": "Delta Sync Continuous Index",
+      "role": "metadata",
+      "x": 366,
+      "y": 252,
+      "width": 301,
+      "height": 393,
+      "bullets": [
+        "Embedding model emits 1536/3072-dim dense vectors",
+        "Delta Sync automatically updates HNSW + BM25 hybrid index",
+        "Zero security stripping: acl_groups stored as filterable attributes"
+      ],
+      "code": "-- Pre-Retrieval Filter Predicate,WHERE array_intersect(,  chunk.acl_groups, :user_groups,) != array()"
+    },
+    {
+      "id": "box-4",
+      "title": "3. Pre-Retrieval ACL + Hybrid Search",
+      "subtitle": "Zero Data Leakage Gate",
+      "role": "legacy",
+      "x": 712,
+      "y": 252,
+      "width": 310,
+      "height": 393,
+      "bullets": [
+        "Step A: Evaluates user Entra ID groups FIRST (pre-retrieval filter)",
+        "Step B: Hybrid Dense Vector + BM25 Keyword Search (RRF)",
+        "Step C: Cross-Encoder Reranker selects top-K authorized passages",
+        "Unauthorized chunks NEVER reach the LLM prompt window"
+      ]
+    },
+    {
+      "id": "box-5",
+      "title": "4. Agentic LLM & Grounding",
+      "subtitle": "Verified Citations & Guardrails",
+      "role": "primary",
+      "x": 1066,
+      "y": 252,
+      "width": 280,
+      "height": 393,
+      "bullets": [
+        "Combines retrieved chunks with governed UC SQL tools",
+        "Input/output guardrails block prompt injection & PII leaks",
+        "Returns grounded answer with exact source doc & chunk citations",
+        "Traces latency, tokens & hallucination scores to MLflow"
+      ]
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          322,
+          449
+        ],
+        [
+          366,
+          449
+        ]
+      ],
+      "kind": "data",
+      "label": "Delta Sync"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          667,
+          449
+        ],
+        [
+          712,
+          449
+        ]
+      ],
+      "kind": "data",
+      "label": "Filtered Top-K"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          1022,
+          449
+        ],
+        [
+          1066,
+          449
+        ]
+      ],
+      "kind": "data",
+      "label": "Grounded Context"
+    },
+    {
+      "id": "arrow-4",
+      "points": [
+        [
+          175,
+          205
+        ],
+        [
+          175,
+          252
+        ]
+      ],
+      "kind": "control",
+      "label": "Extract ACLs"
+    },
+    {
+      "id": "arrow-5",
+      "points": [
+        [
+          867,
+          205
+        ],
+        [
+          867,
+          252
+        ]
+      ],
+      "kind": "control",
+      "label": "Pre-Retrieval ACL"
+    },
+    {
+      "id": "arrow-6",
+      "points": [
+        [
+          1207,
+          252
+        ],
+        [
+          1207,
+          205
+        ]
+      ],
+      "kind": "control",
+      "label": "MLflow Trace"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 663,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Document Chunking, Vector Sync & Retrieval Flow"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "Entra ID / Unity Catalog ACL & MLflow Observability"
+      }
+    ]
+  }
+}

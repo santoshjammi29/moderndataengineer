@@ -1,0 +1,183 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "data_ingestion_strategy_matrix_architecture",
+  "version": "1.0.0",
+  "seed": 21614,
+  "title": "Enterprise Data Ingestion Strategy — Decision Matrix",
+  "subtitle": "Latency SLAs, OLTP Source Impact, Egress Cost & Complexity Across 5 Production Patterns",
+  "altText": "Enterprise Data Ingestion Strategy — Decision Matrix: Latency SLAs, OLTP Source Impact, Egress Cost & Complexity Across 5 Production Patterns",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 859
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "5 Production Ingestion Archetypes — Accurate Trade-Off Matrix",
+      "role": "neutral",
+      "x": 29,
+      "y": 107,
+      "width": 1318,
+      "height": 444,
+      "table": {
+        "headers": [
+          "Ingestion Pattern",
+          "End-to-End Latency",
+          "OLTP Source Impact",
+          "Compute & Egress Cost",
+          "Operational Complexity",
+          "Best Production Fit"
+        ],
+        "rows": [
+          [
+            {
+              "text": "1. Real-Time Streaming (Kafka + Flink / Spark)",
+              "color": "red"
+            },
+            {
+              "text": "Sub-second (< 1s)",
+              "color": "green"
+            },
+            "None (Event Push)",
+            {
+              "text": "High (24/7 Compute)",
+              "color": "red"
+            },
+            {
+              "text": "High (State + Watermarks)",
+              "color": "red"
+            },
+            "Fraud detection, payments, clickstreams"
+          ],
+          [
+            {
+              "text": "2. Log-Based CDC (Debezium / Lakeflow Connect)",
+              "color": "orange"
+            },
+            {
+              "text": "Seconds to Minutes",
+              "color": "green"
+            },
+            {
+              "text": "Very Low (WAL / Binlog)",
+              "color": "green"
+            },
+            "Medium (CDC Connectors)",
+            {
+              "text": "Medium-High (Schema Drift)",
+              "color": "orange"
+            },
+            "OLTP replication (Postgres, SQL Server, Oracle)"
+          ],
+          [
+            {
+              "text": "3. Incremental File Micro-Batch (Auto Loader)",
+              "color": "blue"
+            },
+            {
+              "text": "1 - 15 Minutes",
+              "color": "blue"
+            },
+            "None (Object Storage)",
+            {
+              "text": "Low-Medium (Serverless)",
+              "color": "green"
+            },
+            {
+              "text": "Low (Managed Checkpoints)",
+              "color": "green"
+            },
+            "Cloud landing zones (JSON, Parquet, CSV on ADLS/S3)"
+          ],
+          [
+            {
+              "text": "4. Scheduled Batch ELT (ADF / Airflow / dbt)",
+              "color": "yellow"
+            },
+            {
+              "text": "Hourly / Daily",
+              "color": "yellow"
+            },
+            {
+              "text": "Medium-High (JDBC Pull)",
+              "color": "orange"
+            },
+            {
+              "text": "Lowest (On-Demand Jobs)",
+              "color": "green"
+            },
+            {
+              "text": "Low (SQL / Standard DAG)",
+              "color": "green"
+            },
+            "ERP snapshots, SaaS APIs, nightly reporting"
+          ],
+          [
+            {
+              "text": "5. Zero-Copy Shortcuts & Federation (OneLake / UC)",
+              "color": "green"
+            },
+            {
+              "text": "Real-Time (Metadata)",
+              "color": "green"
+            },
+            "None (No Copy)",
+            {
+              "text": "Zero Storage / Egress*",
+              "color": "green"
+            },
+            {
+              "text": "Lowest (Metadata Pointer)",
+              "color": "green"
+            },
+            "Cross-cloud sharing, federated analytics (*same-region)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "box-2",
+      "title": "Rule 1: Never Over-Engineer Latency",
+      "role": "primary",
+      "x": 29,
+      "y": 577,
+      "width": 423,
+      "height": 166,
+      "bullets": [
+        "Default to Incremental Micro-Batch (Auto Loader) or Batch ELT unless a business SLA strictly requires < 1 minute.",
+        "24/7 streaming clusters cost 5x-10x more than triggered serverless micro-batches."
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "Rule 2: Protect Production OLTP",
+      "role": "metadata",
+      "x": 476,
+      "y": 577,
+      "width": 423,
+      "height": 166,
+      "bullets": [
+        "Replace heavy JDBC full-table SELECTs with Log-Based CDC (Debezium WAL/Binlog) to avoid lock contention.",
+        "Always capture deletes via tombstones and sequence LSNs for idempotent MERGE."
+      ]
+    },
+    {
+      "id": "box-4",
+      "title": "Rule 3: Prefer Zero-Copy When Co-Located",
+      "role": "governance",
+      "x": 924,
+      "y": 577,
+      "width": 423,
+      "height": 166,
+      "bullets": [
+        "Use OneLake Shortcuts, Delta Sharing, or Unity Catalog Lakehouse Federation to avoid redundant ETL copies.",
+        "Watch cross-region cloud egress fees when federating across AWS / Azure / GCP."
+      ]
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": []
+}

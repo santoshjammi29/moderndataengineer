@@ -1,0 +1,179 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "python_arrow_polars_architecture",
+  "version": "1.0.0",
+  "seed": 78679,
+  "title": "Modern Python Data Stack: Apache Arrow, Polars & DuckDB Architecture",
+  "subtitle": "In-Process Zero-Copy Arrow C Data Interface (PyCapsule), Lazy Pushdown & Multi-Threaded Rust/C++ Execution",
+  "altText": "Modern Python Data Stack: Apache Arrow, Polars & DuckDB Architecture: In-Process Zero-Copy Arrow C Data Interface (PyCapsule), Lazy Pushdown & Multi-Threaded Rust/C++ Execution",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 808
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "1. Columnar Storage",
+      "subtitle": "Parquet / Delta / Iceberg",
+      "role": "alternative",
+      "x": 29,
+      "y": 116,
+      "width": 284,
+      "height": 410,
+      "bullets": [
+        "ADLS Gen2 / S3 / Local NVMe",
+        "Receives Predicate & Projection Pushdown directly from Polars & DuckDB query optimizers!",
+        "Reads ONLY required columns & row groups"
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "2. Apache Arrow Columnar Memory (In-Process)",
+      "role": "metadata",
+      "x": 370,
+      "y": 116,
+      "width": 464,
+      "height": 192,
+      "bullets": [
+        "Contiguous cache-aligned buffers (Zero Python object boxing!)",
+        "Arrow C Data Interface (PyCapsule): Zero-copy pointer hand-off between Polars, DuckDB, PyArrow & PySpark Arrow UDFs",
+        "Distinct from Arrow Flight (gRPC), which is used for cross-network IPC"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "3. Multi-Threaded Native Engines (GIL-Free)",
+      "role": "legacy",
+      "x": 370,
+      "y": 333,
+      "width": 464,
+      "height": 192,
+      "bullets": [
+        "Polars (Rust): LazyFrame query optimizer, SIMD vectorization, streaming out-of-core execution across all CPU cores",
+        "DuckDB (C++): Vectorized in-process OLAP SQL engine directly querying Parquet, Delta & Arrow tables"
+      ]
+    },
+    {
+      "id": "box-4",
+      "title": "4. Validation, ML & Distributed Scale",
+      "role": "primary",
+      "x": 891,
+      "y": 116,
+      "width": 456,
+      "height": 410,
+      "bullets": [
+        "Pydantic v2 (Rust) / Pandera: Contract validation at ingestion boundaries",
+        "PySpark Arrow UDFs (pandas_udf / mapInArrow): Bridges single-node Python/NumPy/ML libraries to distributed Spark executors via Arrow batches",
+        "Avoid row-by-row Python loops (GIL-bound) & legacy Pandas object-dtype strings"
+      ]
+    },
+    {
+      "id": "box-5",
+      "title": "When to Choose What: Single-Node (<100 GB) -> Polars / DuckDB | Multi-TB Distributed -> PySpark + Photon + Arrow UDFs",
+      "role": "neutral",
+      "x": 29,
+      "y": 564,
+      "width": 1318,
+      "height": 94,
+      "bullets": []
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          370,
+          415
+        ],
+        [
+          313,
+          415
+        ]
+      ],
+      "kind": "control",
+      "label": "Pushdown"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          313,
+          218
+        ],
+        [
+          370,
+          218
+        ]
+      ],
+      "kind": "data",
+      "label": "Parquet Scan"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          602,
+          308
+        ],
+        [
+          602,
+          333
+        ]
+      ],
+      "kind": "control",
+      "label": "PyCapsule"
+    },
+    {
+      "id": "arrow-4",
+      "points": [
+        [
+          834,
+          218
+        ],
+        [
+          891,
+          218
+        ]
+      ],
+      "kind": "control",
+      "label": "Zero-Copy"
+    },
+    {
+      "id": "arrow-5",
+      "points": [
+        [
+          834,
+          423
+        ],
+        [
+          891,
+          423
+        ]
+      ],
+      "kind": "data",
+      "label": "Arrow Batches"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 676,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Columnar Memory & Scan Pushdown Flow"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "Zero-Copy PyCapsule Hand-Off (No Serialization)"
+      }
+    ]
+  }
+}

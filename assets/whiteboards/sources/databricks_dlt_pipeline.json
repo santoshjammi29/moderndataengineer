@@ -1,0 +1,204 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "databricks_dlt_pipeline",
+  "version": "1.0.0",
+  "seed": 96931,
+  "title": "Lakeflow Declarative Pipelines (DLT) Architecture",
+  "subtitle": "Auto Loader Streaming Tables, Data Quality Expectations, APPLY CHANGES CDC & Materialized Views",
+  "altText": "Lakeflow Declarative Pipelines (DLT) Architecture: Auto Loader Streaming Tables, Data Quality Expectations, APPLY CHANGES CDC & Materialized Views",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 784
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "Lakeflow Control Plane — Declarative DAG Resolution, Autoscaling & Event Log",
+      "role": "governance",
+      "x": 29,
+      "y": 109,
+      "width": 1318,
+      "height": 94,
+      "bullets": [
+        "Automatically infers execution dependency graph, manages RocksDB checkpoints, enforces Data Quality Expectations (WARN / DROP / FAIL), and writes audit telemetry to event_log."
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "1. Cloud Landing Zone",
+      "subtitle": "ADLS Gen2 / S3 / Kafka",
+      "role": "alternative",
+      "x": 29,
+      "y": 261,
+      "width": 282,
+      "height": 367,
+      "bullets": [
+        "Raw JSON / Parquet / CDC events",
+        "Auto Loader (cloudFiles) incremental file discovery",
+        "Schema inference + _rescued_data column"
+      ],
+      "code": "spark.readStream,  .format('cloudFiles'),  .option('cloudFiles.format', 'json'),  .load('/Volumes/raw/orders')"
+    },
+    {
+      "id": "box-3",
+      "title": "2. Bronze: STREAMING TABLE",
+      "subtitle": "Append-Only Raw Ingestion",
+      "role": "alternative",
+      "x": 373,
+      "y": 261,
+      "width": 287,
+      "height": 367,
+      "bullets": [
+        "Processes each source file/offset exactly once",
+        "Preserves immutable raw payload & ingestion timestamp",
+        "Invalid rows routed to quarantine expectations"
+      ],
+      "code": "CREATE OR REFRESH STREAMING TABLE,  bronze_orders AS,SELECT *, current_timestamp() AS ts,FROM STREAM read_files('/Volumes/raw')"
+    },
+    {
+      "id": "box-4",
+      "title": "3. Silver: STREAMING TABLE (CDC)",
+      "subtitle": "APPLY CHANGES INTO (SCD 1 / 2)",
+      "role": "metadata",
+      "x": 722,
+      "y": 261,
+      "width": 298,
+      "height": 367,
+      "bullets": [
+        "CDC target MUST be a STREAMING TABLE (not MV!)",
+        "Expectations: CONSTRAINT valid_amt EXPECT (amt > 0) ON VIOLATION DROP ROW",
+        "Handles out-of-order updates via SEQUENCE BY"
+      ],
+      "code": "CREATE OR REFRESH STREAMING TABLE silver_clean;,APPLY CHANGES INTO LIVE.silver_clean,FROM STREAM(LIVE.bronze_orders),KEYS (order_id) SEQUENCE BY updated_at,STORED AS SCD TYPE 2;"
+    },
+    {
+      "id": "box-5",
+      "title": "4. Gold: MATERIALIZED VIEW",
+      "subtitle": "Incremental Enzyme Aggregations",
+      "role": "primary",
+      "x": 1082,
+      "y": 261,
+      "width": 265,
+      "height": 367,
+      "bullets": [
+        "Replaces legacy LIVE TABLE syntax",
+        "Enzyme engine computes incremental delta refreshes",
+        "Liquid Clustered for sub-second DBSQL & BI serving"
+      ],
+      "code": "CREATE OR REFRESH,  MATERIALIZED VIEW gold_kpi_summary,AS SELECT region, SUM(amt) AS rev,FROM LIVE.silver_clean,GROUP BY region;"
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          311,
+          444
+        ],
+        [
+          373,
+          444
+        ]
+      ],
+      "kind": "data",
+      "label": "Stream"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          660,
+          444
+        ],
+        [
+          722,
+          444
+        ]
+      ],
+      "kind": "data",
+      "label": "CDC"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          1020,
+          444
+        ],
+        [
+          1082,
+          444
+        ]
+      ],
+      "kind": "data",
+      "label": "Aggregate"
+    },
+    {
+      "id": "arrow-4",
+      "points": [
+        [
+          517,
+          203
+        ],
+        [
+          517,
+          261
+        ]
+      ],
+      "kind": "control",
+      "label": "Checkpoints"
+    },
+    {
+      "id": "arrow-5",
+      "points": [
+        [
+          871,
+          203
+        ],
+        [
+          871,
+          261
+        ]
+      ],
+      "kind": "control",
+      "label": "Expectations"
+    },
+    {
+      "id": "arrow-6",
+      "points": [
+        [
+          1214,
+          203
+        ],
+        [
+          1214,
+          261
+        ]
+      ],
+      "kind": "control",
+      "label": "Enzyme Refresh"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 652,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Streaming & Incremental Delta Data Flow"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "Declarative DAG Control, Expectations & Event Log"
+      }
+    ]
+  }
+}

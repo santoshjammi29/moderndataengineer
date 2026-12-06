@@ -1,0 +1,80 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "open_file_formats_storage_architecture",
+  "version": "1.0.0",
+  "seed": 57165,
+  "title": "Open File Formats Blueprint: Parquet vs ORC vs Avro",
+  "subtitle": "Physical Storage Layouts, Column Projection, Compression Codecs & Engine Specialization",
+  "altText": "Open File Formats Blueprint: Parquet vs ORC vs Avro: Physical Storage Layouts, Column Projection, Compression Codecs & Engine Specialization",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 859
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "Apache Parquet (Columnar — Lakehouse Default)",
+      "subtitle": "Row Groups -> Column Chunks -> Pages + Footer",
+      "role": "metadata",
+      "x": 29,
+      "y": 107,
+      "width": 423,
+      "height": 469,
+      "bullets": [
+        "Layout: Columnar storage with 128MB-512MB Row Groups and footer min/max/null statistics",
+        "Pruning: Column Projection reads ONLY queried columns; Predicate Pushdown skips entire Row Groups",
+        "Encoding: Dictionary, RLE, Bit-Packing + Snappy / Zstd compression",
+        "Ecosystem: Default format for Delta Lake, Iceberg, Spark, Photon, DuckDB, Polars & Fabric"
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "Apache ORC (Optimized Row Columnar)",
+      "subtitle": "Stripes (64MB-256MB) + Lightweight Indexes",
+      "role": "governance",
+      "x": 476,
+      "y": 107,
+      "width": 423,
+      "height": 469,
+      "bullets": [
+        "Layout: Stripes with built-in 10,000-row stride indexes & Bloom filters",
+        "Pruning: Strong column projection & predicate pushdown with aggressive Zlib / Zstd compression",
+        "Ecosystem: Deeply optimized for Apache Hive (including Hive ACID transactional delta files), Presto & Trino",
+        "Best for: Legacy Hive/Hadoop estates & write-once analytical warehouses"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "Apache Avro (Row-Oriented Binary)",
+      "subtitle": "Self-Describing JSON Schema + Compact Binary Rows",
+      "role": "alternative",
+      "x": 924,
+      "y": 107,
+      "width": 423,
+      "height": 469,
+      "bullets": [
+        "Layout: Row-oriented (NO column projection — reads full records sequentially)",
+        "Strength: Ultra-fast write throughput, compact wire serialization & rich Schema Evolution (forward/backward compatibility)",
+        "Ecosystem: Kafka Schema Registry payloads, Debezium CDC events, Iceberg Manifest & Manifest-List metadata files",
+        "Best for: Streaming ingestion, RPC messaging & metadata logs"
+      ]
+    },
+    {
+      "id": "box-4",
+      "title": "Color & Selection Guide: Blue/Purple = Columnar Analytical Scans (Parquet/ORC) | Yellow = Row-Oriented Streaming (Avro)",
+      "role": "neutral",
+      "x": 29,
+      "y": 602,
+      "width": 1318,
+      "height": 141,
+      "bullets": [
+        "Rule of Thumb: Use Avro on Kafka/CDC wire & Iceberg manifests; land and query all analytical Bronze/Silver/Gold lakehouse tables in Parquet (Zstd/Snappy) under Delta Lake or Iceberg."
+      ]
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": []
+}

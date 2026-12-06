@@ -1,0 +1,164 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "unity_catalog_architecture",
+  "version": "1.0.0",
+  "seed": 72716,
+  "title": "Databricks Unity Catalog — Unified Governance & 3-Level Namespace",
+  "subtitle": "Account-Level Metastore, catalog.schema.table / volume, External Locations & system.access.audit",
+  "altText": "Databricks Unity Catalog — Unified Governance & 3-Level Namespace: Account-Level Metastore, catalog.schema.table / volume, External Locations & system.access.audit",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 812
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "Account-Level Identity & Unity Catalog Metastore (1 Metastore per Cloud Region)",
+      "role": "governance",
+      "x": 29,
+      "y": 107,
+      "width": 1318,
+      "height": 102,
+      "bullets": [
+        "Synced via SCIM from Entra ID / Okta • Governs ALL workspaces in region centrally • Records audit, lineage & billing in system.access.audit, system.access.table_lineage & system.billing.usage."
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "3-Level Namespace Hierarchy",
+      "role": "metadata",
+      "x": 29,
+      "y": 261,
+      "width": 423,
+      "height": 209,
+      "bullets": [
+        "1. Catalog: 'prod_analytics', 'dev_sandbox' (env/domain isolation)",
+        "2. Schema: 'bronze', 'silver', 'gold' (logical grouping)",
+        "3. Securable Objects: Managed/External Tables, Views, Volumes (unstructured files), Functions & AI Models"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "Authorized Compute Workspaces",
+      "role": "legacy",
+      "x": 476,
+      "y": 261,
+      "width": 423,
+      "height": 209,
+      "bullets": [
+        "Databricks SQL Warehouses, Lakeflow Jobs & Interactive Clusters",
+        "Receives short-lived vended storage tokens from UC (zero storage keys on clusters!)",
+        "Enforces Row Filters, Column Masks & ABAC at query plan time"
+      ]
+    },
+    {
+      "id": "box-4",
+      "title": "System Tables & Data Lineage",
+      "role": "neutral",
+      "x": 924,
+      "y": 261,
+      "width": 423,
+      "height": 209,
+      "bullets": [
+        "system.access.audit : Every grant, query & login event",
+        "system.access.column_lineage : Automated column-level graph",
+        "system.billing.usage : Per-workspace & tagged FinOps cost tracking"
+      ]
+    },
+    {
+      "id": "box-5",
+      "title": "Cloud Object Storage (ADLS Gen2 / AWS S3 / GCS) via Storage Credentials & External Locations",
+      "role": "primary",
+      "x": 29,
+      "y": 521,
+      "width": 1318,
+      "height": 141,
+      "bullets": [
+        "Managed Identity / IAM Role encapsulated in UC Storage Credential • External Locations bind storage paths to RBAC grants • Compute reads/writes Parquet & Delta tables directly via vended tokens."
+      ]
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          241,
+          210
+        ],
+        [
+          241,
+          261
+        ]
+      ],
+      "kind": "control",
+      "label": "Catalog Grants"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          688,
+          210
+        ],
+        [
+          688,
+          261
+        ]
+      ],
+      "kind": "control",
+      "label": "Vended Tokens"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          1135,
+          261
+        ],
+        [
+          1135,
+          210
+        ]
+      ],
+      "kind": "control",
+      "label": "Audit & Lineage"
+    },
+    {
+      "id": "arrow-4",
+      "points": [
+        [
+          688,
+          470
+        ],
+        [
+          688,
+          521
+        ]
+      ],
+      "kind": "data",
+      "label": "Direct Delta / Parquet I/O"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 680,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Authorized Data Access & Cloud Storage I/O"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "Metastore Grants, Credential Vending & Lineage Telemetry"
+      }
+    ]
+  }
+}

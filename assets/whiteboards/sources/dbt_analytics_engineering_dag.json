@@ -1,0 +1,286 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "dbt_analytics_engineering_dag",
+  "version": "1.0.0",
+  "seed": 96437,
+  "title": "dbt (Data Build Tool) Modern Analytics Engineering DAG",
+  "subtitle": "Source Freshness, Snapshots (SCD2), Staging -> Intermediate -> Marts, Data Tests & Semantic Layer",
+  "altText": "dbt (Data Build Tool) Modern Analytics Engineering DAG: Source Freshness, Snapshots (SCD2), Staging -> Intermediate -> Marts, Data Tests & Semantic Layer",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 812
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "dbt source freshness",
+      "role": "alternative",
+      "x": 29,
+      "y": 107,
+      "width": 267,
+      "height": 128,
+      "bullets": [
+        "Checks loaded_at_field SLA on Raw Sources",
+        "Warns / errors before downstream models run"
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "dbt snapshot (SCD Type 2)",
+      "role": "alternative",
+      "x": 361,
+      "y": 107,
+      "width": 275,
+      "height": 128,
+      "bullets": [
+        "Captures mutable Raw Source history",
+        "Adds dbt_valid_from & dbt_valid_to"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "dbt test & Model Contracts",
+      "role": "governance",
+      "x": 705,
+      "y": 107,
+      "width": 292,
+      "height": 128,
+      "bullets": [
+        "not_null, unique, accepted_values, relationships",
+        "Enforces column data types & unit tests in CI"
+      ]
+    },
+    {
+      "id": "box-4",
+      "title": "dbt Semantic Layer (MetricFlow)",
+      "role": "primary",
+      "x": 1058,
+      "y": 107,
+      "width": 289,
+      "height": 128,
+      "bullets": [
+        "Centralized governed KPI definitions on Marts",
+        "Consistent metrics across BI, SQL & AI"
+      ]
+    },
+    {
+      "id": "box-5",
+      "title": "Raw Sources (Bronze)",
+      "subtitle": "sources.yml declarations",
+      "role": "alternative",
+      "x": 29,
+      "y": 304,
+      "width": 267,
+      "height": 358,
+      "bullets": [
+        "raw.orders, raw.customers, raw.payments",
+        "Loaded by Auto Loader / Fivetran / Debezium",
+        "Referenced via {{ source('raw', 'orders') }}"
+      ]
+    },
+    {
+      "id": "box-6",
+      "title": "Staging (stg_*)",
+      "subtitle": "1:1 Clean Views",
+      "role": "metadata",
+      "x": 361,
+      "y": 304,
+      "width": 275,
+      "height": 358,
+      "bullets": [
+        "Renaming, type casting, UTC timestamps",
+        "Zero joins or aggregations",
+        "Lightweight view materialization"
+      ],
+      "code": "{{ config(materialized='view') }},SELECT id AS order_id,,  CAST(amt AS DECIMAL(18,2)) AS amt,FROM {{ source('raw', 'orders') }}"
+    },
+    {
+      "id": "box-7",
+      "title": "Intermediate (int_*)",
+      "subtitle": "Business Logic & Ephemeral CTEs",
+      "role": "governance",
+      "x": 705,
+      "y": 304,
+      "width": 292,
+      "height": 358,
+      "bullets": [
+        "Multi-source joins, deduplication, pivoting",
+        "Materialized as ephemeral or incremental",
+        "Encapsulates reusable domain rules"
+      ],
+      "code": "{{ config(materialized='ephemeral') }},SELECT o.*, p.payment_method,FROM {{ ref('stg_orders') }} o,LEFT JOIN {{ ref('stg_payments') }} p,  ON o.order_id = p.order_id"
+    },
+    {
+      "id": "box-8",
+      "title": "Marts (fct_* / dim_*)",
+      "subtitle": "Incremental & Microbatch Tables",
+      "role": "primary",
+      "x": 1058,
+      "y": 304,
+      "width": 289,
+      "height": 358,
+      "bullets": [
+        "Star schema facts & dimensions for BI",
+        "Atomic MERGE via unique_key='order_id'",
+        "Versioned public model contracts (dbt Mesh)"
+      ],
+      "code": "{{ config(,  materialized='incremental',,  unique_key='order_id',) }},{% if is_incremental() %},WHERE updated_at > (SELECT max(updated_at) FROM {{ this }}),{% endif %}"
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          163,
+          235
+        ],
+        [
+          163,
+          304
+        ]
+      ],
+      "kind": "control",
+      "label": "SLA Check"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          224,
+          304
+        ],
+        [
+          421,
+          235
+        ]
+      ],
+      "kind": "data",
+      "label": "Capture History"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          296,
+          483
+        ],
+        [
+          361,
+          483
+        ]
+      ],
+      "kind": "data",
+      "label": "source()"
+    },
+    {
+      "id": "arrow-4",
+      "points": [
+        [
+          636,
+          483
+        ],
+        [
+          705,
+          483
+        ]
+      ],
+      "kind": "data",
+      "label": "ref()"
+    },
+    {
+      "id": "arrow-5",
+      "points": [
+        [
+          998,
+          483
+        ],
+        [
+          1058,
+          483
+        ]
+      ],
+      "kind": "data",
+      "label": "ref()"
+    },
+    {
+      "id": "arrow-6",
+      "points": [
+        [
+          808,
+          235
+        ],
+        [
+          499,
+          304
+        ]
+      ],
+      "kind": "control"
+    },
+    {
+      "id": "arrow-7",
+      "points": [
+        [
+          851,
+          235
+        ],
+        [
+          851,
+          304
+        ]
+      ],
+      "kind": "control",
+      "label": "Assert"
+    },
+    {
+      "id": "arrow-8",
+      "points": [
+        [
+          903,
+          235
+        ],
+        [
+          1127,
+          304
+        ]
+      ],
+      "kind": "control"
+    },
+    {
+      "id": "arrow-9",
+      "points": [
+        [
+          1202,
+          304
+        ],
+        [
+          1202,
+          235
+        ]
+      ],
+      "kind": "data",
+      "label": "Governed Metrics"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 680,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "SQL Model Transformation DAG (ref() / source())"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "Freshness Checks, Data Tests & Governance Contracts"
+      }
+    ]
+  }
+}

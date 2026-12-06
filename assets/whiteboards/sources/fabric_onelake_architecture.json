@@ -1,0 +1,227 @@
+{
+  "$schema": "../../schemas/diagram.schema.json",
+  "id": "fabric-onelake-architecture",
+  "version": "1.0.0",
+  "seed": 51029,
+  "title": "Microsoft Fabric & OneLake Unified Lakehouse Architecture",
+  "subtitle": "Single Open Delta-Parquet Copy, Multi-Engine Compute, Direct Lake & Capacity Governance",
+  "altText": "Three-column architecture of Microsoft Fabric and OneLake showing Batch/Real-Time Ingestion and Zero-Copy OneLake Shortcuts on the left, a nested center OneLake & Multi-Engine Lakehouse core (OneLake Unified Storage, Multi-Engine F-SKU Compute, Power BI Direct Lake Consumption), and Purview/OneLake Security plus Capacity Smoothing & Fallback Guardrails on the right.",
+  "topic": "microsoft-fabric",
+  "level": "architect",
+  "sources": [
+    "https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview",
+    "https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts",
+    "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview",
+    "https://learn.microsoft.com/en-us/fabric/enterprise/throttling",
+    "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/eventhouse"
+  ],
+  "canvas": {
+    "width": 1376,
+    "height": 768
+  },
+  "layout": "custom-positioned",
+  "sections": [
+    {
+      "id": "sec-ingest",
+      "title": "Ingestion & Virtualization",
+      "x": 44,
+      "y": 158,
+      "width": 356,
+      "align": "center"
+    },
+    {
+      "id": "sec-core",
+      "title": "Unified OneLake Core",
+      "x": 456,
+      "y": 158,
+      "width": 468,
+      "align": "center"
+    },
+    {
+      "id": "sec-gov",
+      "title": "Governance & Guardrails",
+      "x": 980,
+      "y": 158,
+      "width": 356,
+      "align": "center"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ingest-pipelines",
+      "title": "Batch & Real-Time Ingestion",
+      "role": "alternative",
+      "x": 44,
+      "y": 182,
+      "width": 356,
+      "height": 200,
+      "bullets": [
+        "Data Factory Pipelines & Dataflows Gen2",
+        "Eventstreams ingest Kafka & Event Hubs",
+        "Landing into Lakehouse or Eventhouse"
+      ]
+    },
+    {
+      "id": "onelake-shortcuts",
+      "title": "OneLake Shortcuts",
+      "role": "metadata",
+      "x": 44,
+      "y": 402,
+      "width": 356,
+      "height": 196,
+      "bullets": [
+        "Zero-copy virtual links to ADLS Gen2, S3, GCS & Dataverse",
+        "Eliminates cross-cloud ETL copies",
+        "Unified path & security evaluation"
+      ]
+    },
+    {
+      "id": "fabric-core",
+      "title": "OneLake & Multi-Engine Lakehouse",
+      "role": "primary",
+      "kind": "container",
+      "x": 456,
+      "y": 182,
+      "width": 468,
+      "height": 556,
+      "children": [
+        {
+          "id": "onelake-storage",
+          "title": "OneLake Unified Storage",
+          "role": "nestedPrimary",
+          "x": 482,
+          "y": 240,
+          "width": 416,
+          "height": 124,
+          "align": "center",
+          "body": "Tenant-wide ADLS Gen2-compatible virtual lake storing one open Delta-Parquet copy (optional V-Order) + unstructured files"
+        },
+        {
+          "id": "multi-engine-compute",
+          "title": "Multi-Engine F-SKU Compute",
+          "role": "nestedPrimary",
+          "x": 482,
+          "y": 398,
+          "width": 416,
+          "height": 144,
+          "align": "center",
+          "body": "Fabric Spark (ELT & Notebooks), T-SQL Data Warehouse, and Eventhouse KQL with OneLake availability syncing telemetry as Delta"
+        },
+        {
+          "id": "direct-lake-serving",
+          "title": "Power BI Direct Lake Serving",
+          "role": "metadata",
+          "x": 482,
+          "y": 576,
+          "width": 416,
+          "height": 140,
+          "align": "center",
+          "body": "Direct Lake on OneLake or SQL endpoint loads Delta columns on-demand into VertiPaq RAM without scheduled Import refresh"
+        }
+      ]
+    },
+    {
+      "id": "purview-security",
+      "title": "Purview & OneLake Security",
+      "role": "governance",
+      "x": 980,
+      "y": 182,
+      "width": 356,
+      "height": 204,
+      "bullets": [
+        "Workspace RBAC & OneLake data access roles",
+        "Purview sensitivity labels, lineage & endorsement",
+        "Centralized governance across engines"
+      ]
+    },
+    {
+      "id": "capacity-guardrails",
+      "title": "Capacity & Fallback",
+      "role": "metadata",
+      "x": 980,
+      "y": 406,
+      "width": 356,
+      "height": 220,
+      "bullets": [
+        "Shared F-SKU pool with CU burst smoothing",
+        "Interactive vs background throttling limits",
+        "DirectQuery fallback on SQL endpoint limits or RLS"
+      ]
+    }
+  ],
+  "connectors": [
+    {
+      "id": "c-ingest-onelake",
+      "from": "ingest-pipelines",
+      "to": "onelake-storage",
+      "fromSide": "right",
+      "toSide": "left",
+      "fromOffset": 18,
+      "toOffset": -2,
+      "kind": "data"
+    },
+    {
+      "id": "c-shortcuts-onelake",
+      "from": "onelake-shortcuts",
+      "to": "onelake-storage",
+      "fromSide": "right",
+      "toSide": "left",
+      "toOffset": 28,
+      "kind": "metadata",
+      "routing": "orthogonal"
+    },
+    {
+      "id": "c-storage-compute",
+      "from": "onelake-storage",
+      "to": "multi-engine-compute",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "kind": "bidirectional-data"
+    },
+    {
+      "id": "c-compute-directlake",
+      "from": "multi-engine-compute",
+      "to": "direct-lake-serving",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "kind": "bidirectional-control"
+    },
+    {
+      "id": "c-purview-storage",
+      "from": "purview-security",
+      "to": "onelake-storage",
+      "fromSide": "left",
+      "toSide": "right",
+      "fromOffset": 18,
+      "toOffset": 0,
+      "kind": "control"
+    },
+    {
+      "id": "c-guardrail-directlake",
+      "from": "capacity-guardrails",
+      "to": "direct-lake-serving",
+      "fromSide": "bottom",
+      "toSide": "right",
+      "toOffset": 14,
+      "kind": "fallback",
+      "routing": "elbow-v-h"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 44,
+    "y": 616,
+    "width": 356,
+    "height": 124,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Delta-Parquet Data Flow"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "Shortcuts, Governance & Fallback"
+      }
+    ]
+  }
+}

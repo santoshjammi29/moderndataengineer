@@ -1,0 +1,123 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "open_table_formats_lakehouse_architecture",
+  "version": "1.0.0",
+  "seed": 88247,
+  "title": "Open Table Formats Blueprint: Delta Lake vs Apache Iceberg vs Apache Hudi",
+  "subtitle": "Metadata Architecture, 20-Digit Transaction Logs, Delete Mechanisms & Multi-Engine Interoperability",
+  "altText": "Open Table Formats Blueprint: Delta Lake vs Apache Iceberg vs Apache Hudi: Metadata Architecture, 20-Digit Transaction Logs, Delete Mechanisms & Multi-Engine Interoperability",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 859
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "Delta Lake 3.2+ (Linux Foundation)",
+      "subtitle": "JSON Transaction Log + Liquid Clustering",
+      "role": "metadata",
+      "x": 29,
+      "y": 107,
+      "width": 423,
+      "height": 469,
+      "bullets": [
+        "Metadata: 20-digit zero-padded JSON commits (_delta_log/00000000000000000000.json) + Parquet checkpoints",
+        "Deletes: Deletion Vectors (compact .bin Roaring Bitmaps) for fast Merge-on-Read",
+        "Layout: Liquid Clustering (Hilbert curves, metadata-only evolution, zero full-table rewrite)",
+        "Interoperability: Delta UniForm auto-generates Iceberg & Hudi metadata with zero data copy"
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "Apache Iceberg 1.5+ (ASF)",
+      "subtitle": "3-Tier Snapshot Tree + Hidden Partitioning",
+      "role": "governance",
+      "x": 476,
+      "y": 107,
+      "width": 423,
+      "height": 469,
+      "bullets": [
+        "Metadata: Catalog Pointer -> metadata.json -> Manifest List (Avro) -> Manifest Files (Avro) -> Data Files",
+        "Deletes: Positional & Equality Delete Files (Parquet/ORC/Avro, defaulting to Parquet)",
+        "Schema & Partition Evolution: Field-ID based, 100% metadata-only (no data rewrite)",
+        "Interoperability: REST Catalog standard across Spark, Trino, Flink, Snowflake, BigQuery & DuckDB"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "Apache Hudi 1.0+ (ASF)",
+      "subtitle": "Timeline Log + Record-Level Indexing",
+      "role": "alternative",
+      "x": 924,
+      "y": 107,
+      "width": 423,
+      "height": 469,
+      "bullets": [
+        "Metadata: .hoodie/ timeline of instants (commits, compactions, cleans) + Metadata Table",
+        "Table Types: Copy-on-Write (CoW) for read-heavy & Merge-on-Read (MoR) for high-frequency upserts",
+        "Indexing: Record-level Bloom, Bucket & Secondary indexes accelerate streaming CDC upserts",
+        "Interoperability: Apache XTable translates metadata between Hudi, Delta & Iceberg"
+      ]
+    },
+    {
+      "id": "box-4",
+      "title": "Shared Open Storage Foundation — Cloud Object Storage (ADLS Gen2 / AWS S3 / GCS)",
+      "role": "primary",
+      "x": 29,
+      "y": 602,
+      "width": 1318,
+      "height": 141,
+      "bullets": [
+        "Data Files: Parquet, ORC, Avro (Zero Vendor Lock-In) • All three formats provide ACID Transactions, Time Travel, Schema Enforcement & Scalable Metadata Pruning without O(N) object-store directory listing."
+      ]
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          241,
+          577
+        ],
+        [
+          241,
+          602
+        ]
+      ],
+      "kind": "data"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          688,
+          577
+        ],
+        [
+          688,
+          602
+        ]
+      ],
+      "kind": "data"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          1135,
+          577
+        ],
+        [
+          1135,
+          602
+        ]
+      ],
+      "kind": "data"
+    }
+  ]
+}

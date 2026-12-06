@@ -1,0 +1,71 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "spark_broadcast_accumulators",
+  "version": "1.0.0",
+  "seed": 66872,
+  "title": "Apache Spark Broadcast Variables (TorrentBroadcast) & Distributed Accumulators",
+  "subtitle": "Read-Only P2P 4MB Chunk Distribution vs Write-Only Driver Counters (Retry Caveat)",
+  "altText": "Apache Spark Broadcast Variables (TorrentBroadcast) & Distributed Accumulators: Read-Only P2P 4MB Chunk Distribution vs Write-Only Driver Counters (Retry Caveat)",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 800
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "1. Broadcast Variables (Read-Only Lookup Data)",
+      "subtitle": "BitTorrent-Style P2P Distribution (TorrentBroadcast)",
+      "role": "metadata",
+      "x": 29,
+      "y": 112,
+      "width": 636,
+      "height": 538,
+      "bullets": [
+        "Driver BlockManager serializes small lookup table (<=100MB) and splits it into 4MB chunks (Chunk 1, Chunk 2, Chunk 3...).",
+        "Executors download different chunks from Driver and share chunks Peer-to-Peer (P2P), preventing Driver network bottleneck!",
+        "Each Executor stores ONE private local copy in Storage Memory shared across all task threads on that executor.",
+        "Zero per-task serialization overhead — ideal for BroadcastHashJoin & lookup dicts."
+      ],
+      "code": "bc_rates = spark.sparkContext.broadcast(fx_dict),# Inside task: read-only lookup via bc_rates.value"
+    },
+    {
+      "id": "box-2",
+      "title": "2. Distributed Accumulators (Write-Only Metrics)",
+      "subtitle": "Driver-Readable Only — Watch Speculation & Retry Double-Counting!",
+      "role": "alternative",
+      "x": 710,
+      "y": 112,
+      "width": 636,
+      "height": 538,
+      "bullets": [
+        "Executors can ONLY call acc.add(1) (calling acc.value inside an executor throws UnsupportedOperationException).",
+        "Driver aggregates partial updates from completed tasks and reads final total via acc.value.",
+        "CRITICAL CAVEAT: Inside Transformations (map/filter), task retries or speculative execution can DOUBLE-COUNT values! Only guaranteed exact inside Actions (foreach).",
+        "Prefer Spark SQL aggregates or DLT Expectations for business-critical counts."
+      ],
+      "code": "bad_rows = spark.sparkContext.accumulator(0),# Task: bad_rows.add(1)   (write-only on executor),# Driver: print(bad_rows.value)  (read on driver)"
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 668,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "TorrentBroadcast P2P Chunk & Accumulator Update Flow"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "Driver Metadata & Task Control"
+      }
+    ]
+  }
+}

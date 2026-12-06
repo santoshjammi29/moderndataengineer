@@ -1,0 +1,200 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "kimball_dimensional_star_schema",
+  "version": "1.0.0",
+  "seed": 11454,
+  "title": "Kimball Dimensional Star Schema & Enterprise Bus Matrix in Lakehouses",
+  "subtitle": "4-Step Dimensional Design, Conformed Dimensions, FactSales (All FKs), SCD2 & Photon Star Joins",
+  "altText": "Kimball Dimensional Star Schema & Enterprise Bus Matrix in Lakehouses: 4-Step Dimensional Design, Conformed Dimensions, FactSales (All FKs), SCD2 & Photon Star Joins",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 791
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "DimCustomer (SCD Type 2)",
+      "role": "metadata",
+      "x": 29,
+      "y": 112,
+      "width": 310,
+      "height": 218,
+      "bullets": [
+        "PK: CustomerSK (Surrogate Key)",
+        "NK: CustomerID, Name, Segment, Region",
+        "ValidFrom, ValidTo, IsCurrent",
+        "Current-State View: WHERE IsCurrent = 1"
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "DimProduct",
+      "role": "primary",
+      "x": 390,
+      "y": 112,
+      "width": 310,
+      "height": 218,
+      "bullets": [
+        "PK: ProductSK (Surrogate Key)",
+        "SKU, Category, Subcategory, Brand",
+        "Broadcasted (<100MB) via Spark BHJ"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "DimDate (Conformed)",
+      "role": "alternative",
+      "x": 752,
+      "y": 112,
+      "width": 275,
+      "height": 218,
+      "bullets": [
+        "PK: DateSK (YYYYMMDD int)",
+        "Calendar & Fiscal Year/Quarter/Month",
+        "Drives Delta Partition / Liquid Pruning"
+      ]
+    },
+    {
+      "id": "box-4",
+      "title": "DimStore (Conformed)",
+      "role": "alternative",
+      "x": 1070,
+      "y": 112,
+      "width": 277,
+      "height": 218,
+      "bullets": [
+        "PK: StoreSK (Surrogate Key)",
+        "StoreCode, City, Country, Channel",
+        "Joins cleanly to FactSales.StoreSK!"
+      ]
+    },
+    {
+      "id": "box-5",
+      "title": "FactSales (Transaction Grain: 1 Row = 1 Order Line)",
+      "subtitle": "All 4 Conformed Foreign Keys Explicitly Present",
+      "role": "legacy",
+      "x": 335,
+      "y": 385,
+      "width": 482,
+      "height": 256,
+      "bullets": [
+        "FKs: CustomerSK, ProductSK, DateSK, StoreSK (All 4 matched!)",
+        "Degenerate Dimension: OrderNumber",
+        "Additive Measures: Quantity, GrossAmount, Discount, NetRevenue",
+        "Lakehouse Optimization: Liquid Clustered on (DateSK, StoreSK) + Bloom Filter / DPP pushdown"
+      ]
+    },
+    {
+      "id": "box-6",
+      "title": "Kimball 4-Step Process & 3 Fact Archetypes",
+      "role": "governance",
+      "x": 869,
+      "y": 385,
+      "width": 478,
+      "height": 256,
+      "bullets": [
+        "4 Steps: 1) Business Process -> 2) Declare Grain -> 3) Conformed Dimensions -> 4) Numeric Facts",
+        "Transaction Fact (Orders), Periodic Snapshot (Daily Inventory), Accumulating Snapshot (Order Lifecycle)",
+        "Enterprise Bus Matrix aligns conformed dims across Sales, Inventory & Finance marts"
+      ]
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          184,
+          329
+        ],
+        [
+          396,
+          385
+        ]
+      ],
+      "kind": "data",
+      "label": "CustomerSK"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          545,
+          329
+        ],
+        [
+          545,
+          385
+        ]
+      ],
+      "kind": "data",
+      "label": "ProductSK"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          889,
+          329
+        ],
+        [
+          697,
+          385
+        ]
+      ],
+      "kind": "data",
+      "label": "DateSK"
+    },
+    {
+      "id": "arrow-4",
+      "points": [
+        [
+          1208,
+          329
+        ],
+        [
+          817,
+          419
+        ]
+      ],
+      "kind": "data",
+      "label": "StoreSK"
+    },
+    {
+      "id": "arrow-5",
+      "points": [
+        [
+          817,
+          513
+        ],
+        [
+          869,
+          513
+        ]
+      ],
+      "kind": "control",
+      "label": "Bus Matrix"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 659,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Foreign Key -> Surrogate Key Star Join"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "Enterprise Bus Matrix Conformance"
+      }
+    ]
+  }
+}

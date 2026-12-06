@@ -1,0 +1,213 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "fabric_onelake_direct_lake_architecture",
+  "version": "1.0.0",
+  "seed": 62684,
+  "title": "Microsoft Fabric OneLake & Power BI Direct Lake Mode",
+  "subtitle": "Zero-Copy Shortcuts, V-Order Delta Parquet, Framing vs On-Demand VertiPaq Loading & Fallback",
+  "altText": "Microsoft Fabric OneLake & Power BI Direct Lake Mode: Zero-Copy Shortcuts, V-Order Delta Parquet, Framing vs On-Demand VertiPaq Loading & Fallback",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 911
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "Import Mode (Legacy Semantic Copy)",
+      "role": "legacy",
+      "x": 45,
+      "y": 167,
+      "width": 370,
+      "height": 220,
+      "bullets": [
+        "Full data copy into Power BI cache",
+        "High CU consumption during scheduled refresh",
+        "Semantic-layer data duplication across stores",
+        "Scheduled refresh latency lag"
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "DirectQuery Mode (No Cache)",
+      "role": "alternative",
+      "x": 45,
+      "y": 409,
+      "width": 370,
+      "height": 205,
+      "bullets": [
+        "No data copy (queries push down to SQL)",
+        "Slow DAX query translation to SQL",
+        "High warehouse / SQL endpoint compute load",
+        "Concurrency bottlenecks under BI load"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "Direct Lake Mode (Gold Standard)",
+      "role": "primary",
+      "x": 463,
+      "y": 167,
+      "width": 451,
+      "height": 594,
+      "kind": "container",
+      "children": [
+        {
+          "id": "box-4",
+          "title": "Zero-Copy OneLake Shortcuts",
+          "role": "nestedPrimary",
+          "x": 492,
+          "y": 222,
+          "width": 392,
+          "height": 125,
+          "body": "Virtual symlinks to ADLS Gen2 / S3 / GCS Delta Parquet files (V-Order optimized) — no semantic copy; upstream Bronze -> Silver -> Gold ETL still runs in Spark/dbt"
+        },
+        {
+          "id": "box-5",
+          "title": "VertiPaq On-Demand Column Loading",
+          "role": "nestedPrimary",
+          "x": 492,
+          "y": 403,
+          "width": 392,
+          "height": 135,
+          "body": "First DAX query transcodes ONLY referenced Delta Parquet columns into VertiPaq RAM on-demand, delivering Import-mode speed with near real-time freshness"
+        },
+        {
+          "id": "box-6",
+          "title": "Metadata Framing Operation",
+          "role": "metadata",
+          "x": 492,
+          "y": 595,
+          "width": 392,
+          "height": 140,
+          "body": "Lightweight metadata sync binds Semantic Model to latest Delta commit version in milliseconds (separate from column loading — does NOT load data into RAM)"
+        }
+      ]
+    },
+    {
+      "id": "box-7",
+      "title": "Decoupled FinOps",
+      "role": "governance",
+      "x": 961,
+      "y": 167,
+      "width": 370,
+      "height": 220,
+      "bullets": [
+        "OneLake storage costs remain constant per GB",
+        "Decoupled from query-time compute Capacity Units (CUs)",
+        "Eliminates duplicate semantic-model storage",
+        "Predictable enterprise capacity budgeting"
+      ]
+    },
+    {
+      "id": "box-8",
+      "title": "Automatic Fallback Guardrail",
+      "role": "metadata",
+      "x": 961,
+      "y": 409,
+      "width": 370,
+      "height": 208,
+      "bullets": [
+        "Graceful fallback to DirectQuery (SQL Endpoint)",
+        "Triggers ONLY if F-SKU row/memory guardrails exceeded or SQL views queried",
+        "Model-level RLS stays in Direct Lake; Lakehouse SQL RLS/OLS triggers fallback"
+      ]
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          664,
+          346
+        ],
+        [
+          664,
+          403
+        ]
+      ],
+      "kind": "data"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          712,
+          403
+        ],
+        [
+          712,
+          346
+        ]
+      ],
+      "kind": "data"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          664,
+          537
+        ],
+        [
+          664,
+          595
+        ]
+      ],
+      "kind": "control"
+    },
+    {
+      "id": "arrow-4",
+      "points": [
+        [
+          712,
+          595
+        ],
+        [
+          712,
+          537
+        ]
+      ],
+      "kind": "control"
+    },
+    {
+      "id": "arrow-5",
+      "points": [
+        [
+          1146,
+          618
+        ],
+        [
+          1146,
+          665
+        ],
+        [
+          884,
+          665
+        ]
+      ],
+      "kind": "control"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 779,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Data Flow"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "Control Flow / Framing Sync / Fallback"
+      }
+    ]
+  }
+}

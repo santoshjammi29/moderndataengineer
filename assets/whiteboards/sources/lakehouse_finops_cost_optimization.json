@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "lakehouse_finops_cost_optimization",
+  "version": "1.0.0",
+  "seed": 46716,
+  "title": "Lakehouse FinOps & Cloud Compute Cost Optimization Architecture",
+  "subtitle": "Dual Billing (DBU + VM), Auto-Termination, Serverless SQL, VM Family Alignment & Storage Lifecycle",
+  "altText": "Lakehouse FinOps & Cloud Compute Cost Optimization Architecture: Dual Billing (DBU + VM), Auto-Termination, Serverless SQL, VM Family Alignment & Storage Lifecycle",
+  "topic": "data-engineering-lakehouse",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 799
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "1. Compute Right-Sizing & Policies",
+      "role": "legacy",
+      "x": 29,
+      "y": 112,
+      "width": 423,
+      "height": 269,
+      "bullets": [
+        "Dual Billing: Minimize BOTH Databricks DBUs AND Cloud VM / Disk IOPS costs",
+        "Enforce 15-20 min cluster auto-termination via Cluster Policies",
+        "Use Jobs Compute (not All-Purpose) for scheduled ELT (saves ~50-60% DBU)",
+        "VM Family Alignment: Memory (E-series), Storage NVMe (L-series for shuffle), Compute (F-series)"
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "2. Serverless & Spot / Capacity Smoothing",
+      "role": "metadata",
+      "x": 476,
+      "y": 112,
+      "width": 423,
+      "height": 269,
+      "bullets": [
+        "Serverless SQL Warehouses: 5-second cold start & instant idle auto-stop",
+        "Spot / Preemptible Worker VMs (On-Demand Driver) cut batch VM cost 60-80%",
+        "Fabric F-SKU Smoothing: spreads burst peaks over 24h (bg) / 5m (interactive)",
+        "Photon C++: evaluate net cost (faster wall-clock vs DBU uplift)"
+      ]
+    },
+    {
+      "id": "box-3",
+      "title": "3. Storage Lifecycle & Hygiene",
+      "role": "primary",
+      "x": 924,
+      "y": 112,
+      "width": 423,
+      "height": 269,
+      "bullets": [
+        "Cloud Object Storage Lifecycle Policies (ADLS / S3) automatically tier cold data: Hot -> Cool -> Archive",
+        "Scheduled VACUUM RETAIN 168 HOURS purges stale unreferenced Parquet files",
+        "Liquid Clustering & OPTIMIZE eliminate small-file API LIST/GET charges",
+        "Keep cross-region egress at zero by co-locating compute & storage"
+      ]
+    },
+    {
+      "id": "box-4",
+      "title": "4. FinOps Chargeback, Mandatory Tagging & Anomaly Alerting (system.billing.usage)",
+      "role": "governance",
+      "x": 29,
+      "y": 436,
+      "width": 1318,
+      "height": 213,
+      "bullets": [
+        "Enforce mandatory tags (cost_center, domain, env, pipeline_id) on every Cluster Policy & SQL Warehouse.",
+        "Untagged interactive clusters receive automated one-way Auto-Shutdown signals & owner notifications.",
+        "Daily FinOps dashboard queries system.billing.usage + system.billing.list_prices to alert on >20% daily spend anomalies."
+      ]
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [
+        [
+          241,
+          436
+        ],
+        [
+          241,
+          380
+        ]
+      ],
+      "kind": "control",
+      "label": "Auto-Shutdown Signal"
+    },
+    {
+      "id": "arrow-2",
+      "points": [
+        [
+          688,
+          380
+        ],
+        [
+          688,
+          436
+        ]
+      ],
+      "kind": "data",
+      "label": "DBU / CU Usage"
+    },
+    {
+      "id": "arrow-3",
+      "points": [
+        [
+          1135,
+          380
+        ],
+        [
+          1135,
+          436
+        ]
+      ],
+      "kind": "data",
+      "label": "Storage Cost"
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 34,
+    "y": 667,
+    "width": 680,
+    "height": 116,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Billing Telemetry & Automated Storage Tiering"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "FinOps Policy Enforcement & Auto-Shutdown Control"
+      }
+    ]
+  }
+}
