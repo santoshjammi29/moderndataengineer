@@ -74,13 +74,18 @@ def main() -> int:
                 print(f"{repo}: catalog mismatch {sorted(canonical_whiteboards ^ indexed)}", flush=True)
                 failed = True
         else:
-            dup_dir = repo_dir / "assets/whiteboards"
-            if dup_dir.exists():
-                print(f"{repo}: duplicate assets/whiteboards directory must be removed", flush=True)
+            # Find the enclosing git repo root so sub-tracks validate against their single root assets/whiteboards/
+            git_root = repo_dir
+            while git_root != HUB_DIR.parent and not (git_root / ".git").exists():
+                git_root = git_root.parent
+            if repo_dir != git_root and (repo_dir / "assets/whiteboards").exists():
+                print(f"{repo}: duplicate sub-track assets/whiteboards directory must be removed", flush=True)
                 failed = True
-            unknown = indexed - canonical_whiteboards
-            if not indexed or unknown:
-                print(f"{repo}: invalid or empty canonical whiteboard refs {sorted(unknown)}", flush=True)
+            root_wb_dir = git_root / "assets/whiteboards"
+            root_wbs = {p.name for p in root_wb_dir.glob("*.webp")}
+            missing = indexed - root_wbs
+            if not indexed or missing:
+                print(f"{repo}: missing whiteboards in {root_wb_dir}: {sorted(missing)}", flush=True)
                 failed = True
 
         if repo == "moderndataengineer":
