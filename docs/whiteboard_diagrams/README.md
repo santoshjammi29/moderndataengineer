@@ -2,7 +2,7 @@
 
 > **Repository Master Index**: 55 architect-grade, hand-drawn digital whiteboard schematics across 7 enterprise domains with 2x2 visual blueprint grids, 5-role persona breakdowns, engine-level mechanisms, failure mode playbooks, and primary documentation links.
 > 
-> 📘 **Complete Handbook Blueprints (20 Pillars & 8 Playbooks)**: See [`handbook_whiteboard_blueprints.md`](./handbook_whiteboard_blueprints.md) for the end-to-end Dual-Plane & 3-Panel Mermaid whiteboard diagrams covering all 20 Knowledge Pillars and 8 Playbooks from the [Data Engineering Interview Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/interview-preparation).
+> 📘 **Complete Handbook Blueprints (20 Pillars & 8 Playbooks)**: See [`handbook_whiteboard_blueprints.md`](./handbook_whiteboard_blueprints.md) for the end-to-end Dual-Plane & 3-Panel Mermaid whiteboard diagrams covering all 20 Knowledge Pillars and 8 Playbooks from the [Data Engineering Interview Handbook](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/interview-preparation).
 
 All visual blueprint files are hosted exclusively in GitHub under [`assets/whiteboards/`](../../assets/whiteboards).
 The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) links directly to these repository assets alongside interactive architecture breakdowns and Q&A.
@@ -1660,7 +1660,7 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
 ### Enterprise Banking Risk, ALM & BCBS 239 Lakehouse
 **Core Ledger Ingestion, Medallion Risk Data Mart, IFRS 9 ECL & IRRBB Monte Carlo Simulations**
 
-**Tags:** `Banking` · `BCBS 239` · `IFRS 9` · `IRRBB` · `ALM` · `Unity Catalog` · `Delta Lake` · `Regulatory Reporting` · [📖 Official Docs](https://github.com/santoshjammi29/databricks-handbook/tree/main/projects/banking-risk)
+**Tags:** `Banking` · `BCBS 239` · `IFRS 9` · `IRRBB` · `ALM` · `Unity Catalog` · `Delta Lake` · `Regulatory Reporting` · [📖 Official Docs](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/banking-risk)
 
 ![Enterprise Banking Risk, ALM & BCBS 239 Lakehouse](../../assets/whiteboards/banking_risk_alm_bcbs239_architecture.webp)
 
@@ -1990,7 +1990,7 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
 ### Zero-Trust Cloud Lakehouse Security & Perimeter
 **Private Link VNet Injection, Keyless OIDC Federation, CMK Envelope Encryption & DevSecOps Supply Chain**
 
-**Tags:** `Zero Trust` · `Private Link` · `OIDC` · `CMK` · `KMS` · `DevSecOps` · `VNet Injection` · `Unity Catalog` · [📖 Official Docs](https://github.com/santoshjammi29/dataops-cicd-handbook/tree/main/security)
+**Tags:** `Zero Trust` · `Private Link` · `OIDC` · `CMK` · `KMS` · `DevSecOps` · `VNet Injection` · `Unity Catalog` · [📖 Official Docs](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/security)
 
 ![Zero-Trust Cloud Lakehouse Security & Perimeter](../../assets/whiteboards/zero_trust_lakehouse_security_architecture.webp)
 

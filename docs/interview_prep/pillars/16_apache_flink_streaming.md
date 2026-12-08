@@ -1,9 +1,9 @@
 > 🧭 **Modern Data Engineering Ecosystem Navigation**
-> - 📘 **Architecture & Concept:** [Data System Design — Real-Time Event-Driven Lakehouse](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/modules/06_realtime_event_driven_lakehouse)
-> - 💻 **Hands-On Recipe:** [Streaming Handbook — Module 09: End-to-End Exactly-Once](https://github.com/santoshjammi29/data-system-design-handbook/blob/main/streaming/modules/09_end_to_end_exactly_once/structured_streaming_exactly_once.py)
-> - 📘 **Runtime Guide:** [Streaming Handbook — Flink Distributed Runtime](https://github.com/santoshjammi29/data-system-design-handbook/blob/main/streaming/modules/04_flink_distributed_runtime/README.md)
-> - 🚨 **Incident Runbook:** [Streaming Runbook: Consumer Lag & Rebalance Storms](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/streaming/runbooks)
-> - 🎯 **Interview Defense:** [Interview Handbook Master Guide](https://github.com/santoshjammi29/data-system-design-handbook/blob/main/interview-preparation/pillars/all_20_pillars_master_guide.md) *(You are here)*
+> - 📘 **Architecture & Concept:** [Data System Design — Real-Time Event-Driven Lakehouse](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/modules/06_realtime_event_driven_lakehouse)
+> - 💻 **Hands-On Recipe:** [Streaming Handbook — Module 09: End-to-End Exactly-Once](https://github.com/santoshjammi29/data-engineering-handbook/blob/main/data-system-design/streaming/modules/09_end_to_end_exactly_once/structured_streaming_exactly_once.py)
+> - 📘 **Runtime Guide:** [Streaming Handbook — Flink Distributed Runtime](https://github.com/santoshjammi29/data-engineering-handbook/blob/main/data-system-design/streaming/modules/04_flink_distributed_runtime/README.md)
+> - 🚨 **Incident Runbook:** [Streaming Runbook: Consumer Lag & Rebalance Storms](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/streaming/runbooks)
+> - 🎯 **Interview Defense:** [Interview Handbook Master Guide](https://github.com/santoshjammi29/data-engineering-handbook/blob/main/data-system-design/interview-preparation/pillars/all_20_pillars_master_guide.md) *(You are here)*
 > - 🌐 **Interactive Web Practice:** [Practice Streaming on moderndataengineer.uk](https://moderndataengineer.uk/qa-prep?q=streaming)
 
 # Pillar 16: Apache Flink & Stateful Real-Time Stream Processing

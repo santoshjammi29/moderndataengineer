@@ -3,8 +3,8 @@
 > **Repository-Hosted Visuals**: All 37 high-resolution cheatsheet posters and reference pages are hosted exclusively in GitHub rather than published as static web assets on `moderndataengineer.uk`.
 
 - **Canonical Cheatsheets**: [`assets/cheatsheets/`](../../assets/cheatsheets) (37 `.webp` files)
-- **Databricks Subset**: [`santoshjammi29/databricks-handbook/assets/cheatsheets`](https://github.com/santoshjammi29/databricks-handbook/tree/main/assets/cheatsheets)
-- **PySpark & Spark Subset**: [`santoshjammi29/pyspark-handbook/assets/cheatsheets`](https://github.com/santoshjammi29/pyspark-handbook/tree/main/assets/cheatsheets)
+- **Databricks Subset**: [`santoshjammi29/data-engineering-handbook/tree/main/databricks`](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/assets/cheatsheets)
+- **PySpark & Spark Subset**: [`santoshjammi29/data-engineering-handbook/tree/main/pyspark`](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/pyspark/assets/cheatsheets)
 
 ## Visual Index
 

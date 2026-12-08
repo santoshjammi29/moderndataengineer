@@ -1,7 +1,7 @@
 # Master Whiteboard Architecture Blueprints: Pillars & Playbooks
 
 > **Comprehensive Whiteboard Blueprint Library**  
-> Based on the authoritative content from the [Data Engineering Interview Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/interview-preparation).  
+> Based on the authoritative content from the [Data Engineering Interview Handbook](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/interview-preparation).  
 > Designed according to the **Dual-Plane (Control vs. Data Flow)** and **3-Panel Under-the-Hood** whiteboard architectural standards.
 
 ---
