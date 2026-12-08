@@ -36,7 +36,7 @@ REPOSITORIES = {
     },
     "databricks-handbook": {
         "slug": "databricks-handbook",
-        "github": "santoshjammi29/databricks-handbook",
+        "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks",
         "name": "Databricks Handbook",
         "role": "105 Databricks production recipes, Unity Catalog governance, Delta Lake 3.x, Lakeflow, Serverless, DABs, FinOps",
         "primary_pillar": "Databricks Platform & Lakehouse",
@@ -45,7 +45,7 @@ REPOSITORIES = {
     },
     "pyspark-handbook": {
         "slug": "pyspark-handbook",
-        "github": "santoshjammi29/pyspark-handbook",
+        "github": "santoshjammi29/data-engineering-handbook/tree/main/pyspark",
         "name": "PySpark Handbook",
         "role": "105 PySpark code use cases, Catalyst internals, Tungsten memory, AQE, Arrow UDFs, skew salting",
         "primary_pillar": "Apache Spark & Distributed Compute",
@@ -54,7 +54,7 @@ REPOSITORIES = {
     },
     "sql-handbook": {
         "slug": "sql-handbook",
-        "github": "santoshjammi29/sql-handbook",
+        "github": "santoshjammi29/data-engineering-handbook/tree/main/sql",
         "name": "SQL Handbook",
         "role": "105 SQL production exercises, query execution plans, MPP distributed joins, MVCC concurrency",
         "primary_pillar": "SQL Server & Database Architecture",
@@ -63,7 +63,7 @@ REPOSITORIES = {
     },
     "dbt-handbook": {
         "slug": "dbt-handbook",
-        "github": "santoshjammi29/sql-handbook/tree/main/dbt",
+        "github": "santoshjammi29/data-engineering-handbook/tree/main/sql/dbt",
         "name": "dbt Handbook",
         "role": "Production analytics engineering: dbt Mesh, Microbatch incremental, contracts, unit tests, Semantic Layer",
         "primary_pillar": "dbt & Analytics Engineering",
@@ -72,7 +72,7 @@ REPOSITORIES = {
     },
     "streaming-handbook": {
         "slug": "streaming-handbook",
-        "github": "santoshjammi29/data-system-design-handbook/tree/main/streaming",
+        "github": "santoshjammi29/data-engineering-handbook/tree/main/data-system-design/streaming",
         "name": "Streaming Handbook",
         "role": "Distributed event streaming: Kafka 3.9 KRaft, Apache Flink stateful processing, RocksDB, CDC Debezium",
         "primary_pillar": "Real-Time Streaming & Event Architecture",
@@ -81,7 +81,7 @@ REPOSITORIES = {
     },
     "dataops-cicd-handbook": {
         "slug": "dataops-cicd-handbook",
-        "github": "santoshjammi29/dataops-cicd-handbook",
+        "github": "santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd",
         "name": "DataOps & CI/CD Handbook",
         "role": "Platform engineering: GitOps, Terraform & Bicep IaC, Write-Audit-Publish, Data Diff, Slim CI",
         "primary_pillar": "Apache Airflow & Orchestration",
@@ -90,7 +90,7 @@ REPOSITORIES = {
     },
     "data-system-design-handbook": {
         "slug": "data-system-design-handbook",
-        "github": "santoshjammi29/data-system-design-handbook",
+        "github": "santoshjammi29/data-engineering-handbook/tree/main/data-system-design",
         "name": "System Design Handbook",
         "role": "Distributed systems architecture: Table formats (Delta, Iceberg, Hudi), catalog federation, Liquid Clustering",
         "primary_pillar": "Modern Lakehouse Architectures",
@@ -99,7 +99,7 @@ REPOSITORIES = {
     },
     "data-engineering-interview-handbook": {
         "slug": "data-engineering-interview-handbook",
-        "github": "santoshjammi29/data-system-design-handbook/tree/main/interview-preparation",
+        "github": "santoshjammi29/data-engineering-handbook/tree/main/data-system-design/interview-preparation",
         "name": "Interview Handbook",
         "role": "Architectural defense playbook: 20 Knowledge Pillars, 10 125-series playbooks, 595+ production questions",
         "primary_pillar": "General Data Engineering & Modeling",
@@ -108,7 +108,7 @@ REPOSITORIES = {
     },
     "azure-cheat-sheet": {
         "slug": "azure-cheat-sheet",
-        "github": "santoshjammi29/databricks-handbook/tree/main/azure-reference",
+        "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks/azure-reference",
         "name": "Azure Cheat Sheet",
         "role": "Azure Lakehouse & Infrastructure: Microsoft Fabric OneLake, Synapse, Bicep IaC, vector cheat sheets",
         "primary_pillar": "Microsoft Fabric & OneLake",
@@ -117,7 +117,7 @@ REPOSITORIES = {
     },
     "azure-databricks-project-blueprints": {
         "slug": "azure-databricks-project-blueprints",
-        "github": "santoshjammi29/databricks-handbook/tree/main/projects/blueprints",
+        "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/blueprints",
         "name": "Databricks Project Blueprints",
         "role": "3 Full-scale production reference architectures: Retail Omnichannel Lakehouse, Real-time Fraud, Warehouse Cutover",
         "primary_pillar": "Databricks Platform & Lakehouse",
@@ -126,7 +126,7 @@ REPOSITORIES = {
     },
     "enterprise-banking-risk-alm-lakehouse": {
         "slug": "enterprise-banking-risk-alm-lakehouse",
-        "github": "santoshjammi29/databricks-handbook/tree/main/projects/banking-risk",
+        "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/banking-risk",
         "name": "Banking Risk Lakehouse",
         "role": "European banking compliance (DNB, ECB, BCBS 239), IFRS 9 ECL calculations, and IRRBB ALM Monte Carlo simulations",
         "primary_pillar": "Modern Lakehouse Architectures",
@@ -135,7 +135,7 @@ REPOSITORIES = {
     },
     "spark-experiments": {
         "slug": "spark-experiments",
-        "github": "santoshjammi29/pyspark-handbook/tree/main/experiments",
+        "github": "santoshjammi29/data-engineering-handbook/tree/main/pyspark/experiments",
         "name": "Spark Experiments",
         "role": "Empirical laboratory: Reproducible data skew generation (1M+ rows), two-phase salting benchmarks, query plan analysis",
         "primary_pillar": "Apache Spark & Distributed Compute",
@@ -144,7 +144,7 @@ REPOSITORIES = {
     },
     "security-handbook": {
         "slug": "security-handbook",
-        "github": "santoshjammi29/dataops-cicd-handbook/tree/main/security",
+        "github": "santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/security",
         "name": "Security Handbook",
         "role": "Enterprise security patterns: Cloud perimeter, DevSecOps, ETL/ELT governance, Databricks Unity Catalog, ADF, Python cryptography",
         "primary_pillar": "Security, Governance & Compliance",
@@ -426,15 +426,15 @@ def generate_roadmap_md(repo_key: str, meta: dict, entries: list) -> str:
         "",
         "Explore interactive roadmaps across all 14 pillars of the lakehouse ecosystem:",
         "- [Modern Data Engineer Central Hub](https://moderndataengineer.uk)",
-        "- [Databricks Handbook](https://github.com/santoshjammi29/databricks-handbook)",
-        "- [PySpark Handbook](https://github.com/santoshjammi29/pyspark-handbook)",
-        "- [SQL Handbook](https://github.com/santoshjammi29/sql-handbook)",
-        "- [dbt Handbook](https://github.com/santoshjammi29/sql-handbook/tree/main/dbt)",
-        "- [Streaming Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/streaming)",
-        "- [DataOps & CI/CD Handbook](https://github.com/santoshjammi29/dataops-cicd-handbook)",
-        "- [System Design Handbook](https://github.com/santoshjammi29/data-system-design-handbook)",
-        "- [Interview Handbook](https://github.com/santoshjammi29/data-system-design-handbook/tree/main/interview-preparation)",
-        "- [Security Handbook](https://github.com/santoshjammi29/dataops-cicd-handbook/tree/main/security)"
+        "- [Databricks Handbook](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks)",
+        "- [PySpark Handbook](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/pyspark)",
+        "- [SQL Handbook](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/sql)",
+        "- [dbt Handbook](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/sql/dbt)",
+        "- [Streaming Handbook](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/streaming)",
+        "- [DataOps & CI/CD Handbook](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd)",
+        "- [System Design Handbook](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design)",
+        "- [Interview Handbook](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/interview-preparation)",
+        "- [Security Handbook](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/security)"
     ])
 
     return "\n".join(lines) + "\n"

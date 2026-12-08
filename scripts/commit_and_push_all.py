@@ -18,11 +18,8 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 
 REPOSITORIES = [
     ("moderndataengineer", "santoshjammi29/moderndataengineer", "Modern Data Engineer Web Hub"),
-    ("databricks-handbook", "santoshjammi29/databricks-handbook", "Databricks Handbook"),
-    ("pyspark-handbook", "santoshjammi29/pyspark-handbook", "PySpark Handbook"),
-    ("sql-handbook", "santoshjammi29/sql-handbook", "SQL Handbook"),
-    ("dataops-cicd-handbook", "santoshjammi29/dataops-cicd-handbook", "DataOps & CI/CD Handbook"),
-    ("data-system-design-handbook", "santoshjammi29/data-system-design-handbook", "System Design Handbook"),
+    ("data-engineering-handbook", "santoshjammi29/data-engineering-handbook", "Data Engineering Handbook"),
+    ("SantoshJammiProfile", "santoshjammi29/SantoshJammiProfile", "Santosh Jammi Profile"),
 ]
 
 COMMIT_MSG = "feat: organize topics and roadmaps by functional section then difficulty with default collapsed decks"

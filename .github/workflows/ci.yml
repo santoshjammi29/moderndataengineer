@@ -132,9 +132,20 @@ jobs:
   # JOB 4: Centralized Handbook Guardrails
   # ──────────────────────────────────────────────────────────────────────────
   handbook-ci:
-    uses: santoshjammi29/.github/.github/workflows/handbook-ci.yml@2566cd88ba4bddd0ecd4cf957110282fd3d13c6f # Shared handbook CI
-    with:
-      # moderndataengineer is the Next.js/Cloudflare web hub using ecosystem-manifest.json instead of manifest.json.
-      require_manifest: false
-      # Core JSON banks (up to 5.8 MB) and 11 published A4 PDFs exceed 500 KB.
-      max_file_kb: 12000
+    name: Static Handbook Validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Validate Handbook Structure, Links & Guardrails
+        uses: ./.github/actions/validate-handbook
+        with:
+          # moderndataengineer is the Next.js/Cloudflare web hub using ecosystem-manifest.json instead of manifest.json.
+          require_manifest: false
+          # Core JSON banks (up to 5.8 MB) and 11 published A4 PDFs exceed 500 KB.
+          max_file_kb: 12000

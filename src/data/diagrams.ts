@@ -3032,7 +3032,7 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
       "Supports DNB, ECB, FINREP, COREP, IFRS 9, and IRRBB regulatory reporting auditability",
       "Strict PII masking, Row-Level Security (RLS), and immutable audit logging via Unity Catalog"
     ],
-    "docLink": "https://github.com/santoshjammi29/databricks-handbook/tree/main/projects/banking-risk"
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/banking-risk"
   },
   {
     "id": "zero-trust-lakehouse-security-architecture",
@@ -3084,6 +3084,6 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
       "Meets SOC 2 Type II, ISO 27001, GDPR, and financial regulator network isolation controls",
       "Full cryptographic kill-switch capability via Customer-Managed Keys (CMK) in cloud KMS/Key Vault"
     ],
-    "docLink": "https://github.com/santoshjammi29/dataops-cicd-handbook/tree/main/security"
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/security"
   }
 ];
