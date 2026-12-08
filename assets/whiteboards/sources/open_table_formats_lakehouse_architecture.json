@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 859
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -20,7 +20,7 @@
       "subtitle": "JSON Transaction Log + Liquid Clustering",
       "role": "metadata",
       "x": 29,
-      "y": 107,
+      "y": 98,
       "width": 423,
       "height": 469,
       "bullets": [
@@ -28,6 +28,16 @@
         "Deletes: Deletion Vectors (compact .bin Roaring Bitmaps) for fast Merge-on-Read",
         "Layout: Liquid Clustering (Hilbert curves, metadata-only evolution, zero full-table rewrite)",
         "Interoperability: Delta UniForm auto-generates Iceberg & Hudi metadata with zero data copy"
+      ],
+      "badges": [
+        {
+          "text": "Liquid Clustering",
+          "color": "blue"
+        },
+        {
+          "text": "UniForm",
+          "color": "green"
+        }
       ]
     },
     {
@@ -36,7 +46,7 @@
       "subtitle": "3-Tier Snapshot Tree + Hidden Partitioning",
       "role": "governance",
       "x": 476,
-      "y": 107,
+      "y": 98,
       "width": 423,
       "height": 469,
       "bullets": [
@@ -44,6 +54,16 @@
         "Deletes: Positional & Equality Delete Files (Parquet/ORC/Avro, defaulting to Parquet)",
         "Schema & Partition Evolution: Field-ID based, 100% metadata-only (no data rewrite)",
         "Interoperability: REST Catalog standard across Spark, Trino, Flink, Snowflake, BigQuery & DuckDB"
+      ],
+      "badges": [
+        {
+          "text": "Hidden Partitioning",
+          "color": "purple"
+        },
+        {
+          "text": "REST Catalog",
+          "color": "blue"
+        }
       ]
     },
     {
@@ -52,7 +72,7 @@
       "subtitle": "Timeline Log + Record-Level Indexing",
       "role": "alternative",
       "x": 924,
-      "y": 107,
+      "y": 98,
       "width": 423,
       "height": 469,
       "bullets": [
@@ -60,6 +80,16 @@
         "Table Types: Copy-on-Write (CoW) for read-heavy & Merge-on-Read (MoR) for high-frequency upserts",
         "Indexing: Record-level Bloom, Bucket & Secondary indexes accelerate streaming CDC upserts",
         "Interoperability: Apache XTable translates metadata between Hudi, Delta & Iceberg"
+      ],
+      "badges": [
+        {
+          "text": "CoW & MoR",
+          "color": "orange"
+        },
+        {
+          "text": "Record Index",
+          "color": "red"
+        }
       ]
     },
     {
@@ -67,7 +97,7 @@
       "title": "Shared Open Storage Foundation — Cloud Object Storage (ADLS Gen2 / AWS S3 / GCS)",
       "role": "primary",
       "x": 29,
-      "y": 602,
+      "y": 593,
       "width": 1318,
       "height": 141,
       "bullets": [
@@ -82,11 +112,11 @@
       "points": [
         [
           241,
-          577
+          567
         ],
         [
           241,
-          602
+          593
         ]
       ],
       "kind": "data"
@@ -96,11 +126,11 @@
       "points": [
         [
           688,
-          577
+          567
         ],
         [
           688,
-          602
+          593
         ]
       ],
       "kind": "data"
@@ -110,11 +140,11 @@
       "points": [
         [
           1135,
-          577
+          567
         ],
         [
           1135,
-          602
+          593
         ]
       ],
       "kind": "data"

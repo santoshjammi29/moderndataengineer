@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 795
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -20,7 +20,7 @@
       "subtitle": "Deterministic Hash Keys",
       "role": "alternative",
       "x": 29,
-      "y": 124,
+      "y": 115,
       "width": 249,
       "height": 521,
       "bullets": [
@@ -36,7 +36,7 @@
       "title": "Hub_Customer (Business Key)",
       "role": "metadata",
       "x": 335,
-      "y": 124,
+      "y": 115,
       "width": 327,
       "height": 158,
       "bullets": [
@@ -50,7 +50,7 @@
       "title": "Sat_Customer_Details (Insert-Only)",
       "role": "governance",
       "x": 335,
-      "y": 305,
+      "y": 296,
       "width": 327,
       "height": 158,
       "bullets": [
@@ -64,7 +64,7 @@
       "title": "Link_Customer_Order (Many-to-Many)",
       "role": "legacy",
       "x": 335,
-      "y": 487,
+      "y": 478,
       "width": 327,
       "height": 158,
       "bullets": [
@@ -79,7 +79,7 @@
       "subtitle": "Query-Acceleration & Rules",
       "role": "alternative",
       "x": 727,
-      "y": 167,
+      "y": 158,
       "width": 292,
       "height": 435,
       "bullets": [
@@ -95,7 +95,7 @@
       "subtitle": "Kimball Star Schemas",
       "role": "primary",
       "x": 1079,
-      "y": 167,
+      "y": 158,
       "width": 267,
       "height": 435,
       "bullets": [
@@ -113,11 +113,11 @@
       "points": [
         [
           279,
-          201
+          192
         ],
         [
           335,
-          201
+          192
         ]
       ],
       "kind": "data",
@@ -128,11 +128,11 @@
       "points": [
         [
           279,
-          385
+          375
         ],
         [
           335,
-          385
+          375
         ]
       ],
       "kind": "data",
@@ -143,11 +143,11 @@
       "points": [
         [
           279,
-          564
+          555
         ],
         [
           335,
-          564
+          555
         ]
       ],
       "kind": "data",
@@ -158,11 +158,11 @@
       "points": [
         [
           499,
-          305
+          296
         ],
         [
           499,
-          282
+          273
         ]
       ],
       "kind": "control",
@@ -173,11 +173,11 @@
       "points": [
         [
           662,
-          201
+          192
         ],
         [
           727,
-          261
+          252
         ]
       ],
       "kind": "data",
@@ -188,11 +188,11 @@
       "points": [
         [
           662,
-          385
+          375
         ],
         [
           727,
-          385
+          375
         ]
       ],
       "kind": "data",
@@ -203,11 +203,11 @@
       "points": [
         [
           662,
-          564
+          555
         ],
         [
           727,
-          500
+          491
         ]
       ],
       "kind": "data",
@@ -218,11 +218,11 @@
       "points": [
         [
           1019,
-          385
+          375
         ],
         [
           1079,
-          385
+          375
         ]
       ],
       "kind": "data",
@@ -231,10 +231,10 @@
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 663,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 648,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

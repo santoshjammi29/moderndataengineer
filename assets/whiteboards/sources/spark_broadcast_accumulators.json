@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 800
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -20,7 +20,7 @@
       "subtitle": "BitTorrent-Style P2P Distribution (TorrentBroadcast)",
       "role": "metadata",
       "x": 29,
-      "y": 112,
+      "y": 102,
       "width": 636,
       "height": 538,
       "bullets": [
@@ -29,7 +29,7 @@
         "Each Executor stores ONE private local copy in Storage Memory shared across all task threads on that executor.",
         "Zero per-task serialization overhead — ideal for BroadcastHashJoin & lookup dicts."
       ],
-      "code": "bc_rates = spark.sparkContext.broadcast(fx_dict),# Inside task: read-only lookup via bc_rates.value"
+      "code": "bc_rates = spark.sparkContext.broadcast(fx_dict)\n# Inside task: read-only lookup via bc_rates.value"
     },
     {
       "id": "box-2",
@@ -37,7 +37,7 @@
       "subtitle": "Driver-Readable Only — Watch Speculation & Retry Double-Counting!",
       "role": "alternative",
       "x": 710,
-      "y": 112,
+      "y": 102,
       "width": 636,
       "height": 538,
       "bullets": [
@@ -46,17 +46,17 @@
         "CRITICAL CAVEAT: Inside Transformations (map/filter), task retries or speculative execution can DOUBLE-COUNT values! Only guaranteed exact inside Actions (foreach).",
         "Prefer Spark SQL aggregates or DLT Expectations for business-critical counts."
       ],
-      "code": "bad_rows = spark.sparkContext.accumulator(0),# Task: bad_rows.add(1)   (write-only on executor),# Driver: print(bad_rows.value)  (read on driver)"
+      "code": "bad_rows = spark.sparkContext.accumulator(0)\n# Task: bad_rows.add(1)   (write-only on executor)\n# Driver: print(bad_rows.value)  (read on driver)"
     }
   ],
   "connectors": [],
   "rawConnectors": [],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 668,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 652,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

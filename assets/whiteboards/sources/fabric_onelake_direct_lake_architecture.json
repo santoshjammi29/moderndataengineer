@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 911
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -19,9 +19,9 @@
       "title": "Import Mode (Legacy Semantic Copy)",
       "role": "legacy",
       "x": 45,
-      "y": 167,
+      "y": 152,
       "width": 370,
-      "height": 220,
+      "height": 200,
       "bullets": [
         "Full data copy into Power BI cache",
         "High CU consumption during scheduled refresh",
@@ -34,9 +34,9 @@
       "title": "DirectQuery Mode (No Cache)",
       "role": "alternative",
       "x": 45,
-      "y": 409,
+      "y": 373,
       "width": 370,
-      "height": 205,
+      "height": 186,
       "bullets": [
         "No data copy (queries push down to SQL)",
         "Slow DAX query translation to SQL",
@@ -49,9 +49,9 @@
       "title": "Direct Lake Mode (Gold Standard)",
       "role": "primary",
       "x": 463,
-      "y": 167,
+      "y": 152,
       "width": 451,
-      "height": 594,
+      "height": 540,
       "kind": "container",
       "children": [
         {
@@ -59,9 +59,10 @@
           "title": "Zero-Copy OneLake Shortcuts",
           "role": "nestedPrimary",
           "x": 492,
-          "y": 222,
+          "y": 202,
           "width": 392,
-          "height": 125,
+          "height": 113,
+          "align": "center",
           "body": "Virtual symlinks to ADLS Gen2 / S3 / GCS Delta Parquet files (V-Order optimized) — no semantic copy; upstream Bronze -> Silver -> Gold ETL still runs in Spark/dbt"
         },
         {
@@ -69,9 +70,10 @@
           "title": "VertiPaq On-Demand Column Loading",
           "role": "nestedPrimary",
           "x": 492,
-          "y": 403,
+          "y": 366,
           "width": 392,
-          "height": 135,
+          "height": 123,
+          "align": "center",
           "body": "First DAX query transcodes ONLY referenced Delta Parquet columns into VertiPaq RAM on-demand, delivering Import-mode speed with near real-time freshness"
         },
         {
@@ -79,9 +81,10 @@
           "title": "Metadata Framing Operation",
           "role": "metadata",
           "x": 492,
-          "y": 595,
+          "y": 542,
           "width": 392,
-          "height": 140,
+          "height": 127,
+          "align": "center",
           "body": "Lightweight metadata sync binds Semantic Model to latest Delta commit version in milliseconds (separate from column loading — does NOT load data into RAM)"
         }
       ]
@@ -91,9 +94,9 @@
       "title": "Decoupled FinOps",
       "role": "governance",
       "x": 961,
-      "y": 167,
+      "y": 152,
       "width": 370,
-      "height": 220,
+      "height": 200,
       "bullets": [
         "OneLake storage costs remain constant per GB",
         "Decoupled from query-time compute Capacity Units (CUs)",
@@ -106,9 +109,9 @@
       "title": "Automatic Fallback Guardrail",
       "role": "metadata",
       "x": 961,
-      "y": 409,
+      "y": 373,
       "width": 370,
-      "height": 208,
+      "height": 189,
       "bullets": [
         "Graceful fallback to DirectQuery (SQL Endpoint)",
         "Triggers ONLY if F-SKU row/memory guardrails exceeded or SQL views queried",
@@ -123,11 +126,11 @@
       "points": [
         [
           664,
-          346
+          315
         ],
         [
           664,
-          403
+          366
         ]
       ],
       "kind": "data"
@@ -137,11 +140,11 @@
       "points": [
         [
           712,
-          403
+          366
         ],
         [
           712,
-          346
+          315
         ]
       ],
       "kind": "data"
@@ -151,11 +154,11 @@
       "points": [
         [
           664,
-          537
+          489
         ],
         [
           664,
-          595
+          542
         ]
       ],
       "kind": "control"
@@ -165,11 +168,11 @@
       "points": [
         [
           712,
-          595
+          542
         ],
         [
           712,
-          537
+          489
         ]
       ],
       "kind": "control"
@@ -179,15 +182,15 @@
       "points": [
         [
           1146,
-          618
+          562
         ],
         [
           1146,
-          665
+          605
         ],
         [
           884,
-          665
+          605
         ]
       ],
       "kind": "control"
@@ -195,10 +198,10 @@
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 779,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 704,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

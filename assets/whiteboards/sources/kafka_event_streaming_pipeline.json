@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 804
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -19,7 +19,7 @@
       "title": "KRaft Controller Quorum (Raft Consensus — Zero ZooKeeper)",
       "role": "governance",
       "x": 29,
-      "y": 107,
+      "y": 98,
       "width": 1318,
       "height": 98,
       "bullets": [
@@ -32,7 +32,7 @@
       "subtitle": "Ordered, Zero-Duplicate Writes",
       "role": "alternative",
       "x": 29,
-      "y": 257,
+      "y": 247,
       "width": 275,
       "height": 397,
       "bullets": [
@@ -48,7 +48,7 @@
       "subtitle": "Zero-Copy OS Page Cache Engine",
       "role": "legacy",
       "x": 358,
-      "y": 257,
+      "y": 247,
       "width": 404,
       "height": 397,
       "bullets": [
@@ -65,7 +65,7 @@
       "subtitle": "Cooperative Sticky Rebalance",
       "role": "metadata",
       "x": 815,
-      "y": 257,
+      "y": 247,
       "width": 267,
       "height": 397,
       "bullets": [
@@ -81,7 +81,7 @@
       "subtitle": "Lakehouse & Real-Time",
       "role": "primary",
       "x": 1135,
-      "y": 257,
+      "y": 247,
       "width": 212,
       "height": 397,
       "bullets": [
@@ -99,11 +99,11 @@
       "points": [
         [
           304,
-          449
+          439
         ],
         [
           358,
-          449
+          439
         ]
       ],
       "kind": "data",
@@ -114,11 +114,11 @@
       "points": [
         [
           762,
-          449
+          439
         ],
         [
           815,
-          449
+          439
         ]
       ],
       "kind": "data",
@@ -129,11 +129,11 @@
       "points": [
         [
           1082,
-          449
+          439
         ],
         [
           1135,
-          449
+          439
         ]
       ],
       "kind": "data",
@@ -144,11 +144,11 @@
       "points": [
         [
           560,
-          205
+          196
         ],
         [
           560,
-          257
+          247
         ]
       ],
       "kind": "control",
@@ -159,11 +159,11 @@
       "points": [
         [
           949,
-          205
+          196
         ],
         [
           949,
-          257
+          247
         ]
       ],
       "kind": "control",
@@ -172,10 +172,10 @@
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 672,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 656,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

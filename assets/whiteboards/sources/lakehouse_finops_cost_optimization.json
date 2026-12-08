@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 799
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -19,7 +19,7 @@
       "title": "1. Compute Right-Sizing & Policies",
       "role": "legacy",
       "x": 29,
-      "y": 112,
+      "y": 102,
       "width": 423,
       "height": 269,
       "bullets": [
@@ -34,7 +34,7 @@
       "title": "2. Serverless & Spot / Capacity Smoothing",
       "role": "metadata",
       "x": 476,
-      "y": 112,
+      "y": 102,
       "width": 423,
       "height": 269,
       "bullets": [
@@ -49,7 +49,7 @@
       "title": "3. Storage Lifecycle & Hygiene",
       "role": "primary",
       "x": 924,
-      "y": 112,
+      "y": 102,
       "width": 423,
       "height": 269,
       "bullets": [
@@ -64,13 +64,27 @@
       "title": "4. FinOps Chargeback, Mandatory Tagging & Anomaly Alerting (system.billing.usage)",
       "role": "governance",
       "x": 29,
-      "y": 436,
+      "y": 427,
       "width": 1318,
       "height": 213,
       "bullets": [
         "Enforce mandatory tags (cost_center, domain, env, pipeline_id) on every Cluster Policy & SQL Warehouse.",
         "Untagged interactive clusters receive automated one-way Auto-Shutdown signals & owner notifications.",
         "Daily FinOps dashboard queries system.billing.usage + system.billing.list_prices to alert on >20% daily spend anomalies."
+      ],
+      "badges": [
+        {
+          "text": "system.billing.usage",
+          "color": "purple"
+        },
+        {
+          "text": "Mandatory Tags",
+          "color": "blue"
+        },
+        {
+          "text": "Auto-Termination",
+          "color": "red"
+        }
       ]
     }
   ],
@@ -81,11 +95,11 @@
       "points": [
         [
           241,
-          436
+          427
         ],
         [
           241,
-          380
+          371
         ]
       ],
       "kind": "control",
@@ -96,11 +110,11 @@
       "points": [
         [
           688,
-          380
+          371
         ],
         [
           688,
-          436
+          427
         ]
       ],
       "kind": "data",
@@ -111,11 +125,11 @@
       "points": [
         [
           1135,
-          380
+          371
         ],
         [
           1135,
-          436
+          427
         ]
       ],
       "kind": "data",
@@ -124,10 +138,10 @@
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 667,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 652,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

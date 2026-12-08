@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 812
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -19,7 +19,7 @@
       "title": "dbt source freshness",
       "role": "alternative",
       "x": 29,
-      "y": 107,
+      "y": 98,
       "width": 267,
       "height": 128,
       "bullets": [
@@ -32,7 +32,7 @@
       "title": "dbt snapshot (SCD Type 2)",
       "role": "alternative",
       "x": 361,
-      "y": 107,
+      "y": 98,
       "width": 275,
       "height": 128,
       "bullets": [
@@ -45,7 +45,7 @@
       "title": "dbt test & Model Contracts",
       "role": "governance",
       "x": 705,
-      "y": 107,
+      "y": 98,
       "width": 292,
       "height": 128,
       "bullets": [
@@ -58,7 +58,7 @@
       "title": "dbt Semantic Layer (MetricFlow)",
       "role": "primary",
       "x": 1058,
-      "y": 107,
+      "y": 98,
       "width": 289,
       "height": 128,
       "bullets": [
@@ -72,7 +72,7 @@
       "subtitle": "sources.yml declarations",
       "role": "alternative",
       "x": 29,
-      "y": 304,
+      "y": 294,
       "width": 267,
       "height": 358,
       "bullets": [
@@ -87,7 +87,7 @@
       "subtitle": "1:1 Clean Views",
       "role": "metadata",
       "x": 361,
-      "y": 304,
+      "y": 294,
       "width": 275,
       "height": 358,
       "bullets": [
@@ -95,7 +95,7 @@
         "Zero joins or aggregations",
         "Lightweight view materialization"
       ],
-      "code": "{{ config(materialized='view') }},SELECT id AS order_id,,  CAST(amt AS DECIMAL(18,2)) AS amt,FROM {{ source('raw', 'orders') }}"
+      "code": "{{ config(materialized='view') }}\nSELECT id AS order_id,\n  CAST(amt AS DECIMAL(18,2)) AS amt\nFROM {{ source('raw', 'orders') }}"
     },
     {
       "id": "box-7",
@@ -103,7 +103,7 @@
       "subtitle": "Business Logic & Ephemeral CTEs",
       "role": "governance",
       "x": 705,
-      "y": 304,
+      "y": 294,
       "width": 292,
       "height": 358,
       "bullets": [
@@ -111,7 +111,7 @@
         "Materialized as ephemeral or incremental",
         "Encapsulates reusable domain rules"
       ],
-      "code": "{{ config(materialized='ephemeral') }},SELECT o.*, p.payment_method,FROM {{ ref('stg_orders') }} o,LEFT JOIN {{ ref('stg_payments') }} p,  ON o.order_id = p.order_id"
+      "code": "{{ config(materialized='ephemeral') }}\nSELECT o.*, p.payment_method\nFROM {{ ref('stg_orders') }} o\nLEFT JOIN {{ ref('stg_payments') }} p\n  ON o.order_id = p.order_id"
     },
     {
       "id": "box-8",
@@ -119,7 +119,7 @@
       "subtitle": "Incremental & Microbatch Tables",
       "role": "primary",
       "x": 1058,
-      "y": 304,
+      "y": 294,
       "width": 289,
       "height": 358,
       "bullets": [
@@ -127,7 +127,7 @@
         "Atomic MERGE via unique_key='order_id'",
         "Versioned public model contracts (dbt Mesh)"
       ],
-      "code": "{{ config(,  materialized='incremental',,  unique_key='order_id',) }},{% if is_incremental() %},WHERE updated_at > (SELECT max(updated_at) FROM {{ this }}),{% endif %}"
+      "code": "{{ config(\n  materialized='incremental',\n  unique_key='order_id'\n) }}\n{% if is_incremental() %}\nWHERE updated_at > (SELECT max(updated_at) FROM {{ this }})\n{% endif %}"
     }
   ],
   "connectors": [],
@@ -137,11 +137,11 @@
       "points": [
         [
           163,
-          235
+          226
         ],
         [
           163,
-          304
+          294
         ]
       ],
       "kind": "control",
@@ -152,11 +152,11 @@
       "points": [
         [
           224,
-          304
+          294
         ],
         [
           421,
-          235
+          226
         ]
       ],
       "kind": "data",
@@ -167,11 +167,11 @@
       "points": [
         [
           296,
-          483
+          473
         ],
         [
           361,
-          483
+          473
         ]
       ],
       "kind": "data",
@@ -182,11 +182,11 @@
       "points": [
         [
           636,
-          483
+          473
         ],
         [
           705,
-          483
+          473
         ]
       ],
       "kind": "data",
@@ -197,11 +197,11 @@
       "points": [
         [
           998,
-          483
+          473
         ],
         [
           1058,
-          483
+          473
         ]
       ],
       "kind": "data",
@@ -212,11 +212,11 @@
       "points": [
         [
           808,
-          235
+          226
         ],
         [
           499,
-          304
+          294
         ]
       ],
       "kind": "control"
@@ -226,11 +226,11 @@
       "points": [
         [
           851,
-          235
+          226
         ],
         [
           851,
-          304
+          294
         ]
       ],
       "kind": "control",
@@ -241,11 +241,11 @@
       "points": [
         [
           903,
-          235
+          226
         ],
         [
           1127,
-          304
+          294
         ]
       ],
       "kind": "control"
@@ -255,11 +255,11 @@
       "points": [
         [
           1202,
-          304
+          294
         ],
         [
           1202,
-          235
+          226
         ]
       ],
       "kind": "data",
@@ -268,10 +268,10 @@
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 680,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 664,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 812
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -19,7 +19,7 @@
       "title": "Account-Level Identity & Unity Catalog Metastore (1 Metastore per Cloud Region)",
       "role": "governance",
       "x": 29,
-      "y": 107,
+      "y": 98,
       "width": 1318,
       "height": 102,
       "bullets": [
@@ -31,7 +31,7 @@
       "title": "3-Level Namespace Hierarchy",
       "role": "metadata",
       "x": 29,
-      "y": 261,
+      "y": 252,
       "width": 423,
       "height": 209,
       "bullets": [
@@ -45,7 +45,7 @@
       "title": "Authorized Compute Workspaces",
       "role": "legacy",
       "x": 476,
-      "y": 261,
+      "y": 252,
       "width": 423,
       "height": 209,
       "bullets": [
@@ -59,7 +59,7 @@
       "title": "System Tables & Data Lineage",
       "role": "neutral",
       "x": 924,
-      "y": 261,
+      "y": 252,
       "width": 423,
       "height": 209,
       "bullets": [
@@ -73,7 +73,7 @@
       "title": "Cloud Object Storage (ADLS Gen2 / AWS S3 / GCS) via Storage Credentials & External Locations",
       "role": "primary",
       "x": 29,
-      "y": 521,
+      "y": 512,
       "width": 1318,
       "height": 141,
       "bullets": [
@@ -88,11 +88,11 @@
       "points": [
         [
           241,
-          210
+          200
         ],
         [
           241,
-          261
+          252
         ]
       ],
       "kind": "control",
@@ -103,11 +103,11 @@
       "points": [
         [
           688,
-          210
+          200
         ],
         [
           688,
-          261
+          252
         ]
       ],
       "kind": "control",
@@ -118,11 +118,11 @@
       "points": [
         [
           1135,
-          261
+          252
         ],
         [
           1135,
-          210
+          200
         ]
       ],
       "kind": "control",
@@ -133,11 +133,11 @@
       "points": [
         [
           688,
-          470
+          461
         ],
         [
           688,
-          521
+          512
         ]
       ],
       "kind": "data",
@@ -146,10 +146,10 @@
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 680,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 665,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

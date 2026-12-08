@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 791
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -19,7 +19,7 @@
       "title": "DimCustomer (SCD Type 2)",
       "role": "metadata",
       "x": 29,
-      "y": 112,
+      "y": 102,
       "width": 310,
       "height": 218,
       "bullets": [
@@ -34,7 +34,7 @@
       "title": "DimProduct",
       "role": "primary",
       "x": 390,
-      "y": 112,
+      "y": 102,
       "width": 310,
       "height": 218,
       "bullets": [
@@ -48,7 +48,7 @@
       "title": "DimDate (Conformed)",
       "role": "alternative",
       "x": 752,
-      "y": 112,
+      "y": 102,
       "width": 275,
       "height": 218,
       "bullets": [
@@ -62,7 +62,7 @@
       "title": "DimStore (Conformed)",
       "role": "alternative",
       "x": 1070,
-      "y": 112,
+      "y": 102,
       "width": 277,
       "height": 218,
       "bullets": [
@@ -77,7 +77,7 @@
       "subtitle": "All 4 Conformed Foreign Keys Explicitly Present",
       "role": "legacy",
       "x": 335,
-      "y": 385,
+      "y": 375,
       "width": 482,
       "height": 256,
       "bullets": [
@@ -92,7 +92,7 @@
       "title": "Kimball 4-Step Process & 3 Fact Archetypes",
       "role": "governance",
       "x": 869,
-      "y": 385,
+      "y": 375,
       "width": 478,
       "height": 256,
       "bullets": [
@@ -109,11 +109,11 @@
       "points": [
         [
           184,
-          329
+          320
         ],
         [
           396,
-          385
+          375
         ]
       ],
       "kind": "data",
@@ -124,11 +124,11 @@
       "points": [
         [
           545,
-          329
+          320
         ],
         [
           545,
-          385
+          375
         ]
       ],
       "kind": "data",
@@ -139,11 +139,11 @@
       "points": [
         [
           889,
-          329
+          320
         ],
         [
           697,
-          385
+          375
         ]
       ],
       "kind": "data",
@@ -154,11 +154,11 @@
       "points": [
         [
           1208,
-          329
+          320
         ],
         [
           817,
-          419
+          409
         ]
       ],
       "kind": "data",
@@ -169,11 +169,11 @@
       "points": [
         [
           817,
-          513
+          503
         ],
         [
           869,
-          513
+          503
         ]
       ],
       "kind": "control",
@@ -182,10 +182,10 @@
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 659,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 643,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

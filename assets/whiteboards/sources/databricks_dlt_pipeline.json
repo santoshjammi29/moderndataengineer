@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 784
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -19,7 +19,7 @@
       "title": "Lakeflow Control Plane — Declarative DAG Resolution, Autoscaling & Event Log",
       "role": "governance",
       "x": 29,
-      "y": 109,
+      "y": 100,
       "width": 1318,
       "height": 94,
       "bullets": [
@@ -32,7 +32,7 @@
       "subtitle": "ADLS Gen2 / S3 / Kafka",
       "role": "alternative",
       "x": 29,
-      "y": 261,
+      "y": 252,
       "width": 282,
       "height": 367,
       "bullets": [
@@ -40,7 +40,7 @@
         "Auto Loader (cloudFiles) incremental file discovery",
         "Schema inference + _rescued_data column"
       ],
-      "code": "spark.readStream,  .format('cloudFiles'),  .option('cloudFiles.format', 'json'),  .load('/Volumes/raw/orders')"
+      "code": "spark.readStream\n  .format('cloudFiles')\n  .option('cloudFiles.format', 'json')\n  .load('/Volumes/raw/orders')"
     },
     {
       "id": "box-3",
@@ -48,7 +48,7 @@
       "subtitle": "Append-Only Raw Ingestion",
       "role": "alternative",
       "x": 373,
-      "y": 261,
+      "y": 252,
       "width": 287,
       "height": 367,
       "bullets": [
@@ -56,7 +56,7 @@
         "Preserves immutable raw payload & ingestion timestamp",
         "Invalid rows routed to quarantine expectations"
       ],
-      "code": "CREATE OR REFRESH STREAMING TABLE,  bronze_orders AS,SELECT *, current_timestamp() AS ts,FROM STREAM read_files('/Volumes/raw')"
+      "code": "CREATE OR REFRESH STREAMING TABLE\n  bronze_orders AS\nSELECT *, current_timestamp() AS ts\nFROM STREAM read_files('/Volumes/raw')"
     },
     {
       "id": "box-4",
@@ -64,7 +64,7 @@
       "subtitle": "APPLY CHANGES INTO (SCD 1 / 2)",
       "role": "metadata",
       "x": 722,
-      "y": 261,
+      "y": 252,
       "width": 298,
       "height": 367,
       "bullets": [
@@ -72,7 +72,7 @@
         "Expectations: CONSTRAINT valid_amt EXPECT (amt > 0) ON VIOLATION DROP ROW",
         "Handles out-of-order updates via SEQUENCE BY"
       ],
-      "code": "CREATE OR REFRESH STREAMING TABLE silver_clean;,APPLY CHANGES INTO LIVE.silver_clean,FROM STREAM(LIVE.bronze_orders),KEYS (order_id) SEQUENCE BY updated_at,STORED AS SCD TYPE 2;"
+      "code": "CREATE OR REFRESH STREAMING TABLE silver_clean;\nAPPLY CHANGES INTO LIVE.silver_clean\nFROM STREAM(LIVE.bronze_orders)\nKEYS (order_id) SEQUENCE BY updated_at\nSTORED AS SCD TYPE 2;"
     },
     {
       "id": "box-5",
@@ -80,7 +80,7 @@
       "subtitle": "Incremental Enzyme Aggregations",
       "role": "primary",
       "x": 1082,
-      "y": 261,
+      "y": 252,
       "width": 265,
       "height": 367,
       "bullets": [
@@ -88,7 +88,7 @@
         "Enzyme engine computes incremental delta refreshes",
         "Liquid Clustered for sub-second DBSQL & BI serving"
       ],
-      "code": "CREATE OR REFRESH,  MATERIALIZED VIEW gold_kpi_summary,AS SELECT region, SUM(amt) AS rev,FROM LIVE.silver_clean,GROUP BY region;"
+      "code": "CREATE OR REFRESH\n  MATERIALIZED VIEW gold_kpi_summary\nAS SELECT region, SUM(amt) AS rev\nFROM LIVE.silver_clean\nGROUP BY region;"
     }
   ],
   "connectors": [],
@@ -98,11 +98,11 @@
       "points": [
         [
           311,
-          444
+          435
         ],
         [
           373,
-          444
+          435
         ]
       ],
       "kind": "data",
@@ -113,11 +113,11 @@
       "points": [
         [
           660,
-          444
+          435
         ],
         [
           722,
-          444
+          435
         ]
       ],
       "kind": "data",
@@ -128,11 +128,11 @@
       "points": [
         [
           1020,
-          444
+          435
         ],
         [
           1082,
-          444
+          435
         ]
       ],
       "kind": "data",
@@ -143,53 +143,65 @@
       "points": [
         [
           517,
-          203
+          194
         ],
         [
           517,
-          261
+          252
         ]
       ],
       "kind": "control",
-      "label": "Checkpoints"
+      "label": "Checkpoints",
+      "labelPosition": {
+        "x": 517,
+        "y": 224
+      }
     },
     {
       "id": "arrow-5",
       "points": [
         [
           871,
-          203
+          194
         ],
         [
           871,
-          261
+          252
         ]
       ],
       "kind": "control",
-      "label": "Expectations"
+      "label": "Expectations",
+      "labelPosition": {
+        "x": 871,
+        "y": 224
+      }
     },
     {
       "id": "arrow-6",
       "points": [
         [
           1214,
-          203
+          194
         ],
         [
           1214,
-          261
+          252
         ]
       ],
       "kind": "control",
-      "label": "Enzyme Refresh"
+      "label": "Enzyme Refresh",
+      "labelPosition": {
+        "x": 1214,
+        "y": 224
+      }
     }
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 652,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 632,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

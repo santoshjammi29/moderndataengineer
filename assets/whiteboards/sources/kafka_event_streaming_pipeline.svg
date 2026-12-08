@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 804" width="1376" height="804" role="img" aria-labelledby="diagram-title diagram-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768" role="img" aria-labelledby="diagram-title diagram-desc">
   <title id="diagram-title">Apache Kafka 3.9+ KRaft Internals &amp; Event Streaming Architecture</title>
   <desc id="diagram-desc">Apache Kafka 3.9+ KRaft Internals &amp; Event Streaming Architecture: KRaft Quorum, Partition Leader/ISR, acks=all, Zero-Copy sendfile() &amp; Cooperative Sticky Consumers</desc>
   <defs>
@@ -25,150 +25,151 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="804" fill="#FFFFFF"/>
+    <rect x="0" y="0" width="1376" height="768" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="36" font-weight="600" letter-spacing="-0.2" fill="#171717">Apache Kafka 3.9+ KRaft Internals &amp; Event Streaming Architecture</text>
-    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">KRaft Quorum, Partition Leader/ISR, acks=all, Zero-Copy sendfile() &amp; Cooperative Sticky Consumers</text>
+    <text x="688.0" y="56.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="35" font-weight="700" letter-spacing="-0.2" fill="#171717">Apache Kafka 3.9+ KRaft Internals &amp; Event Streaming Architecture</text>
+    <text x="688.0" y="86.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="600" letter-spacing="-0.1" fill="#171717">KRaft Quorum, Partition Leader/ISR, acks=all, Zero-Copy sendfile() &amp; Cooperative Sticky Consumers</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="governance" d="M 51.12 107.13 Q 650.32 107.42 1324.90 106.89 C 1337.22 106.87, 1346.95 116.86, 1347.13 128.87 Q 1347.12 156.41 1346.76 183.04 C 1346.86 195.07, 1337.04 205.14, 1325.05 204.81 Q 737.88 204.50 50.87 204.91 C 38.84 205.11, 29.00 195.19, 29.23 183.11 Q 29.10 158.44 29.08 129.03 C 28.89 116.78, 38.77 107.02, 50.83 107.02 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="688.0" y="135.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">KRaft Controller Quorum (Raft Consensus — Zero ZooKeeper)</text>
-<circle cx="51.5" cy="163.2" r="2.9" fill="#171717"/>
-<text x="64.0" y="168.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Manages cluster metadata log (__cluster_metadata), partition leader elections, ISR membership, and topic ACLs with sub-second failover.</text>
+<path data-shape-id="box-1" data-role="governance" d="M 51.12 98.13 Q 650.32 98.42 1324.90 97.89 C 1337.22 97.87, 1346.95 107.86, 1347.13 119.87 Q 1347.12 147.41 1346.76 174.04 C 1346.86 186.07, 1337.04 196.14, 1325.05 195.81 Q 737.88 195.50 50.87 195.91 C 38.84 196.11, 29.00 186.19, 29.23 174.11 Q 29.10 149.44 29.08 120.03 C 28.89 107.78, 38.77 98.02, 50.83 98.02 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="688.0" y="125.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">KRaft Controller Quorum (Raft Consensus — Zero ZooKeeper)</text>
+<circle cx="51.5" cy="153.3" r="2.9" fill="#171717"/>
+<text x="64.0" y="158.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Manages cluster metadata log (__cluster_metadata), partition leader elections, ISR membership, and topic ACLs with sub-second</text>
+<text x="64.0" y="179.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">failover.</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="alternative" d="M 50.92 256.94 Q 156.85 257.06 281.86 256.86 C 294.15 257.02, 303.85 266.72, 304.17 278.97 Q 303.88 467.34 304.22 631.93 C 303.98 644.15, 294.03 654.05, 282.18 653.75 Q 174.50 653.56 51.19 654.04 C 38.95 654.14, 29.14 644.15, 29.23 632.07 Q 29.48 450.86 29.04 279.07 C 29.06 266.73, 38.90 257.13, 50.90 257.05 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="166.5" y="290.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">1. Idempotent</text>
-<text x="166.5" y="314.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Producers</text>
-<text x="166.5" y="340.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Ordered, Zero-Duplicate</text>
-<text x="166.5" y="360.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Writes</text>
-<circle cx="48.5" cy="384.8" r="2.9" fill="#171717"/>
-<text x="61.0" y="390.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">enable.idempotence=true</text>
-<text x="61.0" y="411.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">(PID + Sequence #)</text>
-<circle cx="48.5" cy="433.5" r="2.9" fill="#171717"/>
-<text x="61.0" y="438.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">acks=all waits for full</text>
-<text x="61.0" y="460.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">In-Sync Replica (ISR) ack</text>
-<circle cx="48.5" cy="482.2" r="2.9" fill="#171717"/>
-<text x="61.0" y="487.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Key-based murmur2</text>
-<text x="61.0" y="508.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">hashing guarantees</text>
-<text x="61.0" y="530.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">per-key partition order</text>
-<circle cx="48.5" cy="552.2" r="2.9" fill="#171717"/>
-<text x="61.0" y="557.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Batching (linger.ms) +</text>
-<text x="61.0" y="578.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">LZ4/Zstd compression</text>
+<path data-shape-id="box-2" data-role="alternative" d="M 50.92 246.94 Q 156.85 247.06 281.86 246.86 C 294.15 247.02, 303.85 256.72, 304.17 268.97 Q 303.88 457.34 304.22 621.93 C 303.98 634.15, 294.03 644.05, 282.18 643.75 Q 174.50 643.56 51.19 644.04 C 38.95 644.14, 29.14 634.15, 29.23 622.07 Q 29.48 440.86 29.04 269.07 C 29.06 256.73, 38.90 247.13, 50.90 247.05 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166.5" y="295.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">1. Idempotent</text>
+<text x="166.5" y="319.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">Producers</text>
+<text x="166.5" y="345.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="500" fill="#2A2A2A">Ordered, Zero-Duplicate</text>
+<text x="166.5" y="364.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="500" fill="#2A2A2A">Writes</text>
+<circle cx="48.5" cy="388.1" r="2.9" fill="#171717"/>
+<text x="61.0" y="393.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">enable.idempotence=true</text>
+<text x="61.0" y="414.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">(PID + Sequence #)</text>
+<circle cx="48.5" cy="435.6" r="2.9" fill="#171717"/>
+<text x="61.0" y="440.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">acks=all waits for full</text>
+<text x="61.0" y="461.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">In-Sync Replica (ISR)</text>
+<text x="61.0" y="482.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">ack</text>
+<circle cx="48.5" cy="503.8" r="2.9" fill="#171717"/>
+<text x="61.0" y="508.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Key-based murmur2</text>
+<text x="61.0" y="529.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">hashing guarantees</text>
+<text x="61.0" y="550.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">per-key partition order</text>
+<circle cx="48.5" cy="572.0" r="2.9" fill="#171717"/>
+<text x="61.0" y="577.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Batching (linger.ms) +</text>
+<text x="61.0" y="597.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">LZ4/Zstd compression</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="legacy" d="M 380.08 256.99 Q 550.75 257.13 740.08 257.20 C 752.21 256.92, 761.86 266.87, 762.05 279.12 Q 761.79 466.86 762.14 631.83 C 761.92 644.20, 752.18 654.07, 739.86 654.16 Q 570.53 654.04 379.84 654.07 C 367.97 653.98, 357.91 644.16, 357.93 631.90 Q 358.36 445.83 358.16 279.09 C 357.86 266.90, 367.93 257.11, 379.86 256.90 Z" fill="#FE9685" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="560.0" y="290.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">2. Kafka Brokers &amp; Partition Logs</text>
-<text x="560.0" y="316.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Zero-Copy OS Page Cache Engine</text>
-<circle cx="380.5" cy="340.3" r="2.9" fill="#171717"/>
-<text x="393.0" y="345.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Partition 0 Leader (Broker 1) -&gt;</text>
-<text x="393.0" y="366.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Followers (Brokers 2 &amp; 3 in ISR)</text>
-<circle cx="380.5" cy="389.0" r="2.9" fill="#171717"/>
-<text x="393.0" y="394.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">min.insync.replicas=2 prevents</text>
-<text x="393.0" y="415.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">acknowledged data loss</text>
-<circle cx="380.5" cy="437.7" r="2.9" fill="#171717"/>
-<text x="393.0" y="443.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Sequential disk append + OS Page Cache</text>
-<text x="393.0" y="464.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">= GB/s throughput</text>
-<circle cx="380.5" cy="486.4" r="2.9" fill="#171717"/>
-<text x="393.0" y="491.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Linux sendfile() zero-copy transfers page</text>
-<text x="393.0" y="513.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">cache -&gt; NIC directly (bypasses JVM</text>
-<text x="393.0" y="534.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">heap)</text>
-<circle cx="380.5" cy="556.5" r="2.9" fill="#171717"/>
-<text x="393.0" y="561.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Log Compaction retains latest value per</text>
-<text x="393.0" y="583.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">key for stateful topics</text>
+<path data-shape-id="box-3" data-role="legacy" d="M 380.08 246.99 Q 550.75 247.13 740.08 247.20 C 752.21 246.92, 761.86 256.87, 762.05 269.12 Q 761.79 456.86 762.14 621.83 C 761.92 634.20, 752.18 644.07, 739.86 644.16 Q 570.53 644.04 379.84 644.07 C 367.97 643.98, 357.91 634.16, 357.93 621.90 Q 358.36 435.83 358.16 269.09 C 357.86 256.90, 367.93 247.11, 379.86 246.90 Z" fill="#FE9685" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="560.0" y="292.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">2. Kafka Brokers &amp; Partition</text>
+<text x="560.0" y="316.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">Logs</text>
+<text x="560.0" y="342.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="500" fill="#2A2A2A">Zero-Copy OS Page Cache Engine</text>
+<circle cx="380.5" cy="365.6" r="2.9" fill="#171717"/>
+<text x="393.0" y="370.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Partition 0 Leader (Broker 1) -&gt;</text>
+<text x="393.0" y="391.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Followers (Brokers 2 &amp; 3 in ISR)</text>
+<circle cx="380.5" cy="413.1" r="2.9" fill="#171717"/>
+<text x="393.0" y="418.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">min.insync.replicas=2 prevents</text>
+<text x="393.0" y="438.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">acknowledged data loss</text>
+<circle cx="380.5" cy="460.6" r="2.9" fill="#171717"/>
+<text x="393.0" y="465.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Sequential disk append + OS Page</text>
+<text x="393.0" y="486.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Cache = GB/s throughput</text>
+<circle cx="380.5" cy="508.0" r="2.9" fill="#171717"/>
+<text x="393.0" y="513.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Linux sendfile() zero-copy transfers</text>
+<text x="393.0" y="533.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">page cache -&gt; NIC directly (bypasses</text>
+<text x="393.0" y="554.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">JVM heap)</text>
+<circle cx="380.5" cy="576.3" r="2.9" fill="#171717"/>
+<text x="393.0" y="581.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Log Compaction retains latest value</text>
+<text x="393.0" y="602.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">per key for stateful topics</text>
 </g>
 <g data-node-id="box-4" data-depth="0">
-<path data-shape-id="box-4" data-role="metadata" d="M 836.96 256.94 Q 935.56 257.36 1060.10 257.22 C 1072.08 256.97, 1082.05 266.95, 1082.17 279.18 Q 1082.15 451.24 1081.91 631.97 C 1082.06 644.16, 1072.08 654.04, 1059.98 653.76 Q 947.75 654.09 837.13 653.90 C 824.87 654.09, 814.85 644.03, 815.09 632.08 Q 814.93 460.74 814.98 278.89 C 815.11 266.79, 824.96 256.97, 836.84 256.79 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="948.5" y="290.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">3. Consumer Groups</text>
-<text x="948.5" y="316.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Cooperative Sticky</text>
-<text x="948.5" y="336.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Rebalance</text>
-<circle cx="833.5" cy="360.4" r="2.9" fill="#171717"/>
-<text x="846.0" y="365.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">1 Partition -&gt; 1 Consumer</text>
-<text x="846.0" y="387.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">instance per group</text>
-<circle cx="833.5" cy="409.1" r="2.9" fill="#171717"/>
-<text x="846.0" y="414.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">CooperativeStickyAssignor</text>
-<text x="846.0" y="435.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">avoids stop-the-world</text>
-<text x="846.0" y="457.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">rebalances</text>
-<circle cx="833.5" cy="479.2" r="2.9" fill="#171717"/>
-<text x="846.0" y="484.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Commits offsets to</text>
-<text x="846.0" y="505.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">__consumer_offsets topic</text>
-<circle cx="833.5" cy="527.9" r="2.9" fill="#171717"/>
-<text x="846.0" y="533.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Spark / Flink keep</text>
-<text x="846.0" y="554.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">independent checkpoints</text>
-<text x="846.0" y="575.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">in RocksDB/S3 (NOT</text>
-<text x="846.0" y="597.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">written by Kafka)</text>
+<path data-shape-id="box-4" data-role="metadata" d="M 836.96 246.94 Q 935.56 247.36 1060.10 247.22 C 1072.08 246.97, 1082.05 256.95, 1082.17 269.18 Q 1082.15 441.24 1081.91 621.97 C 1082.06 634.16, 1072.08 644.04, 1059.98 643.76 Q 947.75 644.09 837.13 643.90 C 824.87 644.09, 814.85 634.03, 815.09 622.08 Q 814.93 450.74 814.98 268.89 C 815.11 256.79, 824.96 246.97, 836.84 246.79 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="948.5" y="279.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.9" font-weight="600" fill="#171717">3. Consumer Groups</text>
+<text x="948.5" y="304.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#2A2A2A">Cooperative Sticky</text>
+<text x="948.5" y="323.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#2A2A2A">Rebalance</text>
+<circle cx="833.5" cy="346.1" r="2.9" fill="#171717"/>
+<text x="846.0" y="351.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">1 Partition -&gt; 1 Consumer</text>
+<text x="846.0" y="371.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">instance per group</text>
+<circle cx="833.5" cy="392.3" r="2.9" fill="#171717"/>
+<text x="846.0" y="397.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">CooperativeSticky</text>
+<text x="846.0" y="417.4" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Assignor avoids</text>
+<text x="846.0" y="437.5" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">stop-the-world</text>
+<text x="846.0" y="457.7" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">rebalances</text>
+<circle cx="833.5" cy="478.8" r="2.9" fill="#171717"/>
+<text x="846.0" y="483.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Commits offsets to</text>
+<text x="846.0" y="503.9" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">__consumer_offsets</text>
+<text x="846.0" y="524.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">topic</text>
+<circle cx="833.5" cy="545.2" r="2.9" fill="#171717"/>
+<text x="846.0" y="550.2" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Spark / Flink keep</text>
+<text x="846.0" y="570.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">independent checkpoints</text>
+<text x="846.0" y="590.4" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">in RocksDB/S3 (NOT</text>
+<text x="846.0" y="610.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">written by Kafka)</text>
 </g>
 <g data-node-id="box-5" data-depth="0">
-<path data-shape-id="box-5" data-role="primary" d="M 1156.87 256.87 Q 1241.55 257.36 1325.11 256.86 C 1337.15 257.08, 1347.06 266.92, 1346.98 279.07 Q 1347.00 446.23 1347.15 631.98 C 1347.05 644.03, 1337.11 654.00, 1325.10 654.20 Q 1247.06 653.97 1157.16 654.23 C 1144.81 654.16, 1134.86 644.16, 1134.79 631.88 Q 1134.76 453.98 1135.08 278.97 C 1135.01 266.90, 1144.98 257.11, 1157.00 257.05 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1241.0" y="288.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="500" fill="#171717">4. Downstream</text>
-<text x="1241.0" y="311.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="500" fill="#171717">Sinks</text>
-<text x="1241.0" y="335.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.1" font-weight="500" fill="#2A2A2A">Lakehouse &amp; Real-Time</text>
-<circle cx="1151.5" cy="357.0" r="2.9" fill="#171717"/>
-<text x="1164.0" y="361.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Spark Structured</text>
-<text x="1164.0" y="381.4" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Streaming / Flink -&gt;</text>
-<text x="1164.0" y="401.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Delta Lake &amp; Iceberg</text>
-<circle cx="1151.5" cy="421.9" r="2.9" fill="#171717"/>
-<text x="1164.0" y="426.7" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Valid PySpark</text>
-<text x="1164.0" y="446.4" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Watermark:</text>
-<text x="1164.0" y="466.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">.withWatermark(&apos;event_time&apos;,</text>
-<text x="1164.0" y="485.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">&apos;10 minutes&apos;)</text>
-<circle cx="1151.5" cy="506.5" r="2.9" fill="#171717"/>
-<text x="1164.0" y="511.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Elasticsearch /</text>
-<text x="1164.0" y="530.9" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">ClickHouse (via</text>
-<text x="1164.0" y="550.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">idempotent doc IDs)</text>
-<circle cx="1151.5" cy="571.4" r="2.9" fill="#171717"/>
-<text x="1164.0" y="576.2" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Dead-Letter Topic for</text>
-<text x="1164.0" y="595.9" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">poison pills</text>
+<path data-shape-id="box-5" data-role="primary" d="M 1156.87 246.87 Q 1241.55 247.36 1325.11 246.86 C 1337.15 247.08, 1347.06 256.92, 1346.98 269.07 Q 1347.00 436.23 1347.15 621.98 C 1347.05 634.03, 1337.11 644.00, 1325.10 644.20 Q 1247.06 643.97 1157.16 644.23 C 1144.81 644.16, 1134.86 634.16, 1134.79 621.88 Q 1134.76 443.98 1135.08 268.97 C 1135.01 256.90, 1144.98 247.11, 1157.00 247.05 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1241.0" y="287.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="18" font-weight="600" fill="#171717">4. Downstream</text>
+<text x="1241.0" y="308.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="18" font-weight="600" fill="#171717">Sinks</text>
+<text x="1241.0" y="331.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.0" font-weight="500" fill="#2A2A2A">Lakehouse &amp;</text>
+<text x="1241.0" y="348.3" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.0" font-weight="500" fill="#2A2A2A">Real-Time</text>
+<circle cx="1151.5" cy="368.9" r="2.9" fill="#171717"/>
+<text x="1164.0" y="373.4" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">Spark Structured</text>
+<text x="1164.0" y="391.7" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">Streaming / Flink -&gt;</text>
+<text x="1164.0" y="410.0" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">Delta Lake &amp;</text>
+<text x="1164.0" y="428.3" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">Iceberg</text>
+<circle cx="1151.5" cy="447.1" r="2.9" fill="#171717"/>
+<text x="1164.0" y="451.6" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">Valid PySpark</text>
+<text x="1164.0" y="469.9" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">Watermark:</text>
+<text x="1164.0" y="488.2" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">.withWatermark(</text>
+<text x="1164.0" y="506.5" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">&apos;event_time&apos;, &apos;10</text>
+<text x="1164.0" y="524.8" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">minutes&apos;)</text>
+<circle cx="1151.5" cy="543.6" r="2.9" fill="#171717"/>
+<text x="1164.0" y="548.1" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">Elasticsearch /</text>
+<text x="1164.0" y="566.4" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">ClickHouse (via</text>
+<text x="1164.0" y="584.7" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">idempotent doc IDs)</text>
+<circle cx="1151.5" cy="603.5" r="2.9" fill="#171717"/>
+<text x="1164.0" y="608.0" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">Dead-Letter Topic</text>
+<text x="1164.0" y="626.3" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">for poison pills</text>
 </g>
   </g>
   <g data-layer="connectors">
 <g data-raw-connector-id="arrow-1" data-connector-kind="data">
-<path d="M 306.00 449.00 Q 330.75 449.35 355.50 449.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 345.64 455.57 L 358.00 449.00 L 345.64 442.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="293.2" y="422.8" width="75.6" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="331.0" y="439.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">acks=all</text>
+<path d="M 306.00 439.00 Q 330.75 439.35 355.50 439.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 345.64 445.57 L 358.00 439.00 L 345.64 432.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="331.0" y="427.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">acks=all</text>
 </g>
 <g data-raw-connector-id="arrow-2" data-connector-kind="data">
-<path d="M 764.00 449.00 Q 788.25 449.01 812.50 449.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 802.64 455.57 L 815.00 449.00 L 802.64 442.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="748.7" y="423.7" width="79.5" height="22.7" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="788.5" y="439.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">sendfile()</text>
+<path d="M 764.00 439.00 Q 788.25 439.01 812.50 439.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 802.64 445.57 L 815.00 439.00 L 802.64 432.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="788.5" y="414.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">sendfile(</text>
+<text x="788.5" y="427.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">)</text>
 </g>
 <g data-raw-connector-id="arrow-3" data-connector-kind="data">
-<path d="M 1084.00 449.00 Q 1108.25 449.33 1132.50 449.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 1122.64 455.57 L 1135.00 449.00 L 1122.64 442.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1084.0" y="415.3" width="48.9" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="1108.5" y="431.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Sink</text>
-<text x="1108.5" y="447.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Write</text>
+<path d="M 1084.00 439.00 Q 1108.25 439.33 1132.50 439.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1122.64 445.57 L 1135.00 439.00 L 1122.64 432.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1108.5" y="414.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Sink</text>
+<text x="1108.5" y="427.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Write</text>
 </g>
 <g data-raw-connector-id="arrow-4" data-connector-kind="control">
-<path d="M 560.00 207.00 Q 559.81 230.75 560.00 254.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
-<path d="M 553.43 244.64 L 560.00 257.00 L 566.57 244.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="529.8" y="208.2" width="60.3" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="560.0" y="224.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Leader</text>
-<text x="560.0" y="240.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">&amp; ISR</text>
+<path d="M 560.00 198.00 Q 559.81 221.25 560.00 244.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 553.43 234.64 L 560.00 247.00 L 566.57 234.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="620.3" y="225.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Leader &amp; ISR</text>
 </g>
 <g data-raw-connector-id="arrow-5" data-connector-kind="control">
-<path d="M 949.00 207.00 Q 949.34 230.75 949.00 254.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
-<path d="M 942.43 244.64 L 949.00 257.00 L 955.57 244.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="922.9" y="208.2" width="52.2" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="949.0" y="224.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Group</text>
-<text x="949.0" y="240.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Coord</text>
+<path d="M 949.00 198.00 Q 949.34 221.25 949.00 244.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 942.43 234.64 L 949.00 247.00 L 955.57 234.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1004.4" y="225.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Group Coord</text>
 </g>
   </g>
   <g data-layer="legend">
-<path data-shape-id="legend" data-role="neutral" d="M 49.94 672.21 Q 376.06 671.61 697.90 671.99 C 706.91 672.11, 714.11 679.05, 713.88 687.94 Q 714.04 732.74 714.00 771.88 C 714.05 780.79, 706.93 787.97, 698.06 788.20 Q 390.76 788.49 49.96 787.96 C 41.19 788.08, 33.87 780.83, 33.92 772.08 Q 34.28 728.12 34.22 688.14 C 33.94 679.26, 41.24 672.10, 49.84 672.08 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="52.0" y="703.0" text-anchor="start" font-family="'Playpen Sans'" font-size="20" font-weight="500" fill="#171717">Legend</text>
-<path d="M 52.0 721.9 L 124.0 721.9" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M 114.87 727.82 L 126.00 721.90 L 114.87 715.98" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="727.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Append-Only Log &amp; Zero-Copy Event Data Flow</text>
-<path d="M 52.0 752.3 L 124.0 752.3" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
-<path d="M 114.87 758.22 L 126.00 752.30 L 114.87 746.38" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="757.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">KRaft Metadata Quorum, Replication &amp; Consumer Offsets</text>
+<path data-shape-id="legend" data-role="neutral" d="M 44.94 656.21 Q 691.99 655.61 1330.90 655.99 C 1339.35 656.11, 1346.11 662.60, 1345.88 670.94 Q 1346.04 681.13 1346.00 688.88 C 1346.05 697.23, 1339.37 703.97, 1331.06 704.20 Q 720.43 704.49 44.96 703.96 C 36.74 704.08, 29.87 697.28, 29.92 689.08 Q 30.28 679.22 30.22 671.14 C 29.94 662.82, 36.79 656.10, 44.84 656.08 Z" fill="#F5F6F8" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 54.0 680.0 L 126.0 680.0" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 116.87 685.92 L 128.00 680.00 L 116.87 674.08" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="142.0" y="684.9" text-anchor="start" font-family="'Playpen Sans'" font-size="14.5" font-weight="600" fill="#171717">Append-Only Log &amp; Zero-Copy Event Data Flow</text>
+<path d="M 696.0 680.0 L 768.0 680.0" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
+<path d="M 758.87 685.92 L 770.00 680.00 L 758.87 674.08" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="784.0" y="684.9" text-anchor="start" font-family="'Playpen Sans'" font-size="14.5" font-weight="600" fill="#171717">KRaft Metadata Quorum, Replication &amp; Consumer Offsets</text>
 </g>
 </svg>

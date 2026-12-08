@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 795" width="1376" height="795" role="img" aria-labelledby="diagram-title diagram-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768" role="img" aria-labelledby="diagram-title diagram-desc">
   <title id="diagram-title">Data Vault 2.0 Architecture &amp; Parallel Lakehouse Modeling</title>
   <desc id="diagram-desc">Data Vault 2.0 Architecture &amp; Parallel Lakehouse Modeling: Hash-Key Parallel Loading of Raw Vault (Hubs, Links, Insert-Only Satellites) -&gt; Business Vault -&gt; Marts</desc>
   <defs>
@@ -25,186 +25,183 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="795" fill="#FFFFFF"/>
+    <rect x="0" y="0" width="1376" height="768" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="36" font-weight="600" letter-spacing="-0.2" fill="#171717">Data Vault 2.0 Architecture &amp; Parallel Lakehouse Modeling</text>
-    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">Hash-Key Parallel Loading of Raw Vault (Hubs, Links, Insert-Only Satellites) -&gt; Business Vault -&gt; Marts</text>
+    <text x="688.0" y="56.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="35" font-weight="700" letter-spacing="-0.2" fill="#171717">Data Vault 2.0 Architecture &amp; Parallel Lakehouse Modeling</text>
+    <text x="688.0" y="86.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="600" letter-spacing="-0.1" fill="#171717">Hash-Key Parallel Loading of Raw Vault (Hubs, Links, Insert-Only Satellites) -&gt; Business Vault -&gt; Marts</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="alternative" d="M 51.02 124.06 Q 149.87 123.87 256.04 124.04 C 268.27 123.99, 278.00 133.98, 278.21 145.98 Q 277.52 393.59 277.84 622.96 C 277.85 635.27, 268.12 645.15, 255.95 644.98 Q 154.94 645.03 51.01 645.05 C 38.86 645.02, 28.94 635.27, 28.93 622.97 Q 29.34 394.60 29.09 146.14 C 29.05 133.86, 38.96 123.96, 51.14 124.21 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="153.5" y="157.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">1. Raw Staging (PSA)</text>
-<text x="153.5" y="183.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Deterministic Hash Keys</text>
-<circle cx="46.5" cy="207.3" r="2.9" fill="#171717"/>
-<text x="59.0" y="212.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Ingests raw source</text>
-<text x="59.0" y="233.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">feeds as-is (Zero</text>
-<text x="59.0" y="255.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">business logic)</text>
-<circle cx="46.5" cy="277.4" r="2.9" fill="#171717"/>
-<text x="59.0" y="282.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Computes SHA-256 /</text>
-<text x="59.0" y="304.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">MD5 Business Hash</text>
-<text x="59.0" y="325.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Keys (HK_Customer,</text>
-<text x="59.0" y="346.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">HK_Order)</text>
-<circle cx="46.5" cy="368.8" r="2.9" fill="#171717"/>
-<text x="59.0" y="374.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Computes HashDiff over</text>
-<text x="59.0" y="395.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">tracked descriptive</text>
-<text x="59.0" y="416.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">attributes</text>
-<circle cx="46.5" cy="438.8" r="2.9" fill="#171717"/>
-<text x="59.0" y="444.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Stamps Load_DTS &amp;</text>
-<text x="59.0" y="465.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Record_Source</text>
-<text x="59.0" y="486.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">metadata</text>
-<circle cx="46.5" cy="508.9" r="2.9" fill="#171717"/>
-<text x="59.0" y="514.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Enables 100%</text>
-<text x="59.0" y="535.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">PARALLEL loading of</text>
-<text x="59.0" y="556.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Hubs, Links &amp;</text>
-<text x="59.0" y="578.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Satellites!</text>
+<path data-shape-id="box-1" data-role="alternative" d="M 51.02 115.06 Q 149.87 114.87 256.04 115.04 C 268.27 114.99, 278.00 124.98, 278.21 136.98 Q 277.52 384.59 277.84 613.96 C 277.85 626.27, 268.12 636.15, 255.95 635.98 Q 154.94 636.03 51.01 636.05 C 38.86 636.02, 28.94 626.27, 28.93 613.97 Q 29.34 385.60 29.09 137.14 C 29.05 124.86, 38.96 114.96, 51.14 115.21 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="153.5" y="147.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">1. Raw Staging</text>
+<text x="153.5" y="171.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">(PSA)</text>
+<text x="153.5" y="197.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="500" fill="#2A2A2A">Deterministic Hash</text>
+<text x="153.5" y="216.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="500" fill="#2A2A2A">Keys</text>
+<circle cx="46.5" cy="240.1" r="2.9" fill="#171717"/>
+<text x="59.0" y="245.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Ingests raw source</text>
+<text x="59.0" y="266.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">feeds as-is (Zero</text>
+<text x="59.0" y="286.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">business logic)</text>
+<circle cx="46.5" cy="308.4" r="2.9" fill="#171717"/>
+<text x="59.0" y="313.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Computes SHA-256 /</text>
+<text x="59.0" y="334.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">MD5 Business Hash</text>
+<text x="59.0" y="354.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Keys (HK_Customer,</text>
+<text x="59.0" y="375.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">HK_Order)</text>
+<circle cx="46.5" cy="397.3" r="2.9" fill="#171717"/>
+<text x="59.0" y="402.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Computes HashDiff</text>
+<text x="59.0" y="423.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">over tracked</text>
+<text x="59.0" y="443.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">descriptive attributes</text>
+<circle cx="46.5" cy="465.5" r="2.9" fill="#171717"/>
+<text x="59.0" y="470.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Stamps Load_DTS &amp;</text>
+<text x="59.0" y="491.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Record_Source</text>
+<text x="59.0" y="512.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">metadata</text>
+<circle cx="46.5" cy="533.8" r="2.9" fill="#171717"/>
+<text x="59.0" y="538.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Enables 100%</text>
+<text x="59.0" y="559.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">PARALLEL loading of</text>
+<text x="59.0" y="580.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Hubs, Links &amp;</text>
+<text x="59.0" y="601.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Satellites!</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="metadata" d="M 356.86 123.98 Q 482.24 123.53 640.04 124.15 C 652.18 123.93, 661.94 133.92, 662.10 146.05 Q 662.42 202.15 661.92 260.08 C 661.96 272.02, 652.07 281.99, 639.93 281.94 Q 500.50 282.01 356.98 282.01 C 344.88 282.14, 334.95 272.10, 334.88 260.18 Q 334.69 204.26 334.78 146.18 C 334.97 133.77, 344.95 124.07, 356.98 123.76 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="498.5" y="150.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.6" font-weight="500" fill="#171717">Hub_Customer (Business Key)</text>
-<circle cx="356.5" cy="173.6" r="2.9" fill="#171717"/>
-<text x="369.0" y="177.6" text-anchor="start" font-family="'Playpen Sans'" font-size="13.3" font-weight="400" fill="#171717">PK: HK_Customer (Hash of Customer_BK)</text>
-<circle cx="356.5" cy="194.8" r="2.9" fill="#171717"/>
-<text x="369.0" y="198.8" text-anchor="start" font-family="'Playpen Sans'" font-size="13.3" font-weight="400" fill="#171717">Customer_BK, Load_DTS, Record_Source</text>
-<circle cx="356.5" cy="216.0" r="2.9" fill="#171717"/>
-<text x="369.0" y="220.0" text-anchor="start" font-family="'Playpen Sans'" font-size="13.3" font-weight="400" fill="#171717">Insert-only unique business keys (zero</text>
-<text x="369.0" y="236.2" text-anchor="start" font-family="'Playpen Sans'" font-size="13.3" font-weight="400" fill="#171717">attributes)</text>
+<path data-shape-id="box-2" data-role="metadata" d="M 356.86 114.98 Q 482.24 114.53 640.04 115.15 C 652.18 114.93, 661.94 124.92, 662.10 137.05 Q 662.42 193.15 661.92 251.08 C 661.96 263.02, 652.07 272.99, 639.93 272.94 Q 500.50 273.01 356.98 273.01 C 344.88 273.14, 334.95 263.10, 334.88 251.18 Q 334.69 195.26 334.78 137.18 C 334.97 124.77, 344.95 115.07, 356.98 114.76 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="498.5" y="139.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.2" font-weight="600" fill="#171717">Hub_Customer (Business Key)</text>
+<circle cx="356.5" cy="161.7" r="2.9" fill="#171717"/>
+<text x="369.0" y="165.7" text-anchor="start" font-family="'Playpen Sans'" font-size="13.4" font-weight="500" fill="#171717">PK: HK_Customer (Hash of</text>
+<text x="369.0" y="182.1" text-anchor="start" font-family="'Playpen Sans'" font-size="13.4" font-weight="500" fill="#171717">Customer_BK)</text>
+<circle cx="356.5" cy="199.4" r="2.9" fill="#171717"/>
+<text x="369.0" y="203.4" text-anchor="start" font-family="'Playpen Sans'" font-size="13.4" font-weight="500" fill="#171717">Customer_BK, Load_DTS,</text>
+<text x="369.0" y="219.8" text-anchor="start" font-family="'Playpen Sans'" font-size="13.4" font-weight="500" fill="#171717">Record_Source</text>
+<circle cx="356.5" cy="237.1" r="2.9" fill="#171717"/>
+<text x="369.0" y="241.1" text-anchor="start" font-family="'Playpen Sans'" font-size="13.4" font-weight="500" fill="#171717">Insert-only unique business keys</text>
+<text x="369.0" y="257.5" text-anchor="start" font-family="'Playpen Sans'" font-size="13.4" font-weight="500" fill="#171717">(zero attributes)</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="governance" d="M 356.87 305.10 Q 486.14 304.69 640.06 304.87 C 652.14 304.84, 661.91 314.73, 661.89 327.00 Q 662.20 384.43 662.04 441.05 C 662.12 453.09, 652.14 462.96, 640.09 462.87 Q 506.45 463.46 357.02 462.94 C 344.78 463.03, 334.85 453.02, 334.98 440.97 Q 334.72 379.40 335.06 327.09 C 334.92 314.85, 344.79 305.13, 356.99 305.22 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="498.5" y="331.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.6" font-weight="500" fill="#171717">Sat_Customer_Details</text>
-<text x="498.5" y="351.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.6" font-weight="500" fill="#171717">(Insert-Only)</text>
-<circle cx="356.5" cy="375.0" r="2.9" fill="#171717"/>
-<text x="369.0" y="379.0" text-anchor="start" font-family="'Playpen Sans'" font-size="13.3" font-weight="400" fill="#171717">PK: (HK_Customer, Load_DTS) — Attached</text>
-<text x="369.0" y="395.2" text-anchor="start" font-family="'Playpen Sans'" font-size="13.3" font-weight="400" fill="#171717">to Hub!</text>
-<circle cx="356.5" cy="412.4" r="2.9" fill="#171717"/>
-<text x="369.0" y="416.4" text-anchor="start" font-family="'Playpen Sans'" font-size="13.3" font-weight="400" fill="#171717">HashDiff, Name, Tier, Region,</text>
-<text x="369.0" y="432.6" text-anchor="start" font-family="'Playpen Sans'" font-size="13.3" font-weight="400" fill="#171717">Record_Source</text>
-<circle cx="356.5" cy="449.9" r="2.9" fill="#171717"/>
-<text x="369.0" y="453.9" text-anchor="start" font-family="'Playpen Sans'" font-size="13.3" font-weight="400" fill="#171717">NO Load_End_DTS stored in Raw Vault</text>
-<text x="369.0" y="470.1" text-anchor="start" font-family="'Playpen Sans'" font-size="13.3" font-weight="400" fill="#171717">(insert-only!)</text>
+<path data-shape-id="box-3" data-role="governance" d="M 356.87 296.10 Q 486.14 295.69 640.06 295.87 C 652.14 295.84, 661.91 305.73, 661.89 318.00 Q 662.20 375.43 662.04 432.05 C 662.12 444.09, 652.14 453.96, 640.09 453.87 Q 506.45 454.46 357.02 453.94 C 344.78 454.03, 334.85 444.02, 334.98 431.97 Q 334.72 370.40 335.06 318.09 C 334.92 305.85, 344.79 296.13, 356.99 296.22 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="498.5" y="320.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.6" font-weight="600" fill="#171717">Sat_Customer_Details</text>
+<text x="498.5" y="338.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.6" font-weight="600" fill="#171717">(Insert-Only)</text>
+<circle cx="356.5" cy="359.2" r="2.9" fill="#171717"/>
+<text x="369.0" y="362.6" text-anchor="start" font-family="'Playpen Sans'" font-size="11.4" font-weight="500" fill="#171717">PK: (HK_Customer, Load_DTS) — Attached</text>
+<text x="369.0" y="376.5" text-anchor="start" font-family="'Playpen Sans'" font-size="11.4" font-weight="500" fill="#171717">to Hub!</text>
+<circle cx="356.5" cy="391.0" r="2.9" fill="#171717"/>
+<text x="369.0" y="394.4" text-anchor="start" font-family="'Playpen Sans'" font-size="11.4" font-weight="500" fill="#171717">HashDiff, Name, Tier, Region,</text>
+<text x="369.0" y="408.3" text-anchor="start" font-family="'Playpen Sans'" font-size="11.4" font-weight="500" fill="#171717">Record_Source</text>
+<circle cx="356.5" cy="422.8" r="2.9" fill="#171717"/>
+<text x="369.0" y="426.2" text-anchor="start" font-family="'Playpen Sans'" font-size="11.4" font-weight="500" fill="#171717">NO Load_End_DTS stored in Raw Vault</text>
+<text x="369.0" y="440.1" text-anchor="start" font-family="'Playpen Sans'" font-size="11.4" font-weight="500" fill="#171717">(insert-only!)</text>
 </g>
 <g data-node-id="box-4" data-depth="0">
-<path data-shape-id="box-4" data-role="legacy" d="M 357.08 486.85 Q 490.24 486.92 640.14 487.14 C 652.17 486.85, 661.84 496.85, 662.16 509.08 Q 662.18 561.46 661.77 622.99 C 662.08 635.20, 652.26 644.89, 640.15 645.15 Q 512.36 644.92 357.01 644.79 C 344.83 644.85, 335.06 635.19, 334.83 623.13 Q 335.51 565.90 335.15 508.96 C 334.92 496.85, 344.80 487.00, 356.84 486.94 Z" fill="#FE9685" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="498.5" y="513.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.6" font-weight="500" fill="#171717">Link_Customer_Order</text>
-<text x="498.5" y="533.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="17.6" font-weight="500" fill="#171717">(Many-to-Many)</text>
-<circle cx="356.5" cy="556.2" r="2.9" fill="#171717"/>
-<text x="369.0" y="560.0" text-anchor="start" font-family="'Playpen Sans'" font-size="12.6" font-weight="400" fill="#171717">PK: HK_Customer_Order (Hash of HK_Cust +</text>
-<text x="369.0" y="575.3" text-anchor="start" font-family="'Playpen Sans'" font-size="12.6" font-weight="400" fill="#171717">HK_Ord)</text>
-<circle cx="356.5" cy="590.9" r="2.9" fill="#171717"/>
-<text x="369.0" y="594.7" text-anchor="start" font-family="'Playpen Sans'" font-size="12.6" font-weight="400" fill="#171717">FKs: HK_Customer, HK_Order, Load_DTS,</text>
-<text x="369.0" y="610.1" text-anchor="start" font-family="'Playpen Sans'" font-size="12.6" font-weight="400" fill="#171717">Record_Source</text>
-<circle cx="356.5" cy="625.7" r="2.9" fill="#171717"/>
-<text x="369.0" y="629.5" text-anchor="start" font-family="'Playpen Sans'" font-size="12.6" font-weight="400" fill="#171717">Loaded in PARALLEL with Hubs (zero FK</text>
-<text x="369.0" y="644.8" text-anchor="start" font-family="'Playpen Sans'" font-size="12.6" font-weight="400" fill="#171717">wait!)</text>
+<path data-shape-id="box-4" data-role="legacy" d="M 357.08 477.85 Q 490.24 477.92 640.14 478.14 C 652.17 477.85, 661.84 487.85, 662.16 500.08 Q 662.18 552.46 661.77 613.99 C 662.08 626.20, 652.26 635.89, 640.15 636.15 Q 512.36 635.92 357.01 635.79 C 344.83 635.85, 335.06 626.19, 334.83 614.13 Q 335.51 556.90 335.15 499.96 C 334.92 487.85, 344.80 478.00, 356.84 477.94 Z" fill="#FE9685" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="498.5" y="502.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.6" font-weight="600" fill="#171717">Link_Customer_Order</text>
+<text x="498.5" y="520.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.6" font-weight="600" fill="#171717">(Many-to-Many)</text>
+<circle cx="356.5" cy="541.2" r="2.9" fill="#171717"/>
+<text x="369.0" y="544.6" text-anchor="start" font-family="'Playpen Sans'" font-size="11.4" font-weight="500" fill="#171717">PK: HK_Customer_Order (Hash of HK_Cust +</text>
+<text x="369.0" y="558.5" text-anchor="start" font-family="'Playpen Sans'" font-size="11.4" font-weight="500" fill="#171717">HK_Ord)</text>
+<circle cx="356.5" cy="573.0" r="2.9" fill="#171717"/>
+<text x="369.0" y="576.4" text-anchor="start" font-family="'Playpen Sans'" font-size="11.4" font-weight="500" fill="#171717">FKs: HK_Customer, HK_Order, Load_DTS,</text>
+<text x="369.0" y="590.3" text-anchor="start" font-family="'Playpen Sans'" font-size="11.4" font-weight="500" fill="#171717">Record_Source</text>
+<circle cx="356.5" cy="604.8" r="2.9" fill="#171717"/>
+<text x="369.0" y="608.2" text-anchor="start" font-family="'Playpen Sans'" font-size="11.4" font-weight="500" fill="#171717">Loaded in PARALLEL with Hubs (zero FK</text>
+<text x="369.0" y="622.1" text-anchor="start" font-family="'Playpen Sans'" font-size="11.4" font-weight="500" fill="#171717">wait!)</text>
 </g>
 <g data-node-id="box-5" data-depth="0">
-<path data-shape-id="box-5" data-role="alternative" d="M 749.19 167.22 Q 875.57 167.31 997.12 166.93 C 1009.27 166.95, 1019.13 176.90, 1019.23 188.86 Q 1018.62 389.66 1019.12 580.04 C 1018.90 592.02, 1009.28 601.91, 996.99 602.00 Q 884.52 602.31 748.98 602.24 C 736.80 602.07, 727.12 592.04, 726.80 580.02 Q 727.49 372.35 726.91 189.12 C 726.95 176.87, 736.85 166.93, 748.98 167.06 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="873.0" y="200.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">2. Business Vault</text>
-<text x="873.0" y="226.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Query-Acceleration &amp; Rules</text>
-<circle cx="747.5" cy="250.3" r="2.9" fill="#171717"/>
-<text x="760.0" y="255.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Point-in-Time (PIT) Tables:</text>
-<text x="760.0" y="276.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Pre-joined snapshot keys</text>
-<text x="760.0" y="298.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">across multiple Satellites</text>
-<text x="760.0" y="319.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">for fast O(1) as-of queries</text>
-<circle cx="747.5" cy="341.7" r="2.9" fill="#171717"/>
-<text x="760.0" y="347.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Bridge Tables: Flatten</text>
-<text x="760.0" y="368.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">multi-hop Hub-Link-Hub</text>
-<text x="760.0" y="389.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">traversals</text>
-<circle cx="747.5" cy="411.8" r="2.9" fill="#171717"/>
-<text x="760.0" y="417.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Computed Business</text>
-<text x="760.0" y="438.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Satellites: Soft business</text>
-<text x="760.0" y="459.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">rules, FX normalization,</text>
-<text x="760.0" y="481.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">derived KPIs</text>
-<circle cx="747.5" cy="503.2" r="2.9" fill="#171717"/>
-<text x="760.0" y="508.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">End-dates derived</text>
-<text x="760.0" y="529.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">dynamically via</text>
-<text x="760.0" y="551.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">LEAD(Load_DTS) in</text>
-<text x="760.0" y="572.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">views/PITs</text>
+<path data-shape-id="box-5" data-role="alternative" d="M 749.19 158.22 Q 875.57 158.31 997.12 157.93 C 1009.27 157.95, 1019.13 167.90, 1019.23 179.86 Q 1018.62 380.66 1019.12 571.04 C 1018.90 583.02, 1009.28 592.91, 996.99 593.00 Q 884.52 593.31 748.98 593.24 C 736.80 593.07, 727.12 583.04, 726.80 571.02 Q 727.49 363.35 726.91 180.12 C 726.95 167.87, 736.85 157.93, 748.98 158.06 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="873.0" y="190.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">2. Business Vault</text>
+<text x="873.0" y="216.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="500" fill="#2A2A2A">Query-Acceleration &amp; Rules</text>
+<circle cx="747.5" cy="239.8" r="2.9" fill="#171717"/>
+<text x="760.0" y="244.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Point-in-Time (PIT)</text>
+<text x="760.0" y="265.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Tables: Pre-joined</text>
+<text x="760.0" y="286.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">snapshot keys across</text>
+<text x="760.0" y="307.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">multiple Satellites for</text>
+<text x="760.0" y="327.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">fast O(1) as-of queries</text>
+<circle cx="747.5" cy="349.5" r="2.9" fill="#171717"/>
+<text x="760.0" y="354.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Bridge Tables: Flatten</text>
+<text x="760.0" y="375.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">multi-hop Hub-Link-Hub</text>
+<text x="760.0" y="396.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">traversals</text>
+<circle cx="747.5" cy="417.8" r="2.9" fill="#171717"/>
+<text x="760.0" y="422.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Computed Business</text>
+<text x="760.0" y="443.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Satellites: Soft business</text>
+<text x="760.0" y="464.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">rules, FX normalization,</text>
+<text x="760.0" y="485.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">derived KPIs</text>
+<circle cx="747.5" cy="506.7" r="2.9" fill="#171717"/>
+<text x="760.0" y="511.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">End-dates derived</text>
+<text x="760.0" y="532.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">dynamically via</text>
+<text x="760.0" y="553.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">LEAD(Load_DTS) in</text>
+<text x="760.0" y="574.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">views/PITs</text>
 </g>
 <g data-node-id="box-6" data-depth="0">
-<path data-shape-id="box-6" data-role="primary" d="M 1100.87 166.77 Q 1200.84 167.27 1323.82 167.01 C 1336.24 167.08, 1346.02 176.72, 1345.90 188.98 Q 1346.26 390.99 1345.79 579.96 C 1346.08 592.26, 1336.24 602.10, 1324.16 601.93 Q 1217.08 601.76 1101.09 601.80 C 1088.98 602.10, 1078.88 592.28, 1079.12 580.16 Q 1079.48 392.80 1078.86 188.93 C 1078.84 176.81, 1088.85 167.00, 1101.06 167.14 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1212.5" y="200.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">3. Information Marts</text>
-<text x="1212.5" y="226.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Kimball Star Schemas</text>
-<circle cx="1097.5" cy="250.3" r="2.9" fill="#171717"/>
-<text x="1110.0" y="255.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Virtual or Materialized</text>
-<text x="1110.0" y="276.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Gold Views on Delta /</text>
-<text x="1110.0" y="298.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Iceberg</text>
-<circle cx="1097.5" cy="320.4" r="2.9" fill="#171717"/>
-<text x="1110.0" y="325.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Dim_Customer (SCD Type</text>
-<text x="1110.0" y="347.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">2 via PIT + Sat)</text>
-<circle cx="1097.5" cy="369.1" r="2.9" fill="#171717"/>
-<text x="1110.0" y="374.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Fact_Orders (via Bridge +</text>
-<text x="1110.0" y="395.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Link + Effectivity Sat)</text>
-<circle cx="1097.5" cy="417.8" r="2.9" fill="#171717"/>
-<text x="1110.0" y="423.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Serves Power BI, DBSQL,</text>
-<text x="1110.0" y="444.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">and ML Feature Stores</text>
+<path data-shape-id="box-6" data-role="primary" d="M 1100.87 157.77 Q 1200.84 158.27 1323.82 158.01 C 1336.24 158.08, 1346.02 167.72, 1345.90 179.98 Q 1346.26 381.99 1345.79 570.96 C 1346.08 583.26, 1336.24 593.10, 1324.16 592.93 Q 1217.08 592.76 1101.09 592.80 C 1088.98 593.10, 1078.88 583.28, 1079.12 571.16 Q 1079.48 383.80 1078.86 179.93 C 1078.84 167.81, 1088.85 158.00, 1101.06 158.14 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1212.5" y="216.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">3. Information Marts</text>
+<text x="1212.5" y="242.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="500" fill="#2A2A2A">Kimball Star Schemas</text>
+<circle cx="1097.5" cy="265.8" r="2.9" fill="#171717"/>
+<text x="1110.0" y="270.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Virtual or Materialized</text>
+<text x="1110.0" y="291.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Gold Views on Delta /</text>
+<text x="1110.0" y="312.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Iceberg</text>
+<circle cx="1097.5" cy="334.1" r="2.9" fill="#171717"/>
+<text x="1110.0" y="339.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Dim_Customer (SCD</text>
+<text x="1110.0" y="359.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Type 2 via PIT + Sat)</text>
+<circle cx="1097.5" cy="381.5" r="2.9" fill="#171717"/>
+<text x="1110.0" y="386.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Fact_Orders (via Bridge</text>
+<text x="1110.0" y="407.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">+ Link + Effectivity</text>
+<text x="1110.0" y="428.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Sat)</text>
+<circle cx="1097.5" cy="449.8" r="2.9" fill="#171717"/>
+<text x="1110.0" y="454.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Serves Power BI,</text>
+<text x="1110.0" y="475.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">DBSQL, and ML Feature</text>
+<text x="1110.0" y="496.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Stores</text>
 </g>
   </g>
   <g data-layer="connectors">
 <g data-raw-connector-id="arrow-1" data-connector-kind="data">
-<path d="M 281.00 201.00 Q 306.75 201.01 332.50 201.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 322.64 207.57 L 335.00 201.00 L 322.64 194.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="271.4" y="174.8" width="71.3" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="307.0" y="191.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Parallel</text>
+<path d="M 281.00 192.00 Q 306.75 192.01 332.50 192.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 322.64 198.57 L 335.00 192.00 L 322.64 185.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="307.0" y="180.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Parallel</text>
 </g>
 <g data-raw-connector-id="arrow-2" data-connector-kind="data">
-<path d="M 281.00 385.00 Q 306.75 385.12 332.50 385.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 322.64 391.57 L 335.00 385.00 L 322.64 378.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="271.4" y="358.8" width="71.3" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="307.0" y="375.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Parallel</text>
+<path d="M 281.00 375.00 Q 306.75 375.12 332.50 375.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 322.64 381.57 L 335.00 375.00 L 322.64 368.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="307.0" y="363.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Parallel</text>
 </g>
 <g data-raw-connector-id="arrow-3" data-connector-kind="data">
-<path d="M 281.00 564.00 Q 306.75 564.28 332.50 564.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 322.64 570.57 L 335.00 564.00 L 322.64 557.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="271.4" y="537.8" width="71.3" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="307.0" y="554.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Parallel</text>
+<path d="M 281.00 555.00 Q 306.75 555.28 332.50 555.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 322.64 561.57 L 335.00 555.00 L 322.64 548.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="307.0" y="543.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Parallel</text>
 </g>
 <g data-raw-connector-id="arrow-4" data-connector-kind="control">
-<path d="M 499.00 303.00 Q 499.15 293.75 499.00 284.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
-<path d="M 505.57 294.36 L 499.00 282.00 L 492.43 294.36" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="458.5" y="275.2" width="81.0" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="499.0" y="291.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Describes</text>
-<text x="499.0" y="307.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Hub</text>
+<path d="M 499.00 294.00 Q 499.15 284.75 499.00 275.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 505.57 285.36 L 499.00 273.00 L 492.43 285.36" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="562.3" y="288.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Describes Hub</text>
 </g>
 <g data-raw-connector-id="arrow-5" data-connector-kind="data">
-<path d="M 663.47 202.36 Q 694.29 230.86 725.16 259.30" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 713.46 257.45 L 727.00 261.00 L 722.37 247.79" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="652.6" y="204.8" width="83.7" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="694.5" y="221.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Hub Keys</text>
+<path d="M 663.47 193.36 Q 694.29 221.86 725.16 250.30" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 713.46 248.45 L 727.00 252.00 L 722.37 238.79" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="694.5" y="210.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Hub Keys</text>
 </g>
 <g data-raw-connector-id="arrow-6" data-connector-kind="data">
-<path d="M 664.00 385.00 Q 694.25 384.97 724.50 385.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 714.64 391.57 L 727.00 385.00 L 714.64 378.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="661.3" y="351.3" width="66.3" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="694.5" y="367.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Context</text>
-<text x="694.5" y="383.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">History</text>
+<path d="M 664.00 375.00 Q 694.25 374.97 724.50 375.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 714.64 381.57 L 727.00 375.00 L 714.64 368.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="694.5" y="350.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Context</text>
+<text x="694.5" y="363.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">History</text>
 </g>
 <g data-raw-connector-id="arrow-7" data-connector-kind="data">
-<path d="M 663.43 562.60 Q 694.45 532.30 725.22 501.75" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 722.80 513.36 L 727.00 500.00 L 713.58 503.99" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="636.5" y="505.8" width="116.0" height="24.4" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="694.5" y="522.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16" font-weight="400" fill="#1A1A1A">Relationships</text>
+<path d="M 663.43 553.60 Q 694.45 523.30 725.22 492.75" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 722.80 504.36 L 727.00 491.00 L 713.58 494.99" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="694.5" y="510.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="15" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Relationships</text>
 </g>
 <g data-raw-connector-id="arrow-8" data-connector-kind="data">
-<path d="M 1021.00 385.00 Q 1048.75 384.90 1076.50 385.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 1066.64 391.57 L 1079.00 385.00 L 1066.64 378.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1021.5" y="351.3" width="54.9" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="1049.0" y="367.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Star</text>
-<text x="1049.0" y="383.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Views</text>
+<path d="M 1021.00 375.00 Q 1048.75 374.90 1076.50 375.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1066.64 381.57 L 1079.00 375.00 L 1066.64 368.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1049.0" y="350.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Star</text>
+<text x="1049.0" y="363.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Views</text>
 </g>
   </g>
   <g data-layer="legend">
-<path data-shape-id="legend" data-role="neutral" d="M 50.03 663.18 Q 371.31 663.23 697.83 663.09 C 706.88 662.86, 714.02 670.21, 713.89 679.08 Q 713.90 722.55 713.78 762.95 C 714.03 771.83, 706.92 779.12, 697.90 778.82 Q 372.07 778.89 49.94 779.14 C 41.16 778.89, 33.88 771.85, 34.12 763.10 Q 33.88 724.39 33.99 678.98 C 33.96 670.11, 41.15 663.08, 50.07 663.20 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="52.0" y="694.0" text-anchor="start" font-family="'Playpen Sans'" font-size="20" font-weight="500" fill="#171717">Legend</text>
-<path d="M 52.0 712.9 L 124.0 712.9" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M 114.87 718.82 L 126.00 712.90 L 114.87 706.98" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="718.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Parallel Hash-Key Data Flow</text>
-<path d="M 52.0 743.3 L 124.0 743.3" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
-<path d="M 114.87 749.22 L 126.00 743.30 L 114.87 737.38" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="748.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Foreign-Key Structural Association (No Load Dependency)</text>
+<path data-shape-id="legend" data-role="neutral" d="M 45.03 648.18 Q 682.79 648.23 1330.83 648.09 C 1339.33 647.86, 1346.02 654.77, 1345.89 663.08 Q 1345.90 672.64 1345.78 680.95 C 1346.03 689.28, 1339.37 696.12, 1330.90 695.82 Q 684.26 695.89 44.94 696.14 C 36.72 695.89, 29.88 689.29, 30.12 681.10 Q 29.88 673.40 29.99 662.98 C 29.96 654.66, 36.70 648.08, 45.07 648.20 Z" fill="#F5F6F8" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 54.0 672.0 L 126.0 672.0" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 116.87 677.92 L 128.00 672.00 L 116.87 666.08" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="142.0" y="676.9" text-anchor="start" font-family="'Playpen Sans'" font-size="14.5" font-weight="600" fill="#171717">Parallel Hash-Key Data Flow</text>
+<path d="M 696.0 672.0 L 768.0 672.0" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
+<path d="M 758.87 677.92 L 770.00 672.00 L 758.87 666.08" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="784.0" y="676.9" text-anchor="start" font-family="'Playpen Sans'" font-size="14.5" font-weight="600" fill="#171717">Foreign-Key Structural Association (No Load Dependency)</text>
 </g>
 </svg>

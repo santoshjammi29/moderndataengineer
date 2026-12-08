@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 804
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -19,7 +19,7 @@
       "title": "AQE Runtime Feedback Loop (spark.sql.adaptive.enabled = true)",
       "role": "governance",
       "x": 29,
-      "y": 107,
+      "y": 98,
       "width": 1318,
       "height": 102,
       "bullets": [
@@ -32,7 +32,7 @@
       "subtitle": "Eliminates Tiny-Task Overhead",
       "role": "metadata",
       "x": 29,
-      "y": 261,
+      "y": 252,
       "width": 423,
       "height": 393,
       "bullets": [
@@ -48,7 +48,7 @@
       "subtitle": "SortMergeJoin -> BroadcastHashJoin",
       "role": "primary",
       "x": 476,
-      "y": 261,
+      "y": 252,
       "width": 423,
       "height": 393,
       "bullets": [
@@ -64,7 +64,7 @@
       "subtitle": "Split Skewed Side + Replicate Matching Side",
       "role": "alternative",
       "x": 924,
-      "y": 261,
+      "y": 252,
       "width": 423,
       "height": 393,
       "bullets": [
@@ -82,11 +82,11 @@
       "points": [
         [
           241,
-          210
+          200
         ],
         [
           241,
-          261
+          252
         ]
       ],
       "kind": "control",
@@ -97,11 +97,11 @@
       "points": [
         [
           688,
-          210
+          200
         ],
         [
           688,
-          261
+          252
         ]
       ],
       "kind": "control",
@@ -112,11 +112,11 @@
       "points": [
         [
           1135,
-          210
+          200
         ],
         [
           1135,
-          261
+          252
         ]
       ],
       "kind": "control",
@@ -125,10 +125,10 @@
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 672,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 657,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 816
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -19,7 +19,7 @@
       "title": "Federated Computational Governance — Unity Catalog / Purview Global Policies, Lineage & ODCS Contracts",
       "role": "governance",
       "x": 29,
-      "y": 107,
+      "y": 98,
       "width": 1318,
       "height": 98,
       "bullets": [
@@ -32,7 +32,7 @@
       "subtitle": "Owned by Orders Engineering Team",
       "role": "alternative",
       "x": 29,
-      "y": 252,
+      "y": 243,
       "width": 413,
       "height": 218,
       "bullets": [
@@ -47,7 +47,7 @@
       "subtitle": "Owned by CRM / Identity Domain",
       "role": "metadata",
       "x": 482,
-      "y": 252,
+      "y": 243,
       "width": 413,
       "height": 218,
       "bullets": [
@@ -62,7 +62,7 @@
       "subtitle": "Cross-Domain Consumer Product",
       "role": "primary",
       "x": 934,
-      "y": 252,
+      "y": 243,
       "width": 413,
       "height": 218,
       "bullets": [
@@ -76,7 +76,7 @@
       "title": "Self-Serve Storage & Compute Templates",
       "role": "neutral",
       "x": 29,
-      "y": 525,
+      "y": 516,
       "width": 413,
       "height": 141,
       "bullets": [
@@ -88,7 +88,7 @@
       "title": "CI/CD, Data Contracts & DQ Gate",
       "role": "alternative",
       "x": 482,
-      "y": 525,
+      "y": 516,
       "width": 413,
       "height": 141,
       "bullets": [
@@ -100,7 +100,7 @@
       "title": "Observability & FinOps Telemetry",
       "role": "legacy",
       "x": 934,
-      "y": 525,
+      "y": 516,
       "width": 413,
       "height": 141,
       "bullets": [
@@ -115,11 +115,11 @@
       "points": [
         [
           442,
-          359
+          350
         ],
         [
           482,
-          359
+          350
         ]
       ],
       "kind": "data",
@@ -130,11 +130,11 @@
       "points": [
         [
           894,
-          359
+          350
         ],
         [
           934,
-          359
+          350
         ]
       ],
       "kind": "data",
@@ -145,11 +145,11 @@
       "points": [
         [
           236,
-          205
+          196
         ],
         [
           236,
-          252
+          243
         ]
       ],
       "kind": "control",
@@ -160,11 +160,11 @@
       "points": [
         [
           688,
-          205
+          196
         ],
         [
           688,
-          252
+          243
         ]
       ],
       "kind": "control",
@@ -175,11 +175,11 @@
       "points": [
         [
           1140,
-          205
+          196
         ],
         [
           1140,
-          252
+          243
         ]
       ],
       "kind": "control",
@@ -190,11 +190,11 @@
       "points": [
         [
           236,
-          525
+          516
         ],
         [
           236,
-          470
+          461
         ]
       ],
       "kind": "control",
@@ -205,11 +205,11 @@
       "points": [
         [
           688,
-          525
+          516
         ],
         [
           688,
-          470
+          461
         ]
       ],
       "kind": "control",
@@ -220,11 +220,11 @@
       "points": [
         [
           1140,
-          470
+          461
         ],
         [
           1140,
-          525
+          516
         ]
       ],
       "kind": "control",
@@ -233,10 +233,10 @@
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 684,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 669,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 803" width="1376" height="803" role="img" aria-labelledby="diagram-title diagram-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768" role="img" aria-labelledby="diagram-title diagram-desc">
   <title id="diagram-title">Spark Structured Streaming Stateful Processing, Watermarks &amp; RocksDB</title>
   <desc id="diagram-desc">Spark Structured Streaming Stateful Processing, Watermarks &amp; RocksDB: Event-Time Watermark Formula, Exact Late-Data Boundary, RocksDB State Store &amp; Output Modes</desc>
   <defs>
@@ -25,128 +25,127 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="803" fill="#FFFFFF"/>
+    <rect x="0" y="0" width="1376" height="768" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="35" font-weight="600" letter-spacing="-0.2" fill="#171717">Spark Structured Streaming Stateful Processing, Watermarks &amp; RocksDB</text>
-    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">Event-Time Watermark Formula, Exact Late-Data Boundary, RocksDB State Store &amp; Output Modes</text>
+    <text x="688.0" y="56.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="32" font-weight="700" letter-spacing="-0.2" fill="#171717">Spark Structured Streaming Stateful Processing, Watermarks &amp; RocksDB</text>
+    <text x="688.0" y="86.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="600" letter-spacing="-0.1" fill="#171717">Event-Time Watermark Formula, Exact Late-Data Boundary, RocksDB State Store &amp; Output Modes</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="alternative" d="M 50.83 112.06 Q 224.77 112.47 428.07 112.05 C 440.17 112.03, 449.90 121.99, 450.21 134.14 Q 450.45 244.16 450.12 366.81 C 450.16 379.08, 440.18 389.04, 428.12 388.83 Q 249.29 389.23 50.98 388.83 C 38.80 388.97, 29.07 379.23, 28.86 367.05 Q 28.66 257.04 29.23 133.95 C 29.03 121.98, 38.97 111.87, 51.03 111.85 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="239.5" y="145.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">1. Event-Time Watermark Engine</text>
-<text x="239.5" y="171.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Bounds Stateful Memory Growth</text>
-<circle cx="51.5" cy="195.3" r="2.9" fill="#171717"/>
-<text x="64.0" y="200.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Formula: Watermark = max(event_time) -</text>
-<text x="64.0" y="221.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">delay_threshold (e.g., 10 mins)</text>
-<circle cx="51.5" cy="244.0" r="2.9" fill="#171717"/>
-<text x="64.0" y="249.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Exact Boundary Rule (Spark Semantics):</text>
-<circle cx="51.5" cy="271.4" r="2.9" fill="#171717"/>
-<text x="64.0" y="276.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">• Accepted: event_time &gt; Watermark</text>
-<text x="64.0" y="298.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">(updates state)</text>
-<circle cx="51.5" cy="320.1" r="2.9" fill="#171717"/>
-<text x="64.0" y="325.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">• Dropped: event_time &lt;= Watermark (late</text>
-<text x="64.0" y="346.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">event discarded, expired state evicted!)</text>
+<path data-shape-id="box-1" data-role="alternative" d="M 50.83 102.06 Q 224.77 102.47 428.07 102.05 C 440.17 102.03, 449.90 111.99, 450.21 124.14 Q 450.45 234.16 450.12 356.81 C 450.16 369.08, 440.18 379.04, 428.12 378.83 Q 249.29 379.23 50.98 378.83 C 38.80 378.97, 29.07 369.23, 28.86 357.05 Q 28.66 247.04 29.23 123.95 C 29.03 111.98, 38.97 101.87, 51.03 101.85 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="239.5" y="134.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.9" font-weight="600" fill="#171717">1. Event-Time Watermark Engine</text>
+<text x="239.5" y="159.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#2A2A2A">Bounds Stateful Memory Growth</text>
+<circle cx="51.5" cy="182.2" r="2.9" fill="#171717"/>
+<text x="64.0" y="187.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Formula: Watermark = max(event_time) -</text>
+<text x="64.0" y="207.2" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">delay_threshold (e.g., 10 mins)</text>
+<circle cx="51.5" cy="228.4" r="2.9" fill="#171717"/>
+<text x="64.0" y="233.4" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Exact Boundary Rule (Spark Semantics):</text>
+<circle cx="51.5" cy="254.5" r="2.9" fill="#171717"/>
+<text x="64.0" y="259.5" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Accepted: event_time &gt; Watermark</text>
+<text x="64.0" y="279.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">(updates state)</text>
+<circle cx="51.5" cy="300.8" r="2.9" fill="#171717"/>
+<text x="64.0" y="305.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Dropped: event_time &lt;= Watermark (late</text>
+<text x="64.0" y="325.9" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">event discarded, expired state evicted!)</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="governance" d="M 523.95 111.93 Q 708.86 111.58 909.85 112.12 C 922.07 112.06, 932.05 121.89, 932.05 134.11 Q 931.95 255.82 931.96 366.89 C 932.14 379.12, 922.04 388.92, 909.96 388.92 Q 720.68 389.03 523.97 388.85 C 511.89 388.96, 502.16 379.18, 502.13 366.94 Q 501.95 257.02 501.89 134.01 C 502.07 121.80, 511.77 111.84, 523.86 111.94 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="717.0" y="144.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.2" font-weight="500" fill="#171717">2. RocksDB State Store Provider</text>
-<text x="717.0" y="169.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.8" font-weight="500" fill="#2A2A2A">Millions of Keys Without JVM Heap OOM</text>
-<circle cx="524.5" cy="193.0" r="2.9" fill="#171717"/>
-<text x="537.0" y="198.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Moves stateful operator state (window aggs,</text>
-<text x="537.0" y="218.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">stream-stream joins, dropDuplicates) off JVM</text>
-<text x="537.0" y="239.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">heap into native C++ RocksDB on local NVMe</text>
-<text x="537.0" y="259.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">SSD.</text>
-<circle cx="524.5" cy="281.0" r="2.9" fill="#171717"/>
-<text x="537.0" y="286.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Asynchronously uploads incremental SST</text>
-<text x="537.0" y="306.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">changelog deltas to checkpointLocation/state/</text>
-<text x="537.0" y="327.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">on ADLS/S3.</text>
-<rect x="520.0" y="346.8" width="394.0" height="26.5" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="529.0" y="361.6" text-anchor="start" font-family="'JetBrains Mono'" font-size="14.4" font-weight="400" fill="#171717">spark.conf.set(,  &apos;spark.sql.streaming.stateStore.providerClass&apos;,,  &apos;com.databricks.sql.streaming.state.RocksDBStateStoreProvider&apos;)</text>
+<path data-shape-id="box-2" data-role="governance" d="M 523.95 101.93 Q 708.86 101.58 909.85 102.12 C 922.07 102.06, 932.05 111.89, 932.05 124.11 Q 931.95 245.82 931.96 356.89 C 932.14 369.12, 922.04 378.92, 909.96 378.92 Q 720.68 379.03 523.97 378.85 C 511.89 378.96, 502.16 369.18, 502.13 356.94 Q 501.95 247.02 501.89 124.01 C 502.07 111.80, 511.77 101.84, 523.86 101.94 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="717.0" y="130.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.2" font-weight="600" fill="#171717">2. RocksDB State Store Provider</text>
+<text x="717.0" y="151.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="12.4" font-weight="500" fill="#2A2A2A">Millions of Keys Without JVM Heap OOM</text>
+<circle cx="524.5" cy="169.8" r="2.9" fill="#171717"/>
+<text x="537.0" y="173.9" text-anchor="start" font-family="'Playpen Sans'" font-size="13.4" font-weight="500" fill="#171717">Moves stateful operator state (window aggs,</text>
+<text x="537.0" y="190.2" text-anchor="start" font-family="'Playpen Sans'" font-size="13.4" font-weight="500" fill="#171717">stream-stream joins, dropDuplicates) off JVM heap</text>
+<text x="537.0" y="206.5" text-anchor="start" font-family="'Playpen Sans'" font-size="13.4" font-weight="500" fill="#171717">into native C++ RocksDB on local NVMe SSD.</text>
+<circle cx="524.5" cy="223.9" r="2.9" fill="#171717"/>
+<text x="537.0" y="227.9" text-anchor="start" font-family="'Playpen Sans'" font-size="13.4" font-weight="500" fill="#171717">Asynchronously uploads incremental SST changelog</text>
+<text x="537.0" y="244.2" text-anchor="start" font-family="'Playpen Sans'" font-size="13.4" font-weight="500" fill="#171717">deltas to checkpointLocation/state/ on ADLS/S3.</text>
+<rect x="520.0" y="262.2" width="394.0" height="85.0" rx="8" fill="#FFFFFF" fill-opacity="0.78" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="529.0" y="277.3" text-anchor="start" font-family="'JetBrains Mono'" font-size="11.9" font-weight="500" fill="#171717">spark.conf.set(</text>
+<text x="529.0" y="292.3" text-anchor="start" font-family="'JetBrains Mono'" font-size="11.9" font-weight="500" fill="#171717">  &apos;spark.sql.streaming.stateStore.provider</text>
+<text x="529.0" y="307.3" text-anchor="start" font-family="'JetBrains Mono'" font-size="11.9" font-weight="500" fill="#171717">Class&apos;,</text>
+<text x="529.0" y="322.3" text-anchor="start" font-family="'JetBrains Mono'" font-size="11.9" font-weight="500" fill="#171717">  &apos;com.databricks.sql.streaming.state.Rocks</text>
+<text x="529.0" y="337.3" text-anchor="start" font-family="'JetBrains Mono'" font-size="11.9" font-weight="500" fill="#171717">DBStateStoreProvider&apos;)</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="metadata" d="M 1006.12 112.23 Q 1159.18 111.48 1325.18 111.92 C 1337.15 111.94, 1346.94 121.84, 1346.86 134.16 Q 1347.54 245.13 1346.86 367.16 C 1347.15 379.23, 1337.05 388.98, 1325.00 388.87 Q 1162.37 389.24 1006.17 388.84 C 993.82 389.08, 984.13 379.07, 984.23 367.12 Q 984.16 247.43 983.76 134.06 C 983.90 121.82, 993.93 111.87, 1006.08 112.09 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1165.5" y="145.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">3. Durable Checkpoint Store</text>
-<text x="1165.5" y="171.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">checkpointLocation/ (ADLS / S3)</text>
-<circle cx="1006.5" cy="195.3" r="2.9" fill="#171717"/>
-<text x="1019.0" y="200.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">offsets/ : Kafka/Auto Loader batch</text>
-<text x="1019.0" y="221.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">offsets</text>
-<circle cx="1006.5" cy="244.0" r="2.9" fill="#171717"/>
-<text x="1019.0" y="249.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">commits/ : Exactly-once committed</text>
-<text x="1019.0" y="270.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">batch IDs</text>
-<circle cx="1006.5" cy="292.7" r="2.9" fill="#171717"/>
-<text x="1019.0" y="298.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">state/ : RocksDB incremental SST</text>
-<text x="1019.0" y="319.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">snapshots</text>
-<circle cx="1006.5" cy="341.4" r="2.9" fill="#171717"/>
-<text x="1019.0" y="346.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Enables zero-data-loss failover</text>
-<text x="1019.0" y="368.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">recovery</text>
+<path data-shape-id="box-3" data-role="metadata" d="M 1006.12 102.23 Q 1159.18 101.48 1325.18 101.92 C 1337.15 101.94, 1346.94 111.84, 1346.86 124.16 Q 1347.54 235.13 1346.86 357.16 C 1347.15 369.23, 1337.05 378.98, 1325.00 378.87 Q 1162.37 379.24 1006.17 378.84 C 993.82 379.08, 984.13 369.07, 984.23 357.12 Q 984.16 237.43 983.76 124.06 C 983.90 111.82, 993.93 101.87, 1006.08 102.09 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1165.5" y="134.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">3. Durable Checkpoint Store</text>
+<text x="1165.5" y="160.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="500" fill="#2A2A2A">checkpointLocation/ (ADLS / S3)</text>
+<circle cx="1006.5" cy="183.8" r="2.9" fill="#171717"/>
+<text x="1019.0" y="188.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">offsets/ : Kafka/Auto Loader</text>
+<text x="1019.0" y="209.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">batch offsets</text>
+<circle cx="1006.5" cy="231.3" r="2.9" fill="#171717"/>
+<text x="1019.0" y="236.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">commits/ : Exactly-once</text>
+<text x="1019.0" y="257.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">committed batch IDs</text>
+<circle cx="1006.5" cy="278.8" r="2.9" fill="#171717"/>
+<text x="1019.0" y="283.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">state/ : RocksDB incremental</text>
+<text x="1019.0" y="304.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">SST snapshots</text>
+<circle cx="1006.5" cy="326.3" r="2.9" fill="#171717"/>
+<text x="1019.0" y="331.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Enables zero-data-loss failover</text>
+<text x="1019.0" y="352.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">recovery</text>
 </g>
 <g data-node-id="box-4" data-depth="0">
-<path data-shape-id="box-4" data-role="primary" d="M 50.89 439.91 Q 244.16 440.08 430.05 440.12 C 442.12 439.86, 452.12 449.77, 452.19 461.82 Q 451.48 540.81 451.98 631.02 C 452.01 643.27, 442.03 653.06, 429.82 653.17 Q 256.13 653.05 50.94 653.19 C 38.89 653.15, 29.15 643.03, 28.85 631.09 Q 29.44 546.13 28.79 461.98 C 29.05 449.89, 38.75 440.02, 50.84 439.86 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="240.5" y="472.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Output Mode: Append</text>
-<circle cx="51.5" cy="500.2" r="2.9" fill="#171717"/>
-<text x="64.0" y="505.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Emits each finalized window row ONCE</text>
-<text x="64.0" y="526.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">after Watermark passes window end.</text>
-<circle cx="51.5" cy="548.9" r="2.9" fill="#171717"/>
-<text x="64.0" y="554.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Requires Watermark for stateful</text>
-<text x="64.0" y="575.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">aggregations; ideal for Delta Lake</text>
-<text x="64.0" y="596.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Silver/Gold.</text>
+<path data-shape-id="box-4" data-role="primary" d="M 50.89 430.91 Q 244.16 431.08 430.05 431.12 C 442.12 430.86, 452.12 440.77, 452.19 452.82 Q 451.48 531.81 451.98 622.02 C 452.01 634.27, 442.03 644.06, 429.82 644.17 Q 256.13 644.05 50.94 644.19 C 38.89 644.15, 29.15 634.03, 28.85 622.09 Q 29.44 537.13 28.79 452.98 C 29.05 440.89, 38.75 431.02, 50.84 430.86 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="240.5" y="477.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">Output Mode: Append</text>
+<circle cx="51.5" cy="505.3" r="2.9" fill="#171717"/>
+<text x="64.0" y="510.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Emits each finalized window row ONCE</text>
+<text x="64.0" y="531.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">after Watermark passes window end.</text>
+<circle cx="51.5" cy="552.8" r="2.9" fill="#171717"/>
+<text x="64.0" y="557.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Requires Watermark for stateful</text>
+<text x="64.0" y="578.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">aggregations; ideal for Delta Lake</text>
+<text x="64.0" y="599.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Silver/Gold.</text>
 </g>
 <g data-node-id="box-5" data-depth="0">
-<path data-shape-id="box-5" data-role="alternative" d="M 498.18 440.13 Q 679.13 440.27 876.96 440.24 C 889.11 440.02, 898.86 449.76, 899.10 461.81 Q 899.05 542.32 899.16 631.18 C 898.86 643.20, 889.19 652.98, 877.06 652.79 Q 701.11 653.49 498.07 653.10 C 485.96 653.06, 476.02 643.24, 476.12 631.05 Q 475.88 540.45 476.22 462.11 C 476.09 449.78, 485.74 440.04, 497.98 439.89 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="687.5" y="472.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Output Mode: Update</text>
-<circle cx="498.5" cy="500.2" r="2.9" fill="#171717"/>
-<text x="511.0" y="505.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Emits ONLY rows modified in the current</text>
-<text x="511.0" y="526.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">micro-batch.</text>
-<circle cx="498.5" cy="548.9" r="2.9" fill="#171717"/>
-<text x="511.0" y="554.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Ideal for low-latency upsert sinks</text>
-<text x="511.0" y="575.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">(foreachBatch + Delta MERGE).</text>
+<path data-shape-id="box-5" data-role="alternative" d="M 498.18 431.13 Q 679.13 431.27 876.96 431.24 C 889.11 431.02, 898.86 440.76, 899.10 452.81 Q 899.05 533.32 899.16 622.18 C 898.86 634.20, 889.19 643.98, 877.06 643.79 Q 701.11 644.49 498.07 644.10 C 485.96 644.06, 476.02 634.24, 476.12 622.05 Q 475.88 531.45 476.22 453.11 C 476.09 440.78, 485.74 431.04, 497.98 430.89 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="687.5" y="485.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">Output Mode: Update</text>
+<circle cx="498.5" cy="513.3" r="2.9" fill="#171717"/>
+<text x="511.0" y="518.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Emits ONLY rows modified in the</text>
+<text x="511.0" y="539.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">current micro-batch.</text>
+<circle cx="498.5" cy="560.8" r="2.9" fill="#171717"/>
+<text x="511.0" y="565.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Ideal for low-latency upsert sinks</text>
+<text x="511.0" y="586.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">(foreachBatch + Delta MERGE).</text>
 </g>
 <g data-node-id="box-6" data-depth="0">
-<path data-shape-id="box-6" data-role="legacy" d="M 945.83 439.90 Q 1130.03 440.37 1324.92 439.91 C 1337.02 439.97, 1347.07 449.98, 1346.80 462.16 Q 1346.78 550.18 1347.12 630.81 C 1346.89 643.25, 1337.27 653.02, 1325.09 653.24 Q 1152.65 652.97 945.83 653.06 C 933.90 653.15, 924.05 643.17, 923.93 630.99 Q 924.12 548.98 924.15 462.00 C 923.84 449.95, 933.95 439.93, 945.83 440.18 Z" fill="#FE9685" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1135.5" y="472.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Output Mode: Complete</text>
-<circle cx="946.5" cy="500.2" r="2.9" fill="#171717"/>
-<text x="959.0" y="505.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Re-emits the ENTIRE result table every</text>
-<text x="959.0" y="526.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">micro-batch.</text>
-<circle cx="946.5" cy="548.9" r="2.9" fill="#171717"/>
-<text x="959.0" y="554.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Only safe for small bounded aggregations</text>
-<text x="959.0" y="575.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">(no watermark state eviction!).</text>
+<path data-shape-id="box-6" data-role="legacy" d="M 945.83 430.90 Q 1130.03 431.37 1324.92 430.91 C 1337.02 430.97, 1347.07 440.98, 1346.80 453.16 Q 1346.78 541.18 1347.12 621.81 C 1346.89 634.25, 1337.27 644.02, 1325.09 644.24 Q 1152.65 643.97 945.83 644.06 C 933.90 644.15, 924.05 634.17, 923.93 621.99 Q 924.12 539.98 924.15 453.00 C 923.84 440.95, 933.95 430.93, 945.83 431.18 Z" fill="#FE9685" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1135.5" y="477.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">Output Mode: Complete</text>
+<circle cx="946.5" cy="505.3" r="2.9" fill="#171717"/>
+<text x="959.0" y="510.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Re-emits the ENTIRE result table every</text>
+<text x="959.0" y="531.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">micro-batch.</text>
+<circle cx="946.5" cy="552.8" r="2.9" fill="#171717"/>
+<text x="959.0" y="557.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Only safe for small bounded</text>
+<text x="959.0" y="578.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">aggregations (no watermark state</text>
+<text x="959.0" y="599.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">eviction!).</text>
 </g>
   </g>
   <g data-layer="connectors">
 <g data-raw-connector-id="arrow-1" data-connector-kind="data">
-<path d="M 453.00 248.00 Q 476.25 247.92 499.50 248.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 489.64 254.57 L 502.00 248.00 L 489.64 241.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="446.3" y="214.3" width="60.3" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="476.5" y="230.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">State</text>
-<text x="476.5" y="246.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Update</text>
+<path d="M 453.00 239.00 Q 476.25 238.92 499.50 239.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 489.64 245.57 L 502.00 239.00 L 489.64 232.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="476.5" y="214.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">State</text>
+<text x="476.5" y="227.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Update</text>
 </g>
 <g data-raw-connector-id="arrow-2" data-connector-kind="control">
-<path d="M 934.00 248.00 Q 957.75 247.98 981.50 248.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
-<path d="M 971.64 254.57 L 984.00 248.00 L 971.64 241.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="930.8" y="214.3" width="54.3" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="958.0" y="230.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Async</text>
-<text x="958.0" y="246.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">SST</text>
+<path d="M 934.00 239.00 Q 957.75 238.98 981.50 239.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 971.64 245.57 L 984.00 239.00 L 971.64 232.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="958.0" y="214.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Async</text>
+<text x="958.0" y="227.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">SST</text>
 </g>
 <g data-raw-connector-id="arrow-3" data-connector-kind="data">
-<path d="M 716.01 390.74 Q 702.53 414.23 689.24 437.83" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 688.40 426.01 L 688.00 440.00 L 699.82 432.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="653.9" y="391.8" width="97.2" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="702.5" y="407.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Emit</text>
-<text x="702.5" y="424.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Micro-Batch</text>
+<path d="M 716.01 381.74 Q 702.53 405.23 689.24 428.83" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 688.40 417.01 L 688.00 431.00 L 699.82 423.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="772.7" y="401.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Emit</text>
+<text x="772.7" y="417.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Micro-Batch</text>
 </g>
   </g>
   <g data-layer="legend">
-<path data-shape-id="legend" data-role="neutral" d="M 49.99 671.02 Q 371.32 670.60 697.98 671.11 C 706.90 670.89, 714.09 678.06, 713.87 686.84 Q 714.21 726.17 713.84 770.96 C 713.90 779.86, 706.88 787.14, 697.84 787.19 Q 371.87 786.57 50.13 786.95 C 41.23 787.04, 34.07 779.88, 34.18 771.03 Q 34.46 728.57 33.93 686.89 C 33.88 678.22, 41.25 670.93, 49.84 670.84 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="52.0" y="702.0" text-anchor="start" font-family="'Playpen Sans'" font-size="20" font-weight="500" fill="#171717">Legend</text>
-<path d="M 52.0 720.9 L 124.0 720.9" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M 114.87 726.82 L 126.00 720.90 L 114.87 714.98" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="726.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Streaming Micro-Batch, Watermark &amp; Output Flow</text>
-<path d="M 52.0 751.3 L 124.0 751.3" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
-<path d="M 114.87 757.22 L 126.00 751.30 L 114.87 745.38" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="756.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">RocksDB Incremental State Snapshot to Checkpoint Store</text>
+<path data-shape-id="legend" data-role="neutral" d="M 44.99 656.02 Q 682.82 655.60 1330.98 656.11 C 1339.35 655.89, 1346.09 662.61, 1345.87 670.84 Q 1346.21 678.83 1345.84 688.96 C 1345.90 697.31, 1339.33 704.14, 1330.84 704.19 Q 683.87 703.57 45.13 703.95 C 36.79 704.04, 30.07 697.33, 30.18 689.03 Q 30.46 679.82 29.93 670.89 C 29.88 662.78, 36.81 655.93, 44.84 655.84 Z" fill="#F5F6F8" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 54.0 680.0 L 126.0 680.0" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 116.87 685.92 L 128.00 680.00 L 116.87 674.08" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="142.0" y="684.9" text-anchor="start" font-family="'Playpen Sans'" font-size="14.5" font-weight="600" fill="#171717">Streaming Micro-Batch, Watermark &amp; Output Flow</text>
+<path d="M 696.0 680.0 L 768.0 680.0" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
+<path d="M 758.87 685.92 L 770.00 680.00 L 758.87 674.08" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="784.0" y="684.9" text-anchor="start" font-family="'Playpen Sans'" font-size="14.5" font-weight="600" fill="#171717">RocksDB Incremental State Snapshot to Checkpoint Store</text>
 </g>
 </svg>

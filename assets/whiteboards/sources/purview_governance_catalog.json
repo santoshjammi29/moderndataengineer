@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 800
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -20,7 +20,7 @@
       "subtitle": "Heterogeneous Sources",
       "role": "alternative",
       "x": 29,
-      "y": 112,
+      "y": 102,
       "width": 292,
       "height": 538,
       "bullets": [
@@ -35,7 +35,7 @@
       "title": "2. Unified Data Map (Apache Atlas Graph)",
       "role": "governance",
       "x": 378,
-      "y": 112,
+      "y": 102,
       "width": 464,
       "height": 256,
       "bullets": [
@@ -49,7 +49,7 @@
       "title": "3. Unified Catalog & Business Glossary",
       "role": "metadata",
       "x": 378,
-      "y": 402,
+      "y": 392,
       "width": 464,
       "height": 247,
       "bullets": [
@@ -64,13 +64,27 @@
       "subtitle": "Enforced at Storage, SQL & BI Layers",
       "role": "primary",
       "x": 900,
-      "y": 112,
+      "y": 102,
       "width": 447,
       "height": 538,
       "bullets": [
         "OneLake Lakehouses & SQL Warehouses: Enforces ABAC access policies & Dynamic Data Masking directly at the data/SQL layer",
         "Power BI Reports & Exports: Inherits MIP Sensitivity Labels (Confidential / Highly Confidential) downstream to Excel & PDF",
         "Compliance Audit Trail: Unified visibility across GDPR, HIPAA & BCBS 239 regulatory reviews"
+      ],
+      "badges": [
+        {
+          "text": "Data-Layer Masking",
+          "color": "green"
+        },
+        {
+          "text": "MIP Labels",
+          "color": "purple"
+        },
+        {
+          "text": "Multi-Cloud",
+          "color": "blue"
+        }
       ]
     }
   ],
@@ -81,11 +95,11 @@
       "points": [
         [
           322,
-          240
+          230
         ],
         [
           378,
-          240
+          230
         ]
       ],
       "kind": "data",
@@ -96,11 +110,11 @@
       "points": [
         [
           611,
-          368
+          358
         ],
         [
           611,
-          402
+          392
         ]
       ],
       "kind": "data",
@@ -111,11 +125,11 @@
       "points": [
         [
           843,
-          240
+          230
         ],
         [
           900,
-          240
+          230
         ]
       ],
       "kind": "control",
@@ -126,11 +140,11 @@
       "points": [
         [
           843,
-          521
+          512
         ],
         [
           900,
-          521
+          512
         ]
       ],
       "kind": "control",
@@ -139,10 +153,10 @@
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 668,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 652,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

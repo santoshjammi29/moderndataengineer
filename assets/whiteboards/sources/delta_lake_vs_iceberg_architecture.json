@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 859
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -20,7 +20,7 @@
       "subtitle": "Linear _delta_log + Liquid Clustering + Deletion Vectors",
       "role": "metadata",
       "x": 29,
-      "y": 107,
+      "y": 98,
       "width": 645,
       "height": 444,
       "bullets": [
@@ -29,6 +29,20 @@
         "Deletes: Deletion Vectors (compact .bin Roaring Bitmaps) for fast Merge-on-Read",
         "Layout Evolution: Liquid Clustering (CLUSTER BY) evolves keys in-place without full rewrite",
         "Interoperability: Delta UniForm auto-generates Iceberg metadata for Snowflake / Trino / BigQuery"
+      ],
+      "badges": [
+        {
+          "text": "Liquid Clustering",
+          "color": "blue"
+        },
+        {
+          "text": "Deletion Vectors",
+          "color": "purple"
+        },
+        {
+          "text": "UniForm",
+          "color": "green"
+        }
       ]
     },
     {
@@ -37,7 +51,7 @@
       "subtitle": "3-Tier Snapshot Tree + Hidden Partitioning + REST Catalog",
       "role": "governance",
       "x": 702,
-      "y": 107,
+      "y": 98,
       "width": 645,
       "height": 444,
       "bullets": [
@@ -46,6 +60,20 @@
         "Deletes: Positional & Equality Delete Files (Parquet/ORC/Avro, defaulting to Parquet)",
         "Schema & Partition Evolution: Field-ID based, 100% metadata-only (zero rewrite)",
         "Interoperability: Native multi-engine ecosystem (Spark, Trino, Flink, Snowflake, BigQuery, DuckDB)"
+      ],
+      "badges": [
+        {
+          "text": "Hidden Partitioning",
+          "color": "purple"
+        },
+        {
+          "text": "Field-ID Schema",
+          "color": "blue"
+        },
+        {
+          "text": "REST Catalog",
+          "color": "green"
+        }
       ]
     },
     {
@@ -53,7 +81,7 @@
       "title": "Convergence: Delta UniForm & Apache XTable — One Parquet Copy, Multiple Table Format Views",
       "role": "primary",
       "x": 29,
-      "y": 577,
+      "y": 567,
       "width": 1318,
       "height": 166,
       "bullets": [
@@ -68,11 +96,11 @@
       "points": [
         [
           352,
-          551
+          542
         ],
         [
           352,
-          577
+          567
         ]
       ],
       "kind": "data"
@@ -82,11 +110,11 @@
       "points": [
         [
           1024,
-          551
+          542
         ],
         [
           1024,
-          577
+          567
         ]
       ],
       "kind": "data"

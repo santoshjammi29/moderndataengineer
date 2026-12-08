@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 799
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -20,7 +20,7 @@
       "subtitle": "Zero Partial Writes on Object Storage",
       "role": "alternative",
       "x": 29,
-      "y": 116,
+      "y": 107,
       "width": 404,
       "height": 533,
       "bullets": [
@@ -29,7 +29,7 @@
         "Step C: If another writer won v101, OCC checks conflict rules (WriteSerializable / Row-Level Concurrency) and retries as v102.",
         "Uncommitted orphan files are invisible to readers & cleaned by VACUUM."
       ],
-      "code": "_delta_log/,  00000000000000000099.json,  00000000000000000100.checkpoint.parquet,  00000000000000000101.json,  _last_checkpoint  -> { version: 100 }"
+      "code": "_delta_log/\n  00000000000000000099.json\n  00000000000000000100.checkpoint.parquet\n  00000000000000000101.json\n  _last_checkpoint  -> { version: 100 }"
     },
     {
       "id": "box-2",
@@ -37,7 +37,7 @@
       "subtitle": "Fast Metadata Replay (No Full Directory Scan)",
       "role": "metadata",
       "x": 485,
-      "y": 116,
+      "y": 107,
       "width": 421,
       "height": 533,
       "bullets": [
@@ -53,7 +53,7 @@
       "subtitle": "Immutable Historical Snapshots",
       "role": "primary",
       "x": 958,
-      "y": 116,
+      "y": 107,
       "width": 389,
       "height": 533,
       "bullets": [
@@ -61,7 +61,7 @@
         "Enables reproducible ML training, regulatory audits & 1-second bad-deploy recovery.",
         "RESTORE TABLE appends a new commit restoring prior AddFile pointers (zero data copy!)."
       ],
-      "code": "-- Audit historical snapshot,SELECT * FROM silver.orders VERSION AS OF 95;,SELECT * FROM silver.orders,  TIMESTAMP AS OF '2026-11-01 00:00:00';,,-- Instant zero-copy rollback,RESTORE TABLE silver.orders TO VERSION AS OF 95;"
+      "code": "-- Audit historical snapshot\nSELECT * FROM silver.orders VERSION AS OF 95;\nSELECT * FROM silver.orders\n  TIMESTAMP AS OF '2026-11-01 00:00:00';\n\n-- Instant zero-copy rollback\nRESTORE TABLE silver.orders TO VERSION AS OF 95;"
     }
   ],
   "connectors": [],
@@ -71,11 +71,11 @@
       "points": [
         [
           433,
-          380
+          371
         ],
         [
           485,
-          380
+          371
         ]
       ],
       "kind": "data",
@@ -86,11 +86,11 @@
       "points": [
         [
           906,
-          380
+          371
         ],
         [
           958,
-          380
+          371
         ]
       ],
       "kind": "control",
@@ -99,10 +99,10 @@
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 667,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 652,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

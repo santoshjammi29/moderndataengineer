@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 807
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -20,7 +20,7 @@
       "subtitle": "Single Branch: feat/new-logic",
       "role": "alternative",
       "x": 29,
-      "y": 116,
+      "y": 107,
       "width": 292,
       "height": 367,
       "bullets": [
@@ -35,7 +35,7 @@
       "subtitle": "Gitleaks + Pytest + dbt Slim CI",
       "role": "metadata",
       "x": 373,
-      "y": 116,
+      "y": 107,
       "width": 301,
       "height": 367,
       "bullets": [
@@ -51,7 +51,7 @@
       "subtitle": "sp-staging Service Principal",
       "role": "governance",
       "x": 726,
-      "y": 116,
+      "y": 107,
       "width": 292,
       "height": 367,
       "bullets": [
@@ -66,7 +66,7 @@
       "subtitle": "Approval Gate + sp-prod",
       "role": "primary",
       "x": 1070,
-      "y": 116,
+      "y": 107,
       "width": 277,
       "height": 367,
       "bullets": [
@@ -80,7 +80,7 @@
       "title": "Code Rollback: Instant Git Revert + Bundle Redeploy",
       "role": "legacy",
       "x": 29,
-      "y": 525,
+      "y": 516,
       "width": 645,
       "height": 132,
       "bullets": [
@@ -92,7 +92,7 @@
       "title": "Data Rollback (Distinct!): Delta RESTORE vs Blue/Green Alias Swap",
       "role": "alternative",
       "x": 702,
-      "y": 525,
+      "y": 516,
       "width": 645,
       "height": 132,
       "bullets": [
@@ -107,11 +107,11 @@
       "points": [
         [
           322,
-          299
+          290
         ],
         [
           373,
-          299
+          290
         ]
       ],
       "kind": "data",
@@ -122,11 +122,11 @@
       "points": [
         [
           674,
-          299
+          290
         ],
         [
           726,
-          299
+          290
         ]
       ],
       "kind": "data",
@@ -137,11 +137,11 @@
       "points": [
         [
           1018,
-          299
+          290
         ],
         [
           1070,
-          299
+          290
         ]
       ],
       "kind": "data",
@@ -152,11 +152,11 @@
       "points": [
         [
           1208,
-          483
+          473
         ],
         [
           1024,
-          525
+          516
         ]
       ],
       "kind": "control",
@@ -167,11 +167,11 @@
       "points": [
         [
           1135,
-          483
+          473
         ],
         [
           352,
-          525
+          516
         ]
       ],
       "kind": "control",
@@ -180,10 +180,10 @@
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 675,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 660,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

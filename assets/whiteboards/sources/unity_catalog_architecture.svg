@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 812" width="1376" height="812" role="img" aria-labelledby="diagram-title diagram-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768" role="img" aria-labelledby="diagram-title diagram-desc">
   <title id="diagram-title">Databricks Unity Catalog — Unified Governance &amp; 3-Level Namespace</title>
   <desc id="diagram-desc">Databricks Unity Catalog — Unified Governance &amp; 3-Level Namespace: Account-Level Metastore, catalog.schema.table / volume, External Locations &amp; system.access.audit</desc>
   <defs>
@@ -25,111 +25,105 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="812" fill="#FFFFFF"/>
+    <rect x="0" y="0" width="1376" height="768" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="36" font-weight="600" letter-spacing="-0.2" fill="#171717">Databricks Unity Catalog — Unified Governance &amp; 3-Level Namespace</text>
-    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">Account-Level Metastore, catalog.schema.table / volume, External Locations &amp; system.access.audit</text>
+    <text x="688.0" y="56.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="34" font-weight="700" letter-spacing="-0.2" fill="#171717">Databricks Unity Catalog — Unified Governance &amp; 3-Level Namespace</text>
+    <text x="688.0" y="86.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="600" letter-spacing="-0.1" fill="#171717">Account-Level Metastore, catalog.schema.table / volume, External Locations &amp; system.access.audit</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="governance" d="M 50.97 106.95 Q 677.53 107.14 1324.81 107.16 C 1337.11 107.07, 1347.05 116.93, 1346.75 128.84 Q 1347.11 155.94 1347.07 186.91 C 1347.14 199.21, 1337.12 208.96, 1325.18 208.92 Q 734.54 208.95 51.17 208.87 C 38.83 209.03, 29.04 199.02, 29.02 187.14 Q 29.35 158.66 29.23 129.14 C 28.91 116.83, 38.73 107.05, 50.93 107.13 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="688.0" y="135.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Account-Level Identity &amp; Unity Catalog Metastore (1 Metastore per Cloud Region)</text>
-<circle cx="51.5" cy="163.2" r="2.9" fill="#171717"/>
-<text x="64.0" y="168.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Synced via SCIM from Entra ID / Okta • Governs ALL workspaces in region centrally • Records audit, lineage &amp; billing in system.access.audit,</text>
-<text x="64.0" y="189.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">system.access.table_lineage &amp; system.billing.usage.</text>
+<path data-shape-id="box-1" data-role="governance" d="M 50.97 97.95 Q 677.53 98.14 1324.81 98.16 C 1337.11 98.07, 1347.05 107.93, 1346.75 119.84 Q 1347.11 146.94 1347.07 177.91 C 1347.14 190.21, 1337.12 199.96, 1325.18 199.92 Q 734.54 199.95 51.17 199.87 C 38.83 200.03, 29.04 190.02, 29.02 178.14 Q 29.35 149.66 29.23 120.14 C 28.91 107.83, 38.73 98.05, 50.93 98.13 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="688.0" y="125.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">Account-Level Identity &amp; Unity Catalog Metastore (1 Metastore per Cloud Region)</text>
+<circle cx="51.5" cy="153.3" r="2.9" fill="#171717"/>
+<text x="64.0" y="158.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Synced via SCIM from Entra ID / Okta • Governs ALL workspaces in region centrally • Records audit, lineage &amp; billing in</text>
+<text x="64.0" y="179.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">system.access.audit, system.access.table_lineage &amp; system.billing.usage.</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="metadata" d="M 51.09 260.92 Q 234.09 261.03 429.95 260.94 C 442.18 261.12, 451.95 270.94, 451.78 282.82 Q 451.50 362.21 452.18 448.05 C 451.86 460.27, 442.12 469.89, 430.06 469.95 Q 252.72 470.07 50.99 469.98 C 38.87 470.05, 29.05 460.04, 29.08 448.05 Q 28.69 370.26 28.83 282.98 C 28.84 270.80, 38.95 260.92, 51.02 261.19 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="240.5" y="291.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="500" fill="#171717">3-Level Namespace Hierarchy</text>
-<circle cx="51.5" cy="317.2" r="2.9" fill="#171717"/>
-<text x="64.0" y="322.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">1. Catalog: &apos;prod_analytics&apos;, &apos;dev_sandbox&apos;</text>
-<text x="64.0" y="341.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">(env/domain isolation)</text>
-<circle cx="51.5" cy="362.4" r="2.9" fill="#171717"/>
-<text x="64.0" y="367.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">2. Schema: &apos;bronze&apos;, &apos;silver&apos;, &apos;gold&apos; (logical</text>
-<text x="64.0" y="386.9" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">grouping)</text>
-<circle cx="51.5" cy="407.7" r="2.9" fill="#171717"/>
-<text x="64.0" y="412.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">3. Securable Objects: Managed/External</text>
-<text x="64.0" y="432.2" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Tables, Views, Volumes (unstructured files),</text>
-<text x="64.0" y="451.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.1" font-weight="400" fill="#171717">Functions &amp; AI Models</text>
+<path data-shape-id="box-2" data-role="metadata" d="M 51.09 251.92 Q 234.09 252.03 429.95 251.94 C 442.18 252.12, 451.95 261.94, 451.78 273.82 Q 451.50 353.21 452.18 439.05 C 451.86 451.27, 442.12 460.89, 430.06 460.95 Q 252.72 461.07 50.99 460.98 C 38.87 461.05, 29.05 451.04, 29.08 439.05 Q 28.69 361.26 28.83 273.98 C 28.84 261.80, 38.95 251.92, 51.02 252.19 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="240.5" y="282.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="600" fill="#171717">3-Level Namespace Hierarchy</text>
+<circle cx="51.5" cy="308.2" r="2.9" fill="#171717"/>
+<text x="64.0" y="313.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16" font-weight="500" fill="#171717">1. Catalog: &apos;prod_analytics&apos;, &apos;dev_sandbox&apos;</text>
+<text x="64.0" y="332.5" text-anchor="start" font-family="'Playpen Sans'" font-size="16" font-weight="500" fill="#171717">(env/domain isolation)</text>
+<circle cx="51.5" cy="353.2" r="2.9" fill="#171717"/>
+<text x="64.0" y="358.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16" font-weight="500" fill="#171717">2. Schema: &apos;bronze&apos;, &apos;silver&apos;, &apos;gold&apos; (logical</text>
+<text x="64.0" y="377.5" text-anchor="start" font-family="'Playpen Sans'" font-size="16" font-weight="500" fill="#171717">grouping)</text>
+<circle cx="51.5" cy="398.3" r="2.9" fill="#171717"/>
+<text x="64.0" y="403.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16" font-weight="500" fill="#171717">3. Securable Objects: Managed/External</text>
+<text x="64.0" y="422.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16" font-weight="500" fill="#171717">Tables, Views, Volumes (unstructured</text>
+<text x="64.0" y="442.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16" font-weight="500" fill="#171717">files), Functions &amp; AI Models</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="legacy" d="M 498.05 261.17 Q 687.46 261.37 876.85 260.90 C 889.09 261.13, 899.13 270.76, 899.19 283.06 Q 899.48 363.99 898.82 447.92 C 898.87 460.05, 889.18 469.87, 876.98 469.90 Q 688.35 470.16 497.84 470.04 C 485.77 469.91, 475.99 460.26, 476.16 447.90 Q 476.37 370.13 476.15 283.00 C 476.13 270.95, 485.85 261.11, 498.12 260.76 Z" fill="#FE9685" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="687.5" y="293.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Authorized Compute Workspaces</text>
-<circle cx="498.5" cy="321.2" r="2.9" fill="#171717"/>
-<text x="511.0" y="326.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Databricks SQL Warehouses, Lakeflow</text>
-<text x="511.0" y="347.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Jobs &amp; Interactive Clusters</text>
-<circle cx="498.5" cy="369.9" r="2.9" fill="#171717"/>
-<text x="511.0" y="375.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Receives short-lived vended storage tokens</text>
-<text x="511.0" y="396.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">from UC (zero storage keys on clusters!)</text>
-<circle cx="498.5" cy="418.6" r="2.9" fill="#171717"/>
-<text x="511.0" y="423.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Enforces Row Filters, Column Masks &amp;</text>
-<text x="511.0" y="445.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">ABAC at query plan time</text>
+<path data-shape-id="box-3" data-role="legacy" d="M 498.05 252.17 Q 687.46 252.37 876.85 251.90 C 889.09 252.13, 899.13 261.76, 899.19 274.06 Q 899.48 354.99 898.82 438.92 C 898.87 451.05, 889.18 460.87, 876.98 460.90 Q 688.35 461.16 497.84 461.04 C 485.77 460.91, 475.99 451.26, 476.16 438.90 Q 476.37 361.13 476.15 274.00 C 476.13 261.95, 485.85 252.11, 498.12 251.76 Z" fill="#FE9685" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="687.5" y="282.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.3" font-weight="600" fill="#171717">Authorized Compute Workspaces</text>
+<circle cx="498.5" cy="308.2" r="2.9" fill="#171717"/>
+<text x="511.0" y="313.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16" font-weight="500" fill="#171717">Databricks SQL Warehouses, Lakeflow</text>
+<text x="511.0" y="332.5" text-anchor="start" font-family="'Playpen Sans'" font-size="16" font-weight="500" fill="#171717">Jobs &amp; Interactive Clusters</text>
+<circle cx="498.5" cy="353.2" r="2.9" fill="#171717"/>
+<text x="511.0" y="358.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16" font-weight="500" fill="#171717">Receives short-lived vended storage</text>
+<text x="511.0" y="377.5" text-anchor="start" font-family="'Playpen Sans'" font-size="16" font-weight="500" fill="#171717">tokens from UC (zero storage keys on</text>
+<text x="511.0" y="397.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16" font-weight="500" fill="#171717">clusters!)</text>
+<circle cx="498.5" cy="417.8" r="2.9" fill="#171717"/>
+<text x="511.0" y="422.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16" font-weight="500" fill="#171717">Enforces Row Filters, Column Masks &amp;</text>
+<text x="511.0" y="442.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16" font-weight="500" fill="#171717">ABAC at query plan time</text>
 </g>
 <g data-node-id="box-4" data-depth="0">
-<path data-shape-id="box-4" data-role="neutral" d="M 946.10 260.81 Q 1115.15 260.57 1324.95 260.77 C 1337.22 260.91, 1346.87 270.80, 1347.17 283.06 Q 1347.46 361.88 1346.98 447.98 C 1347.04 460.10, 1337.13 470.03, 1325.13 469.92 Q 1146.66 469.48 945.84 470.05 C 933.81 469.87, 923.89 460.16, 923.94 448.02 Q 924.27 369.98 923.98 282.90 C 923.95 270.83, 933.96 260.98, 945.92 260.87 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1135.5" y="293.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">System Tables &amp; Data Lineage</text>
-<circle cx="946.5" cy="321.2" r="2.9" fill="#171717"/>
-<text x="959.0" y="326.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">system.access.audit : Every grant, query &amp;</text>
-<text x="959.0" y="347.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">login event</text>
-<circle cx="946.5" cy="369.9" r="2.9" fill="#171717"/>
-<text x="959.0" y="375.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">system.access.column_lineage : Automated</text>
-<text x="959.0" y="396.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">column-level graph</text>
-<circle cx="946.5" cy="418.6" r="2.9" fill="#171717"/>
-<text x="959.0" y="423.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">system.billing.usage : Per-workspace &amp;</text>
-<text x="959.0" y="445.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">tagged FinOps cost tracking</text>
+<path data-shape-id="box-4" data-role="neutral" d="M 946.10 251.81 Q 1115.15 251.57 1324.95 251.77 C 1337.22 251.91, 1346.87 261.80, 1347.17 274.06 Q 1347.46 352.88 1346.98 438.98 C 1347.04 451.10, 1337.13 461.03, 1325.13 460.92 Q 1146.66 460.48 945.84 461.05 C 933.81 460.87, 923.89 451.16, 923.94 439.02 Q 924.27 360.98 923.98 273.90 C 923.95 261.83, 933.96 251.98, 945.92 251.87 Z" fill="#F5F6F8" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1135.5" y="283.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">System Tables &amp; Data Lineage</text>
+<circle cx="946.5" cy="311.3" r="2.9" fill="#171717"/>
+<text x="959.0" y="316.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">system.access.audit : Every grant,</text>
+<text x="959.0" y="337.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">query &amp; login event</text>
+<circle cx="946.5" cy="358.8" r="2.9" fill="#171717"/>
+<text x="959.0" y="363.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">system.access.column_lineage :</text>
+<text x="959.0" y="384.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Automated column-level graph</text>
+<circle cx="946.5" cy="406.3" r="2.9" fill="#171717"/>
+<text x="959.0" y="411.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">system.billing.usage : Per-workspace &amp;</text>
+<text x="959.0" y="432.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">tagged FinOps cost tracking</text>
 </g>
 <g data-node-id="box-5" data-depth="0">
-<path data-shape-id="box-5" data-role="primary" d="M 50.94 520.98 Q 692.21 520.69 1324.82 521.17 C 1337.14 521.06, 1346.84 530.95, 1346.84 542.95 Q 1346.48 594.62 1347.16 640.12 C 1347.16 652.14, 1337.13 662.09, 1325.17 662.18 Q 731.28 661.48 51.05 661.92 C 38.75 662.02, 29.05 652.21, 28.79 640.15 Q 28.57 588.73 29.19 542.89 C 29.03 530.92, 38.86 520.84, 50.90 521.14 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="688.0" y="549.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Cloud Object Storage (ADLS Gen2 / AWS S3 / GCS) via Storage Credentials &amp; External Locations</text>
-<circle cx="51.5" cy="577.2" r="2.9" fill="#171717"/>
-<text x="64.0" y="582.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Managed Identity / IAM Role encapsulated in UC Storage Credential • External Locations bind storage paths to RBAC grants • Compute reads/writes</text>
-<text x="64.0" y="603.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Parquet &amp; Delta tables directly via vended tokens.</text>
+<path data-shape-id="box-5" data-role="primary" d="M 50.94 511.98 Q 692.21 511.69 1324.82 512.17 C 1337.14 512.06, 1346.84 521.95, 1346.84 533.95 Q 1346.48 585.62 1347.16 631.12 C 1347.16 643.14, 1337.13 653.09, 1325.17 653.18 Q 731.28 652.48 51.05 652.92 C 38.75 653.02, 29.05 643.21, 28.79 631.15 Q 28.57 579.73 29.19 533.89 C 29.03 521.92, 38.86 511.84, 50.90 512.14 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="688.0" y="556.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">Cloud Object Storage (ADLS Gen2 / AWS S3 / GCS) via Storage Credentials &amp; External Locations</text>
+<circle cx="51.5" cy="584.3" r="2.9" fill="#171717"/>
+<text x="64.0" y="589.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Managed Identity / IAM Role encapsulated in UC Storage Credential • External Locations bind storage paths to RBAC grants • Compute</text>
+<text x="64.0" y="610.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">reads/writes Parquet &amp; Delta tables directly via vended tokens.</text>
 </g>
   </g>
   <g data-layer="connectors">
 <g data-raw-connector-id="arrow-1" data-connector-kind="control">
-<path d="M 241.00 212.00 Q 240.86 235.25 241.00 258.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
-<path d="M 234.43 248.64 L 241.00 261.00 L 247.57 248.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="208.6" y="212.8" width="64.8" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="241.0" y="228.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Catalog</text>
-<text x="241.0" y="245.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Grants</text>
+<path d="M 241.00 202.00 Q 240.86 225.75 241.00 249.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 234.43 239.64 L 241.00 252.00 L 247.57 239.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="279.3" y="222.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Catalog</text>
+<text x="279.3" y="237.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Grants</text>
 </g>
 <g data-raw-connector-id="arrow-2" data-connector-kind="control">
-<path d="M 688.00 212.00 Q 687.98 235.25 688.00 258.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
-<path d="M 681.43 248.64 L 688.00 261.00 L 694.57 248.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="656.8" y="212.8" width="62.4" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="688.0" y="228.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Vended</text>
-<text x="688.0" y="245.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Tokens</text>
+<path d="M 688.00 202.00 Q 687.98 225.75 688.00 249.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 681.43 239.64 L 688.00 252.00 L 694.57 239.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="724.9" y="222.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Vended</text>
+<text x="724.9" y="237.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Tokens</text>
 </g>
 <g data-raw-connector-id="arrow-3" data-connector-kind="control">
-<path d="M 1135.00 259.00 Q 1135.18 235.75 1135.00 212.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
-<path d="M 1141.57 222.36 L 1135.00 210.00 L 1128.43 222.36" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1101.5" y="218.9" width="66.9" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="1135.0" y="234.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Audit &amp;</text>
-<text x="1135.0" y="251.3" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Lineage</text>
+<path d="M 1135.00 250.00 Q 1135.18 226.25 1135.00 202.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 1141.57 212.36 L 1135.00 200.00 L 1128.43 212.36" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1174.4" y="222.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Audit &amp;</text>
+<text x="1174.4" y="237.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Lineage</text>
 </g>
 <g data-raw-connector-id="arrow-4" data-connector-kind="data">
-<path d="M 688.00 472.00 Q 688.15 495.25 688.00 518.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 681.43 508.64 L 688.00 521.00 L 694.57 508.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="654.8" y="456.1" width="66.3" height="72.7" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="688.0" y="471.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Direct</text>
-<text x="688.0" y="488.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Delta /</text>
-<text x="688.0" y="505.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Parquet</text>
-<text x="688.0" y="521.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">I/O</text>
+<path d="M 688.00 463.00 Q 688.15 486.25 688.00 509.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 681.43 499.64 L 688.00 512.00 L 694.57 499.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="748.7" y="482.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Direct Delta /</text>
+<text x="748.7" y="498.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Parquet I/O</text>
 </g>
   </g>
   <g data-layer="legend">
-<path data-shape-id="legend" data-role="neutral" d="M 50.10 679.79 Q 357.89 679.89 697.86 680.22 C 706.87 680.00, 713.87 687.06, 713.85 696.12 Q 713.56 738.49 714.19 779.94 C 713.97 788.85, 706.73 795.88, 698.10 795.86 Q 394.99 796.04 50.08 796.01 C 41.05 796.12, 33.94 788.78, 33.87 780.12 Q 33.96 738.70 33.99 695.90 C 33.91 687.11, 41.20 680.11, 49.88 679.91 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="52.0" y="711.0" text-anchor="start" font-family="'Playpen Sans'" font-size="20" font-weight="500" fill="#171717">Legend</text>
-<path d="M 52.0 729.9 L 124.0 729.9" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M 114.87 735.82 L 126.00 729.90 L 114.87 723.98" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="735.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Authorized Data Access &amp; Cloud Storage I/O</text>
-<path d="M 52.0 760.3 L 124.0 760.3" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
-<path d="M 114.87 766.22 L 126.00 760.30 L 114.87 754.38" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="765.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Metastore Grants, Credential Vending &amp; Lineage Telemetry</text>
+<path data-shape-id="legend" data-role="neutral" d="M 45.10 664.79 Q 656.82 664.89 1330.86 665.22 C 1339.32 665.00, 1345.87 671.61, 1345.85 680.12 Q 1345.56 689.20 1346.19 697.94 C 1345.97 706.30, 1339.18 712.88, 1331.10 712.86 Q 728.61 713.04 45.08 713.01 C 36.60 713.12, 29.94 706.23, 29.87 698.12 Q 29.96 689.29 29.99 679.90 C 29.91 671.67, 36.75 665.11, 44.88 664.91 Z" fill="#F5F6F8" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 54.0 689.0 L 126.0 689.0" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 116.87 694.92 L 128.00 689.00 L 116.87 683.08" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="142.0" y="693.9" text-anchor="start" font-family="'Playpen Sans'" font-size="14.5" font-weight="600" fill="#171717">Authorized Data Access &amp; Cloud Storage I/O</text>
+<path d="M 696.0 689.0 L 768.0 689.0" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
+<path d="M 758.87 694.92 L 770.00 689.00 L 758.87 683.08" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="784.0" y="693.9" text-anchor="start" font-family="'Playpen Sans'" font-size="14.5" font-weight="600" fill="#171717">Metastore Grants, Credential Vending &amp; Lineage Telemetry</text>
 </g>
 </svg>

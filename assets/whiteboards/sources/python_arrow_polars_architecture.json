@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 808
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -20,7 +20,7 @@
       "subtitle": "Parquet / Delta / Iceberg",
       "role": "alternative",
       "x": 29,
-      "y": 116,
+      "y": 107,
       "width": 284,
       "height": 410,
       "bullets": [
@@ -34,7 +34,7 @@
       "title": "2. Apache Arrow Columnar Memory (In-Process)",
       "role": "metadata",
       "x": 370,
-      "y": 116,
+      "y": 107,
       "width": 464,
       "height": 192,
       "bullets": [
@@ -48,7 +48,7 @@
       "title": "3. Multi-Threaded Native Engines (GIL-Free)",
       "role": "legacy",
       "x": 370,
-      "y": 333,
+      "y": 324,
       "width": 464,
       "height": 192,
       "bullets": [
@@ -61,13 +61,23 @@
       "title": "4. Validation, ML & Distributed Scale",
       "role": "primary",
       "x": 891,
-      "y": 116,
+      "y": 107,
       "width": 456,
       "height": 410,
       "bullets": [
         "Pydantic v2 (Rust) / Pandera: Contract validation at ingestion boundaries",
         "PySpark Arrow UDFs (pandas_udf / mapInArrow): Bridges single-node Python/NumPy/ML libraries to distributed Spark executors via Arrow batches",
         "Avoid row-by-row Python loops (GIL-bound) & legacy Pandas object-dtype strings"
+      ],
+      "badges": [
+        {
+          "text": "Zero-Copy PyCapsule",
+          "color": "blue"
+        },
+        {
+          "text": "GIL-Free Rust/C++",
+          "color": "red"
+        }
       ]
     },
     {
@@ -75,7 +85,7 @@
       "title": "When to Choose What: Single-Node (<100 GB) -> Polars / DuckDB | Multi-TB Distributed -> PySpark + Photon + Arrow UDFs",
       "role": "neutral",
       "x": 29,
-      "y": 564,
+      "y": 555,
       "width": 1318,
       "height": 94,
       "bullets": []
@@ -88,11 +98,11 @@
       "points": [
         [
           370,
-          415
+          405
         ],
         [
           313,
-          415
+          405
         ]
       ],
       "kind": "control",
@@ -103,11 +113,11 @@
       "points": [
         [
           313,
-          218
+          209
         ],
         [
           370,
-          218
+          209
         ]
       ],
       "kind": "data",
@@ -118,11 +128,11 @@
       "points": [
         [
           602,
-          308
+          299
         ],
         [
           602,
-          333
+          324
         ]
       ],
       "kind": "control",
@@ -133,11 +143,11 @@
       "points": [
         [
           834,
-          218
+          209
         ],
         [
           891,
-          218
+          209
         ]
       ],
       "kind": "control",
@@ -148,11 +158,11 @@
       "points": [
         [
           834,
-          423
+          414
         ],
         [
           891,
-          423
+          414
         ]
       ],
       "kind": "data",
@@ -161,10 +171,10 @@
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 676,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 661,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

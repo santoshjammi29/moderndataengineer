@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 808
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -20,7 +20,7 @@
       "subtitle": "Visual / Report Request",
       "role": "alternative",
       "x": 29,
-      "y": 116,
+      "y": 107,
       "width": 241,
       "height": 213,
       "bullets": [
@@ -34,7 +34,7 @@
       "subtitle": "Complex DAX Logic, Iterators & Evaluation Contexts",
       "role": "metadata",
       "x": 330,
-      "y": 116,
+      "y": 107,
       "width": 482,
       "height": 358,
       "bullets": [
@@ -51,7 +51,7 @@
       "subtitle": "In-Memory Columnar Compression & Data Cache",
       "role": "primary",
       "x": 872,
-      "y": 116,
+      "y": 107,
       "width": 475,
       "height": 358,
       "bullets": [
@@ -67,7 +67,7 @@
       "title": "DAX Performance Engineering Rules (Inspect in DAX Studio -> Server Timings)",
       "role": "neutral",
       "x": 29,
-      "y": 517,
+      "y": 508,
       "width": 1318,
       "height": 141,
       "bullets": [
@@ -82,11 +82,11 @@
       "points": [
         [
           270,
-          223
+          213
         ],
         [
           330,
-          223
+          213
         ]
       ],
       "kind": "data",
@@ -97,11 +97,11 @@
       "points": [
         [
           812,
-          240
+          230
         ],
         [
           872,
-          240
+          230
         ]
       ],
       "kind": "data",
@@ -112,11 +112,11 @@
       "points": [
         [
           872,
-          333
+          324
         ],
         [
           812,
-          333
+          324
         ]
       ],
       "kind": "data",
@@ -127,11 +127,11 @@
       "points": [
         [
           872,
-          410
+          401
         ],
         [
           812,
-          410
+          401
         ]
       ],
       "kind": "control",
@@ -140,10 +140,10 @@
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 676,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 661,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 854
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -20,7 +20,7 @@
       "subtitle": "mode('append')",
       "role": "primary",
       "x": 29,
-      "y": 107,
+      "y": 98,
       "width": 314,
       "height": 422,
       "bullets": [
@@ -35,7 +35,7 @@
       "subtitle": "Static vs Dynamic vs Delta Atomic",
       "role": "legacy",
       "x": 364,
-      "y": 107,
+      "y": 98,
       "width": 361,
       "height": 422,
       "bullets": [
@@ -50,7 +50,7 @@
       "subtitle": "mode('ignore')",
       "role": "alternative",
       "x": 746,
-      "y": 107,
+      "y": 98,
       "width": 288,
       "height": 422,
       "bullets": [
@@ -65,7 +65,7 @@
       "subtitle": "mode('errorifexists')",
       "role": "governance",
       "x": 1054,
-      "y": 107,
+      "y": 98,
       "width": 292,
       "height": 422,
       "bullets": [
@@ -79,10 +79,10 @@
       "title": "Production Best Practice: Use Delta Lake Atomic replaceWhere Instead of Plain Parquet FileOutputCommitter",
       "role": "metadata",
       "x": 29,
-      "y": 555,
+      "y": 546,
       "width": 1318,
       "height": 183,
-      "code": "-- Atomic partition-scoped overwrite (safe under concurrent readers & crash-resilient),df.write.format('delta').mode('overwrite').option('replaceWhere', \"event_date = '2026-11-15'\").saveAsTable('silver.events')"
+      "code": "-- Atomic partition-scoped overwrite (safe under concurrent readers & crash-resilient)\ndf.write.format('delta').mode('overwrite').option('replaceWhere', \"event_date = '2026-11-15'\").saveAsTable('silver.events')"
     }
   ],
   "connectors": [],

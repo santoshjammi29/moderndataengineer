@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 847
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -19,7 +19,7 @@
       "title": "1. Liquid Clustering (CLUSTER BY)",
       "role": "metadata",
       "x": 29,
-      "y": 107,
+      "y": 98,
       "width": 423,
       "height": 299,
       "bullets": [
@@ -27,14 +27,14 @@
         "Hilbert space-filling curves cluster data incrementally",
         "Metadata-only key evolution (ALTER TABLE ... CLUSTER BY) with zero full-table rewrite"
       ],
-      "code": "CREATE TABLE silver.orders (...),CLUSTER BY (customer_id, order_date);"
+      "code": "CREATE TABLE silver.orders (...)\nCLUSTER BY (customer_id, order_date);"
     },
     {
       "id": "box-2",
       "title": "2. Deletion Vectors (Roaring Bitmaps)",
       "role": "governance",
       "x": 476,
-      "y": 107,
+      "y": 98,
       "width": 423,
       "height": 299,
       "bullets": [
@@ -42,14 +42,14 @@
         "5x-10x faster MERGE, UPDATE & DELETE (Merge-on-Read)",
         "Enables Row-Level Concurrency; materialized during OPTIMIZE"
       ],
-      "code": "ALTER TABLE silver.orders SET TBLPROPERTIES,  ('delta.enableDeletionVectors' = 'true');"
+      "code": "ALTER TABLE silver.orders SET TBLPROPERTIES\n  ('delta.enableDeletionVectors' = 'true');"
     },
     {
       "id": "box-3",
       "title": "3. OPTIMIZE Bin-Packing Compaction",
       "role": "primary",
       "x": 924,
-      "y": 107,
+      "y": 98,
       "width": 423,
       "height": 299,
       "bullets": [
@@ -57,14 +57,14 @@
         "Eliminates cloud object storage LIST/GET API overhead",
         "Physically purges soft-deleted Deletion Vector rows"
       ],
-      "code": "OPTIMIZE silver.orders,WHERE order_date >= current_date() - 7;"
+      "code": "OPTIMIZE silver.orders\nWHERE order_date >= current_date() - 7;"
     },
     {
       "id": "box-4",
       "title": "4. VACUUM Storage Hygiene",
       "role": "alternative",
       "x": 29,
-      "y": 432,
+      "y": 422,
       "width": 423,
       "height": 299,
       "bullets": [
@@ -72,14 +72,14 @@
         "Never run RETAIN 0 HOURS on active tables (corrupts concurrent readers & breaks Time Travel)",
         "Always preview first with VACUUM ... DRY RUN"
       ],
-      "code": "VACUUM silver.orders RETAIN 168 HOURS DRY RUN;,VACUUM silver.orders RETAIN 168 HOURS;"
+      "code": "VACUUM silver.orders RETAIN 168 HOURS DRY RUN;\nVACUUM silver.orders RETAIN 168 HOURS;"
     },
     {
       "id": "box-5",
       "title": "5. Data Skipping & Column Statistics",
       "role": "alternative",
       "x": 476,
-      "y": 432,
+      "y": 422,
       "width": 423,
       "height": 299,
       "bullets": [
@@ -87,14 +87,14 @@
         "Put high-selectivity filter keys in first 32 columns; avoid stats on wide JSON/TEXT blobs",
         "ANALYZE TABLE computes CBO table stats for Catalyst joins"
       ],
-      "code": "ANALYZE TABLE silver.orders,COMPUTE STATISTICS FOR ALL COLUMNS;"
+      "code": "ANALYZE TABLE silver.orders\nCOMPUTE STATISTICS FOR ALL COLUMNS;"
     },
     {
       "id": "box-6",
       "title": "6. Predictive Optimization (Unity Catalog)",
       "role": "legacy",
       "x": 924,
-      "y": 432,
+      "y": 422,
       "width": 423,
       "height": 299,
       "bullets": [
@@ -102,7 +102,7 @@
         "Automatically schedules OPTIMIZE, Liquid Clustering, VACUUM & ANALYZE based on query workload",
         "Zero manual cron tuning; billed transparently in system.billing.usage"
       ],
-      "code": "ALTER CATALOG prod_lakehouse,ENABLE PREDICTIVE OPTIMIZATION;"
+      "code": "ALTER CATALOG prod_lakehouse\nENABLE PREDICTIVE OPTIMIZATION;"
     }
   ],
   "connectors": [],

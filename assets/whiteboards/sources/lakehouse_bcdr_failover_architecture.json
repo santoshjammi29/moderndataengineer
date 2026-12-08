@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 799
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -19,7 +19,7 @@
       "title": "Global Traffic Manager / AWS Route 53 (Automated Health Checks & Active-Passive Routing)",
       "role": "metadata",
       "x": 29,
-      "y": 107,
+      "y": 98,
       "width": 1318,
       "height": 94,
       "bullets": [
@@ -31,7 +31,7 @@
       "title": "Primary Region (e.g. West Europe / us-east-1) — ACTIVE",
       "role": "primary",
       "x": 29,
-      "y": 252,
+      "y": 243,
       "width": 593,
       "height": 397,
       "bullets": [
@@ -39,6 +39,16 @@
         "Primary Unity Catalog Metastore: Grants, Lineage, Table Metadata",
         "Primary Delta Storage Bucket (ADLS Gen2 / S3): Live Bronze/Silver/Gold Parquet + _delta_log",
         "Fencing Step on Failover: Revoke Primary write Service Principals before promoting Secondary!"
+      ],
+      "badges": [
+        {
+          "text": "RPO < 15 min",
+          "color": "green"
+        },
+        {
+          "text": "RTO < 1 hour",
+          "color": "blue"
+        }
       ]
     },
     {
@@ -46,7 +56,7 @@
       "title": "Secondary Region (e.g. North Europe / us-west-2) — WARM STANDBY",
       "role": "alternative",
       "x": 753,
-      "y": 252,
+      "y": 243,
       "width": 593,
       "height": 397,
       "bullets": [
@@ -54,6 +64,16 @@
         "Replica Unity Catalog Metastore: Synced table definitions, ACLs & external locations",
         "Secondary Delta Storage Bucket: Receives async Storage-to-Storage GRS/CRR or Delta Deep Clone",
         "On Failover: Promote Secondary to Read/Write, redirect DABs jobs & verify Delta checksums"
+      ],
+      "badges": [
+        {
+          "text": "Zero Split-Brain",
+          "color": "red"
+        },
+        {
+          "text": "DABs IaC Failover",
+          "color": "purple"
+        }
       ]
     }
   ],
@@ -64,11 +84,11 @@
       "points": [
         [
           326,
-          201
+          192
         ],
         [
           326,
-          252
+          243
         ]
       ],
       "kind": "data",
@@ -79,11 +99,11 @@
       "points": [
         [
           1050,
-          201
+          192
         ],
         [
           1050,
-          252
+          243
         ]
       ],
       "kind": "control",
@@ -94,11 +114,11 @@
       "points": [
         [
           623,
-          380
+          371
         ],
         [
           753,
-          380
+          371
         ]
       ],
       "kind": "control",
@@ -109,11 +129,11 @@
       "points": [
         [
           623,
-          500
+          491
         ],
         [
           753,
-          500
+          491
         ]
       ],
       "kind": "data",
@@ -122,10 +142,10 @@
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 667,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 652,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

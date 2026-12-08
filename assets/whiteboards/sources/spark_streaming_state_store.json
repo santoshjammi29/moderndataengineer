@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 803
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -20,7 +20,7 @@
       "subtitle": "Bounds Stateful Memory Growth",
       "role": "alternative",
       "x": 29,
-      "y": 112,
+      "y": 102,
       "width": 421,
       "height": 277,
       "bullets": [
@@ -36,14 +36,14 @@
       "subtitle": "Millions of Keys Without JVM Heap OOM",
       "role": "governance",
       "x": 502,
-      "y": 112,
+      "y": 102,
       "width": 430,
       "height": 277,
       "bullets": [
         "Moves stateful operator state (window aggs, stream-stream joins, dropDuplicates) off JVM heap into native C++ RocksDB on local NVMe SSD.",
         "Asynchronously uploads incremental SST changelog deltas to checkpointLocation/state/ on ADLS/S3."
       ],
-      "code": "spark.conf.set(,  'spark.sql.streaming.stateStore.providerClass',,  'com.databricks.sql.streaming.state.RocksDBStateStoreProvider')"
+      "code": "spark.conf.set(\n  'spark.sql.streaming.stateStore.providerClass',\n  'com.databricks.sql.streaming.state.RocksDBStateStoreProvider')"
     },
     {
       "id": "box-3",
@@ -51,7 +51,7 @@
       "subtitle": "checkpointLocation/ (ADLS / S3)",
       "role": "metadata",
       "x": 984,
-      "y": 112,
+      "y": 102,
       "width": 363,
       "height": 277,
       "bullets": [
@@ -66,7 +66,7 @@
       "title": "Output Mode: Append",
       "role": "primary",
       "x": 29,
-      "y": 440,
+      "y": 431,
       "width": 423,
       "height": 213,
       "bullets": [
@@ -79,7 +79,7 @@
       "title": "Output Mode: Update",
       "role": "alternative",
       "x": 476,
-      "y": 440,
+      "y": 431,
       "width": 423,
       "height": 213,
       "bullets": [
@@ -92,7 +92,7 @@
       "title": "Output Mode: Complete",
       "role": "legacy",
       "x": 924,
-      "y": 440,
+      "y": 431,
       "width": 423,
       "height": 213,
       "bullets": [
@@ -108,11 +108,11 @@
       "points": [
         [
           451,
-          248
+          239
         ],
         [
           502,
-          248
+          239
         ]
       ],
       "kind": "data",
@@ -123,11 +123,11 @@
       "points": [
         [
           932,
-          248
+          239
         ],
         [
           984,
-          248
+          239
         ]
       ],
       "kind": "control",
@@ -138,11 +138,11 @@
       "points": [
         [
           717,
-          389
+          380
         ],
         [
           688,
-          440
+          431
         ]
       ],
       "kind": "data",
@@ -151,10 +151,10 @@
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 671,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 656,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

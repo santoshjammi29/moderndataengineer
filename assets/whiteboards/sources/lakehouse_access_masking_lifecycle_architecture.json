@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 808
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -20,7 +20,7 @@
       "subtitle": "Entra ID / Okta / SCIM Groups",
       "role": "metadata",
       "x": 29,
-      "y": 112,
+      "y": 102,
       "width": 310,
       "height": 213,
       "bullets": [
@@ -35,10 +35,10 @@
       "subtitle": "Single Source Table — Zero Duplicate Views or Data Copies",
       "role": "governance",
       "x": 390,
-      "y": 112,
+      "y": 102,
       "width": 593,
       "height": 213,
-      "code": "-- Column Mask UDF (applied transparently to ssn column),CREATE FUNCTION mask_ssn(ssn STRING) RETURN,  CASE WHEN is_account_group_member('finance_admin') THEN ssn,       ELSE CONCAT('XXX-XX-', RIGHT(ssn, 4)) END;,-- Row Filter UDF (injected as WHERE predicate by Catalyst),CREATE FUNCTION eu_filter(region STRING) RETURN,  is_account_group_member('finance_admin') OR region = 'EU';"
+      "code": "-- Column Mask UDF (applied transparently to ssn column)\nCREATE FUNCTION mask_ssn(ssn STRING) RETURN\n  CASE WHEN is_account_group_member('finance_admin') THEN ssn\n       ELSE CONCAT('XXX-XX-', RIGHT(ssn, 4)) END;\n-- Row Filter UDF (injected as WHERE predicate by Catalyst)\nCREATE FUNCTION eu_filter(region STRING) RETURN\n  is_account_group_member('finance_admin') OR region = 'EU';"
     },
     {
       "id": "box-3",
@@ -46,7 +46,7 @@
       "subtitle": "system.access.audit",
       "role": "neutral",
       "x": 1035,
-      "y": 112,
+      "y": 102,
       "width": 311,
       "height": 213,
       "bullets": [
@@ -60,9 +60,19 @@
       "title": "Result A: finance_admin (Full Unmasked)",
       "role": "primary",
       "x": 29,
-      "y": 385,
+      "y": 375,
       "width": 413,
       "height": 273,
+      "badges": [
+        {
+          "text": "All Regions",
+          "color": "green"
+        },
+        {
+          "text": "Unmasked PII",
+          "color": "blue"
+        }
+      ],
       "table": {
         "headers": [
           "CustID",
@@ -97,7 +107,7 @@
       "title": "Result B: eu_sales_analyst (RLS + Masked)",
       "role": "alternative",
       "x": 478,
-      "y": 385,
+      "y": 375,
       "width": 421,
       "height": 273,
       "bullets": [
@@ -131,7 +141,7 @@
       "title": "Result C: external_partner (Aggregated Only)",
       "role": "alternative",
       "x": 936,
-      "y": 385,
+      "y": 375,
       "width": 411,
       "height": 273,
       "bullets": [
@@ -165,11 +175,11 @@
       "points": [
         [
           339,
-          218
+          209
         ],
         [
           390,
-          218
+          209
         ]
       ],
       "kind": "data",
@@ -180,11 +190,11 @@
       "points": [
         [
           984,
-          218
+          209
         ],
         [
           1035,
-          218
+          209
         ]
       ],
       "kind": "control",
@@ -195,11 +205,11 @@
       "points": [
         [
           516,
-          325
+          316
         ],
         [
           236,
-          385
+          375
         ]
       ],
       "kind": "data",
@@ -210,11 +220,11 @@
       "points": [
         [
           688,
-          325
+          316
         ],
         [
           688,
-          385
+          375
         ]
       ],
       "kind": "data",
@@ -225,11 +235,11 @@
       "points": [
         [
           860,
-          325
+          316
         ],
         [
           1141,
-          385
+          375
         ]
       ],
       "kind": "data",
@@ -238,10 +248,10 @@
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 676,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 660,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 800
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -19,7 +19,7 @@
       "title": "Optimistic Concurrency Control (OCC) 4-Step Commit Protocol",
       "role": "metadata",
       "x": 29,
-      "y": 107,
+      "y": 98,
       "width": 1318,
       "height": 149,
       "bullets": [
@@ -32,7 +32,7 @@
       "title": "Complete 4x4 Concurrent Operation Compatibility Matrix (All 16 Cells)",
       "role": "neutral",
       "x": 29,
-      "y": 287,
+      "y": 277,
       "width": 826,
       "height": 363,
       "table": {
@@ -140,7 +140,7 @@
       "title": "Verified Concurrency Accelerators (Delta 3.2+)",
       "role": "primary",
       "x": 881,
-      "y": 287,
+      "y": 277,
       "width": 466,
       "height": 363,
       "bullets": [
@@ -148,17 +148,17 @@
         "Low-Shuffle MERGE: Isolates unmodified rows from shuffled rewrite passes.",
         "Disjoint Partition / Liquid Clustering Isolation: Separate jobs targeting disjoint dates never conflict."
       ],
-      "code": "-- Verified Delta 3.2+ Concurrency Settings,ALTER TABLE prod.orders SET TBLPROPERTIES (,  'delta.enableDeletionVectors' = 'true',,  'delta.enableRowTracking' = 'true',);,SET spark.databricks.delta.merge,    .enableLowShuffle = true;"
+      "code": "-- Verified Delta 3.2+ Concurrency Settings\nALTER TABLE prod.orders SET TBLPROPERTIES (\n  'delta.enableDeletionVectors' = 'true',\n  'delta.enableRowTracking' = 'true'\n);\nSET spark.databricks.delta.merge\n    .enableLowShuffle = true;"
     }
   ],
   "connectors": [],
   "rawConnectors": [],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 668,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 652,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

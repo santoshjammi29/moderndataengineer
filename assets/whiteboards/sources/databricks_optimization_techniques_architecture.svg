@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 847" width="1376" height="847" role="img" aria-labelledby="diagram-title diagram-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768" role="img" aria-labelledby="diagram-title diagram-desc">
   <title id="diagram-title">6 Delta Lake 3.2+ Optimization Techniques: Performance &amp; Storage Hygiene</title>
   <desc id="diagram-desc">6 Delta Lake 3.2+ Optimization Techniques: Performance &amp; Storage Hygiene: Liquid Clustering, Deletion Vectors, OPTIMIZE Compaction, VACUUM, Data Skipping &amp; Predictive Optimization</desc>
   <defs>
@@ -25,116 +25,124 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="847" fill="#FFFFFF"/>
+    <rect x="0" y="0" width="1376" height="768" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="34" font-weight="600" letter-spacing="-0.2" fill="#171717">6 Delta Lake 3.2+ Optimization Techniques: Performance &amp; Storage Hygiene</text>
-    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">Liquid Clustering, Deletion Vectors, OPTIMIZE Compaction, VACUUM, Data Skipping &amp; Predictive Optimization</text>
+    <text x="688.0" y="56.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="31" font-weight="700" letter-spacing="-0.2" fill="#171717">6 Delta Lake 3.2+ Optimization Techniques: Performance &amp; Storage Hygiene</text>
+    <text x="688.0" y="86.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="600" letter-spacing="-0.1" fill="#171717">Liquid Clustering, Deletion Vectors, OPTIMIZE Compaction, VACUUM, Data Skipping &amp; Predictive Optimization</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="metadata" d="M 51.02 107.20 Q 242.94 107.44 429.93 107.06 C 442.22 106.89, 452.10 116.84, 452.15 129.07 Q 452.06 265.34 451.93 384.18 C 452.02 396.27, 442.16 406.13, 429.89 405.79 Q 238.10 406.25 51.19 406.11 C 38.79 405.92, 28.95 396.11, 29.12 384.19 Q 29.04 249.26 28.90 128.95 C 29.11 116.77, 38.81 107.03, 50.84 107.08 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="240.5" y="140.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">1. Liquid Clustering (CLUSTER BY)</text>
-<circle cx="51.5" cy="168.2" r="2.9" fill="#171717"/>
-<text x="64.0" y="173.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Replaces legacy Hive Partitioning +</text>
-<text x="64.0" y="194.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Z-ORDER BY</text>
-<circle cx="51.5" cy="216.9" r="2.9" fill="#171717"/>
-<text x="64.0" y="222.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Hilbert space-filling curves cluster data</text>
-<text x="64.0" y="243.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">incrementally</text>
-<circle cx="51.5" cy="265.6" r="2.9" fill="#171717"/>
-<text x="64.0" y="270.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Metadata-only key evolution (ALTER</text>
-<text x="64.0" y="292.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">TABLE ... CLUSTER BY) with zero</text>
-<text x="64.0" y="313.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">full-table rewrite</text>
-<rect x="47.0" y="333.6" width="387.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="56.0" y="348.9" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">CREATE TABLE silver.orders (...),CLUSTER BY (customer_id, order_date);</text>
+<path data-shape-id="box-1" data-role="metadata" d="M 51.02 98.20 Q 242.94 98.44 429.93 98.06 C 442.22 97.89, 452.10 107.84, 452.15 120.07 Q 452.06 256.34 451.93 375.18 C 452.02 387.27, 442.16 397.13, 429.89 396.79 Q 238.10 397.25 51.19 397.11 C 38.79 396.92, 28.95 387.11, 29.12 375.19 Q 29.04 240.26 28.90 119.95 C 29.11 107.77, 38.81 98.03, 50.84 98.08 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="240.5" y="130.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">1. Liquid Clustering (CLUSTER</text>
+<text x="240.5" y="154.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">BY)</text>
+<circle cx="51.5" cy="182.1" r="2.9" fill="#171717"/>
+<text x="64.0" y="187.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Replaces legacy Hive Partitioning +</text>
+<text x="64.0" y="207.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Z-ORDER BY</text>
+<circle cx="51.5" cy="229.6" r="2.9" fill="#171717"/>
+<text x="64.0" y="234.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Hilbert space-filling curves cluster data</text>
+<text x="64.0" y="255.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">incrementally</text>
+<circle cx="51.5" cy="277.1" r="2.9" fill="#171717"/>
+<text x="64.0" y="282.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Metadata-only key evolution (ALTER</text>
+<text x="64.0" y="302.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">TABLE ... CLUSTER BY) with zero</text>
+<text x="64.0" y="323.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">full-table rewrite</text>
+<rect x="47.0" y="345.0" width="387.0" height="36.5" rx="8" fill="#FFFFFF" fill-opacity="0.78" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="56.0" y="358.9" text-anchor="start" font-family="'JetBrains Mono'" font-size="10.5" font-weight="500" fill="#171717">CREATE TABLE silver.orders (...)</text>
+<text x="56.0" y="372.2" text-anchor="start" font-family="'JetBrains Mono'" font-size="10.5" font-weight="500" fill="#171717">CLUSTER BY (customer_id, order_date);</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="governance" d="M 498.13 107.24 Q 666.61 107.17 877.09 107.12 C 889.24 106.86, 898.91 116.78, 898.77 128.97 Q 899.43 264.54 899.01 383.91 C 898.87 396.06, 889.23 405.93, 876.98 406.18 Q 694.83 405.84 497.81 405.96 C 485.73 405.89, 475.98 396.14, 476.15 384.03 Q 475.91 263.08 476.05 129.09 C 475.84 116.88, 485.93 107.09, 498.03 106.93 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="687.5" y="140.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">2. Deletion Vectors (Roaring</text>
-<text x="687.5" y="164.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Bitmaps)</text>
-<circle cx="498.5" cy="192.5" r="2.9" fill="#171717"/>
-<text x="511.0" y="197.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Marks deleted/updated rows in tiny .bin</text>
-<text x="511.0" y="219.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">files instead of rewriting 128MB Parquet</text>
-<text x="511.0" y="240.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">files</text>
-<circle cx="498.5" cy="262.6" r="2.9" fill="#171717"/>
-<text x="511.0" y="267.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">5x-10x faster MERGE, UPDATE &amp; DELETE</text>
-<text x="511.0" y="289.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">(Merge-on-Read)</text>
-<circle cx="498.5" cy="311.3" r="2.9" fill="#171717"/>
-<text x="511.0" y="316.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Enables Row-Level Concurrency;</text>
-<text x="511.0" y="337.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">materialized during OPTIMIZE</text>
-<rect x="494.0" y="358.0" width="387.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="503.0" y="373.2" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">ALTER TABLE silver.orders SET TBLPROPERTIES,  (&apos;delta.enableDeletionVectors&apos; = &apos;true&apos;);</text>
+<path data-shape-id="box-2" data-role="governance" d="M 498.13 98.24 Q 666.61 98.17 877.09 98.12 C 889.24 97.86, 898.91 107.78, 898.77 119.97 Q 899.43 255.54 899.01 374.91 C 898.87 387.06, 889.23 396.93, 876.98 397.18 Q 694.83 396.84 497.81 396.96 C 485.73 396.89, 475.98 387.14, 476.15 375.03 Q 475.91 254.08 476.05 120.09 C 475.84 107.88, 485.93 98.09, 498.03 97.93 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="687.5" y="128.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="18" font-weight="600" fill="#171717">2. Deletion Vectors (Roaring Bitmaps)</text>
+<circle cx="498.5" cy="152.9" r="2.9" fill="#171717"/>
+<text x="511.0" y="157.4" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">Marks deleted/updated rows in tiny .bin files</text>
+<text x="511.0" y="175.7" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">instead of rewriting 128MB Parquet files</text>
+<circle cx="498.5" cy="194.5" r="2.9" fill="#171717"/>
+<text x="511.0" y="199.0" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">5x-10x faster MERGE, UPDATE &amp; DELETE</text>
+<text x="511.0" y="217.3" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">(Merge-on-Read)</text>
+<circle cx="498.5" cy="236.1" r="2.9" fill="#171717"/>
+<text x="511.0" y="240.6" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">Enables Row-Level Concurrency;</text>
+<text x="511.0" y="258.9" text-anchor="start" font-family="'Playpen Sans'" font-size="15" font-weight="500" fill="#171717">materialized during OPTIMIZE</text>
+<rect x="494.0" y="277.9" width="387.0" height="76.5" rx="8" fill="#FFFFFF" fill-opacity="0.78" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="503.0" y="294.1" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.2" font-weight="500" fill="#171717">ALTER TABLE silver.orders SET</text>
+<text x="503.0" y="310.8" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.2" font-weight="500" fill="#171717">  TBLPROPERTIES</text>
+<text x="503.0" y="327.4" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.2" font-weight="500" fill="#171717">  (&apos;delta.enableDeletionVectors&apos; =</text>
+<text x="503.0" y="344.0" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.2" font-weight="500" fill="#171717">  &apos;true&apos;);</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="primary" d="M 945.93 106.93 Q 1120.22 107.03 1325.08 107.07 C 1337.07 107.11, 1346.96 116.97, 1346.95 129.11 Q 1347.20 263.62 1347.02 383.83 C 1347.10 396.16, 1337.15 406.12, 1324.90 406.07 Q 1136.53 406.47 946.06 406.24 C 933.78 405.85, 924.11 396.03, 923.89 384.16 Q 923.55 252.68 923.88 129.16 C 924.12 116.98, 933.78 107.12, 945.89 107.09 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1135.5" y="140.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">3. OPTIMIZE Bin-Packing</text>
-<text x="1135.5" y="164.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Compaction</text>
-<circle cx="946.5" cy="192.5" r="2.9" fill="#171717"/>
-<text x="959.0" y="197.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Merges thousands of small 1MB-10MB</text>
-<text x="959.0" y="219.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">streaming files into optimal 128MB-1GB</text>
-<text x="959.0" y="240.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Parquet files</text>
-<circle cx="946.5" cy="262.6" r="2.9" fill="#171717"/>
-<text x="959.0" y="267.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Eliminates cloud object storage LIST/GET</text>
-<text x="959.0" y="289.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">API overhead</text>
-<circle cx="946.5" cy="311.3" r="2.9" fill="#171717"/>
-<text x="959.0" y="316.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Physically purges soft-deleted Deletion</text>
-<text x="959.0" y="337.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Vector rows</text>
-<rect x="942.0" y="358.0" width="387.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="951.0" y="373.2" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">OPTIMIZE silver.orders,WHERE order_date &gt;= current_date() - 7;</text>
+<path data-shape-id="box-3" data-role="primary" d="M 945.93 97.93 Q 1120.22 98.03 1325.08 98.07 C 1337.07 98.11, 1346.96 107.97, 1346.95 120.11 Q 1347.20 254.62 1347.02 374.83 C 1347.10 387.16, 1337.15 397.12, 1324.90 397.07 Q 1136.53 397.47 946.06 397.24 C 933.78 396.85, 924.11 387.03, 923.89 375.16 Q 923.55 243.68 923.88 120.16 C 924.12 107.98, 933.78 98.12, 945.89 98.09 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1135.5" y="130.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">3. OPTIMIZE Bin-Packing</text>
+<text x="1135.5" y="154.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">Compaction</text>
+<circle cx="946.5" cy="182.1" r="2.9" fill="#171717"/>
+<text x="959.0" y="187.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Merges thousands of small 1MB-10MB</text>
+<text x="959.0" y="207.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">streaming files into optimal 128MB-1GB</text>
+<text x="959.0" y="228.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Parquet files</text>
+<circle cx="946.5" cy="250.3" r="2.9" fill="#171717"/>
+<text x="959.0" y="255.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Eliminates cloud object storage</text>
+<text x="959.0" y="276.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">LIST/GET API overhead</text>
+<circle cx="946.5" cy="297.8" r="2.9" fill="#171717"/>
+<text x="959.0" y="302.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Physically purges soft-deleted Deletion</text>
+<text x="959.0" y="323.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Vector rows</text>
+<rect x="942.0" y="345.0" width="387.0" height="36.5" rx="8" fill="#FFFFFF" fill-opacity="0.78" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="951.0" y="358.9" text-anchor="start" font-family="'JetBrains Mono'" font-size="10.5" font-weight="500" fill="#171717">OPTIMIZE silver.orders</text>
+<text x="951.0" y="372.2" text-anchor="start" font-family="'JetBrains Mono'" font-size="10.5" font-weight="500" fill="#171717">WHERE order_date &gt;= current_date() - 7;</text>
 </g>
 <g data-node-id="box-4" data-depth="0">
-<path data-shape-id="box-4" data-role="alternative" d="M 50.96 431.89 Q 226.54 431.91 430.18 432.16 C 442.12 432.10, 451.86 441.95, 452.23 453.97 Q 452.51 583.81 451.93 708.81 C 452.12 721.23, 442.04 731.08, 429.83 730.82 Q 260.71 730.76 51.03 731.01 C 38.84 731.07, 29.12 721.27, 28.83 708.85 Q 28.77 589.93 28.90 454.02 C 28.94 441.80, 38.72 431.84, 50.85 432.08 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="240.5" y="465.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">4. VACUUM Storage Hygiene</text>
-<circle cx="51.5" cy="493.2" r="2.9" fill="#171717"/>
-<text x="64.0" y="498.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Deletes unreferenced stale Parquet files</text>
-<text x="64.0" y="519.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">older than retention threshold (default 168</text>
-<text x="64.0" y="541.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">hours / 7 days)</text>
-<circle cx="51.5" cy="563.2" r="2.9" fill="#171717"/>
-<text x="64.0" y="568.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Never run RETAIN 0 HOURS on active</text>
-<text x="64.0" y="589.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">tables (corrupts concurrent readers &amp;</text>
-<text x="64.0" y="611.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">breaks Time Travel)</text>
-<circle cx="51.5" cy="633.3" r="2.9" fill="#171717"/>
-<text x="64.0" y="638.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Always preview first with VACUUM ... DRY</text>
-<text x="64.0" y="659.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">RUN</text>
-<rect x="47.0" y="680.0" width="387.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="56.0" y="695.2" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">VACUUM silver.orders RETAIN 168 HOURS DRY RUN;,VACUUM silver.orders RETAIN 168 HOURS;</text>
+<path data-shape-id="box-4" data-role="alternative" d="M 50.96 421.89 Q 226.54 421.91 430.18 422.16 C 442.12 422.10, 451.86 431.95, 452.23 443.97 Q 452.51 573.81 451.93 698.81 C 452.12 711.23, 442.04 721.08, 429.83 720.82 Q 260.71 720.76 51.03 721.01 C 38.84 721.07, 29.12 711.27, 28.83 698.85 Q 28.77 579.93 28.90 444.02 C 28.94 431.80, 38.72 421.84, 50.85 422.08 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="240.5" y="453.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="18.7" font-weight="600" fill="#171717">4. VACUUM Storage Hygiene</text>
+<circle cx="51.5" cy="478.1" r="2.9" fill="#171717"/>
+<text x="64.0" y="482.8" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">Deletes unreferenced stale Parquet files</text>
+<text x="64.0" y="501.7" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">older than retention threshold (default 168</text>
+<text x="64.0" y="520.6" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">hours / 7 days)</text>
+<circle cx="51.5" cy="539.9" r="2.9" fill="#171717"/>
+<text x="64.0" y="544.5" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">Never run RETAIN 0 HOURS on active tables</text>
+<text x="64.0" y="563.4" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">(corrupts concurrent readers &amp; breaks Time</text>
+<text x="64.0" y="582.3" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">Travel)</text>
+<circle cx="51.5" cy="601.6" r="2.9" fill="#171717"/>
+<text x="64.0" y="606.2" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">Always preview first with VACUUM ... DRY</text>
+<text x="64.0" y="625.1" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">RUN</text>
+<rect x="47.0" y="644.5" width="387.0" height="61.0" rx="8" fill="#FFFFFF" fill-opacity="0.78" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="56.0" y="661.0" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">VACUUM silver.orders RETAIN 168 HOURS</text>
+<text x="56.0" y="678.0" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">  DRY RUN;</text>
+<text x="56.0" y="695.0" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">VACUUM silver.orders RETAIN 168 HOURS;</text>
 </g>
 <g data-node-id="box-5" data-depth="0">
-<path data-shape-id="box-5" data-role="alternative" d="M 497.94 431.88 Q 683.14 431.88 877.14 431.75 C 889.03 432.03, 898.88 441.96, 898.77 454.13 Q 898.84 577.16 898.94 708.84 C 899.09 721.26, 889.17 730.93, 876.84 730.89 Q 689.86 731.34 497.94 730.75 C 485.99 730.98, 476.13 721.11, 476.07 708.93 Q 475.96 572.96 476.02 454.08 C 475.92 441.92, 485.84 431.94, 497.95 431.80 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="687.5" y="465.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">5. Data Skipping &amp; Column Statistics</text>
-<circle cx="498.5" cy="493.2" r="2.9" fill="#171717"/>
-<text x="511.0" y="498.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Delta automatically records min/max/null</text>
-<text x="511.0" y="519.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">counts for first 32 columns per Parquet file</text>
-<text x="511.0" y="541.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">in _delta_log</text>
-<circle cx="498.5" cy="563.2" r="2.9" fill="#171717"/>
-<text x="511.0" y="568.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Put high-selectivity filter keys in first 32</text>
-<text x="511.0" y="589.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">columns; avoid stats on wide JSON/TEXT</text>
-<text x="511.0" y="611.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">blobs</text>
-<circle cx="498.5" cy="633.3" r="2.9" fill="#171717"/>
-<text x="511.0" y="638.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">ANALYZE TABLE computes CBO table</text>
-<text x="511.0" y="659.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">stats for Catalyst joins</text>
-<rect x="494.0" y="680.0" width="387.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="503.0" y="695.2" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">ANALYZE TABLE silver.orders,COMPUTE STATISTICS FOR ALL COLUMNS;</text>
+<path data-shape-id="box-5" data-role="alternative" d="M 497.94 421.88 Q 683.14 421.88 877.14 421.75 C 889.03 422.03, 898.88 431.96, 898.77 444.13 Q 898.84 567.16 898.94 698.84 C 899.09 711.26, 889.17 720.93, 876.84 720.89 Q 689.86 721.34 497.94 720.75 C 485.99 720.98, 476.13 711.11, 476.07 698.93 Q 475.96 562.96 476.02 444.08 C 475.92 431.92, 485.84 421.94, 497.95 421.80 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="687.5" y="453.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="18.7" font-weight="600" fill="#171717">5. Data Skipping &amp; Column Statistics</text>
+<circle cx="498.5" cy="478.1" r="2.9" fill="#171717"/>
+<text x="511.0" y="482.8" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">Delta automatically records min/max/null</text>
+<text x="511.0" y="501.7" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">counts for first 32 columns per Parquet file</text>
+<text x="511.0" y="520.6" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">in _delta_log</text>
+<circle cx="498.5" cy="539.9" r="2.9" fill="#171717"/>
+<text x="511.0" y="544.5" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">Put high-selectivity filter keys in first 32</text>
+<text x="511.0" y="563.4" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">columns; avoid stats on wide JSON/TEXT</text>
+<text x="511.0" y="582.3" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">blobs</text>
+<circle cx="498.5" cy="601.6" r="2.9" fill="#171717"/>
+<text x="511.0" y="606.2" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">ANALYZE TABLE computes CBO table stats</text>
+<text x="511.0" y="625.1" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">for Catalyst joins</text>
+<rect x="494.0" y="644.5" width="387.0" height="44.0" rx="8" fill="#FFFFFF" fill-opacity="0.78" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="503.0" y="661.0" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">ANALYZE TABLE silver.orders</text>
+<text x="503.0" y="678.0" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">COMPUTE STATISTICS FOR ALL COLUMNS;</text>
 </g>
 <g data-node-id="box-6" data-depth="0">
-<path data-shape-id="box-6" data-role="legacy" d="M 945.90 431.97 Q 1117.04 432.47 1324.84 431.96 C 1337.19 431.89, 1346.88 441.84, 1346.93 454.02 Q 1346.56 587.23 1346.79 709.14 C 1347.02 721.10, 1337.04 730.84, 1325.12 730.86 Q 1136.67 730.54 945.96 731.17 C 933.83 730.89, 923.84 721.12, 924.01 709.11 Q 923.81 579.66 924.21 454.02 C 924.05 441.98, 933.85 431.90, 946.06 431.91 Z" fill="#FE9685" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1135.5" y="465.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">6. Predictive Optimization (Unity</text>
-<text x="1135.5" y="489.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">Catalog)</text>
-<circle cx="946.5" cy="517.5" r="2.9" fill="#171717"/>
-<text x="959.0" y="522.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Autonomous serverless maintenance for UC</text>
-<text x="959.0" y="544.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Managed Tables</text>
-<circle cx="946.5" cy="566.2" r="2.9" fill="#171717"/>
-<text x="959.0" y="571.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Automatically schedules OPTIMIZE, Liquid</text>
-<text x="959.0" y="592.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Clustering, VACUUM &amp; ANALYZE based on</text>
-<text x="959.0" y="614.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">query workload</text>
-<circle cx="946.5" cy="636.3" r="2.9" fill="#171717"/>
-<text x="959.0" y="641.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Zero manual cron tuning; billed</text>
-<text x="959.0" y="662.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">transparently in system.billing.usage</text>
-<rect x="942.0" y="683.0" width="387.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="951.0" y="698.2" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">ALTER CATALOG prod_lakehouse,ENABLE PREDICTIVE OPTIMIZATION;</text>
+<path data-shape-id="box-6" data-role="legacy" d="M 945.90 421.97 Q 1117.04 422.47 1324.84 421.96 C 1337.19 421.89, 1346.88 431.84, 1346.93 444.02 Q 1346.56 577.23 1346.79 699.14 C 1347.02 711.10, 1337.04 720.84, 1325.12 720.86 Q 1136.67 720.54 945.96 721.17 C 933.83 720.89, 923.84 711.12, 924.01 699.11 Q 923.81 569.66 924.21 444.02 C 924.05 431.98, 933.85 421.90, 946.06 421.91 Z" fill="#FE9685" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1135.5" y="454.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">6. Predictive Optimization (Unity</text>
+<text x="1135.5" y="478.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">Catalog)</text>
+<circle cx="946.5" cy="506.1" r="2.9" fill="#171717"/>
+<text x="959.0" y="511.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Autonomous serverless maintenance for</text>
+<text x="959.0" y="531.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">UC Managed Tables</text>
+<circle cx="946.5" cy="553.6" r="2.9" fill="#171717"/>
+<text x="959.0" y="558.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Automatically schedules OPTIMIZE,</text>
+<text x="959.0" y="579.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Liquid Clustering, VACUUM &amp; ANALYZE</text>
+<text x="959.0" y="600.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">based on query workload</text>
+<circle cx="946.5" cy="621.8" r="2.9" fill="#171717"/>
+<text x="959.0" y="626.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Zero manual cron tuning; billed</text>
+<text x="959.0" y="647.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">transparently in system.billing.usage</text>
+<rect x="942.0" y="669.0" width="387.0" height="36.5" rx="8" fill="#FFFFFF" fill-opacity="0.78" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="951.0" y="682.9" text-anchor="start" font-family="'JetBrains Mono'" font-size="10.5" font-weight="500" fill="#171717">ALTER CATALOG prod_lakehouse</text>
+<text x="951.0" y="696.2" text-anchor="start" font-family="'JetBrains Mono'" font-size="10.5" font-weight="500" fill="#171717">ENABLE PREDICTIVE OPTIMIZATION;</text>
 </g>
   </g>
   <g data-layer="connectors">

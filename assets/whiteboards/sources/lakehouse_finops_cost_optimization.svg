@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 799" width="1376" height="799" role="img" aria-labelledby="diagram-title diagram-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768" role="img" aria-labelledby="diagram-title diagram-desc">
   <title id="diagram-title">Lakehouse FinOps &amp; Cloud Compute Cost Optimization Architecture</title>
   <desc id="diagram-desc">Lakehouse FinOps &amp; Cloud Compute Cost Optimization Architecture: Dual Billing (DBU + VM), Auto-Termination, Serverless SQL, VM Family Alignment &amp; Storage Lifecycle</desc>
   <defs>
@@ -25,109 +25,111 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="799" fill="#FFFFFF"/>
+    <rect x="0" y="0" width="1376" height="768" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="36" font-weight="600" letter-spacing="-0.2" fill="#171717">Lakehouse FinOps &amp; Cloud Compute Cost Optimization Architecture</text>
-    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">Dual Billing (DBU + VM), Auto-Termination, Serverless SQL, VM Family Alignment &amp; Storage Lifecycle</text>
+    <text x="688.0" y="56.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="34" font-weight="700" letter-spacing="-0.2" fill="#171717">Lakehouse FinOps &amp; Cloud Compute Cost Optimization Architecture</text>
+    <text x="688.0" y="86.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="600" letter-spacing="-0.1" fill="#171717">Dual Billing (DBU + VM), Auto-Termination, Serverless SQL, VM Family Alignment &amp; Storage Lifecycle</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="legacy" d="M 50.99 111.91 Q 244.35 111.93 430.07 112.03 C 442.03 111.93, 452.04 121.72, 451.89 133.89 Q 451.55 238.68 451.80 359.16 C 452.00 371.21, 442.11 381.11, 430.09 380.89 Q 238.34 380.83 51.00 380.87 C 38.72 381.03, 29.08 371.19, 28.98 359.17 Q 28.63 243.03 29.19 133.93 C 28.99 121.86, 38.79 111.93, 51.15 112.18 Z" fill="#FE9685" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="240.5" y="144.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.2" font-weight="500" fill="#171717">1. Compute Right-Sizing &amp; Policies</text>
-<circle cx="51.5" cy="171.8" r="2.9" fill="#171717"/>
-<text x="64.0" y="176.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Dual Billing: Minimize BOTH Databricks DBUs</text>
-<text x="64.0" y="197.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">AND Cloud VM / Disk IOPS costs</text>
-<circle cx="51.5" cy="218.8" r="2.9" fill="#171717"/>
-<text x="64.0" y="223.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Enforce 15-20 min cluster auto-termination</text>
-<text x="64.0" y="244.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">via Cluster Policies</text>
-<circle cx="51.5" cy="265.7" r="2.9" fill="#171717"/>
-<text x="64.0" y="270.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Use Jobs Compute (not All-Purpose) for</text>
-<text x="64.0" y="291.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">scheduled ELT (saves ~50-60% DBU)</text>
-<circle cx="51.5" cy="312.7" r="2.9" fill="#171717"/>
-<text x="64.0" y="317.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">VM Family Alignment: Memory (E-series),</text>
-<text x="64.0" y="338.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Storage NVMe (L-series for shuffle),</text>
-<text x="64.0" y="358.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Compute (F-series)</text>
+<path data-shape-id="box-1" data-role="legacy" d="M 50.99 101.91 Q 244.35 101.93 430.07 102.03 C 442.03 101.93, 452.04 111.72, 451.89 123.89 Q 451.55 228.68 451.80 349.16 C 452.00 361.21, 442.11 371.11, 430.09 370.89 Q 238.34 370.83 51.00 370.87 C 38.72 371.03, 29.08 361.19, 28.98 349.17 Q 28.63 233.03 29.19 123.93 C 28.99 111.86, 38.79 101.93, 51.15 102.18 Z" fill="#FE9685" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="240.5" y="134.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.9" font-weight="600" fill="#171717">1. Compute Right-Sizing &amp; Policies</text>
+<circle cx="51.5" cy="161.2" r="2.9" fill="#171717"/>
+<text x="64.0" y="166.2" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Dual Billing: Minimize BOTH Databricks</text>
+<text x="64.0" y="186.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">DBUs AND Cloud VM / Disk IOPS costs</text>
+<circle cx="51.5" cy="207.5" r="2.9" fill="#171717"/>
+<text x="64.0" y="212.5" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Enforce 15-20 min cluster</text>
+<text x="64.0" y="232.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">auto-termination via Cluster Policies</text>
+<circle cx="51.5" cy="253.8" r="2.9" fill="#171717"/>
+<text x="64.0" y="258.7" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Use Jobs Compute (not All-Purpose) for</text>
+<text x="64.0" y="278.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">scheduled ELT (saves ~50-60% DBU)</text>
+<circle cx="51.5" cy="300.0" r="2.9" fill="#171717"/>
+<text x="64.0" y="305.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">VM Family Alignment: Memory</text>
+<text x="64.0" y="325.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">(E-series), Storage NVMe (L-series for</text>
+<text x="64.0" y="345.2" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">shuffle), Compute (F-series)</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="metadata" d="M 498.15 111.84 Q 678.79 112.15 877.03 112.12 C 889.21 112.05, 899.01 121.80, 899.14 133.86 Q 899.07 240.26 899.21 358.85 C 898.86 371.13, 889.23 380.97, 877.02 381.01 Q 704.82 381.25 498.13 380.80 C 485.97 380.91, 475.86 371.10, 475.92 358.87 Q 475.70 252.22 476.18 133.89 C 475.94 121.95, 485.78 111.94, 498.00 111.99 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="687.5" y="144.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.2" font-weight="500" fill="#171717">2. Serverless &amp; Spot / Capacity</text>
-<text x="687.5" y="167.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.2" font-weight="500" fill="#171717">Smoothing</text>
-<circle cx="498.5" cy="195.2" r="2.9" fill="#171717"/>
-<text x="511.0" y="200.2" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Serverless SQL Warehouses: 5-second cold</text>
-<text x="511.0" y="220.7" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">start &amp; instant idle auto-stop</text>
-<circle cx="498.5" cy="242.2" r="2.9" fill="#171717"/>
-<text x="511.0" y="247.2" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Spot / Preemptible Worker VMs (On-Demand</text>
-<text x="511.0" y="267.7" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Driver) cut batch VM cost 60-80%</text>
-<circle cx="498.5" cy="289.2" r="2.9" fill="#171717"/>
-<text x="511.0" y="294.2" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Fabric F-SKU Smoothing: spreads burst</text>
-<text x="511.0" y="314.7" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">peaks over 24h (bg) / 5m (interactive)</text>
-<circle cx="498.5" cy="336.2" r="2.9" fill="#171717"/>
-<text x="511.0" y="341.2" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Photon C++: evaluate net cost (faster</text>
-<text x="511.0" y="361.7" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">wall-clock vs DBU uplift)</text>
+<path data-shape-id="box-2" data-role="metadata" d="M 498.15 101.84 Q 678.79 102.15 877.03 102.12 C 889.21 102.05, 899.01 111.80, 899.14 123.86 Q 899.07 230.26 899.21 348.85 C 898.86 361.13, 889.23 370.97, 877.02 371.01 Q 704.82 371.25 498.13 370.80 C 485.97 370.91, 475.86 361.10, 475.92 348.87 Q 475.70 242.22 476.18 123.89 C 475.94 111.95, 485.78 101.94, 498.00 101.99 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="687.5" y="133.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="18.7" font-weight="600" fill="#171717">2. Serverless &amp; Spot / Capacity</text>
+<text x="687.5" y="154.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="18.7" font-weight="600" fill="#171717">Smoothing</text>
+<circle cx="498.5" cy="179.8" r="2.9" fill="#171717"/>
+<text x="511.0" y="184.5" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">Serverless SQL Warehouses: 5-second cold</text>
+<text x="511.0" y="203.4" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">start &amp; instant idle auto-stop</text>
+<circle cx="498.5" cy="222.6" r="2.9" fill="#171717"/>
+<text x="511.0" y="227.3" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">Spot / Preemptible Worker VMs (On-Demand</text>
+<text x="511.0" y="246.2" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">Driver) cut batch VM cost 60-80%</text>
+<circle cx="498.5" cy="265.5" r="2.9" fill="#171717"/>
+<text x="511.0" y="270.1" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">Fabric F-SKU Smoothing: spreads burst</text>
+<text x="511.0" y="289.0" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">peaks over 24h (bg) / 5m (interactive)</text>
+<circle cx="498.5" cy="308.3" r="2.9" fill="#171717"/>
+<text x="511.0" y="312.9" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">Photon C++: evaluate net cost (faster</text>
+<text x="511.0" y="331.8" text-anchor="start" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#171717">wall-clock vs DBU uplift)</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="primary" d="M 945.85 112.11 Q 1124.39 112.28 1325.10 111.85 C 1337.13 111.95, 1346.91 121.84, 1347.11 134.13 Q 1346.62 240.19 1346.96 358.87 C 1347.05 371.18, 1337.09 380.93, 1324.99 380.94 Q 1152.20 381.19 945.87 380.76 C 933.93 381.08, 924.12 371.22, 923.87 358.82 Q 924.42 244.03 923.82 134.07 C 923.91 121.79, 933.81 112.04, 946.13 111.92 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1135.5" y="144.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.2" font-weight="500" fill="#171717">3. Storage Lifecycle &amp; Hygiene</text>
-<circle cx="946.5" cy="171.8" r="2.9" fill="#171717"/>
-<text x="959.0" y="176.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Cloud Object Storage Lifecycle Policies</text>
-<text x="959.0" y="197.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">(ADLS / S3) automatically tier cold data: Hot</text>
-<text x="959.0" y="217.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">-&gt; Cool -&gt; Archive</text>
-<circle cx="946.5" cy="239.3" r="2.9" fill="#171717"/>
-<text x="959.0" y="244.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Scheduled VACUUM RETAIN 168 HOURS</text>
-<text x="959.0" y="264.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">purges stale unreferenced Parquet files</text>
-<circle cx="946.5" cy="286.2" r="2.9" fill="#171717"/>
-<text x="959.0" y="291.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Liquid Clustering &amp; OPTIMIZE eliminate</text>
-<text x="959.0" y="311.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">small-file API LIST/GET charges</text>
-<circle cx="946.5" cy="333.2" r="2.9" fill="#171717"/>
-<text x="959.0" y="338.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">Keep cross-region egress at zero by</text>
-<text x="959.0" y="358.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.8" font-weight="400" fill="#171717">co-locating compute &amp; storage</text>
+<path data-shape-id="box-3" data-role="primary" d="M 945.85 102.11 Q 1124.39 102.28 1325.10 101.85 C 1337.13 101.95, 1346.91 111.84, 1347.11 124.13 Q 1346.62 230.19 1346.96 348.87 C 1347.05 361.18, 1337.09 370.93, 1324.99 370.94 Q 1152.20 371.19 945.87 370.76 C 933.93 371.08, 924.12 361.22, 923.87 348.82 Q 924.42 234.03 923.82 124.07 C 923.91 111.79, 933.81 102.04, 946.13 101.92 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1135.5" y="134.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">3. Storage Lifecycle &amp; Hygiene</text>
+<circle cx="946.5" cy="162.3" r="2.9" fill="#171717"/>
+<text x="959.0" y="167.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Cloud Object Storage Lifecycle Policies</text>
+<text x="959.0" y="188.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">(ADLS / S3) automatically tier cold</text>
+<text x="959.0" y="208.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">data: Hot -&gt; Cool -&gt; Archive</text>
+<circle cx="946.5" cy="230.5" r="2.9" fill="#171717"/>
+<text x="959.0" y="235.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Scheduled VACUUM RETAIN 168 HOURS</text>
+<text x="959.0" y="256.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">purges stale unreferenced Parquet files</text>
+<circle cx="946.5" cy="278.0" r="2.9" fill="#171717"/>
+<text x="959.0" y="283.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Liquid Clustering &amp; OPTIMIZE eliminate</text>
+<text x="959.0" y="303.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">small-file API LIST/GET charges</text>
+<circle cx="946.5" cy="325.5" r="2.9" fill="#171717"/>
+<text x="959.0" y="330.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Keep cross-region egress at zero by</text>
+<text x="959.0" y="351.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">co-locating compute &amp; storage</text>
 </g>
 <g data-node-id="box-4" data-depth="0">
-<path data-shape-id="box-4" data-role="governance" d="M 51.12 436.23 Q 640.67 435.54 1324.81 436.05 C 1337.25 435.98, 1347.01 445.90, 1346.88 458.02 Q 1347.41 548.37 1347.07 627.03 C 1347.07 639.28, 1337.18 649.09, 1325.14 649.04 Q 675.66 649.11 50.84 648.96 C 38.80 649.00, 29.11 639.06, 28.96 627.16 Q 29.45 540.85 29.17 457.92 C 29.11 445.78, 38.95 436.09, 51.09 435.98 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="688.0" y="468.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">4. FinOps Chargeback, Mandatory Tagging &amp; Anomaly Alerting (system.billing.usage)</text>
-<circle cx="51.5" cy="496.2" r="2.9" fill="#171717"/>
-<text x="64.0" y="501.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Enforce mandatory tags (cost_center, domain, env, pipeline_id) on every Cluster Policy &amp; SQL Warehouse.</text>
-<circle cx="51.5" cy="523.5" r="2.9" fill="#171717"/>
-<text x="64.0" y="528.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Untagged interactive clusters receive automated one-way Auto-Shutdown signals &amp; owner notifications.</text>
-<circle cx="51.5" cy="550.9" r="2.9" fill="#171717"/>
-<text x="64.0" y="556.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Daily FinOps dashboard queries system.billing.usage + system.billing.list_prices to alert on &gt;20% daily spend anomalies.</text>
+<path data-shape-id="box-4" data-role="governance" d="M 51.12 427.23 Q 640.67 426.54 1324.81 427.05 C 1337.25 426.98, 1347.01 436.90, 1346.88 449.02 Q 1347.41 539.37 1347.07 618.03 C 1347.07 630.28, 1337.18 640.09, 1325.14 640.04 Q 675.66 640.11 50.84 639.96 C 38.80 640.00, 29.11 630.06, 28.96 618.16 Q 29.45 531.85 29.17 448.92 C 29.11 436.78, 38.95 427.09, 51.09 426.98 Z" fill="#BCC1F4" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="688.0" y="475.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">4. FinOps Chargeback, Mandatory Tagging &amp; Anomaly Alerting (system.billing.usage)</text>
+<circle cx="51.5" cy="503.3" r="2.9" fill="#171717"/>
+<text x="64.0" y="508.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Enforce mandatory tags (cost_center, domain, env, pipeline_id) on every Cluster Policy &amp; SQL Warehouse.</text>
+<circle cx="51.5" cy="530.0" r="2.9" fill="#171717"/>
+<text x="64.0" y="535.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Untagged interactive clusters receive automated one-way Auto-Shutdown signals &amp; owner notifications.</text>
+<circle cx="51.5" cy="556.8" r="2.9" fill="#171717"/>
+<text x="64.0" y="561.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Daily FinOps dashboard queries system.billing.usage + system.billing.list_prices to alert on &gt;20% daily spend anomalies.</text>
+<rect x="47.0" y="601.5" width="153.8" height="22.5" rx="9" fill="#E5EAFD" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.65"/>
+<text x="123.9" y="617.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="12.5" font-weight="500" fill="#171717">system.billing.usage</text>
+<rect x="208.8" y="601.5" width="123.5" height="22.5" rx="9" fill="#DFEFFB" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.65"/>
+<text x="270.5" y="617.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="12.5" font-weight="500" fill="#171717">Mandatory Tags</text>
+<rect x="340.3" y="601.5" width="133.5" height="22.5" rx="9" fill="#FEDACC" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.65"/>
+<text x="407.0" y="617.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="12.5" font-weight="500" fill="#171717">Auto-Termination</text>
 </g>
   </g>
   <g data-layer="connectors">
 <g data-raw-connector-id="arrow-1" data-connector-kind="control">
-<path d="M 241.00 434.00 Q 240.67 408.25 241.00 382.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
-<path d="M 247.57 392.36 L 241.00 380.00 L 234.43 392.36" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="181.6" y="391.7" width="118.9" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="241.0" y="407.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Auto-Shutdown</text>
-<text x="241.0" y="424.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Signal</text>
+<path d="M 241.00 425.00 Q 240.67 399.25 241.00 373.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 247.57 383.36 L 241.00 371.00 L 234.43 383.36" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="287.7" y="387.5" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Auto-</text>
+<text x="287.7" y="402.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Shutdown</text>
+<text x="287.7" y="418.3" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Signal</text>
 </g>
 <g data-raw-connector-id="arrow-2" data-connector-kind="data">
-<path d="M 688.00 382.00 Q 687.86 407.75 688.00 433.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 681.43 423.64 L 688.00 436.00 L 694.57 423.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="649.6" y="385.0" width="76.8" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="688.0" y="400.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">DBU / CU</text>
-<text x="688.0" y="417.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Usage</text>
+<path d="M 688.00 373.00 Q 687.86 398.75 688.00 424.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 681.43 414.64 L 688.00 427.00 L 694.57 414.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="732.5" y="395.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">DBU / CU</text>
+<text x="732.5" y="410.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Usage</text>
 </g>
 <g data-raw-connector-id="arrow-3" data-connector-kind="data">
-<path d="M 1135.00 382.00 Q 1135.39 407.75 1135.00 433.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 1128.43 423.64 L 1135.00 436.00 L 1141.57 423.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1101.8" y="385.0" width="66.3" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="1135.0" y="400.7" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Storage</text>
-<text x="1135.0" y="417.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Cost</text>
+<path d="M 1135.00 373.00 Q 1135.39 398.75 1135.00 424.50" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1128.43 414.64 L 1135.00 427.00 L 1141.57 414.64" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1193.7" y="402.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="13.5" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Storage Cost</text>
 </g>
   </g>
   <g data-layer="legend">
-<path data-shape-id="legend" data-role="neutral" d="M 49.97 667.16 Q 347.47 667.15 698.10 667.14 C 706.76 667.08, 714.12 674.04, 713.83 682.88 Q 714.36 724.20 714.05 767.11 C 713.86 775.77, 706.84 782.94, 697.93 783.06 Q 369.07 783.40 50.05 782.92 C 41.12 782.98, 34.07 775.93, 33.83 767.04 Q 34.05 728.18 33.86 683.12 C 34.11 674.19, 41.25 667.08, 50.02 667.22 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="52.0" y="698.0" text-anchor="start" font-family="'Playpen Sans'" font-size="20" font-weight="500" fill="#171717">Legend</text>
-<path d="M 52.0 716.9 L 124.0 716.9" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M 114.87 722.82 L 126.00 716.90 L 114.87 710.98" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="722.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Billing Telemetry &amp; Automated Storage Tiering</text>
-<path d="M 52.0 747.3 L 124.0 747.3" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
-<path d="M 114.87 753.22 L 126.00 747.30 L 114.87 741.38" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="752.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">FinOps Policy Enforcement &amp; Auto-Shutdown Control</text>
+<path data-shape-id="legend" data-role="neutral" d="M 44.97 652.16 Q 636.66 652.15 1331.10 652.14 C 1339.21 652.08, 1346.12 658.59, 1345.83 666.88 Q 1346.36 675.67 1346.05 685.11 C 1345.86 693.21, 1339.29 699.94, 1330.93 700.06 Q 678.45 700.40 45.05 699.92 C 36.67 699.98, 30.07 693.38, 29.83 685.04 Q 30.05 677.32 29.86 667.12 C 30.11 658.74, 36.80 652.08, 45.02 652.22 Z" fill="#F5F6F8" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 54.0 676.0 L 126.0 676.0" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 116.87 681.92 L 128.00 676.00 L 116.87 670.08" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="142.0" y="680.9" text-anchor="start" font-family="'Playpen Sans'" font-size="14.5" font-weight="600" fill="#171717">Billing Telemetry &amp; Automated Storage Tiering</text>
+<path d="M 696.0 676.0 L 768.0 676.0" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
+<path d="M 758.87 681.92 L 770.00 676.00 L 758.87 670.08" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="784.0" y="680.9" text-anchor="start" font-family="'Playpen Sans'" font-size="14.5" font-weight="600" fill="#171717">FinOps Policy Enforcement &amp; Auto-Shutdown Control</text>
 </g>
 </svg>

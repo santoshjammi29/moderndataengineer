@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 859
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -19,7 +19,7 @@
       "title": "5 Production Ingestion Archetypes — Accurate Trade-Off Matrix",
       "role": "neutral",
       "x": 29,
-      "y": 107,
+      "y": 98,
       "width": 1318,
       "height": 444,
       "table": {
@@ -143,7 +143,7 @@
       "title": "Rule 1: Never Over-Engineer Latency",
       "role": "primary",
       "x": 29,
-      "y": 577,
+      "y": 567,
       "width": 423,
       "height": 166,
       "bullets": [
@@ -156,7 +156,7 @@
       "title": "Rule 2: Protect Production OLTP",
       "role": "metadata",
       "x": 476,
-      "y": 577,
+      "y": 567,
       "width": 423,
       "height": 166,
       "bullets": [
@@ -169,7 +169,7 @@
       "title": "Rule 3: Prefer Zero-Copy When Co-Located",
       "role": "governance",
       "x": 924,
-      "y": 577,
+      "y": 567,
       "width": 423,
       "height": 166,
       "bullets": [

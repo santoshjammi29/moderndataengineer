@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 799
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -19,7 +19,7 @@
       "title": "1. Offline: Document Ingestion",
       "role": "alternative",
       "x": 29,
-      "y": 112,
+      "y": 102,
       "width": 301,
       "height": 218,
       "bullets": [
@@ -33,7 +33,7 @@
       "title": "2. Offline: Embedding & Delta Sync",
       "role": "metadata",
       "x": 390,
-      "y": 112,
+      "y": 102,
       "width": 353,
       "height": 218,
       "bullets": [
@@ -47,7 +47,7 @@
       "title": "3. Hybrid Vector & Lexical Index (HNSW + BM25)",
       "role": "governance",
       "x": 803,
-      "y": 112,
+      "y": 102,
       "width": 544,
       "height": 218,
       "bullets": [
@@ -60,7 +60,7 @@
       "title": "4. Online: User Query",
       "role": "alternative",
       "x": 29,
-      "y": 397,
+      "y": 388,
       "width": 275,
       "height": 252,
       "bullets": [
@@ -73,7 +73,7 @@
       "title": "5. Hybrid Search + RRF",
       "role": "metadata",
       "x": 356,
-      "y": 397,
+      "y": 388,
       "width": 318,
       "height": 252,
       "bullets": [
@@ -87,7 +87,7 @@
       "title": "6. Cross-Encoder Reranker",
       "role": "legacy",
       "x": 726,
-      "y": 397,
+      "y": 388,
       "width": 284,
       "height": 252,
       "bullets": [
@@ -100,7 +100,7 @@
       "title": "7. Grounded LLM & Eval",
       "role": "primary",
       "x": 1061,
-      "y": 397,
+      "y": 388,
       "width": 286,
       "height": 252,
       "bullets": [
@@ -116,11 +116,11 @@
       "points": [
         [
           330,
-          218
+          209
         ],
         [
           390,
-          218
+          209
         ]
       ],
       "kind": "data",
@@ -131,11 +131,11 @@
       "points": [
         [
           743,
-          218
+          209
         ],
         [
           803,
-          218
+          209
         ]
       ],
       "kind": "data",
@@ -146,11 +146,11 @@
       "points": [
         [
           963,
-          329
+          320
         ],
         [
           550,
-          397
+          388
         ]
       ],
       "kind": "data",
@@ -161,11 +161,11 @@
       "points": [
         [
           304,
-          521
+          512
         ],
         [
           356,
-          521
+          512
         ]
       ],
       "kind": "data",
@@ -176,11 +176,11 @@
       "points": [
         [
           674,
-          521
+          512
         ],
         [
           726,
-          521
+          512
         ]
       ],
       "kind": "data",
@@ -191,11 +191,11 @@
       "points": [
         [
           1010,
-          521
+          512
         ],
         [
           1061,
-          521
+          512
         ]
       ],
       "kind": "data",
@@ -204,10 +204,10 @@
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 667,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 652,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",

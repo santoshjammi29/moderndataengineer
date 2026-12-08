@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 799" width="1376" height="799" role="img" aria-labelledby="diagram-title diagram-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768" role="img" aria-labelledby="diagram-title diagram-desc">
   <title id="diagram-title">How Delta Lake Works Under the Hood</title>
   <desc id="diagram-desc">How Delta Lake Works Under the Hood: 20-Digit Atomic Transaction Log, _last_checkpoint, Snapshot State Reconstruction, OCC &amp; Time Travel</desc>
   <defs>
@@ -25,104 +25,119 @@ svg text {
     ]]></style>
   </defs>
   <g data-layer="canvas">
-    <rect x="0" y="0" width="1376" height="799" fill="#FFFFFF"/>
+    <rect x="0" y="0" width="1376" height="768" fill="#FFFFFF"/>
   </g>
   <g data-layer="header">
-    <text x="688.0" y="57.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="36" font-weight="600" letter-spacing="-0.2" fill="#171717">How Delta Lake Works Under the Hood</text>
-    <text x="688.0" y="88.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="23" font-weight="400" letter-spacing="-0.1" fill="#171717">20-Digit Atomic Transaction Log, _last_checkpoint, Snapshot State Reconstruction, OCC &amp; Time Travel</text>
+    <text x="688.0" y="56.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="35" font-weight="700" letter-spacing="-0.2" fill="#171717">How Delta Lake Works Under the Hood</text>
+    <text x="688.0" y="86.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="22" font-weight="600" letter-spacing="-0.1" fill="#171717">20-Digit Atomic Transaction Log, _last_checkpoint, Snapshot State Reconstruction, OCC &amp; Time Travel</text>
   </g>
   <g data-layer="sections">
 
   </g>
   <g data-layer="containers">
 <g data-node-id="box-1" data-depth="0">
-<path data-shape-id="box-1" data-role="alternative" d="M 50.85 115.92 Q 225.87 116.43 410.86 115.87 C 423.17 115.84, 432.98 125.90, 433.18 138.19 Q 433.21 374.25 432.82 627.01 C 433.15 639.07, 423.08 648.98, 410.98 649.07 Q 250.85 649.19 51.06 648.83 C 38.72 649.09, 29.16 639.13, 28.79 626.92 Q 28.83 393.92 29.22 137.83 C 29.09 125.84, 38.96 115.86, 50.85 116.24 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="231.0" y="149.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">1. Atomic Commit Protocol (OCC)</text>
-<text x="231.0" y="175.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Zero Partial Writes on Object Storage</text>
-<circle cx="51.5" cy="199.3" r="2.9" fill="#171717"/>
-<text x="64.0" y="204.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Step A: Writer writes new Parquet data</text>
-<text x="64.0" y="225.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">files + optional Deletion Vector (.bin)</text>
-<text x="64.0" y="247.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">files to cloud storage.</text>
-<circle cx="51.5" cy="269.4" r="2.9" fill="#171717"/>
-<text x="64.0" y="274.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Step B: Writer attempts atomic</text>
-<text x="64.0" y="296.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">putIfAbsent / conditional write of next</text>
-<text x="64.0" y="317.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">20-digit commit JSON (000...00101.json).</text>
-<circle cx="51.5" cy="339.4" r="2.9" fill="#171717"/>
-<text x="64.0" y="344.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Step C: If another writer won v101, OCC</text>
-<text x="64.0" y="366.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">checks conflict rules (WriteSerializable /</text>
-<text x="64.0" y="387.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Row-Level Concurrency) and retries as</text>
-<text x="64.0" y="408.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">v102.</text>
-<circle cx="51.5" cy="430.8" r="2.9" fill="#171717"/>
-<text x="64.0" y="436.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Uncommitted orphan files are invisible to</text>
-<text x="64.0" y="457.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">readers &amp; cleaned by VACUUM.</text>
-<rect x="47.0" y="477.5" width="368.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="56.0" y="492.8" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">_delta_log/,  00000000000000000099.json,  00000000000000000100.checkpoint.parquet,  00000000000000000101.json,  _last_checkpoint  -&gt; { version: 100 }</text>
+<path data-shape-id="box-1" data-role="alternative" d="M 50.85 106.92 Q 225.87 107.43 410.86 106.87 C 423.17 106.84, 432.98 116.90, 433.18 129.19 Q 433.21 365.25 432.82 618.01 C 433.15 630.07, 423.08 639.98, 410.98 640.07 Q 250.85 640.19 51.06 639.83 C 38.72 640.09, 29.16 630.13, 28.79 617.92 Q 28.83 384.92 29.22 128.83 C 29.09 116.84, 38.96 106.86, 50.85 107.24 Z" fill="#FDDA88" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="231.0" y="139.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="19.9" font-weight="600" fill="#171717">1. Atomic Commit Protocol (OCC)</text>
+<text x="231.0" y="164.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="15.5" font-weight="500" fill="#2A2A2A">Zero Partial Writes on Object Storage</text>
+<circle cx="51.5" cy="187.2" r="2.9" fill="#171717"/>
+<text x="64.0" y="192.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Step A: Writer writes new Parquet data</text>
+<text x="64.0" y="212.2" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">files + optional Deletion Vector (.bin)</text>
+<text x="64.0" y="232.4" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">files to cloud storage.</text>
+<circle cx="51.5" cy="253.5" r="2.9" fill="#171717"/>
+<text x="64.0" y="258.5" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Step B: Writer attempts atomic</text>
+<text x="64.0" y="278.6" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">putIfAbsent / conditional write of next</text>
+<text x="64.0" y="298.8" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">20-digit commit JSON</text>
+<text x="64.0" y="318.9" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">(000...00101.json).</text>
+<circle cx="51.5" cy="340.1" r="2.9" fill="#171717"/>
+<text x="64.0" y="345.0" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Step C: If another writer won v101, OCC</text>
+<text x="64.0" y="365.1" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">checks conflict rules</text>
+<text x="64.0" y="385.3" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">(WriteSerializable / Row-Level</text>
+<text x="64.0" y="405.4" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Concurrency) and retries as v102.</text>
+<circle cx="51.5" cy="426.6" r="2.9" fill="#171717"/>
+<text x="64.0" y="431.5" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">Uncommitted orphan files are invisible</text>
+<text x="64.0" y="451.7" text-anchor="start" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#171717">to readers &amp; cleaned by VACUUM.</text>
+<rect x="47.0" y="472.7" width="368.0" height="112.1" rx="8" fill="#FFFFFF" fill-opacity="0.78" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="56.0" y="489.2" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">_delta_log/</text>
+<text x="56.0" y="506.2" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">  00000000000000000099.json</text>
+<text x="56.0" y="523.2" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">  00000000000000000100.checkpoint.</text>
+<text x="56.0" y="540.2" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">parquet</text>
+<text x="56.0" y="557.2" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">  00000000000000000101.json</text>
+<text x="56.0" y="574.2" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">  _last_checkpoint -&gt; { version: 100 }</text>
 </g>
 <g data-node-id="box-2" data-depth="0">
-<path data-shape-id="box-2" data-role="metadata" d="M 507.04 116.06 Q 696.16 115.62 884.03 116.19 C 896.08 115.97, 905.99 125.91, 905.91 137.97 Q 906.34 395.66 906.17 626.96 C 906.00 639.15, 896.22 648.97, 883.85 649.02 Q 708.16 648.58 506.95 649.17 C 494.86 649.13, 485.01 639.16, 485.16 627.17 Q 484.54 382.80 485.03 137.98 C 484.88 125.78, 494.89 115.99, 507.07 116.04 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="695.5" y="149.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">2. Snapshot State Reconstruction</text>
-<text x="695.5" y="175.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Fast Metadata Replay (No Full Directory</text>
-<text x="695.5" y="195.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Scan)</text>
-<circle cx="507.5" cy="219.4" r="2.9" fill="#171717"/>
-<text x="520.0" y="224.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Step 1: Reader reads tiny _last_checkpoint</text>
-<text x="520.0" y="246.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">pointer (e.g., version 100; Delta 3.x default</text>
-<text x="520.0" y="267.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">checkpoint interval = 100 commits).</text>
-<circle cx="507.5" cy="289.5" r="2.9" fill="#171717"/>
-<text x="520.0" y="294.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Step 2: Loads Parquet checkpoint (all</text>
-<text x="520.0" y="316.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">active AddFile actions &amp; min/max stats up</text>
-<text x="520.0" y="337.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">to v100).</text>
-<circle cx="507.5" cy="359.5" r="2.9" fill="#171717"/>
-<text x="520.0" y="364.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Step 3: Replays only delta JSON commits</text>
-<text x="520.0" y="386.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">after v100 (e.g. v101) to materialize exact</text>
-<text x="520.0" y="407.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">current table state.</text>
-<circle cx="507.5" cy="429.6" r="2.9" fill="#171717"/>
-<text x="520.0" y="434.8" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Step 4: Applies min/max Data Skipping to</text>
-<text x="520.0" y="456.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">prune 95%+ of Parquet files before opening</text>
-<text x="520.0" y="477.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">a single byte of data!</text>
+<path data-shape-id="box-2" data-role="metadata" d="M 507.04 107.06 Q 696.16 106.62 884.03 107.19 C 896.08 106.97, 905.99 116.91, 905.91 128.97 Q 906.34 386.66 906.17 617.96 C 906.00 630.15, 896.22 639.97, 883.85 640.02 Q 708.16 639.58 506.95 640.17 C 494.86 640.13, 485.01 630.16, 485.16 618.17 Q 484.54 373.80 485.03 128.98 C 484.88 116.78, 494.89 106.99, 507.07 107.04 Z" fill="#AED7F2" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="695.5" y="165.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">2. Snapshot State Reconstruction</text>
+<text x="695.5" y="191.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="500" fill="#2A2A2A">Fast Metadata Replay (No Full Directory</text>
+<text x="695.5" y="210.9" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="500" fill="#2A2A2A">Scan)</text>
+<circle cx="507.5" cy="234.4" r="2.9" fill="#171717"/>
+<text x="520.0" y="239.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Step 1: Reader reads tiny</text>
+<text x="520.0" y="260.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">_last_checkpoint pointer (e.g., version</text>
+<text x="520.0" y="280.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">100; Delta 3.x default checkpoint</text>
+<text x="520.0" y="301.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">interval = 100 commits).</text>
+<circle cx="507.5" cy="323.3" r="2.9" fill="#171717"/>
+<text x="520.0" y="328.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Step 2: Loads Parquet checkpoint (all</text>
+<text x="520.0" y="349.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">active AddFile actions &amp; min/max stats</text>
+<text x="520.0" y="369.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">up to v100).</text>
+<circle cx="507.5" cy="391.5" r="2.9" fill="#171717"/>
+<text x="520.0" y="396.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Step 3: Replays only delta JSON</text>
+<text x="520.0" y="417.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">commits after v100 (e.g. v101) to</text>
+<text x="520.0" y="438.1" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">materialize exact current table state.</text>
+<circle cx="507.5" cy="459.8" r="2.9" fill="#171717"/>
+<text x="520.0" y="464.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Step 4: Applies min/max Data Skipping</text>
+<text x="520.0" y="485.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">to prune 95%+ of Parquet files before</text>
+<text x="520.0" y="506.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">opening a single byte of data!</text>
 </g>
 <g data-node-id="box-3" data-depth="0">
-<path data-shape-id="box-3" data-role="primary" d="M 980.05 115.89 Q 1146.91 116.46 1325.18 116.09 C 1337.08 115.97, 1347.16 125.89, 1347.15 137.95 Q 1346.98 388.44 1346.83 627.01 C 1346.95 639.25, 1337.22 648.99, 1325.09 648.99 Q 1169.46 649.51 979.97 649.21 C 967.74 648.85, 957.87 639.08, 958.11 626.95 Q 958.33 380.82 957.91 138.07 C 957.86 125.90, 967.72 115.86, 979.87 115.76 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="1152.5" y="149.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="21" font-weight="500" fill="#171717">3. Time Travel &amp; Instant Rollback</text>
-<text x="1152.5" y="175.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.5" font-weight="500" fill="#2A2A2A">Immutable Historical Snapshots</text>
-<circle cx="980.5" cy="199.3" r="2.9" fill="#171717"/>
-<text x="993.0" y="204.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Reconstructing state at any historical</text>
-<text x="993.0" y="225.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">version N replays _delta_log only up to</text>
-<text x="993.0" y="247.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">N.json.</text>
-<circle cx="980.5" cy="269.4" r="2.9" fill="#171717"/>
-<text x="993.0" y="274.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">Enables reproducible ML training,</text>
-<text x="993.0" y="296.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">regulatory audits &amp; 1-second</text>
-<text x="993.0" y="317.3" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">bad-deploy recovery.</text>
-<circle cx="980.5" cy="339.4" r="2.9" fill="#171717"/>
-<text x="993.0" y="344.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">RESTORE TABLE appends a new</text>
-<text x="993.0" y="366.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">commit restoring prior AddFile pointers</text>
-<text x="993.0" y="387.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17.5" font-weight="400" fill="#171717">(zero data copy!).</text>
-<rect x="976.0" y="407.5" width="353.0" height="31.2" rx="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="985.0" y="422.7" text-anchor="start" font-family="'JetBrains Mono'" font-size="15" font-weight="400" fill="#171717">-- Audit historical snapshot,SELECT * FROM silver.orders VERSION AS OF 95;,SELECT * FROM silver.orders,  TIMESTAMP AS OF &apos;2026-11-01 00:00:00&apos;;,,-- Instant zero-copy rollback,RESTORE TABLE silver.orders TO VERSION AS OF 95;</text>
+<path data-shape-id="box-3" data-role="primary" d="M 980.05 106.89 Q 1146.91 107.46 1325.18 107.09 C 1337.08 106.97, 1347.16 116.89, 1347.15 128.95 Q 1346.98 379.44 1346.83 618.01 C 1346.95 630.25, 1337.22 639.99, 1325.09 639.99 Q 1169.46 640.51 979.97 640.21 C 967.74 639.85, 957.87 630.08, 958.11 617.95 Q 958.33 371.82 957.91 129.07 C 957.86 116.90, 967.72 106.86, 979.87 106.76 Z" fill="#B9E7CD" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1152.5" y="139.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">3. Time Travel &amp; Instant</text>
+<text x="1152.5" y="163.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="20.5" font-weight="600" fill="#171717">Rollback</text>
+<text x="1152.5" y="189.2" text-anchor="middle" font-family="'Playpen Sans'" font-size="16.0" font-weight="500" fill="#2A2A2A">Immutable Historical Snapshots</text>
+<circle cx="980.5" cy="212.6" r="2.9" fill="#171717"/>
+<text x="993.0" y="217.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Reconstructing state at any</text>
+<text x="993.0" y="238.5" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">historical version N replays</text>
+<text x="993.0" y="259.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">_delta_log only up to N.json.</text>
+<circle cx="980.5" cy="280.8" r="2.9" fill="#171717"/>
+<text x="993.0" y="285.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">Enables reproducible ML training,</text>
+<text x="993.0" y="306.7" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">regulatory audits &amp; 1-second</text>
+<text x="993.0" y="327.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">bad-deploy recovery.</text>
+<circle cx="980.5" cy="349.1" r="2.9" fill="#171717"/>
+<text x="993.0" y="354.2" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">RESTORE TABLE appends a new</text>
+<text x="993.0" y="374.9" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">commit restoring prior AddFile</text>
+<text x="993.0" y="395.6" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="500" fill="#171717">pointers (zero data copy!).</text>
+<rect x="976.0" y="417.0" width="353.0" height="180.1" rx="8" fill="#FFFFFF" fill-opacity="0.78" stroke="#1A1A1A" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="985.0" y="433.5" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">-- Audit historical snapshot</text>
+<text x="985.0" y="450.5" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">SELECT * FROM silver.orders VERSION</text>
+<text x="985.0" y="467.5" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">  AS OF 95;</text>
+<text x="985.0" y="484.5" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">SELECT * FROM silver.orders</text>
+<text x="985.0" y="501.5" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">  TIMESTAMP AS OF &apos;2026-11-01</text>
+<text x="985.0" y="518.5" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">  00:00:00&apos;;</text>
+<text x="985.0" y="535.6" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717"></text>
+<text x="985.0" y="552.6" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">-- Instant zero-copy rollback</text>
+<text x="985.0" y="569.6" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">RESTORE TABLE silver.orders TO</text>
+<text x="985.0" y="586.6" text-anchor="start" font-family="'JetBrains Mono'" font-size="13.5" font-weight="500" fill="#171717">  VERSION AS OF 95;</text>
 </g>
   </g>
   <g data-layer="connectors">
 <g data-raw-connector-id="arrow-1" data-connector-kind="data">
-<path d="M 435.00 380.00 Q 458.75 380.21 482.50 380.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 472.64 386.57 L 485.00 380.00 L 472.64 373.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="412.5" y="354.7" width="93.0" height="22.7" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="459.0" y="370.4" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">putIfAbsent</text>
+<path d="M 435.00 371.00 Q 458.75 371.21 482.50 371.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 472.64 377.57 L 485.00 371.00 L 472.64 364.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="459.0" y="346.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">putIf</text>
+<text x="459.0" y="359.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Absent</text>
 </g>
 <g data-raw-connector-id="arrow-2" data-connector-kind="control">
-<path d="M 908.00 380.00 Q 931.75 380.38 955.50 380.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
-<path d="M 945.64 386.57 L 958.00 380.00 L 945.64 373.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="902.6" y="346.3" width="58.8" height="39.3" rx="6" fill="#FFFFFF" fill-opacity="0.94"/>
-<text x="932.0" y="362.1" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">Replay</text>
-<text x="932.0" y="378.8" text-anchor="middle" font-family="'Playpen Sans'" font-size="14.5" font-weight="400" fill="#1A1A1A">to vN</text>
+<path d="M 908.00 371.00 Q 931.75 371.38 955.50 371.00" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/>
+<path d="M 945.64 377.57 L 958.00 371.00 L 945.64 364.43" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="932.0" y="346.0" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">Replay</text>
+<text x="932.0" y="359.6" text-anchor="middle" font-family="'Playpen Sans'" font-size="12" font-weight="600" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">to vN</text>
 </g>
   </g>
   <g data-layer="legend">
-<path data-shape-id="legend" data-role="neutral" d="M 49.91 667.13 Q 371.44 666.95 698.00 666.86 C 706.81 666.92, 714.10 674.07, 713.87 682.98 Q 714.12 726.98 714.01 766.91 C 713.91 775.84, 706.83 783.05, 697.84 783.09 Q 380.58 782.58 50.17 783.19 C 41.15 783.02, 33.94 775.88, 34.13 767.12 Q 34.38 724.88 33.87 683.05 C 33.93 674.13, 41.22 666.98, 50.16 667.14 Z" fill="#FCFCFC" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="52.0" y="698.0" text-anchor="start" font-family="'Playpen Sans'" font-size="20" font-weight="500" fill="#171717">Legend</text>
-<path d="M 52.0 716.9 L 124.0 716.9" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M 114.87 722.82 L 126.00 716.90 L 114.87 710.98" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="722.0" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Atomic Write, State Reconstruction &amp; Query Flow</text>
-<path d="M 52.0 747.3 L 124.0 747.3" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
-<path d="M 114.87 753.22 L 126.00 747.30 L 114.87 741.38" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="140.0" y="752.4" text-anchor="start" font-family="'Playpen Sans'" font-size="17" font-weight="400" fill="#171717">Checkpoint Pointer &amp; Time Travel Snapshot Lookup</text>
+<path data-shape-id="legend" data-role="neutral" d="M 44.91 652.13 Q 683.04 651.95 1331.00 651.86 C 1339.26 651.92, 1346.10 658.63, 1345.87 666.98 Q 1346.12 676.82 1346.01 684.91 C 1345.91 693.29, 1339.27 700.05, 1330.84 700.09 Q 700.73 699.58 45.17 700.19 C 36.70 700.02, 29.94 693.33, 30.13 685.12 Q 30.38 675.95 29.87 667.05 C 29.93 658.68, 36.77 651.98, 45.16 652.14 Z" fill="#F5F6F8" stroke="#1A1A1A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 54.0 676.0 L 126.0 676.0" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 116.87 681.92 L 128.00 676.00 L 116.87 670.08" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="142.0" y="680.9" text-anchor="start" font-family="'Playpen Sans'" font-size="14.5" font-weight="600" fill="#171717">Atomic Write, State Reconstruction &amp; Query Flow</text>
+<path d="M 696.0 676.0 L 768.0 676.0" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="10 8"/>
+<path d="M 758.87 681.92 L 770.00 676.00 L 758.87 670.08" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="784.0" y="680.9" text-anchor="start" font-family="'Playpen Sans'" font-size="14.5" font-weight="600" fill="#171717">Checkpoint Pointer &amp; Time Travel Snapshot Lookup</text>
 </g>
 </svg>

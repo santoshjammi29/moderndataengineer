@@ -10,7 +10,7 @@
   "level": "architect",
   "canvas": {
     "width": 1376,
-    "height": 784
+    "height": 768
   },
   "layout": "custom-positioned",
   "nodes": [
@@ -20,7 +20,7 @@
       "subtitle": "Azure IoT Edge / AWS Greengrass",
       "role": "alternative",
       "x": 29,
-      "y": 116,
+      "y": 107,
       "width": 280,
       "height": 508,
       "bullets": [
@@ -28,6 +28,16 @@
         "Local Store-and-Forward buffer (SQLite / RocksDB) survives WAN outages",
         "Edge ML inference & pre-aggregation filters noise before uplink",
         "X.509 mTLS device identity & certificate rotation"
+      ],
+      "badges": [
+        {
+          "text": "Offline-First",
+          "color": "yellow"
+        },
+        {
+          "text": "mTLS Auth",
+          "color": "orange"
+        }
       ]
     },
     {
@@ -36,7 +46,7 @@
       "subtitle": "Azure IoT Hub / Event Hubs / Kafka",
       "role": "metadata",
       "x": 365,
-      "y": 116,
+      "y": 107,
       "width": 288,
       "height": 239,
       "bullets": [
@@ -51,7 +61,7 @@
       "subtitle": "Fleet State & OTA Updates",
       "role": "governance",
       "x": 365,
-      "y": 385,
+      "y": 375,
       "width": 288,
       "height": 239,
       "bullets": [
@@ -66,7 +76,7 @@
       "subtitle": "Spark / Flink + Medallion Delta Lake",
       "role": "legacy",
       "x": 709,
-      "y": 116,
+      "y": 107,
       "width": 301,
       "height": 508,
       "bullets": [
@@ -74,6 +84,16 @@
         "Warm Path: Silver deduplicated device telemetry in Delta / Iceberg",
         "Cold Path: Gold fleet reliability marts & ML retraining datasets",
         "Unity Catalog governance & immutable audit logs"
+      ],
+      "badges": [
+        {
+          "text": "Hot + Warm + Cold",
+          "color": "red"
+        },
+        {
+          "text": "Delta Lake",
+          "color": "green"
+        }
       ]
     },
     {
@@ -82,7 +102,7 @@
       "subtitle": "WebSockets, SSE & Offline Sync",
       "role": "primary",
       "x": 1065,
-      "y": 116,
+      "y": 107,
       "width": 282,
       "height": 508,
       "bullets": [
@@ -90,6 +110,16 @@
         "WebSockets / Server-Sent Events push live alerts to operator consoles",
         "PWA IndexedDB local cache + optimistic sync for field technicians",
         "Zero-trust OIDC auth on every client session"
+      ],
+      "badges": [
+        {
+          "text": "WebSockets / SSE",
+          "color": "green"
+        },
+        {
+          "text": "PWA Sync",
+          "color": "blue"
+        }
       ]
     }
   ],
@@ -100,11 +130,11 @@
       "points": [
         [
           309,
-          227
+          217
         ],
         [
           365,
-          227
+          217
         ]
       ],
       "kind": "data",
@@ -115,11 +145,11 @@
       "points": [
         [
           365,
-          500
+          491
         ],
         [
           309,
-          500
+          491
         ]
       ],
       "kind": "control",
@@ -130,11 +160,11 @@
       "points": [
         [
           653,
-          227
+          217
         ],
         [
           709,
-          227
+          217
         ]
       ],
       "kind": "data",
@@ -145,11 +175,11 @@
       "points": [
         [
           709,
-          500
+          491
         ],
         [
           653,
-          500
+          491
         ]
       ],
       "kind": "control",
@@ -160,11 +190,11 @@
       "points": [
         [
           1010,
-          363
+          354
         ],
         [
           1065,
-          363
+          354
         ]
       ],
       "kind": "data",
@@ -173,10 +203,10 @@
   ],
   "legend": {
     "title": "Legend",
-    "x": 34,
-    "y": 652,
-    "width": 680,
-    "height": 116,
+    "x": 30,
+    "y": 632,
+    "width": 1316,
+    "height": 48,
     "items": [
       {
         "kind": "solid",
