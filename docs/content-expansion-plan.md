@@ -1,7 +1,7 @@
 # Modern Data Engineer: Research and End-to-End Content Expansion Plan
 
 **Prepared:** 12 November 2026  
-**Target repository:** `santoshjammi29/moderndataengineer` (local checkout: `charming-fermi`)  
+**Target repository:** `santoshjammi29/moderndataengineer` (local checkout: `moderndataengineer`)  
 **Working branch:** `codex/website-content-expansion`  
 **Purpose:** make the learning product coherent from first principles through production engineering and architecture, with source-backed concepts, Q&A, scenarios, labs, guides, and reliable navigation.
 

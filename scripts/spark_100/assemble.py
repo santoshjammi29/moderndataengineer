@@ -103,8 +103,8 @@ def main():
     print("Assembling 100 Spark Data-Issue Problems...")
     md_content = build_markdown()
 
-    # Destination 1: charming-fermi docs/interview_prep/
-    dest1 = "/Users/santosh/Documents/antigravity/charming-fermi/docs/interview_prep/100_spark_data_issues_problems_and_answers.md"
+    # Destination 1: moderndataengineer docs/interview_prep/
+    dest1 = "/Users/santosh/Documents/antigravity/moderndataengineer/docs/interview_prep/100_spark_data_issues_problems_and_answers.md"
     os.makedirs(os.path.dirname(dest1), exist_ok=True)
     with open(dest1, "w", encoding="utf-8") as f:
         f.write(md_content)

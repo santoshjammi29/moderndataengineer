@@ -4,9 +4,9 @@
 
 **Goal:** Consolidate all learning & practice handbook repositories into one clean, public monorepo (`santoshjammi29/data-engineering-handbook`), make `santoshjammi29/moderndataengineer` public after full secret/reference audits, keep `santoshjammi29/SantoshJammiProfile` public and synced, and remove all 13 unnecessary GitHub repositories (including `codexcoderepo` and `.github`) with zero missing content.
 
-**Architecture:** Build `/Users/santosh/Documents/antigravity/data-engineering-handbook` as a fresh-history public monorepo containing 5 top-level tracks (`databricks/`, `pyspark/`, `sql/`, `data-system-design/`, `dataops-cicd/`), one deduplicated root `assets/whiteboards/`, and one unified path-filtered CI workflow (inlining the shared `validate-handbook` action from `.github`). Verify zero missing files against all 11 source repos via an automated diff script, run full `gitleaks` secret scans on both `data-engineering-handbook` and `moderndataengineer` (full history), update all cross-repo links and scripts in `charming-fermi` and `SantoshJammiProfile`, publish and verify green remote CI, and then remove the 13 unneeded GitHub repositories.
+**Architecture:** Build `/Users/santosh/Documents/antigravity/data-engineering-handbook` as a fresh-history public monorepo containing 5 top-level tracks (`databricks/`, `pyspark/`, `sql/`, `data-system-design/`, `dataops-cicd/`), one deduplicated root `assets/whiteboards/`, and one unified path-filtered CI workflow (inlining the shared `validate-handbook` action from `.github`). Verify zero missing files against all 11 source repos via an automated diff script, run full `gitleaks` secret scans on both `data-engineering-handbook` and `moderndataengineer` (full history), update all cross-repo links and scripts in `moderndataengineer` and `SantoshJammiProfile`, publish and verify green remote CI, and then remove the 13 unneeded GitHub repositories.
 
-**Tech Stack:** Git, GitHub CLI (`gh`), Python 3 (`pytest`, `ruff`, `uv`), Node.js 22 / Next.js 16 / Vitest (`charming-fermi`), Gitleaks, GitHub Actions.
+**Tech Stack:** Git, GitHub CLI (`gh`), Python 3 (`pytest`, `ruff`, `uv`), Node.js 22 / Next.js 16 / Vitest (`moderndataengineer`), Gitleaks, GitHub Actions.
 
 **Spec:** `docs/superpowers/specs/2026-12-08-three-repo-consolidation-design.md`
 
@@ -21,9 +21,9 @@
 ## Review Focus
 - **Hidden/unmerged files in legacy sub-repos:** Any tracked file in `streaming-handbook`, `spark-experiments`, `security-handbook`, `dbt-handbook`, `data-engineering-interview-handbook`, or `azure-databricks-project-blueprints` missing from the 5 core handbooks must be caught and migrated before deletion (pinned by Task 1).
 - **Broken relative whiteboard/markdown links after nesting under track folders:** Moving `assets/whiteboards/` to monorepo root requires rewriting `assets/whiteboards/` relative depth inside each track's Markdown files (pinned by Task 2).
-- **Broken `.github` reusable workflow reference after deleting `santoshjammi29/.github`:** `charming-fermi/.github/workflows/ci.yml` and `data-engineering-handbook/.github/workflows/ci.yml` must have zero remaining references to `santoshjammi29/.github` (pinned by Tasks 3 & 4).
+- **Broken `.github` reusable workflow reference after deleting `santoshjammi29/.github`:** `moderndataengineer/.github/workflows/ci.yml` and `data-engineering-handbook/.github/workflows/ci.yml` must have zero remaining references to `santoshjammi29/.github` (pinned by Tasks 3 & 4).
 - **Secrets or private tokens exposed when flipping `moderndataengineer` Public:** Full git-history `gitleaks` scan plus `.env` / `wrangler.jsonc` / hardcoded key audit must pass cleanly before `gh repo edit --visibility public` (pinned by Task 6).
-- **Broken `SantoshJammiProfile` or `moderndataengineer.uk` links to deleted repos:** Every `santoshjammi29/<old-repo>` URL in `charming-fermi` and `SantoshJammiProfile` must be rewritten to `santoshjammi29/data-engineering-handbook/tree/main/<track>` and verified with 0 stale references (pinned by Tasks 4 & 5).
+- **Broken `SantoshJammiProfile` or `moderndataengineer.uk` links to deleted repos:** Every `santoshjammi29/<old-repo>` URL in `moderndataengineer` and `SantoshJammiProfile` must be rewritten to `santoshjammi29/data-engineering-handbook/tree/main/<track>` and verified with 0 stale references (pinned by Tasks 4 & 5).
 
 ---
 
@@ -63,7 +63,7 @@
 
 - [ ] **Step 1: Copy tracked files from all 5 handbooks (and any Task 1 delta) into `data-engineering-handbook/`**
   - Use a deterministic Python script reading `git ls-files` from each source repo (skipping `.venv`, `__pycache__`, `.git`, per-repo `.github/workflows/`, and per-repo `assets/whiteboards/`).
-  - Merge all `assets/whiteboards/*` (including canonical `.webp`s from `charming-fermi/assets/whiteboards/` if newer) into `data-engineering-handbook/assets/whiteboards/`.
+  - Merge all `assets/whiteboards/*` (including canonical `.webp`s from `moderndataengineer/assets/whiteboards/` if newer) into `data-engineering-handbook/assets/whiteboards/`.
   - Copy root governance files (`LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `.gitleaks.toml`) from `.github` / handbooks.
 
 - [ ] **Step 2: Rewrite intra-track whiteboard & cross-repo links inside `data-engineering-handbook/`**
@@ -107,21 +107,21 @@
 
 ---
 
-### Task 4: Update `charming-fermi` (`moderndataengineer`) References, CI & Ecosystem Scripts
+### Task 4: Update `moderndataengineer` References, CI & Ecosystem Scripts
 
 **Files:**
-- Create: `/Users/santosh/Documents/antigravity/charming-fermi/.github/actions/validate-handbook/` (inlined from `.github`)
-- Modify: `/Users/santosh/Documents/antigravity/charming-fermi/.github/workflows/ci.yml`
-- Modify: `/Users/santosh/Documents/antigravity/charming-fermi/scripts/portfolio_paths.py`
-- Modify: `/Users/santosh/Documents/antigravity/charming-fermi/scripts/verify_ecosystem_ci.py`
-- Modify: `/Users/santosh/Documents/antigravity/charming-fermi/scripts/apply_repo_best_practices.py`, `build_whiteboards_docs_and_assets.py`, `commit_and_push_all.py`, `generate_topics_directories.py`, `syndicate_ecosystem.py`, `update_collapsible_topics_and_roadmaps.py`
-- Modify: `/Users/santosh/Documents/antigravity/charming-fermi/src/config/platform.config.ts`, `src/data/diagrams.ts`, `src/data/json/data_paths.json`, `src/lib/github-visual-assets.ts`, `src/app/layout.tsx`, `src/__tests__/features.webp-diagram-theme.test.tsx`
+- Create: `/Users/santosh/Documents/antigravity/moderndataengineer/.github/actions/validate-handbook/` (inlined from `.github`)
+- Modify: `/Users/santosh/Documents/antigravity/moderndataengineer/.github/workflows/ci.yml`
+- Modify: `/Users/santosh/Documents/antigravity/moderndataengineer/scripts/portfolio_paths.py`
+- Modify: `/Users/santosh/Documents/antigravity/moderndataengineer/scripts/verify_ecosystem_ci.py`
+- Modify: `/Users/santosh/Documents/antigravity/moderndataengineer/scripts/apply_repo_best_practices.py`, `build_whiteboards_docs_and_assets.py`, `commit_and_push_all.py`, `generate_topics_directories.py`, `syndicate_ecosystem.py`, `update_collapsible_topics_and_roadmaps.py`
+- Modify: `/Users/santosh/Documents/antigravity/moderndataengineer/src/config/platform.config.ts`, `src/data/diagrams.ts`, `src/data/json/data_paths.json`, `src/lib/github-visual-assets.ts`, `src/app/layout.tsx`, `src/__tests__/features.webp-diagram-theme.test.tsx`
 
 **Interfaces:**
 - Consumes: Final track paths in `santoshjammi29/data-engineering-handbook` (`databricks`, `pyspark`, `sql`, `data-system-design`, `dataops-cicd` and their sub-tracks).
-- Produces: Zero references to deleted `santoshjammi29/*` repos or `santoshjammi29/.github` across `charming-fermi`.
+- Produces: Zero references to deleted `santoshjammi29/*` repos or `santoshjammi29/.github` across `moderndataengineer`.
 
-- [ ] **Step 1: Inline `validate-handbook` into `charming-fermi` and remove `santoshjammi29/.github` call from `ci.yml`**
+- [ ] **Step 1: Inline `validate-handbook` into `moderndataengineer` and remove `santoshjammi29/.github` call from `ci.yml`**
   - Replace `uses: santoshjammi29/.github/.github/workflows/handbook-ci.yml@...` with a local `validate` job calling `./.github/actions/validate-handbook`.
 
 - [ ] **Step 2: Update `scripts/portfolio_paths.py`, `scripts/verify_ecosystem_ci.py`, and remaining ecosystem scripts**
@@ -130,12 +130,12 @@
 - [ ] **Step 3: Update all `src/` URLs & tests referencing old `santoshjammi29/*` repos**
   - Rewrite every old handbook repo URL in `src/` to `https://github.com/santoshjammi29/data-engineering-handbook/tree/main/<track>...`.
 
-- [ ] **Step 4: Run full `charming-fermi` verification gates**
+- [ ] **Step 4: Run full `moderndataengineer` verification gates**
   - Run: `grep -rn "santoshjammi29/\(\.github\|databricks-handbook\|pyspark-handbook\|sql-handbook\|data-system-design-handbook\|dataops-cicd-handbook\|dbt-handbook\|streaming-handbook\|security-handbook\|spark-experiments\|azure-cheat-sheet\|azure-databricks-project-blueprints\|data-engineering-interview-handbook\|enterprise-banking-risk-alm-lakehouse\)" src/ scripts/ .github/` → Expected: 0 matches.
   - Run: `npm run typecheck && npm run content:validate && npm test` → Expected: all pass.
   - Run: `python3 scripts/verify_ecosystem_ci.py` → Expected: exit code 0.
 
-- [ ] **Step 5: Commit changes in `charming-fermi`**
+- [ ] **Step 5: Commit changes in `moderndataengineer`**
   - `git add -A && git commit -m "refactor: consolidate ecosystem references to data-engineering-handbook and inline handbook CI"`
 
 ---
@@ -163,9 +163,9 @@
 
 **Files:**
 - Inspect: `/Users/santosh/Documents/antigravity/data-engineering-handbook`
-- Inspect: `/Users/santosh/Documents/antigravity/charming-fermi` (full git history + `wrangler.jsonc` + env templates)
+- Inspect: `/Users/santosh/Documents/antigravity/moderndataengineer` (full git history + `wrangler.jsonc` + env templates)
 
-- [ ] **Step 1: Run `gitleaks` across `data-engineering-handbook` and full history of `charming-fermi`**
+- [ ] **Step 1: Run `gitleaks` across `data-engineering-handbook` and full history of `moderndataengineer`**
   - Run: `gitleaks git --redact --verbose .` in both repos (install/use local binary if present, or verify via `gitleaks detect`).
   - Expected: `no leaks found`.
 
@@ -185,7 +185,7 @@
 
 - [ ] **Step 2: Flip `santoshjammi29/moderndataengineer` to Public and push `main`**
   - Run: `gh repo edit santoshjammi29/moderndataengineer --visibility public --accept-visibility-change-consequences`
-  - Run: `git -C /Users/santosh/Documents/antigravity/charming-fermi push origin main`
+  - Run: `git -C /Users/santosh/Documents/antigravity/moderndataengineer push origin main`
   - Push `SantoshJammiProfile` if updated.
 
 - [ ] **Step 3: Verify GitHub Actions pass on all 3 public repos**

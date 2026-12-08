@@ -50,8 +50,8 @@ def main() -> int:
     failed = False
 
     canonical_whiteboards = {p.name for p in (HUB_DIR / "assets/whiteboards").glob("*.webp")}
-    if len(canonical_whiteboards) != 55:
-        print(f"moderndataengineer: expected 55 canonical whiteboards, found {len(canonical_whiteboards)}", flush=True)
+    if len(canonical_whiteboards) != 63:
+        print(f"moderndataengineer: expected 63 canonical whiteboards, found {len(canonical_whiteboards)}", flush=True)
         failed = True
 
     for repo in REPOSITORIES:

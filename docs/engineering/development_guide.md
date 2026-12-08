@@ -9,7 +9,7 @@ Welcome to the **moderndataengineer.uk** developer and contributor guide. This d
 The platform is built as an enterprise-grade cloud educational portal leveraging Next.js 16 App Router, React 19 Server Components, and Tailwind CSS. It enforces a strict **Zero-Bundle Data Mandate** to ensure blazing client-side performance even with over 11,956 searchable catalog items.
 
 ```
-/Users/santosh/Documents/antigravity/charming-fermi/
+/Users/santosh/Documents/antigravity/moderndataengineer/
 ├── src/
 │   ├── app/                         # Next.js 16 App Router routes
 │   │   ├── page.tsx                 # Landing page & Whiteboard Showcase

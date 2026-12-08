@@ -62,4 +62,4 @@ All technical curricula must structure modules across four progressive skill tie
 ## 4. Associated Agent Skill
 
 This playbook is encoded as an operational agent skill located at:
-`file:///Users/santosh/Documents/antigravity/charming-fermi/.agents/skills/coding-learning-repo-architect/SKILL.md`
+`file:///Users/santosh/Documents/antigravity/moderndataengineer/.agents/skills/coding-learning-repo-architect/SKILL.md`

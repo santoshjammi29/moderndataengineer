@@ -10,7 +10,7 @@
 
 Consolidate the 15-repository GitHub footprint down to **3 public repositories**:
 1. **`santoshjammi29/data-engineering-handbook`** *(new — learning & practice monorepo)*
-2. **`santoshjammi29/moderndataengineer`** *(existing `charming-fermi` — website)*
+2. **`santoshjammi29/moderndataengineer`** *(website)*
 3. **`santoshjammi29/SantoshJammiProfile`** *(existing — public profile)*
 
 **Why:**
@@ -27,7 +27,7 @@ Consolidate the 15-repository GitHub footprint down to **3 public repositories**
 * **Safe public exposure:** Run full secret/PII scanning (`gitleaks`, `.env` / credential / private-key audit) on both `data-engineering-handbook` and `moderndataengineer` (including full git history of `moderndataengineer`) before setting either to Public.
 * **Zero broken CI or links:**
   * Inline `santoshjammi29/.github/.github/workflows/handbook-ci.yml` into `moderndataengineer` and `data-engineering-handbook` before removing `.github`.
-  * Update all ~144 `santoshjammi29/*` URL/path references across `charming-fermi` (`src/`, `scripts/portfolio_paths.py`, `scripts/verify_ecosystem_ci.py`, whiteboard sync scripts) to point to `santoshjammi29/data-engineering-handbook`.
+  * Update all ~144 `santoshjammi29/*` URL/path references across `moderndataengineer` (`src/`, `scripts/portfolio_paths.py`, `scripts/verify_ecosystem_ci.py`, whiteboard sync scripts) to point to `santoshjammi29/data-engineering-handbook`.
 * **Clean GitHub footprint:** Delete all unnecessary old GitHub repositories once verification passes, leaving only the 3 target public repos.
 
 ### Non-Goals
@@ -60,7 +60,7 @@ Consolidate the 15-repository GitHub footprint down to **3 public repositories**
 | Repo | Local Path | Role |
 | :--- | :--- | :--- |
 | `santoshjammi29/data-engineering-handbook` | `/Users/santosh/Documents/antigravity/data-engineering-handbook` | Unified learning & practice monorepo |
-| `santoshjammi29/moderndataengineer` | `/Users/santosh/Documents/antigravity/charming-fermi` | Next.js 16 + Cloudflare Workers website |
+| `santoshjammi29/moderndataengineer` | `/Users/santosh/Documents/antigravity/moderndataengineer` | Next.js 16 + Cloudflare Workers website |
 | `santoshjammi29/SantoshJammiProfile` | `/Users/santosh/Documents/antigravity/SantoshJammiProfile` | Personal profile & portfolio |
 
 ### `data-engineering-handbook` Directory Structure *(My call — confirm if you want tweaks)*
@@ -102,7 +102,7 @@ data-engineering-handbook/
 2. **Secret & PII scan:** Clean `gitleaks` pass on `data-engineering-handbook` working tree and full git history of `moderndataengineer`, plus manual check of `wrangler.jsonc` / config files for any non-public secrets.
 3. **Relative link & test audit:**
    * All track test suites pass inside `data-engineering-handbook`.
-   * In `charming-fermi`: `npm run typecheck`, `npm run content:validate`, `npm test`, and updated `python3 scripts/verify_ecosystem_ci.py` all pass.
+   * In `moderndataengineer`: `npm run typecheck`, `npm run content:validate`, `npm test`, and updated `python3 scripts/verify_ecosystem_ci.py` all pass.
 4. **Remote CI green:** Push `data-engineering-handbook` (Public) and updated `moderndataengineer` (Public) and verify GitHub Actions pass on both.
 5. **Final cleanup:** Delete all 13 unnecessary GitHub repos (5 core handbooks + 6 legacy sub-repos + `.github` + `codexcoderepo`), leaving strictly the 3 public repos.
 
@@ -112,4 +112,4 @@ data-engineering-handbook/
 
 * Exact file-copy & link-rewriting scripts for each track and `assets/whiteboards/`.
 * Exact `ci.yml` path filters and Python/uv environment setup per track inside `data-engineering-handbook`.
-* Exact updates to `charming-fermi/src/`, `scripts/portfolio_paths.py`, `scripts/verify_ecosystem_ci.py`, and `moderndataengineer-suite` plugin rules.
+* Exact updates to `moderndataengineer/src/`, `scripts/portfolio_paths.py`, `scripts/verify_ecosystem_ci.py`, and `moderndataengineer-suite` plugin rules.

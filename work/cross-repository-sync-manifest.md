@@ -3,7 +3,7 @@
 **Coordinator**: Lead Engineer & Release Coordinator  
 **Timestamp**: 2026-11-21T23:20:00+05:30  
 **Authenticated GitHub Account**: `santoshjammi29` (Account ID: `24696958`)  
-**Ecosystem Anchor Platform**: `moderndataengineer` (`moderndataengineer.uk` / workspace `charming-fermi`)  
+**Ecosystem Anchor Platform**: `moderndataengineer` (`moderndataengineer.uk` / workspace `moderndataengineer`)  
 **Scope Status**: 15 Repositories Discovered, Inspected, Reconciled & Validated  
 **Execution Branch**: `chore/cross-repo-consistency-sync` across all modified repositories  
 
@@ -53,11 +53,11 @@ Because the user change request was blank (`[PASTE THE SPECIFIC CHANGE OR CONTEN
 
 ## 3. Cross-Repository Dependency & Source-of-Truth Decisions
 
-- **Ecosystem Registry & Topology**: Canonical source is `moderndataengineer` (`charming-fermi/scripts/syndicate_ecosystem.py` and `charming-fermi/ecosystem-manifest.json`). It enumerates R01 through R14.
-- **Ecosystem Standards & Taxonomy**: Canonical source is `charming-fermi/TAXONOMY.md`. Defines the 14 Technical Pillars and leveling standards.
+- **Ecosystem Registry & Topology**: Canonical source is `moderndataengineer` (`moderndataengineer/scripts/syndicate_ecosystem.py` and `moderndataengineer/ecosystem-manifest.json`). It enumerates R01 through R14.
+- **Ecosystem Standards & Taxonomy**: Canonical source is `moderndataengineer/TAXONOMY.md`. Defines the 14 Technical Pillars and leveling standards.
 - **Author Identity**: Canonical source is `SantoshJammiProfile` (author website and profile).
 - **Execution Order**:
-  1. Updated canonical hub files (`charming-fermi`: `TAXONOMY.md`, `syndicate_ecosystem.py`, `src/config/platform.config.ts`, `src/app/layout.tsx`, `README.md`).
+  1. Updated canonical hub files (`moderndataengineer`: `TAXONOMY.md`, `syndicate_ecosystem.py`, `src/config/platform.config.ts`, `src/app/layout.tsx`, `README.md`).
   2. Syndicated `TAXONOMY.md` to all 13 sibling handbooks.
   3. Updated individual handbook `README.md` cross-reference matrices and corrected repository-specific broken links.
 
@@ -65,7 +65,7 @@ Because the user change request was blank (`[PASTE THE SPECIFIC CHANGE OR CONTEN
 
 ## 4. Section-by-Section Modifications & Review
 
-### `moderndataengineer` (`charming-fermi`)
+### `moderndataengineer`
 - **`TAXONOMY.md`**: Updated header from "13-Repository Lakehouse Ecosystem" to "14-Repository Lakehouse Ecosystem" and scope from 13 to 14 repositories.
 - **`scripts/syndicate_ecosystem.py`**: Updated module docstring and syndication progress logs from 13 to 14 repositories.
 - **`src/config/platform.config.ts`**: Expanded `sisterRepos` to include `azureDatabricksBlueprints`, `enterpriseBankingRiskLakehouse`, `sparkExperiments`, `interviewHandbook`, and `securityHandbook`.
@@ -74,12 +74,12 @@ Because the user change request was blank (`[PASTE THE SPECIFIC CHANGE OR CONTEN
 - **Validation**: `npm run typecheck` (`tsc --noEmit`) passed with 0 errors. Vitest suite passed 62/62 test files (522/522 tests passed).
 
 ### `security-handbook`
-- **`TAXONOMY.md`**: Synchronized with canonical `charming-fermi/TAXONOMY.md`.
+- **`TAXONOMY.md`**: Synchronized with canonical `moderndataengineer/TAXONOMY.md`.
 - **`README.md`**: Checked and left unchanged; already correctly states "suite of 14 production-grade" and includes all 13 sister repositories in its interlinking matrix.
 - **Validation**: `python3 scripts/run_tests.py` passed.
 
 ### `pyspark-handbook`, `databricks-handbook`, `sql-handbook`, `dbt-handbook`, `dataops-cicd-handbook`, `data-system-design-handbook`, `azure-cheat-sheet`, `azure-databricks-project-blueprints`, `enterprise-banking-risk-alm-lakehouse`, `spark-experiments`
-- **`TAXONOMY.md`**: Synchronized with canonical `charming-fermi/TAXONOMY.md`.
+- **`TAXONOMY.md`**: Synchronized with canonical `moderndataengineer/TAXONOMY.md`.
 - **`README.md`**:
   - Reconciled "suite of 13" to "suite of 14 production-grade, specialized repositories".
   - Corrected broken link text `Modern Data Engineer Platform ()` to `Modern Data Engineer Platform (`moderndataengineer.uk`)`.
@@ -87,7 +87,7 @@ Because the user change request was blank (`[PASTE THE SPECIFIC CHANGE OR CONTEN
 - **Validation**: Native validation suites passed in every repository (`validate_markdown.py`, `run_tests.py`, `validate_notebooks.py`, `validate_bundle.py`, `test_sql_integrity.py`, `test_sql_execution.py`).
 
 ### `streaming-handbook`
-- **`TAXONOMY.md`**: Synchronized with canonical `charming-fermi/TAXONOMY.md`.
+- **`TAXONOMY.md`**: Synchronized with canonical `moderndataengineer/TAXONOMY.md`.
 - **`README.md`**:
   - Reconciled ecosystem size to 14 repositories.
   - Fixed empty link text `Platform ()`.
@@ -96,7 +96,7 @@ Because the user change request was blank (`[PASTE THE SPECIFIC CHANGE OR CONTEN
 - **Validation**: `python3 scripts/run_tests.py` passed.
 
 ### `data-engineering-interview-handbook`
-- **`TAXONOMY.md`**: Synchronized with canonical `charming-fermi/TAXONOMY.md`.
+- **`TAXONOMY.md`**: Synchronized with canonical `moderndataengineer/TAXONOMY.md`.
 - **`README.md`**:
   - Updated ecosystem section header to `## 🌐 The Modern Data Engineering Lakehouse Ecosystem (14 Repositories)`.
   - Updated introductory text from 13-repository to 14-repository Lakehouse Ecosystem.
@@ -155,7 +155,7 @@ Because the user change request was blank (`[PASTE THE SPECIFIC CHANGE OR CONTEN
   - `dataops-cicd-handbook`: [PR #2](https://github.com/santoshjammi29/dataops-cicd-handbook/pull/2) (Merged)
   - `dbt-handbook`: [PR #2](https://github.com/santoshjammi29/sql-handbook/pull/2) (Merged)
   - `enterprise-banking-risk-alm-lakehouse`: [PR #2](https://github.com/santoshjammi29/databricks-handbook/pull/2) (Merged)
-  - `moderndataengineer` (`charming-fermi`): [PR #5](https://github.com/santoshjammi29/moderndataengineer/pull/5) (Merged)
+  - `moderndataengineer`: [PR #5](https://github.com/santoshjammi29/moderndataengineer/pull/5) (Merged)
   - `pyspark-handbook`: [PR #2](https://github.com/santoshjammi29/pyspark-handbook/pull/2) (Merged)
   - `security-handbook`: [PR #2](https://github.com/santoshjammi29/dataops-cicd-handbook/pull/2) (Merged)
   - `spark-experiments`: [PR #2](https://github.com/santoshjammi29/pyspark-handbook/pull/2) (Merged)

@@ -1,6 +1,6 @@
 # Modern Data Platform & Lakehouse Architecture Whiteboard Blueprints
 
-> **Repository Master Index**: 55 architect-grade, hand-drawn digital whiteboard schematics across 7 enterprise domains with 2x2 visual blueprint grids, 5-role persona breakdowns, engine-level mechanisms, failure mode playbooks, and primary documentation links.
+> **Repository Master Index**: 63 architect-grade, hand-drawn digital whiteboard schematics across 9 enterprise domains with 2x2 visual blueprint grids, 5-role persona breakdowns, engine-level mechanisms, failure mode playbooks, and primary documentation links.
 > 
 > 📘 **Complete Handbook Blueprints (20 Pillars & 8 Playbooks)**: See [`handbook_whiteboard_blueprints.md`](./handbook_whiteboard_blueprints.md) for the end-to-end Dual-Plane & 3-Panel Mermaid whiteboard diagrams covering all 20 Knowledge Pillars and 8 Playbooks from the [Data Engineering Interview Handbook](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/interview-preparation).
 
@@ -16,6 +16,8 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
 - [Storage Engine (9 Blueprints)](#storage-engine)
 - [Compute & Optimization (11 Blueprints)](#compute-optimization)
 - [Data Modeling & Architecture (4 Blueprints)](#data-modeling-architecture)
+- [DevSecOps & Automation (3 Blueprints)](#devsecops-automation)
+- [Apache Spark Deep-Dive Series (5 Blueprints)](#apache-spark-deep-dive-series)
 
 ---
 
@@ -3605,5 +3607,49 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
 - Immutable audit records capturing who modified each attribute and at what exact timestamp
 
 [↑ Return to Data Modeling & Architecture 2x2 Grid](#data-modeling-architecture) · [Top of Catalog](#domain-table-of-contents)
+
+---
+
+## DevSecOps & Automation
+*3 Architecture Blueprints in this domain*
+
+### Enterprise DevSecOps Quality Gates & Supply-Chain Pipeline
+- **File**: [`assets/whiteboards/enterprise_devsecops_scanner_pipeline.webp`](../../assets/whiteboards/enterprise_devsecops_scanner_pipeline.webp)
+- **Scope**: Shift-left SAST/DAST/SCA gates (Fortify, SonarQube, Trivy, Cosign, SBOM) integrated across PR validation, artifact signing, and production release promotion.
+
+### 4-Layer Secret Scanning Defense-in-Depth & Credential Incident Lifecycle
+- **File**: [`assets/whiteboards/secret_scanning_defense_in_depth.webp`](../../assets/whiteboards/secret_scanning_defense_in_depth.webp)
+- **Scope**: Pre-commit Gitleaks, CI PR diff scanning, GitHub Push Protection, and automated revocation/rotation playbooks for leaked cloud and warehouse credentials.
+
+### Ansible, Packer & Terraform Data Platform Automation
+- **File**: [`assets/whiteboards/ansible_data_platform_automation_architecture.webp`](../../assets/whiteboards/ansible_data_platform_automation_architecture.webp)
+- **Scope**: Immutable golden images (Packer), cloud infrastructure provisioning (Terraform), and idempotent host/node hardening and configuration management (Ansible).
+
+---
+
+## Apache Spark Deep-Dive Series
+*5 Paired Architecture & Tuning Blueprints covering all 10 Core Apache Spark Internals*
+
+### 1. Apache Spark: Driver, Executors & Lazy Evaluation
+- **File**: [`assets/whiteboards/spark_01_driver_executors_lazy_eval.webp`](../../assets/whiteboards/spark_01_driver_executors_lazy_eval.webp)
+- **Scope**: Driver JVM (`SparkSession`, `DAGScheduler`, `TaskScheduler`), Cluster Manager (YARN/K8s/Databricks), Executor core-to-task parallelism, Driver OOM (`collect()`) guardrails, Transformations vs Actions, and Catalyst predicate pushdown / column pruning.
+
+### 2. Apache Spark: Partitions & Narrow vs Wide Shuffles
+- **File**: [`assets/whiteboards/spark_02_partitions_narrow_vs_wide.webp`](../../assets/whiteboards/spark_02_partitions_narrow_vs_wide.webp)
+- **Scope**: `1 partition = 1 task = 1 core`, `100–200 MB` sizing sweet spot, Too Few vs Too Many partitions, `repartition()` vs `coalesce()`, pipelined narrow ops vs all-to-all wide shuffle stage boundaries, and early filter pushdown.
+
+### 3. Apache Spark: Jobs, Stages, Tasks & Data Skew
+- **File**: [`assets/whiteboards/spark_03_jobs_stages_tasks_skew.webp`](../../assets/whiteboards/spark_03_jobs_stages_tasks_skew.webp)
+- **Scope**: Action-to-Job and Shuffle-to-Stage execution hierarchy, Spark UI straggler triage (`199/200` stuck task signature), hot-key/NULL skew root causes, and 3 remediations (AQE Skew Join, Key Salting, Broadcast Join).
+
+### 4. Apache Spark: Join Strategies & Caching / Persist
+- **File**: [`assets/whiteboards/spark_04_joins_caching_persist.webp`](../../assets/whiteboards/spark_04_joins_caching_persist.webp)
+- **Scope**: Sort-Merge Join vs Broadcast Hash Join (`autoBroadcastJoinThreshold`), Driver OOM guardrails, lazy `cache()`/`persist()` semantics, Storage Levels (`MEMORY_AND_DISK`, `MEMORY_ONLY`, `DISK_ONLY`), Unified Memory contention, and `unpersist()`.
+
+### 5. Apache Spark: Adaptive Query Execution & File Pruning
+- **File**: [`assets/whiteboards/spark_05_aqe_file_formats_pruning.webp`](../../assets/whiteboards/spark_05_aqe_file_formats_pruning.webp)
+- **Scope**: Runtime AQE re-planning (coalescing shuffle partitions, dynamic Sort-Merge-to-Broadcast switching, skew splitting), CSV vs Parquet vs Delta Lake (`_delta_log`), column/min-max/partition pruning, and high-cardinality partitioning vs Liquid Clustering.
+
+[Top of Catalog](#domain-table-of-contents)
 
 ---
