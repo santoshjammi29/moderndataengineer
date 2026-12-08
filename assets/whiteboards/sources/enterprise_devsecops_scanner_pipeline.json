@@ -1,0 +1,164 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "enterprise_devsecops_scanner_pipeline",
+  "version": "1.0.0",
+  "seed": 41821,
+  "title": "Enterprise DevSecOps Quality Gates & Supply-Chain Security",
+  "subtitle": "SonarQube, OpenText Fortify (SCA/FoD), Checkmarx One, Snyk, Secret Scanners, Trivy, Checkov, OPA & SBOM",
+  "altText": "Enterprise DevSecOps Quality Gates and Supply-Chain Security Pipeline showing Shift-Left Secret Scanning, SonarQube and Fortify SAST, Snyk/Trivy/Checkov/OPA Gates, and JFrog Artifactory with CycloneDX SBOM and Cosign",
+  "topic": "devsecops-cicd-security",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 768
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "DevSecOps Policy & Exception Governance Plane (Branch Policies, SARIF Audit & <= 90d Waivers)",
+      "role": "legacy",
+      "x": 29,
+      "y": 100,
+      "width": 1318,
+      "height": 90,
+      "bullets": [
+        "Enforces Required Build Validation on main, time-boxed AppSec exceptions (Owner + Compensating Control + Expiry), and emits Skipped (never fake green) when external licenses are disabled."
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "1. Shift-Left & Secrets",
+      "subtitle": "Pre-Commit & Push Gate",
+      "role": "alternative",
+      "x": 29,
+      "y": 248,
+      "width": 286,
+      "height": 372,
+      "bullets": [
+        "Gitleaks + detect-secrets pre-commit",
+        "GHAS / AzDO Push Protection blocks remote leaks",
+        "TruffleHog --only-verified live key checks",
+        "Weekly fetch-depth: 0 full-history sweeps"
+      ],
+      "code": "gitleaks git --redact\ntrufflehog git file://.\n  --only-verified --fail"
+    },
+    {
+      "id": "box-3",
+      "title": "2. Quality & Deep SAST",
+      "subtitle": "SonarQube, Fortify & Checkmarx",
+      "role": "governance",
+      "x": 375,
+      "y": 248,
+      "width": 286,
+      "height": 372,
+      "bullets": [
+        "SonarQube @8: Clean as You Code PR gate",
+        "Semgrep: Fast custom AST rules on PRs",
+        "OpenText Fortify SCA/FoD: Deep taint analysis",
+        "Checkmarx One: Unified SAST + audit trail"
+      ],
+      "code": "sonar.qualitygate.wait=true\nsourceanalyzer -b rel -scan\n  -f fortify-results.fpr"
+    },
+    {
+      "id": "box-4",
+      "title": "3. SCA, IaC & Policy",
+      "subtitle": "Snyk, Trivy, Checkov & OPA",
+      "role": "metadata",
+      "x": 721,
+      "y": 248,
+      "width": 286,
+      "height": 372,
+      "bullets": [
+        "Snyk & Trivy: App, OS & container CVEs",
+        "Checkov: Terraform/Bicep/K8s CIS rules",
+        "OPA / Conftest: Rego policy on tfplan.json",
+        "Blocks GPL/AGPL license & public storage"
+      ],
+      "code": "trivy fs --severity HIGH,CRIT .\ncheckov -d infra/ --quiet\nconftest test tfplan.json"
+    },
+    {
+      "id": "box-5",
+      "title": "4. Supply Chain & Deploy",
+      "subtitle": "Artifactory, SBOM & Cosign",
+      "role": "primary",
+      "x": 1067,
+      "y": 248,
+      "width": 280,
+      "height": 372,
+      "bullets": [
+        "JFrog Artifactory / Xray internal proxy",
+        "CycloneDX SBOM + SHA256 release manifest",
+        "Sigstore Cosign keyless OIDC image signing",
+        "Build once, promote DEV -> UAT -> PROD"
+      ],
+      "code": "sha256sum -c checksums.sha256\ncosign verify --certificate-oidc\n  registry.corp/ebdp:v2.4.0"
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [[315, 434], [375, 434]],
+      "kind": "data",
+      "label": "PR Diff"
+    },
+    {
+      "id": "arrow-2",
+      "points": [[661, 434], [721, 434]],
+      "kind": "data",
+      "label": "SARIF"
+    },
+    {
+      "id": "arrow-3",
+      "points": [[1007, 434], [1067, 434]],
+      "kind": "data",
+      "label": "Attest"
+    },
+    {
+      "id": "arrow-4",
+      "points": [[172, 190], [172, 248]],
+      "kind": "control",
+      "label": "Allowlist",
+      "labelPosition": { "x": 172, "y": 220 }
+    },
+    {
+      "id": "arrow-5",
+      "points": [[518, 190], [518, 248]],
+      "kind": "control",
+      "label": "Quality Gate",
+      "labelPosition": { "x": 518, "y": 220 }
+    },
+    {
+      "id": "arrow-6",
+      "points": [[864, 190], [864, 248]],
+      "kind": "control",
+      "label": "Rego Policy",
+      "labelPosition": { "x": 864, "y": 220 }
+    },
+    {
+      "id": "arrow-7",
+      "points": [[1207, 190], [1207, 248]],
+      "kind": "control",
+      "label": "CAB & WIF",
+      "labelPosition": { "x": 1207, "y": 220 }
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 30,
+    "y": 654,
+    "width": 1316,
+    "height": 48,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "CI/CD Artifact, Scan Result & Promotion Flow"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "Governance Policy, Exception Control & Audit Enforcement"
+      }
+    ]
+  }
+}

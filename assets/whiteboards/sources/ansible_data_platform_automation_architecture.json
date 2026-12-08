@@ -1,0 +1,164 @@
+{
+  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "ansible_data_platform_automation_architecture",
+  "version": "1.0.0",
+  "seed": 63741,
+  "title": "Ansible, Packer & Terraform Data Platform Automation",
+  "subtitle": "Provisioning vs. Configuration Boundary, Azure Dynamic Inventory, Vault/Key Vault & Rolling Hardening",
+  "altText": "Ansible Data Platform Automation Architecture showing AAP/AWX Control Plane, Terraform and Packer Golden Images, Dynamic Inventory with Key Vault and HashiCorp Vault, Idempotent Playbooks, and Hardened Private Runners and SHIR Gateways",
+  "topic": "ansible-configuration-management",
+  "level": "architect",
+  "canvas": {
+    "width": 1376,
+    "height": 768
+  },
+  "layout": "custom-positioned",
+  "nodes": [
+    {
+      "id": "box-1",
+      "title": "GitOps CI/CD & AAP / AWX Control Plane (yamllint, ansible-lint, --check --diff & RBAC Audit)",
+      "role": "governance",
+      "x": 29,
+      "y": 100,
+      "width": 1318,
+      "height": 90,
+      "bullets": [
+        "Runs containerized Execution Environments with pinned collections, credential isolation (operators never view SSH keys/tokens), approval gates & SIEM log export."
+      ]
+    },
+    {
+      "id": "box-2",
+      "title": "1. Provision & Bake",
+      "subtitle": "Terraform + Packer",
+      "role": "alternative",
+      "x": 29,
+      "y": 248,
+      "width": 286,
+      "height": 372,
+      "bullets": [
+        "Terraform provisions VNet, VMSS, KV, AKS",
+        "Packer + Ansible bakes CIS golden images",
+        "Published to Azure Compute Gallery",
+        "Clear IaC vs. OS configuration boundary"
+      ],
+      "code": "packer build runner-cis.pkr.hcl\nterraform plan -out=tfplan.bin\nterraform apply tfplan.bin"
+    },
+    {
+      "id": "box-3",
+      "title": "2. Inventory & Secrets",
+      "subtitle": "Dynamic Discovery + Vault",
+      "role": "metadata",
+      "x": 375,
+      "y": 248,
+      "width": 286,
+      "height": 372,
+      "bullets": [
+        "azure.azcollection.azure_rm tag groups",
+        "Connects via private VNet IPs (no public IP)",
+        "Runtime Azure Key Vault / HashiCorp Vault",
+        "Zero plaintext secrets + no_log: true"
+      ],
+      "code": "plugin: azure_rm\nkeyed_groups:\n  - prefix: role\n    key: tags.role"
+    },
+    {
+      "id": "box-4",
+      "title": "3. Idempotent Playbooks",
+      "subtitle": "Agentless SSH / WinRM",
+      "role": "legacy",
+      "x": 721,
+      "y": 248,
+      "width": 286,
+      "height": 372,
+      "bullets": [
+        "Declarative Roles, Jinja2 & Handlers",
+        "Dry-run drift check: --check --diff",
+        "Rolling canary: serial: 1, max_fail: 0",
+        "Zero persistent agent daemon to patch"
+      ],
+      "code": "ansible-playbook bootstrap.yml \\\n  -i inventory/prod_azure_rm.yml \\\n  --limit env_prod --check --diff"
+    },
+    {
+      "id": "box-5",
+      "title": "4. Hardened Data Fleet",
+      "subtitle": "Runners, SHIR & Gateways",
+      "role": "primary",
+      "x": 1067,
+      "y": 248,
+      "width": 280,
+      "height": 372,
+      "bullets": [
+        "Private ADO / GitLab / GitHub runners",
+        "ADF SHIR & Power BI Gateway clusters",
+        "CIS SSH/UFW hardening + pinned CLIs",
+        "Prometheus node_exporter telemetry"
+      ],
+      "code": "PermitRootLogin no\nPasswordAuthentication no\nufw default deny incoming"
+    }
+  ],
+  "connectors": [],
+  "rawConnectors": [
+    {
+      "id": "arrow-1",
+      "points": [[315, 434], [375, 434]],
+      "kind": "data",
+      "label": "Tags"
+    },
+    {
+      "id": "arrow-2",
+      "points": [[661, 434], [721, 434]],
+      "kind": "data",
+      "label": "Hosts"
+    },
+    {
+      "id": "arrow-3",
+      "points": [[1007, 434], [1067, 434]],
+      "kind": "data",
+      "label": "SSH/WinRM"
+    },
+    {
+      "id": "arrow-4",
+      "points": [[172, 190], [172, 248]],
+      "kind": "control",
+      "label": "Image CI",
+      "labelPosition": { "x": 172, "y": 220 }
+    },
+    {
+      "id": "arrow-5",
+      "points": [[518, 190], [518, 248]],
+      "kind": "control",
+      "label": "OIDC / MSI",
+      "labelPosition": { "x": 518, "y": 220 }
+    },
+    {
+      "id": "arrow-6",
+      "points": [[864, 190], [864, 248]],
+      "kind": "control",
+      "label": "ansible-lint",
+      "labelPosition": { "x": 864, "y": 220 }
+    },
+    {
+      "id": "arrow-7",
+      "points": [[1207, 190], [1207, 248]],
+      "kind": "control",
+      "label": "Audit Logs",
+      "labelPosition": { "x": 1207, "y": 220 }
+    }
+  ],
+  "legend": {
+    "title": "Legend",
+    "x": 30,
+    "y": 654,
+    "width": 1316,
+    "height": 48,
+    "items": [
+      {
+        "kind": "solid",
+        "label": "Provisioning, Inventory Resolution & Configuration Execution Flow"
+      },
+      {
+        "kind": "dashed-blue",
+        "label": "AAP/AWX Control Plane, OIDC Secret Lookup & Audit Governance"
+      }
+    ]
+  }
+}
