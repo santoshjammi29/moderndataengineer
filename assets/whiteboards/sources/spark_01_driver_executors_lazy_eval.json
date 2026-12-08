@@ -1,0 +1,262 @@
+{
+  "$schema": "/Users/santosh/.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "spark_01_driver_executors_lazy_eval",
+  "version": "1.0.0",
+  "seed": 10101,
+  "title": "Apache Spark: Driver, Executors & Lazy Evaluation",
+  "subtitle": "1. Cluster Execution Architecture  +  2. Transformations, Actions & Catalyst Optimization",
+  "altText": "Paired Apache Spark whiteboard covering Driver, Cluster Manager, Executors, parallelism, Driver OOM risk, Lazy Evaluation, Transformations vs Actions, and Catalyst predicate pushdown.",
+  "topic": "Apache Spark Fundamentals",
+  "level": "intermediate",
+  "sources": [
+    "https://spark.apache.org/docs/latest/cluster-overview.html",
+    "https://spark.apache.org/docs/latest/rdd-programming-guide.html#transformations",
+    "https://spark.apache.org/docs/latest/sql-performance-tuning.html"
+  ],
+  "canvas": { "width": 1376, "height": 768 },
+  "layout": "custom-positioned",
+  "sections": [
+    { "id": "sec-1", "title": "1. DRIVER & EXECUTORS (HOW SPARK RUNS)", "x": 28, "y": 116, "width": 644, "align": "left" },
+    { "id": "sec-2", "title": "2. LAZY EVALUATION & CATALYST PLANNER", "x": 704, "y": 116, "width": 644, "align": "left" }
+  ],
+  "nodes": [
+    {
+      "id": "driver",
+      "title": "Driver JVM (The Brain)",
+      "subtitle": "Kitchen analogy: Head Chef",
+      "role": "alternative",
+      "x": 28,
+      "y": 134,
+      "width": 290,
+      "height": 230,
+      "bullets": [
+        "Hosts SparkSession & reads user code",
+        "DAGScheduler builds logical/physical plan",
+        "TaskScheduler splits stages into tasks",
+        "Tracks executor heartbeats & results"
+      ],
+      "badges": [
+        { "text": "spark.driver.memory", "color": "amber" }
+      ]
+    },
+    {
+      "id": "cluster-mgr",
+      "title": "Cluster Manager",
+      "subtitle": "Manager hiring cooks",
+      "role": "metadata",
+      "x": 366,
+      "y": 134,
+      "width": 306,
+      "height": 124,
+      "bullets": [
+        "Allocates CPU cores & RAM containers",
+        "YARN · Kubernetes · Databricks"
+      ]
+    },
+    {
+      "id": "executors",
+      "title": "Executor JVMs (Workers)",
+      "subtitle": "3 Executors × 4 Cores = 12 Parallel Tasks",
+      "role": "governance",
+      "x": 366,
+      "y": 292,
+      "width": 306,
+      "height": 228,
+      "bullets": [
+        "1 CPU core = 1 concurrent task slot",
+        "Exec 1: [T1][T2][T3][T4] (4 cores)",
+        "Exec 2: [T5][T6][T7][T8] (4 cores)",
+        "Exec 3: [T9][T10][T11][T12] (4 cores)",
+        "Caches partitions in unified JVM memory"
+      ]
+    },
+    {
+      "id": "driver-oom",
+      "title": "Driver OOM Anti-Pattern",
+      "role": "legacy",
+      "x": 28,
+      "y": 390,
+      "width": 290,
+      "height": 134,
+      "bullets": [
+        "df.collect() / toPandas() pulls ALL rows",
+        "Crashes Driver JVM with OutOfMemoryError",
+        "Use write(), take(n), or show() instead"
+      ]
+    },
+    {
+      "id": "parallelism-note",
+      "title": "Parallelism & Sizing Rule",
+      "role": "neutral",
+      "x": 28,
+      "y": 544,
+      "width": 644,
+      "height": 144,
+      "table": {
+        "headers": ["Layer", "Role", "Key Config", "Production Sweet Spot"],
+        "rows": [
+          ["Driver", "Plans DAG & coordinates", "spark.driver.memory", "8–32 GB (avoid collect)"],
+          ["Executor", "Runs tasks & caches data", "spark.executor.cores", "4–5 cores/executor (I/O)"],
+          ["Cluster", "Total parallel task slots", "executors × cores", "2–4× partitions per core"]
+        ]
+      }
+    },
+    {
+      "id": "transformations",
+      "title": "Transformations (Lazy)",
+      "subtitle": "Writing the shopping list",
+      "role": "metadata",
+      "x": 704,
+      "y": 134,
+      "width": 300,
+      "height": 182,
+      "bullets": [
+        "filter(), select(), withColumn(), join()",
+        "Records immutable lineage DAG only",
+        "Zero cluster work runs until an action"
+      ],
+      "badges": [
+        { "text": "LAZY = 0 JOBS", "color": "blue" }
+      ]
+    },
+    {
+      "id": "actions",
+      "title": "Actions (Eager Trigger)",
+      "subtitle": "Walking to the shop",
+      "role": "alternative",
+      "x": 1048,
+      "y": 134,
+      "width": 300,
+      "height": 182,
+      "bullets": [
+        "count(), show(), write(), collect()",
+        "Triggers Catalyst + physical execution",
+        "Every action re-runs the full lineage!"
+      ],
+      "badges": [
+        { "text": "RUNS THE WORK", "color": "amber" }
+      ]
+    },
+    {
+      "id": "code-lazy",
+      "title": "Lazy Lineage vs Trigger Example",
+      "role": "neutral",
+      "x": 704,
+      "y": 344,
+      "width": 644,
+      "height": 144,
+      "code": "df = spark.read.parquet(\"sales\")        # lazy (0 work)\nin_df = df.filter(df.country == \"IN\")   # lazy (0 work)\nout = in_df.select(\"date\", \"amount\")    # lazy (0 work)\nout.count()                             # ACTION -> runs DAG!"
+    },
+    {
+      "id": "catalyst",
+      "title": "Why Lazy? Catalyst Optimizer",
+      "role": "primary",
+      "x": 704,
+      "y": 514,
+      "width": 310,
+      "height": 174,
+      "bullets": [
+        "Sees full pipeline before reading 1 byte",
+        "Predicate pushdown: filters at file read",
+        "Column pruning: reads only 2 needed cols",
+        "Whole-Stage CodeGen fuses ops in CPU"
+      ]
+    },
+    {
+      "id": "common-mistake",
+      "title": "Common Mistake: 3× Re-Read",
+      "role": "legacy",
+      "x": 1038,
+      "y": 514,
+      "width": 310,
+      "height": 174,
+      "bullets": [
+        "Calling count(), show(), write() on same df",
+        "Re-reads source & recomputes DAG 3 times",
+        "Fix: df.cache() once before reuse (Concept 8)",
+        "Always call df.unpersist() when finished"
+      ]
+    }
+  ],
+  "connectors": [
+    {
+      "id": "c-drv-cm",
+      "from": "driver",
+      "to": "cluster-mgr",
+      "fromSide": "right",
+      "toSide": "left",
+      "fromOffset": -56,
+      "toOffset": 0,
+      "kind": "control",
+      "label": "asks",
+      "labelPosition": { "x": 342, "y": 178 }
+    },
+    {
+      "id": "c-cm-exec",
+      "from": "cluster-mgr",
+      "to": "executors",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "kind": "control",
+      "label": "launches JVMs",
+      "labelPosition": { "x": 584, "y": 276 }
+    },
+    {
+      "id": "c-drv-exec",
+      "from": "driver",
+      "to": "executors",
+      "fromSide": "right",
+      "toSide": "left",
+      "fromOffset": 76,
+      "toOffset": -76,
+      "kind": "bidirectional-data",
+      "label": "tasks / results",
+      "labelPosition": { "x": 342, "y": 358 }
+    },
+    {
+      "id": "c-tr-act",
+      "from": "transformations",
+      "to": "actions",
+      "fromSide": "right",
+      "toSide": "left",
+      "kind": "data",
+      "label": "run",
+      "labelPosition": { "x": 1026, "y": 212 }
+    },
+    {
+      "id": "c-code-cat",
+      "from": "code-lazy",
+      "to": "catalyst",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "fromOffset": -167,
+      "toOffset": 0,
+      "kind": "data",
+      "label": "plan",
+      "labelPosition": { "x": 910, "y": 502 }
+    },
+    {
+      "id": "c-code-mis",
+      "from": "code-lazy",
+      "to": "common-mistake",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "fromOffset": 167,
+      "toOffset": 0,
+      "kind": "control",
+      "label": "3× run",
+      "labelPosition": { "x": 1254, "y": 502 }
+    }
+  ],
+  "legend": {
+    "x": 28,
+    "y": 706,
+    "width": 1320,
+    "height": 42,
+    "items": [
+      { "kind": "solid", "label": "Data / Task Execution Flow" },
+      { "kind": "dashed", "label": "Cluster Control / Planning Signal" },
+      { "kind": "bidirectional", "label": "Tasks Sent & Results Returned" }
+    ]
+  }
+}

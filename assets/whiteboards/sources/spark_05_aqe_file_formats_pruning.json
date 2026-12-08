@@ -1,0 +1,223 @@
+{
+  "$schema": "/Users/santosh/.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "spark_05_aqe_file_formats_pruning",
+  "version": "1.0.0",
+  "seed": 50505,
+  "title": "Apache Spark: Adaptive Query Execution & File Pruning",
+  "subtitle": "9. Runtime Re-Planning with AQE  +  10. Parquet, Delta Lake & Data Skipping",
+  "altText": "Paired Apache Spark whiteboard covering Adaptive Query Execution (coalesce partitions, dynamic broadcast join, split skew) and File Formats & Pruning (CSV vs Parquet column pruning, row-group min/max skipping, partition pruning, Delta Lake).",
+  "topic": "Spark AQE & Storage Pruning",
+  "level": "advanced",
+  "sources": [
+    "https://spark.apache.org/docs/latest/sql-performance-tuning.html#adaptive-query-execution",
+    "https://docs.delta.io/latest/optimizations-oss.html",
+    "https://spark.apache.org/docs/latest/sql-data-sources-parquet.html"
+  ],
+  "canvas": { "width": 1376, "height": 768 },
+  "layout": "custom-positioned",
+  "sections": [
+    { "id": "sec-9", "title": "9. ADAPTIVE QUERY EXECUTION (RUNTIME GPS)", "x": 28, "y": 116, "width": 644, "align": "left" },
+    { "id": "sec-10", "title": "10. FILE FORMATS & PRUNING (READ LESS DATA)", "x": 704, "y": 116, "width": 644, "align": "left" }
+  ],
+  "nodes": [
+    {
+      "id": "aqe-gps",
+      "title": "Static Plan vs Live AQE Re-Planning",
+      "subtitle": "GPS analogy: re-routes around live traffic jams",
+      "role": "metadata",
+      "x": 28,
+      "y": 134,
+      "width": 644,
+      "height": 132,
+      "bullets": [
+        "Without AQE: Catalyst guesses stats once upfront -> stale plan runs to completion",
+        "With AQE: pauses after every shuffle stage, reads REAL byte sizes & re-optimizes",
+        "ON by default since Spark 3.2 & Databricks (spark.sql.adaptive.enabled = true)"
+      ]
+    },
+    {
+      "id": "aqe-1",
+      "title": "1. Coalesce Partitions",
+      "role": "alternative",
+      "x": 28,
+      "y": 292,
+      "width": 204,
+      "height": 228,
+      "bullets": [
+        "Merges 200 tiny shuffle partitions into ~5 right-sized tasks",
+        "Eliminates manual shuffle.partitions guessing",
+        "Target: advisoryPartitionSize = 64 MB"
+      ]
+    },
+    {
+      "id": "aqe-2",
+      "title": "2. Switch Join Type",
+      "role": "primary",
+      "x": 248,
+      "y": 292,
+      "width": 204,
+      "height": 228,
+      "bullets": [
+        "Planned Sort-Merge (guessed both big)",
+        "Post-filter real size is 5 MB -> switches to Broadcast!",
+        "Skips shuffle & sort dynamically at runtime"
+      ]
+    },
+    {
+      "id": "aqe-3",
+      "title": "3. Split Skewed Tasks",
+      "role": "governance",
+      "x": 468,
+      "y": 292,
+      "width": 204,
+      "height": 228,
+      "bullets": [
+        "Detects 1 huge partition > 5× median & > 256 MB",
+        "Splits into N balanced sub-partitions",
+        "Kills the 199/200 stuck-task bottleneck"
+      ]
+    },
+    {
+      "id": "aqe-config",
+      "title": "Production AQE Guardrail: Never Turn It Off!",
+      "role": "neutral",
+      "x": 28,
+      "y": 544,
+      "width": 644,
+      "height": 144,
+      "code": "spark.sql.adaptive.enabled = true                    # Default ON\nspark.sql.adaptive.coalescePartitions.enabled = true # Merge tiny\nspark.sql.adaptive.skewJoin.enabled = true           # Split skew\nspark.sql.adaptive.advisoryPartitionSizeInBytes = 64MB"
+    },
+    {
+      "id": "csv-vs-pq",
+      "title": "CSV vs Parquet: Column Pruning & Row-Group Skipping",
+      "role": "alternative",
+      "x": 704,
+      "y": 134,
+      "width": 644,
+      "height": 170,
+      "table": {
+        "headers": ["Format", "Layout", "1 TB Query (1 day, 2 cols)", "Pruning Mechanisms"],
+        "rows": [
+          ["CSV / JSON", "Row-oriented", "Scans full 1 TB (SLOW)", "None — reads every byte & column"],
+          ["Parquet", "Columnar", "~3 GB (300× LESS I/O!)", "Column pruning + Min/Max row-group stats"],
+          ["Delta Lake", "Parquet + Log", "<1 GB (Z-Order/Liquid)", "_delta_log stats + ACID + Liquid Clustering"]
+        ]
+      }
+    },
+    {
+      "id": "pruning-how",
+      "title": "3 Layers of Data Skipping",
+      "role": "primary",
+      "x": 704,
+      "y": 328,
+      "width": 312,
+      "height": 204,
+      "bullets": [
+        "1. Column Pruning: reads only 2 of 6 cols",
+        "2. Min/Max Pushdown: WHERE amount > 10k skips chunks with max <= 9k",
+        "3. Partition Pruning: WHERE date='2026-12-03' reads 1 folder, skips rest"
+      ]
+    },
+    {
+      "id": "delta-lake",
+      "title": "Delta Lake (_delta_log)",
+      "role": "governance",
+      "x": 1036,
+      "y": 328,
+      "width": 312,
+      "height": 204,
+      "bullets": [
+        "Parquet data files + JSON transaction log",
+        "Stores file-level min/max stats in log",
+        "ACID updates, MERGE, Time Travel & DVs",
+        "Liquid Clustering replaces rigid folders"
+      ]
+    },
+    {
+      "id": "part-trap",
+      "title": "Anti-Pattern: High-Cardinality Partitioning Trap",
+      "role": "legacy",
+      "x": 704,
+      "y": 554,
+      "width": 644,
+      "height": 134,
+      "bullets": [
+        "TRAP: PARTITIONED BY (customer_id) -> creates MILLIONS of tiny KB files & slows metadata listing",
+        "RULE: Partition only coarse low-cardinality keys (date/month) where each folder >= 1 GB",
+        "MODERN DEFAULT: Use Delta Liquid Clustering (CLUSTER BY) + OPTIMIZE for multi-column skipping"
+      ]
+    }
+  ],
+  "connectors": [
+    {
+      "id": "c-gps-1",
+      "from": "aqe-gps",
+      "to": "aqe-1",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "fromOffset": -220,
+      "toOffset": 0,
+      "kind": "data"
+    },
+    {
+      "id": "c-gps-2",
+      "from": "aqe-gps",
+      "to": "aqe-2",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "fromOffset": 0,
+      "toOffset": 0,
+      "kind": "data"
+    },
+    {
+      "id": "c-gps-3",
+      "from": "aqe-gps",
+      "to": "aqe-3",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "fromOffset": 220,
+      "toOffset": 0,
+      "kind": "data"
+    },
+    {
+      "id": "c-pq-prun",
+      "from": "csv-vs-pq",
+      "to": "pruning-how",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "fromOffset": -166,
+      "toOffset": 0,
+      "kind": "data"
+    },
+    {
+      "id": "c-pq-delta",
+      "from": "csv-vs-pq",
+      "to": "delta-lake",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "fromOffset": 166,
+      "toOffset": 0,
+      "kind": "data"
+    },
+    {
+      "id": "c-delta-trap",
+      "from": "delta-lake",
+      "to": "part-trap",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "fromOffset": 0,
+      "toOffset": 166,
+      "kind": "control"
+    }
+  ],
+  "legend": {
+    "x": 28,
+    "y": 706,
+    "width": 1320,
+    "height": 42,
+    "items": [
+      { "kind": "solid", "label": "Runtime AQE Optimization / Storage Pruning Flow" },
+      { "kind": "dashed", "label": "Storage Layout Guardrail / Anti-Pattern" }
+    ]
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "$schema": "/Users/santosh/.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "spark_02_partitions_narrow_vs_wide",
+  "version": "1.0.0",
+  "seed": 20202,
+  "title": "Apache Spark: Partitions & Narrow vs Wide Shuffles",
+  "subtitle": "3. Data Splitting & Parallelism  +  4. Pipelined Narrow Ops vs Expensive Shuffle Boundaries",
+  "altText": "Paired Apache Spark whiteboard covering Partitions (too few vs too many, 128 MB default, repartition vs coalesce) and Narrow vs Wide transformations (shuffle disk and network cost, stage boundaries).",
+  "topic": "Apache Spark Partitioning & Shuffles",
+  "level": "intermediate",
+  "sources": [
+    "https://spark.apache.org/docs/latest/rdd-programming-guide.html#shuffle-operations",
+    "https://spark.apache.org/docs/latest/sql-performance-tuning.html"
+  ],
+  "canvas": { "width": 1376, "height": 768 },
+  "layout": "custom-positioned",
+  "sections": [
+    { "id": "sec-3", "title": "3. PARTITIONS (HOW WORK IS SPLIT)", "x": 28, "y": 116, "width": 644, "align": "left" },
+    { "id": "sec-4", "title": "4. NARROW VS WIDE (WHAT A SHUFFLE IS)", "x": 704, "y": 116, "width": 644, "align": "left" }
+  ],
+  "nodes": [
+    {
+      "id": "part-core",
+      "title": "1 Partition = 1 Task = 1 Core",
+      "subtitle": "Classroom: 1,000 exam papers / 4 teachers = 250 each",
+      "role": "metadata",
+      "x": 28,
+      "y": 134,
+      "width": 644,
+      "height": 136,
+      "bullets": [
+        "1 GB Parquet file -> 8 partitions (~128 MB each via maxPartitionBytes)",
+        "Default after shuffle (groupBy/join): 200 partitions (spark.sql.shuffle.partitions)",
+        "Target sweet spot: 100–200 MB per partition & 2–4× total cluster cores"
+      ]
+    },
+    {
+      "id": "too-few",
+      "title": "Too Few Partitions",
+      "role": "legacy",
+      "x": 28,
+      "y": 294,
+      "width": 310,
+      "height": 168,
+      "bullets": [
+        "2 huge partitions on 4 cores -> 2 sit idle",
+        "Underutilized CPU & slow stage runtime",
+        "Giant partition overflows executor RAM",
+        "Triggers disk spill or OOM (Exit 137)"
+      ]
+    },
+    {
+      "id": "too-many",
+      "title": "Too Many Partitions",
+      "role": "alternative",
+      "x": 362,
+      "y": 294,
+      "width": 310,
+      "height": 168,
+      "bullets": [
+        "10,000 tiny tasks (1 paper at a time)",
+        "Driver scheduling overhead > actual work",
+        "Thousands of tiny output files on storage",
+        "Fix: AQE coalesce or coalesce(n) on write"
+      ]
+    },
+    {
+      "id": "repart-coalesce",
+      "title": "Changing Partition Count: repartition() vs coalesce()",
+      "role": "neutral",
+      "x": 28,
+      "y": 488,
+      "width": 644,
+      "height": 200,
+      "table": {
+        "headers": ["Method", "Shuffle?", "Direction", "Partition Balance & Use Case"],
+        "rows": [
+          ["repartition(n)", "Full shuffle", "Increase or decrease", "Even sizes; use before heavy joins/writes"],
+          ["repartition(col)", "Hash shuffle", "Co-locates by key", "Aligns partitions for joins & file writes"],
+          ["coalesce(n)", "No full shuffle", "Decrease only", "Fast local merge; may leave uneven sizes"]
+        ]
+      }
+    },
+    {
+      "id": "narrow-ops",
+      "title": "Narrow Transformations (Fast)",
+      "subtitle": "Each office works alone (1 partition in -> 1 out)",
+      "role": "primary",
+      "x": 704,
+      "y": 134,
+      "width": 304,
+      "height": 234,
+      "bullets": [
+        "filter(), select(), withColumn(), map()",
+        "Pipelined in memory inside same Stage",
+        "Zero network I/O & zero shuffle disk write",
+        "P1 -> P1, P2 -> P2, P3 -> P3 locally"
+      ],
+      "badges": [
+        { "text": "NO SHUFFLE", "color": "green" }
+      ]
+    },
+    {
+      "id": "wide-ops",
+      "title": "Wide Transformations (Shuffle)",
+      "subtitle": "Group by city: everyone sends to everyone",
+      "role": "legacy",
+      "x": 1044,
+      "y": 134,
+      "width": 304,
+      "height": 234,
+      "bullets": [
+        "groupBy(), join(), orderBy(), distinct()",
+        "Writes map output to local shuffle disk",
+        "Network all-to-all fetch across executors",
+        "1 Shuffle = Hard Stage Boundary (Stage 1 -> 2)"
+      ],
+      "badges": [
+        { "text": "NEW STAGE", "color": "coral" }
+      ]
+    },
+    {
+      "id": "shuffle-cost",
+      "title": "Why Shuffles Dominate Runtime",
+      "role": "governance",
+      "x": 704,
+      "y": 398,
+      "width": 644,
+      "height": 144,
+      "bullets": [
+        "Serialization -> Local Disk Spill -> Network Transfer -> Deserialization -> Sort",
+        "3 shuffles = 3× disk + network barriers vs 1 shuffle = fast pipeline",
+        "Filter early! Shrinking 100 GB -> 5 GB before groupBy() cuts shuffle I/O 20×"
+      ]
+    },
+    {
+      "id": "shuffle-rules",
+      "title": "Production Shuffle Optimization Rules",
+      "role": "neutral",
+      "x": 704,
+      "y": 566,
+      "width": 644,
+      "height": 122,
+      "code": "# GOOD: filter() + select() BEFORE wide groupBy()/join()\ndf.filter(\"status = 'PAID'\").select(\"city\", \"amt\").groupBy(\"city\").sum(\"amt\")\n# AVOID: unnecessary orderBy() or distinct() on huge unpruned DataFrames"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "c-pc-few",
+      "from": "part-core",
+      "to": "too-few",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "fromOffset": -167,
+      "toOffset": 0,
+      "kind": "control"
+    },
+    {
+      "id": "c-pc-many",
+      "from": "part-core",
+      "to": "too-many",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "fromOffset": 167,
+      "toOffset": 0,
+      "kind": "control"
+    },
+    {
+      "id": "c-few-rc",
+      "from": "too-few",
+      "to": "repart-coalesce",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "fromOffset": 0,
+      "toOffset": -167,
+      "kind": "data"
+    },
+    {
+      "id": "c-many-rc",
+      "from": "too-many",
+      "to": "repart-coalesce",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "fromOffset": 0,
+      "toOffset": 167,
+      "kind": "data"
+    },
+    {
+      "id": "c-nar-wide",
+      "from": "narrow-ops",
+      "to": "wide-ops",
+      "fromSide": "right",
+      "toSide": "left",
+      "kind": "data",
+      "label": "vs",
+      "labelPosition": { "x": 1026, "y": 244 }
+    },
+    {
+      "id": "c-wide-cost",
+      "from": "wide-ops",
+      "to": "shuffle-cost",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "fromOffset": 0,
+      "toOffset": 170,
+      "kind": "data",
+      "label": "causes",
+      "labelPosition": { "x": 1244, "y": 384 }
+    },
+    {
+      "id": "c-cost-rules",
+      "from": "shuffle-cost",
+      "to": "shuffle-rules",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "kind": "control"
+    }
+  ],
+  "legend": {
+    "x": 28,
+    "y": 706,
+    "width": 1320,
+    "height": 42,
+    "items": [
+      { "kind": "solid", "label": "Data Flow / Shuffle Impact" },
+      { "kind": "dashed", "label": "Partitioning Trade-Off / Mitigation" }
+    ]
+  }
+}

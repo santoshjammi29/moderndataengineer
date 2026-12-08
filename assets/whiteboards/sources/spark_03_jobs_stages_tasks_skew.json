@@ -1,0 +1,226 @@
+{
+  "$schema": "/Users/santosh/.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "spark_03_jobs_stages_tasks_skew",
+  "version": "1.0.0",
+  "seed": 30303,
+  "title": "Apache Spark: Jobs, Stages, Tasks & Data Skew",
+  "subtitle": "5. Execution Hierarchy & Spark UI Triage  +  6. Diagnosing & Fixing Skewed Partitions",
+  "altText": "Paired Apache Spark whiteboard covering Jobs, Stages, Tasks hierarchy, Spark UI troubleshooting, and Data Skew (199/200 stuck task, AQE skew join, salting, broadcast join).",
+  "topic": "Spark Execution & Data Skew",
+  "level": "advanced",
+  "sources": [
+    "https://spark.apache.org/docs/latest/web-ui.html",
+    "https://spark.apache.org/docs/latest/sql-performance-tuning.html#optimizing-skew-joins"
+  ],
+  "canvas": { "width": 1376, "height": 768 },
+  "layout": "custom-positioned",
+  "sections": [
+    { "id": "sec-5", "title": "5. JOBS, STAGES & TASKS (EXECUTION HIERARCHY)", "x": 28, "y": 116, "width": 1320, "align": "left" },
+    { "id": "sec-6", "title": "6. DATA SKEW (WHY ONE TASK TAKES FOREVER & HOW TO FIX IT)", "x": 28, "y": 400, "width": 1320, "align": "left" }
+  ],
+  "nodes": [
+    {
+      "id": "job-code",
+      "title": "1 Action = 1 Job",
+      "subtitle": "House analogy: Whole Project = Job",
+      "role": "alternative",
+      "x": 28,
+      "y": 134,
+      "width": 310,
+      "height": 236,
+      "code": "df = spark.read.parquet(\"sales\")\ndf = df.filter(\"amount > 100\")\ndf = df.groupBy(\"country\").count()\ndf.show()   # Triggers Job 0",
+      "bullets": [
+        "Stage 1 (Foundation) -> wait -> Stage 2 (Walls)",
+        "Each worker = 1 Task on 1 Partition"
+      ]
+    },
+    {
+      "id": "stage-1",
+      "title": "Stage 1 (Narrow)",
+      "subtitle": "Read + Filter",
+      "role": "metadata",
+      "x": 384,
+      "y": 134,
+      "width": 240,
+      "height": 146,
+      "bullets": [
+        "8 input partitions = 8 tasks",
+        "[T1..T4] + [T5..T8] parallel",
+        "Pipelined; writes shuffle files"
+      ]
+    },
+    {
+      "id": "stage-2",
+      "title": "Stage 2 (Wide)",
+      "subtitle": "GroupBy + Count",
+      "role": "primary",
+      "x": 706,
+      "y": 134,
+      "width": 258,
+      "height": 146,
+      "bullets": [
+        "200 shuffle partitions = 200 tasks",
+        "AQE coalesces tiny post-shuffle",
+        "New Stage starts at every shuffle"
+      ]
+    },
+    {
+      "id": "spark-ui",
+      "title": "Reading the Spark UI (Triage)",
+      "role": "neutral",
+      "x": 1008,
+      "y": 134,
+      "width": 340,
+      "height": 236,
+      "bullets": [
+        "1. Jobs Tab: find slowest job (e.g. 3.4 min)",
+        "2. Stages Tab: open slowest shuffle stage",
+        "3. Summary Metrics: compare Median vs Max",
+        "4. Red flag: Max >> 75th percentile + spill",
+        "5. Check Shuffle Read Size on straggler task"
+      ]
+    },
+    {
+      "id": "ui-bar",
+      "title": "Classic Straggler Signature: Stage Stuck at 199 / 200 Tasks",
+      "role": "legacy",
+      "x": 384,
+      "y": 302,
+      "width": 580,
+      "height": 68,
+      "body": "199 tasks finish in ~3 sec  |  1 giant task (Task 5 / key='India') runs for 20 min -> blocks entire stage!"
+    },
+    {
+      "id": "skew-cause",
+      "title": "Why Data Skew Happens",
+      "subtitle": "Supermarket: 3 cashiers free, 1 huge line",
+      "role": "legacy",
+      "x": 28,
+      "y": 418,
+      "width": 360,
+      "height": 270,
+      "bullets": [
+        "Hash(key) % N puts identical keys in 1 partition",
+        "Hot key (e.g. country='India' = 80% of rows)",
+        "NULL / empty-string join keys cause worst skew",
+        "P1 = 1 giant task; P2 (US), P3 (UK) = tiny tasks",
+        "Stage cannot finish until the LAST task completes",
+        "Often causes Disk Spill & Executor OOM (137)"
+      ]
+    },
+    {
+      "id": "fix-aqe",
+      "title": "Fix 1: AQE Skew Join (Default)",
+      "role": "primary",
+      "x": 424,
+      "y": 418,
+      "width": 292,
+      "height": 270,
+      "bullets": [
+        "Auto-splits skewed partitions into N chunks",
+        "Duplicates matching side for sub-partitions",
+        "ON by default since Spark 3.2 & Databricks"
+      ],
+      "code": "adaptive.skewJoin.enabled=true\nskewedPartitionFactor=5\nskewedPartitionThreshold=256MB"
+    },
+    {
+      "id": "fix-salt",
+      "title": "Fix 2: Key Salting (GroupBy/Join)",
+      "role": "governance",
+      "x": 740,
+      "y": 418,
+      "width": 292,
+      "height": 270,
+      "bullets": [
+        "Use when AQE doesn't cover groupBy skew",
+        "Append random salt: India_0 .. India_9",
+        "Two-stage agg: partial sum -> strip salt -> final"
+      ],
+      "code": "k = concat(col(\"key\"), lit(\"_\"),\n           floor(rand()*10))"
+    },
+    {
+      "id": "fix-bcast",
+      "title": "Fix 3: Broadcast & Null Filter",
+      "role": "metadata",
+      "x": 1056,
+      "y": 418,
+      "width": 292,
+      "height": 270,
+      "bullets": [
+        "Broadcast small table -> ZERO shuffle!",
+        "Skewed big table stays in place on executors",
+        "Filter or isolate NULL keys before joining",
+        "Eliminates hot-key shuffle completely"
+      ],
+      "badges": [
+        { "text": "NO SHUFFLE", "color": "blue" }
+      ]
+    }
+  ],
+  "connectors": [
+    {
+      "id": "c-job-s1",
+      "from": "job-code",
+      "to": "stage-1",
+      "fromSide": "right",
+      "toSide": "left",
+      "fromOffset": -45,
+      "toOffset": 0,
+      "kind": "data",
+      "label": "DAG",
+      "labelPosition": { "x": 361, "y": 192 }
+    },
+    {
+      "id": "c-s1-s2",
+      "from": "stage-1",
+      "to": "stage-2",
+      "fromSide": "right",
+      "toSide": "left",
+      "kind": "data",
+      "label": "shuffle",
+      "labelPosition": { "x": 665, "y": 192 }
+    },
+    {
+      "id": "c-s2-ui",
+      "from": "stage-2",
+      "to": "spark-ui",
+      "fromSide": "right",
+      "toSide": "left",
+      "fromOffset": 0,
+      "toOffset": -45,
+      "kind": "control",
+      "label": "inspect",
+      "labelPosition": { "x": 986, "y": 192 }
+    },
+    {
+      "id": "c-s2-bar",
+      "from": "stage-2",
+      "to": "ui-bar",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "fromOffset": 0,
+      "toOffset": 157,
+      "kind": "control"
+    },
+    {
+      "id": "c-skew-aqe",
+      "from": "skew-cause",
+      "to": "fix-aqe",
+      "fromSide": "right",
+      "toSide": "left",
+      "kind": "data",
+      "label": "fix",
+      "labelPosition": { "x": 406, "y": 540 }
+    }
+  ],
+  "legend": {
+    "x": 28,
+    "y": 706,
+    "width": 1320,
+    "height": 42,
+    "items": [
+      { "kind": "solid", "label": "Stage Execution / Shuffle / Remediation Flow" },
+      { "kind": "dashed", "label": "Spark UI Monitoring & Straggler Detection" }
+    ]
+  }
+}

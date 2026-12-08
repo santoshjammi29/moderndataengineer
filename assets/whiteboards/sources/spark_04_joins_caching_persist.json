@@ -1,0 +1,211 @@
+{
+  "$schema": "/Users/santosh/.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
+  "id": "spark_04_joins_caching_persist",
+  "version": "1.0.0",
+  "seed": 40404,
+  "title": "Apache Spark: Join Strategies & Caching / Persist",
+  "subtitle": "7. Broadcast vs Sort-Merge Joins  +  8. Memory Reuse, Storage Levels & Unpersist",
+  "altText": "Paired Apache Spark whiteboard covering Sort-Merge Join vs Broadcast Hash Join, Driver OOM guardrail, and Caching/Persist (lazy fill, storage levels, unified memory spill, unpersist).",
+  "topic": "Spark Joins & Caching",
+  "level": "advanced",
+  "sources": [
+    "https://spark.apache.org/docs/latest/sql-performance-tuning.html#join-strategy-hints-for-sql-queries",
+    "https://spark.apache.org/docs/latest/rdd-programming-guide.html#rdd-persistence"
+  ],
+  "canvas": { "width": 1376, "height": 768 },
+  "layout": "custom-positioned",
+  "sections": [
+    { "id": "sec-7", "title": "7. JOIN STRATEGIES (MATCHING ROWS ACROSS EXECUTORS)", "x": 28, "y": 116, "width": 644, "align": "left" },
+    { "id": "sec-8", "title": "8. CACHING & PERSIST (COMPUTE ONCE, REUSE)", "x": 704, "y": 116, "width": 644, "align": "left" }
+  ],
+  "nodes": [
+    {
+      "id": "smj",
+      "title": "Sort-Merge Join (Big + Big)",
+      "subtitle": "Deal cards by country -> sort -> walk side-by-side",
+      "role": "alternative",
+      "x": 28,
+      "y": 134,
+      "width": 310,
+      "height": 224,
+      "bullets": [
+        "Shuffles BOTH tables across network by key",
+        "Sorts partitions locally & merges streams",
+        "1B sales rows shuffled if countries not broadcast",
+        "Scalable & spill-safe for huge tables"
+      ],
+      "badges": [
+        { "text": "SHUFFLES BOTH SIDES", "color": "amber" }
+      ]
+    },
+    {
+      "id": "bhj",
+      "title": "Broadcast Hash Join (Big + Small)",
+      "subtitle": "Copy 50-name guest list to every gate (executor)",
+      "role": "primary",
+      "x": 362,
+      "y": 134,
+      "width": 310,
+      "height": 224,
+      "bullets": [
+        "Driver collects small table -> sends to all nodes",
+        "Big table stays in place: ZERO shuffle!",
+        "Auto if < 10 MB (autoBroadcastJoinThreshold)",
+        "Hint: sales.join(broadcast(dim), 'country')"
+      ],
+      "badges": [
+        { "text": "NO SHUFFLE", "color": "green" }
+      ]
+    },
+    {
+      "id": "join-table",
+      "title": "Spark Join Strategy Decision Matrix",
+      "role": "neutral",
+      "x": 28,
+      "y": 382,
+      "width": 644,
+      "height": 170,
+      "table": {
+        "headers": ["Join Type", "Best For", "Shuffle?", "Key Guardrail"],
+        "rows": [
+          ["Broadcast Hash", "Big + Small (<10–100 MB)", "None on big", "Driver & Executor RAM OOM"],
+          ["Sort-Merge (Default)", "Big + Big equi-joins", "Both sides", "Sensitive to hot-key skew"],
+          ["Shuffle Hash", "Big + Medium (fits RAM)", "Both (no sort)", "OOM if partition > RAM"],
+          ["Bucketed Join", "Pre-bucketed tables", "None!", "Same bucket count & key"]
+        ]
+      }
+    },
+    {
+      "id": "bcast-oom",
+      "title": "Guardrail: Never Broadcast Large Tables",
+      "role": "legacy",
+      "x": 28,
+      "y": 574,
+      "width": 644,
+      "height": 114,
+      "bullets": [
+        "Forcing broadcast() on a 2 GB table pulls all 2 GB into Driver JVM -> Driver OOM!",
+        "Serialized hash table can expand 3–5× in JVM heap; check BroadcastExchange timeout (300s)"
+      ]
+    },
+    {
+      "id": "no-cache",
+      "title": "Without Cache (Lazy Cook)",
+      "subtitle": "Chops onions 3 times for 3 dishes",
+      "role": "legacy",
+      "x": 704,
+      "y": 134,
+      "width": 294,
+      "height": 182,
+      "bullets": [
+        "clean_df = read -> filter -> join",
+        "count(), show(), write() = 3× full recompute",
+        "Re-reads source files & re-shuffles every time"
+      ],
+      "badges": [
+        { "text": "3× THE WORK", "color": "coral" }
+      ]
+    },
+    {
+      "id": "with-cache",
+      "title": "With Cache (Smart Cook)",
+      "subtitle": "Chops once -> fridge -> serves 3 dishes",
+      "role": "primary",
+      "x": 1054,
+      "y": 134,
+      "width": 294,
+      "height": 182,
+      "bullets": [
+        "clean_df.cache() is LAZY (fills on 1st action)",
+        "Stores partitions in Executor Unified Memory",
+        "Subsequent actions read cached copy (1× work)"
+      ],
+      "badges": [
+        { "text": "1× THE WORK", "color": "green" }
+      ]
+    },
+    {
+      "id": "storage-levels",
+      "title": "Persist Storage Levels (DataFrame Default: MEMORY_AND_DISK)",
+      "role": "metadata",
+      "x": 704,
+      "y": 344,
+      "width": 644,
+      "height": 168,
+      "table": {
+        "headers": ["Storage Level", "RAM / Disk", "Speed", "When To Use"],
+        "rows": [
+          ["MEMORY_AND_DISK", "RAM + spill disk", "Fast & Safe", "Default for df.cache(); avoids recompute"],
+          ["MEMORY_ONLY", "RAM only", "Fastest", "Small hot DataFrames; evicts if RAM full"],
+          ["MEMORY_AND_DISK_SER", "Serialized RAM", "Compact", "Large RDDs; lower GC & smaller footprint"],
+          ["DISK_ONLY", "Local SSD only", "Slower", "Huge intermediates when RAM is scarce"]
+        ]
+      }
+    },
+    {
+      "id": "cache-hurts",
+      "title": "When Caching Hurts (Unified Memory) & Unpersist",
+      "role": "governance",
+      "x": 704,
+      "y": 536,
+      "width": 644,
+      "height": 152,
+      "bullets": [
+        "Storage & Execution (joins/aggs/sorts) SHARE spark.memory.fraction (60% of JVM heap)",
+        "Caching a DataFrame used only ONCE wastes RAM, starves shuffles, and causes Spill/OOM",
+        "Always release memory when done: clean_df.unpersist(blocking=False)"
+      ],
+      "code": "clean_df.persist(StorageLevel.MEMORY_AND_DISK)\nclean_df.count(); clean_df.write.parquet(out); clean_df.unpersist()"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "c-smj-bhj",
+      "from": "smj",
+      "to": "bhj",
+      "fromSide": "right",
+      "toSide": "left",
+      "kind": "data",
+      "label": "vs",
+      "labelPosition": { "x": 345, "y": 240 }
+    },
+    {
+      "id": "c-nc-wc",
+      "from": "no-cache",
+      "to": "with-cache",
+      "fromSide": "right",
+      "toSide": "left",
+      "kind": "data",
+      "label": "cache()",
+      "labelPosition": { "x": 1026, "y": 218 }
+    },
+    {
+      "id": "c-wc-sl",
+      "from": "with-cache",
+      "to": "storage-levels",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "fromOffset": 0,
+      "toOffset": 170,
+      "kind": "control"
+    },
+    {
+      "id": "c-sl-ch",
+      "from": "storage-levels",
+      "to": "cache-hurts",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "kind": "control"
+    }
+  ],
+  "legend": {
+    "x": 28,
+    "y": 706,
+    "width": 1320,
+    "height": 42,
+    "items": [
+      { "kind": "solid", "label": "Strategy Comparison / Caching Flow" },
+      { "kind": "dashed", "label": "Memory Lifecycle & Tuning Guardrail" }
+    ]
+  }
+}
