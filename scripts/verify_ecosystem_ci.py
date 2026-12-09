@@ -24,6 +24,7 @@ REPOSITORIES = (
     "enterprise-banking-risk-alm-lakehouse",
     "spark-experiments",
     "security-handbook",
+    "python-fullstack-engineering",
 )
 
 

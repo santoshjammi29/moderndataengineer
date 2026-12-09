@@ -14,6 +14,7 @@ TRACKS = {
     "data-engineering-interview-handbook": "data-engineering-handbook/data-system-design/interview-preparation",
     "dataops-cicd-handbook": "data-engineering-handbook/dataops-cicd",
     "security-handbook": "data-engineering-handbook/dataops-cicd/security",
+    "python-fullstack-engineering": "data-engineering-handbook/python-fullstack-engineering",
 }
 
 
