@@ -1,90 +1,100 @@
 {
-  "$schema": "../../../.gemini/config/skills/reference-locked-technical-diagrams/schemas/diagram.schema.json",
   "id": "spark_savemode_architecture_diagram",
-  "version": "1.0.0",
-  "seed": 26863,
-  "title": "Apache Spark SaveMode Semantics & Delta Lake Atomic Overwrite Architecture",
+  "title": "Apache Spark SaveMode Semantics & Delta Lake Atomic Overwrite",
   "subtitle": "Append, Overwrite (Static vs Dynamic vs Delta Atomic replaceWhere), Ignore & ErrorIfExists (Default)",
-  "altText": "Apache Spark SaveMode Semantics & Delta Lake Atomic Overwrite Architecture: Append, Overwrite (Static vs Dynamic vs Delta Atomic replaceWhere), Ignore & ErrorIfExists (Default)",
-  "topic": "data-engineering-lakehouse",
-  "level": "architect",
-  "canvas": {
-    "width": 1376,
-    "height": 768
-  },
-  "layout": "custom-positioned",
+  "canvas": { "width": 1376, "height": 768 },
   "nodes": [
     {
-      "id": "box-1",
+      "id": "mode-append",
       "title": "1. Append Mode",
       "subtitle": "mode('append')",
       "role": "primary",
-      "x": 29,
-      "y": 98,
+      "fill": "#B9E6B5",
+      "icon": "layers",
+      "x": 24,
+      "y": 104,
       "width": 314,
-      "height": 422,
+      "height": 420,
       "bullets": [
-        "Adds new Parquet files to existing table/path without modifying existing files.",
-        "Delta Lake: Appends AddFile actions atomically in _delta_log.",
-        "Risk: Re-running without dedup creates duplicate rows (use MERGE for idempotency)."
+        "Adds new Parquet files without modifying existing files",
+        "Delta Lake: Appends AddFile actions atomically in _delta_log",
+        "Risk: Re-running without dedup creates duplicates (use MERGE for idempotency)"
       ]
     },
     {
-      "id": "box-2",
+      "id": "mode-overwrite",
       "title": "2. Overwrite Mode",
       "subtitle": "Static vs Dynamic vs Delta Atomic",
       "role": "legacy",
-      "x": 364,
-      "y": 98,
-      "width": 361,
-      "height": 422,
+      "fill": "#FFA39A",
+      "icon": "gears",
+      "x": 362,
+      "y": 104,
+      "width": 314,
+      "height": 420,
       "bullets": [
-        "Plain Parquet (Static): Deletes old directory BEFORE writing — dangerous on mid-write crash!",
-        "Dynamic Partition Overwrite: Stages new partition files first, then atomically swaps touched partitions.",
-        "Delta Lake Atomic Overwrite: Writes new Parquet files FIRST, then commits RemoveFile + AddFile in ONE atomic JSON commit (zero downtime & Time Travel safe!)."
+        "Plain Parquet (Static): Deletes old directory BEFORE writing — dangerous on crash",
+        "Dynamic Partition Overwrite: Stages new partition files, swaps touched partitions",
+        "Delta Atomic Overwrite: Writes new Parquet FIRST, commits RemoveFile + AddFile atomically"
       ]
     },
     {
-      "id": "box-3",
+      "id": "mode-ignore",
       "title": "3. Ignore Mode",
       "subtitle": "mode('ignore')",
       "role": "alternative",
-      "x": 746,
-      "y": 98,
-      "width": 288,
-      "height": 422,
+      "fill": "#FFE394",
+      "icon": "shield",
+      "x": 700,
+      "y": 104,
+      "width": 314,
+      "height": 420,
       "bullets": [
-        "If target table/path already exists, silently skips write (SQL CREATE TABLE IF NOT EXISTS semantics).",
-        "Zero error thrown, zero data modified.",
-        "Useful for one-time seed / bootstrap tables."
+        "If target table or path exists, silently skips write (CREATE TABLE IF NOT EXISTS)",
+        "Zero error thrown and zero existing data modified",
+        "Useful for one-time seed or bootstrap reference tables"
       ]
     },
     {
-      "id": "box-4",
-      "title": "4. ErrorIfExists Mode (Default)",
+      "id": "mode-error",
+      "title": "4. ErrorIfExists (Default)",
       "subtitle": "mode('errorifexists')",
       "role": "governance",
-      "x": 1054,
-      "y": 98,
-      "width": 292,
-      "height": 422,
+      "fill": "#D5B6EE",
+      "icon": "lock",
+      "x": 1038,
+      "y": 104,
+      "width": 314,
+      "height": 420,
       "bullets": [
-        "Spark's built-in default SaveMode.",
-        "Throws AnalysisException immediately if target path or table already exists.",
-        "Safety guard preventing accidental production data wipes."
+        "Spark's built-in default SaveMode when omitted",
+        "Throws AnalysisException immediately if target path or table exists",
+        "Safety guard preventing accidental production data wipes"
       ]
     },
     {
-      "id": "box-5",
-      "title": "Production Best Practice: Use Delta Lake Atomic replaceWhere Instead of Plain Parquet FileOutputCommitter",
-      "role": "metadata",
-      "x": 29,
+      "id": "prod-best-practice",
+      "title": "Production Best Practice — Delta Lake Atomic replaceWhere vs Plain Parquet",
+      "role": "production",
+      "fill": "#C9ECC4",
+      "x": 24,
       "y": 546,
-      "width": 1318,
-      "height": 183,
-      "code": "-- Atomic partition-scoped overwrite (safe under concurrent readers & crash-resilient)\ndf.write.format('delta').mode('overwrite').option('replaceWhere', \"event_date = '2026-11-15'\").saveAsTable('silver.events')"
+      "width": 1328,
+      "height": 122,
+      "code": [
+        "# Atomic partition-scoped overwrite (safe under concurrent readers & crash-resilient)",
+        "df.write.format('delta').mode('overwrite').option('replaceWhere', \"event_date = '2026-11-15'\").saveAsTable('silver.events')"
+      ]
     }
   ],
-  "connectors": [],
-  "rawConnectors": []
+  "legend": {
+    "x": 24,
+    "y": 688,
+    "width": 1328,
+    "height": 58,
+    "items": [
+      { "kind": "primary", "label": "Atomic Delta Commit & Safe Write Semantics" },
+      { "kind": "secondary", "label": "Safety Guardrails, Concurrency & Idempotency Controls" }
+    ]
+  }
 }
