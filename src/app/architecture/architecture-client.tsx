@@ -1622,7 +1622,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                   setSelectedPyFramework("all");
                   setShowPyBookmarksOnly(false);
                 }}
-                className="mt-4 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-500 transition-colors shadow-sm"
+                className="mt-4 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-500 transition-colors shadow-sm"
               >
                 Reset All Slicers
               </button>
@@ -1668,7 +1668,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                     className={cn(
                       "w-8 h-8 rounded-lg text-xs font-semibold transition-all",
                       pyPage === p
-                        ? "bg-emerald-600 text-white shadow-sm"
+                        ? "bg-emerald-700 text-white shadow-sm"
                         : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)]"
                     )}
                   >

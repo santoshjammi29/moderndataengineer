@@ -1725,7 +1725,7 @@ export function WhiteboardsClient() {
                       className={cn(
                         "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer",
                         modalTab === "triage"
-                          ? "bg-amber-600 text-white shadow-xs"
+                          ? "bg-amber-700 text-white shadow-xs"
                           : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)]"
                       )}
                     >
@@ -1744,7 +1744,7 @@ export function WhiteboardsClient() {
                       className={cn(
                         "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer",
                         modalTab === "governance"
-                          ? "bg-emerald-600 text-white shadow-xs"
+                          ? "bg-emerald-700 text-white shadow-xs"
                           : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)]"
                       )}
                     >
@@ -1936,7 +1936,7 @@ export function WhiteboardsClient() {
                           href={activeDiagram.docLink}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
                         >
                           <span>Official Technical Documentation</span>
                           <ExternalLink size={13} />

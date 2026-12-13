@@ -468,7 +468,7 @@ export function LearningJourneyViewer({
                       href={currentStageData.notebookUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
                     >
                       <span>Open Notebook ↗</span>
                     </a>
@@ -765,7 +765,7 @@ export function LearningJourneyViewer({
                 toast.success("Congratulations! You completed the 8-Stage Learning Journey!");
                 setActiveStage("map");
               }}
-              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs shadow-emerald-500/20 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs shadow-emerald-500/20 transition-all cursor-pointer"
             >
               <CheckCircle2 size={14} />
               <span>Journey Completed!</span>

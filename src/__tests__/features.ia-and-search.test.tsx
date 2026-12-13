@@ -62,8 +62,9 @@ describe('Professional Reference Portal IA & Search Indexing', () => {
     // Search for the last concept's term
     fireEvent.change(input, { target: { value: lastConcept.term } });
 
-    // Should find the concept in the search results
-    const matched = screen.getAllByText(new RegExp(lastConcept.term, 'i'));
+    // Should find the concept in the search results (escape regex metacharacters in term)
+    const escapedTerm = lastConcept.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const matched = screen.getAllByText(new RegExp(escapedTerm, 'i'));
     expect(matched.length).toBeGreaterThanOrEqual(1);
   });
 

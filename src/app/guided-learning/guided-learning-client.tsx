@@ -654,7 +654,7 @@ function GuidedLearningContent({ initialPaths, defaultTab = "topics" }: GuidedLe
           className={cn(
             "flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap",
             activeMainTab === "tree"
-              ? "bg-emerald-600 text-white shadow-xs font-semibold"
+              ? "bg-emerald-700 text-white shadow-xs font-semibold"
               : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
           )}
         >
@@ -1323,7 +1323,7 @@ function GuidedLearningContent({ initialPaths, defaultTab = "topics" }: GuidedLe
                 className={cn(
                   "inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] font-semibold border transition-all cursor-pointer shadow-xs whitespace-nowrap",
                   isReadAllMode
-                    ? "bg-emerald-600 hover:bg-emerald-500 border-emerald-500 text-white shadow-emerald-500/20 shadow-md ring-2 ring-emerald-500/30"
+                    ? "bg-emerald-700 hover:bg-emerald-500 border-emerald-500 text-white shadow-emerald-500/20 shadow-md ring-2 ring-emerald-500/30"
                     : "bg-[var(--surface-2)] border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--surface-3)]"
                 )}
                 title="Toggle continuous reading mode for all curriculum cards (Shift + E)"

@@ -327,7 +327,7 @@ export function DashboardClient() {
           <div className="relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-cyan-500/40 transition-all group shadow-2xs">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-cyan-600 text-white font-bold text-xs shadow-xs">
+                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-cyan-700 text-white font-bold text-xs shadow-xs">
                   2
                 </span>
                 <span className="text-[10px] font-semibold text-cyan-500 uppercase tracking-wider">
@@ -389,7 +389,7 @@ export function DashboardClient() {
           <div className="relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-emerald-500/40 transition-all group shadow-2xs">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold text-xs shadow-xs">
+                <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-700 text-white font-bold text-xs shadow-xs">
                   4
                 </span>
                 <span className="text-[10px] font-semibold text-emerald-500 uppercase tracking-wider">

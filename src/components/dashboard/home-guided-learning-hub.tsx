@@ -113,7 +113,7 @@ export function HomeGuidedLearningHub() {
 
           <Link
             href="/guided-learning"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm shadow-emerald-600/20 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm shadow-emerald-600/20 transition-all cursor-pointer"
           >
             <span>Open Studio</span>
             <ArrowRight size={13} />
@@ -206,7 +206,7 @@ export function HomeGuidedLearningHub() {
             className={cn(
               "px-3 py-1 rounded-full text-xs font-medium shrink-0 transition-colors cursor-pointer",
               selectedDomain === domain
-                ? "bg-emerald-600 text-white font-semibold shadow-xs"
+                ? "bg-emerald-700 text-white font-semibold shadow-xs"
                 : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] border border-[var(--border)]"
             )}
           >
@@ -319,7 +319,7 @@ export function HomeGuidedLearningHub() {
                 {/* Action CTA */}
                 <Link
                   href={`/guided-learning?topic=${topic.key}`}
-                  className="w-full py-2 px-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-600 hover:text-white text-emerald-700 dark:text-emerald-400 text-xs font-bold flex items-center justify-center gap-1.5 transition-all border border-emerald-500/25 hover:border-emerald-600 shadow-xs"
+                  className="w-full py-2 px-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-700 hover:text-white text-emerald-700 dark:text-emerald-400 text-xs font-bold flex items-center justify-center gap-1.5 transition-all border border-emerald-500/25 hover:border-emerald-600 shadow-xs"
                 >
                   <span>{completedCount > 0 ? "Continue Journey" : "Start Journey"}</span>
                   <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />

@@ -1884,7 +1884,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                         className={cn(
                           "py-1 text-[10px] font-semibold rounded-md transition-all cursor-pointer",
                           tableWriteMode === m.id
-                            ? "bg-cyan-600 text-white shadow-xs"
+                            ? "bg-cyan-700 text-white shadow-xs"
                             : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                         )}
                       >
@@ -2857,7 +2857,7 @@ def validate_agent_sql(sql_str: str, allowed_tables: set[str]) -> bool:
               </div>
               <Link
                 href="/guided-learning?topic=python"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs whitespace-nowrap transition-colors shrink-0 shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-500 text-white font-semibold text-xs whitespace-nowrap transition-colors shrink-0 shadow-xs"
               >
                 <span>Open Python Track</span>
                 <ArrowRight size={13} />
