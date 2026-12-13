@@ -65337,5 +65337,41 @@
         "url": "https://spark.apache.org/docs/latest/"
       }
     ]
+  },
+  {
+    "id": "hb-sync-arch-01",
+    "source": "Heavy Spark Sizing Lab",
+    "category": "Compute & Optimization",
+    "niche": "Cluster Sizing & Wave Math",
+    "difficulty": "ARCHITECT",
+    "question": "A nightly 800 GB Azure Databricks settlement job runs on a 400-core cluster. Half the cores sit idle while active tasks spill heavily to disk. Diagnose the root mechanism and design the exact sizing and tuning fix.",
+    "answer": "### 1. Root Cause Diagnosis\n- `spark.sql.shuffle.partitions` is still at the default `200`. Because `1 partition = 1 task = 1 core slot`, a 200-task stage can occupy at most **200 of the 400 cores**, leaving 200 cores completely idle.\n- Meanwhile, each of the 200 active tasks must process `800 GB / 200 = 4 GB` of shuffle data. Idle cores on other worker nodes **cannot lend JVM execution memory** to a running task, forcing Tungsten sorters to spill gigabytes to local NVMe disk.\n\n### 2. Work-Unit Sizing First (Wave Math)\n- Target **128–256 MB per shuffle partition**: `800 GB / 200 MB = 4,000 partitions`.\n- Align to a clean integer multiple of total cluster slots (`400 cores × 10 waves = 4,000 partitions`), eliminating both idle cores and tail-wave stragglers.\n- Enable AQE (`spark.sql.adaptive.enabled=true`) with `advisoryPartitionSizeInBytes=128m` so downstream smaller stages coalesce automatically.\n\n### 3. Compute Selection & Verification\n- Choose memory-optimized VMs (`8 GB RAM / core`) with local NVMe scratch disk for shuffle-heavy stages.\n- Verify in Spark UI Stage Summary Metrics: `Spill (Disk) == 0`, `Shuffle Read` median ~128–256 MB/task, and balanced Min/Median/Max task durations."
+  },
+  {
+    "id": "hb-sync-arch-02",
+    "source": "Settlement Reconciliation Lab",
+    "category": "Data Pipelines & Ingestion",
+    "niche": "Join Fan-Out & Idempotent Delta Replay",
+    "difficulty": "ARCHITECT",
+    "question": "A payment processor reports 100,000 payments of 100 cents ($100,000 total), but your Gold regional dashboard reports 19,000,000 cents (90% overstatement) alongside one slow reducer and a pending retry. Which problem do you fix first, and how do you guarantee exact idempotent replay?",
+    "answer": "### 1. Fix Grain Before Performance\n- **Always fix correctness first**: optimizing a slow reducer simply produces the same 90% overstated total faster.\n- Profile `count()` vs `countDistinct(join_key)` on the dimension/SCD2 table prior to joining. A non-unique dimension key (e.g., missing `event_ts BETWEEN effective_from AND effective_to` or duplicate active rows) silently multiplies fact rows.\n- **Never mask fan-out with `.distinct()`**: it triggers a massive wide shuffle and hides upstream duplicate-key corruption.\n\n### 2. Deterministic Deduplication & Grain Gate\n- Deduplicate the right-hand side deterministically via `ROW_NUMBER() OVER (PARTITION BY business_key ORDER BY updated_at DESC) = 1` and enforce a pre-write control-total assertion (`sum(amount_cents) == expected_control_total`).\n\n### 3. Idempotent Delta Lake Replay\n- Replace `mode('append')` with atomic `MERGE INTO` keyed on `payment_id` (handling updates and logical tombstones cleanly) or partition-scoped `replaceWhere` so rerunning the failed batch produces the exact `10,000,000` cents with zero duplicates."
+  },
+  {
+    "id": "hb-sync-arch-03",
+    "source": "Production Chronicles (FinScale)",
+    "category": "Platform Landscape",
+    "niche": "End-to-End FinScale Cross-Tool Seams & SEV-1 Recovery",
+    "difficulty": "ARCHITECT",
+    "question": "Design an end-to-end FinScale multi-environment (DEV/UAT/PROD) lakehouse lifecycle spanning ADF, SSMS/T-SQL, Databricks, Azure DevOps YAML, and Power BI/Fabric, including SEV-1 incident containment across tool seams.",
+    "answer": "### 1. Unified Control & Data Spine\n- **Ingestion Seam (ADF → ADLS/OneLake)**: Metadata-driven ADF pipelines authenticate via Managed Identity + Key Vault (zero static secrets) and write immutable raw payloads with watermark audit tables.\n- **Compute Seam (Databricks DABs + Unity Catalog)**: Versioned Databricks Asset Bundles promote Bronze → Silver → Gold Delta tables across `dev`, `uat`, and `prod` catalogs with keyless OIDC service principals.\n- **Relational & BI Seam (SSMS/T-SQL + Fabric Direct Lake)**: DACPAC/Liquibase schema migrations enforce backward-compatible views; V-Order Delta tables power sub-second Power BI Direct Lake dashboards.\n\n### 2. Automated CI/CD & DevSecOps Gates\n- Azure DevOps YAML pipelines enforce ruff/pytest, SQLFluff, Gitleaks secret scanning, Trivy/SonarQube quality gates, and environment approval gates before PROD promotion.\n\n### 3. SEV-1 Containment & Recovery Playbook\n- **Freeze Downstream**: Pause Power BI/Fabric refresh schedules and quarantine bad Silver partitions via WAP (Write-Audit-Publish).\n- **Rollback Atomically**: Use `RESTORE TABLE gold.ledger TO VERSION AS OF <last_good_ver>` in Delta Lake and re-run idempotent backfills after fixing root cause."
+  },
+  {
+    "id": "hb-sync-arch-04",
+    "source": "Python Full-Stack Banking Platform",
+    "category": "Data Modeling & Architecture",
+    "niche": "FastAPI Double-Entry Ledger & Outbox Pattern",
+    "difficulty": "ARCHITECT",
+    "question": "Architect a high-integrity Python banking ledger API and analytical reconciliation platform that prevents double-posting on retries, eliminates floating-point rounding drift, and guarantees zero dual-write loss to Kafka/Lakehouse.",
+    "answer": "### 1. Retry-Safe API & Exact Monetary Precision\n- Require an `Idempotency-Key` UUID header on every FastAPI mutation endpoint and validate payloads with Pydantic v2 using `Decimal` (`ROUND_HALF_EVEN`) — strictly banning IEEE-754 `float`.\n- Persist `(client_id, idempotency_key, request_hash, response_body)` in the same ACID PostgreSQL transaction as the ledger posting.\n\n### 2. Double-Entry Accounting & Deadlock Prevention\n- Model all balance changes as immutable debit/credit journal legs enforcing `SUM(debits) == SUM(credits)` (never in-place balance overwrites).\n- Acquire `SELECT ... FOR UPDATE` row locks in deterministic ascending `account_id` order to eliminate cyclic transfer deadlocks.\n\n### 3. Zero-Loss Event Streaming & Analytical Reconciliation\n- Write domain events to a **Transactional Outbox** table inside the same DB commit; Debezium CDC streams committed rows into Kafka and Delta Lake.\n- Run nightly Polars + DuckDB zero-copy Arrow reconciliation jobs comparing immutable OLTP journal totals against Gold lakehouse balances."
   }
 ]

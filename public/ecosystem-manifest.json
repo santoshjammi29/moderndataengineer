@@ -143,6 +143,37 @@
       "pillars": [
         "Security, Governance & Compliance"
       ]
+    },
+    "R15": {
+      "slug": "python-fullstack-engineering",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/python-fullstack-engineering",
+      "name": "Python Full-Stack & Banking Platform",
+      "role": "10-level Python full-stack curriculum (46 modules, 558 examples, 20 projects, 20-module Flagship Banking Platform, 32 banking controls)",
+      "pillars": [
+        "Python for Data Engineering",
+        "System Design for Data"
+      ]
+    },
+    "R16": {
+      "slug": "production-chronicles",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/production-chronicles",
+      "name": "FinScale Production Lifecycle Chronicles",
+      "role": "7 end-to-end production lifecycle stories across ADF, SSMS/T-SQL, Databricks, Azure DevOps YAML, Power BI, Fabric, and Synapse",
+      "pillars": [
+        "Modern Lakehouse Architectures",
+        "Azure Data Factory & Pipelines",
+        "Microsoft Fabric & OneLake"
+      ]
+    },
+    "R17": {
+      "slug": "pyspark-knowledge-base",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/pyspark/knowledge_base",
+      "name": "DataEngineerWiki Spark & Databricks Knowledge Base",
+      "role": "6 structured diagnostic guides, Heavy Spark Sizing Lab, Settlement Reconciliation Lab, and 21 applied video study cases",
+      "pillars": [
+        "Apache Spark & Distributed Compute",
+        "Databricks Platform & Lakehouse"
+      ]
     }
   },
   "manifests": {

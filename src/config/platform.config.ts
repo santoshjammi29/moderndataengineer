@@ -34,6 +34,14 @@ export const PLATFORM_CONFIG = {
     sparkExperiments: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/pyspark/experiments",
     interviewHandbook: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/interview-preparation",
     securityHandbook: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/security",
+    unifiedHandbook: "https://github.com/santoshjammi29/data-engineering-handbook",
+    pythonFullstackHandbook: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/python-fullstack-engineering",
+    productionChronicles: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/production-chronicles",
+    pysparkKnowledgeBase: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/pyspark/knowledge_base",
+    heavySparkLab: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/heavy-spark",
+    settlementLab: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/settlement-lab",
+    videoStudyCases: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/video-study",
+    bankingCoreInfrastructure: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/banking-core-infrastructure",
   },
 
   // Edge & Multi-Region Caching Policies (seconds)

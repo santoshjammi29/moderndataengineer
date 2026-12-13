@@ -1,6 +1,6 @@
 /**
  * Canonical GitHub repository URL resolver for repository-hosted visual assets
- * (52 hand-drawn Whiteboard Architecture Blueprints and 37 Visual Cheatsheet Posters/Pages).
+ * (74 hand-drawn Whiteboard Architecture Blueprints and 37 Visual Cheatsheet Posters/Pages).
  *
  * All .webp visual assets are hosted exclusively in GitHub repositories
  * (never published to public/, Cloudflare Static Assets, or R2).
@@ -39,11 +39,15 @@ export const GITHUB_VISUAL_REPOS = {
     label: "data-engineering-handbook/dataops-cicd",
     whiteboardsDirUrl: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/assets/whiteboards",
   },
+  pythonFullstack: {
+    label: "data-engineering-handbook/python-fullstack-engineering",
+    whiteboardsDirUrl: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/assets/whiteboards",
+  },
 } as const;
 
 export const VISUAL_ATLAS_REPO_LINKS = [
   {
-    name: "Whiteboard Blueprints (55 WebP)",
+    name: "Whiteboard Blueprints (74 WebP)",
     repo: "santoshjammi29/moderndataengineer",
     path: "assets/whiteboards",
     url: GITHUB_VISUAL_REPOS.hub.whiteboardsDirUrl,
@@ -83,6 +87,12 @@ export const VISUAL_ATLAS_REPO_LINKS = [
     repo: "santoshjammi29/data-engineering-handbook",
     path: "assets/whiteboards",
     url: GITHUB_VISUAL_REPOS.dataops.whiteboardsDirUrl,
+  },
+  {
+    name: "Python Full-Stack & Banking Platform",
+    repo: "santoshjammi29/data-engineering-handbook",
+    path: "assets/whiteboards",
+    url: GITHUB_VISUAL_REPOS.pythonFullstack.whiteboardsDirUrl,
   },
 ] as const;
 

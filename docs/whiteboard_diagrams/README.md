@@ -1,6 +1,6 @@
 # Modern Data Platform & Lakehouse Architecture Whiteboard Blueprints
 
-> **Repository Master Index**: 63 architect-grade, hand-drawn digital whiteboard schematics across 9 enterprise domains with 2x2 visual blueprint grids, 5-role persona breakdowns, engine-level mechanisms, failure mode playbooks, and primary documentation links.
+> **Repository Master Index**: 74 architect-grade, hand-drawn digital whiteboard schematics across 11 enterprise domains with 2x2 visual blueprint grids, 5-role persona breakdowns, engine-level mechanisms, failure mode playbooks, and primary documentation links.
 > 
 > 📘 **Complete Handbook Blueprints (20 Pillars & 8 Playbooks)**: See [`handbook_whiteboard_blueprints.md`](./handbook_whiteboard_blueprints.md) for the end-to-end Dual-Plane & 3-Panel Mermaid whiteboard diagrams covering all 20 Knowledge Pillars and 8 Playbooks from the [Data Engineering Interview Handbook](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/interview-preparation).
 
@@ -18,6 +18,8 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
 - [Data Modeling & Architecture (4 Blueprints)](#data-modeling-architecture)
 - [DevSecOps & Automation (3 Blueprints)](#devsecops-automation)
 - [Apache Spark Deep-Dive Series (5 Blueprints)](#apache-spark-deep-dive-series)
+- [Spark & Databricks Production Diagnostics (7 Blueprints)](#spark-databricks-production-diagnostics)
+- [Python Full-Stack & Banking Platform (4 Blueprints)](#python-full-stack-banking-platform)
 
 ---
 
@@ -3649,6 +3651,62 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
 ### 5. Apache Spark: Adaptive Query Execution & File Pruning
 - **File**: [`assets/whiteboards/spark_05_aqe_file_formats_pruning.webp`](../../assets/whiteboards/spark_05_aqe_file_formats_pruning.webp)
 - **Scope**: Runtime AQE re-planning (coalescing shuffle partitions, dynamic Sort-Merge-to-Broadcast switching, skew splitting), CSV vs Parquet vs Delta Lake (`_delta_log`), column/min-max/partition pruning, and high-cardinality partitioning vs Liquid Clustering.
+
+---
+
+<a id="spark-databricks-production-diagnostics"></a>
+## Spark & Databricks Production Diagnostics
+*7 Diagnostic & Architecture Blueprints synchronized with `data-engineering-handbook/pyspark/knowledge_base`*
+
+### 1. Spark Cluster Sizing & Execution Waves Math
+- **File**: [`assets/whiteboards/spark_cluster_sizing_waves_math.webp`](../../assets/whiteboards/spark_cluster_sizing_waves_math.webp)
+- **Scope**: Core-to-slot parallelism, task wave math (`tasks / slots`), target `128–256 MB` shuffle partition sizing, diagnosing idle cores alongside disk spill, and choosing node memory vs core ratios.
+
+### 2. Spark Join Fan-Out & Pipeline Idempotence
+- **File**: [`assets/whiteboards/spark_join_fanout_and_idempotence.webp`](../../assets/whiteboards/spark_join_fanout_and_idempotence.webp)
+- **Scope**: Preventing silent row multiplication in many-to-many / SCD2 joins, grain verification before tuning, `DISTINCT` anti-patterns, and deterministic Delta replay / idempotent `MERGE` contracts.
+
+### 3. Spark Symptom-to-Fix Diagnostic Triage Map
+- **File**: [`assets/whiteboards/spark_symptom_to_fix_triage_map.webp`](../../assets/whiteboards/spark_symptom_to_fix_triage_map.webp)
+- **Scope**: Rapid Spark UI & Delta metric triage tree mapping `199/200` stragglers, GC pauses, Driver OOM, Executor OOM (exit 137), shuffle spill, and small-file explosions to root mechanisms and verified fixes.
+
+### 4. Delta Lake MERGE Write Amplification & Deletion Vectors
+- **File**: [`assets/whiteboards/delta_merge_write_amplification_dv.webp`](../../assets/whiteboards/delta_merge_write_amplification_dv.webp)
+- **Scope**: Copy-on-Write (CoW) full-file rewrites vs Merge-on-Read (MoR) roaring-bitmap Deletion Vectors, predicate pruning on `MERGE ON` keys, and scheduled `OPTIMIZE` / `VACUUM` hygiene.
+
+### 5. Delta Liquid Clustering vs. Z-Ordering & Partitioning
+- **File**: [`assets/whiteboards/delta_liquid_clustering_vs_zorder.webp`](../../assets/whiteboards/delta_liquid_clustering_vs_zorder.webp)
+- **Scope**: Incremental Hilbert-curve Liquid Clustering (`CLUSTER BY`), eliminating partition over-splitting and full-partition `ZORDER` rewrites, and zero-rewrite clustering key evolution.
+
+### 6. Databricks Auto Loader Checkpoints & Schema Evolution
+- **File**: [`assets/whiteboards/databricks_autoloader_checkpoints_schema.webp`](../../assets/whiteboards/databricks_autoloader_checkpoints_schema.webp)
+- **Scope**: File notification vs directory listing modes, RocksDB `cloud_files_state`, `schemaLocation` & `_rescued_data` contracts, `trigger(availableNow=True)`, and safe checkpoint recovery.
+
+### 7. Databricks Compute Cost & Photon Break-Even Matrix
+- **File**: [`assets/whiteboards/databricks_compute_cost_photon_matrix.webp`](../../assets/whiteboards/databricks_compute_cost_photon_matrix.webp)
+- **Scope**: Classic Jobs vs Serverless vs DBSQL Warehouses, Photon DBU uplift vs wall-clock speedups, and FinOps break-even math for scan-heavy, shuffle-heavy, and Python-UDF-bound workloads.
+
+---
+
+<a id="python-full-stack-banking-platform"></a>
+## Python Full-Stack & Banking Platform
+*4 Canonical Architecture Blueprints synchronized with `data-engineering-handbook/python-fullstack-engineering`*
+
+### 1. Banking Data Engineering & Intelligence Platform (Flagship)
+- **File**: [`assets/whiteboards/python_fullstack_flagship_architecture.webp`](../../assets/whiteboards/python_fullstack_flagship_architecture.webp)
+- **Scope**: End-to-end 20-module banking data platform combining FastAPI transactional APIs, Polars/DuckDB analytical pipelines, Streamlit control planes, and 32 banking governance controls.
+
+### 2. FastAPI Idempotent API & Double-Entry Decimal Ledger
+- **File**: [`assets/whiteboards/fastapi_idempotent_double_entry_ledger.webp`](../../assets/whiteboards/fastapi_idempotent_double_entry_ledger.webp)
+- **Scope**: `Idempotency-Key` deduplication, `Decimal` (`ROUND_HALF_EVEN`) monetary precision, ACID double-entry ledger invariants, and transactional Outbox/Saga event publishing.
+
+### 3. Python Concurrency: GIL, AsyncIO & Native Engines
+- **File**: [`assets/whiteboards/python_concurrency_gil_asyncio_execution.webp`](../../assets/whiteboards/python_concurrency_gil_asyncio_execution.webp)
+- **Scope**: CPython GIL contention boundaries, AsyncIO event-loop I/O multiplexing, multiprocessing pools, and GIL-free vectorized execution in Polars, PyArrow, and DuckDB.
+
+### 4. Governed Banking AI Assistant & Human-in-the-Loop
+- **File**: [`assets/whiteboards/governed_banking_ai_hitl_architecture.webp`](../../assets/whiteboards/governed_banking_ai_hitl_architecture.webp)
+- **Scope**: Policy-enforced retrieval, PII redaction, deterministic tool execution, audit logging, and mandatory Human-in-the-Loop (HITL) approval gates for regulated financial operations.
 
 [Top of Catalog](#domain-table-of-contents)
 

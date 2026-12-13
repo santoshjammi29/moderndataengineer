@@ -160,7 +160,7 @@ describe("WebP & Diagram Theme Synchronization", () => {
     // All 58 canonical whiteboards exist in assets/whiteboards/
     const whiteboardsAssetsDir = path.join(process.cwd(), "assets/whiteboards");
     const canonicalWhiteboards = fs.readdirSync(whiteboardsAssetsDir).filter((f) => f.endsWith(".webp"));
-    expect(canonicalWhiteboards.length).toBe(63);
+    expect(canonicalWhiteboards.length).toBe(74);
 
     // All 37 canonical cheatsheets exist in assets/cheatsheets/
     const cheatsheetsAssetsDir = path.join(process.cwd(), "assets/cheatsheets");

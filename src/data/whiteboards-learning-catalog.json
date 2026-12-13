@@ -26,7 +26,16 @@
       "spark-memory-management-spill",
       "spark-streaming-state-store",
       "photon-engine-vs-jvm",
-      "spark-broadcast-accumulators"
+      "spark-broadcast-accumulators",
+      "spark-cluster-sizing-waves-math",
+      "spark-join-fanout-and-idempotence",
+      "spark-symptom-to-fix-triage-map",
+      "spark-01-driver-executors-lazy-eval",
+      "spark-02-partitions-narrow-vs-wide",
+      "spark-03-jobs-stages-tasks-skew",
+      "spark-04-joins-caching-persist",
+      "spark-05-aqe-file-formats-pruning",
+      "python-concurrency-gil-asyncio-execution"
     ],
     "stats": {
       "diagramsCount": 11,
@@ -829,7 +838,9 @@
       "spark-savemode-architecture",
       "delta-vs-iceberg-architecture",
       "lakehouse-acid-concurrency",
-      "table-maintenance-compaction-vacuum"
+      "table-maintenance-compaction-vacuum",
+      "delta-merge-write-amplification-dv",
+      "delta-liquid-clustering-vs-zorder"
     ],
     "stats": {
       "diagramsCount": 9,
@@ -1604,7 +1615,9 @@
       "streaming-dlq-recovery-flow",
       "data-ingestion-strategy-matrix",
       "orchestration-backfill-lifecycle",
-      "flink-stateful-streaming-architecture"
+      "flink-stateful-streaming-architecture",
+      "databricks-autoloader-checkpoints-schema",
+      "ansible-data-platform-automation-architecture"
     ],
     "stats": {
       "diagramsCount": 12,
@@ -2391,7 +2404,9 @@
       "lakehouse-cicd-promotion-lifecycle",
       "lakehouse-bcdr-failover",
       "governed-agentic-rag-pipeline",
-      "banking-risk-alm-bcbs239-architecture"
+      "banking-risk-alm-bcbs239-architecture",
+      "databricks-compute-cost-photon-matrix",
+      "python-fullstack-flagship-architecture"
     ],
     "stats": {
       "diagramsCount": 8,
@@ -3993,7 +4008,8 @@
       "kimball-dimensional-star-schema",
       "data-vault-enterprise-architecture",
       "data-mesh-enterprise-architecture",
-      "scd-types-lakehouse"
+      "scd-types-lakehouse",
+      "fastapi-idempotent-double-entry-ledger"
     ],
     "stats": {
       "diagramsCount": 4,
@@ -4758,7 +4774,10 @@
       "purview-governance-catalog",
       "data-quality-wap-quarantine",
       "lakehouse-access-masking-lifecycle",
-      "zero-trust-lakehouse-security-architecture"
+      "zero-trust-lakehouse-security-architecture",
+      "enterprise-devsecops-scanner-pipeline",
+      "secret-scanning-defense-in-depth",
+      "governed-banking-ai-hitl-architecture"
     ],
     "stats": {
       "diagramsCount": 4,

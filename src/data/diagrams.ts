@@ -1440,7 +1440,7 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
       "Lakehouse"
     ],
     "description": "Architectural head-to-head comparison between the two dominant modern open table formats: Delta Lake and Apache Iceberg. Examines their divergent metadata strategies (Delta's single-directory atomic transaction log with Parquet checkpoints vs Iceberg's 3-level hierarchical Avro manifest tree), partition evolution capabilities, concurrency handling under heavy multi-writer contention, and cross-format interoperability via Databricks UniForm.",
-    "architectNotes": "Delta Lake and Apache Iceberg share identical goals\u2014ACID transactions, time travel, and high performance on cloud object storage\u2014but diverge in metadata topology. Delta's transaction log is lightweight and lightning-fast for single-engine Spark workloads, while Iceberg's hierarchical manifest tree provides superior file-pruning and in-place partition evolution across heterogeneous query engines (Snowflake, Trino, Flink). Architects should implement Databricks UniForm to capture the benefits of both: fast Delta writes with universal Iceberg reader compatibility.",
+    "architectNotes": "Delta Lake and Apache Iceberg share identical goals—ACID transactions, time travel, and high performance on cloud object storage—but diverge in metadata topology. Delta's transaction log is lightweight and lightning-fast for single-engine Spark workloads, while Iceberg's hierarchical manifest tree provides superior file-pruning and in-place partition evolution across heterogeneous query engines (Snowflake, Trino, Flink). Architects should implement Databricks UniForm to capture the benefits of both: fast Delta writes with universal Iceberg reader compatibility.",
     "keyPoints": [
       "Metadata Model Disparity: Delta organizes metadata linearly in a single `_delta_log/` directory; Iceberg organizes metadata as a hierarchical tree of immutable Avro snapshots and manifest lists.",
       "Partition Evolution: Iceberg supports true in-place partition evolution (changing partition schemes without rewriting data); Delta historical data must be rewritten or migrated to Liquid Clustering.",
@@ -2893,7 +2893,7 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
       "MLflow"
     ],
     "description": "Production-grade, enterprise-governed Retrieval-Augmented Generation (RAG) and Agentic AI architecture. Ingests unstructured documents (PDFs, contracts, internal wikis) and structured Delta tables, applies semantic chunking and dense vector embedding, preserves source Access Control Lists (ACLs) directly on vector metadata, and executes hybrid search (dense semantic + BM25 sparse keyword) with strict pre-retrieval security filtering so LLM agents never leak unauthorized data.",
-    "architectNotes": "The single greatest security failure in enterprise GenAI implementations is 'security stripping during chunking': parsing a confidential HR document, storing its text chunks in an ungoverned vector database, and allowing any employee to query it via an enterprise LLM chatbot. In a governed architecture, every chunk must inherit the source document's Entra ID/Okta security ACLs. The retrieval engine must perform pre-query filtering\u2014pruning chunks the asking user is not authorized to read BEFORE feeding context to the LLM\u2014guaranteeing zero data leakage.",
+    "architectNotes": "The single greatest security failure in enterprise GenAI implementations is 'security stripping during chunking': parsing a confidential HR document, storing its text chunks in an ungoverned vector database, and allowing any employee to query it via an enterprise LLM chatbot. In a governed architecture, every chunk must inherit the source document's Entra ID/Okta security ACLs. The retrieval engine must perform pre-query filtering—pruning chunks the asking user is not authorized to read BEFORE feeding context to the LLM—guaranteeing zero data leakage.",
     "keyPoints": [
       "End-to-End ACL Security Propagation: Ingests documents with source permission tags (Entra ID groups, user SID) and embeds them as searchable metadata attributes on vector records.",
       "Pre-Retrieval Security Filtering: Evaluates user authorization at query runtime, filtering out unauthorized chunks before semantic similarity ranking and prompt assembly.",
@@ -3085,5 +3085,891 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
       "Full cryptographic kill-switch capability via Customer-Managed Keys (CMK) in cloud KMS/Key Vault"
     ],
     "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/security"
+  },
+  {
+    "id": "spark-cluster-sizing-waves-math",
+    "title": "Spark Cluster Sizing & Execution Waves Math",
+    "subtitle": "Core-to-Slot Parallelism, Task Wave Alignment, and Diagnosing Idle Cores Alongside Shuffle Spill",
+    "category": "Compute & Optimization",
+    "image": "/diagrams/spark_cluster_sizing_waves_math.webp",
+    "tags": [
+      "Apache Spark",
+      "Cluster Sizing",
+      "Execution Waves",
+      "Shuffle Partitions",
+      "Memory Ratio",
+      "Databricks"
+    ],
+    "description": "Mathematical framework for right-sizing heavy Spark clusters and aligning shuffle partitions to cluster execution slots. Explains why a 400-core cluster can leave half its CPUs idle while simultaneously spilling 4 GB/task to disk when spark.sql.shuffle.partitions remains at 200, and how to size work units first before scaling worker counts.",
+    "architectNotes": "Always compute work-unit size before provisioning cores: target 128-256 MB per shuffle partition so tasks fit comfortably inside unified execution memory without spilling. Align total partition count to clean integer multiples (1x, 2x, 3x) of total executor slots to eliminate half-empty tail waves that waste cloud compute billing.",
+    "keyPoints": [
+      "Slot-to-Task Equality: 1 task occupies 1 executor core; a 200-partition stage on a 400-core cluster leaves 200 cores completely idle.",
+      "Per-Task Memory Isolation: Idle cores on other worker nodes cannot lend JVM execution memory to a spilling task.",
+      "Target Partition Sizing: Divide total shuffle volume by 128-256 MB (e.g., 800 GB -> 3,200-6,400 partitions) before sizing workers.",
+      "Wave Math Efficiency: Rounding partition count to an integer multiple of total cluster cores prevents 1.1-wave straggler cliffs.",
+      "Memory-to-Core Ratio: Memory-optimized VMs (8 GB/core) prevent shuffle spill on wide joins and aggregations compared to compute-optimized nodes."
+    ],
+    "personaBreakdown": {
+      "architect": "Establishes cluster sizing policies and VM family standards (memory-optimized vs storage-optimized NVMe) matched to nightly SLA deadlines and cloud FinOps budgets.",
+      "seniorDe": "Derives partition counts from Spark UI shuffle read/write bytes, eliminates tail waves, and benchmarks isolated jobs on reproducible classic or serverless compute.",
+      "dataEngineer": "Tunes spark.sql.shuffle.partitions and AQE advisoryPartitionSizeInBytes so heavy joins and aggregations complete without disk spill.",
+      "steward": "Tracks cluster policy compliance and ensures development benchmarks run on isolated, auto-terminating compute pools.",
+      "businessAnalyst": "Receives predictable nightly SLA completion times for financial and operational dashboards without unexpected job overruns."
+    },
+    "technicalMechanisms": [
+      "Unified Execution Memory per-core budget calculation (usable heap x 0.6 x 0.5 / cores)",
+      "AQE dynamic partition coalescing vs initial shuffle partition floor",
+      "TaskScheduler wave dispatch across executor core slots",
+      "Local NVMe disk spill serialization when Tungsten sorter buffers exceed execution memory"
+    ],
+    "failureModesAndTriage": [
+      "Half Cluster Idle + Disk Spill Simultaneously: Stage has fewer tasks than cluster cores (e.g., 200 tasks on 400 cores); increase shuffle partitions so each task processes 128-256 MB.",
+      "Tail Wave Latency Cliff (e.g., 201 tasks on 200 cores): The final 1 task doubles stage wall-clock time; align partitions to a clean multiple of cluster cores or enable AQE coalescing."
+    ],
+    "governanceAndCompliance": [
+      "Enforce Databricks Cluster Policies with max-worker caps and mandatory auto-termination",
+      "Tag jobs compute by cost center and workload tier for FinOps chargeback via system.billing.usage"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/heavy-spark"
+  },
+  {
+    "id": "spark-join-fanout-and-idempotence",
+    "title": "Spark Join Fan-Out & Pipeline Idempotence",
+    "subtitle": "Preventing Silent Row Multiplication, SCD2 Grain Verification, and Deterministic Delta Replay",
+    "category": "Compute & Optimization",
+    "image": "/diagrams/spark_join_fanout_and_idempotence.webp",
+    "tags": [
+      "Apache Spark",
+      "Join Fan-Out",
+      "Idempotence",
+      "SCD2",
+      "Delta Lake",
+      "Settlement Reconciliation"
+    ],
+    "description": "Diagnostic blueprint for catching silent row multiplication (join fan-out) before optimizing execution speed. Demonstrates why a faster join still returns a 90% overstated financial total when dimension keys are non-unique, why blindly slapping DISTINCT masks upstream bugs, and how to enforce grain assertions and idempotent Delta MERGE replays.",
+    "architectNotes": "Correctness precedes performance: never tune a slow join until you prove the join keys preserve the expected grain. In financial settlement and SCD2 pipelines, enforce uniqueness checks on the right-hand dimension side prior to joining, and design every batch write as an idempotent MERGE or replaceWhere operation so retries never double-count.",
+    "keyPoints": [
+      "Grain Verification First: Check row counts before and after every join; unexpected growth signals a many-to-many key explosion.",
+      "The DISTINCT Anti-Pattern: Applying .distinct() after a fan-out join triggers a massive wide shuffle and hides upstream duplicate-key bugs.",
+      "SCD2 Point-in-Time Predicates: Joining fact tables to SCD2 dimensions requires both business key equality and event_ts BETWEEN effective_from AND effective_to.",
+      "Deterministic Deduplication: Use window functions (ROW_NUMBER() OVER (PARTITION BY key ORDER BY updated_at DESC)) before joining or merging.",
+      "Idempotent Delta Replay: Combine MERGE INTO with unique business keys or partition-scoped replaceWhere so failed job retries produce identical totals."
+    ],
+    "personaBreakdown": {
+      "architect": "Mandates idempotent write contracts and grain reconciliation gates across Bronze-to-Silver and Silver-to-Gold pipelines for regulated financial workloads.",
+      "seniorDe": "Implements pre-join uniqueness assertions, deterministic window deduplication, and Delta replay tests that prove retry safety under partial failure.",
+      "dataEngineer": "Audits Spark SQL join conditions for SCD2 date-range predicates and replaces ad-hoc .distinct() calls with clean upstream deduplication.",
+      "steward": "Defines data quality contracts and row-count reconciliation thresholds that block overstated metrics from reaching Gold tables.",
+      "businessAnalyst": "Relies on exact penny-accurate settlement and revenue totals that match upstream payment processor control reports."
+    },
+    "technicalMechanisms": [
+      "Pre-join cardinality profiling (count() vs countDistinct(join_key))",
+      "Delta Lake ACID MERGE INTO with deterministic source deduplication",
+      "replaceWhere atomic partition overwrite for idempotent date-partitioned backfills",
+      "Spark UI stage input vs output row ratio inspection for fan-out detection"
+    ],
+    "failureModesAndTriage": [
+      "Silent Metric Overstatement (e.g., 90% inflated revenue): Dimension table contains multiple active rows per business key; enforce uniqueness assertion before join and fix SCD2 range predicate.",
+      "Duplicate Rows After Job Retry: Pipeline used mode('append') without deduplication or checkpointing; convert sink to idempotent MERGE INTO or atomic replaceWhere."
+    ],
+    "governanceAndCompliance": [
+      "Financial control totals reconciled against source ledger counts before Gold publication",
+      "Immutable Delta transaction history enables deterministic point-in-time audit replays"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/settlement-lab"
+  },
+  {
+    "id": "spark-symptom-to-fix-triage-map",
+    "title": "Spark Symptom-to-Fix Diagnostic Triage Map",
+    "subtitle": "Mapping Spark UI Metrics, Stragglers, OOM Exit 137, and Spill to Root Mechanisms and Verified Fixes",
+    "category": "Compute & Optimization",
+    "image": "/diagrams/spark_symptom_to_fix_triage_map.webp",
+    "tags": [
+      "Apache Spark",
+      "Triage",
+      "Spark UI",
+      "OOM Exit 137",
+      "Shuffle Spill",
+      "Data Skew",
+      "GC Pauses"
+    ],
+    "description": "Production incident decision map linking observable Spark UI and cluster metrics directly to root engine mechanisms and surgical fixes. Covers the 199/200 stuck-task skew signature, Driver OOM vs Executor OOM (SIGKILL 137), GC thrashing, shuffle disk spill, small-file metadata bottlenecks, and narrow-sink bottlenecks.",
+    "architectNotes": "Follow the strict diagnostic discipline: Symptom -> Spark UI / Delta Metric -> Root Mechanism -> Targeted Fix -> Mathematical Proof. Never randomly double cluster size or blindly tweak spark.executor.memory without first reading the Summary Metrics (Min/Median/Max task duration), Shuffle Read Size, and Spill (Memory/Disk) columns.",
+    "keyPoints": [
+      "199/200 Tasks Stuck Signature: Check Max vs Median task Shuffle Read; if Max >> Median, it is data skew (fix with AQE skew join, broadcast, or salting).",
+      "Driver OOM (java.lang.OutOfMemoryError): Caused by collect(), toPandas(), oversized broadcast tables, or millions of Delta file metadata entries.",
+      "Executor Exit Code 137 (SIGKILL): Container exceeded OS memory limit (JVM heap + Python UDF overhead + off-heap); increase memoryOverhead or replace Python UDFs with native expressions.",
+      "High Spill (Disk) in Stage Metrics: Shuffle partition size exceeds per-core execution memory; increase partition count or switch to memory-optimized nodes.",
+      "Long Scheduling Delay / Metadata Overhead: Thousands of tiny <10 MB files; run Delta OPTIMIZE / Auto Compaction and Liquid Clustering."
+    ],
+    "personaBreakdown": {
+      "architect": "Standardizes production incident triage runbooks and observability dashboards so on-call teams isolate bottlenecks in minutes instead of scaling blindly.",
+      "seniorDe": "Correlates Spark UI SQL physical plans, stage summary quantiles, and Ganglia/System Tables metrics to eliminate root causes permanently.",
+      "dataEngineer": "Uses the symptom-to-fix decision tree during daily pipeline failures to resolve OOMs, skew, and slow merges without trial-and-error restarts.",
+      "steward": "Documents SLA breach root causes and verifies that remediation changes preserve data completeness and lineage.",
+      "businessAnalyst": "Experiences fewer delayed morning refreshes and faster turnaround when ad-hoc analytical queries encounter memory pressure."
+    },
+    "technicalMechanisms": [
+      "Spark UI Stage Summary Quantiles (Min / 25th / Median / 75th / Max) skew detection",
+      "JVM Heap vs spark.executor.memoryOverhead cgroup OOM killer boundary",
+      "Tungsten ExternalAppendOnlyMap spill-to-disk trigger mechanics",
+      "Spark SQL Exchange / BroadcastHashJoin / SortMergeJoin physical plan inspection"
+    ],
+    "failureModesAndTriage": [
+      "Executor Lost with Exit Code 137: OS OOM killer terminated container due to Python UDF or off-heap pressure; convert UDF to PySpark native/Arrow UDF and raise spark.executor.memoryOverhead.",
+      "Driver Crashes Before Stage Starts: Unbounded collect() or broadcast >2 GB exceeded driver heap; push aggregations to executors and lower autoBroadcastJoinThreshold."
+    ],
+    "governanceAndCompliance": [
+      "Capture Spark Event Logs and System Table query profiles for post-incident RCA audits",
+      "Prevent runaway retry loops via job timeout limits and automated alerting thresholds"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/blob/main/pyspark/knowledge_base/06_symptom_to_fix_diagnostic_field_guide.md"
+  },
+  {
+    "id": "delta-merge-write-amplification-dv",
+    "title": "Delta Lake MERGE Write Amplification & Deletion Vectors",
+    "subtitle": "Copy-on-Write Full-File Rewrites vs Merge-on-Read Roaring Bitmap Deletion Vectors",
+    "category": "Storage Engine",
+    "image": "/diagrams/delta_merge_write_amplification_dv.webp",
+    "tags": [
+      "Delta Lake",
+      "MERGE INTO",
+      "Deletion Vectors",
+      "Write Amplification",
+      "Copy-on-Write",
+      "Merge-on-Read"
+    ],
+    "description": "Deep-dive visual comparison of Delta Lake MERGE write amplification under classic Copy-on-Write (CoW) versus modern Deletion Vectors (Merge-on-Read). Illustrates how updating 100 rows scattered across 500 Parquet files rewrites 50 GB under CoW, whereas Deletion Vectors record compact roaring bitmaps in milliseconds and defer physical compaction to OPTIMIZE.",
+    "architectNotes": "Write amplification is the #1 hidden cost driver in streaming and CDC lakehouse tables. Enable delta.enableDeletionVectors = true on high-churn Silver/Gold tables, always include partition or clustering column predicates inside the MERGE ON clause to prune touched files, and schedule periodic OPTIMIZE (or Predictive Optimization) to materialize tombstones cleanly.",
+    "keyPoints": [
+      "Copy-on-Write Amplification: Modifying a single row in a 128 MB Parquet file forces Delta to rewrite the entire 128 MB file.",
+      "Deletion Vectors (MoR): Soft-deletes modified rows via compact roaring bitmaps stored alongside the table, cutting MERGE latency by 4x-10x.",
+      "Predicate Pruning in MERGE ON: Adding target.event_date >= current_date() - 3 inside ON restricts file scanning before the join executes.",
+      "Read-Time Filtering Overhead: Readers filter tombstoned row indices in memory using the Deletion Vector bitmap until OPTIMIZE rewrites files.",
+      "OPTIMIZE & VACUUM Hygiene: Predictive Optimization or scheduled OPTIMIZE purges Deletion Vectors and compacts fragmented files safely."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines CoW vs Deletion Vector table standards across Bronze/Silver/Gold tiers to balance CDC write throughput against BI read latency.",
+      "seniorDe": "Profiles MERGE operationMetrics (numTargetFilesRemoved, numTargetDeletionVectorsAdded) in DESCRIBE HISTORY to quantify write amplification.",
+      "dataEngineer": "Enables Deletion Vectors on CDC targets and adds explicit clustering/partition predicates to MERGE ON clauses.",
+      "steward": "Ensures GDPR DELETE + REORG TABLE ... APPLY (PURGE) + VACUUM workflows permanently remove soft-deleted PII rows within statutory windows.",
+      "businessAnalyst": "Benefits from fresher Silver/Gold tables with lower ETL lag while maintaining fast Photon/Direct Lake scan performance."
+    },
+    "technicalMechanisms": [
+      "Roaring bitmap Deletion Vector binary sidecar files referenced in _delta_log JSON actions",
+      "Two-phase Delta MERGE file-pruning scan (Phase 1: locate touched files, Phase 2: join & write)",
+      "REORG TABLE ... APPLY (PURGE) physical materialization of soft-deleted records",
+      "Photon native vectorized bitmap filtering during Parquet page scans"
+    ],
+    "failureModesAndTriage": [
+      "Slow MERGE Rewriting 95% of Table: Missing partition/clustering predicate in MERGE ON clause; add explicit date/key bounds to prune candidate files and enable Deletion Vectors.",
+      "Degrading Read Latency Over Weeks: Accumulated Deletion Vectors never compacted; enable Predictive Optimization or schedule weekly OPTIMIZE."
+    ],
+    "governanceAndCompliance": [
+      "GDPR right-to-be-forgotten requires physical purge (REORG APPLY PURGE + VACUUM) because Deletion Vectors are logical tombstones",
+      "Delta table protocol version (minReaderVersion=3, minWriterVersion=7) requires compatible reader engines"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/blob/main/pyspark/knowledge_base/03_delta_lake_merge_and_layout_optimization.md"
+  },
+  {
+    "id": "delta-liquid-clustering-vs-zorder",
+    "title": "Delta Liquid Clustering vs. Z-Ordering & Partitioning",
+    "subtitle": "Incremental Hilbert-Curve Clustering, Zero-Rewrite Key Evolution, and Eliminating Small-File Partition Traps",
+    "category": "Storage Engine",
+    "image": "/diagrams/delta_liquid_clustering_vs_zorder.webp",
+    "tags": [
+      "Delta Lake",
+      "Liquid Clustering",
+      "Z-Ordering",
+      "Hilbert Curve",
+      "Data Skipping",
+      "Partitioning"
+    ],
+    "description": "Architectural comparison of legacy Hive-style directory partitioning, Z-Ordering, and Delta Lake 3.2+ Liquid Clustering (CLUSTER BY). Shows why high-cardinality partitioning creates catastrophic small-file explosions, why ZORDER rewrites entire partitions repeatedly, and how Liquid Clustering incrementally maintains balanced Hilbert-curve data skipping without rigid directory layouts.",
+    "architectNotes": "Default to Liquid Clustering (CLUSTER BY or CLUSTER BY AUTO) for all new Delta tables unless a downstream legacy reader strictly requires physical Hive directories. Liquid Clustering eliminates write amplification during OPTIMIZE because it tracks clustering state in _delta_log and only compacts unclustered files, while allowing clustering keys to evolve via ALTER TABLE without rewriting historical data.",
+    "keyPoints": [
+      "Partitioning Trap: Partitioning by high-cardinality columns (user_id, event_hour) explodes file counts into millions of sub-MB files.",
+      "Z-Ordering Limitations: ZORDER BY is not incremental — re-running it rewrites already-sorted files inside each touched partition.",
+      "Incremental Liquid Clustering: Uses Hilbert space-filling curves and _delta_log clustering metadata to compact only newly arrived unclustered files.",
+      "Zero-Rewrite Key Evolution: Change clustering columns anytime with ALTER TABLE t CLUSTER BY (new_col) without rebuilding the table.",
+      "Multi-Column Data Skipping: Preserves strong min/max Parquet footer pruning across up to 4 high-cardinality filter/join keys simultaneously."
+    ],
+    "personaBreakdown": {
+      "architect": "Sets Liquid Clustering as the default physical layout standard for new lakehouse tables and plans zero-downtime migrations off legacy partitioned tables.",
+      "seniorDe": "Selects optimal 1-4 clustering keys from query history filter predicates and monitors file-size distribution and skipping ratios in query profiles.",
+      "dataEngineer": "Creates tables with CLUSTER BY (col1, col2) and runs incremental OPTIMIZE or enables Databricks Predictive Optimization.",
+      "steward": "Tracks table protocol compatibility across external readers (Spark, Trino, Snowflake, Fabric) before enabling Liquid Clustering.",
+      "businessAnalyst": "Queries multi-dimensional fact tables with sub-second data skipping regardless of whether filters target date, region, or customer_id."
+    },
+    "technicalMechanisms": [
+      "Hilbert space-filling curve locality preservation across multi-column dimensions",
+      "Delta _delta_log clustering domain metadata tracking incremental compaction state",
+      "Parquet footer min/max statistics pruning via Delta data-skipping index",
+      "CLUSTER BY AUTO workload-driven automatic clustering key selection"
+    ],
+    "failureModesAndTriage": [
+      "No Data Skipping on Clustered Column: Column exceeds delta.dataSkippingNumIndexedCols (default 32); place clustering columns within the first 32 columns of the schema.",
+      "Legacy Reader Compatibility Error: Downstream engine lacks Delta Reader v3 support; upgrade reader runtime or enable Delta UniForm Iceberg compatibility."
+    ],
+    "governanceAndCompliance": [
+      "Unity Catalog Predictive Optimization automates incremental clustering and VACUUM within governed catalogs",
+      "Audit table layout changes via DESCRIBE HISTORY clustering metadata records"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/blob/main/pyspark/knowledge_base/03_delta_lake_merge_and_layout_optimization.md"
+  },
+  {
+    "id": "databricks-autoloader-checkpoints-schema",
+    "title": "Databricks Auto Loader Checkpoints & Schema Evolution",
+    "subtitle": "RocksDB File State, File Notification vs Directory Listing, Schema Location, and _rescued_data Contracts",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/databricks_autoloader_checkpoints_schema.webp",
+    "tags": [
+      "Databricks",
+      "Auto Loader",
+      "cloudFiles",
+      "Checkpoints",
+      "Schema Evolution",
+      "_rescued_data",
+      "AvailableNow"
+    ],
+    "description": "End-to-end operational blueprint of Databricks Auto Loader (cloudFiles) covering incremental file discovery, RocksDB state tracking inside checkpointLocation, schema inference and evolution via schemaLocation, malformed field capture in _rescued_data, and cost-efficient scheduled batch ingestion with trigger(availableNow=True).",
+    "architectNotes": "Never delete an Auto Loader checkpoint directory in production unless you intentionally want to re-ingest every historical file in the landing bucket. Pair cloudFiles.schemaEvolutionMode = 'addNewColumns' (or 'rescue' for strict contracts) with a dedicated schemaLocation on Unity Catalog Volumes/External Locations, and switch from Directory Listing to File Events once landing buckets exceed 100k+ files.",
+    "keyPoints": [
+      "Exactly-Once File Tracking: RocksDB inside checkpointLocation/sources/0/rocksdb records every ingested file path to prevent duplicate ingestion.",
+      "File Events vs Directory Listing: Directory listing degrades linearly with bucket size; File Events (Event Grid/SNS+SQS) scale to millions of files at near-zero API cost.",
+      "Schema Evolution Modes: Choose addNewColumns (safe additive evolution), rescue (strict schema + _rescued_data JSON), or failOnNewColumns (hard gate).",
+      "_rescued_data Safety Net: Captures unexpected columns, type mismatches, and case conflicts as JSON instead of silently nulling data or crashing Bronze.",
+      "trigger(availableNow=True): Processes all queued files across bounded micro-batches (maxFilesPerTrigger / maxBytesPerTrigger) and terminates cleanly to save cluster cost."
+    ],
+    "personaBreakdown": {
+      "architect": "Standardizes Bronze ingestion on Auto Loader with File Events, isolated Unity Catalog checkpoint paths, and strict _rescued_data alerting SLAs.",
+      "seniorDe": "Tunes maxBytesPerTrigger, schemaHints, and RocksDB checkpoint retention while designing safe replay procedures for schema-breaking upstream drops.",
+      "dataEngineer": "Configures cloudFiles options, inspects _rescued_data columns in Bronze tables, and schedules trigger(availableNow=True) jobs via DABs.",
+      "steward": "Audits schema evolution drift logs in schemaLocation and enforces data contracts when upstream producers introduce breaking column type changes.",
+      "businessAnalyst": "Gains reliable, zero-data-loss ingestion where unexpected source fields are preserved in _rescued_data until promoted into Silver."
+    },
+    "technicalMechanisms": [
+      "RocksDB embedded key-value state store inside cloudFiles checkpoint directory",
+      "Cloud storage event queue subscription (Azure Event Grid / AWS SQS / GCP Pub/Sub)",
+      "Inferred schema JSON versioning under cloudFiles.schemaLocation",
+      "AvailableNow multi-microbatch incremental drain scheduler"
+    ],
+    "failureModesAndTriage": [
+      "Duplicate Records After Checkpoint Reset: Deleting checkpointLocation forces full bucket re-ingestion; restore checkpoint from backup or use modifiedAfter/idempotent MERGE.",
+      "Silent Data Type Coercion Loss: Source string arrived in an integer column; inspect _rescued_data column and pin explicit cloudFiles.schemaHints."
+    ],
+    "governanceAndCompliance": [
+      "Store checkpointLocation and schemaLocation in governed Unity Catalog External Locations with strict RBAC",
+      "Monitor _rescued_data non-null row counts as a first-class data quality SLA metric"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/blob/main/pyspark/knowledge_base/04_production_pipelines_streaming_and_governance.md"
+  },
+  {
+    "id": "databricks-compute-cost-photon-matrix",
+    "title": "Databricks Compute Cost & Photon Break-Even Matrix",
+    "subtitle": "Classic Jobs vs Serverless vs SQL Warehouses and Mathematical Photon DBU Break-Even Analysis",
+    "category": "Platform Landscape",
+    "image": "/diagrams/databricks_compute_cost_photon_matrix.webp",
+    "tags": [
+      "Databricks",
+      "FinOps",
+      "Photon",
+      "Serverless",
+      "DBSQL",
+      "DBU Cost",
+      "Compute Selection"
+    ],
+    "description": "Decision matrix for selecting the right Databricks compute tier (Classic Jobs, Serverless Jobs, Serverless SQL Warehouses, All-Purpose) and calculating the exact Photon FinOps break-even point. Demonstrates when Photon's ~2x DBU rate saves total money via 3x-5x C++ vectorized speedups, and when Python-UDF-bound jobs lose money on Photon.",
+    "architectNotes": "Evaluate total cost per completed run = (DBU/hr x DBU_price + VM_cost/hr) x wall_clock_hours. Photon is a net cost saver whenever wall-clock runtime drops more than the DBU rate uplift (typically >2x speedup on scan/join/aggregation-heavy SQL & DataFrame jobs). Disable Photon on jobs bottlenecked by row-by-row Python UDFs, external REST API calls, or single-threaded driver code.",
+    "keyPoints": [
+      "Total Cost Formula: Compare total dollars per completed batch (DBU + cloud VM + idle boot time), never DBU/hr rate alone.",
+      "Photon Break-Even Rule: Photon pays for itself on Parquet/Delta scans, wide hash joins, MERGE, and SQL aggregations where vectorized C++ runs 2.5x-6x faster.",
+      "Photon Anti-Patterns: Row-by-row Python UDFs, driver-bound loops, and small <5 minute orchestration jobs fall back to JVM and pay higher DBUs with zero speedup.",
+      "Serverless Jobs & SQL: Eliminates 3-5 minute classic VM spin-up waste on short frequent jobs and bursty BI concurrency.",
+      "Classic Jobs Compute: Preferred when you need custom init scripts, specific NVMe/memory VM ratios, or deterministic fixed worker topologies."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines enterprise compute tier guardrails, Serverless vs Classic adoption criteria, and automated FinOps anomaly alerts via system.billing.usage.",
+      "seniorDe": "Runs controlled A/B Photon benchmarks inspecting Spark UI Photon coverage percentage before enabling Photon across production workflows.",
+      "dataEngineer": "Replaces row-by-row Python UDFs with native Spark SQL expressions so workloads stay 100% inside the Photon vectorized engine.",
+      "steward": "Reviews monthly DBU chargeback attribution by workspace, job tag, and business domain.",
+      "businessAnalyst": "Runs interactive Power BI and ad-hoc queries on auto-scaling Serverless SQL Warehouses with sub-second warm startup."
+    },
+    "technicalMechanisms": [
+      "Photon C++ SIMD vectorized execution engine vs JVM WholeStageCodegen fallback",
+      "system.billing.usage and system.lakeflow.job_run_timeline cost-per-run attribution",
+      "Serverless warm compute pool instant attach vs Classic Azure/AWS VM provisioning",
+      "Spark UI SQL plan Photon node coverage inspection (PhotonScan, PhotonHashAggregate)"
+    ],
+    "failureModesAndTriage": [
+      "Higher Bill After Enabling Photon: Workload spends 70% of time in Python UDFs or driver loops; inspect Spark UI for Photon fallback warnings and either vectorize or disable Photon.",
+      "All-Purpose Cluster Runaway Spend: Production schedules accidentally attached to Interactive All-Purpose clusters (3x DBU rate); migrate immediately to Jobs or Serverless compute."
+    ],
+    "governanceAndCompliance": [
+      "Enforce mandatory cost-center and environment cluster tags via Unity Catalog & Cluster Policies",
+      "Set workspace budget alerts and automatic termination timeouts on all interactive clusters"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/blob/main/pyspark/knowledge_base/01_spark_execution_and_cluster_sizing.md"
+  },
+  {
+    "id": "spark-01-driver-executors-lazy-eval",
+    "title": "Apache Spark: Driver, Executors & Lazy Evaluation",
+    "subtitle": "Driver JVM Coordination, Cluster Manager Allocation, Transformations vs Actions, and Catalyst Optimization",
+    "category": "Compute & Optimization",
+    "image": "/diagrams/spark_01_driver_executors_lazy_eval.webp",
+    "tags": [
+      "Apache Spark",
+      "Driver",
+      "Executors",
+      "Lazy Evaluation",
+      "Catalyst",
+      "DAGScheduler"
+    ],
+    "description": "Foundational visual blueprint of Apache Spark's distributed runtime architecture and lazy evaluation model. Shows how the Driver JVM builds an unresolved logical plan across chained transformations, optimizes it with Catalyst predicate pushdown and column pruning, and dispatches parallel tasks to Executor core slots only when an Action fires.",
+    "architectNotes": "Lazy evaluation is Spark's primary optimization lever: deferring execution until an Action allows Catalyst to reorder filters before joins, prune unused Parquet columns, and fuse narrow operations into a single whole-stage JVM/Photon pipeline. Protect the Driver JVM by banning unbounded collect() and toPandas() calls on large DataFrames.",
+    "keyPoints": [
+      "Driver JVM Responsibilities: Hosts SparkSession, Catalyst Optimizer, DAGScheduler, and TaskScheduler; never processes bulk data unless misused.",
+      "Executor Parallelism: Each executor receives dedicated CPU cores (task slots) and JVM/off-heap memory from the Cluster Manager (Databricks, K8s, YARN).",
+      "Transformations Are Lazy: filter(), select(), withColumn(), and join() only append nodes to the logical lineage graph.",
+      "Actions Trigger Execution: write(), count(), collect(), and show() compile the DAG into physical stages and dispatch tasks.",
+      "Driver OOM Guardrail: Pulling gigabytes back to the driver via collect() crashes the entire Spark application."
+    ],
+    "personaBreakdown": {
+      "architect": "Designs multi-tenant Spark execution topologies separating lightweight driver coordination from elastic worker pools.",
+      "seniorDe": "Inspects explain('extended') plans to verify Catalyst predicate pushdown and column pruning before jobs hit production.",
+      "dataEngineer": "Chains declarative DataFrame transformations cleanly and avoids premature actions like count() inside production loops.",
+      "steward": "Verifies deterministic lineage from source tables to target outputs through Catalyst logical plan audit logs.",
+      "businessAnalyst": "Understands why query validation is instantaneous while materializing large result exports consumes cluster compute."
+    },
+    "technicalMechanisms": [
+      "Catalyst Logical Plan -> Analyzed Plan -> Optimized Plan -> Physical Plan pipeline",
+      "DAGScheduler stage-splitting at ShuffleDependency boundaries",
+      "TaskScheduler RPC dispatch and heartbeat monitoring with Executor JVMs",
+      "Parquet column pruning and filter pushdown into storage readers"
+    ],
+    "failureModesAndTriage": [
+      "Driver OutOfMemoryError During Analysis/Collection: Caused by collect(), toPandas(), or huge broadcast joins; aggregate in executors or write directly to Delta.",
+      "Repeated Recomputation of Upstream Lineage: Multiple actions called on an uncached DataFrame; persist intermediate DataFrame or materialize a Delta checkpoint."
+    ],
+    "governanceAndCompliance": [
+      "Disable direct driver file-system exports of sensitive PII tables in shared workspaces",
+      "Enforce Unity Catalog table-level access controls inside Catalyst analyzer before physical execution"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/pyspark"
+  },
+  {
+    "id": "spark-02-partitions-narrow-vs-wide",
+    "title": "Apache Spark: Partitions & Narrow vs. Wide Shuffles",
+    "subtitle": "128-256 MB Partition Sweet Spot, Pipelined Narrow Ops, All-to-All Wide Shuffles, and repartition vs coalesce",
+    "category": "Compute & Optimization",
+    "image": "/diagrams/spark_02_partitions_narrow_vs_wide.webp",
+    "tags": [
+      "Apache Spark",
+      "Partitions",
+      "Narrow Transformation",
+      "Wide Shuffle",
+      "repartition",
+      "coalesce"
+    ],
+    "description": "Visual breakdown of Spark data partitioning and the physical cost boundary between narrow and wide transformations. Contrasts zero-network pipelined narrow operations (filter, map, select) against all-to-all disk-and-network wide shuffles (groupBy, join, distinct, repartition), and explains when to use coalesce() versus repartition().",
+    "architectNotes": "Every wide transformation writes shuffle files to local disk and transfers them across the network, creating a hard stage boundary. Always push filters and column projections BEFORE wide transformations to shrink shuffle bytes, target 128-256 MB per partition, and use coalesce() (narrow) to reduce output files without triggering a full shuffle.",
+    "keyPoints": [
+      "1 Partition = 1 Task = 1 Core: Partition count directly dictates maximum parallelism and per-task memory pressure.",
+      "Target Sweet Spot: Aim for 128-256 MB per partition; too few causes OOM/spill, too many causes scheduler overhead and tiny output files.",
+      "Narrow Transformations: Each child partition depends on at most one parent partition — executed in-memory inside a single pipelined stage.",
+      "Wide Transformations: Require all-to-all data exchange across executors (Shuffle Write -> Network -> Shuffle Read) and split the DAG into a new stage.",
+      "coalesce() vs repartition(): coalesce() narrows partitions without a full shuffle (can skew upstream parallelism); repartition() performs a full hash/range shuffle for even distribution."
+    ],
+    "personaBreakdown": {
+      "architect": "Sets lakehouse file-size targets (128 MB-1 GB) and shuffle network budgets for distributed ETL pipelines.",
+      "seniorDe": "Eliminates redundant shuffles by aligning join/aggregation keys, pushing filters early, and auditing Exchange nodes in physical plans.",
+      "dataEngineer": "Uses coalesce() safely before sinks or relies on Delta Optimized Writes instead of manual repartition() calls.",
+      "steward": "Prevents small-file metadata bloat in cloud object storage that degrades catalog scan performance.",
+      "businessAnalyst": "Benefits from faster downstream SQL scans over evenly sized Parquet files."
+    },
+    "technicalMechanisms": [
+      "WholeStageCodegen pipelining across consecutive narrow transformations",
+      "SortShuffleWriter local disk spill + ShuffleBlockFetcherIterator network fetch",
+      "HashPartitioning vs RangePartitioning distribution in repartition()",
+      "Delta Lake optimizeWrite automatic bin-packing before commit"
+    ],
+    "failureModesAndTriage": [
+      "Upstream Parallelism Collapsed by coalesce(1): Placing coalesce(1) collapses the entire preceding narrow stage to 1 core; avoid coalesce(1) on large datasets or trigger a barrier first.",
+      "Small-File Explosion on Sink: Writing 2,000 tiny partitions produces 2,000 KB-sized Parquet files; enable AQE coalescing and Delta optimizeWrite."
+    ],
+    "governanceAndCompliance": [
+      "Encrypt shuffle spill data in transit (spark.authenticate / TLS) and at rest on ephemeral NVMe volumes",
+      "Control cloud object storage LIST/PUT API costs by preventing small-file proliferation"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/pyspark"
+  },
+  {
+    "id": "spark-03-jobs-stages-tasks-skew",
+    "title": "Apache Spark: Jobs, Stages, Tasks & Data Skew",
+    "subtitle": "Execution Hierarchy, 199/200 Straggler Signature, Hot-Key/NULL Skew Root Causes, and 3 Proven Remediations",
+    "category": "Compute & Optimization",
+    "image": "/diagrams/spark_03_jobs_stages_tasks_skew.webp",
+    "tags": [
+      "Apache Spark",
+      "Jobs Stages Tasks",
+      "Data Skew",
+      "Straggler",
+      "AQE Skew Join",
+      "Key Salting"
+    ],
+    "description": "Execution hierarchy and skew remediation blueprint showing how an Action spawns Jobs, wide shuffles split Jobs into Stages, and partitions execute as parallel Tasks. Diagnoses the classic 199/200 stuck-task straggler signature caused by NULL or hot-key concentration and compares AQE skew join, Broadcast Hash Join, and Two-Phase Key Salting.",
+    "architectNotes": "Data skew turns a 200-core cluster into a single-core bottleneck. First check if the skewed key is NULL or a sentinel value ('UNKNOWN', '-1') that can be filtered or split before the join. Next rely on AQE skewJoin (enabled by default in DBR) or Broadcast Hash Join for small dimensions; reserve manual key salting for skewed aggregations or huge-to-huge joins where AQE cannot split.",
+    "keyPoints": [
+      "Execution Hierarchy: 1 Action -> 1+ Jobs -> Stages (split at shuffles) -> Tasks (1 per partition).",
+      "Straggler Signature: 199/200 tasks finish in 5 seconds while 1 task runs for 45 minutes and spills gigabytes to disk.",
+      "Common Skew Culprits: High-frequency NULL keys, default sentinel IDs ('N/A', 0), or viral/enterprise whale accounts.",
+      "Fix 1 — AQE Skew Join: Automatically detects oversized shuffle partitions at runtime and splits them into balanced sub-tasks.",
+      "Fix 2 & 3 — Broadcast or Salting: Broadcast eliminates shuffle completely for small tables; Two-Phase Salting spreads hot aggregation keys across N buckets."
+    ],
+    "personaBreakdown": {
+      "architect": "Designs resilient ingestion and aggregation patterns that isolate hot keys and prevent single-tenant skew from breaching platform SLAs.",
+      "seniorDe": "Diagnoses skew quantiles in Spark UI, verifies AQE SkewJoin markers in the SQL DAG, and implements salted aggregations when needed.",
+      "dataEngineer": "Handles NULL/sentinel join keys explicitly (filtering or isolating NULLs before inner/left joins) and monitors task skew metrics.",
+      "steward": "Works with upstream producers to standardize nullability contracts and eliminate overloaded default keys.",
+      "businessAnalyst": "Gets consistent dashboard refresh times even during Black Friday or month-end settlement volume spikes."
+    },
+    "technicalMechanisms": [
+      "AQE OptimizeSkewedJoin runtime shuffle-map statistics detection and partition splitting",
+      "Two-phase salted aggregation (append random salt 0..N-1 -> partial agg -> strip salt -> final agg)",
+      "BroadcastHashJoin shuffle elimination for skewed fact-to-dimension joins",
+      "Spark UI Event Timeline & Task Metrics quantile comparison"
+    ],
+    "failureModesAndTriage": [
+      "AQE Skew Join Did Not Trigger: Occurs on skewed groupBy aggregations (AQE skew optimization targets joins) or when partition size is below skewedPartitionThresholdInBytes; apply two-phase salting.",
+      "NULL Key Explosion in Join: Millions of NULL keys hash to the exact same reducer; filter NULLs prior to inner join or split NULLs before left join and union back."
+    ],
+    "governanceAndCompliance": [
+      "Preserve exact row counts and null semantics when splitting skewed NULL branches",
+      "Log skew anomalies for upstream data quality monitoring"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/pyspark/experiments"
+  },
+  {
+    "id": "spark-04-joins-caching-persist",
+    "title": "Apache Spark: Join Strategies & Caching / Persist",
+    "subtitle": "Broadcast vs Sort-Merge Joins, Lazy Cache Semantics, Storage Levels, and Unified Memory Contention",
+    "category": "Compute & Optimization",
+    "image": "/diagrams/spark_04_joins_caching_persist.webp",
+    "tags": [
+      "Apache Spark",
+      "Broadcast Join",
+      "Sort-Merge Join",
+      "cache",
+      "persist",
+      "Unified Memory"
+    ],
+    "description": "Operational guide to Spark join selection and memory persistence. Contrasts Broadcast Hash Join (zero shuffle, driver-bound) with Sort-Merge Join (full shuffle + sort, scales to terabytes) and details how lazy cache()/persist() shares Spark's Unified Memory pool with execution buffers — and why forgetting unpersist() starves downstream shuffles.",
+    "architectNotes": "Caching is NOT free: cached blocks occupy the Storage side of Unified Memory, shrinking the Execution memory available for joins and aggregations. Only cache a DataFrame when it is reused multiple times across expensive branches AND fits comfortably in memory; prefer MEMORY_AND_DISK over MEMORY_ONLY, and always call unpersist() immediately after the final consumer completes.",
+    "keyPoints": [
+      "Broadcast Hash Join: Zero shuffle on the large table; fast when the small table is below autoBroadcastJoinThreshold (and fits safely in Driver + Executor RAM).",
+      "Sort-Merge Join: Shuffles and sorts both sides by join key; scales to arbitrarily large tables when both sides exceed broadcast memory.",
+      "Lazy Caching: df.cache() does nothing until an Action triggers materialization; calling cache() on a DataFrame used only once slows the job down.",
+      "Unified Memory Contention: Storage Memory (cached RDDs/DataFrames) and Execution Memory (shuffles/joins/sorts) share one pool — over-caching causes shuffle spill.",
+      "Mandatory Cleanup: Call df.unpersist() as soon as branching logic finishes, or materialize reusable checkpoints to Delta tables instead."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines standards for intermediate Delta table materialization vs transient in-memory caching across multi-hop pipelines.",
+      "seniorDe": "Audits Spark UI Storage tab and SQL physical plans to eliminate counterproductive cache() calls and unsafe broadcast hints.",
+      "dataEngineer": "Uses broadcast() hints judiciously on verified small dimensions, chooses MEMORY_AND_DISK when caching is warranted, and always calls unpersist().",
+      "steward": "Ensures intermediate cached datasets containing sensitive columns are never leaked across multi-user sessions.",
+      "businessAnalyst": "Benefits from faster iterative BI transformations without unexpected cluster OOM failures."
+    },
+    "technicalMechanisms": [
+      "UnifiedMemoryManager dynamic boundary between Storage (R=0.5) and Execution memory",
+      "BroadcastExchangeExec driver collection + BitTorrent-style TorrentBroadcast distribution",
+      "StorageLevel.MEMORY_AND_DISK deserialized/serialized block eviction to local disk",
+      "Databricks Disk Cache (formerly Delta Cache) transparent NVMe Parquet caching"
+    ],
+    "failureModesAndTriage": [
+      "BroadcastTimeoutException or Driver OOM: Forced broadcast() hint on a table that grew to gigabytes; remove manual hint and let AQE dynamically switch based on runtime stats.",
+      "Job Slower After Adding .cache(): DataFrame was only read once or evicted execution buffers causing heavy spill; remove .cache() or persist to Delta."
+    ],
+    "governanceAndCompliance": [
+      "Use Databricks Disk Cache over manual RDD caching for automatic encryption and lifecycle management",
+      "Clear cached DataFrames with unpersist(blocking=True) at notebook/job teardown"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/pyspark/experiments"
+  },
+  {
+    "id": "spark-05-aqe-file-formats-pruning",
+    "title": "Apache Spark: Adaptive Query Execution & File Pruning",
+    "subtitle": "Runtime AQE Re-Planning, CSV vs Parquet vs Delta Lake, Column/Min-Max Pruning, and Liquid Clustering",
+    "category": "Compute & Optimization",
+    "image": "/diagrams/spark_05_aqe_file_formats_pruning.webp",
+    "tags": [
+      "Apache Spark",
+      "AQE",
+      "Parquet",
+      "Delta Lake",
+      "Data Skipping",
+      "Pruning",
+      "Liquid Clustering"
+    ],
+    "description": "End-to-end view of how Spark 3.x/4.0 combines runtime Adaptive Query Execution (AQE) with columnar storage pruning to eliminate 90%+ of I/O and shuffle waste. Covers AQE's three runtime optimizations (coalescing shuffle partitions, dynamic Sort-Merge-to-Broadcast switching, and skew splitting) alongside Parquet/Delta column pruning, min/max footer skipping, and Liquid Clustering.",
+    "architectNotes": "Fast Spark queries read as little data as possible and adapt when reality diverges from static estimates. Store analytical tables in Delta Parquet (never CSV/JSON beyond raw landing), write sargable filter predicates that avoid wrapping indexed columns in functions, and let AQE dynamically coalesce post-shuffle partitions and convert Sort-Merge joins to Broadcast after filters shrink a table.",
+    "keyPoints": [
+      "AQE Optimization 1 — Coalesce Partitions: Dynamically merges tiny post-shuffle partitions into ~64-128 MB targets without manual tuning.",
+      "AQE Optimization 2 — Dynamic Join Switch: Converts Sort-Merge Join to Broadcast Hash Join at runtime if filters shrink one side below threshold.",
+      "AQE Optimization 3 — Skew Join Split: Detects and splits straggler shuffle partitions automatically using live stage statistics.",
+      "Column & Min/Max Pruning: Parquet + Delta _delta_log stats skip entire files and row groups without decompressing unneeded columns.",
+      "Sargable Predicates: Filtering WHERE event_date >= '2026-01-01' prunes files; wrapping columns in YEAR(event_date) = 2026 disables pruning."
+    ],
+    "personaBreakdown": {
+      "architect": "Standardizes lakehouse storage on Delta Parquet + Liquid Clustering and mandates AQE across all Spark 3.5+/4.0 runtimes.",
+      "seniorDe": "Verifies AdaptiveSparkPlan(isFinalPlan=true) and PushedFilters in Spark UI to confirm runtime pruning and join switching.",
+      "dataEngineer": "Writes sargable filter predicates, avoids unnecessary SELECT * scans, and converts raw CSV/JSON feeds to Delta in Bronze.",
+      "steward": "Maintains Delta table statistics and schema governance so query engines prune data reliably.",
+      "businessAnalyst": "Runs interactive queries over multi-terabyte tables in seconds thanks to transparent file and column pruning."
+    },
+    "technicalMechanisms": [
+      "AdaptiveSparkPlanExec runtime re-optimization at shuffle stage boundaries",
+      "Parquet columnar dictionary/RLE encoding + row-group min/max footer statistics",
+      "Delta Lake transaction log checkpoint stats JSON for file-level data skipping",
+      "Dynamic Partition Pruning (DPP) pushing dimension filter bitmaps into fact table scans"
+    ],
+    "failureModesAndTriage": [
+      "Full Table Scan Despite Filter Predicate: Column wrapped in non-sargable UDF/expression (e.g., cast(date_col as string)); rewrite predicate against raw typed column.",
+      "AQE Disabled or Ignored: Legacy cluster config set spark.sql.adaptive.enabled=false; re-enable AQE and remove rigid static broadcast/partition overrides."
+    ],
+    "governanceAndCompliance": [
+      "Enforce Delta Lake open format standards to prevent proprietary lock-in and maintain ACID auditability",
+      "Monitor scan-to-output byte ratios in System Tables to flag unpruned queries"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/pyspark"
+  },
+  {
+    "id": "enterprise-devsecops-scanner-pipeline",
+    "title": "Enterprise DevSecOps Quality Gates & Supply-Chain Pipeline",
+    "subtitle": "Shift-Left SAST/DAST/SCA Gates (SonarQube, Fortify, Trivy), SBOM Attestation, and Cosign Artifact Signing",
+    "category": "Governance & Security",
+    "image": "/diagrams/enterprise_devsecops_scanner_pipeline.webp",
+    "tags": [
+      "DevSecOps",
+      "SonarQube",
+      "Fortify",
+      "Trivy",
+      "Cosign",
+      "SBOM",
+      "CI/CD",
+      "Supply Chain"
+    ],
+    "description": "Defense-in-depth CI/CD security pipeline for regulated enterprise data platforms. Maps every automated quality and security gate from local pre-commit hooks through PR static analysis (SonarQube, Fortify SAST), dependency/container vulnerability scanning (Trivy SCA), SPDX/CycloneDX SBOM generation, keyless Cosign artifact signing, and policy-gated production promotion.",
+    "architectNotes": "Security gates must fail fast and deterministically without becoming rubber-stamp bottlenecks. Run fast secret/lint/unit checks synchronously on every PR (<3 minutes), enforce zero Critical/High CVEs with Trivy + SonarQube Quality Gates before merge, and sign every immutable release artifact with keyless OIDC Cosign so production clusters only execute verified builds.",
+    "keyPoints": [
+      "Shift-Left PR Gates: Block SQL injection, hardcoded secrets, and high-severity bugs before code ever merges to main.",
+      "Multi-Layer Scanning: Combine SAST (Fortify/SonarQube), SCA dependency scanning, IaC misconfiguration checks, and container CVE scanning (Trivy).",
+      "Software Bill of Materials (SBOM): Generate machine-readable SPDX/CycloneDX manifests per build for rapid zero-day CVE impact triage.",
+      "Cryptographic Provenance: Sign release artifacts and container images with Cosign (OIDC keyless signing) and verify signatures at deploy time.",
+      "Auditable Exception Workflow: Time-bound risk waivers require security sign-off and automated expiration rather than silent rule disabling."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines enterprise DevSecOps policy thresholds, SLSA provenance levels, and zero-trust promotion gates across DEV/UAT/PROD.",
+      "seniorDe": "Integrates SonarQube, Trivy, Gitleaks, and Cosign templates into GitHub Actions and Azure DevOps YAML pipelines.",
+      "dataEngineer": "Resolves SAST/SCA findings locally before PR review and keeps Python/PySpark/IaC dependencies pinned and patched.",
+      "steward": "Tracks SBOM inventories and compliance evidence required for SOC 2, ISO 27001, and banking regulator audits.",
+      "businessAnalyst": "Operates on data platforms hardened against supply-chain tampering and unpatched zero-day vulnerabilities."
+    },
+    "technicalMechanisms": [
+      "SAST taint-flow analysis (Fortify / SonarQube) + Quality Gate webhook enforcement",
+      "Trivy vulnerability database matching against OS packages and Python/Node lockfiles",
+      "CycloneDX / SPDX SBOM generation archived alongside Nexus/ACR build artifacts",
+      "Sigstore Cosign OIDC keyless signature & Rekor transparency log verification"
+    ],
+    "failureModesAndTriage": [
+      "Zero-Day CVE Breaks All Production Deploys: Query archived SBOMs across repos to pinpoint affected services, apply targeted dependency pin/patch, and expedite emergency hotfix lane.",
+      "Alert Fatigue from Noisy SAST Rules: Tune baseline profiles, separate blocking Critical/High gates from advisory Medium warnings, and enforce diff-only PR quality gates."
+    ],
+    "governanceAndCompliance": [
+      "Satisfies DORA, NIS2, SOC 2 Type II, and banking change-management segregation-of-duties controls",
+      "Immutable build attestation links every production deployment back to a reviewed Git commit SHA"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/modules/11_enterprise_devsecops_and_security_gates"
+  },
+  {
+    "id": "secret-scanning-defense-in-depth",
+    "title": "4-Layer Secret Scanning Defense-in-Depth & Credential Lifecycle",
+    "subtitle": "Pre-Commit Gitleaks, CI PR Diff Gates, GitHub Push Protection, and Automated Credential Revocation",
+    "category": "Governance & Security",
+    "image": "/diagrams/secret_scanning_defense_in_depth.webp",
+    "tags": [
+      "Secret Scanning",
+      "Gitleaks",
+      "Push Protection",
+      "OIDC",
+      "Key Vault",
+      "Incident Response"
+    ],
+    "description": "Four-layer defense-in-depth architecture for preventing and containing credential leaks across data engineering repositories. Combines local pre-commit Gitleaks hooks, CI PR diff scanning, repository-level GitHub Push Protection, and automated revocation/rotation runbooks backed by keyless OIDC and cloud Key Vaults.",
+    "architectNotes": "Once a static secret hits a remote Git commit, assume immediate compromise — deleting it in a follow-up commit does NOT remove it from Git history. Eliminate static secrets structurally via GitHub/Azure OIDC workload identity federation and Managed Identities, and treat any secret-scanner hit as a mandatory Revoke -> Rotate -> Audit -> Scrub incident.",
+    "keyPoints": [
+      "Layer 1 — Local Pre-Commit: Gitleaks hooks intercept accidental API keys, SAS tokens, and connection strings before git commit succeeds.",
+      "Layer 2 — GitHub Push Protection: Blocks pushes containing known cloud/SaaS token patterns at the Git server boundary.",
+      "Layer 3 — CI/CD & Scheduled History Scans: Scans full PR diffs and runs periodic repository-wide history audits with custom regex rules.",
+      "Layer 4 — Automated Revocation & Rotation: Immediately invalidates leaked credentials, rotates secrets in Key Vault/KMS, and audits cloud access logs.",
+      "Structural Elimination: Replace long-lived service principal secrets with keyless OIDC federation and Managed Identities."
+    ],
+    "personaBreakdown": {
+      "architect": "Mandates keyless OIDC authentication and 4-layer secret prevention controls across all organizational Git repositories.",
+      "seniorDe": "Configures .gitleaks.toml allowlists, pre-commit hooks, CI workflows, and automated Key Vault secret rotation pipelines.",
+      "dataEngineer": "Uses Databricks Secrets / Azure Key Vault references and Managed Identities instead of pasting tokens into notebooks or .env files.",
+      "steward": "Audits secret-exposure incident logs, verifies revocation timestamps, and enforces zero-credential policy compliance.",
+      "businessAnalyst": "Connects to BI semantic models via SSO/Entra ID rather than shared service-account passwords."
+    },
+    "technicalMechanisms": [
+      "Gitleaks Shannon entropy + regex pattern detection on staged diffs and commit trees",
+      "GitHub Secret Scanning Push Protection & partner token revocation webhooks",
+      "Keyless OIDC JWT short-lived token exchange (zero stored client secrets)",
+      "git-filter-repo history rewrite + forced credential rotation incident playbook"
+    ],
+    "failureModesAndTriage": [
+      "Secret Accidentally Pushed to Public/Internal Repo: Revoke the credential IMMEDIATELY first (before scrubbing Git history), inspect CloudTrail/Azure Activity logs for unauthorized access, rotate in Key Vault, then scrub history.",
+      "False Positive Blocking Urgent Hotfix: Add a tightly scoped path/fingerprint entry in .gitleaks.toml with peer review rather than disabling the scanner."
+    ],
+    "governanceAndCompliance": [
+      "Zero hardcoded credentials policy enforced across all source control and CI logs",
+      "Mandatory incident audit trail proving revocation SLA (<15 minutes) for exposed tokens"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/modules/11_enterprise_devsecops_and_security_gates"
+  },
+  {
+    "id": "ansible-data-platform-automation-architecture",
+    "title": "Ansible, Packer & Terraform Data Platform Automation",
+    "subtitle": "Immutable Golden Images (Packer), Cloud Infrastructure Provisioning (Terraform), and Idempotent Configuration (Ansible)",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/ansible_data_platform_automation_architecture.webp",
+    "tags": [
+      "Ansible",
+      "Packer",
+      "Terraform",
+      "IaC",
+      "Self-Hosted IR",
+      "Configuration Management",
+      "GitOps"
+    ],
+    "description": "Unified Infrastructure-as-Code and configuration management architecture combining Packer for hardened immutable golden images, Terraform for declarative cloud resource provisioning (VNets, Key Vault, Databricks, Self-Hosted IR VMs), and Ansible for idempotent OS hardening, agent installation, and zero-drift fleet operations.",
+    "architectNotes": "Use each automation tool strictly in its strength zone: Packer bakes immutable OS/runtime dependencies at build time, Terraform provisions cloud infrastructure and state-managed networking, and Ansible handles idempotent host configuration, CIS hardening, and orchestrated rolling upgrades across Self-Hosted Integration Runtimes, Kafka brokers, and Airflow workers.",
+    "keyPoints": [
+      "Packer Immutable Golden Images: Pre-bake hardened Linux/Windows images with security agents, Python/Java runtimes, and CIS benchmarks.",
+      "Terraform Declarative State: Provision VNets, Private Endpoints, Storage Accounts, Databricks workspaces, and VM scale sets with remote state locking.",
+      "Ansible Idempotent Playbooks: Agentless SSH/WinRM automation ensuring repeatable host configuration with zero manual SSH drift.",
+      "Dynamic Cloud Inventories: Target Azure/AWS hosts automatically by tags (env=prod, role=shir) without maintaining static IP files.",
+      "Rolling Zero-Downtime Patching: Use Ansible serial batches and health-check gates to patch Self-Hosted IR and Airflow nodes safely."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines clear separation of concerns between Packer (build), Terraform (provision), and Ansible (configure/operate) across hybrid cloud estates.",
+      "seniorDe": "Authors reusable Terraform modules and Ansible roles tested via Molecule/ansible-lint inside GitOps CI pipelines.",
+      "dataEngineer": "Deploys and patches Self-Hosted IR nodes, Airflow workers, and Bastion jump hosts via pull requests instead of manual portal clicks.",
+      "steward": "Audits CIS compliance drift reports and change tickets linked to immutable GitOps infrastructure runs.",
+      "businessAnalyst": "Relies on highly available hybrid data gateways and scheduled pipelines immune to configuration drift outages."
+    },
+    "technicalMechanisms": [
+      "Packer HCL2 image pipelines publishing versioned images to Azure Compute Gallery / AWS AMI",
+      "Terraform remote state locking (ADLS/S3 + DynamoDB) and plan/apply GitOps gates",
+      "Ansible Vault / Key Vault dynamic secret lookup plugins (zero plaintext inventory passwords)",
+      "Idempotent task check-mode (--check --diff) drift detection schedules"
+    ],
+    "failureModesAndTriage": [
+      "Terraform State Lock Stuck After Interrupted CI Run: Verify no active apply is running, inspect lock metadata, and safely release via terraform force-unlock.",
+      "Configuration Drift on Hybrid Self-Hosted IR Fleet: Run Ansible in --check --diff mode to surface manual ad-hoc edits, then converge fleet via approved playbook run."
+    ],
+    "governanceAndCompliance": [
+      "Eliminates manual ClickOps in production via break-glass-only privileged access",
+      "Full Git audit trail for every firewall rule, VM patch, and IAM role assignment"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/modules/15_ansible_configuration_management_and_automation"
+  },
+  {
+    "id": "python-fullstack-flagship-architecture",
+    "title": "Banking Data Engineering & Intelligence Platform (Flagship)",
+    "subtitle": "20-Module Full-Stack Python Architecture: FastAPI, Polars/DuckDB, Streamlit, and 32 Banking Controls",
+    "category": "Platform Landscape",
+    "image": "/diagrams/python_fullstack_flagship_architecture.webp",
+    "tags": [
+      "Python Full-Stack",
+      "FastAPI",
+      "Polars",
+      "DuckDB",
+      "Streamlit",
+      "Banking Platform",
+      "Governance"
+    ],
+    "description": "End-to-end architecture of the 20-module Flagship Banking Data Engineering & Intelligence Platform from Track 6. Integrates FastAPI transactional services, ACID double-entry ledger storage, Polars + Apache Arrow + DuckDB analytical pipelines, automated data quality control centres, Streamlit operational dashboards, and 32 regulated banking controls.",
+    "architectNotes": "Modern data engineers increasingly own full-stack data products — not just batch notebooks. This reference architecture enforces strict boundary separation: Pydantic v2 + Decimal(ROUND_HALF_EVEN) at the API/ledger boundary, Arrow zero-copy interchange between Polars and DuckDB for analytical workloads, and immutable audit logging + RBAC across every operational control plane.",
+    "keyPoints": [
+      "Transactional API Layer: FastAPI + Pydantic v2 + SQLAlchemy 2 with strict idempotency keys and correlation IDs.",
+      "Zero-Copy Analytical Core: Polars, PyArrow, and DuckDB process millions of ledger and reconciliation rows in-memory at C++/Rust speed.",
+      "32 Banking Governance Controls: Enforces maker-checker approvals, PII masking, audit trails, reconciliation break alerts, and regulatory lineage.",
+      "Operational Control Plane: Streamlit & API-backed portals for data quality triage, release management, and exception resolution.",
+      "Production Engineering Rigor: Typed Python 3.12+ (mypy strict), pytest test suites, uv reproducible lockfiles, and containerized CI/CD."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines bounded contexts separating OLTP ledger microservices, analytical lakehouse pipelines, and governed AI/BI operational portals.",
+      "seniorDe": "Implements async FastAPI services, Polars and DuckDB reconciliation engines, and end-to-end integration test harnesses.",
+      "dataEngineer": "Builds typed ingestion, validation, and reconciliation modules with Decimal precision and deterministic replay guarantees.",
+      "steward": "Monitors the Data Quality Control Centre, reviews 32 banking control attestations, and signs off on reconciliation exceptions.",
+      "businessAnalyst": "Explores reconciled balances, exception queues, and regulatory KPIs via governed dashboards and DuckDB SQL views."
+    },
+    "technicalMechanisms": [
+      "FastAPI ASGI request lifecycle with Pydantic v2 validation and dependency injection",
+      "Apache Arrow zero-copy memory sharing between Polars DataFrames and DuckDB",
+      "SQLAlchemy 2 Unit-of-Work transactions with optimistic concurrency control",
+      "Structured JSON logging with OpenTelemetry trace/correlation ID propagation"
+    ],
+    "failureModesAndTriage": [
+      "Floating-Point Penny Drift in Reconciliation: Binary float arithmetic introduces 0.01 rounding errors; enforce Python Decimal with ROUND_HALF_EVEN and integer minor-unit storage.",
+      "API Latency Spike Under Batch Load: Analytical queries running on the OLTP database; offload heavy aggregations to DuckDB/Polars read replicas."
+    ],
+    "governanceAndCompliance": [
+      "32 banking controls mapped to BCBS 239, SOX, GDPR, and PSD2 operational resilience standards",
+      "Immutable append-only audit logs with actor identity, timestamp, and before/after state hashes"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/python-fullstack-engineering/flagship-platform"
+  },
+  {
+    "id": "fastapi-idempotent-double-entry-ledger",
+    "title": "FastAPI Idempotent API & Double-Entry Decimal Ledger",
+    "subtitle": "Idempotency-Key Deduplication, Decimal ROUND_HALF_EVEN Precision, ACID Double-Entry Invariants, and Outbox Events",
+    "category": "Data Modeling & Architecture",
+    "image": "/diagrams/fastapi_idempotent_double_entry_ledger.webp",
+    "tags": [
+      "FastAPI",
+      "Double-Entry Ledger",
+      "Idempotency",
+      "Decimal",
+      "Outbox Pattern",
+      "ACID",
+      "Banking"
+    ],
+    "description": "Mission-critical financial API and data modeling blueprint showing how to build retry-safe payment and ledger services in Python. Combines HTTP Idempotency-Key locking, exact Decimal(ROUND_HALF_EVEN) monetary arithmetic, immutable double-entry debit/credit journal invariants (sum == 0), and the Transactional Outbox pattern for guaranteed downstream event delivery.",
+    "architectNotes": "Never model financial balances as mutable single-column overwrites or IEEE-754 floats. Every movement must be an immutable double-entry journal posting where SUM(debits) == SUM(credits), guarded by a unique idempotency_key constraint in the same ACID database transaction as the Outbox event record — eliminating dual-write inconsistencies between Postgres and Kafka.",
+    "keyPoints": [
+      "Idempotency-Key Contract: Clients send a unique UUID per transfer; duplicate retries return the original committed response without double-posting.",
+      "Exact Decimal Arithmetic: Use Python Decimal with Banker's Rounding (ROUND_HALF_EVEN) and NUMERIC(19,4) database columns — never float.",
+      "Double-Entry Accounting Invariant: Every transaction writes balanced debit and credit legs; balances are verifiable from immutable journal history.",
+      "Transactional Outbox Pattern: Commit ledger entries and outbox events atomically in one DB transaction; a CDC/relay worker publishes to Kafka.",
+      "Row-Level Concurrency Locking: Acquire deterministic account-order locks (SELECT ... FOR UPDATE) to prevent deadlocks and overdraft race conditions."
+    ],
+    "personaBreakdown": {
+      "architect": "Designs zero-loss financial ledger schemas, idempotency replay windows, and Outbox/Saga event topologies.",
+      "seniorDe": "Implements atomic SQLAlchemy transactions, deterministic lock ordering, and chaos tests verifying retry safety under network timeouts.",
+      "dataEngineer": "Consumes Outbox CDC events into Bronze/Silver Delta tables and reconciles analytical totals against the immutable ledger journal.",
+      "steward": "Verifies zero-sum ledger invariants daily and enforces immutable audit trails for regulatory financial reporting.",
+      "businessAnalyst": "Queries exact, auditable historical account balances and cash-flow statements with zero rounding discrepancies."
+    },
+    "technicalMechanisms": [
+      "Unique database index on (client_id, idempotency_key) with stored response payload hash",
+      "PostgreSQL NUMERIC(19,4) + Python decimal.Decimal(ROUND_HALF_EVEN) exact precision",
+      "Ordered SELECT ... FOR UPDATE row locking to eliminate cyclic transfer deadlocks",
+      "Transactional Outbox table polled via Debezium CDC into Kafka/Lakehouse"
+    ],
+    "failureModesAndTriage": [
+      "Duplicate Payment on Client Timeout Retry: Missing or non-atomic idempotency check; persist idempotency_key inside the exact same DB transaction as the journal entries.",
+      "Deadlock on Concurrent Bidirectional Transfers (A->B and B->A): Sort account IDs ascending before acquiring SELECT ... FOR UPDATE locks."
+    ],
+    "governanceAndCompliance": [
+      "Append-only ledger postings prohibit in-place UPDATE/DELETE; corrections require explicit reversing journal entries",
+      "Full financial auditability supporting SOX, PCI-DSS, and statutory reconciliation controls"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/python-fullstack-engineering/curriculum/05_backend_engineering"
+  },
+  {
+    "id": "python-concurrency-gil-asyncio-execution",
+    "title": "Python Concurrency: GIL, AsyncIO & Native Engines",
+    "subtitle": "CPython GIL Contention Boundaries, Event-Loop I/O Multiplexing, Multiprocessing, and GIL-Free Polars/Arrow/DuckDB",
+    "category": "Compute & Optimization",
+    "image": "/diagrams/python_concurrency_gil_asyncio_execution.webp",
+    "tags": [
+      "Python",
+      "GIL",
+      "AsyncIO",
+      "Multiprocessing",
+      "Polars",
+      "Apache Arrow",
+      "DuckDB",
+      "Concurrency"
+    ],
+    "description": "Execution model blueprint clarifying how to choose the right concurrency primitive in modern Python data engineering. Maps CPython's Global Interpreter Lock (GIL) boundaries across Threads, AsyncIO single-threaded event loops (high-concurrency I/O), Multiprocessing pools (CPU-bound Python), and GIL-free native Rust/C++ engines (Polars, PyArrow, DuckDB, NumPy).",
+    "architectNotes": "Do not throw threads at CPU-bound pure Python loops — the GIL serializes bytecode execution. Use AsyncIO for thousands of concurrent network/API/DB calls (never blocking the event loop with synchronous requests or heavy CPU work), use ProcessPoolExecutor for pure-Python CPU tasks, and push tabular data crunching into GIL-free native engines like Polars, Arrow, or DuckDB.",
+    "keyPoints": [
+      "CPython GIL Reality: Only one thread executes Python bytecode at a time per process; threads help I/O wait but hurt CPU-bound Python.",
+      "AsyncIO Event Loop: Multiplexes thousands of concurrent HTTP, database, and cloud storage I/O calls on a single OS thread with minimal RAM.",
+      "Event-Loop Blocking Trap: Calling synchronous time.sleep(), requests.get(), or heavy CPU parsing inside an async def freezes all concurrent requests.",
+      "Multiprocessing Isolation: Spawns separate OS processes (each with its own GIL) for CPU-bound Python workloads, trading IPC pickle overhead for true parallelism.",
+      "GIL-Free Native Engines: Polars (Rust/Rayon), DuckDB (C++), and PyArrow release the GIL completely and saturate all CPU cores via SIMD vectorization."
+    ],
+    "personaBreakdown": {
+      "architect": "Selects the right runtime concurrency architecture for ingestion connectors, FastAPI microservices, and high-throughput local/distributed transforms.",
+      "seniorDe": "Profiles event-loop lag, eliminates blocking calls via asyncio.to_thread() or async drivers (httpx, asyncpg), and benchmarks Polars vs Pandas.",
+      "dataEngineer": "Replaces slow row-by-row Python loops with vectorized Polars/DuckDB expressions and concurrent async API fetchers with semaphore rate limits.",
+      "steward": "Enforces bounded concurrency (asyncio.Semaphore) and retry backoff so ingestion workers do not DDoS upstream partner APIs.",
+      "businessAnalyst": "Receives faster data ingestion and responsive API-backed analytical tools without timeout errors."
+    },
+    "technicalMechanisms": [
+      "CPython GIL acquisition/release around C-extension I/O and native Rust/C++ kernels",
+      "AsyncIO epoll/kqueue non-blocking socket multiplexing with Semaphore backpressure",
+      "ProcessPoolExecutor IPC serialization vs shared-memory Arrow buffers",
+      "Polars Rayon work-stealing thread pool executing zero-copy Arrow expressions"
+    ],
+    "failureModesAndTriage": [
+      "FastAPI Service Freezes Under Load: Blocking synchronous SQL/HTTP call or CPU-heavy pandas loop inside async def route; switch to asyncpg/httpx or offload to worker thread/process pool.",
+      "Memory Explosion with Multiprocessing: Forked workers duplicate large in-memory DataFrames; switch to Polars/DuckDB native multithreading or Apache Arrow shared memory."
+    ],
+    "governanceAndCompliance": [
+      "Enforce explicit timeouts, circuit breakers, and concurrency semaphores on all external API integrations",
+      "Monitor p95/p99 event-loop latency and worker memory limits in production telemetry"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/python-fullstack-engineering/curriculum/03_advanced_python"
+  },
+  {
+    "id": "governed-banking-ai-hitl-architecture",
+    "title": "Governed Banking AI Assistant & Human-in-the-Loop",
+    "subtitle": "Policy-Enforced Retrieval, PII Redaction, Deterministic Tool Contracts, Audit Trails, and Mandatory HITL Gates",
+    "category": "Governance & Security",
+    "image": "/diagrams/governed_banking_ai_hitl_architecture.webp",
+    "tags": [
+      "Governed AI",
+      "HITL",
+      "Banking AI",
+      "PII Redaction",
+      "RAG",
+      "Guardrails",
+      "Audit Trail"
+    ],
+    "description": "Regulated financial AI assistant architecture designed for zero unverified mutations and full auditability. Enforces input/output PII redaction, permission-filtered RAG retrieval, deterministic Pydantic-validated tool execution, immutable prompt/response audit logging, and mandatory Human-in-the-Loop (HITL) approval gates before any state-changing banking action.",
+    "architectNotes": "In regulated banking environments, an LLM must NEVER execute financial mutations, waive fees, or expose unmasked customer PII autonomously. Treat the LLM strictly as a reasoning and drafting layer bounded by deterministic policy engines, RBAC-scoped retrieval, and signed Human-in-the-Loop approval tokens recorded in an immutable compliance ledger.",
+    "keyPoints": [
+      "Pre-Model PII Redaction: Scrub/tokenize account numbers, SSNs, and card PANs before prompts ever leave the secure network boundary.",
+      "Permission-Scoped Retrieval: Enforce user RBAC/ABAC document filters at vector-search time so the assistant never retrieves unauthorized records.",
+      "Deterministic Tool Contracts: All tool calls pass strict Pydantic schema validation and read-only vs write-gated policy checks.",
+      "Mandatory HITL Approval Gate: High-risk or state-changing actions pause in an approval queue requiring maker-checker human sign-off.",
+      "End-to-End Audit Lineage: Log prompt version, retrieved document IDs, model version, tool parameters, and human approver identity immutably."
+    ],
+    "personaBreakdown": {
+      "architect": "Designs zero-trust AI control planes with strict read/write tool separation, model-gateway egress controls, and HITL state machines.",
+      "seniorDe": "Implements PII redaction middleware, RBAC-filtered vector queries, Pydantic tool validators, and resumable HITL approval workflows.",
+      "dataEngineer": "Maintains governed document ingestion, chunk lineage, and freshness pipelines feeding the banking RAG knowledge store.",
+      "steward": "Audits AI decision traces, evaluates hallucination/citation accuracy metrics, and manages EU AI Act / model risk governance evidence.",
+      "businessAnalyst": "Uses the governed assistant to summarize reconciliation breaks and draft regulatory memos with verifiable source citations."
+    },
+    "technicalMechanisms": [
+      "Presidio/regex deterministic PII tokenization gateway before LLM inference",
+      "Metadata-filtered vector retrieval enforcing Entra ID / Unity Catalog ACL claims",
+      "Structured JSON/Pydantic tool-call schema validation and policy-engine interceptor",
+      "Stateful HITL approval queue with cryptographic approver signature and expiry TTL"
+    ],
+    "failureModesAndTriage": [
+      "Prompt Injection Attempting Unauthorized Tool Execution: Deterministic policy layer rejects write tools without a signed HITL approval token and logs a security alert.",
+      "Stale or Hallucinated Policy Citation: Enforce mandatory inline chunk-ID citations and automated freshness checks on the underlying document index."
+    ],
+    "governanceAndCompliance": [
+      "Aligned with EU AI Act high-risk financial controls, SR 11-7 Model Risk Management, and GDPR data minimization",
+      "Complete non-repudiation audit trail covering prompt, retrieved context, model output, and human approver"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/python-fullstack-engineering/governance"
   }
 ];

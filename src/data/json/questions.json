@@ -58600,5 +58600,89 @@
         "url": "https://spark.apache.org/docs/latest/sql-ref-datatypes.html"
       }
     ]
+  },
+  {
+    "id": "hb-sync-qa-01",
+    "domain": "Apache Spark & Distributed Compute",
+    "category": "Cluster Sizing & Execution Waves",
+    "niche": "Wave Math & Shuffle Spill",
+    "difficulty": "HARD",
+    "source": "DataEngineerWiki Knowledge Base",
+    "sourceDb": "pyspark_knowledge_base",
+    "sourceLabel": "DataEngineerWiki KB",
+    "question": "How can a 400-core Spark cluster leave half its CPUs idle while active tasks simultaneously spill gigabytes to disk?",
+    "answer": "When `spark.sql.shuffle.partitions` remains at the default `200`, the shuffle stage launches only 200 tasks (`1 task = 1 core slot`), leaving 200 of the 400 cores completely idle. Meanwhile, if the stage shuffles 800 GB, each of those 200 tasks must process 4 GB in memory. Because idle cores on other nodes cannot lend JVM execution memory to a running task, the active tasks exhaust unified execution memory and spill heavily to disk. Fix by sizing partitions to 128–256 MB each (e.g., 3,200–4,000 partitions aligned to a clean multiple of cluster cores) before adding more workers."
+  },
+  {
+    "id": "hb-sync-qa-02",
+    "domain": "Databricks Platform & Lakehouse",
+    "category": "Delta Lake MERGE & Deletion Vectors",
+    "niche": "Write Amplification & GDPR Purge",
+    "difficulty": "HARD",
+    "source": "DataEngineerWiki Knowledge Base",
+    "sourceDb": "pyspark_knowledge_base",
+    "sourceLabel": "DataEngineerWiki KB",
+    "question": "How do Delta Lake Deletion Vectors reduce MERGE write amplification, and what GDPR compliance trap must you handle after DELETE?",
+    "answer": "Under classic Copy-on-Write (CoW), updating or deleting even 1 row inside a 128 MB Parquet file rewrites the entire file. Enabling Deletion Vectors (`delta.enableDeletionVectors = true`) switches Delta to Merge-on-Read (MoR), recording modified/deleted row indices as compact roaring bitmaps in milliseconds and cutting MERGE latency by 4x–10x. **GDPR Trap**: Because Deletion Vectors are logical tombstones, the deleted PII bytes still physically reside in the original Parquet file on cloud storage until you run `REORG TABLE <tbl> APPLY (PURGE)` followed by `VACUUM`."
+  },
+  {
+    "id": "hb-sync-qa-03",
+    "domain": "Databricks Platform & Lakehouse",
+    "category": "Delta Lake Layout Optimization",
+    "niche": "Liquid Clustering vs Z-Ordering",
+    "difficulty": "MEDIUM",
+    "source": "DataEngineerWiki Knowledge Base",
+    "sourceDb": "pyspark_knowledge_base",
+    "sourceLabel": "DataEngineerWiki KB",
+    "question": "Why does Delta Lake Liquid Clustering (CLUSTER BY) replace both Hive-style partitioning and Z-Ordering for most new lakehouse tables?",
+    "answer": "Hive-style partitioning on high-cardinality columns causes small-file explosions, and `ZORDER BY` is non-incremental — re-running it rewrites already-sorted files inside every touched partition. Liquid Clustering uses Hilbert space-filling curves tracked in `_delta_log` metadata so `OPTIMIZE` incrementally clusters only newly arrived files. You can also evolve clustering keys via `ALTER TABLE t CLUSTER BY (new_col)` with zero historical data rewrite, while preserving multi-column min/max data skipping across up to 4 keys."
+  },
+  {
+    "id": "hb-sync-qa-04",
+    "domain": "Databricks Platform & Lakehouse",
+    "category": "Auto Loader & Streaming Ingestion",
+    "niche": "Checkpoints & _rescued_data",
+    "difficulty": "HARD",
+    "source": "DataEngineerWiki Knowledge Base",
+    "sourceDb": "pyspark_knowledge_base",
+    "sourceLabel": "DataEngineerWiki KB",
+    "question": "What happens if you delete a Databricks Auto Loader checkpoint directory in production, and how does _rescued_data protect Bronze pipelines?",
+    "answer": "Auto Loader stores its RocksDB `cloud_files_state` inside `checkpointLocation` to track every previously ingested file path. Deleting the checkpoint wipes that state and causes Auto Loader to re-ingest the entire landing bucket from scratch (causing duplicates unless the sink is an idempotent `MERGE` or bounded by `modifiedAfter`). Pairing `schemaLocation` with `_rescued_data` ensures unexpected columns or type mismatches (e.g., a string arriving in an integer column) are captured safely as JSON rather than silently coerced to `NULL` or crashing Bronze ingestion."
+  },
+  {
+    "id": "hb-sync-qa-05",
+    "domain": "Databricks Platform & Lakehouse",
+    "category": "FinOps & Compute Selection",
+    "niche": "Photon Break-Even Math",
+    "difficulty": "HARD",
+    "source": "DataEngineerWiki Knowledge Base",
+    "sourceDb": "pyspark_knowledge_base",
+    "sourceLabel": "DataEngineerWiki KB",
+    "question": "When does enabling Databricks Photon actually INCREASE your total cloud bill instead of reducing it?",
+    "answer": "Photon roughly doubles the DBU/hr rate on Jobs compute, so it only lowers total cost per run (`(DBU/hr * price + VM/hr) * runtime`) when C++ SIMD vectorization cuts wall-clock duration enough to beat the DBU uplift (typically >2x speedup). Workloads dominated by row-by-row Python UDFs, external REST API calls, or single-threaded driver loops fall back to the JVM, achieving near-zero speedup while paying the higher Photon DBU rate. Always inspect Spark UI physical plans for Photon coverage and benchmark total dollars per completed run."
+  },
+  {
+    "id": "hb-sync-qa-06",
+    "domain": "Python for Data Engineering",
+    "category": "Concurrency & Execution Models",
+    "niche": "GIL, AsyncIO, Polars & DuckDB",
+    "difficulty": "MEDIUM",
+    "source": "Python Full-Stack Engineering Track",
+    "sourceDb": "python_fullstack",
+    "sourceLabel": "Python Full-Stack",
+    "question": "In Python data engineering, when should you choose AsyncIO vs. Multiprocessing vs. Polars/DuckDB given CPython's GIL?",
+    "answer": "CPython's Global Interpreter Lock (GIL) allows only one thread to execute Python bytecode at a time. Use **AsyncIO** (with non-blocking drivers like `httpx`/`asyncpg` and `asyncio.Semaphore` backpressure) for high-concurrency network/API/DB I/O — never blocking the event loop with synchronous `requests` or CPU loops. Use **Multiprocessing** (`ProcessPoolExecutor`) for pure-Python CPU-bound tasks. For tabular data transformations, use **Polars, PyArrow, or DuckDB**, which release the GIL completely and execute SIMD vectorized kernels across all CPU cores in Rust/C++."
+  },
+  {
+    "id": "hb-sync-qa-07",
+    "domain": "Security, Governance & Compliance",
+    "category": "DevSecOps & Zero-Day Incident Response",
+    "niche": "SBOM, Nexus Releases & Git Bisect",
+    "difficulty": "HARD",
+    "source": "Banking Core Infrastructure Track",
+    "sourceDb": "dataops_cicd",
+    "sourceLabel": "Banking DevOps",
+    "question": "How do SBOMs, Nexus immutable artifact repositories, and `git bisect` accelerate zero-day CVE recovery in a regulated banking platform?",
+    "answer": "When a critical zero-day CVE drops, querying archived **CycloneDX/SPDX SBOMs** across all release builds immediately identifies every affected service and transitive dependency in seconds without manually grepping repos. **Nexus** immutable versioned artifacts guarantee reproducible builds and instant rollback to last-known-good signed binaries while patched dependencies are promoted through Trivy/Cosign security gates. For subtle production regressions introduced across dozens of commits, automated `git bisect run <test_cmd>` isolates the exact offending commit in `O(log N)` steps."
   }
 ]

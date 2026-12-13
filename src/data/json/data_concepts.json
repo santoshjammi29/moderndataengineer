@@ -15963,5 +15963,125 @@
       "Schema Registry Contracts: Confluent/Apicurio Schema Registry enforces Avro/JSON schema evolution and prevents breaking changes.",
       "Decoupled Consumers: Allows multiple independent downstream systems (search indexes, cache, DWH) to consume the same event stream."
     ]
+  },
+  {
+    "id": "spark-execution-wave-math",
+    "term": "Spark Execution Wave Math & Slot Alignment",
+    "category": "SPARK & DATABRICKS",
+    "difficulty": "ARCHITECT",
+    "definition": "Execution wave math aligns shuffle partition counts to integer multiples of total executor core slots so every task processes 128-256 MB without leaving cluster cores idle or creating tail-wave latency cliffs.",
+    "explanation": "A 400-core Spark cluster running a 200-partition stage over an 800 GB shuffle leaves 200 cores completely idle while the 200 active tasks each process 4 GB and spill heavily to disk. Idle cores on other nodes cannot lend JVM memory to a spilling task. Size work units first (total_shuffle_bytes / 128-256 MB), then align total partitions to 1x, 2x, or 3x total cluster slots.",
+    "keyPoints": [
+      "1 task occupies exactly 1 executor CPU core slot",
+      "Idle cores on other machines cannot lend execution memory to a spilling task",
+      "Target 128-256 MB per shuffle partition before scaling worker counts",
+      "Align partition count to an integer multiple of total cluster slots to avoid tail waves"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/heavy-spark",
+        "title": "Heavy Spark Cluster Sizing Lab"
+      }
+    ]
+  },
+  {
+    "id": "delta-merge-deletion-vectors-mor",
+    "term": "Delta Lake Deletion Vectors (Merge-on-Read vs. Copy-on-Write)",
+    "category": "DATABRICKS",
+    "difficulty": "HARD",
+    "definition": "Deletion Vectors enable Merge-on-Read (MoR) in Delta Lake by recording modified or deleted rows as compact roaring bitmaps instead of rewriting entire Parquet files during MERGE, UPDATE, or DELETE.",
+    "explanation": "Under classic Copy-on-Write (CoW), updating 100 rows scattered across 500 128-MB Parquet files forces Delta to rewrite ~64 GB of data. With delta.enableDeletionVectors = true, Delta writes lightweight roaring bitmap sidecar files in seconds and filters tombstoned row indices at read time until OPTIMIZE or REORG TABLE APPLY (PURGE) physically compacts the files.",
+    "keyPoints": [
+      "Cuts MERGE/UPDATE/DELETE write amplification by 4x-10x on high-churn CDC tables",
+      "Always pair with partition or clustering predicates inside the MERGE ON clause",
+      "Logical tombstones require REORG TABLE ... APPLY (PURGE) + VACUUM for physical GDPR erasure",
+      "Requires Delta protocol minReaderVersion=3, minWriterVersion=7"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/santoshjammi29/data-engineering-handbook/blob/main/pyspark/knowledge_base/03_delta_lake_merge_and_layout_optimization.md",
+        "title": "Delta MERGE & Layout Optimization Guide"
+      }
+    ]
+  },
+  {
+    "id": "spark-join-fanout-grain-verification",
+    "term": "Join Fan-Out & Pre-Join Grain Verification",
+    "category": "SPARK & DATABRICKS",
+    "difficulty": "HARD",
+    "definition": "Join fan-out occurs when non-unique keys on the right-hand dimension or SCD2 table silently multiply fact rows during a join, inflating financial aggregates even when the Spark job succeeds cleanly.",
+    "explanation": "In the Settlement Reconciliation Lab, a successful Spark job overstated 10,000,000 cents of payments as 19,000,000 cents (90% overstatement) due to unguarded many-to-many join keys. Tuning join speed before proving grain simply returns the wrong number faster. Always assert key uniqueness on the right-hand side before joining, enforce SCD2 date-range predicates, and avoid masking upstream bugs with .distinct().",
+    "keyPoints": [
+      "Correctness precedes performance: assert row counts before and after every join",
+      "SCD2 joins require business key equality AND event_ts BETWEEN effective_from AND effective_to",
+      "Slapping .distinct() after a fan-out join triggers a massive shuffle and hides upstream bugs",
+      "Use idempotent MERGE INTO or partition-scoped replaceWhere so retries never double-count"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/settlement-lab",
+        "title": "Settlement Reconciliation Lab"
+      }
+    ]
+  },
+  {
+    "id": "databricks-photon-breakeven-finops",
+    "term": "Databricks Photon Cost Break-Even Analysis",
+    "category": "DATABRICKS",
+    "difficulty": "ARCHITECT",
+    "definition": "Photon FinOps break-even compares total cost per completed batch ((DBU/hr * rate + VM/hr) * runtime) rather than DBU/hr alone to verify whether C++ SIMD vectorization reduces total spend.",
+    "explanation": "Photon increases the DBU/hr rate (~2x on Jobs compute) but accelerates Parquet/Delta scans, hash joins, MERGE, and SQL aggregations by 2.5x-6x, yielding a net dollar savings. Conversely, workloads dominated by row-by-row Python UDFs, external REST calls, or driver-bound loops fall back to the JVM and cost MORE with Photon enabled.",
+    "keyPoints": [
+      "Measure total dollars per completed run (DBU + VM + boot time), never DBU/hr alone",
+      "Inspect Spark UI physical plan for PhotonScan / PhotonHashAggregate coverage",
+      "Disable Photon on Python-UDF-heavy or driver-bound jobs unless UDFs are vectorized",
+      "Prefer Serverless Jobs for short frequent batches to eliminate 3-5 min VM boot waste"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/santoshjammi29/data-engineering-handbook/blob/main/pyspark/knowledge_base/01_spark_execution_and_cluster_sizing.md",
+        "title": "Spark Execution & Cluster Sizing Guide"
+      }
+    ]
+  },
+  {
+    "id": "py-concept-double-entry-decimal-ledger-outbox",
+    "term": "Idempotent Double-Entry Decimal Ledger & Transactional Outbox",
+    "category": "PYTHON",
+    "difficulty": "ARCHITECT",
+    "definition": "A regulated banking architecture pattern combining HTTP Idempotency-Key deduplication, Python Decimal (ROUND_HALF_EVEN) arithmetic, balanced debit/credit journal postings, and an atomic Outbox table.",
+    "explanation": "Mutable balance columns and binary floating-point numbers cause silent penny drift and lost-update race conditions under retries. Writing balanced immutable debit/credit journal legs (SUM == 0) alongside an idempotency_key record and an Outbox event row inside one ACID PostgreSQL transaction guarantees zero double-posting and zero dual-write drift with Kafka.",
+    "keyPoints": [
+      "Use Python Decimal(ROUND_HALF_EVEN) and NUMERIC(19,4) — never IEEE-754 float",
+      "Enforce unique (client_id, idempotency_key) inside the same ACID ledger transaction",
+      "Acquire SELECT ... FOR UPDATE locks in deterministic sorted account-ID order to prevent deadlocks",
+      "Relay Outbox events via Debezium CDC to eliminate dual-write drift between Postgres and Kafka"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/python-fullstack-engineering/flagship-platform",
+        "title": "Python Full-Stack Flagship Banking Platform"
+      }
+    ]
+  },
+  {
+    "id": "governed-banking-ai-hitl-control-plane",
+    "term": "Governed Banking AI Assistant & Human-in-the-Loop Control Plane",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "ARCHITECT",
+    "definition": "A zero-trust enterprise AI architecture that enforces pre-model PII redaction, RBAC-scoped RAG retrieval, deterministic Pydantic tool contracts, and mandatory human approval before any state-changing banking action.",
+    "explanation": "In regulated financial platforms, LLMs operate strictly as reasoning and drafting engines. Every prompt passes through deterministic PII tokenization, vector retrieval filters by the caller's Entra ID/Unity Catalog ACLs, and any write tool pauses in a stateful maker-checker HITL queue requiring a signed human approval token logged to an immutable compliance ledger.",
+    "keyPoints": [
+      "Pre-model PII tokenization prevents raw PAN/SSN/account numbers from leaving secure boundaries",
+      "ACL-filtered vector retrieval prevents cross-tenant or unauthorized document leakage",
+      "Write-capable tools require cryptographic HITL maker-checker approval tokens",
+      "Immutable audit trail captures prompt, retrieved chunk IDs, tool args, and approver identity"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/python-fullstack-engineering/governance",
+        "title": "Python Full-Stack Governance Track"
+      }
+    ]
   }
 ]

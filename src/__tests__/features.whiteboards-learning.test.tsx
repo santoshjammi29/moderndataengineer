@@ -44,16 +44,16 @@ describe("Whiteboard Learning Data & Architecture", () => {
     expect(TOTAL_CATEGORIES_COUNT).toBe(7);
   });
 
-  it("covers all 55 whiteboard architecture diagrams across categories", () => {
-    expect(TOTAL_WHITEBOARDS_COUNT).toBe(55);
-    expect(architectureDiagrams.length).toBe(55);
+  it("covers all 74 whiteboard architecture diagrams across categories", () => {
+    expect(TOTAL_WHITEBOARDS_COUNT).toBe(74);
+    expect(architectureDiagrams.length).toBe(74);
 
     const mappedDiagramIds = new Set<string>();
     WHITEBOARD_CATEGORIES.forEach((cat) => {
       cat.diagrams.forEach((d) => mappedDiagramIds.add(d.id));
     });
 
-    expect(mappedDiagramIds.size).toBe(55);
+    expect(mappedDiagramIds.size).toBe(74);
     architectureDiagrams.forEach((diagram) => {
       expect(mappedDiagramIds.has(diagram.id)).toBe(true);
     });
@@ -78,11 +78,11 @@ describe("Whiteboard Learning Data & Architecture", () => {
     const compute = getCategoryById("compute-optimization");
     expect(compute).toBeDefined();
     expect(compute?.title).toBe("Compute & Optimization");
-    expect(compute?.diagrams.length).toBe(11);
+    expect(compute?.diagrams.length).toBe(20);
 
     const storage = getCategoryById("storage-engine");
     expect(storage).toBeDefined();
-    expect(storage?.diagrams.length).toBe(9);
+    expect(storage?.diagrams.length).toBe(11);
 
     const fabric = getCategoryById("fabric-powerbi");
     expect(fabric).toBeDefined();
