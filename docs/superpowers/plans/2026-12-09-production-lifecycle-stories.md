@@ -8,7 +8,7 @@
 
 **Tech Stack:** Markdown, Mermaid, Python 3.11+ (stdlib `unittest`/`pathlib`/`re` test runner + `ruff`), T-SQL, PySpark, Spark SQL, Azure DevOps YAML, Bicep/CLI, DAX/TMDL, Power BI `.pbip`, Microsoft Fabric, Azure Synapse, Azure Data Factory.
 
-**Spec:** [2026-12-09-production-lifecycle-stories-design.md](file:///Users/santosh/Documents/antigravity/moderndataengineer/docs/superpowers/specs/2026-12-09-production-lifecycle-stories-design.md)
+**Spec:** [2026-12-09-production-lifecycle-stories-design.md](../specs/2026-12-09-production-lifecycle-stories-design.md)
 
 ## Global Constraints
 
@@ -90,7 +90,7 @@ Expected: FAIL on `test_required_files_exist` (missing `README.md`, `00`–`07`)
 - [ ] **Step 4: Write `production-chronicles/README.md`**
 
 Include:
-- Purpose & positioning relative to [INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md](../INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) (90 Q&As = rapid recall; Production Chronicles = end-to-end operational lifecycle narratives).
+- Purpose & positioning relative to [INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md](https://github.com/santoshjammi29/data-engineering-handbook/blob/main/INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md) (90 Q&As = rapid recall; Production Chronicles = end-to-end operational lifecycle narratives).
 - Directory table linking `00_platform_spine_and_architecture.md` and `01`–`07`.
 - **Cross-Tool Seam Matrix** showing how each tool hands off data, triggers, schemas, and CI/CD artifacts to its neighbors (e.g., `SSMS/T-SQL` -> `ADF` -> `Databricks` -> `Fabric OneLake` -> `Power BI`, `Synapse` migration/coexistence, `DevOps YAML` deploying all 6).
 - **Interview Prep Drill Modes** (30-min System Walk, Deep-Dive Single-Stack Grill, `SEV-1` Incident Defense).
@@ -421,7 +421,7 @@ Add a prominent row in `Start Here — Choose Your Goal` (around lines 13–22),
 
 - [ ] **Step 2: Cross-link `production-chronicles/` from `INTERVIEW_AND_ARCHITECTURE_TALKING_POINTS.md`**
 
-Add a concise note at the top (lines 1–7) linking to [`production-chronicles/README.md`](production-chronicles/README.md) for full end-to-end operational lifecycle narratives (Config → Dev → Test → CI/CD → Security → Tuning → `SEV-1` War Stories).
+Add a concise note at the top (lines 1–7) linking to [`production-chronicles/README.md`](https://github.com/santoshjammi29/data-engineering-handbook/blob/main/production-chronicles/README.md) for full end-to-end operational lifecycle narratives (Config → Dev → Test → CI/CD → Security → Tuning → `SEV-1` War Stories).
 
 - [ ] **Step 3: Register `production-chronicles` in `.github/workflows/ci.yml`**
 
