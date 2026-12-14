@@ -233,7 +233,7 @@ const TAB_AND_VIEW_CASES: TabCase[] = [
   },
   {
     url: "/modern-stack?tab=concepts",
-    expectedText: /Lakehouse Primitives/i,
+    expectedText: /Modern Lakehouse & Cloud Matrix primitives/i,
   },
   {
     url: "/modern-stack?tab=ai",
