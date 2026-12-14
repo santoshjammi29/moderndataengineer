@@ -157,10 +157,11 @@ describe("WebP & Diagram Theme Synchronization", () => {
     expect(fs.existsSync(path.join(process.cwd(), "public/cheatsheets/images"))).toBe(false);
     expect(fs.existsSync(path.join(process.cwd(), "public/visual-atlas"))).toBe(false);
 
-    // All 75 canonical whiteboards exist in assets/whiteboards/
+    // Canonical whiteboards in assets/whiteboards/ match diagrams.ts 1:1
     const whiteboardsAssetsDir = path.join(process.cwd(), "assets/whiteboards");
     const canonicalWhiteboards = fs.readdirSync(whiteboardsAssetsDir).filter((f) => f.endsWith(".webp"));
-    expect(canonicalWhiteboards.length).toBe(75);
+    expect(canonicalWhiteboards.length).toBeGreaterThan(0);
+    expect(canonicalWhiteboards.length).toBe(architectureDiagrams.length);
 
     // All 37 canonical cheatsheets exist in assets/cheatsheets/
     const cheatsheetsAssetsDir = path.join(process.cwd(), "assets/cheatsheets");

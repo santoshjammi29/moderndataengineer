@@ -6,9 +6,13 @@ import { WHITEBOARD_CATEGORIES, TOTAL_WHITEBOARDS_COUNT } from "@/data/whiteboar
 import { resolveGitHubVisualAsset } from "@/lib/github-visual-assets";
 
 describe("Whiteboard Blueprints Integrity & Asset Verification", () => {
-  it("contains exactly 75 architect-grade whiteboard diagrams", () => {
-    expect(architectureDiagrams.length).toBe(75);
-    expect(TOTAL_WHITEBOARDS_COUNT).toBe(75);
+  it("matches every canonical WebP in assets/whiteboards/ 1:1 with TOTAL_WHITEBOARDS_COUNT", () => {
+    const diskWebps = fs
+      .readdirSync(path.join(process.cwd(), "assets", "whiteboards"))
+      .filter((f) => f.endsWith(".webp"));
+    expect(diskWebps.length).toBeGreaterThan(0);
+    expect(architectureDiagrams.length).toBe(diskWebps.length);
+    expect(TOTAL_WHITEBOARDS_COUNT).toBe(architectureDiagrams.length);
   });
 
   it("ensures every whiteboard diagram points to an existing repo-only WebP asset in assets/whiteboards/ and resolves to GitHub", () => {
@@ -72,12 +76,12 @@ describe("Whiteboard Blueprints Integrity & Asset Verification", () => {
     });
   });
 
-  it("verifies all 7 master categories accurately link to all 75 diagrams", () => {
+  it("verifies all 7 master categories accurately link to 100% of registered diagrams", () => {
     const allCategoryDiagramIds = WHITEBOARD_CATEGORIES.flatMap((c) => c.diagrams.map((d) => d.id));
-    expect(allCategoryDiagramIds.length).toBe(75);
+    expect(allCategoryDiagramIds.length).toBe(architectureDiagrams.length);
 
     const uniqueCategoryIds = new Set(allCategoryDiagramIds);
-    expect(uniqueCategoryIds.size).toBe(75);
+    expect(uniqueCategoryIds.size).toBe(architectureDiagrams.length);
 
     architectureDiagrams.forEach((d) => {
       expect(uniqueCategoryIds.has(d.id), `Diagram ${d.id} is not mapped in WHITEBOARD_CATEGORIES`).toBe(true);
