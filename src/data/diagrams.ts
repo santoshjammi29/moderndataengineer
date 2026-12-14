@@ -3971,5 +3971,53 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
       "Complete non-repudiation audit trail covering prompt, retrieved context, model output, and human approver"
     ],
     "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/python-fullstack-engineering/governance"
+  },
+  {
+    "id": "beginner-to-prod-dataops-lifecycle",
+    "title": "5-Step Beginner-to-Prod DataOps & DevSecOps Lifecycle",
+    "subtitle": "Git Feature Branching, Automated CI Quality & Security Gates, DABs/Terraform Packaging, Progressive Promotion, and Prod Observability",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/beginner_to_prod_dataops_lifecycle.webp",
+    "tags": [
+      "DataOps",
+      "DevSecOps",
+      "CI/CD",
+      "GitHub Actions",
+      "DABs",
+      "Terraform",
+      "Gitleaks",
+      "Observability"
+    ],
+    "description": "End-to-end 5-step DataOps and DevSecOps roadmap guiding engineers from local Git development to hardened production lakehouse deployments. Covers local pre-commit hygiene, automated PR lint/test/security gates, immutable artifact packaging via Databricks Asset Bundles and Terraform, progressive Dev-to-Staging-to-Prod promotion with Service Principals, and post-deploy observability and rollback.",
+    "architectNotes": "Production data reliability starts before code ever reaches a workspace: enforce zero ClickOps, keyless OIDC federation, automated secret and vulnerability scanning on every pull request, and isolated Unity Catalog environments per stage so rollbacks are a single Git tag re-deploy.",
+    "keyPoints": [
+      "Step 1 — Local Dev & Git Hygiene: Feature branches, pre-commit secret scanning (Gitleaks), and isolated dev catalogs.",
+      "Step 2 — Automated PR CI & Security Gates: Lint (ruff/mypy), unit tests (pytest/Vitest), SAST/SCA, and bundle validation.",
+      "Step 3 — Immutable Packaging (IaC & DABs): Parameterized databricks.yml and Terraform modules with remote state locking.",
+      "Step 4 — Progressive Environment Promotion: Automated deploy to Staging with integration tests and signed Git tag release to Prod run_as Service Principal.",
+      "Step 5 — Runtime Observability & Rollback: SLA alerting, Lakehouse Monitoring, FinOps telemetry, and instant Git tag + Delta RESTORE rollback."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines multi-environment isolation standards, OIDC keyless federation, and immutable promotion policies.",
+      "seniorDe": "Authors reusable GitHub Actions workflows, DABs templates, and automated data-quality regression suites.",
+      "dataEngineer": "Develops pipelines on feature branches, validates locally, and ships via reviewed pull requests.",
+      "steward": "Audits deployment lineage, change approvals, and security gate compliance across production releases.",
+      "businessAnalyst": "Relies on predictable, tested Gold table releases with zero surprise schema breaks."
+    },
+    "technicalMechanisms": [
+      "Pre-commit Gitleaks + ruff/mypy static analysis before code enters Git history",
+      "GitHub Actions OIDC short-lived token exchange replacing static PATs",
+      "Databricks Asset Bundles (databricks bundle validate/deploy) targeting isolated Unity Catalog namespaces",
+      "Automated Delta Lake RESTORE and Git tag re-deployment rollback runbooks"
+    ],
+    "failureModesAndTriage": [
+      "Manual Prod UI Edits Causing Configuration Drift: Lock production workspaces to read-only for humans and enforce Service Principal deployment exclusively.",
+      "Leaked Credential in Feature Branch: Block at pre-commit and Push Protection; immediately revoke and rotate any exposed token."
+    ],
+    "governanceAndCompliance": [
+      "Zero static secrets in CI/CD via OIDC federation and cloud Key Vault scopes",
+      "Full change-management audit trail linking every production job run to a reviewed Git commit SHA"
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd"
   }
 ];

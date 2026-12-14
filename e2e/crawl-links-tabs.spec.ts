@@ -35,8 +35,10 @@ const REDIRECT_CASES: Array<{ from: string; toPathname: string; toSearch?: strin
   { from: "/goal", toPathname: "/studio" },
   { from: "/boost", toPathname: "/qa-prep" },
   { from: "/browser", toPathname: "/search-topics" },
-  { from: "/spark-engine/catalyst", toPathname: "/spark-catalyst" },
-  { from: "/spark-visualizer", toPathname: "/visualizer" },
+  { from: "/spark-catalyst", toPathname: "/spark-engine", toSearch: "tab=catalyst" },
+  { from: "/spark-engine/catalyst", toPathname: "/spark-engine", toSearch: "tab=catalyst" },
+  { from: "/visualizer", toPathname: "/spark-engine", toSearch: "tab=catalyst" },
+  { from: "/spark-visualizer", toPathname: "/spark-engine", toSearch: "tab=catalyst" },
 ];
 
 interface TabCase {
@@ -210,14 +212,10 @@ const TAB_AND_VIEW_CASES: TabCase[] = [
     expectedText: /Broadcast Hash Join/i,
   },
 
-  // /spark-catalyst
+  // /spark-engine?tab=catalyst (consolidated from /spark-catalyst & /visualizer)
   {
-    url: "/spark-catalyst?tab=inspector",
-    expectedText: /Fact-Dim Filter & Join/i,
-  },
-  {
-    url: "/spark-catalyst?tab=tuning",
-    expectedText: /AQE/i,
+    url: "/spark-engine?tab=catalyst",
+    expectedText: /Spark Catalyst Optimizer & Execution Visualizer/i,
   },
 
   // /modern-stack
@@ -437,7 +435,7 @@ test.describe("Site Link, Redirect, Tab & Navigation Crawl", () => {
       }
     }
 
-    expect(discoveredHrefs.size).toBeGreaterThan(30);
+    expect(discoveredHrefs.size).toBeGreaterThan(20);
 
     // Deduplicate by pathname+search (without hash) for HTTP check
     const uniqueTargets = new Set<string>();

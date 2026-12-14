@@ -1617,7 +1617,8 @@
       "orchestration-backfill-lifecycle",
       "flink-stateful-streaming-architecture",
       "databricks-autoloader-checkpoints-schema",
-      "ansible-data-platform-automation-architecture"
+      "ansible-data-platform-automation-architecture",
+      "beginner-to-prod-dataops-lifecycle"
     ],
     "stats": {
       "diagramsCount": 12,
