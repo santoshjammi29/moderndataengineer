@@ -56,7 +56,7 @@ describe("Cloud × Table Matrix First & Consolidated Clubbed Pages Verification"
       );
       expect(compatPage).toBeDefined();
       expect(compatPage?.label).toBe("Cloud × Table Compatibility");
-      expect(compatPage?.category).toBe("Build & Operate");
+      expect(compatPage?.category).toBe("Design & Operate");
     });
   });
 
@@ -68,10 +68,10 @@ describe("Cloud × Table Matrix First & Consolidated Clubbed Pages Verification"
       const practiseLabels = practiseGroup?.items.map((s) => s.label) || [];
       expect(practiseLabels).toContain("Code Practice");
 
-      const buildGroup = NAV_GROUPS.find((g) => g.title === "Build and operate");
-      expect(buildGroup).toBeDefined();
+      const designOperateGroup = NAV_GROUPS.find((g) => g.title === "Design & Operate");
+      expect(designOperateGroup).toBeDefined();
 
-      const buildLabels = buildGroup?.items.map((s) => s.label) || [];
+      const buildLabels = designOperateGroup?.items.map((s) => s.label) || [];
       expect(buildLabels).toContain("Cheat Sheets");
     });
 
@@ -118,13 +118,14 @@ describe("Cloud × Table Matrix First & Consolidated Clubbed Pages Verification"
       expect(practiseGroup).toBeDefined();
 
       const practiseHrefs = practiseGroup?.items.map((s) => s.href) || [];
-      expect(practiseHrefs).toContain("/architecture");
+      expect(practiseHrefs).toContain("/code-practice");
       expect(practiseHrefs).toContain("/spark-engine");
 
-      const buildGroup = NAV_GROUPS.find((g) => g.title === "Build and operate");
-      expect(buildGroup).toBeDefined();
+      const designOperateGroup = NAV_GROUPS.find((g) => g.title === "Design & Operate");
+      expect(designOperateGroup).toBeDefined();
 
-      const buildHrefs = buildGroup?.items.map((s) => s.href) || [];
+      const buildHrefs = designOperateGroup?.items.map((s) => s.href) || [];
+      expect(buildHrefs).toContain("/architecture");
       expect(buildHrefs).toContain("/modern-stack");
       expect(buildHrefs).toContain("/dataops");
     });
@@ -133,16 +134,15 @@ describe("Cloud × Table Matrix First & Consolidated Clubbed Pages Verification"
   describe("5. Visual Blueprints & Diagrams Cataloged in Flat Navigation Catalog", () => {
     it("assigns appropriate categories to visual blueprint pages in catalog", () => {
       const hrefs = ALL_FLAT_PAGES_AND_SUBPAGES.map((p) => p.href);
-      expect(hrefs).toContain("/architecture?tab=diagrams");
       expect(hrefs).toContain("/dataops?tab=diagram");
-      expect(hrefs).toContain("/modern-stack?tab=blueprints");
       expect(hrefs).toContain("/whiteboards");
+      expect(hrefs).toContain("/explore/visual-atlas");
     });
   });
 
   describe("6. Q&A & Interview Prep Cleanly Clubbed Together", () => {
     it("clubs Interview Practice and Company Research under Assess and explore careers", () => {
-      const careerGroup = NAV_GROUPS.find((g) => g.title === "Assess and explore careers");
+      const careerGroup = NAV_GROUPS.find((g) => g.title === "Career & Workspace");
       expect(careerGroup).toBeDefined();
 
       const hrefs = careerGroup?.items.map((s) => s.href) || [];
@@ -155,9 +155,9 @@ describe("Cloud × Table Matrix First & Consolidated Clubbed Pages Verification"
       expect(guidedItem?.subItems?.map((s) => s.label)).toContain("Career Curricula");
     });
 
-    it("assigns Category 'Careers' to Question Drill Bank and Target Company Intel", () => {
+    it("assigns Category 'Career & Workspace' to Interview Practice Bank and Target Company Intel", () => {
       const qaPages = ALL_FLAT_PAGES_AND_SUBPAGES.filter(
-        (p) => p.category === "Careers"
+        (p) => p.category === "Career & Workspace"
       );
       expect(qaPages.length).toBeGreaterThanOrEqual(2);
 
@@ -171,13 +171,12 @@ describe("Cloud × Table Matrix First & Consolidated Clubbed Pages Verification"
     it("renders all simplified navigation groups and flat direct links without nested sub-trees", () => {
       render(<Sidebar />);
 
-      // Groups
+      // 5 Streamlined Pillar Groups
       expect(screen.getByText("Start")).toBeDefined();
       expect(screen.getByText("Learn")).toBeDefined();
       expect(screen.getByText("Practise")).toBeDefined();
-      expect(screen.getByText("Build and operate")).toBeDefined();
-      expect(screen.getByText("Assess and explore careers")).toBeDefined();
-      expect(screen.getByText("Your workspace")).toBeDefined();
+      expect(screen.getByText("Design & Operate")).toBeDefined();
+      expect(screen.getByText("Career & Workspace")).toBeDefined();
 
       // Flat direct navigation pages
       expect(screen.getByText("Modern Stack")).toBeDefined();
@@ -222,14 +221,14 @@ describe("Cloud × Table Matrix First & Consolidated Clubbed Pages Verification"
         />
       );
 
-      const overviewBtn = screen.getByRole("button", { name: /Hub Overview/i });
-      fireEvent.click(overviewBtn);
+      const costBtn = screen.getByRole("button", { name: /FinOps Playbooks/i });
+      fireEvent.click(costBtn);
 
-      // Verify URL updated with ?tab=overview and no hash
+      // Verify URL updated with ?tab=cost and no hash
       expect(pushStateSpy).toHaveBeenCalled();
       const lastCallUrl = pushStateSpy.mock.calls[pushStateSpy.mock.calls.length - 1][2] as string;
-      expect(lastCallUrl).toContain("tab=overview");
-      expect(lastCallUrl).not.toContain("#overview");
+      expect(lastCallUrl).toContain("tab=cost");
+      expect(lastCallUrl).not.toContain("#cost");
 
       // Verify scrollIntoView was NEVER called during tab click
       expect(scrollIntoViewMock).not.toHaveBeenCalled();

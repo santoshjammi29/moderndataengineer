@@ -23,9 +23,8 @@ describe('Professional Reference Portal IA & Search Indexing', () => {
     expect(screen.getByText('Start')).toBeDefined();
     expect(screen.getByText('Learn')).toBeDefined();
     expect(screen.getByText('Practise')).toBeDefined();
-    expect(screen.getByText('Build and operate')).toBeDefined();
-    expect(screen.getByText('Assess and explore careers')).toBeDefined();
-    expect(screen.getByText('Your workspace')).toBeDefined();
+    expect(screen.getByText('Design & Operate')).toBeDefined();
+    expect(screen.getByText('Career & Workspace')).toBeDefined();
 
     // Check specific pill tags for streamlined primary hubs
     expect(screen.getByText('Matrix')).toBeDefined();

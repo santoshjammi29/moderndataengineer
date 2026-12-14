@@ -137,49 +137,45 @@ describe("Core Concepts in Table Matrix Page (/modern-stack)", () => {
 });
 
 describe("Left Bar Navigation & Subpages Sequence", () => {
-  it("verifies logical subpage sequence for Modern Stack", () => {
-    const modernStackItem = NAV_GROUPS.find((g) => g.title === "Build and operate")?.items.find((i) => i.href === "/modern-stack");
+  it("verifies focused subpage sequence for Modern Stack", () => {
+    const modernStackItem = NAV_GROUPS.find((g) => g.title === "Design & Operate")?.items.find((i) => i.href === "/modern-stack");
     expect(modernStackItem).toBeDefined();
     expect(modernStackItem?.subItems).toBeDefined();
 
     const subHrefs = modernStackItem!.subItems!.map((s) => s.href);
-    expect(subHrefs).toContain("/modern-stack");
     expect(subHrefs).toContain("/modern-stack?tab=compatibility");
     expect(subHrefs).toContain("/modern-stack?tab=cost");
     expect(subHrefs).toContain("/modern-stack?tab=simulators");
-    expect(subHrefs).toContain("/modern-stack?tab=concepts");
+    expect(subHrefs).toContain("/modern-stack?tab=ai");
   });
 
-  it("verifies logical subpage sequence for Architecture", () => {
-    const archItem = NAV_GROUPS.find((g) => g.title === "Practise")?.items.find((i) => i.href === "/architecture");
+  it("verifies focused subpage sequence for Architecture", () => {
+    const archItem = NAV_GROUPS.find((g) => g.title === "Design & Operate")?.items.find((i) => i.href === "/architecture");
     expect(archItem).toBeDefined();
     expect(archItem?.subItems).toBeDefined();
 
     const subHrefs = archItem!.subItems!.map((s) => s.href);
     expect(subHrefs[0]).toContain("tab=scenarios");
-    expect(subHrefs[1]).toContain("tab=diagrams");
-    expect(subHrefs[2]).toContain("tab=python");
-    expect(subHrefs[3]).toContain("tab=polyglot");
+    expect(subHrefs[1]).toContain("tab=distributed");
   });
 
-  it("renders expand/collapse controls and all subpages toggle in the left Sidebar", () => {
+  it("renders expand/collapse controls with subpages collapsed by default on desktop", () => {
     render(<Sidebar />);
 
-    // By default on desktop, subpages are expanded, showing Collapse subpages
-    const toggleBtn = screen.getByRole("button", { name: /Collapse all subpages|Expand all subpages/i });
+    // By default on desktop, inactive subpages are collapsed, showing Expand all subpages
+    const toggleBtn = screen.getByRole("button", { name: /Expand all subpages/i });
     expect(toggleBtn).toBeDefined();
 
-    // Verify key sub-items are visible in the expanded tree
-    expect(screen.getByText("Topic Tracks")).toBeDefined();
-    expect(screen.getByText("Lakehouse Flow")).toBeDefined();
-    expect(screen.getByText("PySpark Drills")).toBeDefined();
-    expect(screen.getByText("Incident Runbooks")).toBeDefined();
-
-    // Clicking toggle collapses all subpages
+    // Clicking toggle expands all subpages
     act(() => {
       fireEvent.click(toggleBtn);
     });
 
-    expect(screen.getByRole("button", { name: /Expand all subpages/i })).toBeDefined();
+    // Verify key sub-items become visible in the expanded tree
+    expect(screen.getByText("Topic Tracks")).toBeDefined();
+    expect(screen.getByText("Lakehouse Flow")).toBeDefined();
+    expect(screen.getByText("PySpark Drills")).toBeDefined();
+    expect(screen.getByText("Incident Runbooks")).toBeDefined();
+    expect(screen.getByRole("button", { name: /Collapse all subpages/i })).toBeDefined();
   });
 });

@@ -26,24 +26,25 @@ describe("Architecture & Systems Reorder, Word Wrap & Resizable Sidebar Tests", 
     vi.restoreAllMocks();
   });
 
-  it("places Modern Stack with Matrix pill as the first build and operate feature item", () => {
-    const buildGroup = NAV_GROUPS.find((g) => g.title === "Build and operate");
-    expect(buildGroup).toBeDefined();
+  it("places Architecture, Whiteboards, and Modern Stack cleanly under Design & Operate and Code Practice + Spark Lab under Practise", () => {
+    const designOperateGroup = NAV_GROUPS.find((g) => g.title === "Design & Operate");
+    expect(designOperateGroup).toBeDefined();
 
-    const items = buildGroup!.items;
-    expect(items.length).toBeGreaterThanOrEqual(3);
+    const items = designOperateGroup!.items;
+    expect(items.length).toBeGreaterThanOrEqual(4);
 
-    expect(items[0].label).toBe("Modern Stack");
-    expect(items[0].href).toBe("/modern-stack");
-    expect(items[0].pill?.text).toBe("Matrix");
+    expect(items[0].label).toBe("Architecture");
+    expect(items[0].href).toBe("/architecture");
 
-    // Practise group has Architecture as first item
+    const modernStackItem = items.find((i) => i.href === "/modern-stack");
+    expect(modernStackItem?.label).toBe("Modern Stack");
+    expect(modernStackItem?.pill?.text).toBe("Matrix");
+
+    // Practise group has Code Practice and Spark Lab
     const practiseGroup = NAV_GROUPS.find((g) => g.title === "Practise");
     expect(practiseGroup).toBeDefined();
-    expect(practiseGroup!.items[0].label).toBe("Architecture");
-    expect(practiseGroup!.items[0].href).toBe("/architecture");
-
-    // Next is Spark Lab
+    expect(practiseGroup!.items[0].label).toBe("Code Practice");
+    expect(practiseGroup!.items[0].href).toBe("/code-practice");
     expect(practiseGroup!.items[1].label).toBe("Spark Lab");
     expect(practiseGroup!.items[1].href).toBe("/spark-engine");
   });

@@ -44,8 +44,8 @@ describe("Consolidated Stages, Code Practice, and Clubbed Redirects Verification
         (i) => i.href === "/stages"
       );
       expect(stagesNav).toBeDefined();
-      expect(stagesNav?.label).toBe("Mastery Stages Hub");
-      expect(stagesNav?.subItems?.length).toBe(5);
+      expect(stagesNav?.label).toBe("Mastery Stages");
+      expect(stagesNav?.subItems?.length).toBe(3);
 
       const stagesFlat = ALL_FLAT_PAGES_AND_SUBPAGES.find(
         (p) => p.href === "/stages"
@@ -160,7 +160,7 @@ describe("Consolidated Stages, Code Practice, and Clubbed Redirects Verification
       expect(screen.getAllByText(/10 Engines/i).length).toBeGreaterThanOrEqual(1);
     });
 
-    it("provides clean migration banner on overview tab directing users to /stages", () => {
+    it("provides direct canonical cross-links to Concepts, Polyglot Matrix, and Whiteboards", () => {
       render(
         <ModernStackClient
           initialModernStack={{
@@ -175,16 +175,13 @@ describe("Consolidated Stages, Code Practice, and Clubbed Redirects Verification
         />
       );
 
-      const overviewBtn = screen.getByRole("button", { name: /Hub Overview/i });
-      fireEvent.click(overviewBtn);
-
-      expect(
-        screen.getByText(/Unified into the Architecture & Delivery Stages Hub/i)
-      ).toBeDefined();
-      expect(screen.getByRole("link", { name: /Open in Stages Hub/i })).toBeDefined();
+      expect(screen.getByRole("link", { name: /Concepts/i }).getAttribute("href")).toBe("/concepts");
+      expect(screen.getByRole("link", { name: /Polyglot Matrix/i }).getAttribute("href")).toBe("/code-practice?tab=matrix");
+      expect(screen.getByRole("link", { name: /Whiteboards/i }).getAttribute("href")).toBe("/whiteboards");
     });
 
-    it("provides clean migration banner on matrix tab directing users to /code-practice", () => {
+    it("supports direct deep-link ?tab=overview and ?tab=matrix with clean migration banners", () => {
+      mockSearchParams = new URLSearchParams("tab=matrix");
       render(
         <ModernStackClient
           initialModernStack={{
@@ -198,14 +195,12 @@ describe("Consolidated Stages, Code Practice, and Clubbed Redirects Verification
           initialPython={[]}
         />
       );
-
-      const matrixBtn = screen.getByRole("button", { name: /Polyglot Matrix/i });
-      fireEvent.click(matrixBtn);
 
       expect(
         screen.getByText(/Unified into Code Practice Hub/i)
       ).toBeDefined();
       expect(screen.getByRole("link", { name: /Open in Code Practice/i })).toBeDefined();
+      mockSearchParams = new URLSearchParams();
     });
   });
 

@@ -105,7 +105,11 @@ describe("URL Tab Sync, Initial Hydration & Redirect Alignment", () => {
     expect(bySource.get("/repos")?.permanent).toBe(true);
     expect(bySource.get("/deployments")?.destination).toBe("/studio");
     expect(bySource.get("/deployments")?.permanent).toBe(true);
-    expect(bySource.get("/spark-engine/catalyst")?.destination).toBe("/spark-catalyst");
-    expect(bySource.get("/spark-visualizer")?.destination).toBe("/visualizer");
+    expect(bySource.get("/spark-engine/catalyst")?.destination).toBe("/spark-engine?tab=catalyst");
+    expect(bySource.get("/spark-catalyst")?.destination).toBe("/spark-engine?tab=catalyst");
+    expect(bySource.get("/visualizer")?.destination).toBe("/spark-engine?tab=catalyst");
+    expect(bySource.get("/spark-visualizer")?.destination).toBe("/spark-engine?tab=catalyst");
+    expect(bySource.get("/mindmap")?.destination).toBe("/concepts?view=mindmap");
+    expect(bySource.get("/learning-paths")?.destination).toBe("/guided-learning?tab=curricula");
   });
 });

@@ -2,14 +2,34 @@
 
 import { CONTENT_COUNTS, formatContentCount } from "@/data/content-counts";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Sparkles, ArrowRight, X } from "lucide-react";
 
+const DISMISS_KEY = "announcement-bar-dismissed-2026";
+
 export function AnnouncementBar() {
+  const pathname = usePathname();
   const [isVisible, setIsVisible] = useState(true);
 
-  if (!isVisible) return null;
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(DISMISS_KEY) === "true") {
+        setIsVisible(false);
+      }
+    } catch {}
+  }, []);
+
+  const handleDismiss = () => {
+    setIsVisible(false);
+    try {
+      localStorage.setItem(DISMISS_KEY, "true");
+    } catch {}
+  };
+
+  // Only show the promo banner on the homepage so inner study workbenches stay distraction-free
+  if (!isVisible || (pathname && pathname !== "/")) return null;
 
   return (
     <aside
@@ -36,7 +56,7 @@ export function AnnouncementBar() {
         </div>
 
         <button
-          onClick={() => setIsVisible(false)}
+          onClick={handleDismiss}
           className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-white/10 e-ink:text-[var(--muted-foreground)] e-ink:hover:text-[var(--foreground)] e-ink:hover:bg-black/5 transition-colors shrink-0 flex items-center justify-center touch-manipulation"
           aria-label="Close banner"
         >

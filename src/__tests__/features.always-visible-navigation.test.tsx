@@ -22,14 +22,17 @@ describe("Streamlined Navigation & Meaningful Bottom Page Notes", () => {
     expect(ALL_FLAT_PAGES_AND_SUBPAGES.length).toBeGreaterThanOrEqual(20);
     const hrefs = ALL_FLAT_PAGES_AND_SUBPAGES.map((p) => p.href);
 
-    // Verify key core subpages exist
+    // Verify key core subpages exist (consolidated canonical routes)
     expect(hrefs).toContain("/guided-learning");
-    expect(hrefs).toContain("/learning-paths");
+    expect(hrefs).toContain("/guided-learning?tab=curricula");
     expect(hrefs).toContain("/concepts");
+    expect(hrefs).toContain("/concepts?view=mindmap");
     expect(hrefs).toContain("/spark-engine");
+    expect(hrefs).toContain("/spark-engine?tab=catalyst");
     expect(hrefs).toContain("/modern-stack");
     expect(hrefs).toContain("/architecture?tab=scenarios");
-    expect(hrefs).toContain("/architecture?tab=diagrams");
+    expect(hrefs).toContain("/whiteboards");
+    expect(hrefs).toContain("/explore/visual-atlas");
     expect(hrefs).toContain("/cheat-sheet");
     expect(hrefs).toContain("/code-practice?db=pyspark");
     expect(hrefs).toContain("/dataops?tab=connectivity");
@@ -55,10 +58,11 @@ describe("Streamlined Navigation & Meaningful Bottom Page Notes", () => {
     expect(screen.getByText("Company Research")).toBeDefined();
     expect(screen.getByText("My Studio")).toBeDefined();
 
-    // Verify Company Research is in Assess and explore careers
-    const careerGroup = NAV_GROUPS.find((g) => g.title === "Assess and explore careers");
+    // Verify Company Research is in Career & Workspace
+    const careerGroup = NAV_GROUPS.find((g) => g.title === "Career & Workspace");
     const careerItems = careerGroup!.items.map((i) => i.label);
-    expect(careerItems[careerItems.length - 1]).toBe("Company Research");
+    expect(careerItems).toContain("Company Research");
+    expect(careerItems).toContain("Interview Practice");
 
     // Verify Mind Map is moved under Concepts
     const conceptsItem = NAV_GROUPS.find((g) => g.title === "Learn")?.items.find((i) => i.label === "Concepts");

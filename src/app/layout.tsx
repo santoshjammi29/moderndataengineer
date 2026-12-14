@@ -7,7 +7,6 @@ import { Sidebar } from "@/components/layout/sidebar";
 import { MobileHeader } from "@/components/layout/mobile-header";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
-import { AllPagesNav } from "@/components/layout/all-pages-nav";
 import { AllPagesFooter } from "@/components/layout/all-pages-footer";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { ScrollProgressBar } from "@/components/layout/scroll-progress-bar";
@@ -213,11 +212,8 @@ export default function RootLayout({
               {/* Mobile header */}
               <MobileHeader />
 
-              {/* Top Announcement Bar (SitePoint/Noupe style) */}
+              {/* Homepage Announcement Bar (dismissible, homepage-only) */}
               <AnnouncementBar />
-
-              {/* Always-Visible Navigation Bar for All Pages & Subpages */}
-              <AllPagesNav />
 
               {/* Page content */}
               <main

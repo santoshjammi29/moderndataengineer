@@ -504,6 +504,19 @@ export function WhiteboardsClient() {
           </div>
 
           <VisualAtlasGitHubBanner />
+
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]">
+            <div className="text-xs text-[var(--muted-foreground)]">
+              <strong className="text-[var(--foreground)]">Looking for the Visual Atlas?</strong> Trace mechanisms across topics and follow the V00–V18 banking ledger project.
+            </div>
+            <Link
+              href="/explore/visual-atlas"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition-colors shrink-0"
+            >
+              <span>Open Visual Atlas</span>
+              <ArrowRight size={13} />
+            </Link>
+          </div>
         </div>
       </section>
 

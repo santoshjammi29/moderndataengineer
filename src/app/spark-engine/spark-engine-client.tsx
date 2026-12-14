@@ -39,14 +39,21 @@ import { CodeBlock } from "@/components/ui/code-block";
 import { SmoothAccordion } from "@/components/ui/smooth-accordion";
 import { PrerequisiteBanner } from "@/components/ui/prerequisite-banner";
 import { OptimizationFlow } from "@/components/cheatsheet/optimization-flow";
+import dynamic from "next/dynamic";
 import { recordLastTopic } from "@/lib/user-progress";
 import { resolveQueryParam, pushUrlQuery, usePopstateSync } from "@/lib/url-tab-sync";
 
-type SparkSubtab = "architecture" | "simulator" | "memory" | "curriculum" | "lexicon";
+const SparkCatalystClient = dynamic(
+  () => import("@/app/spark-catalyst/spark-catalyst-client").then((mod) => mod.SparkCatalystClient),
+  { ssr: false }
+);
+
+type SparkSubtab = "architecture" | "catalyst" | "simulator" | "memory" | "curriculum" | "lexicon";
 type SparkFlowType = "narrow" | "wide" | "broadcast" | "aggregation" | "aqe_skew";
 
 const SPARK_VALID_TABS: readonly SparkSubtab[] = [
   "architecture",
+  "catalyst",
   "simulator",
   "memory",
   "curriculum",
@@ -181,6 +188,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
     );
     const tabLabels: Record<SparkSubtab, string> = {
       architecture: "Spark 4.0 Engine Architecture",
+      catalyst: "Catalyst Optimizer & Execution Visualizer",
       simulator: "Spark Physical Execution Simulator",
       memory: "Tungsten Memory Mapper",
       curriculum: "32-Level PySpark Curriculum",
@@ -501,13 +509,14 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
       {/* Interactive Catalyst Optimization Lifecycle Diagram */}
       <OptimizationFlow />
 
-      {/* Subtab Navigation Chips - Styled after media_1792228927376_5ece2e88.png */}
+      {/* Subtab Navigation Chips */}
       <div className="flex items-center gap-1 overflow-x-auto p-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] max-w-fit shadow-xs scrollbar-none">
         {[
           { id: "architecture", label: "Engine Architecture", icon: Cpu },
-          { id: "simulator", label: "Live Physical Simulator", icon: Activity },
+          { id: "catalyst", label: "Catalyst & Visualizer", icon: Zap },
+          { id: "simulator", label: "DAG & Shuffle Simulator", icon: Activity },
           { id: "memory", label: "Tungsten Memory Mapper", icon: Calculator },
-          { id: "curriculum", label: "32-Level PySpark Curriculum", icon: BookOpen },
+          { id: "curriculum", label: "32-Level Curriculum", icon: BookOpen },
           { id: "lexicon", label: "Architect's Lexicon", icon: Layers },
         ].map((tab) => {
           const Icon = tab.icon;
@@ -520,7 +529,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
               className={cn(
                 "flex items-center gap-1.5 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer",
                 isSelected
-                  ? "bg-blue-600 text-white shadow-xs"
+                  ? "bg-blue-700 text-white shadow-xs"
                   : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
@@ -530,6 +539,13 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
           );
         })}
       </div>
+
+      {/* 0. CATALYST OPTIMIZER & EXECUTION VISUALIZER VIEW */}
+      {activeTab === "catalyst" && (
+        <div id="catalyst" className="animate-in fade-in duration-300">
+          <SparkCatalystClient />
+        </div>
+      )}
 
       {/* 1. ENGINE ARCHITECTURE VIEW */}
       {activeTab === "architecture" && (

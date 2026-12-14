@@ -845,36 +845,62 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
         </div>
       </div>
 
-      {/* Reorganized Subtab Navigation Chips */}
-      <div className="flex items-center gap-1 p-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] overflow-x-auto scrollbar-none max-w-fit shadow-xs">
-        {[
-          { id: "compatibility", label: "Platform Compatibility Matrix", icon: Table },
-          { id: "cost", label: `FinOps Playbooks (${modernCostPlaybooks.length})`, icon: Flame },
-          { id: "simulators", label: "6 Live Simulators", icon: Calculator },
-          { id: "concepts", label: `Lakehouse Primitives (${modernConceptsDb.length})`, icon: BookOpen },
-          { id: "ai", label: "AI & RAG Serving", icon: Bot },
-          { id: "matrix", label: "Polyglot Matrix → Code Practice", icon: FileCode2 },
-          { id: "overview", label: "Hub Overview (7-Stage Flow)", icon: Sparkles },
-        ].map((tab) => {
-          const Icon = tab.icon;
-          const isSelected = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => handleTabChange(tab.id as ModernSubtab)}
-              className={cn(
-                "flex items-center gap-1.5 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer",
-                isSelected
-                  ? "bg-blue-600 text-white shadow-xs font-semibold"
-                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-              )}
-            >
-              <Icon size={13} />
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
+      {/* Focused 4-Tab Navigation + Canonical Cross-Links */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-1 p-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] overflow-x-auto scrollbar-none max-w-fit shadow-xs">
+          {[
+            { id: "compatibility", label: "Compatibility Matrix", icon: Table },
+            { id: "cost", label: `FinOps Playbooks (${modernCostPlaybooks.length})`, icon: Flame },
+            { id: "simulators", label: "6 Live Simulators", icon: Calculator },
+            { id: "ai", label: "AI & RAG Serving", icon: Bot },
+          ].map((tab) => {
+            const Icon = tab.icon;
+            const isSelected = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => handleTabChange(tab.id as ModernSubtab)}
+                className={cn(
+                  "flex items-center gap-1.5 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer",
+                  isSelected
+                    ? "bg-blue-700 text-white shadow-xs font-semibold"
+                    : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                )}
+              >
+                <Icon size={13} />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 text-[11px]">
+          <Link
+            href="/concepts"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+          >
+            <BookOpen size={12} className="text-emerald-500" />
+            <span>Concepts</span>
+            <ArrowRight size={11} />
+          </Link>
+          <Link
+            href="/code-practice?tab=matrix"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+          >
+            <FileCode2 size={12} className="text-cyan-500" />
+            <span>Polyglot Matrix</span>
+            <ArrowRight size={11} />
+          </Link>
+          <Link
+            href="/whiteboards"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+          >
+            <Layers size={12} className="text-purple-400" />
+            <span>Whiteboards</span>
+            <ArrowRight size={11} />
+          </Link>
+        </div>
       </div>
 
       {/* ────────────────────────────────────────────────────────── */}

@@ -36,9 +36,9 @@ function SidebarInner() {
   const [showWidthMenu, setShowWidthMenu] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
-  // Desktop subpages are expanded by default
+  // Desktop subpages are collapsed by default; only the active section auto-expands
   const [manualExpanded, setManualExpanded] = useState<Record<string, boolean>>({});
-  const [defaultExpanded, setDefaultExpanded] = useState<boolean>(true);
+  const [defaultExpanded, setDefaultExpanded] = useState<boolean>(false);
   const [currentHash, setCurrentHash] = useState<string>("");
 
   useEffect(() => {
@@ -56,11 +56,18 @@ function SidebarInner() {
     return NAV_GROUPS.flatMap((g) => g.items).filter((i) => i.subItems && i.subItems.length > 0);
   }, []);
 
+  const isItemActiveForExpand = (item: NavItem) => {
+    if (!pathname) return false;
+    if (item.href === "/") return pathname === "/";
+    if (pathname === item.href || pathname.startsWith(`${item.href}/`)) return true;
+    return Boolean(item.matches?.some((m) => pathname === m || pathname.startsWith(`${m}/`)));
+  };
+
   const isItemExpanded = (item: NavItem) => {
     if (manualExpanded[item.href] !== undefined) {
       return manualExpanded[item.href];
     }
-    return defaultExpanded;
+    return isItemActiveForExpand(item) || defaultExpanded;
   };
 
   const areAllExpanded = useMemo(() => {

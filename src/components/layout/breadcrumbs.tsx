@@ -39,6 +39,7 @@ const ROUTE_LABELS: Record<string, string> = {
   "/search-topics": "Search All Content",
   "/security": "Security & Contact",
   "/sql": "SQL Study Guide",
+  "/explore/visual-atlas": "Visual Atlas",
 };
 
 const ARCHITECTURE_TABS: Record<string, string> = {
@@ -78,6 +79,7 @@ const DATAOPS_TABS: Record<string, string> = {
 
 const SPARK_TABS: Record<string, string> = {
   architecture: "Unified Data Plane",
+  catalyst: "Catalyst Optimizer & Visualizer",
   simulator: "DAG & Shuffle Simulator",
   memory: "Tungsten Memory Mapper",
   curriculum: "32-Level PySpark Curriculum",

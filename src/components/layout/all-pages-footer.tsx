@@ -69,20 +69,20 @@ function AllPagesFooterInner() {
           </div>
         </div>
 
-        {/* ── Comprehensive All Pages & Subpages Visual Sitemap ── */}
+        {/* ── Compact Hub Directory ── */}
         <div className="pt-2 border-t border-[var(--border)]">
           <div className="mb-4 flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
-              Platform Directory &amp; Navigation Tree
+              Platform Directory
             </span>
             <span className="text-[10px] font-mono text-[var(--muted-foreground)]">
-              All Hubs &amp; Subpages
+              Core Hubs
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
             {SITEMAP_SECTIONS.map((section) => (
-              <div key={section.title} className="space-y-3">
+              <div key={section.title} className="space-y-2.5">
                 <div className="flex items-center justify-between pb-1.5 border-b border-[var(--border)]">
                   <h4 className="font-semibold text-xs text-[var(--foreground)]">
                     {section.title}
@@ -94,42 +94,19 @@ function AllPagesFooterInner() {
                   )}
                 </div>
 
-                <ul className="space-y-2">
+                <ul className="space-y-1.5">
                   {section.pages.map((page) => (
-                    <li key={page.href} className="space-y-1">
-                      <div className="flex items-center justify-between group">
-                        <Link
-                          href={page.href}
-                          className="font-medium text-[var(--foreground)] hover:text-blue-500 transition-colors flex items-center gap-1.5"
-                        >
-                          <span className="break-words">{page.label}</span>
-                        </Link>
-                        {page.badge && (
-                          <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 shrink-0">
-                            {page.badge}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Subpages Tree */}
-                      {page.subpages && page.subpages.length > 0 && (
-                        <ul className="ml-2 pl-2.5 border-l border-[var(--border)] space-y-1 mt-1">
-                          {page.subpages.map((sub) => (
-                            <li key={sub.href} className="flex items-center justify-between text-[11px] group">
-                              <Link
-                                href={sub.href}
-                                className="text-[var(--muted-foreground)] group-hover:text-[var(--foreground)] transition-colors break-words"
-                              >
-                                {sub.label}
-                              </Link>
-                              {sub.badge && (
-                                <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-[var(--surface-2)] text-[var(--muted-foreground)] group-hover:text-[var(--foreground)] shrink-0 ml-1">
-                                  {sub.badge}
-                                </span>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
+                    <li key={page.href} className="flex items-center justify-between gap-2 group">
+                      <Link
+                        href={page.href}
+                        className="font-medium text-[var(--muted-foreground)] hover:text-blue-500 transition-colors break-words"
+                      >
+                        {page.label}
+                      </Link>
+                      {page.badge && (
+                        <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 shrink-0">
+                          {page.badge}
+                        </span>
                       )}
                     </li>
                   ))}

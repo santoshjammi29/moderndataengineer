@@ -189,13 +189,33 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/mindmap",
+        destination: "/concepts?view=mindmap",
+        permanent: true,
+      },
+      {
+        source: "/learning-paths",
+        destination: "/guided-learning?tab=curricula",
+        permanent: true,
+      },
+      {
+        source: "/spark-catalyst",
+        destination: "/spark-engine?tab=catalyst",
+        permanent: true,
+      },
+      {
         source: "/spark-engine/catalyst",
-        destination: "/spark-catalyst",
+        destination: "/spark-engine?tab=catalyst",
+        permanent: true,
+      },
+      {
+        source: "/visualizer",
+        destination: "/spark-engine?tab=catalyst",
         permanent: true,
       },
       {
         source: "/spark-visualizer",
-        destination: "/visualizer",
+        destination: "/spark-engine?tab=catalyst",
         permanent: true,
       },
       {

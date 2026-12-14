@@ -1062,44 +1062,58 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
 
   return (
     <div className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6 space-y-4 pb-16 animate-in fade-in duration-300">
-      {/* 1. TOP MODULE NAVIGATION TABS - Styled after media_1792228927376_5ece2e88.png */}
-      <div className="flex items-center gap-1 overflow-x-auto scrollbar-none p-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] max-w-fit shadow-xs">
-        {[
-          { id: "scenarios", label: "System Blueprints", count: totalScenariosCount, iconComponent: Layers, iconColor: "text-purple-400" },
-          { id: "diagrams", label: "Whiteboard Diagrams", count: architectureDiagrams.length, iconComponent: Sparkles, iconColor: "text-purple-400" },
-          { id: "python", label: "Python Architecture & Runbooks", count: pythonData.length, topicKey: "python" },
-          { id: "polyglot", label: "Cross-Engine Polyglot Matrix", count: modernCodeMatrix.length, iconComponent: Code2, iconColor: "text-amber-400" },
-          { id: "distributed", label: "Distributed Python Solutions", count: modernStackWithPy.length, iconComponent: Terminal, iconColor: "text-blue-400" },
-        ].map((tab) => {
-          const TabIcon = tab.iconComponent;
-          return (
-            <button
-              key={tab.id}
-              onClick={() => handleTabChange(tab.id as ArchHubTab)}
-              className={cn(
-                "px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 cursor-pointer",
-                activeTab === tab.id
-                  ? "bg-blue-600 text-white shadow-xs"
-                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-              )}
-            >
-              {tab.topicKey ? (
-                <TopicIcon topic={tab.topicKey} size={13} />
-              ) : TabIcon ? (
-                <TabIcon size={13} className={activeTab === tab.id ? "text-white" : tab.iconColor} />
-              ) : null}
-              <span>{tab.label}</span>
-              <span
+      {/* 1. FOCUSED ARCHITECTURE TABS + CANONICAL CROSS-LINKS */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-1 overflow-x-auto scrollbar-none p-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] max-w-fit shadow-xs">
+          {[
+            { id: "scenarios", label: "System Scenarios", count: totalScenariosCount, iconComponent: Layers, iconColor: "text-purple-400" },
+            { id: "distributed", label: "Distributed Systems", count: modernStackWithPy.length, iconComponent: Terminal, iconColor: "text-blue-400" },
+          ].map((tab) => {
+            const TabIcon = tab.iconComponent;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => handleTabChange(tab.id as ArchHubTab)}
                 className={cn(
-                  "text-[10px] px-1.5 py-0.2 rounded-full font-bold",
-                  activeTab === tab.id ? "bg-white/20 text-white" : "bg-[var(--surface-3)] text-[var(--muted-foreground)]"
+                  "px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 cursor-pointer",
+                  activeTab === tab.id
+                    ? "bg-blue-700 text-white shadow-xs"
+                    : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                 )}
               >
-                {tab.count}
-              </span>
-            </button>
-          );
-        })}
+                <TabIcon size={13} className={activeTab === tab.id ? "text-white" : tab.iconColor} />
+                <span>{tab.label}</span>
+                <span
+                  className={cn(
+                    "text-[10px] px-1.5 py-0.2 rounded-full font-bold",
+                    activeTab === tab.id ? "bg-white/20 text-white" : "bg-[var(--surface-3)] text-[var(--muted-foreground)]"
+                  )}
+                >
+                  {tab.count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 text-[11px]">
+          <Link
+            href="/whiteboards"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+          >
+            <Sparkles size={12} className="text-purple-400" />
+            <span>Whiteboard Blueprints ({architectureDiagrams.length})</span>
+            <ArrowRight size={11} />
+          </Link>
+          <Link
+            href="/code-practice?tab=runbooks"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+          >
+            <Code2 size={12} className="text-cyan-500" />
+            <span>Python Runbooks &amp; Matrix</span>
+            <ArrowRight size={11} />
+          </Link>
+        </div>
       </div>
 
       {/* 2. COMPACT HEADER HUB BANNER */}
