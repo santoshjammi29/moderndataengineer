@@ -533,7 +533,7 @@ export function DatabricksCodingClient({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
           <div className="space-y-2">
             <div className="flex items-center gap-2 flex-wrap">
-              <Link
+              <Link prefetch={false}
                 href="/code-practice"
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--border)] transition-colors"
               >
@@ -599,7 +599,7 @@ export function DatabricksCodingClient({
                 <span>250-DPI Reference Poster</span>
               </button>
 
-              <Link
+              <Link prefetch={false}
                 href="/code-practice"
                 className="px-2.5 py-2 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--border)] transition-colors flex items-center gap-1"
               >

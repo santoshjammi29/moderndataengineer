@@ -386,7 +386,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
             </p>
           </div>
         </div>
-        <Link
+        <Link prefetch={false}
           href="/spark-catalyst"
           className="shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-xs transition-colors"
         >
@@ -416,7 +416,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
           </div>
         </div>
         <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
-          <Link
+          <Link prefetch={false}
             href="/cheat-sheet?tab=databricks&domain=spark_core"
             className="flex-1 sm:flex-none text-center px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-xs transition-colors"
           >
@@ -449,7 +449,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
 
       {/* 4-Layer Integrated Domain Taxonomy */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-        <Link
+        <Link prefetch={false}
           href="/concepts?term=Spark"
           className="p-2.5 sm:p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-blue-500/40 transition-all flex items-center gap-2 group"
         >
@@ -462,7 +462,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
           </div>
         </Link>
 
-        <Link
+        <Link prefetch={false}
           href="/code-practice?db=pyspark"
           className="p-2.5 sm:p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-blue-500/40 transition-all flex items-center gap-2 group"
         >
@@ -475,7 +475,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
           </div>
         </Link>
 
-        <Link
+        <Link prefetch={false}
           href="/qa-prep?q=Spark"
           className="p-2.5 sm:p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-blue-500/40 transition-all flex items-center gap-2 group"
         >
@@ -488,7 +488,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
           </div>
         </Link>
 
-        <Link
+        <Link prefetch={false}
           href="/architecture?q=Spark"
           className="p-2.5 sm:p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-blue-500/40 transition-all flex items-center gap-2 group"
         >
@@ -605,7 +605,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
 
               <div className="flex items-center gap-2 self-start sm:self-auto">
                 <WhiteboardThemeToggle size="sm" showLabel={true} />
-                <Link
+                <Link prefetch={false}
                   href="/architecture?tab=diagrams"
                   className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-all shadow-xs shrink-0"
                 >

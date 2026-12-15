@@ -148,7 +148,7 @@ export function HomeWhiteboardsShowcase() {
             <span className="hidden sm:inline">Shuffle</span>
           </button>
 
-          <Link
+          <Link prefetch={false}
             href="/architecture?tab=diagrams"
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shadow-sm shadow-purple-600/20 transition-all cursor-pointer"
           >
@@ -196,7 +196,7 @@ export function HomeWhiteboardsShowcase() {
               </div>
 
               {pairedTopic && (
-                <Link
+                <Link prefetch={false}
                   href={`/guided-learning?topic=${pairedTopic.topicKey}`}
                   className="inline-flex items-center gap-1 text-[11px] font-semibold text-purple-400 hover:text-purple-300 hover:underline"
                 >
@@ -283,7 +283,7 @@ export function HomeWhiteboardsShowcase() {
                 </button>
 
                 {pairedTopic && (
-                  <Link
+                  <Link prefetch={false}
                     href={`/guided-learning?topic=${pairedTopic.topicKey}`}
                     className="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition-all shadow-xs inline-flex items-center gap-1 cursor-pointer"
                   >
@@ -368,7 +368,7 @@ export function HomeWhiteboardsShowcase() {
             })}
           </div>
 
-          <Link
+          <Link prefetch={false}
             href="/guided-learning"
             className="p-3.5 rounded-2xl border border-dashed border-purple-500/30 bg-purple-500/5 hover:bg-purple-500/10 text-center transition-colors group"
           >
@@ -510,7 +510,7 @@ export function HomeWhiteboardsShowcase() {
                   )}
 
                   {DIAGRAM_TO_TOPIC[activeModalDiagram.id] && (
-                    <Link
+                    <Link prefetch={false}
                       href={`/guided-learning?topic=${DIAGRAM_TO_TOPIC[activeModalDiagram.id].topicKey}`}
                       onClick={() => setActiveModalDiagram(null)}
                       className="px-3 py-1 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold flex items-center gap-1 transition-colors"

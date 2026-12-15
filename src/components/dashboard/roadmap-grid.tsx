@@ -205,7 +205,7 @@ export function RoadmapGrid() {
 
               return (
                 <div key={item.step} className="relative">
-                  <Link
+                  <Link prefetch={false}
                     href={unlocked ? item.href : "#"}
                     onClick={(e) => {
                       if (!unlocked) e.preventDefault();
@@ -322,7 +322,7 @@ export function RoadmapGrid() {
 
               return (
                 <div key={item.step} className="relative">
-                  <Link
+                  <Link prefetch={false}
                     href={unlocked ? item.href : "#"}
                     onClick={(e) => {
                       if (!unlocked) e.preventDefault();
@@ -431,7 +431,7 @@ export function RoadmapGrid() {
             const unlocked = isStepUnlocked(item.step, item.unlockQas);
 
             return (
-              <Link
+              <Link prefetch={false}
                 key={item.step}
                 href={unlocked ? item.href : "#"}
                 onClick={(e) => {

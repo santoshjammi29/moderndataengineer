@@ -1760,7 +1760,7 @@ FROM employees;`}
                       Explore the separation between Relational Engine (CBO) and Storage Engine (Buffer Pool, B-Trees, Query Store).
                     </p>
                   </div>
-                  <Link
+                  <Link prefetch={false}
                     href={`/whiteboards?id=${sqlServerDiagram.id}`}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold hover:bg-[var(--accent)] text-indigo-700 dark:text-indigo-400 transition-colors"
                   >

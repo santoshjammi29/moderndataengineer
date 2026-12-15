@@ -913,7 +913,7 @@ export function CompanyResearchClient({ initialProfiles }: { initialProfiles: Co
             <div className="p-2.5 px-3.5 border-t border-[var(--border)] bg-[var(--surface-2)] flex items-center justify-between text-xs">
               <span className="text-[10px] text-[var(--muted-foreground)]">Press Esc to close</span>
               <div className="flex items-center gap-2">
-                <Link
+                <Link prefetch={false}
                   href={`/architecture?category=${encodeURIComponent("Databricks Lakehouse Architecture")}`}
                   className="px-2.5 py-1 rounded-md bg-blue-600 text-white text-[11px] font-semibold hover:bg-blue-500 transition-colors inline-flex items-center gap-1"
                 >
@@ -1314,7 +1314,7 @@ function FullCompanyDossier({ company, copiedKey, onCopyPrompt }: FullCompanyDos
               <HelpCircle size={12} className="text-blue-500" />
               <span>Real Interview Prompts ({company.sampleQuestions.length})</span>
             </div>
-            <Link
+            <Link prefetch={false}
               href={`/architecture?category=${encodeURIComponent("Databricks Lakehouse Architecture")}`}
               className="text-[10px] text-blue-500 hover:underline flex items-center gap-0.5"
             >

@@ -219,7 +219,7 @@ export function JargonTooltip({
           {/* Deep link to Concept card */}
           <div className="mt-3 pt-2 border-t border-[var(--border)] flex items-center justify-between text-[11px]">
             <span className="text-[var(--muted-foreground)]">Need deep architecture?</span>
-            <Link
+            <Link prefetch={false}
               href={
                 targetConcept
                   ? `/concepts?card=${targetConcept}`

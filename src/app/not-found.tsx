@@ -21,7 +21,7 @@ export default function NotFound() {
 
       {/* Suggested Portals */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 max-w-2xl w-full mb-8 text-left">
-        <Link
+        <Link prefetch={false}
           href="/architecture"
           className="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-blue-500/40 hover:bg-blue-500/5 transition-all group"
         >
@@ -32,7 +32,7 @@ export default function NotFound() {
           <p className="text-[11px] text-[var(--muted-foreground)]">{formatContentCount(CONTENT_COUNTS.scenarios)} system design scenarios & diagrams</p>
         </Link>
 
-        <Link
+        <Link prefetch={false}
           href="/concepts"
           className="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-emerald-500/40 hover:bg-emerald-500/5 transition-all group"
         >
@@ -43,7 +43,7 @@ export default function NotFound() {
           <p className="text-[11px] text-[var(--muted-foreground)]">{formatContentCount(CONTENT_COUNTS.concepts)} core lakehouse technical terms</p>
         </Link>
 
-        <Link
+        <Link prefetch={false}
           href="/code-practice"
           className="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-purple-500/40 hover:bg-purple-500/5 transition-all group"
         >
@@ -54,7 +54,7 @@ export default function NotFound() {
           <p className="text-[11px] text-[var(--muted-foreground)]">PySpark, SparkSQL, and Databricks runs</p>
         </Link>
 
-        <Link
+        <Link prefetch={false}
           href="/qa-prep"
           className="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-amber-500/40 hover:bg-amber-500/5 transition-all group"
         >
@@ -66,7 +66,7 @@ export default function NotFound() {
         </Link>
       </div>
 
-      <Link
+      <Link prefetch={false}
         href="/"
         className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--foreground)] text-[var(--background)] text-xs font-semibold hover:opacity-90 transition-opacity"
       >

@@ -78,7 +78,7 @@ export function StatCards() {
       {stats.map((stat, i) => {
         const Icon = stat.icon;
         return (
-          <Link key={stat.title} href={stat.href} className="block group">
+          <Link prefetch={false} key={stat.title} href={stat.href} className="block group">
             <m.div
               initial={false}
               whileInView={{ opacity: 1, y: 0 }}

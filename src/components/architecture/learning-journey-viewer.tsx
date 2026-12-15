@@ -434,7 +434,7 @@ export function LearningJourneyViewer({
                         <ArrowRight size={13} />
                       </button>
                     ) : (
-                      <Link
+                      <Link prefetch={false}
                         href={currentStageData.simulatorUrl}
                         className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold transition-colors"
                       >

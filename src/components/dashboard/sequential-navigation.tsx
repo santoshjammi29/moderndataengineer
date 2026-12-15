@@ -264,7 +264,7 @@ export function SequentialNavigation() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Link
+          <Link prefetch={false}
             href="/search-topics"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-xs transition-colors"
           >
@@ -335,7 +335,7 @@ export function SequentialNavigation() {
 
                     <div className="pt-3 mt-3 border-t border-[var(--border)] space-y-2">
                       <div className="flex items-center justify-between">
-                        <Link
+                        <Link prefetch={false}
                           href={step.href}
                           className="inline-flex items-center gap-1 text-xs font-semibold text-blue-500 hover:text-blue-400 transition-colors"
                         >
@@ -346,7 +346,7 @@ export function SequentialNavigation() {
 
                       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-[var(--muted-foreground)]">
                         {step.subLinks.map((sub, i) => (
-                          <Link
+                          <Link prefetch={false}
                             key={i}
                             href={sub.href}
                             className="hover:text-[var(--foreground)] hover:underline"

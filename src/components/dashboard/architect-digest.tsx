@@ -109,7 +109,7 @@ export function ArchitectDigest() {
 
           <div className="pt-2 text-center text-[10px] text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-white/5">
             Or explore all{" "}
-            <Link href="/learning-paths" className="text-purple-700 dark:text-purple-300 underline font-semibold">
+            <Link prefetch={false} href="/learning-paths" className="text-purple-700 dark:text-purple-300 underline font-semibold">
               12 Learning Paths
             </Link>{" "}
             directly.

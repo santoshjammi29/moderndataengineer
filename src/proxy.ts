@@ -132,6 +132,6 @@ export default clerkConfigured
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|diagrams/).*)",
+    "/((?!_next/static|_next/image|_artifacts/|favicon.ico|diagrams/).*)",
   ],
 };

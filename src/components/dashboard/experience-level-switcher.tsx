@@ -232,14 +232,14 @@ export function ExperienceLevelSwitcher() {
                 </div>
 
                 <div className="pt-1 flex flex-col gap-2">
-                  <Link
+                  <Link prefetch={false}
                     href={config.startingPath.href}
                     className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-bold shadow-md shadow-blue-600/20 transition-all cursor-pointer"
                   >
                     <span>Launch {config.label} Path</span>
                     <ArrowRight size={14} />
                   </Link>
-                  <Link
+                  <Link prefetch={false}
                     href="/learning-paths"
                     className="w-full text-center text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors py-1"
                   >

@@ -274,14 +274,14 @@ export function StudioClient() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <Link
+            <Link prefetch={false}
               href={hasProgress ? lastTopic.href : "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice"}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition-colors"
             >
               <span>{hasProgress ? "Resume Lesson" : "Start Recommended Exercise"}</span>
               <ArrowRight size={13} aria-hidden="true" />
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/qa-prep?mode=mock"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] transition-colors"
             >
@@ -298,7 +298,7 @@ export function StudioClient() {
             <Clock size={14} className="text-amber-500" aria-hidden="true" />
             <span>2. Review Queue ({reviewQueue.length})</span>
           </h2>
-          <Link href="/qa-prep?mode=spaced" className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+          <Link prefetch={false} href="/qa-prep?mode=spaced" className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
             Open Active Recall →
           </Link>
         </div>
@@ -306,7 +306,7 @@ export function StudioClient() {
         {reviewQueue.length === 0 ? (
           <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <span>Missed questions from Study Mode and Mock Interviews appear here with a targeted retry exercise.</span>
-            <Link
+            <Link prefetch={false}
               href="/qa-prep?mode=mock"
               className="inline-flex items-center gap-1 font-semibold text-amber-600 dark:text-amber-400 hover:underline shrink-0"
             >
@@ -321,7 +321,7 @@ export function StudioClient() {
                 className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs"
               >
                 <div className="min-w-0 space-y-0.5">
-                  <Link href={item.href} className="font-semibold text-[var(--foreground)] hover:text-blue-500 break-words">
+                  <Link prefetch={false} href={item.href} className="font-semibold text-[var(--foreground)] hover:text-blue-500 break-words">
                     {item.title}
                   </Link>
                   {item.reason && (
@@ -330,7 +330,7 @@ export function StudioClient() {
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   {item.retryHref && (
-                    <Link
+                    <Link prefetch={false}
                       href={item.retryHref}
                       className="px-2.5 py-1 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-[11px] font-semibold"
                     >
@@ -372,7 +372,7 @@ export function StudioClient() {
                 key={item.id}
                 className="flex items-center justify-between p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] hover:border-blue-500/40 text-xs transition-all group"
               >
-                <Link
+                <Link prefetch={false}
                   href={item.href}
                   className="flex items-center gap-2 min-w-0 pr-2 flex-1 hover:text-blue-500 transition-colors"
                 >

@@ -95,7 +95,7 @@ export default function SecurityPage() {
 
         {/* Footer Navigation */}
         <div className="pt-6 border-t border-[var(--border)] flex justify-between items-center text-sm text-[var(--muted-foreground)]">
-          <Link href="/" className="hover:text-[var(--foreground)] transition-colors">
+          <Link prefetch={false} href="/" className="hover:text-[var(--foreground)] transition-colors">
             ← Back to Home
           </Link>
           <a

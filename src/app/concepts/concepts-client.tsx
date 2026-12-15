@@ -949,7 +949,7 @@ export function ConceptsClient({ initialConcepts, categories, diagrams = [] }: C
                             )}
 
                             <div className="pt-1.5 flex items-center justify-between flex-wrap gap-2">
-                              <Link
+                              <Link prefetch={false}
                                 href={`/qa-prep?q=${encodeURIComponent(concept.term)}`}
                                 className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-500 hover:text-blue-400 transition-colors"
                               >
@@ -960,7 +960,7 @@ export function ConceptsClient({ initialConcepts, categories, diagrams = [] }: C
                                 const matchingDiagram = getConceptMatchingDiagram(concept, diagrams);
                                 if (!matchingDiagram) return null;
                                 return (
-                                  <Link
+                                  <Link prefetch={false}
                                     href={`/architecture?tab=diagrams&diagram=${matchingDiagram.id}`}
                                     className="inline-flex items-center gap-1 text-[11px] font-semibold text-purple-400 hover:text-purple-300 transition-colors"
                                   >
@@ -1074,7 +1074,7 @@ export function ConceptsClient({ initialConcepts, categories, diagrams = [] }: C
                           <EvidenceSources sources={concept.sources} className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)]/50 p-2.5" />
 
                           <div className="pt-2 flex items-center justify-between flex-wrap gap-2">
-                            <Link
+                            <Link prefetch={false}
                               href={`/qa-prep?q=${encodeURIComponent(concept.term)}`}
                               className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-500 transition-colors"
                             >
@@ -1085,7 +1085,7 @@ export function ConceptsClient({ initialConcepts, categories, diagrams = [] }: C
                               const matchingDiagram = getConceptMatchingDiagram(concept, diagrams);
                               if (!matchingDiagram) return null;
                               return (
-                                <Link
+                                <Link prefetch={false}
                                   href={`/architecture?tab=diagrams&diagram=${matchingDiagram.id}`}
                                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:text-purple-500 transition-colors"
                                 >

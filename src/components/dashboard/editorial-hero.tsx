@@ -143,7 +143,7 @@ export function EditorialHero() {
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[var(--foreground)] leading-tight group-hover:text-purple-300 transition-colors">
-              <Link href={featured.href}>{featured.title}</Link>
+              <Link prefetch={false} href={featured.href}>{featured.title}</Link>
             </h2>
 
             <p className="text-sm text-[var(--muted-foreground)] leading-relaxed">
@@ -171,7 +171,7 @@ export function EditorialHero() {
               <span className="flex items-center gap-1">
                 <TrendingUp size={13} className="text-green-400" /> {featured.studiedCount}
               </span>
-              <Link
+              <Link prefetch={false}
                 href={featured.href}
                 className={cn(
                   "inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-white font-semibold text-xs transition-all shadow-md ml-auto sm:ml-2 touch-manipulation min-h-[36px] active:scale-95",
@@ -190,7 +190,7 @@ export function EditorialHero() {
           {secondary.map((card) => {
             const Icon = ICON_MAP[card.iconName] || Flame;
             return (
-              <Link
+              <Link prefetch={false}
                 key={card.id}
                 href={card.href}
                 className="magazine-card p-5 flex flex-col justify-between flex-1 group hover:border-purple-500/40 transition-all"

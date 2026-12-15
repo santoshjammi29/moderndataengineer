@@ -75,7 +75,7 @@ export function TrendingSpotlight() {
             <span className="hidden sm:inline">Shuffle Spotlight</span>
           </button>
 
-          <Link
+          <Link prefetch={false}
             href="/qa-prep"
             className="text-xs font-semibold text-purple-400 hover:text-purple-300 flex items-center gap-1 shrink-0 p-1.5 rounded-lg hover:bg-purple-500/10 transition-colors"
           >
@@ -121,7 +121,7 @@ export function TrendingSpotlight() {
             >
               {isAnswerRevealed ? "Hide Solution" : "Reveal Solution →"}
             </button>
-            <Link
+            <Link prefetch={false}
               href={scenario.relatedHref}
               className="min-h-[44px] px-3 py-2 -mr-3 inline-flex items-center text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] rounded-lg hover:bg-white/5 active:scale-95 transition-all touch-manipulation"
             >
@@ -156,7 +156,7 @@ export function TrendingSpotlight() {
 
           <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs">
             <span className="text-[var(--muted-foreground)]">{snippet.badge}</span>
-            <Link
+            <Link prefetch={false}
               href={snippet.href}
               className="font-semibold text-blue-400 hover:text-blue-300 flex items-center gap-1"
             >
@@ -197,7 +197,7 @@ export function TrendingSpotlight() {
           </div>
 
           <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between">
-            <Link
+            <Link prefetch={false}
               href={simulator.href}
               className="min-h-[44px] px-3 py-2 -ml-3 inline-flex items-center gap-1.5 text-xs font-semibold text-green-400 hover:text-green-300 rounded-lg hover:bg-green-500/10 active:scale-95 transition-all touch-manipulation"
             >

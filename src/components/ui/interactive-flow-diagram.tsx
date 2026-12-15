@@ -218,7 +218,7 @@ export function InteractiveFlowDiagram({
 
                 {/* Action CTA Button */}
                 {activeStage.actionHref ? (
-                  <Link
+                  <Link prefetch={false}
                     href={activeStage.actionHref}
                     className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600/15 hover:bg-blue-600/25 active:scale-95 text-blue-400 border border-blue-500/30 text-xs font-semibold transition-all cursor-pointer shadow-xs"
                   >

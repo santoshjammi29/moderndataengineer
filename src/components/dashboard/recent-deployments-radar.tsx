@@ -215,7 +215,7 @@ export function RecentDeploymentsRadar() {
 
               {/* Action Button */}
               <div className="pt-4 mt-4 border-t border-[var(--border)] relative z-10">
-                <Link
+                <Link prefetch={false}
                   href={highlight.ctaHref}
                   className="w-full inline-flex items-center justify-between px-3 py-2 rounded-xl bg-[var(--surface-2)] hover:bg-blue-600 hover:text-white border border-[var(--border)] hover:border-transparent text-xs font-bold text-[var(--foreground)] transition-all cursor-pointer group/btn"
                 >

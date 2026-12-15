@@ -146,7 +146,7 @@ export function ContentStructureMatrix() {
                       <Icon size={18} className="text-blue-500 dark:text-blue-400" />
                     </div>
                     <div>
-                      <Link
+                      <Link prefetch={false}
                         href={pillar.href}
                         className="text-sm sm:text-base font-bold text-[var(--foreground)] hover:text-blue-500 transition-colors"
                       >
@@ -180,7 +180,7 @@ export function ContentStructureMatrix() {
                     {pillar.subItems.map((sub) => {
                       const SubIcon = sub.icon || Icon;
                       return (
-                        <Link
+                        <Link prefetch={false}
                           key={sub.href}
                           href={sub.href}
                           className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[var(--surface-2)]/60 hover:bg-blue-600 hover:text-white border border-[var(--border)] hover:border-transparent text-xs text-[var(--foreground)] transition-all group/sub"
@@ -203,7 +203,7 @@ export function ContentStructureMatrix() {
 
               {/* Hub Primary Link */}
               <div className="pt-3 mt-3 border-t border-[var(--border)]">
-                <Link
+                <Link prefetch={false}
                   href={pillar.href}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-500 transition-colors"
                 >

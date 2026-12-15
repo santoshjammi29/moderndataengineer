@@ -511,7 +511,7 @@ export function SparkCatalystClient({ initialPyspark }: SparkCatalystClientProps
             <Cpu size={14} className="text-blue-400 shrink-0" />
             <span>Companion Hub: Spark Unified JVM Memory Manager, Tungsten Formulas &amp; PySpark Curriculum</span>
           </div>
-          <Link
+          <Link prefetch={false}
             href="/spark-engine?tab=memory"
             className="inline-flex items-center gap-1 font-semibold text-blue-500 hover:text-blue-400 transition-colors"
           >

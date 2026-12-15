@@ -40,7 +40,7 @@ export function TopicCapsules() {
         <span className="font-bold uppercase tracking-wider text-[11px] text-[var(--foreground)]">
           Explore by Architecture Focus
         </span>
-        <Link href="/qa-prep" className="text-purple-400 hover:underline font-medium">
+        <Link prefetch={false} href="/qa-prep" className="text-purple-400 hover:underline font-medium">
           View all {formatContentCount(CONTENT_COUNTS.qa)} Questions &rarr;
         </Link>
       </div>
@@ -50,7 +50,7 @@ export function TopicCapsules() {
           const Icon = t.icon;
           const isActive = activeId === t.id;
           return (
-            <Link
+            <Link prefetch={false}
               key={t.id}
               href={t.href}
               onClick={() => setActiveId(t.id)}

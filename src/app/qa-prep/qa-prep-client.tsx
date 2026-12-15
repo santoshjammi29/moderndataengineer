@@ -1032,7 +1032,7 @@ export function QaPrepClient({
                           if (!matchingDiagram) return null;
                           return (
                             <div className="pt-2 border-t border-[var(--border)]/40 flex items-center justify-between">
-                              <Link
+                              <Link prefetch={false}
                                 href={`/whiteboards?id=${matchingDiagram.id}`}
                                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:text-purple-500 transition-colors"
                               >

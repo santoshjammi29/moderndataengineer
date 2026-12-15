@@ -341,7 +341,7 @@ function CheatSheetContent({ initialData, databricksData }: CheatSheetContentPro
                 </div>
               </div>
             </div>
-            <Link
+            <Link prefetch={false}
               href="/code-practice/databricks"
               className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs transition-colors flex items-center gap-1.5 shadow-xs shrink-0 cursor-pointer"
             >
@@ -455,7 +455,7 @@ function CheatSheetContent({ initialData, databricksData }: CheatSheetContentPro
                   <p className="text-[11px] text-[var(--muted-foreground)] leading-relaxed">Pair your code optimization with {CONTENT_COUNTS.whiteboards} high-resolution whiteboard architecture diagrams detailing Spark memory shuffles, Catalyst query plans, Delta Lake ACID commits, and Airflow distributed workers.</p>
                 </div>
               </div>
-              <Link
+              <Link prefetch={false}
                 href="/architecture?tab=diagrams"
                 className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shrink-0 transition-colors shadow-xs"
               >

@@ -915,7 +915,7 @@ function GuidedLearningContent({ initialPaths, defaultTab = "topics" }: GuidedLe
                     Whiteboard System Architecture Blueprints
                   </h2>
                 </div>
-                <Link
+                <Link prefetch={false}
                   href="/architecture?tab=diagrams"
                   className="text-xs font-semibold text-purple-400 hover:text-purple-300 flex items-center gap-1 transition-colors self-start sm:self-auto"
                 >

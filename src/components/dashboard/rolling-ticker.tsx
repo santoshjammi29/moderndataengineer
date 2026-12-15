@@ -139,7 +139,7 @@ export function RollingTicker() {
             const [pill, text] = item.color.split("|");
             return (
               <span key={`${item.label}-${idx}`} className="inline-flex items-center shrink-0">
-                <Link
+                <Link prefetch={false}
                   href={item.href}
                   tabIndex={-1}
                   className="inline-flex items-center shrink-0 transition-all duration-300"

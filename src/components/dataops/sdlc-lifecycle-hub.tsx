@@ -191,21 +191,21 @@ export function SdlcLifecycleHub() {
                     View Phase {phase.phaseNumber} Controls →
                   </span>
                   <div className="flex items-center gap-2 shrink-0 font-medium">
-                    <Link
+                    <Link prefetch={false}
                       href={`/concepts?q=${encodeURIComponent(topic.title)}`}
                       className="text-emerald-400 hover:underline"
                       onClick={(e) => e.stopPropagation()}
                     >
                       Concept
                     </Link>
-                    <Link
+                    <Link prefetch={false}
                       href={`/architecture?search=${encodeURIComponent(topic.title)}`}
                       className="text-purple-400 hover:underline"
                       onClick={(e) => e.stopPropagation()}
                     >
                       Design
                     </Link>
-                    <Link
+                    <Link prefetch={false}
                       href={`/qa-prep?q=${encodeURIComponent(topic.title)}`}
                       className="text-blue-400 hover:underline flex items-center gap-0.5"
                       onClick={(e) => e.stopPropagation()}
@@ -381,21 +381,21 @@ export function SdlcLifecycleHub() {
                       <span className="truncate">labs/15-end-to-end-sdlc/{topic.labFolder}</span>
                     </span>
                     <div className="flex items-center gap-2 shrink-0 font-medium">
-                      <Link
+                      <Link prefetch={false}
                         href={`/concepts?q=${encodeURIComponent(topic.title)}`}
                         className="text-emerald-400 hover:underline"
                         title="View Related Concepts"
                       >
                         Concept
                       </Link>
-                      <Link
+                      <Link prefetch={false}
                         href={`/architecture?search=${encodeURIComponent(topic.title)}`}
                         className="text-purple-400 hover:underline"
                         title="Explore System Design"
                       >
                         Design
                       </Link>
-                      <Link
+                      <Link prefetch={false}
                         href={`/qa-prep?q=${encodeURIComponent(topic.title)}`}
                         className="text-blue-400 hover:underline flex items-center gap-0.5"
                         title="Launch Interview Drill"

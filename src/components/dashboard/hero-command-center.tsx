@@ -116,7 +116,7 @@ export function HeroCommandCenter() {
 
           {/* High-Intent Motivational Action Buttons */}
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            <Link
+            <Link prefetch={false}
               href="/search-topics"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-xs transition-all"
             >
@@ -125,7 +125,7 @@ export function HeroCommandCenter() {
               <span className="px-1.5 py-0.2 rounded bg-white/20 text-[9px] uppercase tracking-wider font-extrabold">New</span>
             </Link>
 
-            <Link
+            <Link prefetch={false}
               href="/guided-learning"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] hover:border-blue-500/40 text-[var(--foreground)] text-xs font-semibold transition-all"
             >
@@ -133,7 +133,7 @@ export function HeroCommandCenter() {
               <span>Guided Learning Tracks</span>
             </Link>
 
-            <Link
+            <Link prefetch={false}
               href="/concepts"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] hover:border-blue-500/40 text-[var(--foreground)] text-xs font-semibold transition-all"
             >
@@ -141,7 +141,7 @@ export function HeroCommandCenter() {
               <span>Concepts &amp; Mind Map</span>
             </Link>
 
-            <Link
+            <Link prefetch={false}
               href="/qa-prep"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] hover:border-blue-500/40 text-[var(--foreground)] text-xs font-semibold transition-all"
             >

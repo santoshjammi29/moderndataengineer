@@ -51,7 +51,7 @@ export function HeroQuickStart() {
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            <Link
+            <Link prefetch={false}
               href="/concepts"
               className="min-h-[40px] px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-md shadow-purple-600/25 inline-flex items-center gap-2 transition-all touch-manipulation cursor-pointer"
             >
@@ -73,7 +73,7 @@ export function HeroQuickStart() {
         {/* 4 Quick-Choice Cards Across All Core Tracks */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2">
           {/* Card 1: Concepts */}
-          <Link
+          <Link prefetch={false}
             href="/concepts"
             className="group p-4 rounded-2xl bg-[var(--surface-2)]/80 hover:bg-[var(--surface-2)] border border-[var(--border)] hover:border-green-500/40 transition-all flex items-start gap-3.5 touch-manipulation"
           >
@@ -93,7 +93,7 @@ export function HeroQuickStart() {
           </Link>
 
           {/* Card 2: Enterprise Architecture Hub */}
-          <Link
+          <Link prefetch={false}
             href="/architecture"
             className="group p-4 rounded-2xl bg-[var(--surface-2)]/80 hover:bg-[var(--surface-2)] border border-[var(--border)] hover:border-cyan-500/40 transition-all flex items-start gap-3.5 touch-manipulation"
           >
@@ -113,7 +113,7 @@ export function HeroQuickStart() {
           </Link>
 
           {/* Card 3: Live Simulators */}
-          <Link
+          <Link prefetch={false}
             href="/modern-stack#simulators"
             className="group p-4 rounded-2xl bg-[var(--surface-2)]/80 hover:bg-[var(--surface-2)] border border-[var(--border)] hover:border-purple-500/40 transition-all flex items-start gap-3.5 touch-manipulation"
           >
@@ -133,7 +133,7 @@ export function HeroQuickStart() {
           </Link>
 
           {/* Card 4: Q&A Prep Hub */}
-          <Link
+          <Link prefetch={false}
             href="/qa-prep"
             className="group p-4 rounded-2xl bg-[var(--surface-2)]/80 hover:bg-[var(--surface-2)] border border-[var(--border)] hover:border-orange-500/40 transition-all flex items-start gap-3.5 touch-manipulation"
           >

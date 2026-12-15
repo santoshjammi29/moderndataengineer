@@ -1090,7 +1090,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-[11px]">
-          <Link
+          <Link prefetch={false}
             href="/whiteboards"
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
           >
@@ -1098,7 +1098,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
             <span>Whiteboard Blueprints ({architectureDiagrams.length})</span>
             <ArrowRight size={11} />
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/code-practice?tab=runbooks"
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
           >
@@ -1570,7 +1570,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                 All production Python runbooks, multi-engine drills, and polyglot code matrices are now unified under one dedicated Code Practice hub.
               </p>
             </div>
-            <Link
+            <Link prefetch={false}
               href="/code-practice?tab=runbooks"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold whitespace-nowrap transition-colors shrink-0 shadow-xs"
             >
@@ -1713,7 +1713,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                 The Polyglot Code Translation Matrix is now unified under the single Code Practice hub.
               </p>
             </div>
-            <Link
+            <Link prefetch={false}
               href="/code-practice?tab=matrix"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold whitespace-nowrap transition-colors shrink-0 shadow-xs"
             >

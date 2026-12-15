@@ -608,7 +608,7 @@ resources:
                 Structured progressive curriculum from open table foundations to Staff &amp; Principal Lakehouse systems architecture.
               </p>
             </div>
-            <Link
+            <Link prefetch={false}
               href="/guided-learning"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-colors shrink-0 shadow-xs"
             >
@@ -676,7 +676,7 @@ resources:
                   </div>
 
                   <div className="pt-1 flex items-center justify-between">
-                    <Link
+                    <Link prefetch={false}
                       href={stage.link}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-400 hover:text-purple-300 transition-colors"
                     >
@@ -837,7 +837,7 @@ resources:
                 From product discovery and schema contracts to SRE observability and FinOps governance.
               </p>
             </div>
-            <Link
+            <Link prefetch={false}
               href="/dataops?tab=lifecycle"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] transition-colors shrink-0"
             >
@@ -957,7 +957,7 @@ resources:
                 Physical query execution pipeline: from unresolved abstract syntax trees to dynamic AQE and Whole-Stage CodeGen.
               </p>
             </div>
-            <Link
+            <Link prefetch={false}
               href="/spark-catalyst"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-colors shrink-0 shadow-xs"
             >

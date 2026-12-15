@@ -289,7 +289,7 @@ export function MockInterviewPanel({ onExitToBank }: { onExitToBank?: () => void
                     </span>
                     <span className="text-[var(--foreground)] break-words">{c.label}</span>
                   </div>
-                  <Link
+                  <Link prefetch={false}
                     href={c.retryHref}
                     className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-[11px] font-semibold shrink-0"
                   >

@@ -288,21 +288,21 @@ export function LabTreeView() {
                           <span className="truncate">labs/14-production-deep-dives/{topic.labFolder}</span>
                         </span>
                         <div className="flex items-center gap-2 shrink-0 font-medium">
-                          <Link
+                          <Link prefetch={false}
                             href={`/concepts?q=${encodeURIComponent(topic.title)}`}
                             className="text-emerald-400 hover:underline"
                             title="View Related Concepts"
                           >
                             Concept
                           </Link>
-                          <Link
+                          <Link prefetch={false}
                             href={`/qa-prep?q=${encodeURIComponent(topic.title)}`}
                             className="text-blue-400 hover:underline"
                             title="Drill Interview Q&A"
                           >
                             Drill QA
                           </Link>
-                          <Link
+                          <Link prefetch={false}
                             href={`/architecture?search=${encodeURIComponent(topic.title)}`}
                             className="text-purple-400 hover:underline flex items-center gap-0.5"
                             title="Explore Scenarios"
@@ -411,7 +411,7 @@ function TreeNodeItem({
             </span>
           )}
           {node.href && (
-            <Link
+            <Link prefetch={false}
               href={node.href}
               className="text-[10px] font-sans text-blue-400 hover:underline flex items-center gap-0.5"
             >

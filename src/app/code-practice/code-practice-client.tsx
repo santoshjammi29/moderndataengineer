@@ -1007,7 +1007,7 @@ export function CodePracticeClient({
                           {item.relatedLinks && (
                             <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border)] text-xs">
                               {item.relatedLinks.conceptId && (
-                                <Link
+                                <Link prefetch={false}
                                   href={`/concepts?view=mindmap&concept=${encodeURIComponent(item.relatedLinks.conceptId)}`}
                                   className="px-2.5 py-1 rounded-lg bg-[var(--surface-1)] border border-[var(--border)] hover:border-emerald-500/40 font-semibold text-emerald-600 dark:text-emerald-400"
                                 >
@@ -1015,7 +1015,7 @@ export function CodePracticeClient({
                                 </Link>
                               )}
                               {item.relatedLinks.architectureId && (
-                                <Link
+                                <Link prefetch={false}
                                   href={`/architecture?card=${encodeURIComponent(item.relatedLinks.architectureId)}`}
                                   className="px-2.5 py-1 rounded-lg bg-[var(--surface-1)] border border-[var(--border)] hover:border-purple-500/40 font-semibold text-purple-600 dark:text-purple-400"
                                 >
@@ -1023,7 +1023,7 @@ export function CodePracticeClient({
                                 </Link>
                               )}
                               {item.relatedLinks.runbookId && (
-                                <Link
+                                <Link prefetch={false}
                                   href={`/cheat-sheet?id=${encodeURIComponent(item.relatedLinks.runbookId)}`}
                                   className="px-2.5 py-1 rounded-lg bg-[var(--surface-1)] border border-[var(--border)] hover:border-cyan-500/40 font-semibold text-cyan-600 dark:text-cyan-400"
                                 >

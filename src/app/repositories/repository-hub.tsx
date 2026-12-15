@@ -141,7 +141,7 @@ function RepositoryCard({ repository }: { repository: ProjectRepository }) {
               <ExternalLink size={12} />
             </a>
           ) : (
-            <Link
+            <Link prefetch={false}
               href={repository.portalHref}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-300 transition-colors hover:text-blue-200"
             >
@@ -234,7 +234,7 @@ export function RepositoryHub() {
                   ⌘K
                 </kbd>
               </button>
-              <Link
+              <Link prefetch={false}
                 href="/learning-paths"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-white/10"
               >
@@ -362,7 +362,7 @@ export function RepositoryHub() {
               A practical sequence that connects the source repositories to the interactive lessons and labs already available in the portal.
             </p>
           </div>
-          <Link href="/learning-paths" className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-300 hover:text-blue-200">
+          <Link prefetch={false} href="/learning-paths" className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-300 hover:text-blue-200">
             Full learning catalogue <ArrowUpRight size={13} />
           </Link>
         </div>
@@ -377,7 +377,7 @@ export function RepositoryHub() {
               <h3 className="mt-4 text-sm font-bold text-[var(--foreground)]">{path.title}</h3>
               <p className="mt-2 flex-1 text-xs leading-5 text-[var(--muted-foreground)]">{path.description}</p>
               <p className="mt-3 text-[10px] font-semibold uppercase tracking-wide text-violet-300">{path.focus}</p>
-              <Link href={path.href} className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-blue-300 hover:text-blue-200">
+              <Link prefetch={false} href={path.href} className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-blue-300 hover:text-blue-200">
                 Start this stage <ArrowRight size={13} />
               </Link>
               <a
@@ -408,7 +408,7 @@ export function RepositoryHub() {
           {FEATURE_LINKS.map((feature) => {
             const Icon = feature.icon;
             return (
-              <Link
+              <Link prefetch={false}
                 key={feature.title}
                 href={feature.href}
                 className="group rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] p-5 transition-all hover:border-blue-400/35 hover:bg-[var(--surface-2)]"
@@ -441,7 +441,7 @@ export function RepositoryHub() {
               </p>
             </div>
           </div>
-          <Link href="/studio" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-emerald-300/25 bg-emerald-300/10 px-4 py-2.5 text-xs font-bold text-emerald-200 transition-colors hover:bg-emerald-300/15">
+          <Link prefetch={false} href="/studio" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-emerald-300/25 bg-emerald-300/10 px-4 py-2.5 text-xs font-bold text-emerald-200 transition-colors hover:bg-emerald-300/15">
             Open My Studio <ArrowUpRight size={13} />
           </Link>
         </div>

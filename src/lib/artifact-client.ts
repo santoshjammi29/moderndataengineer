@@ -16,10 +16,11 @@ export function isValidCdnUrl(urlStr: string | undefined): boolean {
   }
 }
 
-// If the CDN domain is unconfigured/unresolvable or empty, fallback to the edge Worker R2 API
+// Default to Cloudflare Static Assets (/_artifacts) served directly from global CDN edge
+// with zero Worker CPU/memory invocations; falls back to /api/artifacts in jsonFetcher if needed.
 const CDN_BASE =
   (rawCdn && isValidCdnUrl(rawCdn) ? rawCdn.replace(/\/$/, '') : '') ||
-  '/api/artifacts';
+  '/_artifacts';
 
 export function getArtifactUrl(key: string): string {
   const cleanKey = key.replace(/^\//, '');
@@ -74,8 +75,12 @@ export const jsonFetcher = async <T = any>(url: string, cacheKey?: string): Prom
     }
   }
 
-  // 3. Network fetch
-  const res = await fetch(url);
+  // 3. Network fetch (with automatic fallback from /_artifacts static edge to /api/artifacts Worker route)
+  let res = await fetch(url);
+  if (!res.ok && url.startsWith('/_artifacts/')) {
+    const fallbackUrl = url.replace('/_artifacts/', '/api/artifacts/');
+    res = await fetch(fallbackUrl);
+  }
   if (!res.ok) throw new Error(`Failed to fetch artifact: ${url}`);
   const data = (await res.json()) as T;
 

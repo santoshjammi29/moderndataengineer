@@ -111,7 +111,7 @@ export function HomeGuidedLearningHub() {
             <span className="hidden sm:inline">Surprise Track</span>
           </button>
 
-          <Link
+          <Link prefetch={false}
             href="/guided-learning"
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm shadow-emerald-600/20 transition-all cursor-pointer"
           >
@@ -244,7 +244,7 @@ export function HomeGuidedLearningHub() {
                     <div>
                       <div className="flex items-center gap-1.5">
                         <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)] group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                          <Link href={`/guided-learning?topic=${topic.key}`}>{topic.label}</Link>
+                          <Link prefetch={false} href={`/guided-learning?topic=${topic.key}`}>{topic.label}</Link>
                         </h3>
                         {isTrending && (
                           <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
@@ -317,7 +317,7 @@ export function HomeGuidedLearningHub() {
                 </div>
 
                 {/* Action CTA */}
-                <Link
+                <Link prefetch={false}
                   href={`/guided-learning?topic=${topic.key}`}
                   className="w-full py-2 px-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-700 hover:text-white text-emerald-700 dark:text-emerald-400 text-xs font-bold flex items-center justify-center gap-1.5 transition-all border border-emerald-500/25 hover:border-emerald-600 shadow-xs"
                 >

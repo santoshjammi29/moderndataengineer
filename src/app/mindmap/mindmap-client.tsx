@@ -32,14 +32,14 @@ export function MindmapClient({ concepts }: MindmapClientProps) {
           </div>
 
           <div className="flex items-center gap-2 flex-wrap shrink-0">
-            <Link
+            <Link prefetch={false}
               href="/concepts"
               className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors inline-flex items-center gap-1.5"
             >
               <BookOpen size={13} />
               <span>Glossary List View</span>
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/qa-prep"
               className="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-500 transition-colors inline-flex items-center gap-1.5"
             >

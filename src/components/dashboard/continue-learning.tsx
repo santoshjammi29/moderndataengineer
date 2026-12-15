@@ -74,14 +74,14 @@ export function ContinueLearning() {
         </div>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto shrink-0">
-          <Link
+          <Link prefetch={false}
             href={topic.href}
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-blue-700 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 w-full sm:w-auto text-center"
           >
             <span>Resume Learning</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/studio"
             className="inline-flex items-center justify-center rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 [.light_&]:bg-slate-100 [.light_&]:hover:bg-slate-200 [.light_&]:text-slate-700 px-4 py-3 text-xs font-semibold transition-colors text-center"
             title="View personal bookmarks and progress in My Studio"

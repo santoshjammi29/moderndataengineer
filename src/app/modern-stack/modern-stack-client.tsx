@@ -872,7 +872,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-[11px]">
-          <Link
+          <Link prefetch={false}
             href="/concepts"
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
           >
@@ -880,7 +880,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
             <span>Concepts</span>
             <ArrowRight size={11} />
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/code-practice?tab=matrix"
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
           >
@@ -888,7 +888,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
             <span>Polyglot Matrix</span>
             <ArrowRight size={11} />
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/whiteboards"
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
           >
@@ -1209,7 +1209,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
         <div id="overview" className="space-y-3 animate-in fade-in duration-200">
           {/* Quick Launch Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <Link
+            <Link prefetch={false}
               href="/concepts?category=MODERN%20LAKEHOUSE"
               className="p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-purple-500/40 cursor-pointer transition-all space-y-2 group block"
             >
@@ -1355,7 +1355,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                 All platform stages (4-Stage Mastery, 7-Stage Flow, 6-Stage SDLC, and 5-Stage Catalyst) are now unified under a single dedicated hub.
               </p>
             </div>
-            <Link
+            <Link prefetch={false}
               href="/stages?tab=lakehouse"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold whitespace-nowrap transition-colors shrink-0 shadow-xs"
             >
@@ -1507,14 +1507,14 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
               </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
-              <Link
+              <Link prefetch={false}
                 href="/concepts?category=MODERN%20LAKEHOUSE"
                 className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-medium text-[11px] transition-colors flex items-center gap-1.5 shadow-xs"
               >
                 <span>Central Concepts Hub</span>
                 <ArrowRight size={12} />
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/mindmap"
                 className="px-3 py-1.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--foreground)] border border-[var(--border)] font-medium text-[11px] transition-colors flex items-center gap-1.5"
               >
@@ -1657,14 +1657,14 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                     )}
 
                     <div className="flex items-center justify-between pt-1.5 border-t border-[var(--border)]/60 text-[11px]">
-                      <Link
+                      <Link prefetch={false}
                         href={`/qa-prep?q=${encodeURIComponent(concept.title)}`}
                         className="inline-flex items-center gap-1 text-purple-400 hover:text-purple-300 font-semibold"
                       >
                         <Terminal size={12} />
                         <span>Practice Related Interview Questions &rarr;</span>
                       </Link>
-                      <Link
+                      <Link prefetch={false}
                         href={`/architecture?scenario=${encodeURIComponent(concept.title)}`}
                         className="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300 font-semibold"
                       >
@@ -1836,7 +1836,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                       <span>🧪 Real Skew Benchmark (39.8M)</span>
                       <span>↗</span>
                     </a>
-                    <Link
+                    <Link prefetch={false}
                       href="/whiteboards?diagram=spark-data-skew-aqe-optimization"
                       className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:underline"
                     >
@@ -2295,7 +2295,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                 View our {CONTENT_COUNTS.whiteboards} hand-drawn whiteboard architecture diagrams covering Distributed Systems, Python Arrow &amp; Polars, Data Mesh, FinOps, Apache Iceberg, Vector Search, Kafka CDC, Airflow, and Medallion Lakehouses.
               </p>
             </div>
-            <Link
+            <Link prefetch={false}
               href="/architecture?tab=diagrams"
               className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shrink-0 transition-colors shadow-xs whitespace-nowrap inline-flex items-center gap-1.5"
             >
@@ -2386,7 +2386,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                       <Info size={13} />
                       <span>{isInspecting ? "Hide Specifications" : "Inspect Specifications"}</span>
                     </button>
-                    <Link
+                    <Link prefetch={false}
                       href="/architecture?tab=diagrams"
                       className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] inline-flex items-center gap-1 text-[11px]"
                     >
@@ -2433,7 +2433,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                 All coding sections (Interactive Drills, Databricks {CONTENT_COUNTS.databricksOps}, Polyglot Matrix, and Python Runbooks) are now unified under one single Code Practice hub.
               </p>
             </div>
-            <Link
+            <Link prefetch={false}
               href="/code-practice?tab=matrix"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold whitespace-nowrap transition-colors shrink-0 shadow-xs"
             >
@@ -2858,7 +2858,7 @@ def validate_agent_sql(sql_str: str, allowed_tables: set[str]) -> bool:
                   All production Python runbooks and scripts are now unified under the single Code Practice hub.
                 </div>
               </div>
-              <Link
+              <Link prefetch={false}
                 href="/code-practice?tab=runbooks"
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs whitespace-nowrap transition-colors shrink-0 shadow-xs"
               >
@@ -2877,7 +2877,7 @@ def validate_agent_sql(sql_str: str, allowed_tables: set[str]) -> bool:
                   Explore full-code data engineering runbooks and structured stage-by-stage Python learning.
                 </div>
               </div>
-              <Link
+              <Link prefetch={false}
                 href="/guided-learning?topic=python"
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-500 text-white font-semibold text-xs whitespace-nowrap transition-colors shrink-0 shadow-xs"
               >

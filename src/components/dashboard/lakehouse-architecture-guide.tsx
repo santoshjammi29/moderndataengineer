@@ -202,7 +202,7 @@ export function LakehouseArchitectureGuide() {
                 Dive into {formatContentCount(CONTENT_COUNTS.scenarios)} production scenarios, whiteboard blueprints, and failure-mode analysis.
               </p>
             </div>
-            <Link
+            <Link prefetch={false}
               href="/architecture"
               className="inline-flex items-center justify-between px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all"
             >
@@ -419,42 +419,42 @@ export function LakehouseArchitectureGuide() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-          <Link
+          <Link prefetch={false}
             href="/architecture"
             className="p-3 rounded-lg bg-[var(--surface-1)] hover:bg-[var(--surface-2)] border border-[var(--border)] text-xs space-y-1 block transition-all"
           >
             <div className="font-bold text-[var(--foreground)]">Architecture Hub</div>
             <div className="text-[11px] text-[var(--muted-foreground)]">{formatContentCount(CONTENT_COUNTS.scenarios)} System Scenarios</div>
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/concepts"
             className="p-3 rounded-lg bg-[var(--surface-1)] hover:bg-[var(--surface-2)] border border-[var(--border)] text-xs space-y-1 block transition-all"
           >
             <div className="font-bold text-[var(--foreground)]">Concepts Glossary</div>
             <div className="text-[11px] text-[var(--muted-foreground)]">{formatContentCount(CONTENT_COUNTS.concepts)}+ Lakehouse Terms</div>
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/spark-engine"
             className="p-3 rounded-lg bg-[var(--surface-1)] hover:bg-[var(--surface-2)] border border-[var(--border)] text-xs space-y-1 block transition-all"
           >
             <div className="font-bold text-[var(--foreground)]">Spark Engine Lab</div>
             <div className="text-[11px] text-[var(--muted-foreground)]">Tungsten &amp; Physical Plans</div>
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/qa-prep"
             className="p-3 rounded-lg bg-[var(--surface-1)] hover:bg-[var(--surface-2)] border border-[var(--border)] text-xs space-y-1 block transition-all"
           >
             <div className="font-bold text-[var(--foreground)]">QA Prep Portal</div>
             <div className="text-[11px] text-[var(--muted-foreground)]">{formatContentCount(CONTENT_COUNTS.qa)} Interview Questions</div>
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/mindmap"
             className="p-3 rounded-lg bg-[var(--surface-1)] hover:bg-[var(--surface-2)] border border-[var(--border)] text-xs space-y-1 block transition-all"
           >
             <div className="font-bold text-[var(--foreground)]">Architecture Mindmap</div>
             <div className="text-[11px] text-[var(--muted-foreground)]">Interactive Visual Hierarchy</div>
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/cheat-sheet"
             className="p-3 rounded-lg bg-[var(--surface-1)] hover:bg-[var(--surface-2)] border border-[var(--border)] text-xs space-y-1 block transition-all"
           >

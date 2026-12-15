@@ -481,7 +481,7 @@ export function SearchTopicsClient() {
                 {identifiedTopics[0].executiveSummary || identifiedTopics[0].description}
               </p>
             </div>
-            <Link
+            <Link prefetch={false}
               href={identifiedTopics[0].href}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap transition-all shadow-sm w-fit"
             >
@@ -508,7 +508,7 @@ export function SearchTopicsClient() {
               </div>
             </div>
           </div>
-          <Link
+          <Link prefetch={false}
             href={navigationalJump.href}
             className="px-3 py-1 text-xs font-semibold rounded-md bg-blue-600 hover:bg-blue-500 text-white whitespace-nowrap transition-colors"
           >
@@ -720,7 +720,7 @@ export function SearchTopicsClient() {
                         {isBookmarked ? <BookmarkCheck size={13} /> : <Bookmark size={13} />}
                       </button>
 
-                      <Link
+                      <Link prefetch={false}
                         href={item.href}
                         className="p-1.5 text-[var(--muted-foreground)] hover:text-blue-400 rounded transition-colors"
                         title="Open in dedicated Hub page"
@@ -1139,7 +1139,7 @@ export function SearchTopicsClient() {
                           <span className="text-[var(--muted-foreground)]">
                             Full asset verified across the Lakehouse Architect knowledge base.
                           </span>
-                          <Link
+                          <Link prefetch={false}
                             href={details.href || item.href}
                             className="font-semibold text-blue-500 hover:text-blue-400 flex items-center gap-1"
                           >
@@ -1151,7 +1151,7 @@ export function SearchTopicsClient() {
                     ) : (
                       <div className="py-4 text-center text-xs text-[var(--muted-foreground)]">
                         Detailed content preview could not be loaded. You can view it directly on the{" "}
-                        <Link href={item.href} className="text-blue-400 underline font-medium">
+                        <Link prefetch={false} href={item.href} className="text-blue-400 underline font-medium">
                           {item.page}
                         </Link>{" "}
                         page.
