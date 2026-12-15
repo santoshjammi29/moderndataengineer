@@ -42,13 +42,9 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { TopicIcon } from "@/components/ui/topic-icon";
 import { CodeBlock } from "@/components/ui/code-block";
-import dynamic from "next/dynamic";
+import { SmoothAccordion } from "@/components/ui/smooth-accordion";
 import { pushUrlQuery, usePopstateSync } from "@/lib/url-tab-sync";
 
-const SmoothAccordion = dynamic(
-  () => import("@/components/ui/smooth-accordion").then((mod) => mod.SmoothAccordion),
-  { ssr: false }
-);
 
 type ModernSubtab =
   | "overview"

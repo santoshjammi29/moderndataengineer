@@ -47,13 +47,18 @@ import { recordLastTopic } from "@/lib/user-progress";
 import { TopicIcon } from "@/components/ui/topic-icon";
 import { UnifiedSearchFilterBox } from "@/components/ui/unified-search-filter-box";
 import { DatabricksCodingClient } from "@/app/code-practice/databricks/databricks-coding-client";
-import {
-  databricksCheatsheetData,
-  databricks100Data,
-  modernCodeMatrix,
-  modernStackDb,
-  pythonData,
-} from "@/data";
+import databricksCheatsheetsJson from "@/data/json/databricks_cheatsheets.json";
+import databricks100Json from "@/data/json/databricks_100.json";
+import modernCodeMatrixJson from "@/data/json/modern_code_matrix.json";
+import modernStackJson from "@/data/json/modern_stack.json";
+import dataPythonJson from "@/data/json/data_python.json";
+import type { ModernCodeMatrix, ModernStackQuestion } from "@/types/data";
+
+const databricksCheatsheetData = databricksCheatsheetsJson as unknown as DatabricksSuiteData;
+const databricks100Data = databricks100Json as unknown as Databricks100Concept[];
+const modernCodeMatrix = modernCodeMatrixJson as unknown as ModernCodeMatrix[];
+const modernStackDb = modernStackJson as unknown as ModernStackQuestion[];
+const pythonData = dataPythonJson as unknown as CodeSheetItem[];
 
 type CodePracticeTab = "drills" | "databricks" | "matrix" | "runbooks";
 type LanguageKey = "mssql" | "python" | "pyspark" | "sparksql";

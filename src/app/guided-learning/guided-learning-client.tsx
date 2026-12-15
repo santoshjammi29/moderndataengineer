@@ -41,7 +41,8 @@ import { resolveGitHubVisualAsset } from "@/lib/github-visual-assets";
 import { ThemedWebpImage } from "@/components/ui/themed-webp-image";
 import { WhiteboardThemeToggle } from "@/components/architecture/whiteboard-theme-toggle";
 import { LearningPath } from "@/types/data";
-import { learningPathsDb } from "@/data";
+import dataPathsJson from "@/data/json/data_paths.json";
+const learningPathsDb = dataPathsJson as unknown as LearningPath[];
 import { CareerCurriculaView } from "@/components/guided-learning/career-curricula-view";
 import { LabTreeView } from "@/components/guided-learning/lab-tree-view";
 import { MasteryRoadmapFlow } from "@/components/guided-learning/mastery-roadmap-flow";
@@ -56,16 +57,8 @@ import {
 import { GUIDED_TOPICS, GUIDED_DOMAINS, GUIDED_TIERS } from "@/data/guided-learning-topics";
 import type { ArchitectureDiagramItem } from "@/data/diagrams";
 import { TopicIcon } from "@/components/ui/topic-icon";
-import dynamic from "next/dynamic";
-
-const AnswerRenderer = dynamic(
-  () => import("@/components/ui/answer-renderer").then((mod) => mod.AnswerRenderer),
-  { ssr: false }
-);
-const SmoothAccordion = dynamic(
-  () => import("@/components/ui/smooth-accordion").then((mod) => mod.SmoothAccordion),
-  { ssr: false }
-);
+import { AnswerRenderer } from "@/components/ui/answer-renderer";
+import { SmoothAccordion } from "@/components/ui/smooth-accordion";
 
 const difficultyColors: Record<string, { bg: string; text: string; border: string; glow: string }> = {
   EASY: {

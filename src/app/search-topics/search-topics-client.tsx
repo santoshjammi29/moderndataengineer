@@ -39,17 +39,8 @@ import type { SearchResultItem, TopicIdentification, NavigationalJump } from "@/
 import type { SearchResponse } from "@/lib/search-engine";
 import type { ResolvedKnowledgeItem } from "@/lib/content-resolver";
 import { EvidenceSources } from "@/components/ui/evidence-sources";
-import dynamic from "next/dynamic";
-
-const AnswerRenderer = dynamic(
-  () => import("@/components/ui/answer-renderer").then((mod) => mod.AnswerRenderer),
-  { ssr: false }
-);
-
-const CodeBlock = dynamic(
-  () => import("@/components/ui/code-block").then((mod) => mod.CodeBlock),
-  { ssr: false }
-);
+import { AnswerRenderer } from "@/components/ui/answer-renderer";
+import { CodeBlock } from "@/components/ui/code-block";
 
 const CATEGORY_TABS = [
   { id: "All", label: "All Categories", icon: Layers },

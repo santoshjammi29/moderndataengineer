@@ -54,14 +54,14 @@ export function DashboardClient() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <Link
+          <Link prefetch={false}
             href="/qa-prep?mode=mock"
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold transition-colors shadow-xs"
           >
             <Timer size={14} aria-hidden="true" />
             <span>Start Mock Interview</span>
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/search-topics"
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
           >
@@ -123,14 +123,14 @@ export function DashboardClient() {
             </div>
 
             <div className="flex items-center gap-2.5 shrink-0 w-full sm:w-auto">
-              <Link
+              <Link prefetch={false}
                 href={topic.href}
                 className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs sm:text-sm transition-all shadow-xs"
               >
                 <span>Resume</span>
                 <ArrowRight size={14} aria-hidden="true" />
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/studio"
                 className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--foreground)] font-semibold text-xs sm:text-sm transition-colors"
               >
@@ -159,14 +159,14 @@ export function DashboardClient() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <Link
+              <Link prefetch={false}
                 href="/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice"
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-xs sm:text-sm transition-colors shadow-xs"
               >
                 <span>Attempt Cold</span>
                 <ArrowRight size={14} aria-hidden="true" />
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/concepts?view=mindmap"
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--foreground)] font-semibold text-xs sm:text-sm transition-colors"
               >
@@ -187,7 +187,7 @@ export function DashboardClient() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <Link
+          <Link prefetch={false}
             href="/guided-learning"
             className="flex flex-col justify-between p-4 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-indigo-500/40 transition-all group"
           >
@@ -208,7 +208,7 @@ export function DashboardClient() {
             </span>
           </Link>
 
-          <Link
+          <Link prefetch={false}
             href="/code-practice"
             className="flex flex-col justify-between p-4 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-cyan-500/40 transition-all group"
           >
@@ -229,7 +229,7 @@ export function DashboardClient() {
             </span>
           </Link>
 
-          <Link
+          <Link prefetch={false}
             href="/cheat-sheet"
             className="flex flex-col justify-between p-4 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-emerald-500/40 transition-all group"
           >
@@ -250,7 +250,7 @@ export function DashboardClient() {
             </span>
           </Link>
 
-          <Link
+          <Link prefetch={false}
             href="/architecture"
             className="flex flex-col justify-between p-4 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-purple-500/40 transition-all group"
           >
@@ -271,7 +271,7 @@ export function DashboardClient() {
             </span>
           </Link>
 
-          <Link
+          <Link prefetch={false}
             href="/qa-prep?mode=mock"
             className="flex flex-col justify-between p-4 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-amber-500/40 transition-all group"
           >
@@ -312,7 +312,7 @@ export function DashboardClient() {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-            <Link
+            <Link prefetch={false}
               href="/concepts?view=mindmap"
               className="flex items-center gap-2.5 p-3 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold transition-all min-w-0"
             >
@@ -320,7 +320,7 @@ export function DashboardClient() {
               <span className="text-[var(--foreground)] leading-snug">Concept Map</span>
             </Link>
 
-            <Link
+            <Link prefetch={false}
               href="/sql"
               className="flex items-center gap-2.5 p-3 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold transition-all min-w-0"
             >
@@ -328,7 +328,7 @@ export function DashboardClient() {
               <span className="text-[var(--foreground)] leading-snug">SQL Guide</span>
             </Link>
 
-            <Link
+            <Link prefetch={false}
               href="/spark-engine"
               className="flex items-center gap-2.5 p-3 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold transition-all min-w-0"
             >
@@ -336,7 +336,7 @@ export function DashboardClient() {
               <span className="text-[var(--foreground)] leading-snug">Spark Lab</span>
             </Link>
 
-            <Link
+            <Link prefetch={false}
               href="/code-practice?tab=matrix"
               className="flex items-center gap-2.5 p-3 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold transition-all min-w-0"
             >
@@ -344,7 +344,7 @@ export function DashboardClient() {
               <span className="text-[var(--foreground)] leading-snug">Compare Code</span>
             </Link>
 
-            <Link
+            <Link prefetch={false}
               href="/whiteboards"
               className="flex items-center gap-2.5 p-3 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold transition-all min-w-0"
             >
@@ -352,7 +352,7 @@ export function DashboardClient() {
               <span className="text-[var(--foreground)] leading-snug">Whiteboards</span>
             </Link>
 
-            <Link
+            <Link prefetch={false}
               href="/modern-stack?tab=cost"
               className="flex items-center gap-2.5 p-3 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold transition-all min-w-0"
             >
@@ -360,7 +360,7 @@ export function DashboardClient() {
               <span className="text-[var(--foreground)] leading-snug">Cost &amp; FinOps</span>
             </Link>
 
-            <Link
+            <Link prefetch={false}
               href="/qa-prep"
               className="flex items-center gap-2.5 p-3 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold transition-all min-w-0"
             >
@@ -368,7 +368,7 @@ export function DashboardClient() {
               <span className="text-[var(--foreground)] leading-snug">Interview Questions</span>
             </Link>
 
-            <Link
+            <Link prefetch={false}
               href="/company-research"
               className="flex items-center gap-2.5 p-3 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold transition-all min-w-0"
             >
@@ -376,7 +376,7 @@ export function DashboardClient() {
               <span className="text-[var(--foreground)] leading-snug">Company Research</span>
             </Link>
 
-            <Link
+            <Link prefetch={false}
               href="/dataops"
               className="flex items-center gap-2.5 p-3 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold transition-all min-w-0"
             >
@@ -415,7 +415,7 @@ export function DashboardClient() {
             </div>
           </div>
 
-          <Link
+          <Link prefetch={false}
             href="/studio"
             className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] transition-colors"
           >

@@ -140,7 +140,7 @@ export function LearningProgressBar() {
                 experienceTier !== "beginner";
 
               return (
-                <Link
+                <Link prefetch={false}
                   key={s.step}
                   href={s.href}
                   className="group relative z-10 flex flex-col items-center"
@@ -182,7 +182,7 @@ export function LearningProgressBar() {
           </div>
 
           {activeStep < 6 && (
-            <Link
+            <Link prefetch={false}
               href={CURRICULUM_STEPS[activeStep].href}
               className="inline-flex items-center gap-1 py-1 px-2.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-cyan-400 hover:text-cyan-300 font-semibold text-[11px] border border-[var(--border)] transition-colors"
             >

@@ -178,7 +178,7 @@ function MobileHeaderInner() {
             {drawerOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
 
-          <Link href="/" className="flex items-center gap-2.5 min-w-0" title="Modern Data Engineer">
+          <Link prefetch={false} href="/" className="flex items-center gap-2.5 min-w-0" title="Modern Data Engineer">
             <BrandLogo size={28} className="rounded-lg shadow-xs" />
             <div className="min-w-0">
               <h2 className="text-xs sm:text-sm font-bold text-[var(--foreground)] leading-tight break-words">
@@ -201,7 +201,7 @@ function MobileHeaderInner() {
             <Search size={18} />
           </button>
 
-          <Link
+          <Link prefetch={false}
             href="/studio"
             className={cn(
               "p-2 rounded-xl transition-colors",
@@ -308,7 +308,7 @@ function MobileHeaderInner() {
                       return (
                         <li key={item.href} className="space-y-0.5">
                           <div className="flex items-center justify-between w-full">
-                            <Link
+                            <Link prefetch={false}
                               href={item.href}
                               onClick={() => setDrawerOpen(false)}
                               aria-current={isLeafActive ? "page" : undefined}
@@ -368,7 +368,7 @@ function MobileHeaderInner() {
                                 const isSubActive = isSubHrefActive(pathname, searchParams, sub.href, currentHash);
                                 return (
                                   <li key={sub.href}>
-                                    <Link
+                                    <Link prefetch={false}
                                       href={sub.href}
                                       onClick={() => setDrawerOpen(false)}
                                       aria-current={isSubActive ? "page" : undefined}
@@ -420,7 +420,7 @@ function MobileHeaderInner() {
             {/* Quick Link to Studio */}
             <div className="px-4 py-2 border-t border-[var(--border)] bg-[var(--surface-1)] flex items-center justify-between text-xs text-[var(--muted-foreground)]">
               <span>Personal workspace:</span>
-              <Link
+              <Link prefetch={false}
                 href="/studio"
                 onClick={() => setDrawerOpen(false)}
                 className="text-blue-500 font-semibold hover:underline"

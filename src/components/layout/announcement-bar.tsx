@@ -46,7 +46,7 @@ export function AnnouncementBar() {
             <strong className="text-white e-ink:text-[var(--foreground)]">Microsoft Fabric DP-600 &amp; Spark 4.0 Architecture Bank</strong>{" "}
             <span className="hidden md:inline text-slate-400 e-ink:text-[var(--muted-foreground)]">— {formatContentCount(CONTENT_COUNTS.qa)} interview questions, 6 simulators &amp; polyglot sheets.</span>
           </p>
-          <Link
+          <Link prefetch={false}
             href="/qa-prep"
             className="inline-flex items-center gap-1 text-purple-400 hover:text-purple-300 e-ink:text-purple-800 e-ink:hover:text-purple-950 font-semibold text-[11px] shrink-0 ml-1 hover:underline"
           >

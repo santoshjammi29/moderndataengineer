@@ -7,9 +7,9 @@ import { NextRequest } from "next/server";
 vi.mock("@opennextjs/cloudflare", () => ({ initOpenNextCloudflareForDev: () => {} }));
 
 describe("security header single-source invariants & proxy runtime behavior", () => {
-  it("next.config.ts sets expireTime=3600, COOP/CORP/HSTS once, no duplicate API Cache-Control, and no legacy domains", async () => {
+  it("next.config.ts sets short expireTime=300, COOP/CORP/HSTS once, no duplicate API Cache-Control, and no legacy domains", async () => {
     const mod = await import("../../next.config");
-    expect(mod.default.expireTime).toBe(3600);
+    expect(mod.default.expireTime).toBe(300);
 
     const rules = await mod.default.headers!();
     const all = rules.find((r) => r.source === "/(.*)")!.headers;
@@ -33,11 +33,11 @@ describe("security header single-source invariants & proxy runtime behavior", ()
     expect(apiFallback?.source).toContain("search");
     expect(apiFallback?.source).toContain("bookmarks/resolve");
 
-    // Ensure HTML/document routes receive explicit 1h s-maxage Cache-Control (not Next's 1-year static default)
+    // Ensure HTML/document routes receive short 60s s-maxage Cache-Control so deploys never leave stale HTML pointing to replaced chunks
     const htmlCacheRule = rules.find((r) => r.source.startsWith("/((?!api"));
     expect(htmlCacheRule).toBeDefined();
     expect(htmlCacheRule?.headers).toEqual([
-      { key: "Cache-Control", value: "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" },
+      { key: "Cache-Control", value: "public, max-age=0, s-maxage=60, stale-while-revalidate=300" },
     ]);
 
     const src = readFileSync(join(process.cwd(), "next.config.ts"), "utf8");

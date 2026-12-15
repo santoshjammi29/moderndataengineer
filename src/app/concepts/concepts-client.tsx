@@ -33,7 +33,7 @@ import { Concept, Difficulty } from "@/types/data";
 import { ArchitectureDiagramItem } from "@/data/diagrams";
 import { fisherYatesShuffle, createSeededRandom } from "@/lib/shuffle";
 import { ShuffleControl } from "@/components/ui/shuffle-control";
-import dynamic from "next/dynamic";
+import { SmoothAccordion } from "@/components/ui/smooth-accordion";
 import { recordLastTopic } from "@/lib/user-progress";
 import { TopicIcon } from "@/components/ui/topic-icon";
 import { UnifiedSearchFilterBox } from "@/components/ui/unified-search-filter-box";
@@ -49,10 +49,6 @@ function resolveConceptViewMode(params: Pick<URLSearchParams, "get">): ConceptVi
   return "glossary";
 }
 
-const SmoothAccordion = dynamic(
-  () => import("@/components/ui/smooth-accordion").then((mod) => mod.SmoothAccordion),
-  { ssr: false }
-);
 
 function getCategoryTopicKey(cat: string): string {
   const c = cat.toLowerCase();

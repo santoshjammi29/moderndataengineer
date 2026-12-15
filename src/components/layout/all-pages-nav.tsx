@@ -115,7 +115,7 @@ function AllPagesNavInner() {
                       : "bg-[var(--surface-2)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]"
                   )}
                 >
-                  <Link
+                  <Link prefetch={false}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-l-lg hover:text-[var(--foreground)] transition-colors whitespace-nowrap"
@@ -148,7 +148,7 @@ function AllPagesNavInner() {
                     {item.subItems.map((sub) => {
                       const isSubActive = isSubHrefActive(pathname, searchParams, sub.href, currentHash);
                       return (
-                        <Link
+                        <Link prefetch={false}
                           key={sub.href}
                           href={sub.href}
                           role="menuitem"

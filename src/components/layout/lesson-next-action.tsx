@@ -60,14 +60,14 @@ export function LessonNextAction({
       </div>
 
       <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-        <Link
+        <Link prefetch={false}
           href={backHref}
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--foreground)] transition-colors"
         >
           {fromMap ? <GitBranch size={13} aria-hidden="true" /> : <ArrowLeft size={13} aria-hidden="true" />}
           <span>{backLabel}</span>
         </Link>
-        <Link
+        <Link prefetch={false}
           href={nextHref}
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-blue-700 hover:bg-blue-800 text-white transition-colors"
         >

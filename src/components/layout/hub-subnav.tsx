@@ -88,7 +88,7 @@ function HubSubnavInner({ hubTitle, items, className }: HubSubnavProps) {
         const Icon = item.icon;
 
         return (
-          <Link
+          <Link prefetch={false}
             key={item.href}
             href={item.href}
             scroll={false}

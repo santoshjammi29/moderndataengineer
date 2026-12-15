@@ -18,7 +18,7 @@ function AllPagesFooterInner() {
         {/* Compact Brand + Live Counts Bar */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[var(--border)]">
           <div className="flex flex-wrap items-center gap-2.5">
-            <Link href="/" className="inline-flex items-center gap-2 hover:text-blue-500 transition-colors">
+            <Link prefetch={false} href="/" className="inline-flex items-center gap-2 hover:text-blue-500 transition-colors">
               <BrandLogo size={24} className="rounded-md" />
               <h3 className="font-semibold text-sm text-[var(--foreground)] tracking-tight">
                 Modern Data Engineer
@@ -60,7 +60,7 @@ function AllPagesFooterInner() {
               <ul className="space-y-1.5">
                 {section.pages.map((page) => (
                   <li key={page.id}>
-                    <Link
+                    <Link prefetch={false}
                       href={page.href}
                       className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors break-words"
                     >
@@ -77,13 +77,13 @@ function AllPagesFooterInner() {
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[var(--muted-foreground)] border-t border-[var(--border)]">
           <div className="flex flex-wrap items-center gap-4">
             {UTILITY_NAV_ITEMS.map((u) => (
-              <Link key={u.id} href={u.href} className="hover:text-[var(--foreground)] font-medium transition-colors">
+              <Link prefetch={false} key={u.id} href={u.href} className="hover:text-[var(--foreground)] font-medium transition-colors">
                 {u.label}
               </Link>
             ))}
             <span className="opacity-40" aria-hidden="true">·</span>
             {RESOURCE_FOOTER_ITEMS.map((res) => (
-              <Link key={res.id} href={res.href} className="hover:text-[var(--foreground)] font-medium transition-colors">
+              <Link prefetch={false} key={res.id} href={res.href} className="hover:text-[var(--foreground)] font-medium transition-colors">
                 {res.label}
               </Link>
             ))}

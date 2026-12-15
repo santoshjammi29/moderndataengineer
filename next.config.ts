@@ -17,8 +17,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   productionBrowserSourceMaps: false,
-  // Cap static HTML edge s-maxage to 1h (matches PLATFORM_CONFIG.caching.edgeMaxAge) instead of Next's 1-year default.
-  expireTime: 3600,
+  // Keep static HTML edge TTL short so deployments never serve stale HTML referencing replaced webpack chunks.
+  expireTime: 300,
   webpack: (config) => {
     config.devtool = false;
     return config;
@@ -72,12 +72,11 @@ const nextConfig: NextConfig = {
           { key: "Cache-Control", value: "public, max-age=31536000, stale-while-revalidate=86400, immutable" },
         ],
       },
-      // Cap static HTML/document edge s-maxage to 1h (Next.js 16 emits s-maxage=31536000 when
-      // revalidate=false unless Cache-Control is already present on the response via next.config).
+      // Keep HTML document edge TTL short (60s + 5m SWR) so deployments never leave stale HTML pointing to replaced chunks.
       {
         source: "/((?!api(?:/|$)|_next/|diagrams/|_artifacts/|cheatsheets/).*)",
         headers: [
-          { key: "Cache-Control", value: "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" },
+          { key: "Cache-Control", value: "public, max-age=0, s-maxage=60, stale-while-revalidate=300" },
         ],
       },
       // Route handlers set their own authoritative Cache-Control for customer-workers, progress,

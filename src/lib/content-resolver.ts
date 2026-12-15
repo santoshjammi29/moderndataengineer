@@ -76,6 +76,117 @@ export interface ResolvedKnowledgeItem {
   };
 }
 
+// Runtime loader for multi-megabyte QA & Architecture datasets.
+// Reads from Cloudflare Static Assets / R2 shards in Workers (keeping handler.mjs lean and
+// preventing Cloudflare Workers 128 MB OOM / error code 1102), and falls back to Node fs in local dev/tests.
+interface ShardManifest {
+  shards?: {
+    qa?: string[];
+    scenarios?: string[];
+  };
+}
+
+let manifestCache: Promise<ShardManifest | null> | null = null;
+const shardJsonCache = new Map<string, Promise<any>>();
+
+async function fetchRuntimeArtifactJson<T>(relativeKey: string): Promise<T | null> {
+  const cached = shardJsonCache.get(relativeKey);
+  if (cached) return cached as Promise<T | null>;
+
+  const promise = (async (): Promise<T | null> => {
+    // 1. Cloudflare Workers: Static Assets binding (zero-cost) -> R2 bucket fallback
+    try {
+      const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+      const ctx = await getCloudflareContext({ async: true });
+      const env = ctx?.env as
+        | {
+            ASSETS?: { fetch: (req: Request) => Promise<Response> };
+            ARTIFACTS_BUCKET?: { get: (key: string) => Promise<{ json: <R>() => Promise<R> } | null> };
+          }
+        | undefined;
+      if (env?.ASSETS) {
+        const res = await env.ASSETS.fetch(
+          new Request(`https://moderndataengineer.uk/_artifacts/${relativeKey}`)
+        );
+        if (res.ok) return (await res.json()) as T;
+      }
+      if (env?.ARTIFACTS_BUCKET) {
+        const obj = await env.ARTIFACTS_BUCKET.get(relativeKey);
+        if (obj) return await obj.json<T>();
+      }
+    } catch {
+      // Not in Cloudflare runtime; fall through to local filesystem
+    }
+
+    // 2. Local Node.js / Vitest filesystem fallback (dynamic path prevents webpack/esbuild inlining)
+    try {
+      const fs = await import("fs");
+      const path = await import("path");
+      const cwd = process.cwd();
+      const candidates = [
+        path.join(cwd, "public", "_artifacts", relativeKey),
+        path.join(cwd, ".build-artifacts", "r2", relativeKey),
+      ];
+      for (const candidate of candidates) {
+        if (fs.existsSync(candidate)) {
+          return JSON.parse(fs.readFileSync(candidate, "utf-8")) as T;
+        }
+      }
+    } catch {
+      // Ignore fs errors in edge runtime
+    }
+    return null;
+  })();
+
+  shardJsonCache.set(relativeKey, promise);
+  return promise;
+}
+
+async function getArtifactManifest(): Promise<ShardManifest | null> {
+  if (!manifestCache) {
+    manifestCache = fetchRuntimeArtifactJson<ShardManifest>("manifest.json");
+  }
+  return manifestCache;
+}
+
+async function readLocalDataJson<T>(filename: string): Promise<T[]> {
+  try {
+    const fs = await import("fs");
+    const path = await import("path");
+    const fullPath = path.join(process.cwd(), "src", "data", "json", filename);
+    if (fs.existsSync(fullPath)) {
+      return JSON.parse(fs.readFileSync(fullPath, "utf-8")) as T[];
+    }
+  } catch {
+    // Ignore in edge runtime
+  }
+  return [];
+}
+
+async function loadShardedCollection<T>(
+  collection: "qa" | "scenarios",
+  localFallbackFiles: string[]
+): Promise<T[]> {
+  const manifest = await getArtifactManifest();
+  const shardPaths = manifest?.shards?.[collection];
+  if (shardPaths && shardPaths.length > 0) {
+    const results: T[] = [];
+    // Load in bounded batches of 6 to avoid Worker memory spikes
+    for (let i = 0; i < shardPaths.length; i += 6) {
+      const batch = await Promise.all(
+        shardPaths.slice(i, i + 6).map((p) => fetchRuntimeArtifactJson<T[]>(p))
+      );
+      for (const chunk of batch) {
+        if (Array.isArray(chunk)) results.push(...chunk);
+      }
+    }
+    if (results.length > 0) return results;
+  }
+
+  const localChunks = await Promise.all(localFallbackFiles.map((f) => readLocalDataJson<T>(f)));
+  return localChunks.flat();
+}
+
 // Memory caches for lazy-loaded datasets
 let questionsCache: Promise<UnifiedQuestion[]> | null = null;
 let archCache: Promise<ArchitectureQuestion[]> | null = null;
@@ -90,19 +201,19 @@ let pathsCache: Promise<LearningPath[]> | null = null;
 
 async function getQuestions(): Promise<UnifiedQuestion[]> {
   if (!questionsCache) {
-    questionsCache = Promise.all([
-      import("@/data/json/questions.json").then((m) => m.default as unknown as UnifiedQuestion[]),
-      import("@/data/json/data_de.json").then((m) => m.default as unknown as UnifiedQuestion[]),
-    ]).then(([q1, q2]) => [...q1, ...q2]);
+    questionsCache = loadShardedCollection<UnifiedQuestion>("qa", [
+      "questions.json",
+      "data_de.json",
+    ]);
   }
   return questionsCache;
 }
 
 async function getArchitecture(): Promise<ArchitectureQuestion[]> {
   if (!archCache) {
-    archCache = import("@/data/json/data_architecture.json").then(
-      (m) => m.default as unknown as ArchitectureQuestion[]
-    );
+    archCache = loadShardedCollection<ArchitectureQuestion>("scenarios", [
+      "data_architecture.json",
+    ]);
   }
   return archCache;
 }

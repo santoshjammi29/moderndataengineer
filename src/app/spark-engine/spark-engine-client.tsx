@@ -39,14 +39,10 @@ import { CodeBlock } from "@/components/ui/code-block";
 import { SmoothAccordion } from "@/components/ui/smooth-accordion";
 import { PrerequisiteBanner } from "@/components/ui/prerequisite-banner";
 import { OptimizationFlow } from "@/components/cheatsheet/optimization-flow";
-import dynamic from "next/dynamic";
+import { SparkCatalystClient } from "@/app/spark-catalyst/spark-catalyst-client";
 import { recordLastTopic } from "@/lib/user-progress";
 import { resolveQueryParam, pushUrlQuery, usePopstateSync } from "@/lib/url-tab-sync";
 
-const SparkCatalystClient = dynamic(
-  () => import("@/app/spark-catalyst/spark-catalyst-client").then((mod) => mod.SparkCatalystClient),
-  { ssr: false }
-);
 
 type SparkSubtab = "architecture" | "catalyst" | "simulator" | "memory" | "curriculum" | "lexicon";
 type SparkFlowType = "narrow" | "wide" | "broadcast" | "aggregation" | "aqe_skew";

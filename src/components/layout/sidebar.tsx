@@ -255,7 +255,7 @@ function SidebarInner() {
             collapsed ? "flex-col justify-center gap-1 py-2 h-auto" : "justify-between"
           )}
         >
-          <Link
+          <Link prefetch={false}
             href="/"
             className="flex items-center gap-2.5 sm:gap-3 min-w-0 group"
             title="Modern Data Engineer - Home"
@@ -416,7 +416,7 @@ function SidebarInner() {
                   return (
                     <li key={item.href}>
                       <div className="flex items-center justify-between w-full group/navitem">
-                        <Link
+                        <Link prefetch={false}
                           href={item.href}
                           aria-current={isLeafActive ? "page" : undefined}
                           className={cn(
@@ -491,7 +491,7 @@ function SidebarInner() {
                             const isSubActive = isSubHrefActive(pathname, searchParams, sub.href, currentHash);
                             return (
                               <li key={sub.href}>
-                                <Link
+                                <Link prefetch={false}
                                   href={sub.href}
                                   scroll={false}
                                   aria-current={isSubActive ? "page" : undefined}
@@ -543,13 +543,13 @@ function SidebarInner() {
         {/* Direct Jump to Interviews & Studio */}
         {!collapsed && (
           <div className="p-2.5 sm:px-3 text-[11px] text-[var(--muted-foreground)] border-t border-[var(--border)] shrink-0 bg-[var(--surface-2)]/40 flex items-center justify-between gap-2">
-            <Link
+            <Link prefetch={false}
               href="/qa-prep?mode=mock"
               className="text-amber-600 dark:text-amber-400 hover:underline font-semibold inline-flex items-center gap-1"
             >
               Mock Interview →
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/studio"
               className="text-blue-500 hover:text-blue-400 font-semibold inline-flex items-center gap-0.5"
             >

@@ -57,7 +57,8 @@ import {
 import { recordLastTopic } from "@/lib/user-progress";
 import { fisherYatesShuffle, createSeededRandom } from "@/lib/shuffle";
 import { ShuffleControl } from "@/components/ui/shuffle-control";
-import dynamic from "next/dynamic";
+import { AnswerRenderer } from "@/components/ui/answer-renderer";
+import { SmoothAccordion } from "@/components/ui/smooth-accordion";
 import { CodeBlock } from "@/components/ui/code-block";
 import { resolveQueryParam, pushUrlQuery, usePopstateSync } from "@/lib/url-tab-sync";
 
@@ -78,14 +79,6 @@ function resolveInitialArchTab(searchParams: Pick<URLSearchParams, "get">): Arch
   return "scenarios";
 }
 
-const AnswerRenderer = dynamic(
-  () => import("@/components/ui/answer-renderer").then((mod) => mod.AnswerRenderer),
-  { ssr: false }
-);
-const SmoothAccordion = dynamic(
-  () => import("@/components/ui/smooth-accordion").then((mod) => mod.SmoothAccordion),
-  { ssr: false }
-);
 
 // Difficulty badges configuration
 const difficultyColors: Record<Difficulty, { bg: string; text: string; border: string }> = {

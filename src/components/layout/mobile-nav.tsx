@@ -77,7 +77,7 @@ function MobileNavInner() {
           const active = isSectionActive(tab.sectionId, tab.href);
           const Icon = tab.icon;
           return (
-            <Link
+            <Link prefetch={false}
               key={tab.id}
               href={tab.href}
               aria-current={active ? "page" : undefined}
@@ -127,7 +127,7 @@ function MobileNavInner() {
           const active = isSectionActive(tab.sectionId, tab.href);
           const Icon = tab.icon;
           return (
-            <Link
+            <Link prefetch={false}
               key={tab.id}
               href={tab.href}
               aria-current={active ? "page" : undefined}

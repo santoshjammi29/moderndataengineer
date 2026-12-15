@@ -2,6 +2,7 @@ import React from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { MockInterviewPanel } from "@/components/qa-prep/mock-interview-panel";
+import GlobalError from "@/app/error";
 import { MOBILE_BOTTOM_TABS, MOBILE_MORE_GROUPS, CURRICULUM_SECTIONS } from "@/data/navigation-data";
 import pysparkJson from "@/data/json/data_pyspark.json";
 import archJson from "@/data/json/data_architecture.json";
@@ -81,5 +82,20 @@ describe("Overhaul Verification: Navigation, Worked Sequence, Mock Rounds & Corp
 
     fireEvent.click(screen.getByRole("button", { name: /Reveal Next Follow-Up/i }));
     expect(screen.getByText(/Why naïve solutions fail/i)).toBeDefined();
+  });
+
+  it("handles webpack chunk/module mismatch error (u[e].call) in error.tsx with Reload Page and full-navigation Home link", () => {
+    window.sessionStorage.setItem(`mde_chunk_reload:${window.location.pathname}`, String(Date.now()));
+    const reset = vi.fn();
+    render(
+      <GlobalError
+        error={new TypeError("undefined is not an object (evaluating 'u[e].call')")}
+        reset={reset}
+      />
+    );
+    expect(screen.getByRole("button", { name: /Reload Page/i })).toBeDefined();
+    const homeLink = screen.getByRole("link", { name: /Return to Overview/i });
+    expect(homeLink.getAttribute("href")).toBe("/");
+    window.sessionStorage.clear();
   });
 });

@@ -37,7 +37,7 @@ import { InterviewDefenseFlow } from "@/components/qa-prep/interview-defense-flo
 import { MockInterviewPanel } from "@/components/qa-prep/mock-interview-panel";
 import { fisherYatesShuffle, createSeededRandom } from "@/lib/shuffle";
 import { ShuffleControl } from "@/components/ui/shuffle-control";
-import dynamic from "next/dynamic";
+import { AnswerRenderer } from "@/components/ui/answer-renderer";
 import {
   TECH_ECOSYSTEMS,
   SCENARIO_ARCHETYPES,
@@ -52,10 +52,6 @@ import {
 } from "@/lib/qa-filters";
 import { pushUrlQuery, usePopstateSync } from "@/lib/url-tab-sync";
 
-const AnswerRenderer = dynamic(
-  () => import("@/components/ui/answer-renderer").then((mod) => mod.AnswerRenderer),
-  { ssr: false }
-);
 
 const difficultyColors: Record<Difficulty, { bg: string; text: string; border: string }> = {
   EASY: { bg: "bg-green-500/10", text: "text-green-400", border: "border-green-500/20" },

@@ -112,7 +112,7 @@ function BreadcrumbsInner() {
                     {crumb.label}
                   </span>
                 ) : (
-                  <Link
+                  <Link prefetch={false}
                     href={crumb.href}
                     className="hover:text-[var(--foreground)] transition-colors inline-flex items-center gap-1 break-words"
                   >
@@ -127,7 +127,7 @@ function BreadcrumbsInner() {
       </nav>
 
       {fromMap && (
-        <Link
+        <Link prefetch={false}
           href={backToMapHref}
           className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white transition-colors shrink-0"
         >

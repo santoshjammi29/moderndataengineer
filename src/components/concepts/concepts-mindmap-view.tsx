@@ -525,7 +525,7 @@ export function ConceptsMindmapView({
         {/* Primary & Secondary Study Actions (exact links; omit irrelevant actions) */}
         <div className="flex flex-wrap items-center gap-2 pt-1">
           {studyDetails.problemHref && (
-            <Link
+            <Link prefetch={false}
               href={appendMapReturnParams(studyDetails.problemHref, concept.id)}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition-colors"
             >
@@ -535,7 +535,7 @@ export function ConceptsMindmapView({
             </Link>
           )}
           {studyDetails.qaHref && (
-            <Link
+            <Link prefetch={false}
               href={appendMapReturnParams(studyDetails.qaHref, concept.id)}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] transition-colors"
             >
@@ -544,7 +544,7 @@ export function ConceptsMindmapView({
             </Link>
           )}
           {studyDetails.diagramId && (
-            <Link
+            <Link prefetch={false}
               href={appendMapReturnParams(`/whiteboards?id=${encodeURIComponent(studyDetails.diagramId)}`, concept.id)}
               className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] transition-colors"
             >
