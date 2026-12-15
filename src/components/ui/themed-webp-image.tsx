@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { ExternalLink, FolderGit2, Image as ImageIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { type DiagramTheme } from "@/lib/diagram-theme";
@@ -21,9 +21,9 @@ interface ThemedWebpImageProps {
 }
 
 /**
- * Renders the canonical repository-hosted `.webp` whiteboard or cheatsheet
- * directly from GitHub Raw (`assets/whiteboards/` or `assets/cheatsheets/`),
- * with a clean fallback card if the image fails to load.
+ * Renders pre-rendered dark-slate and light-canvas repository-hosted `.webp`
+ * whiteboards & cheatsheets from GitHub Raw (`assets/whiteboards/` & `assets/whiteboards/dark/`),
+ * switching seamlessly across Dark, Light, Grey, and E-Ink themes with zero CSS inversion hacks.
  */
 export function ThemedWebpImage({
   src,
@@ -34,11 +34,21 @@ export function ThemedWebpImage({
   priority,
 }: ThemedWebpImageProps) {
   const asset = resolveGitHubVisualAsset(src, theme);
-  const [hasError, setHasError] = useState(false);
+  const [darkFailed, setDarkFailed] = useState(false);
+  const [lightFailed, setLightFailed] = useState(false);
+  const isDark = theme === "dark";
+
+  useEffect(() => {
+    setDarkFailed(false);
+    setLightFailed(false);
+  }, [asset.repoPath]);
+
   const kindLabel =
     asset.kind === "cheatsheet" ? "Cheatsheet Visual (.webp)" : "Whiteboard Blueprint (.webp)";
 
-  if (hasError) {
+  const bothFailed = darkFailed && lightFailed;
+
+  if (bothFailed) {
     return (
       <div
         data-github-visual-asset={asset.repoPath}
@@ -85,24 +95,40 @@ export function ThemedWebpImage({
     );
   }
 
+  const activeSrc = isDark
+    ? darkFailed
+      ? asset.lightRawUrl
+      : asset.darkRawUrl
+    : lightFailed
+      ? asset.darkRawUrl
+      : asset.lightRawUrl;
+
   return (
     <div
       data-github-visual-asset={asset.repoPath}
       data-diagram-theme={theme}
       className={cn(
-        "relative w-full h-full overflow-hidden bg-white flex items-center justify-center group/webp",
+        "relative w-full h-full overflow-hidden flex items-center justify-center group/webp transition-colors duration-300 whiteboard-container-themed",
+        isDark ? "whiteboard-container-dark" : "whiteboard-container-light",
         className
       )}
       style={style}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={asset.rawUrl}
+        key={activeSrc}
+        src={activeSrc}
         alt={alt}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
-        onError={() => setHasError(true)}
-        className="w-full h-full object-contain block select-none"
+        onError={() => {
+          if (isDark) setDarkFailed(true);
+          else setLightFailed(true);
+        }}
+        className={cn(
+          "w-full h-full object-contain block select-none transition-opacity duration-200",
+          isDark ? "whiteboard-dark" : "whiteboard-light"
+        )}
       />
       <a
         href={asset.blobUrl}
@@ -110,7 +136,12 @@ export function ThemedWebpImage({
         rel="noopener noreferrer"
         onClick={(e) => e.stopPropagation()}
         title="Open original .webp on GitHub"
-        className="absolute top-2 right-2 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-900/75 hover:bg-slate-900 text-white text-[10px] font-mono font-semibold opacity-0 group-hover/webp:opacity-100 focus:opacity-100 transition-opacity shadow-sm"
+        className={cn(
+          "absolute top-2 right-2 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-mono font-semibold opacity-0 group-hover/webp:opacity-100 focus:opacity-100 transition-opacity shadow-sm",
+          isDark
+            ? "bg-white/15 hover:bg-white/25 text-white backdrop-blur-sm border border-white/15"
+            : "bg-slate-900/80 hover:bg-slate-900 text-white"
+        )}
       >
         <ExternalLink size={11} aria-hidden="true" />
         <span>GitHub</span>

@@ -102,10 +102,18 @@ export interface ResolvedGitHubVisualAsset {
   repoPath: string;
   blobUrl: string;
   rawUrl: string;
+  darkRawUrl: string;
+  lightRawUrl: string;
   directoryUrl: string;
   catalogUrl: string;
   repoLabel: string;
 }
+
+const NATIVE_DARK_CHEATSHEET_PREFIXES = [
+  "data_sdlc_contracts_",
+  "lakehouse_table_formats_",
+  "spark_catalyst_plan_",
+];
 
 const DIAGRAM_ALIASES: Record<string, string> = {
   "data_edge_client_architecture.webp": "enterprise_edge_architecture.webp",
@@ -120,9 +128,8 @@ const DIAGRAM_ALIASES: Record<string, string> = {
  */
 export function resolveGitHubVisualAsset(
   src: string,
-  _theme: DiagramTheme = "light"
+  theme: DiagramTheme = "light"
 ): ResolvedGitHubVisualAsset {
-  void _theme;
   const cleanPath = (src || "").split("?")[0];
   const rawName = cleanPath.split("/").pop() || "fabric_onelake_architecture.webp";
   const normalizedName = rawName.replace(/-(?:dark|light)\.webp$/i, ".webp");
@@ -134,7 +141,27 @@ export function resolveGitHubVisualAsset(
   const baseDir = isCheatsheet ? "assets/cheatsheets" : "assets/whiteboards";
   const repoPath = `${baseDir}/${filename}`;
   const blobUrl = `${GITHUB_VISUAL_REPOS.hub.repoUrl}/blob/main/${repoPath}`;
-  const rawUrl = `https://raw.githubusercontent.com/santoshjammi29/moderndataengineer/main/${repoPath}`;
+  const rawBase = "https://raw.githubusercontent.com/santoshjammi29/moderndataengineer/main";
+
+  let lightRawUrl: string;
+  let darkRawUrl: string;
+  if (isCheatsheet) {
+    const isNativeDark = NATIVE_DARK_CHEATSHEET_PREFIXES.some((prefix) =>
+      filename.startsWith(prefix)
+    );
+    if (isNativeDark) {
+      darkRawUrl = `${rawBase}/assets/cheatsheets/${filename}`;
+      lightRawUrl = `${rawBase}/assets/cheatsheets/light/${filename}`;
+    } else {
+      lightRawUrl = `${rawBase}/assets/cheatsheets/${filename}`;
+      darkRawUrl = `${rawBase}/assets/cheatsheets/dark/${filename}`;
+    }
+  } else {
+    lightRawUrl = `${rawBase}/assets/whiteboards/${filename}`;
+    darkRawUrl = `${rawBase}/assets/whiteboards/dark/${filename}`;
+  }
+
+  const rawUrl = theme === "dark" ? darkRawUrl : lightRawUrl;
 
   return {
     kind: isCheatsheet ? "cheatsheet" : "whiteboard",
@@ -142,6 +169,8 @@ export function resolveGitHubVisualAsset(
     repoPath,
     blobUrl,
     rawUrl,
+    darkRawUrl,
+    lightRawUrl,
     directoryUrl: isCheatsheet
       ? GITHUB_VISUAL_REPOS.hub.cheatsheetsDirUrl
       : GITHUB_VISUAL_REPOS.hub.whiteboardsDirUrl,

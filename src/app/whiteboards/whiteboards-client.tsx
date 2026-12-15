@@ -594,10 +594,7 @@ export function WhiteboardsClient() {
       </section>
 
       {/* ── ACTIVE CATEGORY CONTENT CONTAINER ─────────────────────────────── */}
-      <div className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-4 sm:px-6 lg:px-8 2xl:px-10 pt-6 space-y-6">
-        {/* Interactive Architecture System Design Flow */}
-        <SystemDesignFlow />
-
+      <div className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-4 sm:px-6 lg:px-8 2xl:px-10 pt-5 space-y-5">
         {/* Category Header Milestone Card */}
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] p-5 sm:p-7 relative overflow-hidden">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
@@ -673,7 +670,7 @@ export function WhiteboardsClient() {
               className={cn(
                 "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer",
                 activeTab === "master"
-                  ? "bg-purple-600 text-white"
+                  ? "bg-purple-700 text-white"
                   : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
@@ -686,7 +683,7 @@ export function WhiteboardsClient() {
               className={cn(
                 "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer",
                 activeTab === "diagrams"
-                  ? "bg-purple-600 text-white"
+                  ? "bg-purple-700 text-white"
                   : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
@@ -702,7 +699,7 @@ export function WhiteboardsClient() {
               className={cn(
                 "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer",
                 activeTab === "concepts"
-                  ? "bg-purple-600 text-white"
+                  ? "bg-purple-700 text-white"
                   : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
@@ -718,7 +715,7 @@ export function WhiteboardsClient() {
               className={cn(
                 "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer",
                 activeTab === "blueprints"
-                  ? "bg-purple-600 text-white"
+                  ? "bg-purple-700 text-white"
                   : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
@@ -734,7 +731,7 @@ export function WhiteboardsClient() {
               className={cn(
                 "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer",
                 activeTab === "qa"
-                  ? "bg-purple-600 text-white"
+                  ? "bg-purple-700 text-white"
                   : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
@@ -785,6 +782,9 @@ export function WhiteboardsClient() {
         {/* ── TAB 1: 360° MASTER OVERVIEW ────────────────────────────────────── */}
         {activeTab === "master" && (
           <div className="space-y-8">
+            {/* Interactive Architecture System Design Flow */}
+            <SystemDesignFlow />
+
             {/* Featured Whiteboard of the Category */}
             {currentCategory.diagrams.length > 0 && (
               <div className="space-y-3">
@@ -808,9 +808,8 @@ export function WhiteboardsClient() {
                   {/* Blueprint Image Preview */}
                   <div
                     onClick={() => setActiveDiagram(currentCategory.diagrams[0])}
-                    style={{ position: "relative", height: "280px" }}
                     className={cn(
-                      "lg:col-span-7 relative aspect-[16/10] min-h-[240px] rounded-xl overflow-hidden border border-[var(--border)] cursor-pointer group flex items-center justify-center p-3 select-none transition-colors whiteboard-container-themed",
+                      "lg:col-span-7 relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-[var(--border)] cursor-pointer group flex items-center justify-center select-none transition-colors whiteboard-container-themed",
                       isDark ? "whiteboard-container-dark" : "whiteboard-container-light"
                     )}
                   >
@@ -820,7 +819,7 @@ export function WhiteboardsClient() {
                       theme={theme}
                       fill
                       sizes="(max-width: 1024px) 100vw, 60vw"
-                      className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
+                      className="p-2 transition-transform duration-300 group-hover:scale-[1.015]"
                       priority
                     />
                     <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
@@ -1053,11 +1052,10 @@ export function WhiteboardsClient() {
                   onClick={() => setActiveDiagram(diagram)}
                   className="rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] hover:border-purple-500/40 transition-all duration-200 overflow-hidden flex flex-col group cursor-pointer shadow-sm hover:shadow-lg hover:shadow-purple-500/5"
                 >
-                  {/* Canvas Container */}
+                  {/* Canvas Container — True 16:9 edge-to-edge seamless dark/light whiteboard frame */}
                   <div
-                    style={{ position: "relative", minHeight: "200px", height: "220px" }}
                     className={cn(
-                      "relative aspect-[16/10] min-h-[200px] w-full overflow-hidden border-b border-[var(--border)] flex items-center justify-center p-3 select-none transition-colors whiteboard-container-themed",
+                      "relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border)] flex items-center justify-center select-none transition-colors whiteboard-container-themed",
                       isDark ? "whiteboard-container-dark" : "whiteboard-container-light"
                     )}
                   >
@@ -1067,7 +1065,7 @@ export function WhiteboardsClient() {
                       theme={theme}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
+                      className="p-1.5 sm:p-2 transition-transform duration-300 group-hover:scale-[1.02]"
                     />
                     <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                       <span className="px-3 py-1.5 rounded-lg bg-black/80 text-white text-xs font-semibold backdrop-blur-sm flex items-center gap-1.5 shadow-md">
@@ -1603,7 +1601,7 @@ export function WhiteboardsClient() {
 
                 <div className="h-4 w-px bg-[var(--border)] mx-0.5" />
 
-                <div className="hidden sm:block">
+                <div>
                   <WhiteboardThemeToggle size="xs" showLabel={false} />
                 </div>
 
@@ -1661,7 +1659,7 @@ export function WhiteboardsClient() {
                   theme={theme}
                   width={1400}
                   height={900}
-                  className="object-contain max-h-[55vh] w-auto h-auto rounded-xl drop-shadow-md"
+                  className="max-h-[56vh] w-auto h-auto rounded-xl"
                   priority
                 />
               </div>

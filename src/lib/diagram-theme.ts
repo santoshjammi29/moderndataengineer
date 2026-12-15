@@ -209,6 +209,12 @@ export function useDiagramTheme(): [
       ? override
       : siteThemeToDiagramTheme(siteTheme);
 
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.setAttribute("data-diagram-theme", resolvedTheme);
+    }
+  }, [resolvedTheme]);
+
   const setTheme = useCallback(
     (newThemeOrUpdater: DiagramTheme | ((prev: DiagramTheme) => DiagramTheme)) => {
       const currentSite = detectSiteTheme();

@@ -157,7 +157,11 @@ describe("WebP & Diagram Theme Synchronization", () => {
     expect(fs.existsSync(path.join(process.cwd(), "public/cheatsheets/images"))).toBe(false);
     expect(fs.existsSync(path.join(process.cwd(), "public/visual-atlas"))).toBe(false);
 
-    // Canonical whiteboards in assets/whiteboards/ match diagrams.ts 1:1
+    // Canonical whiteboards in assets/whiteboards/ AND their dark variants in assets/whiteboards/dark/ match diagrams.ts 1:1
+    const darkWhiteboardsDir = path.join(process.cwd(), "assets/whiteboards/dark");
+    expect(fs.existsSync(darkWhiteboardsDir)).toBe(true);
+    const darkFiles = fs.readdirSync(darkWhiteboardsDir).filter((f) => f.endsWith(".webp"));
+    expect(darkFiles.length).toBe(architectureDiagrams.length);
     const whiteboardsAssetsDir = path.join(process.cwd(), "assets/whiteboards");
     const canonicalWhiteboards = fs.readdirSync(whiteboardsAssetsDir).filter((f) => f.endsWith(".webp"));
     expect(canonicalWhiteboards.length).toBeGreaterThan(0);
