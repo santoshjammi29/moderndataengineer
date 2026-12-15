@@ -86,39 +86,42 @@ interface ShardManifest {
   };
 }
 
-let manifestCache: Promise<ShardManifest | null> | null = null;
-const shardJsonCache = new Map<string, Promise<any>>();
+let manifestValue: ShardManifest | null = null;
+const shardJsonValueCache = new Map<string, any>();
 
 async function fetchRuntimeArtifactJson<T>(relativeKey: string): Promise<T | null> {
-  const cached = shardJsonCache.get(relativeKey);
-  if (cached) return cached as Promise<T | null>;
+  if (shardJsonValueCache.has(relativeKey)) {
+    return shardJsonValueCache.get(relativeKey) as T;
+  }
 
-  const promise = (async (): Promise<T | null> => {
-    // 1. Cloudflare Workers: Static Assets binding (zero-cost) -> R2 bucket fallback
-    try {
-      const { getCloudflareContext } = await import("@opennextjs/cloudflare");
-      const ctx = await getCloudflareContext({ async: true });
-      const env = ctx?.env as
-        | {
-            ASSETS?: { fetch: (req: Request) => Promise<Response> };
-            ARTIFACTS_BUCKET?: { get: (key: string) => Promise<{ json: <R>() => Promise<R> } | null> };
-          }
-        | undefined;
-      if (env?.ASSETS) {
-        const res = await env.ASSETS.fetch(
-          new Request(`https://moderndataengineer.uk/_artifacts/${relativeKey}`)
-        );
-        if (res.ok) return (await res.json()) as T;
-      }
-      if (env?.ARTIFACTS_BUCKET) {
-        const obj = await env.ARTIFACTS_BUCKET.get(relativeKey);
-        if (obj) return await obj.json<T>();
-      }
-    } catch {
-      // Not in Cloudflare runtime; fall through to local filesystem
+  let resolved: T | null = null;
+
+  // 1. Cloudflare Workers: Static Assets binding (zero-cost) -> R2 bucket fallback
+  try {
+    const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+    const ctx = await getCloudflareContext({ async: true });
+    const env = ctx?.env as
+      | {
+          ASSETS?: { fetch: (req: Request) => Promise<Response> };
+          ARTIFACTS_BUCKET?: { get: (key: string) => Promise<{ json: <R>() => Promise<R> } | null> };
+        }
+      | undefined;
+    if (env?.ASSETS) {
+      const res = await env.ASSETS.fetch(
+        new Request(`https://moderndataengineer.uk/_artifacts/${relativeKey}`)
+      );
+      if (res.ok) resolved = (await res.json()) as T;
     }
+    if (!resolved && env?.ARTIFACTS_BUCKET) {
+      const obj = await env.ARTIFACTS_BUCKET.get(relativeKey);
+      if (obj) resolved = await obj.json<T>();
+    }
+  } catch {
+    // Not in Cloudflare runtime; fall through to local filesystem
+  }
 
-    // 2. Local Node.js / Vitest filesystem fallback (dynamic path prevents webpack/esbuild inlining)
+  // 2. Local Node.js / Vitest filesystem fallback (dynamic path prevents webpack/esbuild inlining)
+  if (!resolved) {
     try {
       const fs = await import("fs");
       const path = await import("path");
@@ -129,24 +132,26 @@ async function fetchRuntimeArtifactJson<T>(relativeKey: string): Promise<T | nul
       ];
       for (const candidate of candidates) {
         if (fs.existsSync(candidate)) {
-          return JSON.parse(fs.readFileSync(candidate, "utf-8")) as T;
+          resolved = JSON.parse(fs.readFileSync(candidate, "utf-8")) as T;
+          break;
         }
       }
     } catch {
       // Ignore fs errors in edge runtime
     }
-    return null;
-  })();
+  }
 
-  shardJsonCache.set(relativeKey, promise);
-  return promise;
+  if (resolved !== null) {
+    shardJsonValueCache.set(relativeKey, resolved);
+  }
+  return resolved;
 }
 
 async function getArtifactManifest(): Promise<ShardManifest | null> {
-  if (!manifestCache) {
-    manifestCache = fetchRuntimeArtifactJson<ShardManifest>("manifest.json");
+  if (!manifestValue) {
+    manifestValue = await fetchRuntimeArtifactJson<ShardManifest>("manifest.json");
   }
-  return manifestCache;
+  return manifestValue;
 }
 
 async function readLocalDataJson<T>(filename: string): Promise<T[]> {
@@ -187,9 +192,9 @@ async function loadShardedCollection<T>(
   return localChunks.flat();
 }
 
-// Memory caches for lazy-loaded datasets
-let questionsCache: Promise<UnifiedQuestion[]> | null = null;
-let archCache: Promise<ArchitectureQuestion[]> | null = null;
+// Memory caches for resolved datasets (never cache unsettled cross-request Promises in Workers)
+let questionsValue: UnifiedQuestion[] | null = null;
+let archValue: ArchitectureQuestion[] | null = null;
 let conceptsCache: Promise<Concept[]> | null = null;
 let codePracticeCache: Promise<Record<string, CodeSheetItem[]>> | null = null;
 let cheatsheetsCache: Promise<{ core: CheatCode[]; dbx: any }> | null = null;
@@ -200,22 +205,22 @@ let codeMatrixCache: Promise<ModernCodeMatrix[]> | null = null;
 let pathsCache: Promise<LearningPath[]> | null = null;
 
 async function getQuestions(): Promise<UnifiedQuestion[]> {
-  if (!questionsCache) {
-    questionsCache = loadShardedCollection<UnifiedQuestion>("qa", [
+  if (!questionsValue) {
+    questionsValue = await loadShardedCollection<UnifiedQuestion>("qa", [
       "questions.json",
       "data_de.json",
     ]);
   }
-  return questionsCache;
+  return questionsValue;
 }
 
 async function getArchitecture(): Promise<ArchitectureQuestion[]> {
-  if (!archCache) {
-    archCache = loadShardedCollection<ArchitectureQuestion>("scenarios", [
+  if (!archValue) {
+    archValue = await loadShardedCollection<ArchitectureQuestion>("scenarios", [
       "data_architecture.json",
     ]);
   }
-  return archCache;
+  return archValue;
 }
 
 async function getConcepts(): Promise<Concept[]> {
