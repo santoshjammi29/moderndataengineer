@@ -32,7 +32,6 @@ describe("Streamlined Navigation & Meaningful Bottom Page Notes", () => {
     expect(hrefs).toContain("/modern-stack");
     expect(hrefs).toContain("/architecture?tab=scenarios");
     expect(hrefs).toContain("/whiteboards");
-    expect(hrefs).toContain("/explore/visual-atlas");
     expect(hrefs).toContain("/cheat-sheet");
     expect(hrefs).toContain("/code-practice?db=pyspark");
     expect(hrefs).toContain("/dataops?tab=connectivity");

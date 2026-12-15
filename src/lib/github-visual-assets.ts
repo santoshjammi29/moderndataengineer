@@ -101,6 +101,7 @@ export interface ResolvedGitHubVisualAsset {
   filename: string;
   repoPath: string;
   blobUrl: string;
+  rawUrl: string;
   directoryUrl: string;
   catalogUrl: string;
   repoLabel: string;
@@ -133,12 +134,14 @@ export function resolveGitHubVisualAsset(
   const baseDir = isCheatsheet ? "assets/cheatsheets" : "assets/whiteboards";
   const repoPath = `${baseDir}/${filename}`;
   const blobUrl = `${GITHUB_VISUAL_REPOS.hub.repoUrl}/blob/main/${repoPath}`;
+  const rawUrl = `https://raw.githubusercontent.com/santoshjammi29/moderndataengineer/main/${repoPath}`;
 
   return {
     kind: isCheatsheet ? "cheatsheet" : "whiteboard",
     filename,
     repoPath,
     blobUrl,
+    rawUrl,
     directoryUrl: isCheatsheet
       ? GITHUB_VISUAL_REPOS.hub.cheatsheetsDirUrl
       : GITHUB_VISUAL_REPOS.hub.whiteboardsDirUrl,

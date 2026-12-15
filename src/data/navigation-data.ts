@@ -176,12 +176,8 @@ export const NAV_GROUPS: NavGroup[] = [
         label: "Whiteboards",
         href: "/whiteboards",
         icon: Sparkles,
-        matches: ["/whiteboards", "/blueprints", "/explore/visual-atlas"],
+        matches: ["/whiteboards", "/blueprints"],
         pill: { text: `${CONTENT_COUNTS.whiteboards}`, variant: "architect" },
-        subItems: [
-          { label: "Blueprint Gallery", href: "/whiteboards", badge: `${CONTENT_COUNTS.whiteboards}` },
-          { label: "Visual Atlas", href: "/explore/visual-atlas", badge: "Atlas" },
-        ],
       },
       {
         label: "Modern Stack",
@@ -302,7 +298,6 @@ export const ALL_FLAT_PAGES_AND_SUBPAGES: FlatNavPage[] = [
   { id: "arch-scenarios", label: "System Blueprints & Scenarios", shortLabel: "Scenarios", href: "/architecture?tab=scenarios", category: "Design & Operate", categoryColor: "purple", icon: Layers, badge: `${formatContentCount(CONTENT_COUNTS.scenarios)}+` },
   { id: "arch-distributed", label: "Distributed Systems Scenarios", shortLabel: "Distributed", href: "/architecture?tab=distributed", category: "Design & Operate", categoryColor: "purple", icon: Network, badge: "Systems" },
   { id: "whiteboards", label: "Whiteboard Mastery Hub", shortLabel: "Whiteboards", href: "/whiteboards", category: "Design & Operate", categoryColor: "purple", icon: Sparkles, badge: `${CONTENT_COUNTS.whiteboards} Blueprints` },
-  { id: "visual-atlas", label: "Data Engineering Visual Atlas", shortLabel: "Visual Atlas", href: "/explore/visual-atlas", category: "Design & Operate", categoryColor: "purple", icon: Sparkles, badge: "Atlas" },
   { id: "modern-stack", label: "Modern Stack Matrix & FinOps", shortLabel: "Modern Stack", href: "/modern-stack", category: "Design & Operate", categoryColor: "purple", icon: Cloud, badge: "Matrix" },
   { id: "modern-compat", label: "Cloud × Table Compatibility", shortLabel: "Compatibility", href: "/modern-stack?tab=compatibility", category: "Design & Operate", categoryColor: "purple", icon: Zap, badge: "10 Engines" },
   { id: "modern-cost", label: "FinOps Cost Playbooks", shortLabel: "FinOps", href: "/modern-stack?tab=cost", category: "Design & Operate", categoryColor: "purple", icon: Zap, badge: `${CONTENT_COUNTS.finopsPlaybooks}` },

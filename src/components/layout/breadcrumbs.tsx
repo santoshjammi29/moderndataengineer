@@ -39,7 +39,6 @@ const ROUTE_LABELS: Record<string, string> = {
   "/search-topics": "Search All Content",
   "/security": "Security & Contact",
   "/sql": "SQL Study Guide",
-  "/explore/visual-atlas": "Visual Atlas",
 };
 
 const ARCHITECTURE_TABS: Record<string, string> = {

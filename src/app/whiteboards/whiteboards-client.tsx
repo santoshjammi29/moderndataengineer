@@ -57,7 +57,6 @@ import { type ArchitectureDiagramItem } from "@/data/diagrams";
 import { useDiagramTheme } from "@/lib/diagram-theme";
 import { resolveGitHubVisualAsset } from "@/lib/github-visual-assets";
 import { ThemedWebpImage } from "@/components/ui/themed-webp-image";
-import { VisualAtlasGitHubBanner } from "@/components/ui/visual-atlas-github-banner";
 import { WhiteboardThemeToggle } from "@/components/architecture/whiteboard-theme-toggle";
 import { SystemDesignFlow } from "@/components/architecture/system-design-flow";
 import { LearningJourneyViewer } from "@/components/architecture/learning-journey-viewer";
@@ -503,20 +502,6 @@ export function WhiteboardsClient() {
             </div>
           </div>
 
-          <VisualAtlasGitHubBanner />
-
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]">
-            <div className="text-xs text-[var(--muted-foreground)]">
-              <strong className="text-[var(--foreground)]">Looking for the Visual Atlas?</strong> Trace mechanisms across topics and follow the V00–V18 banking ledger project.
-            </div>
-            <Link
-              href="/explore/visual-atlas"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition-colors shrink-0"
-            >
-              <span>Open Visual Atlas</span>
-              <ArrowRight size={13} />
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -609,7 +594,7 @@ export function WhiteboardsClient() {
       </section>
 
       {/* ── ACTIVE CATEGORY CONTENT CONTAINER ─────────────────────────────── */}
-      <main className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-4 sm:px-6 lg:px-8 2xl:px-10 pt-6 space-y-6">
+      <div className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-4 sm:px-6 lg:px-8 2xl:px-10 pt-6 space-y-6">
         {/* Interactive Architecture System Design Flow */}
         <SystemDesignFlow />
 
@@ -1551,7 +1536,7 @@ export function WhiteboardsClient() {
             <ArrowRight size={14} />
           </button>
         </section>
-      </main>
+      </div>
 
       {/* ── HIGH-RESOLUTION BLUEPRINT LIGHTBOX MODAL ──────────────────────── */}
       {activeDiagram && (

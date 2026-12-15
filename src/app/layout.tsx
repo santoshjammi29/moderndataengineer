@@ -6,7 +6,6 @@ import { TextSizeProvider } from "@/components/providers/text-size-provider";
 import { Sidebar } from "@/components/layout/sidebar";
 import { MobileHeader } from "@/components/layout/mobile-header";
 import { MobileNav } from "@/components/layout/mobile-nav";
-import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { AllPagesFooter } from "@/components/layout/all-pages-footer";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { ScrollProgressBar } from "@/components/layout/scroll-progress-bar";
@@ -211,9 +210,6 @@ export default function RootLayout({
             <div className="flex flex-1 flex-col min-w-0">
               {/* Mobile header */}
               <MobileHeader />
-
-              {/* Homepage Announcement Bar (dismissible, homepage-only) */}
-              <AnnouncementBar />
 
               {/* Page content */}
               <main

@@ -480,9 +480,9 @@ export function SparkCatalystClient({ initialPyspark }: SparkCatalystClientProps
               <Zap size={12} />
               <span>Spark 4.0 &amp; Databricks Compute Intelligence</span>
             </div>
-            <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-[var(--foreground)] break-words">
+            <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-[var(--foreground)] break-words">
               Spark Catalyst Optimizer &amp; Execution Visualizer
-            </h1>
+            </h2>
             <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed break-words">
               Deep dive into the 5-phase query optimization pipeline: Analysis, Rule-Based Logical Optimization,
               Cost-Based Planning (CBO), Whole-Stage CodeGen / Photon C++, and the live cluster partition visualizer.

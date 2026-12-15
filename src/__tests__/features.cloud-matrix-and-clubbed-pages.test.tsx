@@ -136,7 +136,6 @@ describe("Cloud × Table Matrix First & Consolidated Clubbed Pages Verification"
       const hrefs = ALL_FLAT_PAGES_AND_SUBPAGES.map((p) => p.href);
       expect(hrefs).toContain("/dataops?tab=diagram");
       expect(hrefs).toContain("/whiteboards");
-      expect(hrefs).toContain("/explore/visual-atlas");
     });
   });
 

@@ -97,7 +97,7 @@ export async function addApplicationHeaders(request: NextRequest): Promise<NextR
     "default-src 'self'",
     `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://challenges.cloudflare.com https://static.cloudflareinsights.com https://clerk.moderndataengineer.uk https://*.clerk.accounts.dev https://*.clerk.com`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "img-src 'self' data: blob: https://moderndataengineer.uk https://www.moderndataengineer.uk https://assets.moderndataengineer.uk https://img.clerk.com https://challenges.cloudflare.com",
+    "img-src 'self' data: blob: https://moderndataengineer.uk https://www.moderndataengineer.uk https://assets.moderndataengineer.uk https://raw.githubusercontent.com https://img.clerk.com https://challenges.cloudflare.com",
     "font-src 'self' data: https://fonts.gstatic.com",
     "connect-src 'self' https://assets.moderndataengineer.uk https://challenges.cloudflare.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://clerk.moderndataengineer.uk https://*.clerk.accounts.dev https://*.clerk.com",
     "worker-src 'self' blob:",

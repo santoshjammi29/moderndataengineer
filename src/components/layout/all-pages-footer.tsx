@@ -11,117 +11,73 @@ import { SITEMAP_SECTIONS } from "@/data/navigation-data";
 function AllPagesFooterInner() {
   return (
     <footer
-      className="mt-16 border-t border-[var(--border)] bg-[var(--surface-1)] text-[var(--foreground)]"
+      className="mt-12 border-t border-[var(--border)] bg-[var(--surface-1)] text-[var(--foreground)]"
       role="contentinfo"
       aria-label="Platform Architecture Notes and Sitemap Footer"
     >
-      <div className="mx-auto w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none px-4 py-8 sm:px-6 lg:px-8 2xl:px-10 space-y-8">
-        {/* Revamped High-Signal Platform Architecture Note */}
-        <div className="p-4 sm:p-6 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-2xs">
-          <div className="space-y-2 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <BrandLogo size={28} className="rounded-lg shadow-xs" />
-              <h3 className="font-bold text-sm sm:text-base text-[var(--foreground)] tracking-tight">
-                Lakehouse Architect Notes
-              </h3>
-              <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                2026 Edition
-              </span>
-            </div>
-            <p className="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Curated enterprise reference platform and system design workbench for Principal Architects and Senior Data Engineers. Deep dives across Microsoft Fabric OneLake &amp; Direct Lake, Databricks Unity Catalog &amp; Photon Engine, Open Storage Formats (Delta Lake, Apache Iceberg, Apache Parquet), and high-scale Medallion Lakehouse architectures.
-            </p>
+      <div className="mx-auto w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none px-4 py-6 sm:px-6 lg:px-8 2xl:px-10 space-y-6">
+        {/* Compact Brand + Inline Stats Bar */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[var(--border)]">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <BrandLogo size={24} className="rounded-md" />
+            <h3 className="font-semibold text-sm text-[var(--foreground)] tracking-tight">
+              Lakehouse Architect Notes
+            </h3>
+            <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--muted-foreground)] border border-[var(--border)]">
+              2026 Edition
+            </span>
           </div>
 
-          {/* Meaningful Platform Metrics — Verified Real Counts */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2 text-xs font-mono shrink-0">
-            <div className="px-3 py-1.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] flex items-center gap-2">
-              <BookOpen size={13} className="text-blue-500 shrink-0" />
-              <div>
-                <span className="block font-bold text-[var(--foreground)]">{formatContentCount(CONTENT_COUNTS.searchDocuments)}</span>
-                <span className="text-[10px] text-[var(--muted-foreground)]">Searchable Items</span>
-              </div>
-            </div>
-
-            <div className="px-3 py-1.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] flex items-center gap-2">
-              <Layers size={13} className="text-emerald-500 shrink-0" />
-              <div>
-                <span className="block font-bold text-[var(--foreground)]">{CONTENT_COUNTS.whiteboards} Blueprints</span>
-                <span className="text-[10px] text-[var(--muted-foreground)]">Whiteboard Hub</span>
-              </div>
-            </div>
-
-            <div className="px-3 py-1.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] flex items-center gap-2">
-              <Compass size={13} className="text-purple-500 shrink-0" />
-              <div>
-                <span className="block font-bold text-[var(--foreground)]">{formatContentCount(CONTENT_COUNTS.companyProfiles)} Profiles</span>
-                <span className="text-[10px] text-[var(--muted-foreground)]">GCC &amp; BigTech</span>
-              </div>
-            </div>
-
-            <div className="px-3 py-1.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] flex items-center gap-2">
-              <Sparkles size={13} className="text-amber-500 shrink-0" />
-              <div>
-                <span className="block font-bold text-[var(--foreground)]">{formatContentCount(CONTENT_COUNTS.concepts)} Concepts</span>
-                <span className="text-[10px] text-[var(--muted-foreground)]">Architecture Map</span>
-              </div>
-            </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-mono text-[var(--muted-foreground)]">
+            <span className="inline-flex items-center gap-1.5">
+              <BookOpen size={12} className="text-blue-500 shrink-0" />
+              <strong className="text-[var(--foreground)]">{formatContentCount(CONTENT_COUNTS.searchDocuments)}</strong>
+              <span>Searchable Items</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Layers size={12} className="text-emerald-500 shrink-0" />
+              <strong className="text-[var(--foreground)]">{CONTENT_COUNTS.whiteboards} Blueprints</strong>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Compass size={12} className="text-purple-500 shrink-0" />
+              <strong className="text-[var(--foreground)]">{formatContentCount(CONTENT_COUNTS.companyProfiles)} Profiles</strong>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Sparkles size={12} className="text-amber-500 shrink-0" />
+              <strong className="text-[var(--foreground)]">{formatContentCount(CONTENT_COUNTS.concepts)} Concepts</strong>
+            </span>
           </div>
         </div>
 
-        {/* ── Compact Hub Directory ── */}
-        <div className="pt-2 border-t border-[var(--border)]">
-          <div className="mb-4 flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
-              Platform Directory
-            </span>
-            <span className="text-[10px] font-mono text-[var(--muted-foreground)]">
-              Core Hubs
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
-            {SITEMAP_SECTIONS.map((section) => (
-              <div key={section.title} className="space-y-2.5">
-                <div className="flex items-center justify-between pb-1.5 border-b border-[var(--border)]">
-                  <h4 className="font-semibold text-xs text-[var(--foreground)]">
-                    {section.title}
-                  </h4>
-                  {section.badge && (
-                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[var(--surface-2)] text-[var(--muted-foreground)]">
-                      {section.badge}
-                    </span>
-                  )}
-                </div>
-
-                <ul className="space-y-1.5">
-                  {section.pages.map((page) => (
-                    <li key={page.href} className="flex items-center justify-between gap-2 group">
-                      <Link
-                        href={page.href}
-                        className="font-medium text-[var(--muted-foreground)] hover:text-blue-500 transition-colors break-words"
-                      >
-                        {page.label}
-                      </Link>
-                      {page.badge && (
-                        <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 shrink-0">
-                          {page.badge}
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+        {/* Minimal 4-Column Hub Directory */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
+          {SITEMAP_SECTIONS.map((section) => (
+            <div key={section.title} className="space-y-2">
+              <h4 className="font-semibold text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">
+                {section.title}
+              </h4>
+              <ul className="space-y-1.5">
+                {section.pages.map((page) => (
+                  <li key={page.href}>
+                    <Link
+                      href={page.href}
+                      className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors break-words"
+                    >
+                      {page.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
         {/* Minimal Copyright */}
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)] border-t border-[var(--border)]">
           <p>
-            © 2026 Lakehouse Architect (<a href="https://moderndataengineer.uk" className="hover:text-blue-500 underline underline-offset-2">moderndataengineer.uk</a>) • Enterprise Data Platform Architecture &amp; System Design Portal.
+            © 2026 Lakehouse Architect (<a href="https://moderndataengineer.uk" className="hover:text-[var(--foreground)] underline underline-offset-2">moderndataengineer.uk</a>)
           </p>
-          <span className="font-mono text-[10px] text-[var(--muted-foreground)] hidden sm:inline">
+          <span className="font-mono text-[10px] hidden sm:inline">
             moderndataengineer.uk
           </span>
         </div>
