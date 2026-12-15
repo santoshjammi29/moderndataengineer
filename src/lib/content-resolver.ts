@@ -79,10 +79,17 @@ export interface ResolvedKnowledgeItem {
 // Runtime loader for multi-megabyte QA & Architecture datasets.
 // Reads from Cloudflare Static Assets / R2 shards in Workers (keeping handler.mjs lean and
 // preventing Cloudflare Workers 128 MB OOM / error code 1102), and falls back to Node fs in local dev/tests.
+interface ShardManifestEntry {
+  index: number;
+  key: string;
+  count: number;
+  hash: string;
+}
+
 interface ShardManifest {
-  shards?: {
-    qa?: string[];
-    scenarios?: string[];
+  collections?: {
+    qa?: { shards?: ShardManifestEntry[] };
+    scenarios?: { shards?: ShardManifestEntry[] };
   };
 }
 
@@ -173,7 +180,8 @@ async function loadShardedCollection<T>(
   localFallbackFiles: string[]
 ): Promise<T[]> {
   const manifest = await getArtifactManifest();
-  const shardPaths = manifest?.shards?.[collection];
+  const shardEntries = manifest?.collections?.[collection]?.shards;
+  const shardPaths = shardEntries?.map((entry) => entry.key).filter(Boolean);
   if (shardPaths && shardPaths.length > 0) {
     const results: T[] = [];
     // Load in bounded batches of 6 to avoid Worker memory spikes
