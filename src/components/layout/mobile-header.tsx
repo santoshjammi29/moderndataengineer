@@ -7,10 +7,16 @@ import { useFocusTrap } from "@/hooks/use-focus-trap";
 import { ThemeCycleButton, ThemeSegmentedPills } from "@/components/ui/theme-switcher";
 import { TextSizeQuickToggle, TextSizeSegmentedPills } from "@/components/ui/text-size-controller";
 import { KbdShortcut } from "@/components/ui/kbd-shortcut";
-import { Search, Menu, X, ChevronDown } from "lucide-react";
+import { Search, Menu, X, ChevronDown, User } from "lucide-react";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { cn } from "@/lib/utils";
-import { NAV_GROUPS, isSubHrefActive, NavItem } from "@/data/navigation-data";
+import {
+  MOBILE_MORE_GROUPS,
+  isSubHrefActive,
+  isNavItemActive,
+  hasActiveSubItem,
+  NavItem,
+} from "@/data/navigation-data";
 import { useHasMounted } from "@/lib/url-tab-sync";
 
 const badgeVariants: Record<string, string> = {
@@ -62,7 +68,7 @@ function MobileHeaderInner() {
   }, []);
 
   const itemsWithSub = useMemo(() => {
-    return NAV_GROUPS.flatMap((g) => g.items).filter((i) => i.subItems && i.subItems.length > 0);
+    return MOBILE_MORE_GROUPS.flatMap((g) => g.items).filter((i) => i.subItems && i.subItems.length > 0);
   }, []);
 
   const isItemExpanded = (item: NavItem) => {
@@ -150,21 +156,8 @@ function MobileHeaderInner() {
     }
   };
 
-  const isItemActive = (item: { href: string; matches?: string[] }) => {
-    if (!pathname) return false;
-    if (item.href === "/") return pathname === "/";
-    if (item.matches && item.matches.some((m) => pathname === m || pathname.startsWith(m + "/"))) {
-      return true;
-    }
-    if (item.href.includes("?")) {
-      const [itemPath, itemQuery] = item.href.split("?");
-      if (pathname !== itemPath) return false;
-      const subParams = new URLSearchParams(itemQuery);
-      return Array.from(subParams.entries()).every(
-        ([k, v]) => searchParams?.get(k) === v
-      );
-    }
-    return pathname === item.href || pathname.startsWith(item.href + "/");
+  const isItemActive = (item: NavItem) => {
+    return isNavItemActive(pathname, searchParams, item, currentHash);
   };
 
   return (
@@ -207,6 +200,20 @@ function MobileHeaderInner() {
           >
             <Search size={18} />
           </button>
+
+          <Link
+            href="/studio"
+            className={cn(
+              "p-2 rounded-xl transition-colors",
+              pathname === "/studio"
+                ? "bg-blue-500/15 text-blue-500"
+                : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]"
+            )}
+            aria-label="My Studio"
+            title="My Studio"
+          >
+            <User size={18} />
+          </Link>
 
           <TextSizeQuickToggle size={18} />
 
@@ -281,10 +288,10 @@ function MobileHeaderInner() {
               </div>
             </div>
 
-            {/* Nav Groups List — All 20 Canonical Pages and Subpages Visible */}
+            {/* Nav Groups List — Design & Operate first in More */}
             <nav className="flex-1 overflow-y-auto p-3 space-y-4 scrollbar-none overscroll-contain" aria-label="Mobile study navigation">
-              {NAV_GROUPS.map((group) => (
-                <div key={group.title} className="space-y-1">
+              {MOBILE_MORE_GROUPS.map((group) => (
+                <div key={group.id} className="space-y-1">
                   <div className="px-2 text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
                     {group.title}
                   </div>
@@ -294,6 +301,9 @@ function MobileHeaderInner() {
                       const expanded = isItemExpanded(item);
                       const Icon = item.icon;
                       const hasChildren = Boolean(item.subItems && item.subItems.length > 0);
+                      const childActive =
+                        expanded && hasChildren && hasActiveSubItem(pathname, searchParams, item, currentHash);
+                      const isLeafActive = active && !childActive;
 
                       return (
                         <li key={item.href} className="space-y-0.5">
@@ -301,23 +311,25 @@ function MobileHeaderInner() {
                             <Link
                               href={item.href}
                               onClick={() => setDrawerOpen(false)}
-                              aria-current={active ? "page" : undefined}
+                              aria-current={isLeafActive ? "page" : undefined}
                               className={cn(
                                 "flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all flex-1 min-w-0",
-                                active
-                                  ? "bg-blue-600 text-white font-semibold shadow-xs"
+                                isLeafActive
+                                  ? "bg-blue-700 text-white font-semibold shadow-xs"
+                                  : active
+                                  ? "text-[var(--foreground)] font-semibold bg-[var(--surface-2)]"
                                   : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)]"
                               )}
                             >
                               <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                                <Icon size={16} className={cn(active ? "text-white" : "text-blue-500 dark:text-blue-400 shrink-0")} aria-hidden="true" />
+                                <Icon size={16} className={cn(isLeafActive ? "text-white" : "text-blue-500 dark:text-blue-400 shrink-0")} aria-hidden="true" />
                                 <span className="break-words whitespace-normal leading-snug">{item.label}</span>
                               </div>
                               {item.pill && (
                                 <span
                                   className={cn(
                                     "text-[10px] font-semibold px-2 py-0.5 rounded-full border shrink-0",
-                                    active ? "bg-white/20 text-white border-white/30" : badgeVariants[item.pill.variant]
+                                    isLeafActive ? "bg-white/20 text-white border-white/30" : badgeVariants[item.pill.variant]
                                   )}
                                 >
                                   {item.pill.text}

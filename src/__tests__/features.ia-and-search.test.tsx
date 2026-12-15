@@ -18,13 +18,15 @@ vi.mock('next/navigation', () => ({
 }));
 
 describe('Professional Reference Portal IA & Search Indexing', () => {
-  it('renders reorganized sidebar with new professional navigation groups', () => {
+  it('renders reorganized sidebar with ordered 5-section learner-intent navigation', () => {
     render(<Sidebar />);
-    expect(screen.getByText('Start')).toBeDefined();
-    expect(screen.getByText('Learn')).toBeDefined();
-    expect(screen.getByText('Practise')).toBeDefined();
-    expect(screen.getByText('Design & Operate')).toBeDefined();
-    expect(screen.getByText('Career & Workspace')).toBeDefined();
+    expect(screen.getAllByText('Home').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText('1 · Learn')).toBeDefined();
+    expect(screen.getByText('2 · Practise')).toBeDefined();
+    expect(screen.getByText('3 · Design')).toBeDefined();
+    expect(screen.getByText('4 · Operate')).toBeDefined();
+    expect(screen.getByText('5 · Interviews')).toBeDefined();
+    expect(screen.getByText('Utilities')).toBeDefined();
 
     // Check specific pill tags for streamlined primary hubs
     expect(screen.getByText('Matrix')).toBeDefined();

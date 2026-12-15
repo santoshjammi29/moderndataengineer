@@ -68,5 +68,20 @@
     "id": "modern-patterns",
     "title": "14. Modern Architecture Patterns",
     "icon": "🏛️"
+  },
+  {
+    "id": "replay-safety",
+    "title": "Replay Safety & Idempotency",
+    "icon": "rotate-ccw"
+  },
+  {
+    "id": "join-diagnosis",
+    "title": "Join Grain & Plan Diagnosis",
+    "icon": "git-merge"
+  },
+  {
+    "id": "finops-unit-cost",
+    "title": "FinOps Unit Economics",
+    "icon": "dollar-sign"
   }
 ]

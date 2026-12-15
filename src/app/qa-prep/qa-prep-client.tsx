@@ -34,6 +34,7 @@ import { EvidenceSources } from "@/components/ui/evidence-sources";
 import { UnifiedQuestion, Difficulty, STANDARDIZED_DOMAINS } from "@/types/data";
 import { ArchitectureDiagramItem } from "@/data/diagrams";
 import { InterviewDefenseFlow } from "@/components/qa-prep/interview-defense-flow";
+import { MockInterviewPanel } from "@/components/qa-prep/mock-interview-panel";
 import { fisherYatesShuffle, createSeededRandom } from "@/lib/shuffle";
 import { ShuffleControl } from "@/components/ui/shuffle-control";
 import dynamic from "next/dynamic";
@@ -198,7 +199,10 @@ export function QaPrepClient({
   const [shuffleSeed, setShuffleSeed] = useState(0);
   const [statusAnnouncement, setStatusAnnouncement] = useState("");
 
-  // Study Mode State (Flashcards)
+  // Study Mode (Untimed) vs Mock Interview Mode (Timed, directly linkable at ?mode=mock)
+  const [isMockMode, setIsMockMode] = useState(
+    () => searchParams.get("mode")?.toLowerCase() === "mock"
+  );
   const [isStudyMode, setIsStudyMode] = useState(
     () =>
       searchParams.get("mode")?.toLowerCase() === "spaced" ||
@@ -206,8 +210,32 @@ export function QaPrepClient({
   );
   const [studyIndex, setStudyIndex] = useState(0);
   const [isCardFlipped, setIsCardFlipped] = useState(false);
+  const [revealedFollowUpIndex, setRevealedFollowUpIndex] = useState<Record<string, number>>({});
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const addMissedToReviewQueue = useCallback((q: UnifiedQuestion) => {
+    try {
+      const key = "mde_review_queue_v1";
+      const raw = localStorage.getItem(key);
+      const list: Array<{ id: string; title: string; reason?: string; href: string; retryHref?: string }> = raw
+        ? JSON.parse(raw)
+        : [];
+      if (!list.some((item) => item.id === `qa-${q.id}`)) {
+        list.push({
+          id: `qa-${q.id}`,
+          title: q.question,
+          reason: `Flagged for retry (${q.category} · ${q.difficulty})`,
+          href: `/qa-prep?card=${encodeURIComponent(q.id)}`,
+          retryHref: `/qa-prep?card=${encodeURIComponent(q.id)}`,
+        });
+        localStorage.setItem(key, JSON.stringify(list));
+      }
+      toast.success("Added to My Studio Review Queue");
+    } catch {
+      toast.error("Could not save to Review Queue");
+    }
+  }, []);
 
   const copyTimerRef = useRef<NodeJS.Timeout | null>(null);
   const scrollTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -314,6 +342,7 @@ export function QaPrepClient({
         ? diffParam.toUpperCase()
         : "ALL"
     );
+    setIsMockMode(modeParam === "mock");
     setIsStudyMode(modeParam === "spaced" || viewParam === "study");
 
     if (cardParam) {
@@ -547,43 +576,93 @@ export function QaPrepClient({
   const currentTechObj = TECH_ECOSYSTEMS.find((e) => e.id === selectedTech);
   const currentArchetypeObj = SCENARIO_ARCHETYPES.find((a) => a.id === selectedArchetype);
 
+  const switchQaMode = (target: "bank" | "study" | "mock") => {
+    setIsMockMode(target === "mock");
+    setIsStudyMode(target === "study");
+    pushUrlQuery((params) => {
+      if (target === "mock") {
+        params.set("mode", "mock");
+        params.delete("view");
+      } else if (target === "study") {
+        params.set("view", "study");
+        params.delete("mode");
+      } else {
+        params.delete("mode");
+        params.delete("view");
+      }
+    });
+  };
+
   return (
-    <div className="space-y-3.5 pb-16 w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6">
-      {/* Header Banner - Compact Reference Standard */}
-      <div className="relative overflow-hidden rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-3 sm:p-4 shadow-xs isolate">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div className="space-y-1 max-w-4xl 2xl:max-w-6xl 3xl:max-w-none">
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/20 text-[10px] font-semibold text-blue-400">
-              <MessageSquare size={12} />
-              <span>Production Interview Scenarios</span>
-            </div>
-            <h1 className="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)] break-words">
-              {totalCount.toLocaleString()}+ Senior Data Engineering &amp; Architect Q&amp;A
-            </h1>
-            <p className="text-xs text-[var(--muted-foreground)] leading-relaxed break-words">
-              Real-world technical questions with deep architectural answers, code implementations, and trade-off rubrics across Microsoft Fabric, Databricks, Spark, Delta Lake, Airflow, dbt, and Lakehouse architectures.
-            </p>
-          </div>
-          <div className="flex items-center gap-2.5 shrink-0 self-start md:self-auto">
-            <div className="px-3 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-center">
-              <div className="text-sm sm:text-base font-bold text-blue-400 font-mono">
-                {filteredQuestions.length.toLocaleString()}
-              </div>
-              <div className="text-[10px] text-[var(--muted-foreground)] font-mono leading-none">
-                Matching Q&amp;As
-              </div>
-            </div>
-          </div>
+    <div className="space-y-4 pb-16 w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6">
+      {/* Compact First-Viewport Header & Mode Switcher */}
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div className="space-y-0.5 min-w-0">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)] break-words">
+            {isMockMode ? "Mock Interviews" : isStudyMode ? "Interview Study Mode" : "Interview Questions"}
+          </h1>
+          <p className="text-xs text-[var(--muted-foreground)] break-words">
+            {isMockMode
+              ? "Timed coding, incident investigation, and architecture defence rounds."
+              : `${filteredQuestions.length.toLocaleString()} matching questions from ${totalCount.toLocaleString()} vetted scenarios.`}
+          </p>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label="Interview practice modes"
+          className="flex items-center gap-1 p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] overflow-x-auto scrollbar-none max-w-fit shrink-0"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={!isMockMode && !isStudyMode}
+            onClick={() => switchQaMode("bank")}
+            className={cn(
+              "px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
+              !isMockMode && !isStudyMode
+                ? "bg-blue-700 text-white"
+                : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            )}
+          >
+            Interview Questions
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={isStudyMode && !isMockMode}
+            onClick={() => switchQaMode("study")}
+            className={cn(
+              "px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
+              isStudyMode && !isMockMode
+                ? "bg-blue-700 text-white"
+                : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            )}
+          >
+            Untimed Study
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={isMockMode}
+            onClick={() => switchQaMode("mock")}
+            className={cn(
+              "px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
+              isMockMode
+                ? "bg-amber-700 text-white"
+                : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            )}
+          >
+            Mock Interviews
+          </button>
         </div>
       </div>
 
-      {/* ─── INTERACTIVE INTERVIEW DEFENSE FRAMEWORK ─── */}
-      <InterviewDefenseFlow
-        onSelectArchetype={(arch) => {
-          setSelectedArchetype(arch as any);
-        }}
-      />
-
+      {/* Directly Linkable Timed Mock Interviews Mode (/qa-prep?mode=mock) */}
+      {isMockMode ? (
+        <MockInterviewPanel onExitToBank={() => switchQaMode("bank")} />
+      ) : (
+        <>
       {/* ─── UNIFIED SEARCH & SIMPLE 3-SLICER FILTER BOX ─── */}
       <UnifiedSearchFilterBox
         searchQuery={searchQuery}
@@ -884,13 +963,73 @@ export function QaPrepClient({
                       </div>
                     </div>
 
-                    {/* Expanded Answer */}
+                    {/* Expanded Answer with Oral Summary, Progressive Follow-Ups & Retry Queue */}
                     {isExpanded && (
-                      <div className="px-3.5 pb-3.5 sm:px-4 sm:pb-4 pt-1 border-t border-[var(--border)]/60 bg-[var(--surface-2)]/30 space-y-2">
+                      <div className="px-3.5 pb-3.5 sm:px-4 sm:pb-4 pt-2 border-t border-[var(--border)]/60 bg-[var(--surface-2)]/30 space-y-3">
+                        {q.oralAnswer && (
+                          <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs space-y-1">
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                              30–60s Spoken Answer
+                            </div>
+                            <p className="text-[var(--foreground)] leading-relaxed">{q.oralAnswer}</p>
+                          </div>
+                        )}
                         <div className="pt-1 text-xs sm:text-[13px] text-[var(--foreground)] leading-relaxed break-words whitespace-normal">
                           <AnswerRenderer text={q.answer} />
                         </div>
-                        <EvidenceSources sources={q.sources} className="pt-2" />
+                        {q.misconception && (
+                          <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs">
+                            <strong className="text-amber-700 dark:text-amber-400">Common misconception: </strong>
+                            <span className="text-[var(--foreground)]">{q.misconception}</span>
+                          </div>
+                        )}
+                        {q.followUps && q.followUps.length > 0 && (
+                          <div className="space-y-2 pt-2 border-t border-[var(--border)]/50">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                                Interviewer Follow-Ups ({Math.min(revealedFollowUpIndex[q.id] || 0, q.followUps.length)}/{q.followUps.length})
+                              </span>
+                              {(revealedFollowUpIndex[q.id] || 0) < q.followUps.length && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setRevealedFollowUpIndex((prev) => ({
+                                      ...prev,
+                                      [q.id]: (prev[q.id] || 0) + 1,
+                                    }))
+                                  }
+                                  className="px-2.5 py-1 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-[11px] font-semibold cursor-pointer"
+                                >
+                                  Take Next Follow-Up →
+                                </button>
+                              )}
+                            </div>
+                            {q.followUps.slice(0, revealedFollowUpIndex[q.id] || 0).map((fu, fIdx) => (
+                              <div key={fIdx} className="p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-1 text-xs">
+                                <div className="font-semibold text-[var(--foreground)]">
+                                  <span className="px-1.5 py-0.5 rounded bg-blue-700 text-white text-[10px] font-bold mr-1.5">{fu.level}</span>
+                                  {fu.prompt}
+                                </div>
+                                <details>
+                                  <summary className="cursor-pointer text-blue-600 dark:text-blue-400 font-semibold text-[11px]">
+                                    Reveal model response
+                                  </summary>
+                                  <p className="mt-1 text-[var(--muted-foreground)] leading-relaxed">{fu.answer}</p>
+                                </details>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]/40">
+                          <EvidenceSources sources={q.sources} />
+                          <button
+                            type="button"
+                            onClick={() => addMissedToReviewQueue(q)}
+                            className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[11px] font-semibold text-[var(--foreground)] cursor-pointer"
+                          >
+                            Retry Later (Add to Studio Queue)
+                          </button>
+                        </div>
 
                         {(() => {
                           const matchingDiagram = getQuestionMatchingDiagram(q, diagrams);
@@ -898,10 +1037,10 @@ export function QaPrepClient({
                           return (
                             <div className="pt-2 border-t border-[var(--border)]/40 flex items-center justify-between">
                               <Link
-                                href={`/architecture?tab=diagrams&id=${matchingDiagram.id}`}
+                                href={`/whiteboards?id=${matchingDiagram.id}`}
                                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:text-purple-500 transition-colors"
                               >
-                                <span>📐 Architecture Blueprint: {matchingDiagram.title}</span>
+                                <span>Whiteboard: {matchingDiagram.title}</span>
                                 <ArrowRight size={12} />
                               </Link>
                             </div>
@@ -941,6 +1080,22 @@ export function QaPrepClient({
             </div>
           )}
         </div>
+      )}
+
+      {/* Interview Defence Reference (Disclosure below the task) */}
+      <details className="rounded-xl border border-[var(--border)] bg-[var(--surface-1)] p-3">
+        <summary className="cursor-pointer text-xs font-semibold text-[var(--foreground)]">
+          Interview Defence Framework &amp; Role Archetypes
+        </summary>
+        <div className="pt-3">
+          <InterviewDefenseFlow
+            onSelectArchetype={(arch) => {
+              setSelectedArchetype(arch as any);
+            }}
+          />
+        </div>
+      </details>
+      </>
       )}
     </div>
   );

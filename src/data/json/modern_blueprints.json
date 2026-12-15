@@ -11,7 +11,10 @@
       "Flink"
     ],
     "mermaid": "graph LR\n    A[Kafka / Event Hubs] --> B[Flink / Structured Streaming]\n    B --> C[(Iceberg Bronze)]\n    C --> D[dbt / Spark Transformations]\n    D --> E[(Iceberg Silver & Gold)]\n    E --> F[Trino / Snowflake Query Engine]\n    F --> G[Power BI / Vector RAG Search]",
-    "ascii": "[Kafka] --> [Flink / Spark Streaming] --> [(Iceberg Lakehouse)] --> [Trino/Snowflake] --> [AI & BI]"
+    "ascii": "[Kafka] --> [Flink / Spark Streaming] --> [(Iceberg Lakehouse)] --> [Trino/Snowflake] --> [AI & BI]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
   },
   {
     "id": "bp-02",
@@ -25,7 +28,10 @@
       "WIF"
     ],
     "mermaid": "graph TD\n    subgraph AWS Region\n        A1[(S3 Bucket)] --> B1[Databricks AWS]\n    end\n    subgraph Azure Region\n        A2[(ADLS Gen2)] --> B2[Databricks Azure]\n    end\n    B1 --> C[Unity Catalog Central Governance]\n    B2 --> C\n    C --> D[Cross-Cloud OpenLineage & ABAC Security]",
-    "ascii": "[AWS S3] + [Azure ADLS] --> [Unity Catalog Governance] --> [Cross-Cloud Query Engine]"
+    "ascii": "[AWS S3] + [Azure ADLS] --> [Unity Catalog Governance] --> [Cross-Cloud Query Engine]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
   },
   {
     "id": "bp-03",
@@ -39,11 +45,14 @@
       "MCP"
     ],
     "mermaid": "graph LR\n    A[Document Stream] --> B[Spark Chunking & Embedding Pipeline]\n    B --> C[(Delta Vector Search Index)]\n    D[User Query] --> E[MCP Agentic Router]\n    E --> C\n    C --> F[RRF Ranker] --> G[LLM Response Generator]",
-    "ascii": "[Docs] --> [Spark Chunker/Embedder] --> [(Vector Index)] <--> [MCP Agent] --> [LLM]"
+    "ascii": "[Docs] --> [Spark Chunker/Embedder] --> [(Vector Index)] <--> [MCP Agent] --> [LLM]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
   },
   {
     "id": "bp-04",
-    "title": "4. CDC Pipeline: Debezium \u2192 Kafka \u2192 Delta Lake \u2192 Vector Index",
+    "title": "4. CDC Pipeline: Debezium → Kafka → Delta Lake → Vector Index",
     "category": "CDC & Streaming",
     "costEstimate": "$1,500 - $4,200 / month",
     "tags": [
@@ -53,11 +62,14 @@
       "Delta Lake"
     ],
     "mermaid": "graph LR\n    A[PostgreSQL / MySQL] --> B[Debezium CDC Connector]\n    B --> C[Kafka Event Bus]\n    C --> D[Databricks DLT Pipeline]\n    D --> E[(Delta Silver Layer)]\n    E --> F[Vector Search Index]",
-    "ascii": "[Postgres] --> [Debezium] --> [Kafka] --> [DLT Delta] --> [Vector Search]"
+    "ascii": "[Postgres] --> [Debezium] --> [Kafka] --> [DLT Delta] --> [Vector Search]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
   },
   {
     "id": "bp-05",
-    "title": "5. AI Governance Stack \u2014 Unity Catalog + Databricks AI Gateway + Llama Guard",
+    "title": "5. AI Governance Stack — Unity Catalog + Databricks AI Gateway + Llama Guard",
     "category": "AI Security & Governance",
     "costEstimate": "$1,000 - $3,000 / month",
     "tags": [
@@ -66,11 +78,14 @@
       "Guardrails"
     ],
     "mermaid": "graph TD\n    A[Client App] --> B[Databricks AI Gateway]\n    B --> C[Llama Guard Toxicity Filter]\n    C --> D[Unity Catalog Audit & Lineage]\n    D --> E[LLM Foundation Endpoint]",
-    "ascii": "[App] --> [AI Gateway] --> [Llama Guard Filter] --> [Unity Catalog Audit] --> [LLM]"
+    "ascii": "[App] --> [AI Gateway] --> [Llama Guard Filter] --> [Unity Catalog Audit] --> [LLM]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
   },
   {
     "id": "bp-06",
-    "title": "6. Databricks Serverless Mesh \u2014 Photon + DABs + Lakeflow Workflows",
+    "title": "6. Databricks Serverless Mesh — Photon + DABs + Lakeflow Workflows",
     "category": "Serverless DataOps",
     "costEstimate": "$2,000 - $6,000 / month",
     "tags": [
@@ -80,7 +95,10 @@
       "Lakeflow"
     ],
     "mermaid": "graph LR\n    A[Git Repo] --> B[Databricks Asset Bundles - DABs]\n    B --> C[Lakeflow Declarative Pipelines]\n    C --> D[Photon Serverless Compute]\n    D --> E[(OneLake / ADLS Gen2)]",
-    "ascii": "[Git Repo] --> [DABs Deploy] --> [Lakeflow Workflows] --> [Photon Compute] --> [(OneLake)]"
+    "ascii": "[Git Repo] --> [DABs Deploy] --> [Lakeflow Workflows] --> [Photon Compute] --> [(OneLake)]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
   },
   {
     "id": "bp-07",
@@ -94,7 +112,10 @@
       "dbt"
     ],
     "mermaid": "graph LR\n    A[Raw S3 Data] --> B[(Iceberg Tables)]\n    B --> C[Snowpark Python Transformations]\n    C --> D[Snowflake Dynamic Tables]\n    D --> E[dbt Semantic Models]",
-    "ascii": "[S3] --> [(Iceberg)] --> [Snowpark Python] --> [Dynamic Tables] --> [dbt Semantic Layer]"
+    "ascii": "[S3] --> [(Iceberg)] --> [Snowpark Python] --> [Dynamic Tables] --> [dbt Semantic Layer]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
   },
   {
     "id": "bp-08",
@@ -108,7 +129,10 @@
       "Zero-Copy"
     ],
     "mermaid": "graph LR\n    A[Edge Devices / Microservices] --> B[Polars In-Memory Processing]\n    B --> C[(Local DuckDB File / Arrow Memory)]\n    C --> D[Iceberg REST Catalog Sync]",
-    "ascii": "[Edge Logs] --> [Polars Memory Engine] --> [(DuckDB File)] --> [Iceberg REST Sync]"
+    "ascii": "[Edge Logs] --> [Polars Memory Engine] --> [(DuckDB File)] --> [Iceberg REST Sync]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
   },
   {
     "id": "bp-09",
@@ -122,7 +146,10 @@
       "AI Foundry"
     ],
     "mermaid": "graph LR\n    A[Operational DBs] --> B[Fabric Data Factory]\n    B --> C[(OneLake Delta Lake)]\n    C --> D[Direct Lake Power BI Semantic Model]\n    C --> E[Azure AI Foundry RAG Copilot]",
-    "ascii": "[Operational DBs] --> [Data Factory] --> [(OneLake Delta)] --> [Direct Lake PBI & AI Foundry]"
+    "ascii": "[Operational DBs] --> [Data Factory] --> [(OneLake Delta)] --> [Direct Lake PBI & AI Foundry]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
   },
   {
     "id": "bp-10",
@@ -136,11 +163,14 @@
       "Spark"
     ],
     "mermaid": "graph LR\n    A[MinIO / S3] --> B[(Iceberg Catalog - Project Nessie)]\n    C[Airflow 3.0] --> D[Spark 4.0 Compute Jobs]\n    D --> B\n    B --> E[Trino Distributed SQL Engine]",
-    "ascii": "[MinIO S3] --> [(Nessie Iceberg Catalog)] <--> [Spark 4.0 / Airflow] <--> [Trino SQL]"
+    "ascii": "[MinIO S3] --> [(Nessie Iceberg Catalog)] <--> [Spark 4.0 / Airflow] <--> [Trino SQL]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
   },
   {
     "id": "bp-11",
-    "title": "11. MCP Server Catalog \u2014 Model Context Protocol Backed by Lakehouse",
+    "title": "11. MCP Server Catalog — Model Context Protocol Backed by Lakehouse",
     "category": "AI Orchestration",
     "costEstimate": "$500 - $1,800 / month",
     "tags": [
@@ -150,7 +180,10 @@
       "SQL Tool"
     ],
     "mermaid": "graph LR\n    A[AI Client / Claude] --> B[MCP Protocol Gateway]\n    B --> C[Vector Search MCP Tool]\n    B --> D[Spark SQL Query MCP Tool]\n    C --> E[(Delta Vector Store)]\n    D --> F[(Delta Gold Tables)]",
-    "ascii": "[AI Client] --> [MCP Gateway] --> [Vector Tool & SQL Tool] --> [(Delta Lakehouse)]"
+    "ascii": "[AI Client] --> [MCP Gateway] --> [Vector Tool & SQL Tool] --> [(Delta Lakehouse)]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
   },
   {
     "id": "bp-12",
@@ -164,7 +197,10 @@
       "EU Region"
     ],
     "mermaid": "graph TD\n    subgraph EU Sovereign Vault\n        A1[(ADLS EU German Region)] --> B1[EU Isolated Databricks]\n    end\n    subgraph Global Analytics\n        A2[(US S3 Anonymized)] --> B2[Global Warehouse]\n    end\n    B1 --> C[Databricks Clean Rooms & Pseudonymizer]\n    C --> B2",
-    "ascii": "[EU Sovereign Region] --> [Clean Rooms & Anonymizer] --> [Global Analytics Warehouse]"
+    "ascii": "[EU Sovereign Region] --> [Clean Rooms & Anonymizer] --> [Global Analytics Warehouse]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
   },
   {
     "id": "bp-13",
@@ -179,7 +215,10 @@
       "OneLake"
     ],
     "mermaid": "graph LR\n    A[Event Hubs 64 Partitions] --> B[Apache Flink Stateful Engine]\n    B --> C[(Cosmos DB Point Lookups)]\n    B --> D[Redis Flash Inventory]\n    B --> E[(Fabric OneLake Delta)]\n    E --> F[Power BI Direct Lake]",
-    "ascii": "[Event Hubs] --> [Apache Flink] --> [(Cosmos DB & Redis)] + [(OneLake Delta)] --> [Power BI Direct Lake]"
+    "ascii": "[Event Hubs] --> [Apache Flink] --> [(Cosmos DB & Redis)] + [(OneLake Delta)] --> [Power BI Direct Lake]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
   },
   {
     "id": "bp-14",
@@ -194,7 +233,10 @@
       "FinOps"
     ],
     "mermaid": "graph LR\n    A[Synapse Dedicated DW3000c] --> B[OneLake Shortcuts Coexistence]\n    B --> C[DACPAC Schema Refactoring]\n    C --> D[Dual-Run Reconciliation]\n    D --> E[Direct Lake Cutover & Decommission]",
-    "ascii": "[Synapse DW3000c] --> [OneLake Shortcuts] --> [DACPAC Refactor] --> [Reconciliation] --> [Direct Lake Cutover]"
+    "ascii": "[Synapse DW3000c] --> [OneLake Shortcuts] --> [DACPAC Refactor] --> [Reconciliation] --> [Direct Lake Cutover]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
   },
   {
     "id": "bp-15",
@@ -209,7 +251,10 @@
       "Autoscale"
     ],
     "mermaid": "graph LR\n    A[App Point Writes] --> B[(Cosmos DB Transactional Store)]\n    B -->|Zero-RU Internal Sync| C[(Cosmos Analytical Store)]\n    C --> D[Synapse Serverless / Fabric Mirroring]\n    D --> E[Power BI Real-Time Dashboard]",
-    "ascii": "[Writes] --> [(Cosmos OLTP)] -->|Zero-RU Sync| [(Cosmos Analytical Store)] --> [Serverless SQL / Fabric]"
+    "ascii": "[Writes] --> [(Cosmos OLTP)] -->|Zero-RU Sync| [(Cosmos Analytical Store)] --> [Serverless SQL / Fabric]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
   },
   {
     "id": "bp-16",
@@ -224,7 +269,10 @@
       "FinOps"
     ],
     "mermaid": "graph LR\n    A[ADLS Gen2 Parquet] --> B[Polars Rust Multi-Core Engine]\n    B -->|Zero-Copy Arrow C Data| C[DuckDB SQL Aggregator]\n    C --> D[(Curated Gold Delta Tables)]",
-    "ascii": "[ADLS Parquet] --> [Polars Rust Engine] -->|Arrow Zero-Copy| [DuckDB Out-of-Core] --> [(Gold Delta Tables)]"
+    "ascii": "[ADLS Parquet] --> [Polars Rust Engine] -->|Arrow Zero-Copy| [DuckDB Out-of-Core] --> [(Gold Delta Tables)]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
   },
   {
     "id": "bp-17",
@@ -239,7 +287,10 @@
       "Multi-Tenant"
     ],
     "mermaid": "graph LR\n    A[Legal Contracts & Schemas] --> B[Azure Document Intelligence]\n    B --> C[Semantic Chunker + text-embedding-3]\n    C --> D[(Qdrant HNSW Vector DB)]\n    E[User Query] --> F[Hybrid Dense+BM25 Search]\n    F --> D\n    D --> G[Cohere Reranker]\n    G --> H[GPT-4o Grounded Citations]",
-    "ascii": "[Legal Docs] --> [Document Intelligence] --> [(Qdrant HNSW)] <--> [Hybrid Search + Reranker] --> [GPT-4o]"
+    "ascii": "[Legal Docs] --> [Document Intelligence] --> [(Qdrant HNSW)] <--> [Hybrid Search + Reranker] --> [GPT-4o]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
   },
   {
     "id": "bp-18",
@@ -254,6 +305,84 @@
       "Dagster"
     ],
     "mermaid": "graph LR\n    A[PostgreSQL / MySQL] --> B[Debezium CDC on Spot Kubernetes]\n    B --> C[(ADLS Gen2 ZSTD Compressed)]\n    C --> D[DuckDB / Polars Spot Workers]\n    D --> E[Synapse Serverless $5/TB Partition Pruned]\n    E --> F[Executive Power BI]",
-    "ascii": "[RDBMS] --> [Debezium CDC] --> [(ADLS ZSTD)] --> [DuckDB Spot Engine] --> [Synapse Serverless] --> [Power BI]"
+    "ascii": "[RDBMS] --> [Debezium CDC] --> [(ADLS ZSTD)] --> [DuckDB Spot Engine] --> [Synapse Serverless] --> [Power BI]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
+  },
+  {
+    "id": "bp-19",
+    "title": "19. 5-Step Zero-Trust DataOps & DevSecOps Lakehouse Delivery Platform",
+    "category": "DataOps & DevSecOps",
+    "costEstimate": "$1,500 - $3,200 / month",
+    "tags": [
+      "Terraform",
+      "OIDC",
+      "DABs",
+      "dbt Slim CI",
+      "Trivy",
+      "Cosign"
+    ],
+    "mermaid": "graph LR\n    A[Local Dev: Git + Pre-Commit + Docker] --> B[Terraform + Checkov + Private Endpoints]\n    B --> C[GitHub Actions OIDC + DABs + dbt Slim CI]\n    C --> D[5-Env Promotion + WAP Quality Gates]\n    D --> E[Prod Lakehouse + KQL + 12-Step SEV-1 Triage]",
+    "ascii": "[Git/Docker] --> [Terraform/Checkov] --> [OIDC CI/CD + DABs + dbt Slim CI] --> [WAP 5-Env] --> [Prod + KQL + SEV-1]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
+  },
+  {
+    "id": "bp-20",
+    "title": "20. FinScale End-to-End Azure + Databricks + Microsoft Fabric Direct Lake",
+    "category": "Enterprise Lakehouse",
+    "costEstimate": "$4,500 - $8,500 / month",
+    "tags": [
+      "ADF",
+      "Databricks",
+      "Delta 3.2",
+      "OneLake",
+      "Direct Lake",
+      "AzDO YAML"
+    ],
+    "mermaid": "graph LR\n    A[OLTP SQL Server] --> B[Metadata-Driven ADF]\n    B --> C[(ADLS Gen2 Bronze)]\n    C --> D[Databricks Photon + Liquid Clustering]\n    D --> E[(Unity Catalog Gold Delta)]\n    E --> F[Fabric OneLake Shortcut + Direct Lake Power BI]",
+    "ascii": "[SQL OLTP] --> [ADF] --> [(ADLS Bronze)] --> [Databricks Photon] --> [(UC Gold)] --> [Fabric Direct Lake]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
+  },
+  {
+    "id": "bp-21",
+    "title": "21. High-Integrity Python Banking Ledger (FastAPI + Outbox + CDC + Polars)",
+    "category": "Financial Data Platform",
+    "costEstimate": "$900 - $2,100 / month",
+    "tags": [
+      "FastAPI",
+      "Decimal",
+      "PostgreSQL Outbox",
+      "Debezium",
+      "Kafka",
+      "Polars"
+    ],
+    "mermaid": "graph LR\n    A[FastAPI Decimal Ledger API] --> B[(PostgreSQL + Outbox Table)]\n    B --> C[Debezium WAL CDC]\n    C --> D[Kafka KRaft]\n    D --> E[(Delta Lakehouse)]\n    E --> F[Polars + DuckDB Arrow Reconciliation]",
+    "ascii": "[FastAPI Decimal] --> [(Postgres + Outbox)] --> [Debezium] --> [Kafka] --> [(Delta)] --> [Polars/DuckDB]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
+  },
+  {
+    "id": "bp-22",
+    "title": "22. 4-Layer DevSecOps & Envelope Encryption Control Plane",
+    "category": "Cloud Security & Governance",
+    "costEstimate": "$600 - $1,400 / month",
+    "tags": [
+      "Gitleaks",
+      "Key Vault HSM",
+      "Cosign",
+      "SBOM",
+      "Unity Catalog RLS"
+    ],
+    "mermaid": "graph LR\n    A[Pre-Commit Gitleaks] --> B[CI SAST/Trivy/Checkov]\n    B --> C[Git Push Protection + Cosign SBOM]\n    C --> D[Keyless OIDC + Key Vault KEK/DEK]\n    D --> E[Unity Catalog RLS & Dynamic Masking]",
+    "ascii": "[Gitleaks] --> [CI Trivy/Checkov] --> [Push Protection + Cosign] --> [OIDC + Key Vault HSM] --> [UC RLS/Masking]",
+    "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
+    "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
+    "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
   }
 ]

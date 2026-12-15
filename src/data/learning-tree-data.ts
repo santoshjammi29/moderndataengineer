@@ -6,6 +6,8 @@ export interface LabTreeNode {
   badge?: string;
   description?: string;
   href?: string;
+  prerequisiteHref?: string;
+  retryHref?: string;
   children?: LabTreeNode[];
 }
 
@@ -38,10 +40,42 @@ export const COMPLETE_LEARNING_TREE: LabTreeNode = {
           badge: "4 Tiers",
           description: "4-tier progressive hierarchy from Foundations to Systems Design",
           children: [
-            { id: "tier-1", name: "01-foundations-and-modeling.md", type: "file", description: "Foundations & Dimensional Modeling", href: "/guided-learning?tier=1" },
-            { id: "tier-2", name: "02-ingestion-and-orchestration.md", type: "file", description: "Batch, Streaming Ingestion & Airflow/ADF/dbt", href: "/guided-learning?tier=2" },
-            { id: "tier-3", name: "03-distributed-engines-and-storage.md", type: "file", description: "Spark, Databricks, Fabric & Open Table Formats", href: "/guided-learning?tier=3" },
-            { id: "tier-4", name: "04-enterprise-scale-and-systems-design.md", type: "file", description: "Distributed Systems, High Concurrency & FinOps", href: "/guided-learning?tier=4" },
+            {
+              id: "tier-1",
+              name: "01-foundations-sql-python-modeling.md",
+              type: "file",
+              description: "SQL Windows, Python Iterators & Dimensional Grain",
+              href: "/guided-learning?tier=1",
+              prerequisiteHref: "/concepts?view=mindmap&concept=sql-window-functions",
+              retryHref: "/code-practice?db=mssql&id=mssql-latest-order-ties&mode=practice",
+            },
+            {
+              id: "tier-2",
+              name: "02-ingestion-cdc-and-orchestration.md",
+              type: "file",
+              description: "CDC Deduplication, Idempotency & Airflow/ADF/dbt",
+              href: "/guided-learning?tier=2",
+              prerequisiteHref: "/concepts?view=mindmap&concept=de-idempotency",
+              retryHref: "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+            },
+            {
+              id: "tier-3",
+              name: "03-spark-lakehouse-and-serving.md",
+              type: "file",
+              description: "Spark AQE, Broadcast Joins, Delta/Iceberg & Direct Lake",
+              href: "/guided-learning?tier=3",
+              prerequisiteHref: "/concepts?view=mindmap&concept=spark-aqe",
+              retryHref: "/architecture?card=arch-spec-0001",
+            },
+            {
+              id: "tier-4",
+              name: "04-reliability-operations-and-design.md",
+              type: "file",
+              description: "Incident Recovery, Multi-Tenant Scale, FinOps & Cutovers",
+              href: "/guided-learning?tier=4",
+              prerequisiteHref: "/cheat-sheet?id=inc-cursor-crash-duplicate-write",
+              retryHref: "/qa-prep?mode=mock",
+            },
           ],
         },
         {

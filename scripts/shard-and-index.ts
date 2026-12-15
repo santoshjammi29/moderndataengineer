@@ -52,44 +52,51 @@ function loadQaItems(): any[] {
   const fromContent = readJsonFolder<any>('qa-bank');
   if (fromContent.length > 0) return fromContent;
 
-  // Fallback / adapt from src/data/json
-  const seen = new Set<string>();
-  const items: any[] = [];
+  // Read data_de.json and questions.json BEFORE questions_unified_cleaned.json so
+  // substantively upgraded or newly authored entries in active banks win over stale unified copies.
+  const byId = new Map<string, any>();
 
   const candidateFiles = [
-    'questions_unified_cleaned.json',
-    'questions.json',
-    'data_de.json',
+    { file: 'data_de.json', defaultSourceDb: 'general', defaultSourceLabel: 'Data Engineering' },
+    { file: 'questions.json', defaultSourceDb: 'fabric_pbi', defaultSourceLabel: 'Fabric & PBI' },
+    { file: 'data_personalised.json', defaultSourceDb: 'personalised', defaultSourceLabel: 'Behavioural & Defence' },
+    { file: 'questions_unified_cleaned.json', defaultSourceDb: 'fabric_pbi', defaultSourceLabel: 'Unified Q&A' },
   ];
 
-  for (const file of candidateFiles) {
+  for (const { file, defaultSourceDb, defaultSourceLabel } of candidateFiles) {
     const fullPath = path.join(DATA_JSON_DIR, file);
     if (!fs.existsSync(fullPath)) continue;
     try {
       const raw = JSON.parse(fs.readFileSync(fullPath, 'utf-8'));
       if (Array.isArray(raw)) {
         for (const q of raw) {
-          if (!q || !q.id || seen.has(q.id)) continue;
-          seen.add(q.id);
-          items.push({
+          if (!q || !q.id) continue;
+          const existing = byId.get(q.id);
+          // Keep existing if it already exists and has richer structured fields or came from an active source
+          if (existing) continue;
+          byId.set(q.id, {
             id: q.id,
             question: q.question || '',
             answer: q.answer || '',
-            difficulty: q.difficulty || 'Senior',
+            difficulty: q.difficulty || 'HARD',
             category: q.category || q.topic || 'General',
             categoryLabel: q.categoryLabel || q.category || 'General',
             niche: q.niche || q.topic || '',
             domain: q.domain || q.category || 'General Data Engineering',
             subdomain: q.subdomain || q.niche || '',
             source: q.source || 'Core Architect',
-            sourceDb: q.sourceDb || 'fabric_pbi',
-            sourceLabel: q.sourceLabel || 'Fabric & PBI',
+            sourceDb: q.sourceDb || defaultSourceDb,
+            sourceLabel: q.sourceLabel || defaultSourceLabel,
             code: q.code || '',
             tags: Array.isArray(q.tags) ? q.tags : (q.niche ? [q.niche] : []),
             rubricPoints: q.rubricPoints || [],
             companyTargets: q.companyTargets || [],
             sources: Array.isArray(q.sources) ? q.sources : [],
             topic: q.category || q.niche || 'General',
+            problemId: q.problemId,
+            oralAnswer: q.oralAnswer,
+            misconception: q.misconception,
+            followUps: q.followUps,
           });
         }
       }
@@ -98,46 +105,103 @@ function loadQaItems(): any[] {
     }
   }
 
-  return items;
+  return Array.from(byId.values());
 }
 
 function loadScenarioItems(): any[] {
   const fromContent = readJsonFolder<any>('scenarios');
   if (fromContent.length > 0) return fromContent;
 
-  const fullPath = path.join(DATA_JSON_DIR, 'data_architecture.json');
-  if (!fs.existsSync(fullPath)) return [];
-
   const seen = new Set<string>();
   const items: any[] = [];
-  try {
-    const raw = JSON.parse(fs.readFileSync(fullPath, 'utf-8'));
-    if (Array.isArray(raw)) {
-      for (const s of raw) {
-        if (!s || !s.id || seen.has(s.id)) continue;
-        seen.add(s.id);
-        items.push({
-          id: s.id,
-          source: s.source || 'Architecture Hub',
-          category: s.category || s.niche || 'General Architecture',
-          niche: s.niche || s.category || '',
-          difficulty: s.difficulty || 'ARCHITECT',
-          question: s.question || s.title || s.problemStatement || '',
-          answer: s.answer || s.architectureSolution || '',
-          // Compatibility aliases
-          title: s.question || s.title || `Scenario ${s.id}`,
-          problemStatement: s.question || s.problemStatement || '',
-          constraints: s.constraints || [],
-          architectureSolution: s.answer || s.architectureSolution || '',
-          tradeoffs: s.tradeoffs || [],
-          blueprintId: s.blueprintId,
-          sources: Array.isArray(s.sources) ? s.sources : [],
-        });
+
+  const fullPath = path.join(DATA_JSON_DIR, 'data_architecture.json');
+  if (fs.existsSync(fullPath)) {
+    try {
+      const raw = JSON.parse(fs.readFileSync(fullPath, 'utf-8'));
+      if (Array.isArray(raw)) {
+        for (const s of raw) {
+          if (!s || !s.id || seen.has(s.id)) continue;
+          seen.add(s.id);
+          items.push({
+            id: s.id,
+            source: s.source || 'Architecture Hub',
+            category: s.category || s.niche || 'General Architecture',
+            niche: s.niche || s.category || '',
+            difficulty: s.difficulty || 'ARCHITECT',
+            question: s.question || s.title || s.problemStatement || '',
+            answer: s.answer || s.architectureSolution || '',
+            title: s.question || s.title || `Scenario ${s.id}`,
+            problemStatement: s.question || s.problemStatement || '',
+            constraints: s.constraints || [],
+            sizingMath: s.sizingMath,
+            alternatives: s.alternatives,
+            constraintShock: s.constraintShock,
+            rubric: s.rubric,
+            problemId: s.problemId,
+            architectureSolution: s.answer || s.architectureSolution || '',
+            tradeoffs: s.tradeoffs || [],
+            blueprintId: s.blueprintId,
+            sources: Array.isArray(s.sources) ? s.sources : [],
+          });
+        }
       }
+    } catch (err) {
+      console.warn('Could not read data_architecture.json:', err);
     }
-  } catch (err) {
-    console.warn('Could not read data_architecture.json:', err);
   }
+
+  // Load all 5 Extreme Architect Question blocks so every block is discoverable & searchable
+  for (let b = 1; b <= 5; b++) {
+    const blockPath = path.join(DATA_JSON_DIR, `extreme_architect_questions_block${b}.json`);
+    if (!fs.existsSync(blockPath)) continue;
+    try {
+      const raw = JSON.parse(fs.readFileSync(blockPath, 'utf-8'));
+      if (Array.isArray(raw)) {
+        for (const ex of raw) {
+          if (!ex || !ex.id || seen.has(ex.id)) continue;
+          seen.add(ex.id);
+          const negConstraints = Array.isArray(ex.negative_constraints)
+            ? ex.negative_constraints
+            : ex.constraints || [];
+          const solutionParts = [
+            ex.technical_depth_rationale ? `### Architecture Rationale\n${ex.technical_depth_rationale}` : '',
+            ex.expected_solution_path ? `### Defensible Solution Path\n${ex.expected_solution_path}` : '',
+            ex.sizingMath ? `### Worked Sizing & Capacity Math\n${ex.sizingMath}` : '',
+            ex.failure_mode ? `### Failure Boundary & Recovery\n${ex.failure_mode}` : '',
+            ex.constraintShock?.prompt
+              ? `### Mid-Interview Constraint Shock\n**Change:** ${ex.constraintShock.prompt}\n\n**Impact:** ${ex.constraintShock.impact}`
+              : '',
+            ex.rubric
+              ? `### Scoring Guide\n- **Basic:** ${ex.rubric.basic}\n- **Strong:** ${ex.rubric.strong}\n- **Architect:** ${ex.rubric.architect}`
+              : '',
+          ].filter(Boolean);
+          const combinedAnswer = ex.answer || solutionParts.join('\n\n');
+          items.push({
+            id: ex.id,
+            source: `Extreme Architect Block ${b}`,
+            category: ex.domain || 'Extreme Architect Scenarios',
+            niche: ex.coordinate || `Block ${b}`,
+            difficulty: 'ARCHITECT',
+            question: ex.title ? `${ex.title}: ${ex.question}` : ex.question || ex.id,
+            answer: combinedAnswer,
+            title: ex.title || ex.question || ex.id,
+            problemStatement: ex.question || '',
+            constraints: negConstraints,
+            sizingMath: ex.sizingMath,
+            alternatives: ex.alternatives,
+            constraintShock: ex.constraintShock,
+            rubric: ex.rubric,
+            architectureSolution: combinedAnswer,
+            sources: Array.isArray(ex.sources) ? ex.sources : [],
+          });
+        }
+      }
+    } catch (err) {
+      console.warn(`Could not read extreme_architect_questions_block${b}.json:`, err);
+    }
+  }
+
   return items;
 }
 
@@ -353,31 +417,34 @@ function run() {
   }));
 
   const codeGroups = [
-    { items: dataPysparkJson as any[], label: 'PySpark' },
-    { items: dataSparksqlJson as any[], label: 'SparkSQL' },
-    { items: dataMssqlJson as any[], label: 'Advanced SQL' },
-    { items: dataPythonJson as any[], label: 'Python' },
+    { items: dataMssqlJson as any[], label: 'SQL (T-SQL)', db: 'mssql' },
+    { items: dataPythonJson as any[], label: 'Python', db: 'python' },
+    { items: dataPysparkJson as any[], label: 'PySpark', db: 'pyspark' },
+    { items: dataSparksqlJson as any[], label: 'Spark SQL', db: 'sparksql' },
   ];
-  codeGroups.forEach(({ items, label }) => items.forEach((item) => addDoc({
-    id: `code-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${item.id}`, type: 'code', title: `${item.title} (${label})`,
-    category: 'Code Practice', page: 'Code Practice', href: '/code-practice',
+  codeGroups.forEach(({ items, label, db }) => items.forEach((item) => addDoc({
+    id: `code-${db}-${item.id}`, type: 'code', title: `${item.title} (${label})`,
+    category: 'Coding Problems', page: 'Coding Problems',
+    href: `/code-practice?db=${db}&id=${encodeURIComponent(item.id)}&mode=practice`,
     domain: item.category || label, difficulty: item.level, badge: item.level || 'PROD',
-    tags: [label, item.level, item.use_case].filter(Boolean),
-    body: `${item.description || ''} ${item.code || ''}`, iconType: 'terminal',
+    tags: [label, db, item.level, item.category, item.problemId, item.use_case].filter(Boolean),
+    body: `${item.brief || item.description || ''} ${item.orderingRule || ''} ${item.use_case || ''} ${(item.notes || []).join(' ')}`.slice(0, 420),
+    iconType: 'terminal',
   })));
 
   (dataCheatsheetJson as any[]).forEach((item) => addDoc({
     id: `cheat-${item.id}`, type: 'cheat', title: `${item.title} — ${item.category}`,
-    category: 'Cheat Sheets', page: 'Cheat Sheets', href: `/cheat-sheet?id=${item.id}`,
+    category: 'Troubleshooting', page: 'Troubleshooting', href: `/cheat-sheet?id=${item.id}`,
     domain: item.category, badge: item.impact || 'PROD',
-    tags: item.tags || [], body: `${item.problem || ''} ${item.solution || ''} ${item.whyItMatters || ''}`,
+    tags: [...(item.tags || []), item.problemId, item.symptom].filter(Boolean),
+    body: `${item.symptom || ''} ${item.problem || ''} ${item.evidence || ''} ${item.solution || ''} ${item.whyItMatters || ''}`.slice(0, 420),
     iconType: 'terminal',
   }));
 
   const dbxCards = (databricksCheatsheetsJson as any)?.cards || [];
   dbxCards.forEach((item: any) => addDoc({
     id: `dbx-cheat-${item.id}`, type: 'cheat', title: `${item.title} (Databricks)`,
-    category: 'Cheat Sheets', page: 'Cheat Sheets', href: '/cheat-sheet',
+    category: 'Troubleshooting', page: 'Troubleshooting', href: '/cheat-sheet?tab=databricks',
     domain: item.domainTitle || 'Databricks', badge: item.tag || 'PROD',
     tags: [item.domain, item.tag, 'databricks'].filter(Boolean), body: `${item.title || ''} ${item.tag || ''}`,
     iconType: 'terminal',
@@ -385,7 +452,7 @@ function run() {
 
   (modernBlueprintsJson as any[]).forEach((item) => addDoc({
     id: `bp-${item.id}`, type: 'blueprint', title: item.title,
-    category: 'Blueprints', page: 'Modern Stack', href: '/modern-stack#blueprints',
+    category: 'Platform Choices', page: 'Platform Choices', href: '/modern-stack?tab=blueprints',
     domain: item.category, badge: item.category,
     tags: item.tags || [], body: `${item.category || ''} ${item.costEstimate || ''}`, iconType: 'cpu',
   }));
@@ -393,11 +460,11 @@ function run() {
   (modernCodeMatrixJson as any[]).forEach((item, idx) => addDoc({
     id: `matrix-pattern-${idx + 1}`,
     type: 'matrix',
-    title: `${item.topic} (Polyglot Matrix)`,
-    category: 'Code Practice',
-    page: 'Modern Stack',
-    href: '/modern-stack?tab=matrix',
-    domain: 'Polyglot Matrix',
+    title: `${item.topic} (Compare Code)`,
+    category: 'Compare Code',
+    page: 'Compare Code',
+    href: '/code-practice?tab=matrix',
+    domain: 'Compare Code',
     badge: 'Matrix',
     tags: [item.topic, 'polars', 'pyspark', 'duckdb', 'snowflake', 'bigquery', 'trino', 'delta', 'iceberg'],
     body: `${item.topic} comparative implementation across Polars, PySpark, DuckDB, Snowflake, BigQuery, and Trino.`,

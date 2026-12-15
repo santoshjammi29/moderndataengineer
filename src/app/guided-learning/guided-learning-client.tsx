@@ -618,102 +618,95 @@ function GuidedLearningContent({ initialPaths, defaultTab = "topics" }: GuidedLe
 
   return (
     <div className="space-y-4 pb-16 w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6">
-      {/* ─── UNIFIED VIEW MODE SWITCHER: TOPIC TRACKS vs CAREER CURRICULA ─── */}
-      <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] overflow-x-auto scrollbar-none max-w-fit shadow-xs">
-        <button
-          type="button"
-          onClick={() => handleMainTabChange("topics")}
-          className={cn(
-            "flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap",
-            activeMainTab === "topics"
-              ? "bg-blue-600 text-white shadow-xs font-semibold"
-              : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-          )}
-        >
-          <Route size={13} />
-          <span>Specialized Topic Tracks ({GUIDED_TOPICS.length})</span>
-        </button>
+      {/* Local Tabs: By Topic → By Role → Labs */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+            Learning Paths
+          </h1>
+          <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
+            Start with SQL, Python, and data modelling, then progress through pipelines, Spark, storage, streaming, serving, reliability, and design.
+          </p>
+        </div>
 
-        <button
-          type="button"
-          onClick={() => handleMainTabChange("curricula")}
-          className={cn(
-            "flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap",
-            activeMainTab === "curricula"
-              ? "bg-purple-600 text-white shadow-xs font-semibold"
-              : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-          )}
-        >
-          <GraduationCap size={13} />
-          <span>Revamped Career Curricula ({paths.length} Roadmaps)</span>
-        </button>
+        <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] overflow-x-auto scrollbar-none max-w-fit shrink-0">
+          <button
+            type="button"
+            onClick={() => handleMainTabChange("topics")}
+            className={cn(
+              "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap",
+              activeMainTab === "topics"
+                ? "bg-blue-700 text-white shadow-xs"
+                : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            )}
+          >
+            <Route size={13} />
+            <span>By Topic ({GUIDED_TOPICS.length})</span>
+          </button>
 
-        <button
-          type="button"
-          onClick={() => handleMainTabChange("tree")}
-          className={cn(
-            "flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap",
-            activeMainTab === "tree"
-              ? "bg-emerald-700 text-white shadow-xs font-semibold"
-              : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-          )}
-        >
-          <Sparkles size={13} />
-          <span>Lab &amp; Topic Tree ({CONTENT_COUNTS.deepDiveTopics} Dives)</span>
-        </button>
+          <button
+            type="button"
+            onClick={() => handleMainTabChange("curricula")}
+            className={cn(
+              "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap",
+              activeMainTab === "curricula"
+                ? "bg-purple-700 text-white shadow-xs"
+                : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            )}
+          >
+            <GraduationCap size={13} />
+            <span>By Role ({paths.length})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleMainTabChange("tree")}
+            className={cn(
+              "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap",
+              activeMainTab === "tree"
+                ? "bg-emerald-700 text-white shadow-xs"
+                : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            )}
+          >
+            <Sparkles size={13} />
+            <span>Labs ({CONTENT_COUNTS.deepDiveTopics})</span>
+          </button>
+        </div>
       </div>
 
-      {/* ─── PRINCIPAL DATA ARCHITECT CAREER PROGRESSION ROADMAP ─── */}
-      <MasteryRoadmapFlow />
-
       {activeMainTab === "curricula" ? (
-        <CareerCurriculaView paths={paths} />
+        <div className="space-y-4">
+          <CareerCurriculaView paths={paths} />
+          <details className="rounded-xl border border-[var(--border)] bg-[var(--surface-1)] p-3">
+            <summary className="cursor-pointer text-xs font-semibold text-[var(--foreground)]">
+              Role Progression Overview (Junior → Senior → Staff / Principal)
+            </summary>
+            <div className="pt-3">
+              <MasteryRoadmapFlow />
+            </div>
+          </details>
+        </div>
       ) : activeMainTab === "tree" ? (
         <LabTreeView />
       ) : (
         <>
-          {/* ── TOP BANNER & TRACK MATRIX ─────────────────────────────────── */}
+          {/* ── TOP FILTER BAR & TRACK MATRIX ─────────────────────────────────── */}
           <section className="relative overflow-hidden rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-3 sm:p-4 shadow-xs isolate">
-        <div className="absolute -top-24 -right-24 w-72 h-72 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-3 mb-2.5">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-purple-500/10 border border-purple-500/20 text-[10px] font-semibold text-purple-400">
-              <GraduationCap size={12} className="text-purple-400" />
-              <span className="uppercase tracking-wider font-mono">Senior DE Learning Tracks</span>
-            </div>
-            <h1 className="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)] flex items-center gap-2 break-words">
-              Guided Learning Journeys
-              <span className="text-[10px] font-normal text-[var(--muted-foreground)] px-2 py-0.5 rounded bg-[var(--surface-2)] border border-[var(--border)] hidden sm:inline">
-                {overviewStats.totalTopics} Tracks · {overviewStats.totalUniqueItems}+ Problems
-              </span>
-            </h1>
-            <p className="text-xs text-[var(--muted-foreground)] max-w-3xl leading-relaxed break-words">
-              End-to-end engineered career tracks across distributed engines, lakehouses, orchestration, and enterprise modeling. Built for senior and staff data platform interviews.
-            </p>
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2.5">
+          <div className="text-xs text-[var(--muted-foreground)]">
+            {overviewStats.totalTopics} ordered topic tracks · {overviewStats.totalUniqueItems}+ linked items
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            {selectedTopic ? (
+            {selectedTopic && (
               <button
+                type="button"
                 onClick={() => setSelectedTopic(null)}
-                className="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-xs font-semibold text-[var(--foreground)] transition-colors flex items-center gap-1.5 shadow-xs"
+                className="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-xs font-semibold text-[var(--foreground)] transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
               >
                 <Compass size={13} />
-                <span>Browse All 13 Tracks</span>
+                <span>Browse All {GUIDED_TOPICS.length} Tracks</span>
               </button>
-            ) : (
-              <div className="hidden lg:flex items-center gap-2">
-                <div className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-right">
-                  <div className="text-xs font-bold text-purple-400">13 Tracks</div>
-                  <div className="text-[10px] text-[var(--muted-foreground)] font-mono leading-none">4 Stages Each</div>
-                </div>
-                <div className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-right">
-                  <div className="text-xs font-bold text-blue-400">25+ Blueprints</div>
-                  <div className="text-[10px] text-[var(--muted-foreground)] font-mono leading-none">Whiteboard HD</div>
-                </div>
-              </div>
             )}
           </div>
         </div>

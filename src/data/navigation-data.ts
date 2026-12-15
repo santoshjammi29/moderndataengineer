@@ -24,26 +24,47 @@ import {
   Cloud,
   Search,
   FolderGit2,
+  Timer,
+  Wrench,
+  DollarSign,
+  Scale,
 } from "lucide-react";
 
 export interface SubNavItem {
+  id?: string;
   label: string;
+  shortLabel?: string;
   href: string;
   badge?: string;
   icon?: React.ElementType;
+  /** Query key/value pairs that uniquely identify this leaf tab/view */
+  activeQuery?: Record<string, string>;
+  /** True when this sub-item is the default view for its parent path */
+  isDefault?: boolean;
 }
 
 export interface NavItem {
+  id: string;
   label: string;
+  shortLabel?: string;
   href: string;
   icon: React.ElementType;
   pill?: { text: string; variant: "easy" | "medium" | "hard" | "architect" | "new" | "info" };
+  /** Alias paths that also belong to this page */
   matches?: string[];
+  /** Query params that exclude this item from being active (e.g. when a sibling page owns ?tab=matrix or ?mode=mock) */
+  excludeQuery?: Record<string, string[]>;
   subItems?: SubNavItem[];
+  categoryColor?: string;
 }
 
 export interface NavGroup {
+  id: string;
   title: string;
+  shortTitle?: string;
+  order: number;
+  kind: "home" | "curriculum" | "utility" | "resource";
+  badge?: string;
   items: NavItem[];
 }
 
@@ -52,274 +73,529 @@ export interface FlatNavPage {
   label: string;
   shortLabel: string;
   href: string;
+  parentId?: string;
   category: string;
   categoryColor: string;
   icon: React.ElementType;
   badge?: string;
 }
 
-export const NAV_GROUPS: NavGroup[] = [
+export interface SitemapSection {
+  id: string;
+  title: string;
+  badge?: string;
+  pages: {
+    id: string;
+    label: string;
+    href: string;
+    badge?: string;
+    subpages?: { label: string; href: string; badge?: string }[];
+  }[];
+}
+
+// ============================================================================
+// Single Source of Truth: Ordered Learner-Intent Navigation Registry
+// ============================================================================
+
+export const HOME_NAV_ITEM: NavItem = {
+  id: "home",
+  label: "Home",
+  shortLabel: "Home",
+  href: "/",
+  icon: Home,
+  categoryColor: "blue",
+};
+
+export const UTILITY_NAV_ITEMS: NavItem[] = [
   {
-    title: "Start",
-    items: [
-      { label: "Home", href: "/", icon: Home },
-      {
-        label: "Search All Content",
-        href: "/search-topics",
-        icon: Search,
-        matches: ["/search-topics", "/browser"],
-        pill: { text: "⌘K", variant: "info" },
-      },
-    ],
+    id: "search-topics",
+    label: "Search",
+    shortLabel: "Search",
+    href: "/search-topics",
+    icon: Search,
+    matches: ["/search-topics", "/browser"],
+    pill: { text: "⌘K", variant: "info" },
+    categoryColor: "blue",
   },
   {
-    title: "Learn",
+    id: "studio",
+    label: "My Studio",
+    shortLabel: "My Studio",
+    href: "/studio",
+    icon: User,
+    matches: ["/studio", "/goal", "/deployments"],
+    pill: { text: "Progress", variant: "info" },
+    categoryColor: "indigo",
+    subItems: [
+      { id: "studio-resume", label: "Resume", href: "/studio", isDefault: true },
+      { id: "studio-review", label: "Review Queue", href: "/studio#review" },
+      { id: "studio-bookmarks", label: "Bookmarks", href: "/studio#bookmarks" },
+      { id: "studio-notes", label: "Notes", href: "/studio#notes" },
+      { id: "studio-progress", label: "Progress", href: "/studio#progress" },
+    ],
+  },
+];
+
+export const RESOURCE_FOOTER_ITEMS: NavItem[] = [
+  {
+    id: "repositories",
+    label: "Repositories",
+    shortLabel: "Repositories",
+    href: "/repositories",
+    icon: FolderGit2,
+    matches: ["/repositories", "/repos"],
+    pill: { text: "14", variant: "info" },
+    categoryColor: "blue",
+  },
+  {
+    id: "security",
+    label: "Security & Contact",
+    shortLabel: "Security",
+    href: "/security",
+    icon: ShieldCheck,
+    categoryColor: "blue",
+  },
+];
+
+export const CURRICULUM_SECTIONS: NavGroup[] = [
+  {
+    id: "learn",
+    title: "1 · Learn",
+    shortTitle: "Learn",
+    order: 1,
+    kind: "curriculum",
+    badge: "Foundations",
     items: [
       {
-        label: "Guided Learning",
+        id: "learning-paths",
+        label: "Learning Paths",
+        shortLabel: "Learning Paths",
         href: "/guided-learning",
         icon: Route,
         matches: ["/guided-learning", "/learning-paths", "/learn", "/plan"],
-        pill: { text: "Tracks", variant: "info" },
+        pill: { text: "Paths", variant: "info" },
+        categoryColor: "indigo",
         subItems: [
-          { label: "Topic Tracks", href: "/guided-learning" },
-          { label: "Career Curricula", href: "/guided-learning?tab=curricula", badge: `${CONTENT_COUNTS.learningPaths} Paths` },
-          { label: "Topic Tree", href: "/guided-learning?tab=tree", badge: `${CONTENT_COUNTS.deepDiveTopics} Dives` },
+          { id: "guided-topics", label: "By Topic", href: "/guided-learning", isDefault: true },
+          {
+            id: "guided-curricula",
+            label: "By Role",
+            href: "/guided-learning?tab=curricula",
+            badge: `${CONTENT_COUNTS.learningPaths}`,
+            icon: GraduationCap,
+          },
+          {
+            id: "guided-labs",
+            label: "Labs",
+            href: "/guided-learning?tab=tree",
+            badge: `${CONTENT_COUNTS.deepDiveTopics}`,
+            icon: GitBranch,
+          },
         ],
       },
       {
+        id: "concepts",
         label: "Concepts",
+        shortLabel: "Concepts",
         href: "/concepts",
         icon: BookOpen,
         matches: ["/concepts", "/mindmap"],
         pill: { text: `${formatContentCount(CONTENT_COUNTS.concepts)}`, variant: "easy" },
+        categoryColor: "emerald",
         subItems: [
-          { label: "Glossary & Cards", href: "/concepts", badge: `${formatContentCount(CONTENT_COUNTS.concepts)}` },
-          { label: "Mind Map", href: "/concepts?view=mindmap", badge: "Interactive" },
-          { label: "Flashcards", href: "/concepts?view=study", badge: "Recall" },
+          { id: "concepts-glossary", label: "Glossary", href: "/concepts", isDefault: true },
+          {
+            id: "concepts-map",
+            label: "Concept Map",
+            href: "/concepts?view=mindmap",
+            badge: "Map",
+            icon: GitBranch,
+          },
+          {
+            id: "concepts-flashcards",
+            label: "Flashcards",
+            href: "/concepts?view=study",
+            badge: "Recall",
+            icon: BookOpen,
+          },
         ],
       },
       {
-        label: "SQL Study Guide",
+        id: "sql-guide",
+        label: "SQL Guide",
+        shortLabel: "SQL Guide",
         href: "/sql",
         icon: Database,
         matches: ["/sql", "/sql-study-guide"],
         pill: { text: "Guide", variant: "new" },
+        categoryColor: "indigo",
         subItems: [
-          { label: "Execution Stepper", href: "/sql?tab=stepper", badge: "S-F-W-G-H-O" },
-          { label: "Window Visualizer", href: "/sql?tab=window", badge: "Live" },
-          { label: "Rosetta Stone", href: "/sql?tab=rosetta", badge: "5 Engines" },
-          { label: "Practice Drills", href: "/sql?tab=drills", badge: "4 Tiers" },
+          { id: "sql-stepper", label: "Query Execution", href: "/sql?tab=stepper", isDefault: true, icon: Activity },
+          { id: "sql-window", label: "Windows", href: "/sql?tab=window", icon: Database },
+          { id: "sql-rosetta", label: "Dialect Differences", href: "/sql?tab=rosetta", icon: Code2 },
+          { id: "sql-drills", label: "Try a Problem", href: "/sql?tab=drills", icon: Sparkles },
         ],
       },
       {
-        label: "Mastery Stages",
+        id: "learning-stages",
+        label: "Learning Stages",
+        shortLabel: "Learning Stages",
         href: "/stages",
         icon: Workflow,
-        pill: { text: "Stages", variant: "info" },
+        pill: { text: "4 Stages", variant: "info" },
+        categoryColor: "purple",
         subItems: [
-          { label: "Mastery Journey", href: "/stages?tab=mastery" },
-          { label: "Lakehouse Flow", href: "/stages?tab=lakehouse" },
-          { label: "Production Flows", href: "/stages?tab=flows", badge: "8 Flows" },
+          { id: "stages-mastery", label: "Four-Stage Journey", href: "/stages?tab=mastery", isDefault: true },
+          { id: "stages-lakehouse", label: "Lakehouse Flow", href: "/stages?tab=lakehouse" },
+          { id: "stages-flows", label: "Production Flows", href: "/stages?tab=flows", badge: "8" },
         ],
       },
     ],
   },
   {
-    title: "Practise",
+    id: "practise",
+    title: "2 · Practise",
+    shortTitle: "Practise",
+    order: 2,
+    kind: "curriculum",
+    badge: "Hands-On",
     items: [
       {
-        label: "Code Practice",
+        id: "coding-problems",
+        label: "Coding Problems",
+        shortLabel: "Coding Problems",
         href: "/code-practice",
         icon: Code2,
         matches: ["/code-practice", "/code-practice/databricks"],
+        excludeQuery: { tab: ["matrix", "runbooks"] },
         pill: { text: "Drills", variant: "medium" },
+        categoryColor: "cyan",
         subItems: [
-          { label: "PySpark Drills", href: "/code-practice?db=pyspark", badge: `${formatContentCount(CONTENT_COUNTS.pysparkDrills)}` },
-          { label: "Spark SQL", href: "/code-practice?db=sparksql", badge: `${formatContentCount(CONTENT_COUNTS.sparkSqlDrills)}` },
-          { label: "Python & Polars", href: "/code-practice?db=python", badge: `${formatContentCount(CONTENT_COUNTS.pythonDrills)}` },
-          { label: "T-SQL", href: "/code-practice?db=mssql", badge: `${formatContentCount(CONTENT_COUNTS.mssqlDrills)}` },
-          { label: "Databricks Hub", href: "/code-practice/databricks", badge: `${formatContentCount(CONTENT_COUNTS.databricksOps)}` },
-          { label: "Language Matrix", href: "/code-practice?tab=matrix", badge: `${CONTENT_COUNTS.polyglotMatrix}` },
-          { label: "Runbooks", href: "/code-practice?tab=runbooks", badge: `${CONTENT_COUNTS.combinedPythonRunbooks}` },
+          { id: "code-mssql", label: "SQL (T-SQL)", href: "/code-practice?db=mssql", badge: `${formatContentCount(CONTENT_COUNTS.mssqlDrills)}`, icon: Database },
+          { id: "code-python", label: "Python", href: "/code-practice?db=python", badge: `${formatContentCount(CONTENT_COUNTS.pythonDrills)}`, icon: Code2 },
+          { id: "code-pyspark", label: "PySpark", href: "/code-practice?db=pyspark", badge: `${formatContentCount(CONTENT_COUNTS.pysparkDrills)}`, isDefault: true, icon: Code2 },
+          { id: "code-sparksql", label: "Spark SQL", href: "/code-practice?db=sparksql", badge: `${formatContentCount(CONTENT_COUNTS.sparkSqlDrills)}`, icon: Database },
+          { id: "code-databricks", label: "Databricks", href: "/code-practice/databricks", badge: `${formatContentCount(CONTENT_COUNTS.databricksOps)}`, icon: Terminal },
         ],
       },
       {
+        id: "spark-lab",
         label: "Spark Lab",
+        shortLabel: "Spark Lab",
         href: "/spark-engine",
         icon: Cpu,
         matches: ["/spark-engine", "/spark-catalyst", "/visualizer", "/spark-visualizer"],
         pill: { text: "Spark", variant: "medium" },
+        categoryColor: "purple",
         subItems: [
-          { label: "Engine & Memory Lab", href: "/spark-engine" },
-          { label: "Catalyst & Visualizer", href: "/spark-engine?tab=catalyst", badge: "Live" },
-          { label: "Execution Simulator", href: "/spark-engine?tab=simulator", badge: "DAG" },
-          { label: "Memory Architecture", href: "/spark-engine?tab=memory", badge: "GC" },
+          { id: "spark-basics", label: "Execution Basics", href: "/spark-engine", isDefault: true },
+          { id: "spark-catalyst", label: "Catalyst", href: "/spark-engine?tab=catalyst", icon: Zap },
+          { id: "spark-memory", label: "Shuffle & Memory", href: "/spark-engine?tab=memory", icon: Cpu },
+          { id: "spark-simulator", label: "Simulator", href: "/spark-engine?tab=simulator", icon: Activity },
+          { id: "spark-triage", label: "Diagnose a Slow Job", href: "/spark-engine?tab=curriculum" },
         ],
+      },
+      {
+        id: "compare-code",
+        label: "Compare Code",
+        shortLabel: "Compare Code",
+        href: "/code-practice?tab=matrix",
+        icon: Scale,
+        pill: { text: `${CONTENT_COUNTS.polyglotMatrix}`, variant: "info" },
+        categoryColor: "cyan",
       },
     ],
   },
   {
-    title: "Design & Operate",
+    id: "design",
+    title: "3 · Design",
+    shortTitle: "Design",
+    order: 3,
+    kind: "curriculum",
+    badge: "Architecture",
     items: [
       {
-        label: "Architecture",
+        id: "system-design",
+        label: "System Design",
+        shortLabel: "System Design",
         href: "/architecture",
         icon: Layers,
         pill: { text: `${formatContentCount(CONTENT_COUNTS.scenarios)}+`, variant: "architect" },
+        categoryColor: "purple",
         subItems: [
-          { label: "System Scenarios", href: "/architecture?tab=scenarios", badge: `${formatContentCount(CONTENT_COUNTS.scenarios)}` },
-          { label: "Distributed Systems", href: "/architecture?tab=distributed", badge: "Systems" },
+          { id: "arch-scenarios", label: "Scenarios", href: "/architecture?tab=scenarios", isDefault: true },
+          { id: "arch-distributed", label: "Distributed Systems", href: "/architecture?tab=distributed", icon: Network },
         ],
       },
       {
+        id: "whiteboards",
         label: "Whiteboards",
+        shortLabel: "Whiteboards",
         href: "/whiteboards",
         icon: Sparkles,
         matches: ["/whiteboards", "/blueprints"],
         pill: { text: `${CONTENT_COUNTS.whiteboards}`, variant: "architect" },
+        categoryColor: "purple",
       },
       {
-        label: "Modern Stack",
+        id: "platform-choices",
+        label: "Platform Choices",
+        shortLabel: "Platform Choices",
         href: "/modern-stack",
         icon: Cloud,
+        excludeQuery: { tab: ["cost"] },
         pill: { text: "Matrix", variant: "easy" },
+        categoryColor: "purple",
         subItems: [
-          { label: "Compatibility Matrix", href: "/modern-stack?tab=compatibility", badge: "10 Engines" },
-          { label: "Cost & FinOps", href: "/modern-stack?tab=cost", badge: `${CONTENT_COUNTS.finopsPlaybooks}` },
-          { label: "Engine Simulators", href: "/modern-stack?tab=simulators", badge: "6 Tools" },
-          { label: "AI & Vector Serving", href: "/modern-stack?tab=ai", badge: "RAG" },
-        ],
-      },
-      {
-        label: "DataOps",
-        href: "/dataops",
-        icon: Workflow,
-        pill: { text: "E2E", variant: "info" },
-        subItems: [
-          { label: "Connections & Secrets", href: "/dataops?tab=connectivity" },
-          { label: "CI/CD Pipelines", href: "/dataops?tab=cicd", badge: "5 Paths" },
-          { label: "SDLC Lifecycle", href: "/dataops?tab=lifecycle", badge: `${CONTENT_COUNTS.sdlcControls} Controls` },
-          { label: "Architecture Flow", href: "/dataops?tab=diagram", badge: "Flow" },
-        ],
-      },
-      {
-        label: "Cheat Sheets",
-        href: "/cheat-sheet",
-        icon: FileCode2,
-        pill: { text: "Sheets", variant: "medium" },
-        subItems: [
-          { label: "Incident Runbooks", href: "/cheat-sheet?tab=runbooks", badge: `${CONTENT_COUNTS.incidentRunbooks}` },
-          { label: "Databricks References", href: "/cheat-sheet?tab=databricks", badge: `${CONTENT_COUNTS.databricksCheatCards}` },
+          { id: "modern-compat", label: "Compatibility", href: "/modern-stack?tab=compatibility", isDefault: true, icon: Zap },
+          { id: "modern-blueprints", label: "Blueprints", href: "/modern-stack?tab=blueprints", icon: Layers },
+          { id: "modern-simulators", label: "Simulators", href: "/modern-stack?tab=simulators", icon: Cpu },
+          { id: "modern-ai", label: "Specialised Serving", href: "/modern-stack?tab=ai", icon: Sparkles },
         ],
       },
     ],
   },
   {
-    title: "Career & Workspace",
+    id: "operate",
+    title: "4 · Operate",
+    shortTitle: "Operate",
+    order: 4,
+    kind: "curriculum",
+    badge: "Production",
     items: [
       {
-        label: "Interview Practice",
-        href: "/qa-prep",
-        icon: MessageSquare,
-        matches: ["/qa-prep", "/boost"],
-        pill: { text: `${formatContentCount(CONTENT_COUNTS.qa)}+`, variant: "hard" },
-      },
-      {
-        label: "Company Research",
-        href: "/company-research",
-        icon: Briefcase,
-        pill: { text: `${formatContentCount(CONTENT_COUNTS.companyProfiles)}+`, variant: "new" },
-      },
-      {
-        label: "My Studio",
-        href: "/studio",
-        icon: User,
-        matches: ["/studio", "/goal", "/deployments"],
-        pill: { text: "Personal", variant: "info" },
+        id: "troubleshooting",
+        label: "Troubleshooting",
+        shortLabel: "Troubleshooting",
+        href: "/cheat-sheet",
+        icon: Wrench,
+        pill: { text: `${CONTENT_COUNTS.cheatSheetsTotal}`, variant: "medium" },
+        categoryColor: "cyan",
         subItems: [
-          { label: "Learning Progress", href: "/studio" },
-          { label: "Bookmarks", href: "/studio#bookmarks" },
+          { id: "cheat-runbooks", label: "Incident Runbooks", href: "/cheat-sheet?tab=runbooks", badge: `${CONTENT_COUNTS.incidentRunbooks}`, isDefault: true, icon: Terminal },
+          { id: "cheat-databricks", label: "Databricks References", href: "/cheat-sheet?tab=databricks", badge: `${CONTENT_COUNTS.databricksCheatCards}`, icon: FileCode2 },
+          { id: "cheat-python-runbooks", label: "Python Runbooks", href: "/code-practice?tab=runbooks", badge: `${CONTENT_COUNTS.combinedPythonRunbooks}`, icon: Code2 },
         ],
       },
       {
-        label: "Repositories",
-        href: "/repositories",
-        icon: FolderGit2,
-        matches: ["/repositories", "/repos"],
-        pill: { text: "14 projects", variant: "info" },
+        id: "dataops",
+        label: "DataOps",
+        shortLabel: "DataOps",
+        href: "/dataops",
+        icon: Workflow,
+        pill: { text: "E2E", variant: "info" },
+        categoryColor: "purple",
+        subItems: [
+          { id: "dataops-lifecycle", label: "Delivery Lifecycle", href: "/dataops?tab=lifecycle", isDefault: true },
+          { id: "dataops-conn", label: "Connections & Secrets", href: "/dataops?tab=connectivity", icon: Network },
+          { id: "dataops-cicd", label: "CI/CD", href: "/dataops?tab=cicd", icon: GitBranch },
+          { id: "dataops-diagram", label: "Deployment Flow", href: "/dataops?tab=diagram", icon: Layers },
+          { id: "dataops-recovery", label: "Recovery", href: "/dataops?tab=recovery", icon: ShieldCheck },
+        ],
       },
       {
-        label: "Security & Contact",
-        href: "/security",
-        icon: ShieldCheck,
+        id: "cost-finops",
+        label: "Cost & FinOps",
+        shortLabel: "Cost & FinOps",
+        href: "/modern-stack?tab=cost",
+        icon: DollarSign,
+        pill: { text: `${CONTENT_COUNTS.finopsPlaybooks}`, variant: "easy" },
+        categoryColor: "purple",
+      },
+    ],
+  },
+  {
+    id: "interviews",
+    title: "5 · Interviews",
+    shortTitle: "Interviews",
+    order: 5,
+    kind: "curriculum",
+    badge: "Prep",
+    items: [
+      {
+        id: "interview-questions",
+        label: "Interview Questions",
+        shortLabel: "Interview Questions",
+        href: "/qa-prep",
+        icon: MessageSquare,
+        matches: ["/qa-prep", "/boost"],
+        excludeQuery: { mode: ["mock"] },
+        pill: { text: `${formatContentCount(CONTENT_COUNTS.qa)}+`, variant: "hard" },
+        categoryColor: "amber",
+      },
+      {
+        id: "mock-interviews",
+        label: "Mock Interviews",
+        shortLabel: "Mock Interviews",
+        href: "/qa-prep?mode=mock",
+        icon: Timer,
+        pill: { text: "Timed", variant: "new" },
+        categoryColor: "amber",
+      },
+      {
+        id: "company-research",
+        label: "Company Research",
+        shortLabel: "Company Research",
+        href: "/company-research",
+        icon: Briefcase,
+        pill: { text: `${formatContentCount(CONTENT_COUNTS.companyProfiles)}`, variant: "info" },
+        categoryColor: "amber",
       },
     ],
   },
 ];
 
-export const ALL_FLAT_PAGES_AND_SUBPAGES: FlatNavPage[] = [
-  { id: "home", label: "Home Dashboard", shortLabel: "Home", href: "/", category: "Start", categoryColor: "blue", icon: Home },
-  { id: "search-topics", label: "Search All Content", shortLabel: "Search", href: "/search-topics", category: "Start", categoryColor: "blue", icon: Search },
-
-  // Learn
-  { id: "guided-learning", label: "Guided Learning Tracks", shortLabel: "Guided Tracks", href: "/guided-learning", category: "Learn", categoryColor: "indigo", icon: Route, badge: "Path" },
-  { id: "guided-curricula", label: "Career Curricula", shortLabel: "Curricula", href: "/guided-learning?tab=curricula", category: "Learn", categoryColor: "indigo", icon: GraduationCap, badge: `${CONTENT_COUNTS.learningPaths} Paths` },
-  { id: "learning-tree", label: "Master Lab & Topic Tree", shortLabel: "Lab Tree", href: "/guided-learning?tab=tree", category: "Learn", categoryColor: "indigo", icon: GitBranch, badge: `${CONTENT_COUNTS.deepDiveTopics} Dives` },
-  { id: "concepts", label: "Concepts Glossary", shortLabel: "Glossary", href: "/concepts", category: "Learn", categoryColor: "emerald", icon: BookOpen, badge: `${formatContentCount(CONTENT_COUNTS.concepts)}` },
-  { id: "mindmap", label: "Concepts Mind Map", shortLabel: "Mind Map", href: "/concepts?view=mindmap", category: "Learn", categoryColor: "emerald", icon: GitBranch, badge: "Interactive" },
-  { id: "concepts-study", label: "Flashcards Study", shortLabel: "Flashcards", href: "/concepts?view=study", category: "Learn", categoryColor: "emerald", icon: BookOpen, badge: "Recall" },
-  { id: "sql-guide", label: "SQL Mastery Study Guide", shortLabel: "SQL Guide", href: "/sql", category: "Learn", categoryColor: "indigo", icon: Database, badge: "Guide" },
-  { id: "sql-stepper", label: "SQL Clause Execution Stepper", shortLabel: "SQL Stepper", href: "/sql?tab=stepper", category: "Learn", categoryColor: "indigo", icon: Activity, badge: "S-F-W-G-H-O" },
-  { id: "sql-window", label: "Window Functions Visualizer", shortLabel: "Window Visualizer", href: "/sql?tab=window", category: "Learn", categoryColor: "indigo", icon: Database, badge: "Live" },
-  { id: "sql-rosetta", label: "Multi-Engine SQL Rosetta Stone", shortLabel: "SQL Rosetta", href: "/sql?tab=rosetta", category: "Learn", categoryColor: "indigo", icon: Code2, badge: "5 Engines" },
-  { id: "sql-drills", label: "4-Tier SQL Practice Drills", shortLabel: "SQL Drills", href: "/sql?tab=drills", category: "Learn", categoryColor: "indigo", icon: Sparkles, badge: "4 Tiers" },
-  { id: "stages", label: "Mastery Stages Hub", shortLabel: "Stages Hub", href: "/stages", category: "Learn", categoryColor: "purple", icon: Workflow, badge: "Stages" },
-  { id: "stages-mastery", label: "4-Stage Mastery Journey", shortLabel: "Mastery Journey", href: "/stages?tab=mastery", category: "Learn", categoryColor: "purple", icon: Workflow, badge: "4 Stages" },
-  { id: "stages-lakehouse", label: "7-Stage Lakehouse Flow", shortLabel: "Lakehouse Flow", href: "/stages?tab=lakehouse", category: "Learn", categoryColor: "purple", icon: Workflow, badge: "7 Stages" },
-  { id: "stages-flows", label: "8 Production Flows", shortLabel: "Production Flows", href: "/stages?tab=flows", category: "Learn", categoryColor: "purple", icon: Activity, badge: "8 Flows" },
-
-  // Practise
-  { id: "code-practice", label: "Code Practice Hub", shortLabel: "Code Practice", href: "/code-practice", category: "Practise", categoryColor: "cyan", icon: Code2, badge: "Drills" },
-  { id: "code-pyspark", label: "PySpark Drills", shortLabel: "PySpark", href: "/code-practice?db=pyspark", category: "Practise", categoryColor: "cyan", icon: Code2, badge: `${formatContentCount(CONTENT_COUNTS.pysparkDrills)}` },
-  { id: "code-sparksql", label: "Spark SQL Drills", shortLabel: "Spark SQL", href: "/code-practice?db=sparksql", category: "Practise", categoryColor: "cyan", icon: Database, badge: `${formatContentCount(CONTENT_COUNTS.sparkSqlDrills)}` },
-  { id: "code-python", label: "Python & Polars Drills", shortLabel: "Python & Polars", href: "/code-practice?db=python", category: "Practise", categoryColor: "cyan", icon: Code2, badge: `${formatContentCount(CONTENT_COUNTS.pythonDrills)}` },
-  { id: "code-mssql", label: "T-SQL Drills", shortLabel: "T-SQL", href: "/code-practice?db=mssql", category: "Practise", categoryColor: "cyan", icon: Database, badge: `${formatContentCount(CONTENT_COUNTS.mssqlDrills)}` },
-  { id: "code-databricks", label: "Databricks Coding Hub", shortLabel: "Databricks", href: "/code-practice/databricks", category: "Practise", categoryColor: "cyan", icon: Terminal, badge: `${CONTENT_COUNTS.databricksOps}` },
-  { id: "code-matrix", label: "Polyglot Code Matrix", shortLabel: "Code Matrix", href: "/code-practice?tab=matrix", category: "Practise", categoryColor: "cyan", icon: FileCode2, badge: `${CONTENT_COUNTS.polyglotMatrix}` },
-  { id: "code-runbooks", label: "Python Lakehouse Runbooks", shortLabel: "Runbooks", href: "/code-practice?tab=runbooks", category: "Practise", categoryColor: "cyan", icon: Terminal, badge: `${CONTENT_COUNTS.combinedPythonRunbooks}` },
-  { id: "spark-engine", label: "Spark Engine Lab", shortLabel: "Spark Lab", href: "/spark-engine", category: "Practise", categoryColor: "purple", icon: Cpu, badge: "Lab" },
-  { id: "spark-catalyst", label: "Catalyst Optimizer & Visualizer", shortLabel: "Catalyst Lab", href: "/spark-engine?tab=catalyst", category: "Practise", categoryColor: "purple", icon: Zap, badge: "Live" },
-  { id: "spark-simulator", label: "Spark Execution Simulator", shortLabel: "Simulator", href: "/spark-engine?tab=simulator", category: "Practise", categoryColor: "purple", icon: Activity, badge: "DAG" },
-  { id: "spark-memory", label: "Spark Memory Architecture", shortLabel: "Memory Lab", href: "/spark-engine?tab=memory", category: "Practise", categoryColor: "purple", icon: Cpu, badge: "GC" },
-
-  // Design & Operate
-  { id: "architecture", label: "Architecture Hub", shortLabel: "Architecture", href: "/architecture", category: "Design & Operate", categoryColor: "purple", icon: Layers, badge: `${formatContentCount(CONTENT_COUNTS.scenarios)}+` },
-  { id: "arch-scenarios", label: "System Blueprints & Scenarios", shortLabel: "Scenarios", href: "/architecture?tab=scenarios", category: "Design & Operate", categoryColor: "purple", icon: Layers, badge: `${formatContentCount(CONTENT_COUNTS.scenarios)}+` },
-  { id: "arch-distributed", label: "Distributed Systems Scenarios", shortLabel: "Distributed", href: "/architecture?tab=distributed", category: "Design & Operate", categoryColor: "purple", icon: Network, badge: "Systems" },
-  { id: "whiteboards", label: "Whiteboard Mastery Hub", shortLabel: "Whiteboards", href: "/whiteboards", category: "Design & Operate", categoryColor: "purple", icon: Sparkles, badge: `${CONTENT_COUNTS.whiteboards} Blueprints` },
-  { id: "modern-stack", label: "Modern Stack Matrix & FinOps", shortLabel: "Modern Stack", href: "/modern-stack", category: "Design & Operate", categoryColor: "purple", icon: Cloud, badge: "Matrix" },
-  { id: "modern-compat", label: "Cloud × Table Compatibility", shortLabel: "Compatibility", href: "/modern-stack?tab=compatibility", category: "Design & Operate", categoryColor: "purple", icon: Zap, badge: "10 Engines" },
-  { id: "modern-cost", label: "FinOps Cost Playbooks", shortLabel: "FinOps", href: "/modern-stack?tab=cost", category: "Design & Operate", categoryColor: "purple", icon: Zap, badge: `${CONTENT_COUNTS.finopsPlaybooks}` },
-  { id: "modern-simulators", label: "Engine Simulators", shortLabel: "Simulators", href: "/modern-stack?tab=simulators", category: "Design & Operate", categoryColor: "purple", icon: Cpu, badge: "6 Tools" },
-  { id: "modern-ai", label: "AI & Vector Serving", shortLabel: "AI & Vectors", href: "/modern-stack?tab=ai", category: "Design & Operate", categoryColor: "purple", icon: Zap, badge: "RAG" },
-  { id: "dataops", label: "DataOps & CI/CD Hub", shortLabel: "DataOps", href: "/dataops", category: "Design & Operate", categoryColor: "purple", icon: Workflow, badge: "E2E" },
-  { id: "dataops-conn", label: "Tool Connectivity & Secrets", shortLabel: "Tool Secrets", href: "/dataops?tab=connectivity", category: "Design & Operate", categoryColor: "purple", icon: Network, badge: "Secrets" },
-  { id: "dataops-cicd", label: "CI/CD Alternatives & Pipelines", shortLabel: "CI/CD Pipelines", href: "/dataops?tab=cicd", category: "Design & Operate", categoryColor: "purple", icon: GitBranch, badge: "CI/CD" },
-  { id: "dataops-lifecycle", label: "360° SDLC Lifecycle Playbook", shortLabel: "SDLC Lifecycle", href: "/dataops?tab=lifecycle", category: "Design & Operate", categoryColor: "purple", icon: Workflow, badge: `${CONTENT_COUNTS.sdlcControls} Controls` },
-  { id: "dataops-diagram", label: "Architecture Flow Canvas", shortLabel: "Architecture Flow", href: "/dataops?tab=diagram", category: "Design & Operate", categoryColor: "teal", icon: Layers, badge: "Flow" },
-  { id: "cheat-sheet", label: "Production Cheat Sheets", shortLabel: "Cheat Sheet", href: "/cheat-sheet", category: "Design & Operate", categoryColor: "cyan", icon: FileCode2, badge: "Runbooks" },
-  { id: "cheat-runbooks", label: "Severity-1 Incident Runbooks", shortLabel: "Runbooks", href: "/cheat-sheet?tab=runbooks", category: "Design & Operate", categoryColor: "cyan", icon: Terminal, badge: `${CONTENT_COUNTS.incidentRunbooks}` },
-  { id: "dbx-cheat-sheet", label: "Databricks Cheat Sheets", shortLabel: "DBX Sheets", href: "/cheat-sheet?tab=databricks", category: "Design & Operate", categoryColor: "cyan", icon: Terminal, badge: `${CONTENT_COUNTS.databricksCheatCards}` },
-
-  // Career & Workspace
-  { id: "qa-prep", label: "Interview Practice Bank", shortLabel: "Interview Bank", href: "/qa-prep", category: "Career & Workspace", categoryColor: "amber", icon: MessageSquare, badge: `${formatContentCount(CONTENT_COUNTS.qa)}+` },
-  { id: "company-research", label: "Target Company Intel", shortLabel: "Company Intel", href: "/company-research", category: "Career & Workspace", categoryColor: "amber", icon: Briefcase, badge: `${formatContentCount(CONTENT_COUNTS.companyProfiles)} GCCs` },
-  { id: "studio", label: "My Learning Studio", shortLabel: "My Studio", href: "/studio", category: "Career & Workspace", categoryColor: "indigo", icon: User, badge: "Personal" },
-  { id: "studio-bookmarks", label: "Saved Bookmarks", shortLabel: "Bookmarks", href: "/studio#bookmarks", category: "Career & Workspace", categoryColor: "indigo", icon: User, badge: "Saved" },
-  { id: "repositories", label: "Public Repository Library", shortLabel: "Repositories", href: "/repositories", category: "Career & Workspace", categoryColor: "blue", icon: FolderGit2, badge: "14 projects" },
-  { id: "security", label: "Security & Contact", shortLabel: "Security", href: "/security", category: "Career & Workspace", categoryColor: "blue", icon: ShieldCheck },
+/**
+ * Desktop sidebar navigation groups:
+ * Home + 5 ordered curriculum sections + pinned utilities (Search & My Studio) outside the curriculum.
+ */
+export const NAV_GROUPS: NavGroup[] = [
+  {
+    id: "home-group",
+    title: "Home",
+    shortTitle: "Home",
+    order: 0,
+    kind: "home",
+    items: [HOME_NAV_ITEM],
+  },
+  ...CURRICULUM_SECTIONS,
+  {
+    id: "utilities",
+    title: "Utilities",
+    shortTitle: "Utilities",
+    order: 6,
+    kind: "utility",
+    items: UTILITY_NAV_ITEMS,
+  },
 ];
+
+/**
+ * Mobile "More" drawer order: Design and Operate first, then Learn, Practise, Interviews, Utilities, and Resources.
+ */
+export const MOBILE_MORE_GROUPS: NavGroup[] = [
+  CURRICULUM_SECTIONS.find((s) => s.id === "design")!,
+  CURRICULUM_SECTIONS.find((s) => s.id === "operate")!,
+  CURRICULUM_SECTIONS.find((s) => s.id === "learn")!,
+  CURRICULUM_SECTIONS.find((s) => s.id === "practise")!,
+  CURRICULUM_SECTIONS.find((s) => s.id === "interviews")!,
+  {
+    id: "utilities",
+    title: "Utilities",
+    shortTitle: "Utilities",
+    order: 6,
+    kind: "utility",
+    items: UTILITY_NAV_ITEMS,
+  },
+  {
+    id: "resources",
+    title: "Resources",
+    shortTitle: "Resources",
+    order: 7,
+    kind: "resource",
+    items: RESOURCE_FOOTER_ITEMS,
+  },
+];
+
+export interface MobileTabSpec {
+  id: string;
+  label: string;
+  href: string;
+  icon: React.ElementType;
+  sectionId?: string;
+  badge?: string;
+}
+
+/**
+ * Primary mobile bottom tabs: Home, Learn, Practise, Interviews (+ More button in MobileNav).
+ */
+export const MOBILE_BOTTOM_TABS: MobileTabSpec[] = [
+  { id: "home", label: "Home", href: "/", icon: Home },
+  { id: "learn", label: "Learn", href: "/guided-learning", icon: Route, sectionId: "learn" },
+  { id: "practise", label: "Practise", href: "/code-practice", icon: Code2, sectionId: "practise" },
+  { id: "interviews", label: "Interviews", href: "/qa-prep", icon: MessageSquare, sectionId: "interviews" },
+];
+
+/**
+ * Derived flat list of all canonical pages and subpages from the shared registry.
+ */
+export const ALL_FLAT_PAGES_AND_SUBPAGES: FlatNavPage[] = (() => {
+  const flat: FlatNavPage[] = [];
+  const pushItem = (item: NavItem, category: string) => {
+    flat.push({
+      id: item.id,
+      label: item.label,
+      shortLabel: item.shortLabel || item.label,
+      href: item.href,
+      category,
+      categoryColor: item.categoryColor || "blue",
+      icon: item.icon,
+      badge: item.pill?.text,
+    });
+    if (item.subItems) {
+      for (const sub of item.subItems) {
+        flat.push({
+          id: sub.id || `${item.id}-${sub.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+          label: `${item.label} · ${sub.label}`,
+          shortLabel: sub.shortLabel || sub.label,
+          href: sub.href,
+          parentId: item.id,
+          category,
+          categoryColor: item.categoryColor || "blue",
+          icon: sub.icon || item.icon,
+          badge: sub.badge,
+        });
+      }
+    }
+  };
+
+  pushItem(HOME_NAV_ITEM, "Home");
+  for (const section of CURRICULUM_SECTIONS) {
+    for (const item of section.items) {
+      pushItem(item, section.title);
+    }
+  }
+  for (const item of UTILITY_NAV_ITEMS) {
+    pushItem(item, "Utilities");
+  }
+  for (const item of RESOURCE_FOOTER_ITEMS) {
+    pushItem(item, "Resources");
+  }
+  return flat;
+})();
+
+/**
+ * Derived sitemap sections for the footer and site directory.
+ */
+export const SITEMAP_SECTIONS: SitemapSection[] = CURRICULUM_SECTIONS.map((section) => ({
+  id: section.id,
+  title: section.title,
+  badge: section.badge,
+  pages: section.items.map((item) => ({
+    id: item.id,
+    label: item.label,
+    href: item.href,
+    badge: item.pill?.text,
+    subpages: item.subItems?.map((sub) => ({
+      label: sub.label,
+      href: sub.href,
+      badge: sub.badge,
+    })),
+  })),
+}));
+
+// ============================================================================
+// Active Route & Leaf Resolution (Query- & Hash-Aware)
+// ============================================================================
+
+function parseHref(href: string): { path: string; params: URLSearchParams; hash: string } {
+  const [withoutHash, hashPart = ""] = href.split("#");
+  const [pathPart, queryPart = ""] = withoutHash.split("?");
+  return {
+    path: pathPart || "/",
+    params: new URLSearchParams(queryPart),
+    hash: hashPart ? `#${hashPart}` : "",
+  };
+}
 
 /**
  * Checks if a specific sub-navigation URL or view is currently active.
@@ -332,67 +608,65 @@ export function isSubHrefActive(
 ): boolean {
   if (!pathname) return false;
 
-  const [urlWithoutHash, hash] = subHref.split("#");
-  const [subPath, subQuery] = urlWithoutHash.split("?");
+  const { path: subPath, params: subParams, hash } = parseHref(subHref);
 
   if (pathname !== subPath) return false;
 
-  // Handle hash if present (use caller-supplied hydrated hash to avoid SSR mismatch)
   if (hash) {
-    return currentHash === `#${hash}`;
+    return currentHash === hash;
   }
 
-  // If subHref has NO query string
-  if (!subQuery) {
+  const subEntries = Array.from(subParams.entries());
+  if (subEntries.length === 0) {
     if (!searchParams || Array.from(searchParams.entries()).length === 0) {
-      if (pathname === "/studio" && currentHash === "#bookmarks") {
+      if (pathname === "/studio" && currentHash && currentHash !== "#resume") {
         return false;
       }
       return true;
     }
+
     const currentTab = searchParams.get("tab")?.toLowerCase();
     const currentDb = searchParams.get("db")?.toLowerCase();
     const currentView = searchParams.get("view")?.toLowerCase();
-    const currentLocation = searchParams.get("location")?.toLowerCase();
-    const currentDifficulty = searchParams.get("difficulty")?.toLowerCase();
-    const currentDomain = searchParams.get("domain")?.toLowerCase();
+    const currentMode = searchParams.get("mode")?.toLowerCase();
 
-    // Default views match when on base path without conflicting query params
     if (pathname === "/stages" && (!currentTab || currentTab === "mastery")) return true;
     if (pathname === "/architecture" && (!currentTab || currentTab === "scenarios")) return true;
-    if (pathname === "/code-practice" && (!currentDb && !currentTab)) return true;
+    if (pathname === "/code-practice" && !currentDb && !currentTab) return true;
     if (pathname === "/spark-engine" && (!currentTab || currentTab === "architecture")) return true;
     if (pathname === "/modern-stack" && (!currentTab || currentTab === "overview" || currentTab === "compatibility")) return true;
-    if (pathname === "/dataops" && (!currentTab || currentTab === "connectivity")) return true;
+    if (pathname === "/dataops" && (!currentTab || currentTab === "lifecycle")) return true;
     if (pathname === "/cheat-sheet" && (!currentTab || currentTab === "runbooks")) return true;
-    if (pathname === "/concepts" && (!currentView || currentView === "glossary")) return true;
+    if (pathname === "/concepts" && (!currentView || currentView === "glossary") && searchParams.get("tab")?.toLowerCase() !== "mindmap") return true;
     if (pathname === "/guided-learning" && (!currentTab || currentTab === "topics")) return true;
-    if (pathname === "/qa-prep" && !currentDifficulty && (!currentDomain || currentDomain === "all")) return true;
-    if (pathname === "/company-research" && !currentLocation && (!currentView || currentView === "cards")) return true;
-    if (pathname === "/studio") {
-      return currentHash !== "#bookmarks";
-    }
+    if (pathname === "/qa-prep" && currentMode !== "mock") return true;
+    if (pathname === "/studio") return !currentHash || currentHash === "#resume";
+    if (pathname === "/sql" && (!currentTab || currentTab === "stepper")) return true;
 
     return false;
   }
 
-  if (!searchParams) return false;
-  const subParams = new URLSearchParams(subQuery);
-  for (const [key, val] of subParams.entries()) {
-    const currentVal = searchParams.get(key)?.toLowerCase();
+  // Handle legacy /concepts?tab=mindmap resolving to /concepts?view=mindmap
+  if (pathname === "/concepts" && subParams.get("view") === "mindmap") {
+    const curView = (searchParams?.get("view") || searchParams?.get("tab"))?.toLowerCase();
+    return curView === "mindmap";
+  }
+
+  for (const [key, val] of subEntries) {
+    const currentVal = searchParams?.get(key)?.toLowerCase();
     const targetVal = val.toLowerCase();
 
-    // Handle defaults when currentVal is omitted from URL
     if (!currentVal) {
       if (pathname === "/stages" && key === "tab" && targetVal === "mastery") return true;
       if (pathname === "/architecture" && key === "tab" && targetVal === "scenarios") return true;
-      if (pathname === "/code-practice" && key === "db" && targetVal === "pyspark") return true;
+      if (pathname === "/code-practice" && key === "db" && targetVal === "pyspark" && !searchParams?.get("tab")) return true;
       if (pathname === "/spark-engine" && key === "tab" && targetVal === "architecture") return true;
-      if (pathname === "/dataops" && key === "tab" && targetVal === "connectivity") return true;
+      if (pathname === "/dataops" && key === "tab" && targetVal === "lifecycle") return true;
       if (pathname === "/cheat-sheet" && key === "tab" && targetVal === "runbooks") return true;
-      if (pathname === "/modern-stack" && key === "tab" && (targetVal === "compatibility" || targetVal === "overview")) return true;
-      if (pathname === "/concepts" && key === "view" && targetVal === "glossary") return true;
+      if (pathname === "/modern-stack" && key === "tab" && targetVal === "compatibility") return true;
+      if (pathname === "/concepts" && key === "view" && targetVal === "glossary" && searchParams?.get("tab")?.toLowerCase() !== "mindmap") return true;
       if (pathname === "/guided-learning" && key === "tab" && targetVal === "topics") return true;
+      if (pathname === "/sql" && key === "tab" && targetVal === "stepper") return true;
       return false;
     }
 
@@ -401,59 +675,100 @@ export function isSubHrefActive(
   return true;
 }
 
-export interface SitemapSection {
-  title: string;
-  badge?: string;
-  pages: {
-    label: string;
-    href: string;
-    badge?: string;
-    subpages?: { label: string; href: string; badge?: string }[];
-  }[];
+/**
+ * Determines whether a top-level NavItem matches the current URL (accounting for query strings and exclusions).
+ * Returns true for the exact page owning the current route+query.
+ */
+export function isNavItemActive(
+  pathname: string | null,
+  searchParams: URLSearchParams | null,
+  item: NavItem,
+  currentHash = ""
+): boolean {
+  if (!pathname) return false;
+  if (item.href === "/") return pathname === "/";
+
+  // Check if excluded by a sibling page owning a specific query param (e.g. ?tab=matrix, ?tab=cost, ?mode=mock)
+  if (item.excludeQuery && searchParams) {
+    for (const [key, excludedValues] of Object.entries(item.excludeQuery)) {
+      const val = searchParams.get(key)?.toLowerCase();
+      if (val && excludedValues.includes(val)) {
+        return false;
+      }
+    }
+  }
+
+  // If the item itself has a query string (e.g. /code-practice?tab=matrix, /modern-stack?tab=cost, /qa-prep?mode=mock)
+  if (item.href.includes("?")) {
+    return isSubHrefActive(pathname, searchParams, item.href, currentHash);
+  }
+
+  // Special case: /code-practice?tab=runbooks belongs to Troubleshooting under 4 · Operate
+  if (item.id === "troubleshooting" && pathname === "/code-practice" && searchParams?.get("tab")?.toLowerCase() === "runbooks") {
+    return true;
+  }
+
+  if (item.matches && item.matches.some((m) => pathname === m || pathname.startsWith(`${m}/`))) {
+    return true;
+  }
+
+  return pathname === item.href || pathname.startsWith(`${item.href}/`);
 }
 
-export const SITEMAP_SECTIONS: SitemapSection[] = [
-  {
-    title: "Start & Learn",
-    badge: "Foundations",
-    pages: [
-      { label: "Home Dashboard", href: "/" },
-      { label: "Search All Content", href: "/search-topics", badge: "⌘K" },
-      { label: "Guided Learning", href: "/guided-learning", badge: `${CONTENT_COUNTS.guidedTracks} Tracks` },
-      { label: "Concepts & Mind Map", href: "/concepts", badge: `${formatContentCount(CONTENT_COUNTS.concepts)}` },
-      { label: "SQL Study Guide", href: "/sql", badge: "Guide" },
-      { label: "Mastery Stages", href: "/stages", badge: "Stages" },
-    ],
-  },
-  {
-    title: "Practise & Labs",
-    badge: "Hands-On",
-    pages: [
-      { label: "Code Practice Hub", href: "/code-practice", badge: "Drills" },
-      { label: "Databricks Coding Hub", href: "/code-practice/databricks", badge: `${CONTENT_COUNTS.databricksOps}` },
-      { label: "Spark Lab & Catalyst", href: "/spark-engine", badge: "Live" },
-    ],
-  },
-  {
-    title: "Design & Operate",
-    badge: "Production",
-    pages: [
-      { label: "Architecture Scenarios", href: "/architecture", badge: `${formatContentCount(CONTENT_COUNTS.scenarios)}+` },
-      { label: "Whiteboards & Atlas", href: "/whiteboards", badge: `${CONTENT_COUNTS.whiteboards}` },
-      { label: "Modern Stack & FinOps", href: "/modern-stack", badge: "Matrix" },
-      { label: "DataOps & CI/CD", href: "/dataops", badge: "E2E" },
-      { label: "Cheat Sheets & PDFs", href: "/cheat-sheet", badge: `${CONTENT_COUNTS.cheatSheetsTotal}` },
-    ],
-  },
-  {
-    title: "Career & Workspace",
-    badge: "Personal",
-    pages: [
-      { label: "Interview Practice", href: "/qa-prep", badge: `${formatContentCount(CONTENT_COUNTS.qa)}+` },
-      { label: "Company Research", href: "/company-research", badge: `${formatContentCount(CONTENT_COUNTS.companyProfiles)} GCCs` },
-      { label: "My Studio", href: "/studio", badge: "Workspace" },
-      { label: "Repositories", href: "/repositories", badge: "14 Projects" },
-      { label: "Security & Contact", href: "/security" },
-    ],
-  },
-];
+/**
+ * Checks if any child subItem of a NavItem is currently active.
+ * Used so only the active leaf gets the primary active marker when a subItem is expanded.
+ */
+export function hasActiveSubItem(
+  pathname: string | null,
+  searchParams: URLSearchParams | null,
+  item: NavItem,
+  currentHash = ""
+): boolean {
+  if (!item.subItems || item.subItems.length === 0) return false;
+  return item.subItems.some((sub) => isSubHrefActive(pathname, searchParams, sub.href, currentHash));
+}
+
+/**
+ * Finds the section and page metadata for a given pathname + searchParams (used by Breadcrumbs).
+ */
+export function resolveBreadcrumbContext(
+  pathname: string | null,
+  searchParams: URLSearchParams | null,
+  currentHash = ""
+): {
+  section?: NavGroup;
+  page?: NavItem;
+  subItem?: SubNavItem;
+} {
+  if (!pathname || pathname === "/") return {};
+
+  const allGroups: NavGroup[] = [
+    ...CURRICULUM_SECTIONS,
+    { id: "utilities", title: "Utilities", order: 6, kind: "utility", items: UTILITY_NAV_ITEMS },
+    { id: "resources", title: "Resources", order: 7, kind: "resource", items: RESOURCE_FOOTER_ITEMS },
+  ];
+
+  // First pass: check query-specific items (Compare Code, Cost & FinOps, Mock Interviews)
+  for (const group of allGroups) {
+    for (const item of group.items) {
+      if (item.href.includes("?") && isNavItemActive(pathname, searchParams, item, currentHash)) {
+        return { section: group, page: item };
+      }
+    }
+  }
+
+  // Second pass: check standard items & subitems
+  for (const group of allGroups) {
+    for (const item of group.items) {
+      if (isNavItemActive(pathname, searchParams, item, currentHash)) {
+        const subItem = item.subItems?.find((sub) =>
+          isSubHrefActive(pathname, searchParams, sub.href, currentHash)
+        );
+        return { section: group, page: item, subItem };
+      }
+    }
+  }
+
+  return {};
+}

@@ -1,5 +1,209 @@
 [
   {
+    "id": "sprint-7d-coding-revision",
+    "slug": "7-day-coding-interview-revision",
+    "title": "7-Day Coding Interview Revision Sprint (SQL, Python & PySpark)",
+    "icon": "code",
+    "badge": "7-Day Sprint",
+    "weeks": 1,
+    "difficulty": "MEDIUM",
+    "prerequisites": "Basic SQL and Python syntax",
+    "description": "High-yield 7-day cold-attempt schedule covering window tie-breaking, grain/fan-out, K-way log merge, PySpark CDC dedup, and one timed 45-minute mock round.",
+    "progress": 0,
+    "skills": [
+      "SQL Windows",
+      "Grain & Fan-Out",
+      "Python Iterators",
+      "PySpark CDC",
+      "Timed Mock"
+    ],
+    "phases": [
+      {
+        "name": "Days 1–2: SQL & T-SQL Core",
+        "weeks": "Days 1–2",
+        "milestone": "Solve tied timestamps, Nth salary, NULL NOT IN, ROWS vs RANGE, and order-lines fan-out cold.",
+        "topics": [
+          "Window tie-breaking",
+          "Grain reconciliation",
+          "Gaps & islands"
+        ]
+      },
+      {
+        "name": "Days 3–4: Python & Analytics SQL",
+        "weeks": "Days 3–4",
+        "milestone": "Solve K-way log merge under RAM cap, Decimal grouping, sessionization, and repeated payments.",
+        "topics": [
+          "heapq merge",
+          "Decimal precision",
+          "Sessionization & funnels"
+        ]
+      },
+      {
+        "name": "Days 5–6: PySpark & Lakehouse",
+        "weeks": "Days 5–6",
+        "milestone": "Complete CDC latest-order sequence, broadcast decision, explode_outer, and Delta MERGE.",
+        "topics": [
+          "CDC tombstones",
+          "Broadcast vs SortMergeJoin",
+          "Delta MERGE"
+        ]
+      },
+      {
+        "name": "Day 7: Timed 45-Min Coding Mock",
+        "weeks": "Day 7",
+        "milestone": "Run /qa-prep?mode=mock 45-minute coding round and clear every missed item in My Studio.",
+        "topics": [
+          "Mock round",
+          "Review queue retry"
+        ]
+      }
+    ],
+    "handsOn": {
+      "title": "CDC Order-State Worked Sequence",
+      "repo": "moderndataengineer",
+      "description": "Complete /code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice across SQL, PySpark, and Python."
+    },
+    "capstone": "Pass all observable criteria in the 45-minute Coding Mock Round without hints.",
+    "examQsCount": 40
+  },
+  {
+    "id": "prep-30d-senior-de",
+    "slug": "30-day-senior-data-engineer-prep",
+    "title": "30-Day Senior Data Engineer Interview Route",
+    "icon": "route",
+    "badge": "30-Day Route",
+    "weeks": 4,
+    "difficulty": "HARD",
+    "prerequisites": "2+ years building SQL/Python/Spark pipelines",
+    "description": "Structured 4-week route from SQL/Python coding through Spark internals, Lakehouse storage, incident debugging, and timed Senior DE mock rounds.",
+    "progress": 0,
+    "skills": [
+      "SQL & Analytics",
+      "Python",
+      "Spark AQE & Skew",
+      "Delta/Iceberg",
+      "Incident Debugging",
+      "System Design"
+    ],
+    "phases": [
+      {
+        "name": "Week 1: Queries, Modelling & Python",
+        "weeks": "Week 1",
+        "milestone": "Master 20 SQL/T-SQL problems, star-schema grain, and 15 stdlib/Polars Python problems.",
+        "topics": [
+          "SQL Guide",
+          "Python Problems",
+          "Dimensional grain"
+        ]
+      },
+      {
+        "name": "Week 2: Spark Internals & Lakehouse Storage",
+        "weeks": "Week 2",
+        "milestone": "Diagnose 620 MB BroadcastExchange, 199/200 skew, Delta DVs, CDF, and SCD2 late splits.",
+        "topics": [
+          "Spark Lab",
+          "Broadcast & AQE",
+          "Delta & Iceberg"
+        ]
+      },
+      {
+        "name": "Week 3: Operate, Debug & DataOps",
+        "weeks": "Week 3",
+        "milestone": "Work 20 production incident runbooks, cursor-crash recovery, Airflow/dbt backfills, and FinOps.",
+        "topics": [
+          "Troubleshooting",
+          "DataOps Recovery",
+          "Cost & FinOps"
+        ]
+      },
+      {
+        "name": "Week 4: Design & Mixed Timed Mocks",
+        "weeks": "Week 4",
+        "milestone": "Complete 6 core system design cases + all 3 timed mock rounds (45m, 30m, 60m).",
+        "topics": [
+          "System Design",
+          "Mock Interviews",
+          "Company Research"
+        ]
+      }
+    ],
+    "handsOn": {
+      "title": "End-to-End Learn → Practise → Design → Operate",
+      "repo": "data-engineering-handbook",
+      "description": "Reproduce the CDC dedup & cursor-crash labs locally and verify outputs."
+    },
+    "capstone": "Complete all three timed mock rounds with >85% observable rubric score.",
+    "examQsCount": 95
+  },
+  {
+    "id": "prep-30d-staff-architect",
+    "slug": "30-day-staff-principal-architect-prep",
+    "title": "30-Day Staff & Principal Data Architect Defence Route",
+    "icon": "layers",
+    "badge": "30-Day Architect",
+    "weeks": 4,
+    "difficulty": "ARCHITECT",
+    "prerequisites": "Senior DE experience owning production data platforms",
+    "description": "30-day defence route focused on capacity math, multi-tenant isolation, 40% FinOps cuts, batch-to-stream shadow cutovers, and mid-interview constraint shocks.",
+    "progress": 0,
+    "skills": [
+      "Sizing Math",
+      "Distributed Consistency",
+      "Multi-Tenant Governance",
+      "FinOps",
+      "Migration Cutover"
+    ],
+    "phases": [
+      {
+        "name": "Week 1: Sizing Math & Engine Trade-offs",
+        "weeks": "Week 1",
+        "milestone": "Master decimal throughput math, broadcast vs SMJ, and DuckDB/Spark/ClickHouse/Fabric trade-offs.",
+        "topics": [
+          "Platform Choices",
+          "Spark Lab",
+          "Broadcast & Skew math"
+        ]
+      },
+      {
+        "name": "Week 2: High-Throughput Streaming & Consistency",
+        "weeks": "Week 2",
+        "milestone": "Defend 50k/s CDC order-state, Kafka EOS boundaries, inventory oversell prevention, and 48h replays.",
+        "topics": [
+          "CDC 50k/s",
+          "Kafka boundaries",
+          "Inventory consistency"
+        ]
+      },
+      {
+        "name": "Week 3: Migrations, Multi-Tenancy & FinOps",
+        "weeks": "Week 3",
+        "milestone": "Design batch-to-stream shadow runs, legacy EDW cutover, whale-tenant isolation, and 40% cost cuts.",
+        "topics": [
+          "Meta shadow methodology",
+          "Multi-tenant isolation",
+          "40% FinOps plan"
+        ]
+      },
+      {
+        "name": "Week 4: 60-Min Architecture Defences",
+        "weeks": "Week 4",
+        "milestone": "Whiteboard 12 full L4 designs cold and handle every mid-interview shock cleanly.",
+        "topics": [
+          "Whiteboards",
+          "60-min Design Mock",
+          "Behavioural Defence"
+        ]
+      }
+    ],
+    "handsOn": {
+      "title": "12 Flagship L4 Architecture Defences + 5 Extreme Blocks",
+      "repo": "moderndataengineer",
+      "description": "Complete /architecture scenarios with blank-board rehearsals on /whiteboards."
+    },
+    "capstone": "Defend 3 unseen 60-minute architecture shocks including sizing math, rollback, and reversal conditions.",
+    "examQsCount": 125
+  },
+  {
     "id": "path-powerbi-pl300",
     "slug": "powerbi-pl300",
     "title": "1. Microsoft Power BI Data Analyst (PL-300)",

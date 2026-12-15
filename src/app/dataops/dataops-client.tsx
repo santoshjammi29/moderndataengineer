@@ -43,25 +43,25 @@ interface DataOpsClientProps {
   initialData: DataOpsDataset;
 }
 
-type TabType = "connectivity" | "cicd" | "lifecycle" | "diagram";
-const DATAOPS_VALID_TABS: readonly TabType[] = ["connectivity", "cicd", "lifecycle", "diagram"];
+type TabType = "lifecycle" | "connectivity" | "cicd" | "diagram" | "recovery";
+const DATAOPS_VALID_TABS: readonly TabType[] = ["lifecycle", "connectivity", "cicd", "diagram", "recovery"];
 
 export function DataOpsClient({ initialData }: DataOpsClientProps) {
   const searchParams = useSearchParams();
   const searchKey = searchParams.toString();
 
   const [currentTab, setCurrentTab] = useState<TabType>(() =>
-    resolveQueryParam(searchParams, "tab", DATAOPS_VALID_TABS, "connectivity")
+    resolveQueryParam(searchParams, "tab", DATAOPS_VALID_TABS, "lifecycle")
   );
 
   useEffect(() => {
-    setCurrentTab(resolveQueryParam(new URLSearchParams(searchKey), "tab", DATAOPS_VALID_TABS, "connectivity"));
+    setCurrentTab(resolveQueryParam(new URLSearchParams(searchKey), "tab", DATAOPS_VALID_TABS, "lifecycle"));
   }, [searchKey]);
 
   usePopstateSync(
     useCallback(() => {
       setCurrentTab(
-        resolveQueryParam(new URLSearchParams(window.location.search), "tab", DATAOPS_VALID_TABS, "connectivity")
+        resolveQueryParam(new URLSearchParams(window.location.search), "tab", DATAOPS_VALID_TABS, "lifecycle")
       );
     }, [])
   );
@@ -69,7 +69,7 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
   const setTab = (tab: TabType) => {
     setCurrentTab(tab);
     pushUrlQuery((params) => {
-      if (tab === "connectivity") {
+      if (tab === "lifecycle") {
         params.delete("tab");
       } else {
         params.set("tab", tab);
@@ -183,57 +183,20 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
 
       {/* DOUBLE-LINE TOP SLICERS & FILTERS DECK */}
       <div className="space-y-2 p-2.5 sm:p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] shadow-xs mb-3">
-        {/* LINE 1: PRIMARY TAB NAVIGATION - Styled after media_1792228927376_5ece2e88.png */}
+        {/* Ordered DataOps Tabs: Delivery lifecycle → Connections & secrets → CI/CD → Deployment flow → Recovery */}
         <div className="flex items-center gap-1 overflow-x-auto scrollbar-none p-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] max-w-fit shadow-xs pb-0.5">
           <button
-            onClick={() => setTab("connectivity")}
-            className={cn(
-              "flex items-center gap-2 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 whitespace-nowrap cursor-pointer",
-              currentTab === "connectivity"
-                ? "bg-blue-600 text-white shadow-xs"
-                : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-            )}
-          >
-            <Network size={14} />
-            <span>1. Tool Connectivity &amp; Secrets</span>
-            <span className={cn(
-              "text-[10px] px-1.5 py-0.2 rounded-full font-bold",
-              currentTab === "connectivity" ? "bg-white/20 text-white" : "bg-[var(--surface-3)] text-[var(--muted-foreground)]"
-            )}>
-              {initialData.connectivity.length}
-            </span>
-          </button>
-
-          <button
-            onClick={() => setTab("cicd")}
-            className={cn(
-              "flex items-center gap-2 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 whitespace-nowrap cursor-pointer",
-              currentTab === "cicd"
-                ? "bg-blue-600 text-white shadow-xs"
-                : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-            )}
-          >
-            <GitBranch size={14} />
-            <span>2. CI/CD Alternatives &amp; Pipelines</span>
-            <span className={cn(
-              "text-[10px] px-1.5 py-0.2 rounded-full font-bold",
-              currentTab === "cicd" ? "bg-white/20 text-white" : "bg-[var(--surface-3)] text-[var(--muted-foreground)]"
-            )}>
-              {initialData.cicdAlternatives.length}
-            </span>
-          </button>
-
-          <button
+            type="button"
             onClick={() => setTab("lifecycle")}
             className={cn(
               "flex items-center gap-2 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 whitespace-nowrap cursor-pointer",
               currentTab === "lifecycle"
-                ? "bg-blue-600 text-white shadow-xs"
+                ? "bg-blue-700 text-white shadow-xs"
                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             )}
           >
             <Workflow size={14} />
-            <span>3. End-to-End Project Lifecycle</span>
+            <span>1. Delivery Lifecycle</span>
             <span className={cn(
               "text-[10px] px-1.5 py-0.2 rounded-full font-bold",
               currentTab === "lifecycle" ? "bg-white/20 text-white" : "bg-[var(--surface-3)] text-[var(--muted-foreground)]"
@@ -243,19 +206,71 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
           </button>
 
           <button
+            type="button"
+            onClick={() => setTab("connectivity")}
+            className={cn(
+              "flex items-center gap-2 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 whitespace-nowrap cursor-pointer",
+              currentTab === "connectivity"
+                ? "bg-blue-700 text-white shadow-xs"
+                : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            )}
+          >
+            <Network size={14} />
+            <span>2. Connections &amp; Secrets</span>
+            <span className={cn(
+              "text-[10px] px-1.5 py-0.2 rounded-full font-bold",
+              currentTab === "connectivity" ? "bg-white/20 text-white" : "bg-[var(--surface-3)] text-[var(--muted-foreground)]"
+            )}>
+              {initialData.connectivity.length}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setTab("cicd")}
+            className={cn(
+              "flex items-center gap-2 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 whitespace-nowrap cursor-pointer",
+              currentTab === "cicd"
+                ? "bg-blue-700 text-white shadow-xs"
+                : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            )}
+          >
+            <GitBranch size={14} />
+            <span>3. CI/CD</span>
+            <span className={cn(
+              "text-[10px] px-1.5 py-0.2 rounded-full font-bold",
+              currentTab === "cicd" ? "bg-white/20 text-white" : "bg-[var(--surface-3)] text-[var(--muted-foreground)]"
+            )}>
+              {initialData.cicdAlternatives.length}
+            </span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setTab("diagram")}
             className={cn(
               "flex items-center gap-2 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 whitespace-nowrap cursor-pointer",
               currentTab === "diagram"
-                ? "bg-blue-600 text-white shadow-xs"
+                ? "bg-blue-700 text-white shadow-xs"
                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             )}
           >
             <Layers size={14} />
-            <span>4. Interactive Architecture Diagram</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-              Whiteboard
-            </span>
+            <span>4. Deployment Flow</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setTab("recovery")}
+            className={cn(
+              "flex items-center gap-2 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 whitespace-nowrap cursor-pointer",
+              currentTab === "recovery"
+                ? "bg-emerald-700 text-white shadow-xs"
+                : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            )}
+          >
+            <ShieldCheck size={14} />
+            <span>5. Recovery</span>
           </button>
         </div>
 
@@ -1147,6 +1162,61 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
             </div>
           </div>
         </div>
+      )}
+
+      {/* TAB 5: RECOVERY & BREAKING SCHEMA CHANGE WALKTHROUGH */}
+      {currentTab === "recovery" && (
+        <section aria-labelledby="dataops-recovery-heading" className="space-y-4">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] p-4 sm:p-5 space-y-3">
+            <h2 id="dataops-recovery-heading" className="text-base sm:text-lg font-bold text-[var(--foreground)]">
+              Breaking Schema Change Walkthrough: PR → Rollout → Failed Consumer → Repair → Rollback
+            </h2>
+            <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              Scenario: A team migrates <code className="font-mono">gold.orders.amount_cents (INT)</code> to{" "}
+              <code className="font-mono">amount_decimal (DECIMAL(18,4))</code> across 12 downstream dbt, Spark, and Power BI consumers.
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-3 pt-2">
+              {[
+                {
+                  step: "1. Pull Request & Contract Gate",
+                  detail: "Expand-and-Contract PR adds amount_decimal while keeping amount_cents intact. CI runs dbt Slim CI (state:modified+ --defer) + ODCS schema diff via keyless OIDC.",
+                  command: "dbt build --select state:modified+ --defer --state ./prod-manifest",
+                },
+                {
+                  step: "2. Write-Audit-Publish Rollout",
+                  detail: "DABs deploys with run_as Service Principal to a staging branch/table. Value-invariant audit verifies ABS(amount_decimal * 100 - amount_cents) = 0 before atomic swap.",
+                  command: "databricks bundle deploy -t prod && databricks bundle run wap_orders_audit -t prod",
+                },
+                {
+                  step: "3. Failed Consumer Detection",
+                  detail: "Downstream Finance BI fails because a legacy view broke or an Expand math bug slipped 100x values. Compare DESCRIBE HISTORY versions immediately.",
+                  command: "DESCRIBE HISTORY gold.orders LIMIT 5;",
+                },
+                {
+                  step: "4. Instant Rollback",
+                  detail: "Restore Gold metadata atomically in seconds via Delta Time Travel so BI and ML consumers recover without waiting for a full recompute.",
+                  command: "RESTORE TABLE gold.orders TO VERSION AS OF 418;",
+                },
+                {
+                  step: "5. Idempotent Data Repair",
+                  detail: "Fix the transform bug in PR, replay affected dates from immutable Bronze into staging, verify key-grain reconciliation diff = 0, then re-publish.",
+                  command: "MERGE INTO gold.orders t USING stg_repaired s ON t.order_id = s.order_id WHEN MATCHED THEN UPDATE SET *",
+                },
+              ].map((s) => (
+                <div key={s.step} className="p-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] flex flex-col justify-between space-y-2">
+                  <div className="space-y-1">
+                    <h3 className="text-xs font-bold text-[var(--foreground)]">{s.step}</h3>
+                    <p className="text-[11px] text-[var(--muted-foreground)] leading-relaxed">{s.detail}</p>
+                  </div>
+                  <pre className="p-2 rounded-lg bg-[var(--surface-1)] border border-[var(--border)] text-[10px] font-mono overflow-x-auto text-[var(--foreground)]">
+                    {s.command}
+                  </pre>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       )}
     </div>
   );

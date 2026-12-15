@@ -40,6 +40,8 @@ export interface ArchitectureDiagramItem {
   technicalMechanisms?: string[];
   failureModesAndTriage?: string[];
   governanceAndCompliance?: string[];
+  predictNextPrompt?: string;
+  traceSteps?: string[];
 }
 
 export const architectureDiagrams: ArchitectureDiagramItem[] = 
@@ -50,6 +52,13 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
     "subtitle": "Single SaaS Lakehouse with Zero Data Duplication, Multi-Engine Compute, and Cross-Cloud Shortcuts",
     "category": "Fabric & Power BI",
     "image": "/diagrams/fabric_onelake_architecture.webp",
+    "predictNextPrompt": "Before expanding: if a nightly Spark job leaves 1,420 tiny Parquet files under an F64 Direct Lake model, what happens on the next Power BI query?",
+    "traceSteps": [
+      "1. Bronze Delta rows land in ADLS Gen2 / OneLake via Shortcuts (zero copy).",
+      "2. Silver deduplicates CDC ties & applies OPTIMIZE VORDER to keep Parquet file count < 1,000.",
+      "3. Direct Lake frames Parquet columns straight into VertiPaq memory (< 25 GB F64 guardrail).",
+      "4. If uncompacted (> 1,000 files), Direct Lake silently falls back to DirectQuery (~18s latency)."
+    ],
     "tags": [
       "Microsoft Fabric",
       "OneLake",

@@ -1,5 +1,97 @@
 [
   {
+    "id": "de-oral-cursor-crash-idempotency",
+    "problemId": "pipeline-cursor-crash-recovery",
+    "source": "Worked Interview Sequence",
+    "category": "DATA ENGINEERING",
+    "niche": "Idempotency & Crash Recovery",
+    "difficulty": "HARD",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Reliability & Recovery",
+    "question": "A pipeline wrote 420k rows to Gold, crashed before updating its watermark cursor, and retried while a backfill ran. How do you diagnose, recover, and prevent recurrence across SQL, Streaming, and dbt?",
+    "oralAnswer": "First confirm duplicate batch ingestion vs join fan-out by grouping on natural key + ingestion_run_id. Pause overlapping runs, rebuild affected dates from immutable Bronze into staging, verify counts/sums, and atomically replace partitions. Permanently eliminate split-brain commits using single-transaction SQL MERGE+cursor updates, Delta txnAppId/txnVersion for streaming, and merge/insert_overwrite + concurrency locks in dbt.",
+    "misconception": "Thinking retry logic alone makes a pipeline reliable when the underlying sink uses blind APPEND mode.",
+    "answer": "**Diagnosis:** Distinct `ingestion_run_id` values for the same `payment_id` prove duplicate batch writes; a single `run_id` with multiplied rows proves join fan-out.\n\n**Engine Comparison:**\n- **SQL Warehouse**: Wrap target `MERGE` and cursor advance in one `BEGIN TRAN ... COMMIT TRAN`.\n- **Structured Streaming**: Use Delta `txnAppId` + `txnVersion` (epoch ID) so replayed micro-batches commit at most once.\n- **dbt Incremental**: Switch from `append` to `merge` or `insert_overwrite` with a `unique_key` and serialize overlapping backfills.",
+    "followUps": [
+      {
+        "level": "L3",
+        "prompt": "How do you prevent a historical 7-day backfill from accidentally moving the live watermark cursor backwards?",
+        "answer": "Advance the cursor monotonically (`CASE WHEN @batch_max > current_hwm THEN @batch_max ELSE current_hwm END`) or decouple backfill execution from the live cursor table completely."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Idempotent table writes in Delta Lake",
+        "url": "https://docs.databricks.com/aws/en/delta/idempotent-writes",
+        "publisher": "Databricks Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "de-oral-broadcast-vs-smj",
+    "problemId": "spark-broadcast-decision",
+    "source": "Worked Interview Sequence",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Broadcast Decision & OOM Prevention",
+    "difficulty": "HARD",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Spark Join Strategies",
+    "question": "A Parquet dimension is 80 MB compressed on disk, yet Spark UI shows a 620 MB BroadcastExchange and jobs fail with OOM under 4 concurrent queries. Why did raising broadcastTimeout fail, and how do you decide between broadcast and SortMergeJoin?",
+    "oralAnswer": "Compressed Parquet size misleads: deserialised into a JVM hash map it inflated nearly 8x to 620 MB, and 4 concurrent queries hold ~2.48 GB of broadcast memory per executor plus driver heap pressure. Raising broadcastTimeout never cures memory exhaustion. Measure projected columns, post-filter selectivity, driver headroom, and fact shuffle skew — prune/filter the dimension first or switch to SortMergeJoin with AQE.",
+    "misconception": "Comparing compressed disk file size to `autoBroadcastJoinThreshold` or increasing `broadcastTimeout` when the root cause is memory exhaustion.",
+    "answer": "**Mechanism:** BroadcastExchange collects rows to the driver and builds an uncompressed `UnsafeHashedRelation` broadcast to every executor. Always inspect `EXPLAIN FORMATTED` and Spark UI SQL `BroadcastExchange data size`.\n\n**Decision Rule:** Project only needed join/attribute columns and push filters BEFORE joining. If observed post-pruning `concurrent_queries × exchange_bytes` still threatens driver or executor memory headroom, remove forced `broadcast()` hints and let SortMergeJoin + AQE handle the join safely.",
+    "followUps": [
+      {
+        "level": "L4",
+        "prompt": "What condition would reverse your choice back to BroadcastHashJoin?",
+        "answer": "If pruning 26 unused wide string columns and filtering active rows shrinks the observed BroadcastExchange from 620 MB down to <50 MB while the fact table is multi-TB and unbucketed, pruned broadcast eliminates a massive network shuffle safely."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Spark SQL Performance Tuning",
+        "url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html",
+        "publisher": "Apache Spark Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "de-oral-cdc-ties-deletes",
+    "problemId": "cdc-latest-live-order",
+    "source": "Worked Interview Sequence",
+    "category": "DATA ENGINEERING",
+    "niche": "CDC Deduplication, Ties & Tombstones",
+    "difficulty": "HARD",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "CDC & Replay Safety",
+    "question": "How do you compute the latest live status per order from out-of-order CDC events with tied timestamps, deletes, and replays — and prevent late updates from resurrecting deleted orders?",
+    "oralAnswer": "Quarantine NULL keys first, deduplicate exact replays, then rank ALL operations (including DELETE) per order_id using (event_ts DESC, source_seq DESC) before suppressing winning deletes. Across batches, persist soft-delete tombstones (or a last-applied-version store) and guard MERGE so older events never overwrite a newer committed (event_ts, seq).",
+    "misconception": "Filtering `WHERE op <> 'DELETE'` before ROW_NUMBER() or physically deleting rows from Silver without retaining version ordering metadata.",
+    "answer": "**Mechanism:** Ranking before filtering deletes ensures a newer DELETE suppresses an older UPSERT. Using `DENSE_RANK() = 1` over distinct `(order_id, utc, seq, op, status)` also detects conflicting payloads on the exact same ordering key so they route to quarantine rather than silently falling back to an older sequence.\n\n**Cross-Batch Safety:** Retain soft-delete tombstones (`is_deleted = true, last_utc, last_seq`) until past the maximum upstream replay + late-arrival SLA, and guard ingestion against replays older than the tombstone purge horizon.",
+    "followUps": [
+      {
+        "level": "L3",
+        "prompt": "What if two rows arrive with the exact same (order_id, utc, seq) but one says PAID and one says CANCELLED?",
+        "answer": "Never pick arbitrarily and never fall back to seq-1. Quarantine both rows as a conflicting payload and hold that order for reconciliation."
+      },
+      {
+        "level": "L4",
+        "prompt": "At 50,000 events/s (800 B each) with 5x peaks, what is the raw daily volume and how do you run a 48h replay without missing a 2-minute live SLA?",
+        "answer": "40 MB/s sustained, 3.456 TB/day raw, 200 MB/s peak, and 6.912 TB for a 48h replay. Isolate the replay onto a dedicated batch cluster reading immutable Bronze into a reconciled staging merge rather than saturating the live Kafka consumer."
+      }
+    ],
+    "sources": [
+      {
+        "title": "row_number ranking window function",
+        "url": "https://docs.databricks.com/gcp/en/sql/language-manual/functions/row_number",
+        "publisher": "Databricks Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
     "id": "scraped-q-1",
     "source": "General Data Engineering",
     "category": "Big Data",
@@ -40368,5 +40460,203 @@
     "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn tightly coupled medallion architectures, an upstream data corruption (e.g., source ERP pushes malformed billing records) cascades through Bronze, pollutes Silver, and overwrites Gold dimensional tables, blinding executive Power BI dashboards and breaking operational downstream APIs.\n\n1. **The Circuit Breaker Pattern**:\n   - Borrowed from electrical engineering and distributed microservices (Michael Nygard).\n   - A **Circuit Breaker** monitors the health of data flowing between pipeline stages.\n   - **3 Circuit States**:\n     - **CLOSED (Normal Operation)**: Data flows freely from Bronze -> Silver -> Gold. Success metrics reset failure counters.\n     - **OPEN (Tripped / Broken)**: If upstream error rates or schema corruption exceed a threshold (e.g., > 5% row validation errors or null primary keys), the circuit **trips OPEN**:\n       - Immediate halt: Downstream Silver and Gold refresh jobs are aborted immediately.\n       - Upstream data lands safely in Bronze raw storage, but does NOT propagate.\n       - Incident alerts fire with high severity.\n       - **Graceful Degradation**: Downstream Power BI semantic models and user-facing dashboards continue serving the previous day's intact Gold snapshot rather than displaying corrupted or half-loaded data!\n     - **HALF-OPEN (Recovery Mode)**: When the next batch arrives or a fix is deployed, the circuit evaluates a small canary batch. If valid, the circuit resets to CLOSED.\n\n### Phase 2: Implementation & Production Code Artifacts\nBelow is the Circuit Breaker implementation governing Silver-to-Gold promotion:\n\n```python\n# circuit_breaker.py: Lakehouse Resilience Gatekeeper\nclass LakehouseCircuitBreaker:\n    def __init__(self, failure_threshold_pct: float = 5.0):\n        self.failure_threshold_pct = failure_threshold_pct\n\n    def evaluate_and_gate(self, df, primary_key: str, source_stage: str) -> bool:\n        '''Evaluates batch health. Trips circuit if anomaly thresholds are breached.'''\n        total_rows = df.count()\n        if total_rows == 0:\n            print(f\"⚠️ Circuit Warning: Empty batch received from {source_stage}.\")\n            return True\n            \n        # Check 1: Null Primary Keys\n        null_keys = df.filter(F.col(primary_key).isNull()).count()\n        null_pct = (null_keys / total_rows) * 100\n        \n        # Check 2: Volume Anomaly (Batch size < 10% of historical average)\n        if null_pct > self.failure_threshold_pct:\n            # TRIP THE CIRCUIT\n            error_msg = (\n                f\"🚨 CIRCUIT BREAKER TRIPPED! Stage: {source_stage}. \"\n                f\"Null {primary_key} rate is {null_pct:.2f}% (Threshold: {self.failure_threshold_pct}%). \"\n                f\"Halting downstream promotion to protect Gold analytics.\"\n            )\n            self._trip_circuit(error_msg)\n            raise RuntimeError(error_msg)\n            \n        print(f\"✅ Circuit CLOSED. Batch health verified: {total_rows} rows, {null_pct:.2f}% nulls.\")\n        return True\n\n    def _trip_circuit(self, message: str):\n        # Update shared control plane flag (e.g., Azure SQL, Cosmos, or Unity Catalog control table)\n        spark.sql(f'''\n            MERGE INTO control.circuit_state AS target\n            USING (SELECT 'SILVER_TO_GOLD' AS circuit_name, 'OPEN' AS state, CURRENT_TIMESTAMP() AS tripped_at) AS src\n            ON target.circuit_name = src.circuit_name\n            WHEN MATCHED THEN UPDATE SET target.state = src.state, target.tripped_at = src.tripped_at\n            WHEN NOT MATCHED THEN INSERT (circuit_name, state, tripped_at) VALUES (src.circuit_name, src.state, src.tripped_at)\n        ''')\n        # Trigger PagerDuty / Teams notification\n        print(f\"ALERT SENT: {message}\")\n\n# Usage in Orchestration Pipeline\nbreaker = LakehouseCircuitBreaker(failure_threshold_pct=2.0)\nsilver_df = spark.table(\"lakehouse_prod.silver.fact_orders_staged\")\n\n# If this throws, execution halts before Gold table is touched!\nbreaker.evaluate_and_gate(silver_df, primary_key=\"order_id\", source_stage=\"Silver Staging\")\n\n# Safe promotion to Gold\nsilver_df.write.format(\"delta\").mode(\"append\").saveAsTable(\"lakehouse_prod.gold.fact_orders\")\n```\n\n### Phase 3: Production Pitfalls, Anti-Patterns & Failure Modes\n- **The Deadlock Circuit Trap**: A circuit breaker trips OPEN on a legitimate business anomaly (e.g., Black Friday 10x volume surge flagging as a false-positive volume anomaly). If there is no manual override mechanism, the pipeline stays halted forever. Always build an administrative bypass flag (`--ignore-circuit-breaker`) for on-call data architects.\n- **Tripping After Overwriting Gold**: Evaluating the circuit breaker *after* invoking `df.write.mode(\"overwrite\").saveAsTable(\"gold.table\")`. By the time the check runs, the Gold layer has already been wiped! The circuit breaker must be an **immutable gatekeeper before the write action**.\n\n### Phase 4: High-Pressure Interview Talking Points\n- *What is the role of a Circuit Breaker in a Medallion Lakehouse?* To prevent data corruption from cascading across layers by aborting downstream writes when data anomalies exceed safety thresholds, allowing consumers to serve the last-known-good Gold snapshot.\n- *What are the three states of a Circuit Breaker?* CLOSED (normal operation), OPEN (tripped/halted), and HALF-OPEN (testing canary recovery).",
     "domain": "Data Lakehouse & Architecture",
     "subdomain": "Enterprise Architecture Resilience"
+  },
+  {
+    "id": "de-dataops-5step-lifecycle-001",
+    "source": "Beginner-to-Prod DataOps Guide",
+    "category": "DataOps & CI/CD",
+    "niche": "5-Step DataOps & DevSecOps Lifecycle",
+    "difficulty": "ARCHITECT",
+    "question": "How do classic DevOps tools (Docker, Terraform, Jenkins/GitHub Actions, Kubernetes) map to a modern 5-step Lakehouse DataOps & DevSecOps lifecycle?",
+    "answer": "### 1. Side-by-Side DevOps → DataOps Mapping\n- **Docker** → Multi-stage non-root distroless containers (`uv`/Python/dbt/Airflow) ensuring laptop-to-prod parity.\n- **Terraform** → `azurerm ~> 4.0` with remote Blob lease state locking, `use_oidc = true`, Checkov policy scans, and Private Endpoints.\n- **GitHub Actions / Azure Pipelines** → Keyless OIDC CI/CD, build-once immutable artifacts, Databricks Asset Bundles (DABs), and dbt Slim CI.\n- **Kubernetes / Serverless** → Auto-scaling Lakeflow Serverless Compute or Private AKS for Airflow/Flink/FastAPI.\n- **DevSecOps** → 4-layer secret scanning (Gitleaks, CI, Push Protection, OIDC), Trivy/Cosign/SBOM, and Unity Catalog RLS/masking.\n\n### 2. Promotion & Safety Gates\nPromote immutable artifacts across `DEV → TEST → SIT → UAT → PROD` using Write-Audit-Publish (WAP) data quality gates and separate `[READ-ONLY]` triage from `[MUTATING]` recovery during SEV-1 incidents."
+  },
+  {
+    "id": "de-dataops-keyless-oidc-002",
+    "source": "Beginner-to-Prod DataOps Guide",
+    "category": "DataOps & CI/CD",
+    "niche": "Keyless OIDC & Terraform State",
+    "difficulty": "HARD",
+    "question": "Why should enterprise DataOps pipelines replace static Service Principal secrets with Keyless OIDC Workload Identity Federation and saved Terraform plan artifacts?",
+    "answer": "### 1. Eliminating Static Credentials\nStatic client secrets and Databricks PATs create leak risks and scheduled rotation outages. With OIDC (`use_oidc = true`, `use_azuread_auth = true`), GitHub Actions or Azure Pipelines exchanges a short-lived signed JWT scoped to a specific repo/environment for temporary cloud tokens.\n\n### 2. Preventing Plan-to-Apply Drift\nRunning `terraform plan -out=tfplan` in CI, scanning it with Checkov, and uploading `tfplan` as an immutable artifact ensures the approved diff is applied verbatim (`terraform apply tfplan`) under Azure Blob lease locking, eliminating time-of-check-to-time-of-use (TOCTOU) drift."
+  },
+  {
+    "id": "de-dataops-dabs-dbt-slim-ci-003",
+    "source": "Beginner-to-Prod DataOps Guide",
+    "category": "DataOps & CI/CD",
+    "niche": "DABs & dbt Slim CI",
+    "difficulty": "HARD",
+    "question": "How do Databricks Asset Bundles (DABs) and dbt Slim CI work together to deliver fast, deterministic multi-environment lakehouse deployments?",
+    "answer": "### 1. Databricks Asset Bundles (DABs)\n`databricks.yml` defines Lakeflow Jobs, pipelines, and Unity Catalog schemas as code with parameterized targets (`dev`, `staging`, `prod`). Production targets enforce `run_as` Service Principals so jobs never depend on individual user identities. CI runs `databricks bundle validate -t dev` on PRs and deploys promoted bundles via OIDC.\n\n### 2. dbt Slim CI (`state:modified+ --defer`)\nInstead of rebuilding hundreds of models per PR, CI downloads the production `manifest.json` and runs `dbt build --select state:modified+ --defer --state prod-artifacts/`. Only modified models and downstream dependents are built/tested, cutting CI compute by 70–95% while enforcing dbt Model Contracts."
+  },
+  {
+    "id": "de-dataops-wap-sev1-triage-004",
+    "source": "Beginner-to-Prod DataOps Guide",
+    "category": "DataOps & CI/CD",
+    "niche": "WAP & SEV-1 Incident Triage",
+    "difficulty": "ARCHITECT",
+    "question": "How do Write-Audit-Publish (WAP) and the 12-Step SEV-1 Incident Triage methodology protect production Gold tables from silent corruption and botched rollbacks?",
+    "answer": "### 1. Write-Audit-Publish (WAP)\nTransformations write to an isolated staging table or branch, execute automated quality/contract gates (row counts, grain uniqueness, null thresholds, financial reconciliation), and atomically publish to Gold only when every check passes.\n\n### 2. 12-Step SEV-1 Incident Triage\n- Strictly tag and separate **`[READ-ONLY]`** diagnostics (KQL logs, Spark UI stage metrics, `DESCRIBE HISTORY`) from **`[MUTATING]`** recovery commands.\n- Confirm blast radius and last-known-good Delta version before mutating state.\n- Recover deterministically via `RESTORE TABLE ... TO VERSION AS OF <N>` or DABs/DACPAC rollback, then close with a blameless RCA and regression test."
+  },
+  {
+    "id": "de-devsecops-4layer-secrets-005",
+    "source": "Beginner-to-Prod DataOps Guide",
+    "category": "Security & Governance",
+    "niche": "DevSecOps & Supply-Chain Security",
+    "difficulty": "HARD",
+    "question": "Describe the 4-layer secret scanning defense-in-depth model and how Cosign/SBOM hardening secures containerized data pipelines.",
+    "answer": "### 1. 4-Layer Secret Scanning\n1. **Local Pre-Commit**: Gitleaks in `.pre-commit-config.yaml` blocks secrets before commit.\n2. **CI Pipeline**: Automated Gitleaks + SAST/SCA + Checkov on every PR.\n3. **Git Push Protection**: Remote platform rejects pushes containing high-entropy tokens.\n4. **Runtime Zero-Trust**: Keyless OIDC + Key Vault RBAC eliminate static secrets entirely.\n\n### 2. Container Supply-Chain Hardening\nBuild multi-stage non-root distroless Docker images, scan with `trivy image` (failing on CRITICAL/HIGH CVEs), emit a CycloneDX/SPDX SBOM, and sign the image digest with keyless Sigstore Cosign before deploying to AKS or serverless runtimes."
+  },
+  {
+    "id": "de-spark-wave-math-sizing-006",
+    "source": "DataEngineerWiki Spark Mastery",
+    "category": "Spark & Databricks Performance",
+    "niche": "Cluster Wave-Sizing Math",
+    "difficulty": "HARD",
+    "question": "How do you use Spark wave-sizing math to diagnose idle cores alongside heavy shuffle disk spill on an 800 GB stage?",
+    "answer": "### 1. Wave-Sizing Formula\nTotal executor cores $C$ process tasks in waves of $C$ parallel tasks. If `spark.sql.shuffle.partitions` is too small (e.g., 200 for 800 GB), each partition holds ~4 GB, overwhelming per-core execution memory and causing severe Tungsten shuffle disk spill.\n\n### 2. Right-Sizing Partitions & Waves\nTarget **128 MB–256 MB per shuffle partition** (~3,200–6,400 partitions for 800 GB) and align partition count to an integer multiple of total cluster cores $C$ (e.g., 2–4x $C$) so the final wave does not leave 80% of cores idle. Enable AQE (`spark.sql.adaptive.coalescePartitions.enabled=true`) to coalesce post-shuffle small partitions automatically."
+  },
+  {
+    "id": "de-spark-join-fanout-reconciliation-007",
+    "source": "Settlement Reconciliation Lab",
+    "category": "Spark & Databricks Performance",
+    "niche": "Join Fan-Out & Grain Verification",
+    "difficulty": "HARD",
+    "question": "A payment settlement pipeline suddenly reports a 90% revenue overstatement in Gold. How do you diagnose Spark join fan-out and execute an idempotent Delta replay?",
+    "answer": "### 1. Grain Verification & Fan-Out Diagnosis\nCompare pre-join and post-join row counts (`df_left.count()` vs `df_joined.count()`). A many-to-many join on a non-unique dimension key (e.g., un-deduplicated SCD Type 2 rows missing `is_current = true` or effective-date range predicates) multiplies fact amounts.\n\n### 2. Deterministic Delta Replay\n- Fix the join predicate to enforce 1:1 or N:1 grain and add an automated post-join row-count assertion.\n- Inspect `DESCRIBE HISTORY` to locate the last-known-good version.\n- Execute an idempotent `MERGE INTO` or `replaceWhere` partition overwrite (or `RESTORE TABLE` followed by replay) so re-running the batch produces identical totals."
+  },
+  {
+    "id": "de-delta-deletion-vectors-merge-008",
+    "source": "DataEngineerWiki Spark Mastery",
+    "category": "Delta Lake & Storage",
+    "niche": "Deletion Vectors & Write Amplification",
+    "difficulty": "MEDIUM",
+    "question": "How do Delta Lake Deletion Vectors (DVs) eliminate write amplification during frequent MERGE/UPDATE/DELETE operations, and when are tombstones physically removed?",
+    "answer": "### 1. Copy-on-Write vs Merge-on-Read with Deletion Vectors\nWithout Deletion Vectors, updating 1 row in a 1 GB Parquet file rewrites the entire 1 GB file (massive write amplification). With `delta.enableDeletionVectors = true`, Delta writes a lightweight Roaring Bitmap tombstone sidecar file marking the old row deleted and writes only the new/updated row to a new small Parquet file.\n\n### 2. Physical Compaction\nReaders filter out tombstoned rows on the fly. Physical removal happens asynchronously when `OPTIMIZE` (or Predictive Optimization / `REORG TABLE ... APPLY (PURGE)`) rewrites affected files, followed by `VACUUM` after the retention window."
+  },
+  {
+    "id": "de-dataops-docker-multistage-009",
+    "source": "Beginner-to-Prod DataOps Guide",
+    "category": "DataOps & CI/CD",
+    "niche": "Hardened Multi-Stage Docker",
+    "difficulty": "MEDIUM",
+    "question": "Why should data engineering pipelines (dbt, Airflow, FastAPI, PySpark tests) use multi-stage non-root Docker builds with `uv` instead of single-stage `python:latest` images?",
+    "answer": "### 1. Security & Attack Surface Reduction\nSingle-stage images ship compilers (`gcc`), shells, package managers, and run as `root` (UID 0). A multi-stage build installs dependencies in a builder stage using `uv sync --frozen --no-dev` and copies only `.venv` + `src/` into a slim/distroless runtime running as `USER 10001`.\n\n### 2. Speed & Determinism\n- Image size drops by 60–80%, cutting AKS/Airflow pod startup latency.\n- Lockfile-pinned builds pass `trivy image --severity CRITICAL,HIGH --exit-code 1` reliably and eliminate 'works on my laptop' drift."
+  },
+  {
+    "id": "de-dataops-terraform-checkov-pe-010",
+    "source": "Beginner-to-Prod DataOps Guide",
+    "category": "DataOps & CI/CD",
+    "niche": "Terraform, Checkov & Private Endpoints",
+    "difficulty": "HARD",
+    "question": "How do you prevent public network exposure and infrastructure drift when provisioning ADLS Gen2, Databricks, and Key Vault with Terraform?",
+    "answer": "### 1. Preventive Policy-as-Code (Checkov)\nRun `checkov -d .` and scan the compiled `tfplan.json` in CI to fail any PR that sets `public_network_access_enabled = true`, disables soft-delete/purge protection on Key Vault, or omits Private Endpoints.\n\n### 2. Zero-Trust Networking & Drift Detection\n- Deploy Private Endpoints + Private DNS Zones (`privatelink.dfs.core.windows.net`) with Databricks VNet Injection (NPIP).\n- Schedule a nightly read-only `terraform plan -detailed-exitcode` workflow to alert on out-of-band portal click-ops drift."
+  },
+  {
+    "id": "de-dataops-build-once-5env-011",
+    "source": "Beginner-to-Prod DataOps Guide",
+    "category": "DataOps & CI/CD",
+    "niche": "5-Environment Promotion & Build-Once",
+    "difficulty": "HARD",
+    "question": "How do you structure a 5-environment (`DEV → TEST → SIT → UAT → PROD`) lakehouse promotion pipeline using Build-Once immutability?",
+    "answer": "### 1. Build Once, Promote Everywhere\nOn merge to `main`, CI builds Python wheels, Docker images (pinned by `@sha256` digest), DACPACs, and DABs bundles **once** and publishes them to an immutable artifact registry.\n\n### 2. Environment Gates & Parameterization\n- `DEV → TEST → SIT`: Automated deployment + integration/dbt contract tests.\n- `UAT → PROD`: Protected by GitHub/AzDO Environment approvals (CAB), Exclusive Lock (serializing prod releases), and parameterized `databricks.yml` targets (`run_as` Service Principal) so zero code is recompiled between UAT and PROD."
+  },
+  {
+    "id": "de-dataops-kql-triage-012",
+    "source": "Beginner-to-Prod DataOps Guide",
+    "category": "DataOps & CI/CD",
+    "niche": "KQL Incident Diagnostics",
+    "difficulty": "MEDIUM",
+    "question": "During a SEV-1 nightly batch outage across ADF, Databricks, and Key Vault, how do you use KQL in Log Analytics to isolate the root cause without mutating production?",
+    "answer": "### 1. `[READ-ONLY]` First Principle\nBefore re-running any pipeline, execute version-controlled KQL queries in Azure Log Analytics:\n- Query `ADFPipelineRun` and `ADFActivityRun` filtered by `Status == 'Failed'` to grab the exact `RunId` and error code.\n- Correlate `DatabricksJobs` / `DatabricksClusters` for Spot eviction or Driver OOM (exit code 137).\n- Check `AzureDiagnostics | where ResourceProvider == 'MICROSOFT.KEYVAULT' and ResultSignature == 'Forbidden'` for RBAC/token expiry.\n\n### 2. Safe Handoff to Recovery\nOnly after confirming blast radius and last-known-good state do you execute peer-reviewed `[MUTATING]` recovery commands."
+  },
+  {
+    "id": "de-dataops-dacpac-rollback-013",
+    "source": "Beginner-to-Prod DataOps Guide",
+    "category": "DataOps & CI/CD",
+    "niche": "DACPAC & Delta Time Travel Rollbacks",
+    "difficulty": "HARD",
+    "question": "Compare rollback strategies for relational SQL Server/Synapse schemas (DACPAC) versus Delta Lake Gold tables during a failed production release.",
+    "answer": "### 1. Delta Lake Gold Tables (Instant Atomic Rollback)\nDelta's ACID transaction log retains historical snapshots. Run `DESCRIBE HISTORY gold.fact_settlements` (`[READ-ONLY]`), verify the pre-release version, and execute `RESTORE TABLE gold.fact_settlements TO VERSION AS OF <N>` (`[MUTATING]`).\n\n### 2. SQL Server / Synapse (Expand-Contract + DACPAC)\nRelational DDL drops are destructive. Always use `BlockOnPossibleDataLoss=true` in `SqlPackage`, follow the **Expand-Contract** pattern (add new columns first, backfill, switch readers, drop old columns in a later release), and roll back by re-deploying the previous immutable `.dacpac` or restoring a point-in-time backup."
+  },
+  {
+    "id": "de-devsecops-15min-leak-response-014",
+    "source": "Beginner-to-Prod DataOps Guide",
+    "category": "Security & Governance",
+    "niche": "15-Minute Credential Leak Runbook",
+    "difficulty": "ARCHITECT",
+    "question": "A developer accidentally pushes an Azure Service Principal secret or Databricks PAT to a public GitHub repo. Walk through the 15-minute credential revocation runbook.",
+    "answer": "### Minute 0–5: Immediate Containment (`[MUTATING]`)\n- Assume the secret is already harvested by automated bots (usually within seconds).\n- Immediately revoke the PAT in Databricks / delete the SP credential in Entra ID and rotate any dependent Key Vault secrets.\n\n### Minute 5–10: Blast Radius Audit (`[READ-ONLY]`)\n- Query Entra ID Sign-In Logs, Key Vault `AzureDiagnostics`, and Databricks `system.access.audit` from the commit timestamp to revocation time for anomalous IPs or table reads.\n\n### Minute 10–15: Eradication & Prevention\n- Rewrite Git history (`git filter-repo`), force-push, and enable GitHub Push Protection + pre-commit Gitleaks + migration to keyless OIDC so static secrets cannot recur."
+  },
+  {
+    "id": "de-devsecops-envelope-encryption-015",
+    "source": "Beginner-to-Prod DataOps Guide",
+    "category": "Security & Governance",
+    "niche": "Envelope Encryption & Unity Catalog Masking",
+    "difficulty": "HARD",
+    "question": "How do Envelope Encryption (DEK + KEK) and Unity Catalog Dynamic Column Masking work together to protect PII in a multi-tenant lakehouse?",
+    "answer": "### 1. Storage Layer: Envelope Encryption\nParquet/Delta files in ADLS Gen2 are encrypted with fast symmetric AES-256 Data Encryption Keys (DEKs), which are wrapped by a Customer-Managed Key (KEK) inside Azure Key Vault HSM. This protects data at rest and allows instant cryptographic revocation.\n\n### 2. Query Layer: Unity Catalog RLS & Column Masking\nEven authorized compute cannot expose raw PII to general analysts. Unity Catalog attaches SQL masking UDFs (`SET MASK`) and row filters (`SET ROW FILTER`) using `is_account_group_member('pii_readers')`, dynamically redacting columns and filtering tenant rows across SQL, PySpark, and Power BI."
+  },
+  {
+    "id": "de-spark-autoloader-checkpoint-016",
+    "source": "DataEngineerWiki Spark Mastery",
+    "category": "Spark & Databricks Performance",
+    "niche": "Auto Loader & Schema Evolution",
+    "difficulty": "HARD",
+    "question": "What happens if an upstream source adds a new column and changes an integer column to string in a Databricks Auto Loader Bronze stream, and how do you handle it without losing data?",
+    "answer": "### 1. Zero-Data-Loss Configuration\nConfigure Auto Loader with `cloudFiles.schemaEvolutionMode = 'addNewColumns'` (or `'rescue'`) and `cloudFiles.schemaLocation` on durable cloud storage.\n- New columns trigger a controlled schema evolution (stream restarts automatically on Databricks Lakeflow Jobs with the updated schema).\n- Type-mismatched values (e.g., string in an integer column) are captured in the `_rescued_data` JSON column instead of corrupting the table or dropping records.\n\n### 2. Operational Guardrail\nMonitor `_rescued_data IS NOT NULL` counts in Silver quality gates and never delete the RocksDB checkpoint directory without a documented idempotent backfill plan."
+  },
+  {
+    "id": "de-spark-liquid-clustering-migration-017",
+    "source": "DataEngineerWiki Spark Mastery",
+    "category": "Delta Lake & Storage",
+    "niche": "Liquid Clustering vs Z-Ordering",
+    "difficulty": "HARD",
+    "question": "When should you migrate a Delta table from static `PARTITIONED BY` + `ZORDER BY` to Liquid Clustering (`CLUSTER BY`), and how do you execute the migration safely?",
+    "answer": "### 1. When to Migrate\nMigrate when tables suffer from small-file explosions (<32 MB files from over-partitioning), skewed partitions, expensive full-partition Z-Order rewrites, or evolving BI filter predicates.\n\n### 2. Safe Migration Path\n- For new tables: define `CLUSTER BY (col1, col2)` directly (up to 4 columns) and enable Predictive Optimization.\n- For existing partitioned tables: create a new Liquid-Clustered table via CTAS/DEEP CLONE (since static partitioning cannot be altered in-place to Liquid Clustering), validate row counts/checksums, and swap via Unity Catalog table rename or view cutover."
+  },
+  {
+    "id": "de-spark-photon-finops-018",
+    "source": "DataEngineerWiki Spark Mastery",
+    "category": "Spark & Databricks Performance",
+    "niche": "Photon Cost Break-Even FinOps",
+    "difficulty": "HARD",
+    "question": "Enabling Photon on a Databricks ETL job doubled the hourly DBU rate but only reduced runtime by 15%. Why did total cost increase, and how do you fix it?",
+    "answer": "### 1. Why Cost Increased\nPhoton costs ~2x DBU/hour, so it only breaks even when wall-clock runtime drops by >40–50%. A 15% speedup means most of the stage fell back to the JVM or Python—typically caused by Python UDFs, RDD APIs, driver-side `collect()`, or external REST calls.\n\n### 2. Remediation & FinOps Verification\n- Inspect the Spark UI SQL/DAG plan for non-Photon operators.\n- Rewrite Python UDFs into native Spark SQL expressions or Arrow/Pandas UDFs, or disable Photon on Python-heavy stages.\n- Verify net dollar impact using `system.billing.usage` joined with `system.lakeflow.job_run_timeline`."
+  },
+  {
+    "id": "de-finscale-adf-watermark-019",
+    "source": "FinScale Production Chronicles",
+    "category": "Data Pipelines & Ingestion",
+    "niche": "Metadata-Driven ADF & Idempotent Watermarks",
+    "difficulty": "HARD",
+    "question": "How do you design a metadata-driven Azure Data Factory (ADF) ingestion framework that handles 200+ SQL Server tables with safe watermark retries and dead-letter routing?",
+    "answer": "### 1. Control Table & Dynamic Pipeline\nStore source table, watermark column, last committed watermark, and SLA tier in a SQL control table. A single parameterized `ForEach` ADF pipeline reads active metadata, extracts incremental ranges (`watermark > last_wm AND watermark <= new_wm`), and writes Parquet to ADLS Gen2 Bronze.\n\n### 2. Idempotency & Failure Isolation\n- Commit `new_wm` to the control table **only after** the Copy Activity succeeds.\n- On retry, overwrite the deterministic run-partition path so duplicate files are never created, and route schema/connection failures to a dead-letter alert table without blocking healthy tables."
+  },
+  {
+    "id": "de-finscale-fabric-direct-lake-020",
+    "source": "FinScale Production Chronicles",
+    "category": "Analytics, BI & AI",
+    "niche": "Fabric Direct Lake & Fallback Triage",
+    "difficulty": "HARD",
+    "question": "A Power BI semantic model running in Microsoft Fabric Direct Lake mode suddenly degrades from 400ms to 18 seconds. How do you diagnose DirectQuery fallback and restore sub-second performance?",
+    "answer": "### 1. Common DirectQuery Fallback Triggers\nDirect Lake transcodes Delta Parquet columns directly into VertiPaq memory, but silently falls back to DirectQuery when:\n- Table row count, Parquet file count, or row-group count exceeds SKU guardrails (e.g., thousands of uncompacted small files).\n- SQL views or unsupported SQL endpoint security policies are referenced instead of native Delta tables.\n\n### 2. Fix & Prevention\n- Run `OPTIMIZE` with V-Order on Gold Delta tables to consolidate small files into optimal row groups.\n- Set `DirectLakeBehavior = DirectLakeOnly` in staging to catch fallback immediately during CI/UAT."
+  },
+  {
+    "id": "de-python-banking-decimal-outbox-021",
+    "source": "Python Full-Stack Banking Platform",
+    "category": "Python Data Engineering",
+    "niche": "Banking Decimal Precision & Outbox Pattern",
+    "difficulty": "ARCHITECT",
+    "question": "Why are IEEE-754 floats forbidden in Python banking ledgers, and how does the Transactional Outbox pattern prevent dual-write data loss between FastAPI/PostgreSQL and Kafka?",
+    "answer": "### 1. Exact Financial Arithmetic\nBinary floats cannot represent base-10 fractions accurately (`0.1 + 0.2 == 0.30000000000000004`), causing cumulative reconciliation breaks. Use `decimal.Decimal` with `ROUND_HALF_EVEN` (banker's rounding) and `NUMERIC(19,4)` in PostgreSQL.\n\n### 2. Transactional Outbox\nIf a FastAPI service commits to PostgreSQL and then crashes before publishing to Kafka, the Lakehouse misses the transaction. Writing the double-entry ledger rows and an `outbox_events` row in the **same** ACID database transaction—and streaming `outbox_events` via Debezium CDC—guarantees at-least-once delivery with consumer idempotency."
+  },
+  {
+    "id": "de-python-polars-arrow-reconciliation-022",
+    "source": "Python Full-Stack Banking Platform",
+    "category": "Python Data Engineering",
+    "niche": "Polars, Arrow & DuckDB Reconciliation",
+    "difficulty": "MEDIUM",
+    "question": "How do Polars, Apache Arrow, and DuckDB enable single-node, zero-copy financial reconciliation of 50M+ ledger rows without spinning up a Spark cluster?",
+    "answer": "### 1. Zero-Copy Columnar Interchange\nPolars (Rust-based lazy execution) and DuckDB (vectorized C++ SQL) both speak the Apache Arrow columnar memory format natively. Passing data between them requires zero serialization or memory copying.\n\n### 2. Practical Reconciliation Workflow\n- Scan partitioned Parquet/Delta files lazily (`pl.scan_parquet(...)`) with predicate and projection pushdown.\n- Execute exact `Decimal` aggregations and anti-joins to detect missing or mismatched settlement entries in seconds on a single 16 GB node at a fraction of distributed cluster cost."
   }
 ]

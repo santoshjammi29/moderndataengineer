@@ -21,7 +21,17 @@
     ],
     "technical_depth_rationale": "Evaluates the deep intersection of physical clock drift physics, relativistic time uncertainty bounds, optical transit latency, and strict linearizable serializability invariants.",
     "expected_solution_path": "Decouple leader lease validation from global commit-wait intervals by adopting a Hybrid Logical Clock (HLC) parameterized by dynamically degraded physical bounds, combined with local Read-Lease Handover and transaction reordering. First, implement a local monotonic hardware clock bound using CPU cycle counters (RDTSC calibrated against local TSC-deadline timers) to guarantee local monotonicity even when physical oscillator drift accelerates. Second, for hot-key transactions, shift from physical commit-wait to a Logical Dependency Commit Pipeline: transactions obtain a physical timestamp reservation but release row locks immediately to an in-memory speculative execution graph. Downstream reads on the same node observe the uncommitted state under a speculative transaction token; if the transaction coordinator fails to certify the commit after the 2*epsilon uncertainty window elapses, the speculative graph is unrolled using a pre-allocated write-ahead undo log. Third, implement regional mastership migration using Flexible Paxos (reducing write quorum to local region + 1 nearby fast witness, e.g., Frankfurt + Zurich) so that commit wait intervals only block local write acknowledgments rather than cross-continental quorum acknowledgments.",
-    "failure_mode": "Silent linearizability inversion where a financial transaction committed in Tokyo at real physical time T appears to occur *after* an independent transaction committed in Frankfurt at T + 5ms, permitting double-spend exploits across continents."
+    "failure_mode": "Silent linearizability inversion where a financial transaction committed in Tokyo at real physical time T appears to occur *after* an independent transaction committed in Frankfurt at T + 5ms, permitting double-spend exploits across continents.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for TrueTime Drift Uncertainty Bounds and GPS Lock Failure during Leap Second Smearing. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for TrueTime Drift Uncertainty Bounds and GPS Lock Failure during Leap Second Smearing and respects the stated constraints (Cannot use NTP fallback: NTP asymmetric routing over transatlantic fiber introduces up to 35ms of unmeasurable time variance, which would silently violate strict serializability.; Cannot shard hot accounts: Single-account linearizability requires single-key atomic mutability; sharding across multiple keys would mandate multi-shard Two-Phase Commit across WAN, increasing commit duration to >250ms.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S2-C3-DFM",
@@ -44,7 +54,17 @@
     ],
     "technical_depth_rationale": "Tests understanding of distributed consensus edge cases where network topology violates the symmetric connectivity assumptions inherent in standard textbook Raft implementations.",
     "expected_solution_path": "Implement a four-pronged defense: First, integrate the Raft Pre-Vote protocol with Check-Quorum validation. Before a follower increments its term to initiate an election, it must broadcast a non-disruptive `PreVote` RPC; a node will only grant a pre-vote if it has not received a valid leader heartbeat within the minimum election timeout. Second, enforce bidirectional heartbeat health matrices: each node piggybacks its observed connectivity graph onto AppendEntries RPCs; if Leader A observes that Followers B and C cannot hear its broadcasts despite A receiving their replies, A voluntarily initiates a graceful leadership handover to a fully connected node before its lease expires. Third, deploy application-level TCP keep-alive probes using `TCP_USER_TIMEOUT` set to 800ms alongside Linux raw socket ICMP generation to force immediate kernel socket termination on unacknowledged egress traffic, preventing silent half-open buffers. Fourth, decouple read leases from physical leader identity by utilizing distributed Paxos quorum leases with monotonic fencing tokens validated at the storage engine level.",
-    "failure_mode": "Cluster-wide split-brain thrashing where no node can sustain leadership for longer than 500ms, driving catalog availability to 0% and causing multi-terabyte transactional rollback loops."
+    "failure_mode": "Cluster-wide split-brain thrashing where no node can sustain leadership for longer than 500ms, driving catalog availability to 0% and causing multi-terabyte transactional rollback loops.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for Asymmetric Half-Open TCP Partition Cascades and Raft Leader Lease Flapping. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for Asymmetric Half-Open TCP Partition Cascades and Raft Leader Lease Flapping and respects the stated constraints (Cannot simply increase election timeout to 10 seconds: Doing so directly violates the 3-second recovery SLA mandated for financial audit metadata.; Cannot use centralized ZooKeeper/etcd watchdog: Introducing an external coordinator creates a recursive consensus dependency with identical failure modes across WAN.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S3-C2-DHW",
@@ -67,7 +87,17 @@
     ],
     "technical_depth_rationale": "Forces deep analysis into Linux storage subsystem internals, user-space virtual memory alignment, direct memory access (DMA) channel packetization, and solid-state NAND controller block physics.",
     "expected_solution_path": "Re-engineer the I/O engine to use Linux `io_uring` with registered fixed buffers (`IORING_REGISTER_BUFFERS`) and polled I/O mode (`IORING_SETUP_IOPOLL`), completely eliminating kernel interrupt handling and syscall context switches. Allocate the user-space ring buffer using huge pages (2MB or 1GB) with explicit memory alignment via `posix_memalign` to 4096-byte boundaries, ensuring every contiguous memory slice maps to a single physical NVMe DMA scatter-gather list (SGL) entry without split-PCIe TLP transactions. To eliminate SSD controller NAND garbage collection spikes, deploy NVMe Zoned Namespaces (ZNS) or implement continuous stream-aware over-provisioning (30% raw capacity reservation) combined with active user-space log-structured segment deletion (`blkdiscard`) scheduled during deterministic idle micro-windows, pinning the SSD's internal WAF to 1.05 and avoiding random block-erase collisions during active log appends.",
-    "failure_mode": "Catastrophic p99.99 tail latency inflation causing consensus heartbeat lease dropouts, triggering false follower elections and secondary node crashes under sustained 2M ops/sec load."
+    "failure_mode": "Catastrophic p99.99 tail latency inflation causing consensus heartbeat lease dropouts, triggering false follower elections and secondary node crashes under sustained 2M ops/sec load.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for Direct I/O Zero-Copy WAL Ring-Buffer Alignment over Gen5 NVMe Microsecond Jitter. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for Direct I/O Zero-Copy WAL Ring-Buffer Alignment over Gen5 NVMe Microsecond Jitter and respects the stated constraints (Cannot use buffered I/O with background fsync: Buffered I/O leaves uncommitted writes vulnerable to OS kernel panics and power loss, violating zero data loss (RPO=0) requirements.; Cannot simply add battery-backed DRAM write cache controllers: Enterprise security policies strictly prohibit proprietary external hardware caches without certified cryptographic tamper-resistance.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S2-C3-DSE",
@@ -90,7 +120,17 @@
     ],
     "technical_depth_rationale": "Demands mathematical mastery of Flexible Paxos intersection theory applied to global WAN latency topologies, balancing election cost against steady-state write latency.",
     "expected_solution_path": "Structure the 7 nodes into an asymmetric grid where Phase 2 (write quorum) size is minimized to 2 or 3 geographically contiguous nodes, while Phase 1 (election quorum) size is expanded to N - |Q2| + 1. Specifically, designate a primary operational cluster of 3 proximate regions (e.g., US-East, US-West, Ireland, where maximum pairwise RTT is <75ms). Define the Phase 2 write quorum as Q2 = 2 nodes within this fast operational triangle. To maintain the intersection invariant |Q1| + |Q2| > 7, the Phase 1 election quorum must consist of Q1 = 7 - 2 + 1 = 6 nodes. Under steady-state operations, writes require confirmation from only 2 fast regions (e.g., US-East + Ireland: ~65ms RTT), completely eliminating Tokyo and São Paulo from the synchronous write path. When a leader fails, the election protocol must contact 6 of the 7 global nodes, paying a one-time 280ms latency penalty to guarantee it observes at least one node containing the most recently committed Phase 2 entry. To handle double-region failures without stalling, deploy local witness nodes in secondary metropolitan zones (e.g., Frankfurt and US-Central) as non-voting log sinks that can be dynamically promoted to write-quorum status via atomic reconfiguration commands.",
-    "failure_mode": "Mathematical quorum intersection violation leading to dual leaders simultaneously committing contradictory log entries to separate partitions of the global state machine."
+    "failure_mode": "Mathematical quorum intersection violation leading to dual leaders simultaneously committing contradictory log entries to separate partitions of the global state machine.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for Flexible Paxos Quorum Asymmetry in Planetary Multi-Region Topologies. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for Flexible Paxos Quorum Asymmetry in Planetary Multi-Region Topologies and respects the stated constraints (Cannot use single-region primary with asynchronous replication: Financial compliance mandates zero data loss (RPO=0) even if an entire continental zone suffers total physical destruction.; Cannot rely on dynamic geo-DNS routing alone: DNS cache TTL staleness permits split-horizon client routing, violating single-master invariants.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S3-C2-DHW",
@@ -113,7 +153,17 @@
     ],
     "technical_depth_rationale": "Probes the limits of TCP congestion control math (loss-based vs delay-based), Bandwidth-Delay Product (BDP) physics, and Linux kernel network subsystem tuning at ultra-high bandwidth-delay products.",
     "expected_solution_path": "First, calculate the exact Bandwidth-Delay Product (BDP): 400 Gbps * 0.078s = 3.9 GB. Set Linux socket buffer maximums (`net.core.rmem_max`, `net.core.wmem_max`) to at least 2 * BDP (8 GB) to allow full pipe saturation. Second, configure BBRv3 with an aggressive maximum pacing gain ceiling and set `net.ipv4.tcp_bbr_extra_acked_gain` to handle jitter. Third, prevent switch bufferbloat by enabling Fair Queueing with Packet Pacing (`fq` qdisc) via `tc qdisc add dev eth0 root fq pacing`, enforcing hardware-pushed microsecond packet spacing that eliminates bursty packet clumps at the NIC layer. Fourth, enable Explicit Congestion Notification (ECN) on both sender and receiver hosts (`net.ipv4.tcp_ecn = 1`) and configure Data Center TCP (DCTCP) or ECN marking thresholds (CoDel / RED) on the local border routers to mark CE (Congestion Experienced) bits before switch FIFO buffers exceed 5% occupancy. Fifth, enable TCP selective acknowledgment (SACK) with FACK disabled and optimize NIC hardware Large Receive Offload (LRO) / Generic Receive Offload (GRO) to coalesce packets into 64KB super-buffers without interrupting the CPU.",
-    "failure_mode": "Chronic TCP sawtooth collapse or persistent bufferbloat rendering transatlantic replication unable to keep up with CDC ingress volume, resulting in unbounded disk spooling and eventual node disk exhaustion."
+    "failure_mode": "Chronic TCP sawtooth collapse or persistent bufferbloat rendering transatlantic replication unable to keep up with CDC ingress volume, resulting in unbounded disk spooling and eventual node disk exhaustion.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for BBRv3 vs CUBIC Bufferbloat and Queue Collapse over 400Gbps Transatlantic Backbones. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for BBRv3 vs CUBIC Bufferbloat and Queue Collapse over 400Gbps Transatlantic Backbones and respects the stated constraints (Cannot increase optical buffer size on intermediate switches: Hardware switches are managed by dark-fiber telecom consortiums with immutable firmware configurations.; Cannot use UDP-based unverified streaming: Regulatory auditing demands byte-exact, in-order TCP delivery with cryptographic TLS 1.3 encapsulation.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S2-C3-DHW",
@@ -136,7 +186,17 @@
     ],
     "technical_depth_rationale": "Requires hardware-level mastery of lossless Ethernet fabrics, RDMA transport layer state machines, and distributed queue routing algorithms.",
     "expected_solution_path": "Implement a dual-tier mitigation combining Dynamic PFC Deadlock Detection with ECN-based Congestion Notification (DCQCN). First, configure hardware switch ASICs with aggressive PFC Deadlock Watchdog timers (set to 5ms); when a port receives continuous PAUSE frames exceeding this threshold, the switch temporarily transitions that queue to lossy mode and drops incoming packets to break the cyclical buffer wait graph, transmitting an explicit CNP (Congestion Notification Packet) back to the sender. Second, implement multi-queue Virtual Lanes or utilize Up/Down routing algorithms on the Clos network to enforce an acyclic buffer dependency graph. Third, tune DCQCN parameters on the Mellanox/NVIDIA ConnectX NICs: configure `np_cnp_prio`, set target rate reduction factor `alpha` and recovery factor `beta` to react to ECN marking on switch queues *before* switch buffers reach the PFC PAUSE threshold (e.g., set ECN marking at 20% buffer occupancy, PFC PAUSE at 70% occupancy). This ensures 99.999% of congestion is resolved via rate throttling at the sending NIC without ever firing physical Ethernet PAUSE frames.",
-    "failure_mode": "Permanent fabric-wide PFC freeze halting all inter-node communication, requiring manual power-cycling of hundreds of physical switches and risking corrupted consensus state recovery."
+    "failure_mode": "Permanent fabric-wide PFC freeze halting all inter-node communication, requiring manual power-cycling of hundreds of physical switches and risking corrupted consensus state recovery.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for RoCEv2 Priority Flow Control Deadlock Loops in Multi-Tier Spine-Leaf Fabrics. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for RoCEv2 Priority Flow Control Deadlock Loops in Multi-Tier Spine-Leaf Fabrics and respects the stated constraints (Cannot drop PFC entirely and run lossy Ethernet: Standard RoCEv2 over lossy network experiences severe go-back-N retransmission penalties, increasing p99 consensus latency from 12 microseconds to 45 milliseconds.; Cannot use InfiniBand: Hardware architecture is locked to standard commodity Ethernet leaf-spine whitebox switches running SONiC.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S1-C3-DHW",
@@ -159,7 +219,17 @@
     ],
     "technical_depth_rationale": "Investigates low-level microarchitectural memory bus semantics, store buffers, non-temporal streaming instructions, and physical hardware power-fail protections.",
     "expected_solution_path": "Leverage Intel eADR (Enhanced Asynchronous DRAM Refresh) or AMD equivalent platforms. Under standard ADR, only the memory controller write queues are protected by battery/capacitor holdup during power failure, requiring software to explicitly flush CPU cache lines (`clwb`) into the memory controller domain. Under eADR, the entire CPU L1/L2/L3 cache hierarchy is included in the battery-backed persistent domain; when power loss occurs, the hardware automatically dumps the entire processor cache to NVDIMM NAND. Therefore, the commit path can completely eliminate all expensive `clwb` and `clflushopt` instructions. The consensus commit path is simplified to standard cached memory writes followed by an `sfence` instruction to guarantee write ordering. To eliminate the write-combining buffer stall from C-state transitions, configure Linux CPU power governors with latency-sensitive DMA constraints via `/dev/cpu_dma_latency` set to 0, preventing worker CPU cores from entering deep sleep states (C3/C6) while remaining within safe thermal operational bounds during continuous micro-burst execution.",
-    "failure_mode": "Silent data loss on host power failure due to unflushed write-combining buffers, leading to corrupt or missing WAL entries upon recovery and unresolvable consensus state divergences."
+    "failure_mode": "Silent data loss on host power failure due to unflushed write-combining buffers, leading to corrupt or missing WAL entries upon recovery and unresolvable consensus state divergences.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for Persistent Memory NVDIMM Flush Mechanics and Write-Combining Buffer Invalidation. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for Persistent Memory NVDIMM Flush Mechanics and Write-Combining Buffer Invalidation and respects the stated constraints (Cannot use NVMe SSDs instead: Even PCIe Gen5 NVMe has a physical minimum latency of ~10 microseconds, which exceeds the entire end-to-end SLA budget.; Cannot disable CPU power management (C-states) permanently: Data center thermal envelope limits (TDP per rack capped at 35kW) enforce strict CPU power governor policies.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S2-C3-DSE",
@@ -182,7 +252,17 @@
     ],
     "technical_depth_rationale": "Requires deep understanding of decentralized multi-master consensus mechanics, graph-theoretic conflict resolution, and the algorithmic limitations of dependency-based ordering protocols.",
     "expected_solution_path": "Implement a three-layer conflict reduction and deterministic cycle-breaking architecture: First, enforce Epoch-Based Monotonic Key Space Partitioning: assign static coordinator ownership affinities to distinct key ranges using consistent hashing; coordinators outside the primary hash slot must forward mutation intents to the primary regional coordinator via multiplexed streaming RPCs, reducing concurrent conflicting proposals by 90%. Second, introduce an Invariant-Preserving Sequence Vector (Timestamp Tiebreaker): when coordinator A proposes T1 and observes concurrent proposal T2, it does not assign a mutual dependency if T2's Lamport timestamp is lower; instead, it enforces an immediate asymmetric dependency rule based on a deterministic hash of (Transaction ID, Lamport Time, Node ID). This mathematical total ordering guarantees that cyclic dependencies (A -> B and B -> A) are impossible at proposal time. Third, limit Tarjan's SCC traversal depth by batching transactions into discrete, bounded micro-epochs (e.g., 5ms intervals); dependencies crossing epoch boundaries are resolved via pre-allocated monotonic commit sequence barriers, bounding topological sorting time to <100 microseconds.",
-    "failure_mode": "Catastrophic dependency recursion leading to transaction processing deadlock, memory exhaustion from uncommitted speculative transaction graphs, and complete cluster halting."
+    "failure_mode": "Catastrophic dependency recursion leading to transaction processing deadlock, memory exhaustion from uncommitted speculative transaction graphs, and complete cluster halting.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for Egalitarian Paxos (EPaxos) Dependency Graph Cycle Collapses at Scale. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for Egalitarian Paxos (EPaxos) Dependency Graph Cycle Collapses at Scale and respects the stated constraints (Cannot fall back to single-leader Raft: A dedicated leader forces all writes from Asia and Europe to transit across the globe, imposing a permanent 180ms latency floor.; Cannot use coarse-grained table-level locking: Multi-tenant workloads require row-level atomicity across millions of independent accounts.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S2-C3-DHW",
@@ -205,7 +285,17 @@
     ],
     "technical_depth_rationale": "Tests understanding of multi-socket computer architecture, Non-Uniform Memory Access (NUMA), cache-coherency protocols (MOESI), and hardware-aware systems engineering.",
     "expected_solution_path": "Implement strict NUMA-Per-Node Shared-Nothing Partitioning: Divide each physical dual-socket server into two completely independent, isolated software broker instances, each strictly pinned to a single NUMA socket using `numactl --cpunodebind=X --membind=X`. Each instance manages its own independent NIC interface (via PCIe SR-IOV virtual functions or dedicating dual 100Gbps ports pinned directly to the root complex of each respective socket). Second, within each socket, allocate thread-local lock-free ring buffers (LMAX Disruptor pattern) aligned to 64-byte cache lines with 64-byte padding on either side of write cursors to eliminate false sharing. Third, configure Linux kernel hugepages (1GB pages) allocated strictly on local NUMA nodes (`/sys/devices/system/node/nodeX/hugepages/hugepages-1048576kB`), completely eliminating page table walks across the xGMI interconnect. Fourth, disable automatic NUMA balancing (`sysctl -w kernel.numa_balancing=0`) to prevent the OS kernel from migrating pages across sockets. This drops xGMI bus utilization to <5%, restoring sub-microsecond internal memory access latencies.",
-    "failure_mode": "Interconnect bus lockups and CPU pipeline stalls triggering false node heartbeat dropouts, cascading failovers, and consensus quorum loss."
+    "failure_mode": "Interconnect bus lockups and CPU pipeline stalls triggering false node heartbeat dropouts, cascading failovers, and consensus quorum loss.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for CPU NUMA Interconnect Bus Saturation in Multi-Socket Consensus Brokers. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for CPU NUMA Interconnect Bus Saturation in Multi-Socket Consensus Brokers and respects the stated constraints (Cannot disable one CPU socket: Disabling a socket cuts compute capacity and memory bandwidth by 50%, failing the cluster's aggregate throughput requirement.; Cannot use standard POSIX shared-memory mutexes across processes: Inter-process mutexes trigger inter-socket cache line invalidations on every lock acquisition.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S2-C3-DFM",
@@ -228,7 +318,17 @@
     ],
     "technical_depth_rationale": "Explores the dangerous boundary where local consensus log invariants collide with cloud object storage latency volatility and physical block device capacity limits.",
     "expected_solution_path": "Implement a Decoupled Progressive Checkpoint Engine with Tiered Local Compression and Dynamic Write Throttling: First, decouple snapshot creation from remote S3 upload: write snapshots strictly to a dedicated local sparse-file zstd-compressed staging directory on a separate physical volume; snapshot completion and Raft log truncation occur immediately once the local compressed image is verified (reducing WAL retention pressure by 80%). Second, implement an asynchronous background worker pool that transfers completed snapshots to S3 using adaptive rate limiting; if S3 degrades, snapshots accumulate in local cold partitions with deduplicated block indexing. Third, implement an automated Log Compaction Watermark Slicer: instead of taking monolithic 85GB full snapshots, adopt incremental LSM-tree-style checkpoints (similar to RocksDB SSTable checkpointing) where only modified key-range SSTables are frozen and hard-linked. This reduces snapshot I/O from 85GB to <2GB per cycle, allowing Raft log truncation to advance continuously every 60 seconds regardless of cloud storage upload durations. Fourth, implement predictive admission control: calculate remaining disk headroom against current ingestion rate and dynamically inject token-bucket delay to write requests when remaining disk capacity drops below 10%, guaranteeing graceful degradation rather than an uncontrolled hard crash.",
-    "failure_mode": "Physical NVMe volume hits 100% capacity, triggering emergency node crash, unrecoverable WAL corruption, and loss of consensus quorum across the cluster."
+    "failure_mode": "Physical NVMe volume hits 100% capacity, triggering emergency node crash, unrecoverable WAL corruption, and loss of consensus quorum across the cluster.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for Raft Log Compaction Snapshot Deadlocks during S3 Storage Spooling. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for Raft Log Compaction Snapshot Deadlocks during S3 Storage Spooling and respects the stated constraints (Cannot simply buy larger SSDs: Scale invariants at 500 nodes make physical disk expansion financially and operationally unviable for transient S3 degradation.; Cannot delete historical WAL entries before the snapshot confirms upload: Deleting WAL before S3 confirmation violates the recoverability invariant; a node crash during this window would leave the state machine unrecoverable.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S3-C3-DHW",
@@ -251,7 +351,17 @@
     ],
     "technical_depth_rationale": "Focuses on the critical physics of network hardware-to-CPU signaling, kernel NAPI interrupt processing, MSI-X interrupt distribution, and real-time CPU core scheduling.",
     "expected_solution_path": "Implement a surgically tuned NAPI and Static Interrupt Coalescing Architecture with Core Isolation: First, disable dynamic adaptive coalescing (`ethtool -C eth0 adaptive-rx off adaptive-tx off`) and set static micro-coalescing parameters: `rx-usecs 8` (8 microseconds max delay) and `rx-frames 16` (flush interrupt immediately after 16 packets arrive). This bounds the maximum hardware-induced latency to exactly 8 microseconds while preventing single-packet interrupt thrashing. Second, scale the NIC receive ring buffer to its hardware maximum (`ethtool -G eth0 rx 4096 tx 4096`) to absorb transient bursts during NAPI processing cycles. Third, isolate dedicated CPU cores using Linux kernel boot parameters `isolcpus=24-47 nohz_full=24-47 rcu_nocbs=24-47`. Pin the NIC's 24 MSI-X receive queues directly to these isolated cores on a 1:1 basis using `smp_affinity`. Fourth, tune the Linux kernel NAPI budget and gro parameters: `sysctl -w net.core.netdev_budget=600` and `sysctl -w net.core.netdev_budget_usecs=2000`, ensuring the kernel can process up to 600 packets per polling cycle before yielding the CPU. Fifth, enable busy-polling on the consensus socket (`SO_BUSY_POLL = 50`), allowing the application thread to poll the device queue directly without waiting for an interrupt when active requests are in flight.",
-    "failure_mode": "Interrupt storm livelock where CPUs spend 100% of cycles handling hardware interrupt entries, completely starving application logic and dropping network packets at the physical NIC FIFO."
+    "failure_mode": "Interrupt storm livelock where CPUs spend 100% of cycles handling hardware interrupt entries, completely starving application logic and dropping network packets at the physical NIC FIFO.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for Hardware Interrupt Coalescing and NAPI Starvation under Sub-Millisecond SLAs. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for Hardware Interrupt Coalescing and NAPI Starvation under Sub-Millisecond SLAs and respects the stated constraints (Cannot use full user-space kernel bypass (DPDK): Enterprise security and compliance mandates require host kernel network stack monitoring, audit logging, and iptables/eBPF firewall enforcement.; Cannot drop packet rate by batching at the producer: Upstream telemetry sources are hardware edge sensors that cannot buffer data without physical memory overflow.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S2-C3-DSE",
@@ -274,7 +384,17 @@
     ],
     "technical_depth_rationale": "Demands advanced knowledge of OS filesystem internal locking mechanics (ext4 journal locks, XFS Allocation Group locks), inode metadata serialization, and block allocation dynamics.",
     "expected_solution_path": "Eliminate filesystem metadata operations from the synchronous consensus path by implementing a Raw Block Device / Pre-Allocated Circular Ring File Engine: First, pre-allocate a fixed pool of contiguous segment files (e.g., 500 files of 64MB each, totaling 32GB) at cluster initialization using `fallocate(FALLOC_FL_ZERO_RANGE)`. Write all block mapping metadata to the filesystem journal during startup so that the inode block extents become 100% static and immutable. Second, implement a custom circular ring buffer index across these pre-allocated files. When a segment is obsolete, do NOT call `unlink()` or `fallocate(FALLOC_FL_PUNCH_HOLE)`. Instead, simply update a volatile in-memory compaction pointer and overwrite the old segment in-place from byte offset 0 when the ring wraps around. Third, format the volume with XFS configured with 64 Allocation Groups (`mkfs.xfs -d agcount=64`), mounting with `noatime,nodiratime,logbufs=8,logbsize=256k,allocsize=64M`. Fourth, isolate the WAL directory onto a dedicated physical NVMe namespace separated from the snapshot/database data directories, ensuring that state machine flushes and checkpoint writes never compete for the same physical PCIe controller channels or filesystem journaling structures.",
-    "failure_mode": "Kernel filesystem journal lock contention inducing catastrophic latency spikes that cascade across consensus heartbeats, leading to continuous leader election storms."
+    "failure_mode": "Kernel filesystem journal lock contention inducing catastrophic latency spikes that cascade across consensus heartbeats, leading to continuous leader election storms.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for Consensus Log Compaction Hole Punching and Linux File System Truncation Latency. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for Consensus Log Compaction Hole Punching and Linux File System Truncation Latency and respects the stated constraints (Cannot use a single massive pre-allocated file without compaction: Unbounded log growth will exhaust physical storage within 48 hours.; Cannot use memory-only storage: Strict zero-data-loss durability (RPO=0) mandates synchronous persistence to non-volatile physical storage before acknowledgment.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S3-C3-DHW",
@@ -297,7 +417,17 @@
     ],
     "technical_depth_rationale": "Requires master-level proficiency in x86 Total Store Order (TSO) microarchitecture, store buffer drainage mechanics, compiler instruction reordering, and C++11 atomic acquire/release semantics.",
     "expected_solution_path": "First, analyze the failure mechanism: Under x86 TSO, store-store and load-load operations are physically ordered, but compiler reordering can reorder non-atomic memory writes relative to atomic index updates unless explicit compiler barriers are enforced. Furthermore, if `tail` and `head` reside on the same 64-byte cache line (or within adjacent prefetcher lines), False Sharing forces continuous MESI cache-line invalidation traffic between the producer and consumer cores. Second, structure the ring buffer with explicit cache-line padding: pad the head and tail indices with 64 bytes (or 128 bytes to account for spatial prefetchers) of dead memory: `alignas(64) std::atomic<uint64_t> tail; char pad[64 - sizeof(tail)]; alignas(64) std::atomic<uint64_t> head;`. Third, write the producer memory pipeline using explicit Acquire-Release semantics: write payload bytes using standard stores, followed by `tail.store(next_tail, std::memory_order_release)`. On x86, a release store prevents compiler reordering and emits a simple `mov` instruction without requiring an expensive `MFENCE` or `lock` prefix, because x86 hardware store buffers naturally drain in FIFO order. Fourth, on the consumer side, load the tail index using `tail.load(std::memory_order_acquire)`, ensuring that all subsequent loads of the buffer payload execute after the acquire barrier. This guarantees that payload data is globally visible before the consumer reads the index, achieving full coherency at the maximum speed of silicon.",
-    "failure_mode": "Silent state machine divergence and corrupted consensus logs resulting in unrecoverable database split-brain with zero crash dumps or error logs."
+    "failure_mode": "Silent state machine divergence and corrupted consensus logs resulting in unrecoverable database split-brain with zero crash dumps or error logs.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for Hardware Memory Ordering, Store Buffers, and Lock-Free Ring Buffer Coherency. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for Hardware Memory Ordering, Store Buffers, and Lock-Free Ring Buffer Coherency and respects the stated constraints (Cannot use mutexes or spinlocks: Standard pthread locks introduce a minimum of 25ns latency per acquisition, capping maximum theoretical throughput at ~4M ops/sec per core.; Cannot use heavy sequential consistency barriers (`std::memory_order_seq_cst` or `MFENCE`) on every write: Full memory fences stall the CPU out-of-order execution engine, reducing throughput by 80%.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S2-C3-DFM",
@@ -320,7 +450,17 @@
     ],
     "technical_depth_rationale": "Forces architectural trade-off evaluation between read-side pruning efficiency (space-filling curves) and write-side compaction amplification in append-heavy lakehouse systems.",
     "expected_solution_path": "Implement Hierarchical Multi-Tier Liquid Clustering with Compaction Decoupling and Min/Max Metadata Indexing: First, transition from full-partition Z-ordering to incremental Liquid Clustering (or Delta Lake/Iceberg Sort-Order with bounded scopes). Do NOT attempt to sort active streaming ingestion partitions. Instead, implement a Medallion Ingestion Hierarchy: Ingest streaming micro-batches append-only into an un-clustered Staging (Bronze) tier with zero sorting overhead (WAF = 1.0). Second, deploy an asynchronous compaction worker that groups immutable historical micro-batches into 1-hour epochs and applies space-filling curves ONLY once an epoch is frozen and closed to further appends. Third, within the active 1-hour tier, utilize Puffin metadata sidecars or Parquet Column Index structures (page-level min/max statistics and bloom filters on `customer_id` and `device_id`) instead of physically re-writing data files. Analytical engines prune un-clustered files using page indexes without requiring physical data reorganization. Fourth, enforce an exponential tiering compaction strategy (similar to RocksDB size-tiered compaction): merge 1-hour clustered files into 1-day Z-ordered files only during low-traffic off-peak maintenance windows, capping total steady-state write amplification factor below 2.2x.",
-    "failure_mode": "Cascading OCC commit retry loops that cause streaming ingestion pipelines to crash with OutOfMemory errors, resulting in multi-hour data outages."
+    "failure_mode": "Cascading OCC commit retry loops that cause streaming ingestion pipelines to crash with OutOfMemory errors, resulting in multi-hour data outages.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for Z-Ordering Compaction Write Amplification Collapsing Real-Time Ingestion. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for Z-Ordering Compaction Write Amplification Collapsing Real-Time Ingestion and respects the stated constraints (Cannot disable multi-dimensional clustering entirely: Disabling Z-ordering increases analytical query data scan volume by 40x, violating the 2-second dashboard SLA.; Cannot use traditional database B-Trees: B-Trees cannot be maintained over cloud object storage (S3/ADLS) due to lack of random in-place block mutation primitives.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S3-C3-DHW",
@@ -343,7 +483,17 @@
     ],
     "technical_depth_rationale": "Demands expertise in PCIe physical layer dynamics, Transaction Layer Packet (TLP) efficiency, DMA controller burst architecture, and hardware-software interface co-design.",
     "expected_solution_path": "Implement a Batched Coalescing DMA Protocol with Arrow-Style Split Columnar Layouts: First, re-architect the FPGA memory output stage to write into a local on-card High-Bandwidth Memory (HBM) staging buffer before transmitting across the PCIe bus. Second, eliminate tiny DMA transfers by enforcing a Minimum TLP Payload Size: coalesce decompressed data until it forms optimal 4096-byte (4KB) or Maximum Payload Size (MPS = 512 bytes) TLP packets, increasing PCIe bus data-to-header payload efficiency from <45% to >95%. Third, restructure variable-length string columns into contiguous Arrow-native binary layouts: separate the string offsets into a contiguous 32-bit/64-bit integer vector and the string bytes into a contiguous raw byte array. Stream the offsets and data as two massive, independent bulk DMA bursts directly into pre-allocated host memory regions. Fourth, implement a Ring-Buffer DMA Completion Descriptor Queue: instead of issuing PCIe MSI-X interrupts or small completion writes for every column block, the FPGA writes a single 64-bit atomic completion cursor per 2MB chunk, allowing the host CPU to consume entire columnar RecordBatches via branchless polling without PCIe traffic interruption.",
-    "failure_mode": "PCIe bus lockup and link down-training (falling back from Gen4 x16 to Gen1 x1), reducing bus bandwidth by 90% and crashing the database storage engine."
+    "failure_mode": "PCIe bus lockup and link down-training (falling back from Gen4 x16 to Gen1 x1), reducing bus bandwidth by 90% and crashing the database storage engine.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for FPGA-to-CPU PCIe Bus Saturation during Real-Time Columnar Decompression. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for FPGA-to-CPU PCIe Bus Saturation during Real-Time Columnar Decompression and respects the stated constraints (Cannot decompress on CPU: The host x86 CPU cores are already 85% utilized running vectorized aggregation algorithms; adding software decompression causes CPU saturation and drops query throughput by 75%.; Cannot convert variable-length strings to fixed-length strings: Converting variable strings to fixed-width byte arrays causes a 10x memory explosion, exceeding host RAM capacity.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S2-C3-DFM",
@@ -366,7 +516,17 @@
     ],
     "technical_depth_rationale": "Unpacks subtle, critical failure modes in the Kafka transactional protocol and idempotent producer state machine at extreme long-running sequence scales.",
     "expected_solution_path": "Implement an End-to-End Application-Level Deterministic Fencing Token and Idempotent Ledger Window at the consumer boundary: First, recognize that Kafka's native idempotent deduplication is strictly bounded to the lifecycle of a single PID and a sliding 5-message window. To eliminate silent duplication across PID rollovers, embed a 128-bit deterministic transaction hash (SHA256 of Source Transaction ID + Origin Timestamp + Account ID) directly into the Kafka message record headers. Second, configure the Kafka Transactional Producer with explicit transactional IDs mapped deterministically to producer partition shards (`transactional.id = settlement-node-X-shard-Y`), ensuring that when a coordinator fails, the new coordinator enforces zombie-fencing on the old PID via epoch bumping before granting a new PID. Third, configure downstream consumers with a Bloom-filter-backed in-memory deduplication cache coupled with a Roaring Bitmap indexing the last 24 hours of transaction hashes. Fourth, configure Lakehouse downstream sinks (e.g., Iceberg/Delta) to execute atomic upserts (`MERGE INTO target USING source ON target.tx_hash = source.tx_hash`) rather than blind appends. This makes the entire pipeline end-to-end mathematically idempotent regardless of internal messaging broker PID lifecycle transitions.",
-    "failure_mode": "Silent financial duplicate record generation leading to real-world monetary double-spending and massive regulatory compliance penalties."
+    "failure_mode": "Silent financial duplicate record generation leading to real-world monetary double-spending and massive regulatory compliance penalties.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for Transactional Kafka Producer PID Rollover and Broker Failover Duplication. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for Transactional Kafka Producer PID Rollover and Broker Failover Duplication and respects the stated constraints (Cannot use a distributed relational database for deduplication: Adding an external SQL/NoSQL lookup layer on every transaction degrades write throughput by 95%, failing the 1.5M msg/sec SLA.; Cannot restart producers on rollover: Restarting producer JVMs disrupts continuous streaming pipelines, causing up to 45 seconds of upstream sensor data loss.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S3-C3-DHW",
@@ -389,7 +549,17 @@
     ],
     "technical_depth_rationale": "Pushes distributed systems theory to its absolute physical limits, combining special relativity, orbital mechanics, optical physics, and linearizable time-synchronization theory.",
     "expected_solution_path": "Implement an Asymmetry-Aware Multi-Path Time Consensus Protocol combining redundant terrestrial and orbital physical clocks with Kalman Filter-based drift modeling: First, deploy local Chip-Scale Atomic Clocks (CSAC, Rubidium standard with drift < 100ns per day) at each ground station, isolating the node from reliance on network-based time synchronization for periods < 24 hours. Second, eliminate standard symmetric PTP: implement Round-Trip Orbital Pathing using hardware-timestamped bidirectional packet probes that measure and track the exact ephemeris (orbital trajectory) of the satellite constellation. By incorporating real-time orbital velocity and altitude vectors, the synchronization engine mathematically computes the exact path length difference between uplink and downlink trajectories, correcting the asymmetric propagation delay before updating the clock filter. Third, reformulate the TrueTime uncertainty equation: replace the static assumption of epsilon with a dynamic multi-variable uncertainty function: `epsilon(t) = epsilon_base + drift_rate * (t - t_last_sync) + |Path_asymmetry_uncertainty|`. Fourth, if physical time synchronization uncertainty exceeds 1ms, automatically transition the regional consensus coordinator from TrueTime commit-wait to a Hybrid Logical Clock (HLC) with logical causal fencing, preserving causal consistency across regions without stalling execution.",
-    "failure_mode": "Silent violation of external consistency leading to catastrophic data loss, inverted causality in physical telemetry control loops, and irrecoverable state divergence."
+    "failure_mode": "Silent violation of external consistency leading to catastrophic data loss, inverted causality in physical telemetry control loops, and irrecoverable state divergence.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for Hardware Speed-of-Light Asymmetry and TrueTime Drift in Cross-Polar Satellite Links. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for Hardware Speed-of-Light Asymmetry and TrueTime Drift in Cross-Polar Satellite Links and respects the stated constraints (Cannot use GPS/GNSS at polar stations during polar blackout storms: Geomagnetic ionospheric scintillation frequently blocks L-band GPS signals for up to 6 consecutive hours.; Cannot halt operations during uncertainty: Edge satellite communications must operate continuously in active-active topology to avoid telemetry loss.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S2-C3-DFM",
@@ -412,7 +582,17 @@
     ],
     "technical_depth_rationale": "Deep dive into Kafka transactional log architecture, consumer fetch semantics, Last Stable Offset (LSO) mechanics, and the mechanics of distributed transaction coordination.",
     "expected_solution_path": "Implement a Decoupled Partition Routing Architecture combined with Active Client-Side Zombie Fencing and Speculative Micro-Batching: First, eliminate long-lived open transactions: enforce a strict client-side architectural invariant where transactions are restricted to single-partition writes or batched within sub-second boundaries; if a transaction requires external validation, write the intent to an uncommitted staging topic and only open the transactional producer write once all business validations have resolved. Second, deploy an Active Dead-Man Watchdog in the producer client library: if an edge worker halts, a heartbeat daemon immediately detects the failure and issues an explicit `abortTransaction()` RPC to the coordinator, preempting the 60-second coordinator timeout. Third, implement Virtual Partitioning at the consumer layer: partition high-risk micro-transactions to designated ephemeral 'staging' partitions, while routing verified transactions to 'fast-lane' partitions that never experience uncommitted zombie blocks. Fourth, at the consumer engine level, implement a dual-read state machine that tracks the LSO; when a stall is detected, the consumer automatically bypasses the stalled transactional marker in an isolated staging branch while maintaining continuous consumption of non-conflicting partition streams, ensuring global consumer lag remains strictly under 100 milliseconds.",
-    "failure_mode": "Cluster-wide head-of-line blocking where a single failed edge node halts ingestion progress across millions of independent user accounts, violating 99.999% platform availability SLAs."
+    "failure_mode": "Cluster-wide head-of-line blocking where a single failed edge node halts ingestion progress across millions of independent user accounts, violating 99.999% platform availability SLAs.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for Last Stable Offset (LSO) Head-of-Line Blocking under Micro-Transaction Zombie Aborts. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for Last Stable Offset (LSO) Head-of-Line Blocking under Micro-Transaction Zombie Aborts and respects the stated constraints (Cannot reduce transaction.timeout.ms to 100ms: Reducing the timeout causes false-positive aborts on legitimate transactions experiencing transient WAN network jitter.; Cannot switch consumer isolation to `read_uncommitted`: Reading uncommitted messages exposes the financial pipeline to dirty reads of rolled-back transactions, violating regulatory audit compliance.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S3-C3-DHW",
@@ -435,7 +615,17 @@
     ],
     "technical_depth_rationale": "Explores the bleeding edge of user-space kernel bypass networking, CPU silicon thermal dynamics, hardware ring buffer mechanics, and micro-burst packet absorption.",
     "expected_solution_path": "Implement an Adaptive Hybrid DPDK/io_uring Architecture with Dynamic Polling Frequency and Hardware-Managed Packet Steering: First, leverage the Mellanox ConnectX-7 hardware Flow Steering (Flow Bifurcation via eSwitch) to split incoming traffic into multiple hardware queues mapped across separate NUMA sockets. Second, configure DPDK with Adaptive Power Management (DPDK `rte_power` library utilizing `rte_epoll_wait` and dynamic P-state scaling): instead of executing a naive 100% busy-spin loop on the PMD cores, use an adaptive sleep heuristic that spins at full 3.8 GHz during high packet activity, but transitions CPU cores to low-frequency states during microsecond idle periods. This caps total thermal output, preventing CPU thermal governor throttling entirely. Third, size the physical NIC RX ring buffers to their hardware maximum (4096 descriptors) and configure dedicated 1GB HugePages for the `rte_mempool` buffer ring to absorb 40M packet/sec micro-bursts for up to 250 milliseconds without dropping packets. Fourth, utilize Mellanox Hardware Packet Pacing and zero-copy packet memory registration, allowing network frames to be directly written to user-space L3 cache (via Intel DDIO - Data Direct I/O) without crossing main memory buses, achieving 40M packets/sec deterministic sub-10 microsecond ingestion without dropping a single packet.",
-    "failure_mode": "Silent packet loss during market open bursts causing corrupted order book reconstruction, erroneous financial executions, and multi-million dollar trading losses."
+    "failure_mode": "Silent packet loss during market open bursts causing corrupted order book reconstruction, erroneous financial executions, and multi-million dollar trading losses.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for Kernel-Bypass io_uring vs DPDK Memory Ring Sizing under Micro-Burst Packet Drops. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for Kernel-Bypass io_uring vs DPDK Memory Ring Sizing under Micro-Burst Packet Drops and respects the stated constraints (Cannot scale by adding more servers: Multicast market feed distribution requires single-chassis atomic sequencing to maintain a single deterministic order book across all market participants.; Cannot increase physical water cooling capacity: Server hardware is deployed in colocation facilities with rigid per-rack power and thermal cooling contracts.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S2-C3-DFM",
@@ -458,7 +648,17 @@
     ],
     "technical_depth_rationale": "Tackles the fundamental flaw of textbook Two-Phase Commit—its synchronous blocking nature—and forces architectural transformation toward decentralized quorum-driven consensus protocols.",
     "expected_solution_path": "Replace centralized 2PC with a Decentralized Consensus-Driven Commit Protocol (Percolator + Raft / Spanner-style architecture): First, eliminate the single centralized transaction coordinator. Instead, appoint a primary transaction lock (the 'Primary Key') within the transaction payload itself, chosen deterministically from one of the participants. The status of the transaction is permanently and exclusively defined by the status of this Primary Key. Second, participants do not lock records via volatile coordinator leases; they write speculative lock intents containing a pointer to the Primary Key into their local replicated state machines (Raft/Paxos groups). Third, if the client or initial coordinator dies after the prepare phase, any surviving participant or backup coordinator can independently resolve the transaction's fate: the backup queries the consensus state of the Primary Key. If the Primary Key was successfully committed (via its local Raft consensus group), the backup rolls forward all secondary locks; if the Primary Key is uncommitted or missing, the backup rolls back the transaction and releases all locks. This guarantees that transactions are 100% non-blocking: no surviving node is ever left stranded waiting for an external coordinator, and all locks are resolved autonomously within standard Raft election timeouts (<2 seconds).",
-    "failure_mode": "Global distributed database deadlocks where millions of records remain permanently locked across continents, requiring manual operator database surgery and causing multi-hour outages."
+    "failure_mode": "Global distributed database deadlocks where millions of records remain permanently locked across continents, requiring manual operator database surgery and causing multi-hour outages.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for Two-Phase Commit (2PC) Indefinite Lock Blocking during WAN Coordinator Death. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for Two-Phase Commit (2PC) Indefinite Lock Blocking during WAN Coordinator Death and respects the stated constraints (Cannot use classic 3PC: Three-Phase Commit requires an extra synchronous communication round-trip across WAN, increasing base latency from 150ms to 300ms, and remains vulnerable to network partition inconsistencies.; Cannot unilaterally abort in-doubt transactions locally: If the coordinator managed to write `COMMIT` locally before dying, a local abort by a participant results in catastrophic partial execution (split-brain state divergence).).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S3-C3-DHW",
@@ -481,7 +681,17 @@
     ],
     "technical_depth_rationale": "Demonstrates mastery of microarchitectural hardware design, CPU L1/L2/L3 cache coherence protocols (MESI/MOESI), False Sharing mechanics, and C++ memory layout optimization.",
     "expected_solution_path": "First, analyze the physical silicon failure: The CPU memory subsystem transfers data between main memory and caches in discrete 64-byte chunks called Cache Lines. In the naive implementation, `sizeof(WorkerStats) = 24 bytes`. Multiple elements of `stats_array` reside within the exact same 64-byte physical cache line (e.g., `stats_array[0]` and `stats_array[1]` share a line). When Core 0 updates `stats_array[0].processed_events`, the hardware MOESI cache protocol transitions that cache line on Core 0 to Modified (M) state and sends an Invalidation Request across the interconnect bus to all other cores. When Core 1 attempts to update `stats_array[1]`, its local L1/L2 cache experiences a Cache Miss because the line was invalidated by Core 0. Core 1 must stall its execution pipeline while it forces Core 0 to flush the cache line back to L3/DRAM and re-fetch it in Shared/Modified state. This continuous back-and-forth invalidation is 'Cache Line Bouncing.' Second, eliminate false sharing by applying hardware cache-line padding and alignment using compiler primitives: `struct alignas(64) WorkerStats { uint64_t processed_events; uint64_t dropped_events; uint64_t total_latency_ns; char padding[64 - 24]; };`. Ensure that the array allocation itself is aligned to a 64-byte boundary using `posix_memalign`. This guarantees that each core's metrics structure resides on an exclusive, independent physical cache line, completely eliminating inter-core MOESI invalidation traffic and restoring 45ns execution latency across all 64 cores.",
-    "failure_mode": "Severe CPU pipeline starvation and bus saturation rendering multi-million-dollar multi-core server hardware slower than a single-threaded execution model."
+    "failure_mode": "Severe CPU pipeline starvation and bus saturation rendering multi-million-dollar multi-core server hardware slower than a single-threaded execution model.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for CPU L3 Cache Bouncing and False Sharing in Multi-Core Event Ingestion Queues. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for CPU L3 Cache Bouncing and False Sharing in Multi-Core Event Ingestion Queues and respects the stated constraints (Cannot use thread-local variables that are aggregated via periodic mutex locks: Periodic mutex locking introduces OS context switches that disrupt deterministic real-time processing.; Cannot reduce metric collection frequency: Real-time telemetry monitoring requires strictly atomic, real-time per-event statistics collection for automated DDoS mitigation.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S2-C3-DFM",
@@ -504,7 +714,17 @@
     ],
     "technical_depth_rationale": "Demands master-level understanding of the Kafka Consumer Group Rebalance Protocol, Java virtual machine garbage collection pause dynamics, and distributed failure detection.",
     "expected_solution_path": "Implement a four-layer stability architecture: First, decouple consumer thread architecture: isolate the Kafka consumer network communication and heartbeat loop onto a dedicated, high-priority native OS thread that NEVER executes user processing logic, ensuring heartbeats are transmitted even if data processing threads are blocked. Second, transition the consumer group protocol to Cooperative Sticky Partition Assignment (`org.apache.kafka.clients.consumer.CooperativeStickyAssignor`): instead of the default Eager Rebalance protocol (which revokes ALL partitions from ALL consumers simultaneously), cooperative rebalancing revokes ONLY the specific partitions being moved from the degraded node, allowing the remaining 63 consumers to continue processing their assigned partitions uninterrupted. Third, eliminate JVM Stop-The-World pauses by migrating from G1GC to the Generational Z Garbage Collector (ZGC, `XX:+UseZGC -XX:+ZGenerational`): ZGC executes garbage collection phases concurrently with application threads, guaranteeing sub-millisecond maximum pause times regardless of heap size (even on 128GB+ heaps). Fourth, deploy Static Consumer Membership by configuring `group.instance.id` on each consumer instance: when Worker 12 restarts or experiences a transient pause, the coordinator does not trigger an immediate rebalance; it preserves Worker 12's partition assignments until `session.timeout.ms` expires, completely eliminating transient rebalance storms.",
-    "failure_mode": "Catastrophic rebalance livelock where consumers spend 100% of execution time joining and leaving groups, completely halting streaming data ingestion across the enterprise."
+    "failure_mode": "Catastrophic rebalance livelock where consumers spend 100% of execution time joining and leaving groups, completely halting streaming data ingestion across the enterprise.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for Kafka Consumer Group Rebalance Storms under Asymmetric GC Pauses. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for Kafka Consumer Group Rebalance Storms under Asymmetric GC Pauses and respects the stated constraints (Cannot increase `max.poll.interval.ms` to 10 minutes: Setting massive poll intervals causes legitimate node crashes to go undetected for 10 minutes, violating recovery time SLAs.; Cannot reduce consumer group size: 1,024 partitions processing 2M events/sec require high parallel concurrency to keep up with raw ingestion volume.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S3-C3-DHW",
@@ -527,7 +747,17 @@
     ],
     "technical_depth_rationale": "Probes the deep physics of PCIe bus communication, root complex credit management, Extended Tag field architecture, and high-bandwidth multi-device DMA topologies.",
     "expected_solution_path": "First, understand the microarchitectural limit: In PCIe architectures, every outstanding DMA Read request requires an active Tag in the Transaction Layer Packet (TLP) header so that the corresponding Completion TLP can be matched to the requester. If a host bridge or endpoint is configured with standard 5-bit (32 tags) or 8-bit (256 tags) tag fields, maximum concurrency is limited regardless of physical bandwidth. Enable 10-bit Extended Tag support across both the host BIOS/UEFI root complex and all endpoint devices: verify via `lspci -vvv` that `ExtTag+` (10-bit tag support yielding 1,024 to 2,048 outstanding tags) is negotiated. Second, re-architect physical PCIe lane topologies using Dual Root Complexes: ensure that the two 200Gbps NICs and the NVMe drives are NOT routed through the same PCIe switch or the same CPU socket's internal root complex; balance one 200Gbps NIC and 2 NVMe drives onto Socket 0's PCIe lanes, and the second NIC and remaining drives onto Socket 1's lanes. Third, increase the Maximum Read Request Size (MRRS) on the NIC and NVMe controllers to 4096 bytes (`setpci -s <device_id> 68.w=5900`): by requesting 4KB blocks instead of 512-byte chunks, each outstanding tag retrieves 8x more payload data, drastically reducing the total number of tags required to saturate the 400Gbps bus. This eliminates Extended Tag starvation and restores full line-rate DMA transfers.",
-    "failure_mode": "Hardware-level PCIe bus lockup triggering kernel panic, sudden server reboot, and cascading consensus partition failure across the cluster."
+    "failure_mode": "Hardware-level PCIe bus lockup triggering kernel panic, sudden server reboot, and cascading consensus partition failure across the cluster.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for Direct Memory Access (DMA) Bus Contention and PCIe Extended Tag Exhaustion. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for Direct Memory Access (DMA) Bus Contention and PCIe Extended Tag Exhaustion and respects the stated constraints (Cannot reduce throughput: The platform is legally contracted to process global financial market data at 350+ Gbps sustained line rates.; Cannot add more physical machines: Physical footprint is restricted to 4 RU in existing colocation data center racks.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S2-C3-DFM",
@@ -550,7 +780,17 @@
     ],
     "technical_depth_rationale": "Demands mastery of distributed concurrency control theory, distributed deadlock resolution (Wait-Die vs Wound-Wait algorithms), and the physics of asynchronous dependency observation.",
     "expected_solution_path": "Replace centralized wait-for graph collection entirely with the Decentralized Wound-Wait Deadlock Prevention Algorithm parameterized by Monotonic Hybrid Logical Clock (HLC) Timestamps: First, assign every transaction an immutable, globally unique priority timestamp at birth: `Priority(T) = (HLC_Timestamp, Coordinator_Node_ID)`. Older transactions have higher priority than younger transactions. Second, enforce the Wound-Wait rule locally at every lock manager without cross-region coordination: When transaction T_new requests a lock currently held by transaction T_holder: If T_new is older than T_holder (`T_new < T_holder`), T_new has higher priority: it immediately 'wounds' T_holder. T_holder is forced to abort and release its locks unless it has already entered the commit phase. If T_new is younger than T_holder (`T_new > T_holder`), T_new has lower priority: it is permitted to wait for T_holder. Third, because priority is strictly monotonic based on immutable birth timestamps, a cycle in the wait-for graph is mathematically impossible: a transaction can only ever wait for an older transaction, creating a strictly acyclic directed dependency DAG. This completely eliminates the need to collect global wait-for graphs across the WAN, reduces deadlock resolution latency from 1,000ms to 0ms, and completely eliminates phantom abort storms.",
-    "failure_mode": "Cascading phantom deadlock abort storms that drive transaction throughput to zero, triggering application layer connection collapse and database cluster starvation."
+    "failure_mode": "Cascading phantom deadlock abort storms that drive transaction throughput to zero, triggering application layer connection collapse and database cluster starvation.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for Distributed Deadlock Cycles in Asynchronous Multi-Master Two-Phase Locking. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for Distributed Deadlock Cycles in Asynchronous Multi-Master Two-Phase Locking and respects the stated constraints (Cannot use optimistic concurrency control (OCC): OCC under high data contention results in 90%+ abort rates during the validation phase, wasting massive amounts of compute and network I/O.; Cannot use simple lock wait timeouts: Arbitrary lock timeouts either cause false-positive aborts on legitimate long-running batch transactions or leave real deadlocks unresolved for minutes.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   },
   {
     "id": "T1-S3-C3-DSE",
@@ -573,6 +813,16 @@
     ],
     "technical_depth_rationale": "Demands mathematical rigor in queuing theory, Little's Law ($L = \\lambda W$) failure boundaries under heavy-tailed distributions, operating system socket buffer memory accounting, and adaptive concurrency control algorithms (e.g., CoDel, Vegas, TCP BBR-style delay gradient estimators).",
     "expected_solution_path": "Replace naive Little's Law admission control with an Adaptive Gradient Concurrency Controller (based on TCP Vegas / Netflix Concurrency Limits) combined with Controlled Delay (CoDel) queue management and Work-Shedding Prioritization: First, decouple admission limits from mean service time: monitor the ratio between observed short-term moving average latency and long-term minimum unloaded latency ($W_{\\text{min}}$): $Gradient = W_{\\text{min}} / W_{\\text{observed}}$. When the gradient drops below 1.0 (indicating that tail queueing delay is accumulating), dynamically throttle the in-flight concurrency limit $L$: $L_{t+1} = L_t \\times Gradient + \\beta$, where $\\beta$ is an additive probe parameter. Second, enforce CoDel (Controlled Delay) at the internal request queue: instead of measuring queue depth in bytes or request counts, track the Sojourn Time (the time each request spends waiting in queue before being picked up by a worker thread). If the minimum sojourn time over a 100ms interval exceeds 5 milliseconds, the queue enters dropping state and immediately sheds excess requests with fast HTTP 429 / specialized error codes without allocating heap buffers. Third, implement Tail-Tolerant Request Hedging: for requests that cross the 95th percentile latency mark, issue an asynchronous speculative duplicate request to an alternate replica, canceling whichever is slower. Fourth, configure OS kernel memory bounds: set `net.ipv4.tcp_mem` with strict lower and upper thresholds, ensuring the kernel throttles incoming TCP window advertisements (`TCP zero window`) before socket buffer memory causes OOM kernel panic events.",
-    "failure_mode": "Catastrophic OOM-killer cascade where surviving nodes inherit the diverted traffic of killed nodes, triggering sequential domino failure across 100% of cluster nodes."
+    "failure_mode": "Catastrophic OOM-killer cascade where surviving nodes inherit the diverted traffic of killed nodes, triggering sequential domino failure across 100% of cluster nodes.",
+    "sizingMath": "Quantify peak throughput (MB/s in decimal units), active state footprint, and recovery replay bandwidth before selecting compute/storage tiers for Little's Law Invariant Breakdown and Queue Inversion under Tail Latency Amplification. Avoid guessing fixed partition or cluster counts without single-worker benchmark capacity.",
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Peak load spikes 5× on a single hot key/tenant while a 48-hour historical replay must run concurrently under Geo-Distributed Consensus & Tail Latency Walls constraints.",
+      "impact": "Isolate the replay path onto dedicated backfill compute writing to a reconciliation staging area, split hot keys dynamically, and verify RPO/RTO recovery boundaries before cutover."
+    },
+    "rubric": {
+      "basic": "Addresses the core architecture path for Little's Law Invariant Breakdown and Queue Inversion under Tail Latency Amplification and respects the stated constraints (Cannot use static concurrency hard limits: Static concurrency limits either throttle throughput by 70% during normal volatility bursts or fail to protect the system during severe tail latency events.; Cannot rely on client-side rate limiting alone: Upstream clients are external, untrusted institutional market participants distributed globally across disparate networks.).",
+      "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
+      "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
+    }
   }
 ]

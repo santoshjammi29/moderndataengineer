@@ -27,7 +27,7 @@ describe("Databricks Polyglot Coding Subpage (/code-practice/databricks)", () =>
       (p) => p.href === "/code-practice/databricks"
     );
     expect(flatSubpage).toBeDefined();
-    expect(flatSubpage?.category).toBe("Practise");
+    expect(flatSubpage?.category).toBe("2 · Practise");
   });
 
   it("renders DatabricksCodingClient with 148+ total operations and hub title", () => {

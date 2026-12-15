@@ -13,8 +13,13 @@ import {
   Trash2,
   CheckCircle2,
   RotateCcw,
+  ArrowRight,
+  Clock,
+  FileText,
+  Play,
 } from "lucide-react";
 import { toast } from "sonner";
+import { getLastTopic, getStoredExperienceTier, hasRealUserProgress } from "@/lib/user-progress";
 
 interface StudioUserData {
   streak: number;
@@ -24,6 +29,17 @@ interface StudioUserData {
   lastActive: string;
 }
 
+interface ReviewQueueItem {
+  id: string;
+  title: string;
+  reason?: string;
+  href: string;
+  retryHref?: string;
+}
+
+const NOTES_STORAGE_KEY = "mde_studio_notes_v1";
+const REVIEW_QUEUE_KEY = "mde_review_queue_v1";
+
 export function StudioClient() {
   const [userData, setUserData] = useState<StudioUserData>({
     streak: 0,
@@ -32,41 +48,48 @@ export function StudioClient() {
     reviewedCount: 0,
     lastActive: new Date().toISOString(),
   });
-
   const [bookmarkedItems, setBookmarkedItems] = useState<
     Array<{ id: string; title: string; type: string; href: string }>
   >([]);
+  const [reviewQueue, setReviewQueue] = useState<ReviewQueueItem[]>([]);
+  const [notes, setNotes] = useState<string>("");
+  const [notesSavedAt, setNotesSavedAt] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
 
-  // Load user data & bookmarks asynchronously
   useEffect(() => {
+    setMounted(true);
     try {
       let bmList: string[] = [];
       const savedBm = localStorage.getItem("dataprep_bookmarks");
       if (savedBm) {
-        try {
-          const parsed = JSON.parse(savedBm);
-          if (Array.isArray(parsed)) {
-            bmList = parsed.filter((x): x is string => typeof x === "string");
-          }
-        } catch {}
+        const parsed = JSON.parse(savedBm);
+        if (Array.isArray(parsed)) {
+          bmList = parsed.filter((x): x is string => typeof x === "string");
+        }
       }
 
       const savedData = localStorage.getItem("dataprep_userdata");
       if (savedData) {
-        try {
-          const parsedData = JSON.parse(savedData);
-          if (parsedData && typeof parsedData === "object") {
-            setUserData({
-              ...parsedData,
-              bookmarks: Array.isArray(parsedData.bookmarks) ? parsedData.bookmarks : bmList,
-            });
-          }
-        } catch {}
+        const parsedData = JSON.parse(savedData);
+        if (parsedData && typeof parsedData === "object") {
+          setUserData({
+            ...parsedData,
+            bookmarks: Array.isArray(parsedData.bookmarks) ? parsedData.bookmarks : bmList,
+          });
+        }
       } else {
         setUserData((prev) => ({ ...prev, bookmarks: bmList }));
       }
 
-      // Resolve bookmarked items via zero-bundle DAL API
+      const savedNotes = localStorage.getItem(NOTES_STORAGE_KEY);
+      if (typeof savedNotes === "string") setNotes(savedNotes);
+
+      const savedQueue = localStorage.getItem(REVIEW_QUEUE_KEY);
+      if (savedQueue) {
+        const parsedQueue = JSON.parse(savedQueue);
+        if (Array.isArray(parsedQueue)) setReviewQueue(parsedQueue);
+      }
+
       if (bmList.length > 0) {
         fetch("/api/bookmarks/resolve", {
           method: "POST",
@@ -80,7 +103,6 @@ export function StudioClient() {
             }
           })
           .catch(() => {
-            // Fallback placeholder list if network is offline
             setBookmarkedItems(
               bmList.map((id) => ({
                 id,
@@ -92,9 +114,28 @@ export function StudioClient() {
           });
       }
     } catch {
-      // ignore
+      // ignore local storage errors
     }
   }, []);
+
+  const saveNotes = (value: string) => {
+    setNotes(value);
+    try {
+      localStorage.setItem(NOTES_STORAGE_KEY, value);
+      setNotesSavedAt(new Date().toLocaleTimeString());
+    } catch {
+      // ignore
+    }
+  };
+
+  const dismissReviewItem = (id: string) => {
+    const next = reviewQueue.filter((item) => item.id !== id);
+    setReviewQueue(next);
+    try {
+      localStorage.setItem(REVIEW_QUEUE_KEY, JSON.stringify(next));
+      toast.success("Marked reviewed");
+    } catch {}
+  };
 
   const removeBookmark = (id: string) => {
     const nextBm = userData.bookmarks.filter((b) => b !== id);
@@ -105,32 +146,31 @@ export function StudioClient() {
       localStorage.setItem("dataprep_bookmarks", JSON.stringify(nextBm));
       localStorage.setItem("dataprep_userdata", JSON.stringify(nextUserData));
       toast.info("Bookmark removed");
-    } catch {
-      // ignore
-    }
+    } catch {}
   };
 
   const exportBackupJSON = () => {
     const backup = {
-      version: "2.0",
+      version: "2.1",
       exportDate: new Date().toISOString(),
       userData,
       bookmarks: userData.bookmarks,
+      notes,
+      reviewQueue,
     };
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `data-platform-prep-backup-${new Date().toISOString().split("T")[0]}.json`;
+    a.download = `modern-data-engineer-studio-${new Date().toISOString().split("T")[0]}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    toast.success("Progress exported successfully!");
+    toast.success("Studio backup exported!");
   };
 
   const importBackupJSON = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-
     const reader = new FileReader();
     reader.onload = (evt) => {
       try {
@@ -143,8 +183,15 @@ export function StudioClient() {
           localStorage.setItem("dataprep_userdata", JSON.stringify(parsed.userData));
           setUserData(parsed.userData);
         }
-        toast.success("Progress imported successfully! Reloading...");
-        setTimeout(() => window.location.reload(), 1000);
+        if (typeof parsed.notes === "string") {
+          localStorage.setItem(NOTES_STORAGE_KEY, parsed.notes);
+          setNotes(parsed.notes);
+        }
+        if (Array.isArray(parsed.reviewQueue)) {
+          localStorage.setItem(REVIEW_QUEUE_KEY, JSON.stringify(parsed.reviewQueue));
+          setReviewQueue(parsed.reviewQueue);
+        }
+        toast.success("Studio backup imported!");
       } catch {
         toast.error("Failed to import backup: invalid JSON schema");
       }
@@ -153,173 +200,302 @@ export function StudioClient() {
   };
 
   const resetAllProgress = () => {
-    if (confirm("Are you sure you want to reset all bookmarks and study streaks?")) {
+    if (confirm("Are you sure you want to reset all bookmarks, notes, review queue, and progress?")) {
       localStorage.removeItem("dataprep_bookmarks");
       localStorage.removeItem("dataprep_userdata");
+      localStorage.removeItem(NOTES_STORAGE_KEY);
+      localStorage.removeItem(REVIEW_QUEUE_KEY);
       setUserData({
-        streak: 1,
+        streak: 0,
         xp: 0,
         bookmarks: [],
         reviewedCount: 0,
         lastActive: new Date().toISOString(),
       });
       setBookmarkedItems([]);
-      toast.info("All local data reset.");
+      setReviewQueue([]);
+      setNotes("");
+      toast.info("All local Studio data reset.");
     }
   };
 
+  const hasProgress = mounted && hasRealUserProgress();
+  const lastTopic = getLastTopic(mounted ? getStoredExperienceTier() : "associate");
+
   return (
-    <div className="space-y-3.5 pb-16 w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6">
-      {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-3 sm:p-4 isolate shadow-xs">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div className="space-y-1 max-w-4xl 2xl:max-w-6xl">
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/20 text-[10px] font-semibold text-blue-600 dark:text-blue-400">
-              <User size={11} />
-              <span>Personal Learning Studio</span>
-            </div>
-            <h1 className="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)] break-words">
-              My Progress &amp; Architect Studio
-            </h1>
-            <p className="text-xs text-[var(--muted-foreground)] leading-relaxed break-words">
-              Track your daily review streak, active SM-2 retention levels, saved code templates, and
-              manage offline JSON data backups.
-            </p>
+    <div className="space-y-5 pb-16 w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6">
+      {/* Compact Header & Ordered Local Anchor Tabs */}
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+            My Studio
+          </h1>
+          <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
+            Personal study workspace stored locally in your browser.
+          </p>
+        </div>
+
+        <nav aria-label="Studio sections" className="flex flex-wrap items-center gap-1.5 text-xs">
+          {[
+            { label: "Resume", href: "#resume" },
+            { label: `Review queue (${reviewQueue.length})`, href: "#review" },
+            { label: `Bookmarks (${bookmarkedItems.length})`, href: "#bookmarks" },
+            { label: "Notes", href: "#notes" },
+            { label: "Progress", href: "#progress" },
+          ].map((tab) => (
+            <a
+              key={tab.href}
+              href={tab.href}
+              className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] font-medium text-[var(--foreground)] transition-colors"
+            >
+              {tab.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      {/* 1. RESUME */}
+      <section id="resume" aria-labelledby="studio-resume-heading" className="rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <div className="space-y-1 min-w-0">
+            <h2 id="studio-resume-heading" className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
+              <Play size={14} className="text-blue-500" aria-hidden="true" />
+              <span>1. Resume</span>
+            </h2>
+            {hasProgress ? (
+              <p className="text-xs text-[var(--muted-foreground)]">
+                Continue <strong className="text-[var(--foreground)]">{lastTopic.title}</strong> ({lastTopic.category}).
+              </p>
+            ) : (
+              <p className="text-xs text-[var(--muted-foreground)]">
+                No active lesson saved yet. Start with the CDC deduplication sequence or jump into a timed mock interview.
+              </p>
+            )}
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              onClick={exportBackupJSON}
-              className="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-all flex items-center gap-1.5 shadow-xs cursor-pointer"
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <Link
+              href={hasProgress ? lastTopic.href : "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice"}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition-colors"
             >
-              <Download size={13} />
-              <span>Export JSON</span>
+              <span>{hasProgress ? "Resume Lesson" : "Start Recommended Exercise"}</span>
+              <ArrowRight size={13} aria-hidden="true" />
+            </Link>
+            <Link
+              href="/qa-prep?mode=mock"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] transition-colors"
+            >
+              <span>Mock Interview</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. REVIEW QUEUE */}
+      <section id="review" aria-labelledby="studio-review-heading" className="rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <h2 id="studio-review-heading" className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
+            <Clock size={14} className="text-amber-500" aria-hidden="true" />
+            <span>2. Review Queue ({reviewQueue.length})</span>
+          </h2>
+          <Link href="/qa-prep?mode=spaced" className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+            Open Active Recall →
+          </Link>
+        </div>
+
+        {reviewQueue.length === 0 ? (
+          <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span>Missed questions from Study Mode and Mock Interviews appear here with a targeted retry exercise.</span>
+            <Link
+              href="/qa-prep?mode=mock"
+              className="inline-flex items-center gap-1 font-semibold text-amber-600 dark:text-amber-400 hover:underline shrink-0"
+            >
+              Try a mock round →
+            </Link>
+          </div>
+        ) : (
+          <div className="space-y-2">
+            {reviewQueue.map((item) => (
+              <div
+                key={item.id}
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs"
+              >
+                <div className="min-w-0 space-y-0.5">
+                  <Link href={item.href} className="font-semibold text-[var(--foreground)] hover:text-blue-500 break-words">
+                    {item.title}
+                  </Link>
+                  {item.reason && (
+                    <p className="text-[11px] text-[var(--muted-foreground)] break-words">{item.reason}</p>
+                  )}
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  {item.retryHref && (
+                    <Link
+                      href={item.retryHref}
+                      className="px-2.5 py-1 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-[11px] font-semibold"
+                    >
+                      Retry Targeted Problem
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => dismissReviewItem(item.id)}
+                    className="px-2.5 py-1 rounded-lg bg-[var(--surface-3)] hover:bg-emerald-700 hover:text-white text-[11px] font-semibold transition-colors cursor-pointer"
+                  >
+                    Mark Reviewed
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* 3. BOOKMARKS */}
+      <section id="bookmarks" aria-labelledby="studio-bookmarks-heading" className="rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 id="studio-bookmarks-heading" className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
+            <Bookmark size={14} className="text-amber-500" aria-hidden="true" />
+            <span>3. Bookmarks ({bookmarkedItems.length})</span>
+          </h2>
+        </div>
+
+        {bookmarkedItems.length === 0 ? (
+          <div className="py-6 text-center text-xs text-[var(--muted-foreground)] space-y-1">
+            <p>No bookmarks saved yet.</p>
+            <p>Save any concept, coding problem, incident runbook, or architecture scenario to revisit it here.</p>
+          </div>
+        ) : (
+          <div className="space-y-1.5 max-h-[380px] overflow-y-auto pr-1">
+            {bookmarkedItems.map((item) => (
+              <div
+                key={item.id}
+                className="flex items-center justify-between p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] hover:border-blue-500/40 text-xs transition-all group"
+              >
+                <Link
+                  href={item.href}
+                  className="flex items-center gap-2 min-w-0 pr-2 flex-1 hover:text-blue-500 transition-colors"
+                >
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 uppercase shrink-0">
+                    {item.type}
+                  </span>
+                  <span className="font-semibold text-[var(--foreground)] group-hover:text-blue-500 transition-colors break-words">
+                    {item.title}
+                  </span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => removeBookmark(item.id)}
+                  className="p-1 rounded-md text-[var(--muted-foreground)] hover:text-amber-500 hover:bg-amber-500/10 transition-colors shrink-0 cursor-pointer"
+                  aria-label={`Remove bookmark ${item.title}`}
+                  title="Remove Bookmark"
+                >
+                  <Trash2 size={13} />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* 4. NOTES */}
+      <section id="notes" aria-labelledby="studio-notes-heading" className="rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-4 sm:p-5 space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <h2 id="studio-notes-heading" className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
+            <FileText size={14} className="text-cyan-500" aria-hidden="true" />
+            <span>4. Notes</span>
+          </h2>
+          {notesSavedAt && (
+            <span className="text-[10px] font-mono text-[var(--muted-foreground)]">Saved at {notesSavedAt}</span>
+          )}
+        </div>
+        <textarea
+          value={notes}
+          onChange={(e) => saveNotes(e.target.value)}
+          rows={5}
+          placeholder="Capture edge cases, SQL patterns, broadcast sizing math, or questions to revisit before your interview..."
+          aria-label="Personal study notes"
+          className="w-full rounded-xl bg-[var(--surface-2)] border border-[var(--border)] p-3 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+        />
+      </section>
+
+      {/* 5. PROGRESS & BACKUP */}
+      <section id="progress" aria-labelledby="studio-progress-heading" className="space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <h2 id="studio-progress-heading" className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
+            <User size={14} className="text-indigo-500" aria-hidden="true" />
+            <span>5. Progress &amp; Local Backup</span>
+          </h2>
+          <button
+            type="button"
+            onClick={exportBackupJSON}
+            className="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+          >
+            <Download size={13} aria-hidden="true" />
+            <span>Export JSON</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+          <div className="p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-0.5">
+            <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span className="text-[11px] font-medium">Daily Streak</span>
+              <Flame size={15} className="text-orange-400" aria-hidden="true" />
+            </div>
+            <div className="text-lg font-bold text-[var(--foreground)] font-mono">{userData.streak} Days</div>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-0.5">
+            <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span className="text-[11px] font-medium">Study XP</span>
+              <Zap size={15} className="text-blue-500" aria-hidden="true" />
+            </div>
+            <div className="text-lg font-bold text-[var(--foreground)] font-mono">{userData.xp} XP</div>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-0.5">
+            <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span className="text-[11px] font-medium">Reviewed Items</span>
+              <CheckCircle2 size={15} className="text-emerald-500" aria-hidden="true" />
+            </div>
+            <div className="text-lg font-bold text-[var(--foreground)] font-mono">{userData.reviewedCount}</div>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-0.5">
+            <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span className="text-[11px] font-medium">Bookmarks</span>
+              <Award size={15} className="text-amber-500" aria-hidden="true" />
+            </div>
+            <div className="text-lg font-bold text-[var(--foreground)] font-mono">{bookmarkedItems.length}</div>
+          </div>
+        </div>
+
+        <div className="p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="text-xs text-[var(--muted-foreground)] flex items-center gap-2">
+            <CheckCircle2 size={14} className="text-emerald-500 shrink-0" aria-hidden="true" />
+            <span>Offline-first local persistence. Export or import your Studio JSON anytime.</span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <label className="cursor-pointer">
+              <input type="file" accept=".json" onChange={importBackupJSON} className="hidden" />
+              <span className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors">
+                <Upload size={13} aria-hidden="true" />
+                <span>Import Backup</span>
+              </span>
+            </label>
+
+            <button
+              type="button"
+              onClick={resetAllProgress}
+              className="py-1.5 px-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs font-semibold text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <RotateCcw size={13} aria-hidden="true" />
+              <span>Reset Local Data</span>
             </button>
           </div>
         </div>
-      </div>
-
-      {/* Metrics Row */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-2.5">
-        <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-0.5">
-          <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-            <span className="text-[11px] font-medium">Daily Streak</span>
-            <Flame size={15} className="text-orange-400" />
-          </div>
-          <div className="text-lg sm:text-xl font-bold text-[var(--foreground)]">{userData.streak} Days</div>
-          <div className="text-[10px] text-green-500 font-medium">Active streak</div>
-        </div>
-
-        <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-0.5">
-          <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-            <span className="text-[11px] font-medium">Weekly XP</span>
-            <Zap size={15} className="text-blue-500 dark:text-blue-400" />
-          </div>
-          <div className="text-lg sm:text-xl font-bold text-[var(--foreground)]">{userData.xp} XP</div>
-          <div className="text-[10px] text-blue-600 dark:text-blue-400 font-medium">Top 5% Learner</div>
-        </div>
-
-        <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-0.5">
-          <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-            <span className="text-[11px] font-medium">Saved Bookmarks</span>
-            <Bookmark size={15} className="text-amber-400" />
-          </div>
-          <div className="text-lg sm:text-xl font-bold text-[var(--foreground)]">{bookmarkedItems.length} Saved</div>
-          <div className="text-[10px] text-[var(--muted-foreground)] font-medium">Concepts &amp; Q&amp;As</div>
-        </div>
-
-        <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-0.5">
-          <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-            <span className="text-[11px] font-medium">Mastery Rank</span>
-            <Award size={15} className="text-blue-500 dark:text-blue-400" />
-          </div>
-          <div className="text-lg sm:text-xl font-bold text-blue-600 dark:text-blue-400">Principal</div>
-          <div className="text-[10px] text-blue-500/80 font-medium">Level 4 Architect</div>
-        </div>
-      </div>
-
-      {/* Bookmarks & Storage Section */}
-      <div id="bookmarks" className="grid grid-cols-1 lg:grid-cols-3 gap-2.5 sm:gap-3">
-        {/* Bookmarks List */}
-        <div className="lg:col-span-2 p-3 sm:p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-2.5">
-          <div className="flex items-center justify-between">
-            <h3 className="text-xs sm:text-sm font-bold text-[var(--foreground)] flex items-center gap-1.5">
-              <Bookmark size={15} className="text-amber-400" />
-              Saved Bookmarks ({bookmarkedItems.length})
-            </h3>
-          </div>
-
-          {bookmarkedItems.length === 0 ? (
-            <div className="py-8 text-center text-xs text-[var(--muted-foreground)] space-y-1">
-              <p>No bookmarks saved yet.</p>
-              <p>Click the bookmark ribbon on any Concept, Scenario, Q&amp;A, or Whiteboard card to save it here for quick access.</p>
-            </div>
-          ) : (
-            <div className="space-y-1.5 max-h-[400px] overflow-y-auto pr-1">
-              {bookmarkedItems.map((item) => (
-                <div
-                  key={item.id}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] hover:border-blue-500/40 text-xs transition-all group"
-                >
-                  <Link
-                    href={item.href}
-                    className="flex items-center gap-2 min-w-0 pr-2 flex-1 hover:text-blue-500 transition-colors"
-                  >
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 uppercase shrink-0">
-                      {item.type}
-                    </span>
-                    <span className="font-semibold text-[var(--foreground)] group-hover:text-blue-500 transition-colors break-words">
-                      {item.title}
-                    </span>
-                  </Link>
-                  <button
-                    onClick={() => removeBookmark(item.id)}
-                    className="p-1 rounded-md text-[var(--muted-foreground)] hover:text-amber-400 hover:bg-amber-500/10 transition-colors shrink-0 cursor-pointer"
-                    title="Remove Bookmark"
-                  >
-                    <Trash2 size={13} />
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Local Storage & Backup Tools */}
-        <div className="p-3 sm:p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3 flex flex-col justify-between">
-          <div className="space-y-2">
-            <h3 className="text-xs sm:text-sm font-bold text-[var(--foreground)]">
-              Data &amp; Local Persistence
-            </h3>
-            <p className="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              All your study progress, SM-2 ratings, and bookmarks are securely stored in your browser&rsquo;s local storage.
-            </p>
-
-            <div className="space-y-1.5 pt-1">
-              <label className="block w-full">
-                <input type="file" accept=".json" onChange={importBackupJSON} className="hidden" />
-                <div className="w-full py-1.5 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-3)] cursor-pointer flex items-center justify-center gap-1.5 transition-colors">
-                  <Upload size={13} />
-                  <span>Import JSON Backup</span>
-                </div>
-              </label>
-
-              <button
-                onClick={resetAllProgress}
-                className="w-full py-1.5 px-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs font-semibold text-amber-400 hover:bg-amber-500/20 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <RotateCcw size={13} />
-                <span>Reset All Data</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="p-2 rounded-xl bg-[var(--surface-2)] text-[10px] text-[var(--muted-foreground)] flex items-center gap-1.5">
-            <CheckCircle2 size={12} className="text-green-500 shrink-0" />
-            <span>Zero cloud tracking. 100% private offline-first app.</span>
-          </div>
-        </div>
-      </div>
+      </section>
     </div>
   );
 }

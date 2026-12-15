@@ -811,7 +811,20 @@
         "question": "How does Kryo serialization reduce shuffle spill and memory overhead compared to default Java serialization in large-scale Spark clusters?",
         "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, implementing **Kryo Serialization Tuning** within the **Advanced PySpark & Spark Core Optimization** domain establishes robust isolation boundaries and predictable execution characteristics. Architecturally, **Kryo Serialization Tuning** governs how physical compute resources, memory buffers, and distributed state structures coordinate under high-throughput production workloads. By formalizing this design pattern, data platforms mitigate cross-node resource contention, prevent cascading cluster failures, and enforce deterministic performance SLAs across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nImplementing this pattern requires the following setup steps and configuration files:\n\n1. **Architecture Setup**: Set Kryo serializer in Spark configuration parameters prior to context instantiation.\n2. **Implementation Snippet**:\n```python\nfrom pyspark.sql import SparkSession\n\n# Register KryoSerializer with buffer limits and pre-registered classes\nspark = SparkSession.builder \\\n    .appName('HighThroughputKryo') \\\n    .config('spark.serializer', 'org.apache.spark.serializer.KryoSerializer') \\\n    .config('spark.kryoserializer.buffer.max', '1024m') \\\n    .config('spark.kryoserializer.buffer', '64m') \\\n    .config('spark.kryo.referenceTracking', 'false') \\\n    .getOrCreate()\n```\n3. **Parameter Tuning**: Allocate sufficient `spark.kryoserializer.buffer.max` (e.g. 512MB-1GB) to serialize large object graphs.\n\n### Phase 3: Production Hardening & Gotchas\nIn a production environment, several failure states can cause this design to degrade:\n\n- **KryoBufferOverflowException**: Serializing single partition records exceeding buffer max crashes executors. *Remediation*: Increase `spark.kryoserializer.buffer.max` to 1024m.\n- **Class Registration Failures**: Setting `spark.kryo.registrationRequired=true` crashes jobs with un-registered custom classes. *Remediation*: Explicitly register all domain entities via `spark.kryo.classesToRegister`.\n- **Reference Tracking Garbage Latency**: Cyclic object references increase serialization overhead. *Remediation*: Disable reference tracking if datasets contain only acyclic primitives (`spark.kryo.referenceTracking=false`)."
       }
-    ]
+    ],
+    "blankBoardPrompt": "On a blank whiteboard, sketch Compute & Optimization showing data volume/units, commit boundaries, and one mid-interview failure shock.",
+    "drawingOrder": [
+      "1. Sources & workload numbers (events/s, GB/day, SLA)",
+      "2. Ingestion & immutable Bronze boundary",
+      "3. Transformation, deduplication & state/commit boundary",
+      "4. Serving layer, governance & reconciliation/replay loop"
+    ],
+    "failurePoints": [
+      "Split-brain write vs cursor/checkpoint crash",
+      "Hot-key skew or join fan-out inflating metrics",
+      "Schema contract break or expired retention during replay"
+    ],
+    "oralDefence": "Walk the interviewer left-to-right in 90 seconds: state the workload math first, defend the single hardest trade-off in Compute & Optimization, and name the condition that would make you pick the rejected alternative."
   },
   {
     "id": "storage-engine",
@@ -1584,7 +1597,20 @@
         "question": "How do you architect automated object lifecycle policies across cloud storage to prune abandoned multi-part uploads and orphaned staging blobs?",
         "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Object lifecycle pruning rules** within the **Storage & Compute Tiering Strategies** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\n-- S3 Lifecycle Rule to abort incomplete multi-part uploads and prune temporary staging\n{\n  \"Rules\": [\n    {\n      \"ID\": \"AbortIncompleteMultipartUploads\",\n      \"Status\": \"Enabled\",\n      \"Filter\": {\"Prefix\": \"\"},\n      \"AbortIncompleteMultipartUpload\": {\n        \"DaysAfterInitiation\": 3\n      }\n    },\n    {\n      \"ID\": \"PruneTemporaryStaging\",\n      \"Status\": \"Enabled\",\n      \"Filter\": {\"Prefix\": \"staging/temp_runs/\"},\n      \"Expiration\": {\n        \"Days\": 7\n      }\n    }\n  ]\n}\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Accidental Deletion of Delta Log Files**: Setting a 30-day lifecycle expiration rule on a bucket prefix deletes `_delta_log` commits, destroying the table. *Remediation*: Never apply cloud lifecycle deletion rules directly to Delta Lake paths; always manage retention via `VACUUM`.\n- **Abandoned Multipart Upload Storage Infiltration**: Failed large file uploads leave uncompleted parts consuming terabytes of invisible billable storage. *Remediation*: Always enable lifecycle rules that abort incomplete multipart uploads after 3 to 7 days.\n- **Delayed Rule Execution Surprises**: Lifecycle rules execute asynchronously and may take up to 48 hours to purge expired objects. *Remediation*: Account for lifecycle execution delay in automated storage billing reconciliation scripts."
       }
-    ]
+    ],
+    "blankBoardPrompt": "On a blank whiteboard, sketch Storage Engines & Table Formats showing data volume/units, commit boundaries, and one mid-interview failure shock.",
+    "drawingOrder": [
+      "1. Sources & workload numbers (events/s, GB/day, SLA)",
+      "2. Ingestion & immutable Bronze boundary",
+      "3. Transformation, deduplication & state/commit boundary",
+      "4. Serving layer, governance & reconciliation/replay loop"
+    ],
+    "failurePoints": [
+      "Split-brain write vs cursor/checkpoint crash",
+      "Hot-key skew or join fan-out inflating metrics",
+      "Schema contract break or expired retention during replay"
+    ],
+    "oralDefence": "Walk the interviewer left-to-right in 90 seconds: state the workload math first, defend the single hardest trade-off in Storage Engines & Table Formats, and name the condition that would make you pick the rejected alternative."
   },
   {
     "id": "pipelines-ingestion",
@@ -2378,7 +2404,20 @@
         "question": "How does Azure Event Hubs Capture automatically write streaming telemetry directly into ADLS Gen2 in Avro / Parquet format with zero code?",
         "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, implementing **Event Hubs capture file layouts** within the **Real-Time Data Streaming (Azure Event Hubs, Apache Kafka, Azure Stream Analytics)** domain establishes robust isolation boundaries and predictable execution characteristics. Architecturally, **Event Hubs capture file layouts** governs how physical compute resources, memory buffers, and distributed state structures coordinate under high-throughput production workloads. By formalizing this design pattern, data platforms mitigate cross-node resource contention, prevent cascading cluster failures, and enforce deterministic performance SLAs across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nImplementing this pattern requires the following setup steps and configuration files:\n\n1. **Architecture Setup**: Initialize streaming connection buffers and register consumer group offsets.\n2. **Implementation Snippet**:\n```python\n# High-throughput streaming configuration for: Event Hubs capture file layouts\n# Scenario: connected vehicles geo-tracking feeds\nfrom confluent_kafka import Producer, Consumer\n\nconf = {\n    'bootstrap.servers': 'kafka-cluster.internal:9092',\n    'client.id': 'stream-event-hubs-capt',\n    'acks': 'all',\n    'enable.idempotence': True,\n    'compression.type': 'zstd',\n    'batch.size': 131072, # 128KB batching\n    'linger.ms': 25\n}\nproducer = Producer(conf)\n```\n3. **Parameter Tuning**: Set broker delivery thresholds and consumer polling timeouts to achieve: handle abrupt spike patterns in throughput.\n\n### Phase 3: Production Hardening & Gotchas\nIn a production environment, several failure states can cause this design to degrade:\n\n- **Resource Saturation during Peak Load**: Operating under high concurrent spikes without backpressure throttles memory limits. *Remediation*: Implement dynamic rate limiters and pre-allocated buffer queues to stabilize throughput.\n- **Silent Failure on Edge Exception**: Unhandled boundary errors cause processing pipelines to hang without emitting telemetry. *Remediation*: Wrap critical execution paths in structured try-except blocks and export metrics to Prometheus/Datadog.\n- **State Desynchronization across Replicas**: Network partitions cause state inconsistencies between distributed processing nodes. *Remediation*: Enforce distributed locking and idempotent state checkpointing."
       }
-    ]
+    ],
+    "blankBoardPrompt": "On a blank whiteboard, sketch Data Pipelines, Orchestration & Ingestion showing data volume/units, commit boundaries, and one mid-interview failure shock.",
+    "drawingOrder": [
+      "1. Sources & workload numbers (events/s, GB/day, SLA)",
+      "2. Ingestion & immutable Bronze boundary",
+      "3. Transformation, deduplication & state/commit boundary",
+      "4. Serving layer, governance & reconciliation/replay loop"
+    ],
+    "failurePoints": [
+      "Split-brain write vs cursor/checkpoint crash",
+      "Hot-key skew or join fan-out inflating metrics",
+      "Schema contract break or expired retention during replay"
+    ],
+    "oralDefence": "Walk the interviewer left-to-right in 90 seconds: state the workload math first, defend the single hardest trade-off in Data Pipelines, Orchestration & Ingestion, and name the condition that would make you pick the rejected alternative."
   },
   {
     "id": "platform-landscape",
@@ -3221,7 +3260,20 @@
         "question": "How do semantic caching layers (GPTCache, Redis Vector Cache) intercept LLM queries to serve cached responses for semantically equivalent prompts?",
         "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Semantic query cache layers** within the **LLM & RAG Infrastructure Pipelines** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nimport redis\nimport numpy as np\n\ndef check_semantic_cache(redis_client, query_vector: list, similarity_threshold: float = 0.95):\n    # Perform vector similarity search in Redis against cached prompt embeddings\n    query_bytes = np.array(query_vector, dtype=np.float32).tobytes()\n    query = f\"*=>[KNN 1 @prompt_vector $vec AS score]\"\n    res = redis_client.ft(\"cache_idx\").search(query, query_params={\"vec\": query_bytes})\n    if res.docs and float(res.docs[0].score) >= similarity_threshold:\n        return res.docs[0].cached_response # Sub-10ms cache hit!\n    return None\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **False Positive Answers on Subtle Question Inversions**: Cache serves the answer for 'How do I enable RLS?' when user asks 'How do I disable RLS?' due to loose similarity threshold. *Remediation*: Set conservative similarity thresholds (>= 0.96) or verify intent via lightweight keyword filters.\n- **Stale Information from Long Cache TTLs**: Underlying lakehouse data updates but semantic cache continues returning outdated answers for weeks. *Remediation*: Implement automated cache invalidation webhooks triggered upon gold table commit events.\n- **Cache Invalidation Storms**: Flushing entire semantic caches on data updates creates sudden latency spikes and cost surges against raw LLM APIs. *Remediation*: Invalidate cache entries selectively based on metadata tags and domain category boundaries."
       }
-    ]
+    ],
+    "blankBoardPrompt": "On a blank whiteboard, sketch Platform Landscape & Ecosystems showing data volume/units, commit boundaries, and one mid-interview failure shock.",
+    "drawingOrder": [
+      "1. Sources & workload numbers (events/s, GB/day, SLA)",
+      "2. Ingestion & immutable Bronze boundary",
+      "3. Transformation, deduplication & state/commit boundary",
+      "4. Serving layer, governance & reconciliation/replay loop"
+    ],
+    "failurePoints": [
+      "Split-brain write vs cursor/checkpoint crash",
+      "Hot-key skew or join fan-out inflating metrics",
+      "Schema contract break or expired retention during replay"
+    ],
+    "oralDefence": "Walk the interviewer left-to-right in 90 seconds: state the workload math first, defend the single hardest trade-off in Platform Landscape & Ecosystems, and name the condition that would make you pick the rejected alternative."
   },
   {
     "id": "fabric-powerbi",
@@ -3987,7 +4039,20 @@
         "question": "How do you architect an enterprise analytics platform on Microsoft Fabric that eliminates SQL loading pipelines entirely using OneLake Shortcuts, Delta V-Order, and Direct Lake VertiPaq paging?",
         "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nTraditional enterprise business intelligence requires multi-hop ETL/ELT pipelines: extracting data from object storage, loading it into a relational SQL database via `COPY INTO`, and executing scheduled Power BI refreshes to import data into in-memory VertiPaq RAM. Microsoft Fabric Direct Lake eliminates data movement completely:\n1. **OneLake Shortcuts**: External S3 and ADLS Gen2 data lakes are virtualized directly inside Fabric OneLake without copying bytes.\n2. **Delta Parquet with V-Order**: Upstream Spark jobs write Delta tables with V-Order sorting enabled. V-Order applies dictionary encoding and columnar sorting that aligns 1:1 with VertiPaq's in-memory data structures.\n3. **Direct Lake VertiPaq Memory Paging**: Power BI queries read the Delta Parquet files directly from OneLake on demand, achieving the sub-second response times of Import Mode with real-time freshness.\n\n### Phase 2: Low-Level Mechanics & Implementation\n```python\n# 1. PySpark Notebook in Fabric Lakehouse: Enforce V-Order on Delta writes\nspark.conf.set('spark.sql.parquet.vorder.enabled', 'true')\n\n# Read raw data from external ADLS Gen2 via OneLake shortcut\ndf_raw = spark.read.table('onelake_shortcut_telemetry')\n\n# Perform silver transformation and write to managed Delta Lake table\ndf_curated = df_raw.filter(F.col('is_valid') == True) \\\n    .withColumn('metric_eur', F.round(F.col('metric_usd') * 0.92, 2))\n\n# V-Order enabled Delta Parquet write\ndf_curated.write \\\n    .format('delta') \\\n    .mode('overwrite') \\\n    .option('overwriteSchema', 'true') \\\n    .saveAsTable('gold_operational_telemetry')\n\n# 2. Fabric Semantic Model Configuration:\n# In Power BI Model View: Set Storage Mode = Direct Lake\n# Set Model Property: DirectLakeBehavior = DirectLakeOnly (fails fast rather than slow DirectQuery fallback)\n```\n\n### Phase 3: Production Hardening & Gotchas\n- **Silent DirectQuery Fallback**: Complex DAX calculated columns or unsupported Row-Level Security (RLS) trigger fallback to DirectQuery, generating slow SQL queries against the SQL endpoint. *Remediation*: Compute all calculated columns upstream in Spark; enforce RLS inside the Semantic Model.\n- **Capacity Memory Paging Ceiling**: When multi-billion row tables exceed capacity memory grants (e.g. F64 SKU memory limits), queries fail. *Remediation*: Implement partition framing in the semantic model to page only current-year data into RAM.\n- **V-Order Write Latency Overhead**: V-Order increases Spark write times by 10-15%. *Remediation*: Enable V-Order strictly on Gold consumption tables, keeping Bronze/Silver writes unconstrained."
       }
-    ]
+    ],
+    "blankBoardPrompt": "On a blank whiteboard, sketch Microsoft Fabric & Power BI showing data volume/units, commit boundaries, and one mid-interview failure shock.",
+    "drawingOrder": [
+      "1. Sources & workload numbers (events/s, GB/day, SLA)",
+      "2. Ingestion & immutable Bronze boundary",
+      "3. Transformation, deduplication & state/commit boundary",
+      "4. Serving layer, governance & reconciliation/replay loop"
+    ],
+    "failurePoints": [
+      "Split-brain write vs cursor/checkpoint crash",
+      "Hot-key skew or join fan-out inflating metrics",
+      "Schema contract break or expired retention during replay"
+    ],
+    "oralDefence": "Walk the interviewer left-to-right in 90 seconds: state the workload math first, defend the single hardest trade-off in Microsoft Fabric & Power BI, and name the condition that would make you pick the rejected alternative."
   },
   {
     "id": "data-modeling",
@@ -4752,7 +4817,20 @@
         "question": "How do you architect OpenAPI and GraphQL analytical data product interfaces that expose lakehouse Gold tables with sub-second SLA guarantees?",
         "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Analytical data product APIs** within the **Modern Architecture Paradigms (Lakehouse, Data Mesh, Data Products)** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom fastapi import FastAPI, HTTPException\nimport pyarrow.flight as flight\n\napp = FastAPI(title=\"Customer Lifetime Value Data Product API\")\n\n@app.get(\"/v1/customers/{customer_id}/metrics\")\nasync def get_customer_metrics(customer_id: str):\n    # Query cached low-latency serving layer (e.g. Redis or Cosmos DB)\n    metrics = await fetch_cached_gold_metrics(customer_id)\n    if not metrics:\n        raise HTTPException(status_code=404, detail=\"Customer metrics not found\")\n    return metrics\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Direct Lakehouse Compute Overload**: API endpoints running un-cached Spark or SQL queries directly against Delta tables under 1000 QPS crash the cluster. *Remediation*: Cache data product views in Redis, Azure Cosmos DB, or DuckDB memory layers.\n- **Payload Serialization Latency**: Serializing 500,000 JSON records over standard REST endpoints takes seconds and spikes client memory. *Remediation*: Use Arrow Flight SQL or streaming NDJSON responses for bulk data consumption.\n- **API Gateway Rate Limit Failures**: Unthrottled external clients cause query queue starvation for high-priority executive dashboards. *Remediation*: Configure token-bucket rate limiters per API consumer key at the gateway tier."
       }
-    ]
+    ],
+    "blankBoardPrompt": "On a blank whiteboard, sketch Data Modeling & Systems Architecture showing data volume/units, commit boundaries, and one mid-interview failure shock.",
+    "drawingOrder": [
+      "1. Sources & workload numbers (events/s, GB/day, SLA)",
+      "2. Ingestion & immutable Bronze boundary",
+      "3. Transformation, deduplication & state/commit boundary",
+      "4. Serving layer, governance & reconciliation/replay loop"
+    ],
+    "failurePoints": [
+      "Split-brain write vs cursor/checkpoint crash",
+      "Hot-key skew or join fan-out inflating metrics",
+      "Schema contract break or expired retention during replay"
+    ],
+    "oralDefence": "Walk the interviewer left-to-right in 90 seconds: state the workload math first, defend the single hardest trade-off in Data Modeling & Systems Architecture, and name the condition that would make you pick the rejected alternative."
   },
   {
     "id": "governance-security",
@@ -5460,6 +5538,19 @@
         "question": "How do Delta Sharing and Unity Catalog-to-Unity Catalog federation establish secure cross-account and cross-tenant data sharing without credential replication?",
         "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Cross-catalog share security models** within the **Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\n-- Creating a secure Delta Share in Unity Catalog with restricted table access\nCREATE SHARE finance_audit_share;\n\nALTER SHARE finance_audit_share ADD TABLE gold_catalog.finance.monthly_summaries\nWITH (PARTITION (fiscal_year = '2026'));\n\nGRANT SELECT ON SHARE finance_audit_share TO RECIPIENT external_audit_firm;\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Cross-Border Data Sovereignty Breaches**: Sharing EU citizen data with a recipient whose compute resides in the US violates GDPR cross-border transfer laws. *Remediation*: Enforce geographic compute restrictions on recipient profiles and restrict shares to approved local regions.\n- **Accidental Sharing of Sensitive Unmasked Columns**: Sharing a production table without column masking exposes customer emails to external vendors. *Remediation*: Always share curated, masked dynamic views rather than raw underlying lakehouse tables.\n- **Revocation Propagation Lag**: Revoking a recipient's permissions takes hours to invalidate cached tokens at external consumer endpoints. *Remediation*: Configure short token lifetimes (e.g. 1 hour) on recipient profiles to minimize revocation exposure windows."
       }
-    ]
+    ],
+    "blankBoardPrompt": "On a blank whiteboard, sketch Governance, Security & Catalog showing data volume/units, commit boundaries, and one mid-interview failure shock.",
+    "drawingOrder": [
+      "1. Sources & workload numbers (events/s, GB/day, SLA)",
+      "2. Ingestion & immutable Bronze boundary",
+      "3. Transformation, deduplication & state/commit boundary",
+      "4. Serving layer, governance & reconciliation/replay loop"
+    ],
+    "failurePoints": [
+      "Split-brain write vs cursor/checkpoint crash",
+      "Hot-key skew or join fan-out inflating metrics",
+      "Schema contract break or expired retention during replay"
+    ],
+    "oralDefence": "Walk the interviewer left-to-right in 90 seconds: state the workload math first, defend the single hardest trade-off in Governance, Security & Catalog, and name the condition that would make you pick the rejected alternative."
   }
 ]

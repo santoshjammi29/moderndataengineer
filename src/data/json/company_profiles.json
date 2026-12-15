@@ -33,7 +33,10 @@
     "sampleQuestions": [
       "Design a globally distributed analytics pipeline for YouTube live stream metrics handling 50M concurrent viewers with sliding 10-second aggregations.",
       "Architect a real-time ad billing and impressions deduplication engine on Apache Beam and Spanner with exactly-once idempotency guarantees."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=python&id=py-merge-k-sorted-logs&mode=practice",
+    "recommendedPracticeLabel": "Practise Streaming Python, SQL Grain & 45-Min Mock Round"
   },
   {
     "id": "microsoft",
@@ -68,7 +71,10 @@
     "sampleQuestions": [
       "Design a zero-copy data mesh on Microsoft Fabric OneLake connecting SAP ERP, Salesforce, and Azure SQL with fine-grained column masking.",
       "Architect an auto-scaling data ingestion backbone using Event Hubs, Azure Stream Analytics, and Delta Lake handling 200,000 events/second."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=mssql&id=mssql-latest-order-ties&mode=practice",
+    "recommendedPracticeLabel": "Practise T-SQL Window Ties, Grain & Fabric Direct Lake"
   },
   {
     "id": "amazon-aws",
@@ -104,7 +110,10 @@
     "sampleQuestions": [
       "Design a distributed ledger ingestion pipeline for Amazon Pay processing 100k transactions/sec with zero ledger discrepancies.",
       "Architect an enterprise data lake migration from Redshift cluster storage to Apache Iceberg on Amazon S3 with Athena/EMR query parity."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "meta",
@@ -139,7 +148,10 @@
     "sampleQuestions": [
       "Design a real-time notifications engagement scoring pipeline on Kafka and Flink with stateful user activity TTLs.",
       "Architect an ML feature generation lakehouse converting 50TB/hr of raw engagement logs into vector embeddings for Reels recommendation."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "apple",
@@ -173,7 +185,10 @@
     "sampleQuestions": [
       "Design an iCloud sync telemetry monitoring platform detecting sync failures across iOS/macOS devices with differential privacy noise injection.",
       "Architect a real-time fraud scoring pipeline for App Store in-app purchases with sub-50ms latency."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "netflix",
@@ -206,7 +221,10 @@
     "sampleQuestions": [
       "Design Netflix's video playback Quality of Experience (QoE) monitoring pipeline processing 10M events/sec to trigger automated CDN rerouting.",
       "Architect an Apache Iceberg table management service that autonomously triggers file compaction and orphan file deletions without locking writers."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "uber",
@@ -240,7 +258,10 @@
     "sampleQuestions": [
       "Design a real-time driver ETA calculation and route-deviation telemetry engine using Apache Flink and H3 geospatial hexagons.",
       "Architect a CDC ingestion framework converting MySQL trips data into an Apache Hudi lakehouse with sub-minute query readiness."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "airbnb",
@@ -273,7 +294,10 @@
     "sampleQuestions": [
       "Design an Airflow multi-tenant pipeline orchestrator with dynamic task mapping, automated SLA alerts, and automatic backfill deduplication.",
       "Architect a centralized metrics platform (Minerva) that serves both sub-second dashboards and ML batch feature training from a single definition."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "stripe",
@@ -307,7 +331,10 @@
     "sampleQuestions": [
       "Design a financial ledger transaction reconciliation pipeline comparing card network settlement files against internal payment records.",
       "Architect a real-time merchant credit risk scoring pipeline that computes rolling chargeback ratios over 30-day sliding windows."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=python&id=py-merge-k-sorted-logs&mode=practice",
+    "recommendedPracticeLabel": "Practise Streaming Python, SQL Grain & 45-Min Mock Round"
   },
   {
     "id": "databricks",
@@ -340,7 +367,10 @@
     "sampleQuestions": [
       "Design an automated clustering and compaction engine that monitors Delta commit logs and restructures Parquet layouts without read downtime.",
       "Architect a low-latency metadata serving cache for Unity Catalog supporting 100,000 queries per second over billions of data assets."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "snowflake",
@@ -374,7 +404,10 @@
     "sampleQuestions": [
       "Design a multi-cloud disaster recovery replication strategy for Snowflake accounts across AWS us-east-1 and Azure East US with RPO < 5 minutes.",
       "Architect a high-throughput streaming ingestion pipeline using Snowpipe Streaming API achieving sub-second query latency from Kafka."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=python&id=py-merge-k-sorted-logs&mode=practice",
+    "recommendedPracticeLabel": "Practise Streaming Python, SQL Grain & 45-Min Mock Round"
   },
   {
     "id": "palantir",
@@ -407,7 +440,10 @@
     "sampleQuestions": [
       "Design a defense-grade supply chain intelligence pipeline that reconciles part manifests across 50 legacy ERP systems with cell-level RBAC.",
       "Architect an incremental ontology graph sync system that computes downstream impact whenever an entity attribute changes."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "salesforce",
@@ -441,7 +477,10 @@
     "sampleQuestions": [
       "Design an identity resolution pipeline that deduplicates customer records across web, mobile, and CRM channels using graph connected components.",
       "Architect a zero-copy data federation layer between Salesforce Data Cloud and an external Snowflake data warehouse."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "oracle",
@@ -475,7 +514,10 @@
     "sampleQuestions": [
       "Design a zero-downtime database replication pipeline using Oracle GoldenGate and OCI Streaming to feed an analytical lakehouse.",
       "Architect an auto-partitioning analytical database layout on OCI Autonomous DW handling 50TB daily transactional increments."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "cisco",
@@ -508,7 +550,10 @@
     "sampleQuestions": [
       "Design a real-time network intrusion detection pipeline processing NetFlow records across 10,000 edge routers.",
       "Architect a multi-tiered time-series observability database storing 90 days of switch telemetry with sub-second query response."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "adobe",
@@ -542,7 +587,10 @@
     "sampleQuestions": [
       "Design an audience segmentation pipeline that recomputes user segment membership within 500ms of an e-commerce action.",
       "Architect an XDM-compliant multi-tenant ingestion gateway handling schema validation and sanitization for 50,000 customer websites."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "nvidia",
@@ -577,7 +625,10 @@
     "sampleQuestions": [
       "Design a GPU-accelerated data preprocessing pipeline using Spark-RAPIDS to transform 50TB of raw text into tokenized LLM training tensors.",
       "Architect a distributed memory cache tier using Alluxio and GPUDirect Storage to eliminate disk I/O bottlenecks in deep learning training."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "intel",
@@ -610,7 +661,10 @@
     "sampleQuestions": [
       "Design an industrial IoT sensor ingestion pipeline for semiconductor cleanrooms with sub-second spike detection.",
       "Architect a multi-petabyte time-series lakehouse for hardware reliability testing spanning 5 years of processor telemetry."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "amd",
@@ -644,7 +698,10 @@
     "sampleQuestions": [
       "Design a distributed log aggregation engine for 50,000 nightly hardware verification test jobs.",
       "Architect a ClickHouse analytical backend powering real-time regression dashboards for silicon design engineers."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "bytedance",
@@ -676,7 +733,10 @@
     "sampleQuestions": [
       "Design a real-time short video recommendation feature generator processing 20M video watch events/sec with sliding 5-minute decay windows.",
       "Architect a Flink-based live stream viewer gift and comment aggregation engine that handles sudden 100x traffic surges during viral streams."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=python&id=py-merge-k-sorted-logs&mode=practice",
+    "recommendedPracticeLabel": "Practise Streaming Python, SQL Grain & 45-Min Mock Round"
   },
   {
     "id": "x-twitter",
@@ -709,7 +769,10 @@
     "sampleQuestions": [
       "Design a real-time trending topic detector that identifies viral hashtags within 60 seconds while discarding bot spam.",
       "Architect a timeline generation service fan-out pipeline balancing push vs pull models for standard users vs mega-influencers."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "linkedin",
@@ -741,7 +804,10 @@
     "sampleQuestions": [
       "Design the 'Who Viewed My Profile' real-time analytics engine using Apache Pinot and Kafka with privacy opt-out filtering.",
       "Architect a unified ingestion platform (like Gobblin) that transfers 50TB/hr of Kafka topics into an Azure Delta Lakehouse."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "pinterest",
@@ -774,7 +840,10 @@
     "sampleQuestions": [
       "Design a real-time visual recommendation pipeline that updates candidate feed pins based on the user's last 5 interactions.",
       "Architect an ad campaign analytics engine on StarRocks serving sub-second dashboard queries for thousands of advertisers."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "spotify",
@@ -806,7 +875,10 @@
     "sampleQuestions": [
       "Design the Spotify Wrapped annual data aggregation pipeline processing 365 days of user listening events with extreme accuracy.",
       "Architect a real-time song skip and completion tracking pipeline that feeds playlist personalization models within 10 seconds."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=python&id=py-merge-k-sorted-logs&mode=practice",
+    "recommendedPracticeLabel": "Practise Streaming Python, SQL Grain & 45-Min Mock Round"
   },
   {
     "id": "snap",
@@ -838,7 +910,10 @@
     "sampleQuestions": [
       "Design an ephemeral media view counter pipeline that purges message content after 24 hours while retaining aggregated metrics.",
       "Architect a cross-cloud multi-region ad attribution engine ensuring zero conversion loss during regional cloud outages."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "doordash",
@@ -870,7 +945,10 @@
     "sampleQuestions": [
       "Design a real-time order matching and batching engine that bundles nearby customer food deliveries without violating delivery SLAs.",
       "Architect a CDC data pipeline replicating high-volume delivery status updates from CockroachDB to Snowflake with sub-2 minute latency."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "instacart",
@@ -903,7 +981,10 @@
     "sampleQuestions": [
       "Design a real-time out-of-stock prediction pipeline that flags unavailable items to shoppers before they add them to cart.",
       "Architect a dbt transformation architecture that processes daily grocery catalog feeds from 500 retail partners with data contract enforcement."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "coinbase",
@@ -936,7 +1017,10 @@
     "sampleQuestions": [
       "Design a blockchain block indexing pipeline that detects and rolls back analytical state during deep 10-block re-organizations.",
       "Architect a real-time crypto transaction monitoring engine that flags sanctioned wallet interactions within 500ms."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "openai",
@@ -969,7 +1053,10 @@
     "sampleQuestions": [
       "Design an exabyte-scale web scraping and deduplication pipeline utilizing MinHash LSH to filter toxic and duplicate training documents.",
       "Architect a real-time telemetry and safety evaluation pipeline auditing millions of live LLM completions per second."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "anthropic",
@@ -1002,7 +1089,10 @@
     "sampleQuestions": [
       "Design a distributed synthetic conversation generation pipeline that orchestrates model critics to filter output quality in parallel.",
       "Architect a high-performance vector caching and semantic deduplication tier for Claude API queries."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "elastic",
@@ -1035,7 +1125,10 @@
     "sampleQuestions": [
       "Design an enterprise logging architecture ingesting 10TB/day of JSON logs with automatic hot-to-frozen shard migration.",
       "Architect a hybrid keyword and dense vector semantic search pipeline balancing recall vs search latency."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=python&id=py-merge-k-sorted-logs&mode=practice",
+    "recommendedPracticeLabel": "Practise Streaming Python, SQL Grain & 45-Min Mock Round"
   },
   {
     "id": "confluent",
@@ -1067,7 +1160,10 @@
     "sampleQuestions": [
       "Design a multi-region active-active Kafka replication architecture using Cluster Linking with deterministic consumer offset translation.",
       "Architect a stream processing pipeline on Confluent Cloud Flink that enforces Avro schema validation and dead letter queue routing."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=python&id=py-merge-k-sorted-logs&mode=practice",
+    "recommendedPracticeLabel": "Practise Streaming Python, SQL Grain & 45-Min Mock Round"
   },
   {
     "id": "mongodb",
@@ -1099,7 +1195,10 @@
     "sampleQuestions": [
       "Design a global multi-cloud MongoDB Atlas architecture that replicates customer orders across AWS and Azure with local read preference.",
       "Architect a change-stream-driven CDC pipeline feeding an analytics warehouse with schema drift resilience."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=python&id=py-merge-k-sorted-logs&mode=practice",
+    "recommendedPracticeLabel": "Practise Streaming Python, SQL Grain & 45-Min Mock Round"
   },
   {
     "id": "twilio",
@@ -1132,7 +1231,10 @@
     "sampleQuestions": [
       "Design a real-time carrier delivery receipt aggregation system that detects telecom route degradation within 30 seconds.",
       "Architect a billing and usage metering pipeline for Twilio API calls with zero double-billing and real-time balance exhaustion alerts."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "atlassian",
@@ -1165,7 +1267,10 @@
     "sampleQuestions": [
       "Design a tenant-isolated analytics query engine for Jira Enterprise Cloud ensuring strict zero cross-tenant data leakage.",
       "Architect an Iceberg lakehouse ingestion pipeline capturing issue changelogs with support for GDPR right-to-be-forgotten purges."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "box",
@@ -1198,7 +1303,10 @@
     "sampleQuestions": [
       "Design an audit event ingestion pipeline capturing every file access, edit, and share event across 100,000 corporate domains.",
       "Architect a cascading permission evaluation cache that immediately invalidates downstream access when a root folder permission changes."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "dropbox",
@@ -1230,7 +1338,10 @@
     "sampleQuestions": [
       "Design a telemetry aggregation system monitoring file sync speed across worldwide desktop clients to detect regional ISP throttling.",
       "Architect a storage tiering analyzer that evaluates block access recency to migrate cold file chunks to high-density disk enclosures."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "servicenow",
@@ -1263,7 +1374,10 @@
     "sampleQuestions": [
       "Design a federated analytics engine that aggregates IT incident metrics across 5,000 distinct customer database instances without degrading OLTP operations.",
       "Architect an automated CMDB discovery log ingestion pipeline that detects orphaned enterprise infrastructure assets."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "workday",
@@ -1296,7 +1410,10 @@
     "sampleQuestions": [
       "Design an enterprise payroll calculation pipeline handling temporal salary changes, retroactive promotions, and multi-state tax jurisdictions.",
       "Architect a zero-trust analytical access layer that dynamically redacts executive compensation data based on the caller's organizational role."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "intuit",
@@ -1329,7 +1446,10 @@
     "sampleQuestions": [
       "Design an auto-scaling tax filing ingestion engine capable of absorbing 50,000 tax returns per minute during the April filing rush.",
       "Architect a real-time identity theft detection engine for TurboTax using DynamoDB, Kafka, and streaming graph feature extraction."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "autodesk",
@@ -1363,7 +1483,10 @@
     "sampleQuestions": [
       "Design a streaming telemetry pipeline for connected construction sites aggregating heavy machinery IoT sensors and safety alerts.",
       "Architect a multi-tenant software usage analytics lakehouse tracking feature adoption across AutoCAD and Revit desktop users."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "zoom",
@@ -1396,7 +1519,10 @@
     "sampleQuestions": [
       "Design a real-time video quality monitoring system that alerts enterprise admins when meeting packet loss exceeds 2% across any office branch.",
       "Architect a ClickHouse analytical backend capable of querying 10 billion daily meeting telemetry records with sub-second response times."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "reddit",
@@ -1429,7 +1555,10 @@
     "sampleQuestions": [
       "Design a real-time vote counting and hot-ranking pipeline using Kafka and Flink that mitigates vote brigading and spam bots.",
       "Architect a petabyte-scale comment search and semantic similarity engine indexing millions of daily Reddit discussions."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "shopify",
@@ -1462,7 +1591,10 @@
     "sampleQuestions": [
       "Design a real-time sales and checkout telemetry dashboard for 2 million Shopify merchants during Black Friday with zero pipeline lag.",
       "Architect a merchant-partitioned Iceberg lakehouse on GCP that isolates merchant data while allowing cross-merchant macroeconomic trend analysis."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "block-square",
@@ -1495,7 +1627,10 @@
     "sampleQuestions": [
       "Design a real-time peer-to-peer payment fraud detection engine that evaluates sender-receiver social graph distance in under 50ms.",
       "Architect a CDC replication pipeline from sharded Vitess clusters to Snowflake maintaining transaction sequence ordering."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "github",
@@ -1528,7 +1663,10 @@
     "sampleQuestions": [
       "Design a real-time developer productivity and code velocity analytics pipeline indexing pull request lifecycle events.",
       "Architect an Azure Data Explorer (Kusto) log telemetry engine ingesting 500,000 GitHub Actions build log lines per second."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "gitlab",
@@ -1561,7 +1699,10 @@
     "sampleQuestions": [
       "Design a dbt dimensional warehouse model tracking SaaS vs self-managed customer seat utilization and feature tier adoption.",
       "Architect an Airflow orchestration cluster on Kubernetes managing thousands of daily data models with automated Slack error triage."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=python&id=py-merge-k-sorted-logs&mode=practice",
+    "recommendedPracticeLabel": "Practise Streaming Python, SQL Grain & 45-Min Mock Round"
   },
   {
     "id": "cloudflare",
@@ -1594,7 +1735,10 @@
     "sampleQuestions": [
       "Design an edge log aggregation pipeline collecting HTTP edge logs from 300 data centers into ClickHouse with sub-5-second visibility.",
       "Architect a real-time DDoS mitigation trigger engine that identifies bot traffic bursts and pushes firewall rules to edge servers in under 1 second."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=python&id=py-merge-k-sorted-logs&mode=practice",
+    "recommendedPracticeLabel": "Practise Streaming Python, SQL Grain & 45-Min Mock Round"
   },
   {
     "id": "crowdstrike",
@@ -1628,7 +1772,10 @@
     "sampleQuestions": [
       "Design a real-time endpoint security event processing engine that correlates process execution trees to detect lateral attack movement.",
       "Architect a multi-trillion event/day Kafka ingestion backbone that guarantees zero event loss even during massive enterprise malware outbreaks."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "datadog",
@@ -1661,7 +1808,10 @@
     "sampleQuestions": [
       "Design a distributed trace ingestion and intelligent sampling pipeline that retains 100% of error traces and a statistical 1% of success traces.",
       "Architect a high-cardinality time-series storage engine supporting instant aggregation over 10 million distinct container tag combinations."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=python&id=py-merge-k-sorted-logs&mode=practice",
+    "recommendedPracticeLabel": "Practise Streaming Python, SQL Grain & 45-Min Mock Round"
   },
   {
     "id": "splunk",
@@ -1694,7 +1844,10 @@
     "sampleQuestions": [
       "Design a distributed SIEM ingestion architecture indexing 20TB of security logs daily with hot-to-warm storage tiering on S3.",
       "Architect a schema-on-read search optimization layer that dynamically extracts regex fields during high-concurrency compliance queries."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "zoominfo",
@@ -1727,7 +1880,10 @@
     "sampleQuestions": [
       "Design an entity resolution pipeline that matches scraped web company profiles to a canonical master directory of 100M businesses.",
       "Architect a real-time B2B data enrichment API that provides firmographic data for incoming website leads in under 100ms."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "jpmorgan-chase",
@@ -1762,7 +1918,10 @@
     "sampleQuestions": [
       "Design an enterprise data mesh governance layer ensuring automated data contract enforcement between retail banking and corporate trading divisions.",
       "Architect a real-time SWIFT payment transaction monitoring engine that flags money laundering patterns within 100ms."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "goldman-sachs",
@@ -1796,7 +1955,10 @@
     "sampleQuestions": [
       "Design an end-of-day market risk aggregation pipeline computing Value at Risk (VaR) across multi-asset trading desks.",
       "Architect a trade booking CDC pipeline that synchronizes transactions between SecDB and an AWS cloud data lakehouse."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "morgan-stanley",
@@ -1830,7 +1992,10 @@
     "sampleQuestions": [
       "Design a zero-downtime database migration strategy from on-prem Sybase to cloud Snowflake for high-net-worth client accounts.",
       "Architect a real-time portfolio margin calculation engine processing options and futures market tick data."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "citigroup",
@@ -1866,7 +2031,10 @@
     "sampleQuestions": [
       "Design an intraday treasury liquidity monitoring pipeline aggregating cash balances across 50 international clearing houses.",
       "Architect an automated data quality and lineage framework validating financial inputs for quarterly Federal Reserve CCAR submissions."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "bank-of-america",
@@ -1902,7 +2070,10 @@
     "sampleQuestions": [
       "Design a credit card fraud scoring ingestion engine processing 10,000 swipes/sec with sub-50ms round-trip authorization decisions.",
       "Architect a legacy Teradata data warehouse offloading framework that shifts daily reporting workloads to Apache Iceberg."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "barclays",
@@ -1935,7 +2106,10 @@
     "sampleQuestions": [
       "Design an institutional trade capture pipeline converting FIX messaging feeds into structured risk analytics tables on AWS S3.",
       "Architect a counterparty credit exposure simulator executing Monte Carlo simulations on Apache Spark clusters."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "hsbc",
@@ -1968,7 +2142,10 @@
     "sampleQuestions": [
       "Design a global AML detection pipeline on GCP BigQuery that flags suspicious multi-hop international wire transfers.",
       "Architect a data sovereignty architecture ensuring local customer records remain strictly within localized cloud regions while publishing global summaries."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "standard-chartered",
@@ -2001,7 +2178,10 @@
     "sampleQuestions": [
       "Design a maritime trade finance surveillance platform cross-referencing shipping container manifests with global sanction databases.",
       "Architect an enterprise reporting pipeline from Azure Databricks to Power BI Direct Lake supporting 5,000 concurrent relationship managers."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "deutsche-bank",
@@ -2034,7 +2214,10 @@
     "sampleQuestions": [
       "Design a high-throughput market tick data capture pipeline storing 5 billion daily quotes in GCP BigQuery for quantitative risk modeling.",
       "Architect an end-to-end data lineage framework tracing financial figures from frontend balance sheets back to raw transactional journal entries."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "ubs-group",
@@ -2068,7 +2251,10 @@
     "sampleQuestions": [
       "Design a data consolidation architecture integrating two multi-billion dollar banking customer ledgers post-acquisition with zero data discrepancies.",
       "Architect a Swiss-compliant private wealth analytics lakehouse on Azure Databricks with hardware security module (HSM) client encryption."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "bnp-paribas",
@@ -2103,7 +2289,10 @@
     "sampleQuestions": [
       "Design a MiFID II compliant trade reconstruction platform that links voice calls, chat logs, and order book timestamps for any executed trade.",
       "Architect a distributed batch pipeline valuing interest rate swap derivatives across European corporate client portfolios."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "wells-fargo",
@@ -2136,7 +2325,10 @@
     "sampleQuestions": [
       "Design an automated mortgage document classification and data extraction pipeline processing 100,000 loan packets daily.",
       "Architect an enterprise credit risk lakehouse aggregating consumer FICO updates, payment history, and macroeconomic risk indicators."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "american-express",
@@ -2170,7 +2362,10 @@
     "sampleQuestions": [
       "Design a real-time rewards calculation pipeline that awards cardmember points and triggers instant push notifications upon POS swipe.",
       "Architect a high-throughput card transaction fraud scoring pipeline handling 15,000 transactions/second with sub-30ms P99 latency."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "visa",
@@ -2203,7 +2398,10 @@
     "sampleQuestions": [
       "Design an active-active dual-region transaction routing and authorization engine that guarantees zero duplicate authorizations during network partitions.",
       "Architect a cross-border card settlement reconciliation pipeline matching transaction authorization records against final bank clearing files."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "mastercard",
@@ -2238,7 +2436,10 @@
     "sampleQuestions": [
       "Design a real-time card tokenization service that replaces PAN numbers with dynamic cryptograms in sub-20ms during digital wallet transactions.",
       "Architect an Open Banking account data aggregation pipeline connecting 10,000 financial institutions with automated balance and transaction categorization."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "capital-one",
@@ -2271,7 +2472,10 @@
     "sampleQuestions": [
       "Design an event-driven customer spending notification engine using Kafka, AWS Lambda, and DynamoDB that alerts users of duplicate charges.",
       "Architect a multi-cluster Snowflake warehouse environment that handles thousands of daily BI queries while enforcing strict cost caps."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "fidelity-investments",
@@ -2305,7 +2509,10 @@
     "sampleQuestions": [
       "Design a real-time capital gains tax-lot matching engine (FIFO/SpecID) that computes taxable gains immediately upon stock execution.",
       "Architect an enterprise mutual fund portfolio attribution lakehouse calculating daily performance benchmarks across 500 funds."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "blackrock",
@@ -2339,7 +2546,10 @@
     "sampleQuestions": [
       "Design a distributed risk calculation pipeline that computes interest rate shock scenarios on a $100B fixed income bond portfolio.",
       "Architect a global security master database that ingests, deduplicates, and resolves corporate action events across worldwide stock exchanges."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "vanguard",
@@ -2372,7 +2582,10 @@
     "sampleQuestions": [
       "Design a mission-critical NAV calculation pipeline that computes end-of-day mutual fund share prices within 45 minutes of market close.",
       "Architect a low-cost AWS data lakehouse utilizing EC2 Spot instances and Databricks serverless compute for overnight portfolio analytics."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "state-street",
@@ -2406,7 +2619,10 @@
     "sampleQuestions": [
       "Design an automated corporate action processing pipeline that applies stock dividend adjustments to millions of custody accounts.",
       "Architect a multi-currency cash reconciliation engine that compares daily bank statements with internal custodian cash ledgers."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "bny-mellon",
@@ -2440,7 +2656,10 @@
     "sampleQuestions": [
       "Design a real-time collateral optimization engine that matches eligible securities to margin requirements in under 1 second.",
       "Architect an institutional data sharing pipeline on Snowflake providing real-time custodial portfolio balances to asset managers."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "robinhood",
@@ -2473,7 +2692,10 @@
     "sampleQuestions": [
       "Design a real-time options margin calculation pipeline that evaluates liquidation risk across 20M retail accounts as stock prices tick.",
       "Architect a CDC pipeline from PostgreSQL to Snowflake handling 50,000 order state changes per second with sub-minute query readiness."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "revolut",
@@ -2507,7 +2729,10 @@
     "sampleQuestions": [
       "Design an instant multi-currency conversion pipeline that locks FX rates for 15 seconds during payment checkout and executes settlement.",
       "Architect a real-time card transaction fraud system that flags suspicious card usage by comparing card location with mobile device GPS."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "monzo",
@@ -2540,7 +2765,10 @@
     "sampleQuestions": [
       "Design a real-time merchant name cleaning and categorization pipeline that parses obscure ISO-8583 card billing strings.",
       "Architect a distributed audit ledger recording every balance change across 2,000 microservices with zero reconciliation errors."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=python&id=py-merge-k-sorted-logs&mode=practice",
+    "recommendedPracticeLabel": "Practise Streaming Python, SQL Grain & 45-Min Mock Round"
   },
   {
     "id": "klarna",
@@ -2573,7 +2801,10 @@
     "sampleQuestions": [
       "Design an instant BNPL credit decisioning pipeline that evaluates customer repayment history and external credit data in under 300ms.",
       "Architect a real-time fraud detection engine that identifies identity theft syndicates attempting simultaneous purchases across multiple merchants."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "adyen",
@@ -2605,7 +2836,10 @@
     "sampleQuestions": [
       "Design a dynamic payment routing engine that analyzes real-time bank gateway decline codes to retry transactions via alternate rails.",
       "Architect a global merchant settlement pipeline calculating multi-currency interchange fees and net payouts across 100+ countries."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "plaid",
@@ -2637,7 +2871,10 @@
     "sampleQuestions": [
       "Design a high-throughput bank webhook delivery pipeline that notifies fintech apps of balance drops with at-least-once delivery guarantees.",
       "Architect a transaction deduplication and enrichment engine that reconciles pending vs posted bank transactions with varying descriptions."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "brex",
@@ -2670,7 +2907,10 @@
     "sampleQuestions": [
       "Design an automated credit limit adjustment engine that evaluates client bank balances every morning to set dynamic spending caps.",
       "Architect a real-time expense audit pipeline that matches uploaded invoice PDFs to card transaction records using fuzzy text matching."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "chime",
@@ -2703,7 +2943,10 @@
     "sampleQuestions": [
       "Design an early ACH direct deposit clearing engine that detects suspicious payroll files and mitigates clawback risk.",
       "Architect a feature store pipeline computing member direct deposit consistency scores to adjust fee-free overdraft limits."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=python&id=py-merge-k-sorted-logs&mode=practice",
+    "recommendedPracticeLabel": "Practise Streaming Python, SQL Grain & 45-Min Mock Round"
   },
   {
     "id": "sofi",
@@ -2735,7 +2978,10 @@
     "sampleQuestions": [
       "Design an automated student loan refinancing underwriting engine evaluating credit bureau data, income slips, and debt-to-income ratios.",
       "Architect a real-time event pipeline linking Galileo core payment transactions to member financial planning dashboards."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=python&id=py-merge-k-sorted-logs&mode=practice",
+    "recommendedPracticeLabel": "Practise Streaming Python, SQL Grain & 45-Min Mock Round"
   },
   {
     "id": "citadel",
@@ -2768,7 +3014,10 @@
     "sampleQuestions": [
       "Design a tick-to-trade backtesting engine that replays historical OPRA options market data with nanosecond deterministic matching.",
       "Architect a real-time exchange order book reconstruction engine processing Level 3 market feeds across NASDAQ, CME, and Cboe."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "two-sigma",
@@ -2800,7 +3049,10 @@
     "sampleQuestions": [
       "Design a petabyte-scale alternative dataset ingestion pipeline that automatically normalizes vendor data feeds with differing formats.",
       "Architect a distributed backtesting framework on Kubernetes allowing 500 quants to test trading strategies on 20 years of historical tick data."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "jane-street",
@@ -2832,7 +3084,10 @@
     "sampleQuestions": [
       "Design a deterministic trade execution logger in a functional paradigm ensuring zero memory allocation in the critical path.",
       "Architect an ETF arbitrage calculation engine monitoring underlying basket prices across 50 international exchanges."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=python&id=py-merge-k-sorted-logs&mode=practice",
+    "recommendedPracticeLabel": "Practise Streaming Python, SQL Grain & 45-Min Mock Round"
   },
   {
     "id": "de-shaw",
@@ -2864,7 +3119,10 @@
     "sampleQuestions": [
       "Design a survivorship-bias-free corporate action adjustment engine that reconstructs the US equity market as of any historical date.",
       "Architect a distributed batch compute farm executing nightly portfolio rebalancing optimizations across 10,000 multi-asset assets."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "millennium",
@@ -2897,7 +3155,10 @@
     "sampleQuestions": [
       "Design a real-time risk surveillance platform that tracks intraday drawdowns across 300 autonomous trading pods and triggers automatic de-risking.",
       "Architect a multi-tenant cloud data repository ensuring strict data isolation between competing portfolio management teams."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "point72",
@@ -2930,7 +3191,10 @@
     "sampleQuestions": [
       "Design an automated compliance data ingestion pipeline that scrubs MNPI (Material Non-Public Information) from alternative data streams.",
       "Architect a consumer transaction panel pipeline aggregating anonymized debit card receipts from 20M shoppers to forecast retailer earnings."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "bridgewater",
@@ -2962,7 +3226,10 @@
     "sampleQuestions": [
       "Design a macroeconomic data pipeline that reconciles historical interest rates, inflation figures, and debt cycles across 80 countries.",
       "Architect an automated algorithmic trading engine that adjusts global asset allocations based on dynamic macroeconomic regime classification."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "bloomberg",
@@ -2995,7 +3262,10 @@
     "sampleQuestions": [
       "Design a real-time financial news alert pipeline that analyzes SEC 8-K filings and notifies terminal subscribers within 100ms.",
       "Architect a global financial instrument identifier (FIGI) resolution engine mapping equity tickers across 150 international stock exchanges."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "sp-global",
@@ -3030,7 +3300,10 @@
     "sampleQuestions": [
       "Design an automated financial statement parsing pipeline extracting balance sheet line items from 10-K filings with audit trail links.",
       "Architect a Platts commodity pricing pipeline that calculates daily physical market assessment benchmarks from trader bids and offers."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "moodys",
@@ -3064,7 +3337,10 @@
     "sampleQuestions": [
       "Design a climate risk analytics pipeline overlaying flood and wildfire spatial hazard layers onto a portfolio of 500,000 corporate buildings.",
       "Architect a credit rating workflow engine that records every analyst assumption and model input for credit committee regulatory audits."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "factset",
@@ -3097,7 +3373,10 @@
     "sampleQuestions": [
       "Design a Brinson-Fachler portfolio attribution calculation engine that decomposes fund excess returns into allocation and selection effects.",
       "Architect a real-time equity earnings estimate consensus pipeline updating consensus forecasts upon every Wall Street analyst revision."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "lseg",
@@ -3130,7 +3409,10 @@
     "sampleQuestions": [
       "Design a real-time market data streaming pipeline connecting London Stock Exchange matching engines to Microsoft Fabric OneLake.",
       "Architect a centralized clearing house margin calculation system that recalculates default fund requirements intraday."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "paypal",
@@ -3164,7 +3446,10 @@
     "sampleQuestions": [
       "Design a real-time payment risk scoring pipeline that computes graph network connections between buyers and untrusted sellers.",
       "Architect an automated merchant dispute chargeback resolution pipeline with SLA tracking and bank communication adapters."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "fiserv",
@@ -3199,7 +3484,10 @@
     "sampleQuestions": [
       "Design an inventory and sales synchronization pipeline for 500,000 Clover POS merchant devices handling spotty internet connections.",
       "Architect a core banking end-of-day interest accrual and statement generation batch engine for 10 million deposit accounts."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "fis-global",
@@ -3234,7 +3522,10 @@
     "sampleQuestions": [
       "Design a 24/7/365 instant payment processing pipeline compatible with FedNow and Real-Time Payments (RTP) rails.",
       "Architect a CDC bridge offloading legacy mainframe core banking ledger events onto Apache Kafka without impacting core OLTP."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "worldpay",
@@ -3268,7 +3559,10 @@
     "sampleQuestions": [
       "Design an interchange fee calculation engine that dynamically evaluates card scheme interchange categories for every transaction.",
       "Architect a multi-region active-active merchant payment gateway ensuring zero authorization drops during AWS regional outages."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "toast",
@@ -3302,7 +3596,10 @@
     "sampleQuestions": [
       "Design an asynchronous offline transaction reconciliation engine that processes buffered restaurant terminal swipes when connectivity restores.",
       "Architect a real-time tip pooling and wage distribution pipeline calculating shift payouts across restaurant waitstaff and kitchen crews."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "affirm",
@@ -3335,7 +3632,10 @@
     "sampleQuestions": [
       "Design a loan securitization pipeline that packages 50,000 performing micro-loans into bond tranches based on credit risk criteria.",
       "Architect a loan delinquency vintage curve modeling engine on Snowflake predicting 30/60/90 day default probabilities."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "bill-com",
@@ -3367,7 +3667,10 @@
     "sampleQuestions": [
       "Design an end-to-end invoice ingestion and OCR extraction pipeline that extracts line items with 99.5% accuracy.",
       "Architect an automated SMB cash flow forecasting engine predicting account balances 30 days ahead based on pending payables and receivables."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=python&id=py-merge-k-sorted-logs&mode=practice",
+    "recommendedPracticeLabel": "Practise Streaming Python, SQL Grain & 45-Min Mock Round"
   },
   {
     "id": "tradeweb",
@@ -3399,7 +3702,10 @@
     "sampleQuestions": [
       "Design an electronic Request-for-Quote (RFQ) matching engine broadcasting bond requests to 30 dealers with sub-second response windows.",
       "Architect a real-time Treasury bond pricing engine updating composite yield curves from incoming dealer quotes."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=mssql&id=mssql-latest-order-ties&mode=practice",
+    "recommendedPracticeLabel": "Practise T-SQL Window Ties, Grain & Fabric Direct Lake"
   },
   {
     "id": "marketaxess",
@@ -3431,7 +3737,10 @@
     "sampleQuestions": [
       "Design an algorithmic pricing pipeline for illiquid corporate bonds using comparable bond trade clusters and yield curve interpolation.",
       "Architect an all-to-all trading anonymous order matching engine that clears institutional corporate bond orders with clearing house guarantees."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "interactive-brokers",
@@ -3465,7 +3774,10 @@
     "sampleQuestions": [
       "Design an automated margin liquidation engine that calculates account equity against fluctuating global exchange ticks in real time.",
       "Architect a SmartRouting data pipeline comparing order execution quality (price improvement and fill speed) across multiple exchanges."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=python&id=py-merge-k-sorted-logs&mode=practice",
+    "recommendedPracticeLabel": "Practise Streaming Python, SQL Grain & 45-Min Mock Round"
   },
   {
     "id": "walmart-global-tech",
@@ -3499,7 +3811,10 @@
     "sampleQuestions": [
       "Design a real-time inventory synchronization engine updating store shelf availability within 30 seconds of an in-store barcode scan.",
       "Architect a multi-cloud data lakehouse reconciling e-commerce digital orders with regional physical fulfillment center warehouse inventories."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "target-enterprise-tech",
@@ -3532,7 +3847,10 @@
     "sampleQuestions": [
       "Design an event-driven curbside fulfillment alerting pipeline that triggers packing alerts when a customer enters a store geo-fence.",
       "Architect a real-time loyalty rewards accumulator processing millions of Black Friday in-store transactions without dropped point updates."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "lowes-india",
@@ -3565,7 +3883,10 @@
     "sampleQuestions": [
       "Design a supply chain data pipeline optimizing truckload freight distribution from regional hubs to 1,700 retail stores.",
       "Architect an omnichannel product catalog search engine normalizing SKU specifications from 5,000 third-party building manufacturers."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "home-depot",
@@ -3596,7 +3917,10 @@
     "sampleQuestions": [
       "Design an in-store mobile inventory lookup system providing exact aisle and bay locations with sub-second response times.",
       "Architect a commercial contractor volume rebate calculation pipeline aggregating annualized purchases across corporate accounts."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "costco-tech",
@@ -3627,7 +3951,10 @@
     "sampleQuestions": [
       "Design a pallet-level cross-dock tracking architecture moving goods from shipping containers directly to warehouse club floors.",
       "Architect an automated membership retention and renewal propensity scoring pipeline utilizing historical transaction frequency."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "tesco-bengaluru",
@@ -3659,7 +3986,10 @@
     "sampleQuestions": [
       "Design a perishable grocery dynamic markdown pipeline that adjusts prices based on shelf-life expiration and store foot traffic.",
       "Architect a Clubcard personalized promotion engine generating millions of targeted coupons based on shopping history."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "ikea-digital",
@@ -3691,7 +4021,10 @@
     "sampleQuestions": [
       "Design a global ocean freight telemetry platform predicting container arrival delays and warehouse stock impacts.",
       "Architect an enterprise carbon footprint calculation pipeline measuring product lifecycle emissions from forestry to delivery."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "nike-tech",
@@ -3723,7 +4056,10 @@
     "sampleQuestions": [
       "Design a high-throughput sneaker launch drop architecture handling 500,000 checkout attempts/sec with fair lottery allocation.",
       "Architect a D2C unified member profile engine consolidating physical store visits, running app telemetry, and online shoe purchases."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "adidas-digital",
@@ -3756,7 +4092,10 @@
     "sampleQuestions": [
       "Design a global demand planning pipeline predicting footwear sizes and colorway popularity across 50 international markets.",
       "Architect an automated returns and refurbishment tracking pipeline reducing reverse logistics transit times."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "starbucks-technology",
@@ -3787,7 +4126,10 @@
     "sampleQuestions": [
       "Design an IoT telemetry pipeline collecting boiler temperature and water pressure metrics from 50,000 connected Mastrena espresso machines.",
       "Architect a real-time mobile order queue throttling engine that pauses app orders when store baristas exceed peak drink capacity."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "loreal-tech",
@@ -3819,7 +4161,10 @@
     "sampleQuestions": [
       "Design a digital marketing attribution pipeline linking influencer TikTok campaigns to department store sales lifts.",
       "Architect a cosmetics ingredient traceability lakehouse ensuring instant recall notification across international regulatory jurisdictions."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "procter-gamble-gcc",
@@ -3850,7 +4195,10 @@
     "sampleQuestions": [
       "Design an industrial IoT sensor processing pipeline monitoring high-speed shampoo bottling lines to predict machine jams.",
       "Architect a demand-sensing data lakehouse that fuses retailer POS data with weather forecasts to adjust laundry detergent shipments."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "unilever-digital",
@@ -3882,7 +4230,10 @@
     "sampleQuestions": [
       "Design a geospatial traceability pipeline mapping raw material origins to deforestation satellite maps.",
       "Architect a unified Azure Databricks data lakehouse harmonizing ERP data across 50 international operating companies."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "johnson-johnson-gcc",
@@ -3914,7 +4265,10 @@
     "sampleQuestions": [
       "Design an immutable, GxP-validated clinical data pipeline that tracks every transformation step with cryptographic audit hashing.",
       "Architect an IoT telemetry platform ingesting usage metrics from robotic surgical consoles to detect mechanical degradation."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "pfizer-digital",
@@ -3948,7 +4302,10 @@
     "sampleQuestions": [
       "Design an IoT cold-chain sensor pipeline monitoring -80°C vaccine freezers that dispatches emergency rerouting alerts within 60 seconds.",
       "Architect a federated clinical trial patient matching engine that queries electronic health records across international hospital partners."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "novartis-gcc",
@@ -3980,7 +4337,10 @@
     "sampleQuestions": [
       "Design an automated ETL pipeline transforming disparate hospital electronic health records into the standardized OMOP Common Data Model.",
       "Architect a real-world evidence analytics engine evaluating long-term cardiovascular outcomes from 50 million patient insurance claims."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "astrazeneca-india",
@@ -4014,7 +4374,10 @@
     "sampleQuestions": [
       "Design a distributed bioinformatics pipeline using Nextflow and Spark to process 10,000 whole-genome sequencing files.",
       "Architect a real-time clinical biomarker monitoring dashboard tracking tumor reduction metrics for Phase 3 oncology trial patients."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "roche-digital",
@@ -4048,7 +4411,10 @@
     "sampleQuestions": [
       "Design an IoT telemetry platform connecting 50,000 hospital blood analyzers to detect reagent degradation before test failures occur.",
       "Architect an HL7/FHIR healthcare data pipeline converting hospital clinical messages into structured analytical tables."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "abbott-gcc",
@@ -4080,7 +4446,10 @@
     "sampleQuestions": [
       "Design a life-critical streaming telemetry pipeline processing glucose readings from 5M patient sensors with sub-5-second hypoglycemia alarms.",
       "Architect a patient data privacy vault on Azure isolating personal identifiable information from clinical research telemetry."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "boeing-india-tech",
@@ -4114,7 +4483,10 @@
     "sampleQuestions": [
       "Design an airport gate Wi-Fi upload pipeline that ingests and unpacks compressed flight recorder telemetry from arriving 787 jets.",
       "Architect a predictive maintenance alert system analyzing jet engine exhaust gas temperature margins to schedule preventive overhauls."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "airbus-digital-india",
@@ -4146,7 +4518,10 @@
     "sampleQuestions": [
       "Design a multi-tenant airline fleet health analytics platform ensuring airlines can benchmark component reliability without viewing competitor data.",
       "Architect an aircraft assembly line sensor pipeline detecting fastener torque discrepancies during fuselage construction."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "lockheed-martin-india",
@@ -4178,7 +4553,10 @@
     "sampleQuestions": [
       "Design an ITAR-compliant defense supply chain tracking system validating titanium alloy raw material certificates of origin.",
       "Architect a flight test telemetry reduction engine processing 100,000 sensor samples per second during high-g supersonic maneuvers."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "general-motors-gcc",
@@ -4210,7 +4588,10 @@
     "sampleQuestions": [
       "Design a vehicle crash detection streaming pipeline that alerts emergency response dispatchers within 5 seconds of airbag deployment.",
       "Architect an EV battery health monitoring lakehouse analyzing cell voltage degradation curves to forecast warranty claims."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "ford-tech-center",
@@ -4241,7 +4622,10 @@
     "sampleQuestions": [
       "Design an NLP and text classification pipeline analyzing technician repair notes to flag emergent mechanical defects 60 days faster.",
       "Architect a commercial fleet telematics platform streaming driver harsh braking, fuel consumption, and engine fault codes."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "mercedes-benz-mbrdi",
@@ -4273,7 +4657,10 @@
     "sampleQuestions": [
       "Design a data pipeline ingesting raw camera and LiDAR drive logs to automatically extract 'near-miss' disengagement events.",
       "Architect an in-cabin MBUX voice assistant telemetry engine optimizing natural language understanding while enforcing GDPR user privacy."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "bmw-techworks",
@@ -4306,7 +4693,10 @@
     "sampleQuestions": [
       "Design an automated paint inspection data pipeline capturing high-resolution car body images on the assembly line to flag defects.",
       "Architect an EV charging session aggregation pipeline calculating battery charging curve efficiencies across different charging station hardware."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "stellantis-digital",
@@ -4341,7 +4731,10 @@
     "sampleQuestions": [
       "Design an abstraction layer pipeline that maps disparate CAN bus diagnostic error codes from 14 brands to a single unified schema.",
       "Architect a Usage-Based Insurance (UBI) driving score calculator processing miles driven, acceleration, and night driving hours."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "volvo-group-gcc",
@@ -4372,7 +4765,10 @@
     "sampleQuestions": [
       "Design an uptime monitoring pipeline that predicts commercial truck alternator failures 500 operating hours in advance.",
       "Architect an electric truck route planning engine considering payload weight, road elevation profiles, and megawatt charging stops."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "bosch-bgsw",
@@ -4408,7 +4804,10 @@
     "sampleQuestions": [
       "Design an edge-to-cloud data synchronization framework for smart power tools operating in factories with intermittent Wi-Fi.",
       "Architect a real-time Overall Equipment Effectiveness (OEE) monitoring pipeline calculating availability, performance, and quality on assembly lines."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "siemens-tech-india",
@@ -4442,7 +4841,10 @@
     "sampleQuestions": [
       "Design an OPC UA industrial sensor ingestion pipeline that performs edge Fourier transform vibration analysis to reduce cloud upload bandwidth by 95%.",
       "Architect a smart electrical grid telemetry engine monitoring phase angles and frequency fluctuations across regional transmission substations."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "schneider-electric-gcc",
@@ -4474,7 +4876,10 @@
     "sampleQuestions": [
       "Design an energy management pipeline that predicts commercial building peak electrical load and triggers battery storage discharge.",
       "Architect a time-series downsampling engine converting 1-second electrical meter samples into 15-minute billing intervals over 10 million smart meters."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "honeywell-hts",
@@ -4509,7 +4914,10 @@
     "sampleQuestions": [
       "Design an avionics APU (Auxiliary Power Unit) health monitoring system predicting turbine starter failures from flight telemetry.",
       "Architect a hazardous chemical plant worker safety platform streaming toxic gas sensor readings and worker wearable heart rates."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "ge-vernova-gcc",
@@ -4543,7 +4951,10 @@
     "sampleQuestions": [
       "Design an offshore wind farm telemetry lakehouse aggregating aerodynamic pitch and power output from 200 ocean turbines.",
       "Architect a real-time jet engine test cell data ingestion engine processing 50,000 thermal and pressure sensor channels during maximum thrust tests."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "caterpillar-india",
@@ -4575,7 +4986,10 @@
     "sampleQuestions": [
       "Design a store-and-forward satellite telemetry pipeline for mining excavators that prioritizes critical fault alerts over routine metrics.",
       "Architect a predictive maintenance system analyzing hydraulic pump pressure drops to alert field mechanics before catastrophic pump blowout."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "john-deere-india",
@@ -4607,7 +5021,10 @@
     "sampleQuestions": [
       "Design an agronomic geospatial data pipeline converting raw tractor combine harvester GPS logs into precision field yield maps.",
       "Architect a computer vision edge telemetry pipeline recording weed detection accuracy on See & Spray agricultural sprayers."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "3m-digital-gcc",
@@ -4639,7 +5056,10 @@
     "sampleQuestions": [
       "Design an automated clinical documentation processing pipeline mapping physician encounter notes to standardized ICD-10 billing codes.",
       "Architect a materials science formulation database indexing polymer chemical compositions and mechanical shear stress test results."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "exxonmobil-gcc",
@@ -4670,7 +5090,10 @@
     "sampleQuestions": [
       "Design an automated SEG-Y seismic survey ingestion pipeline converting raw geophone traces into cloud-optimized multidimensional formats.",
       "Architect an oil refinery real-time sensor monitoring engine optimizing furnace temperature to maximize gasoline and diesel yields."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "chevron-tech-center",
@@ -4702,7 +5125,10 @@
     "sampleQuestions": [
       "Design a deepwater drilling downhole sensor stream processing engine triggering automated well shut-in alarms within 2 seconds.",
       "Architect a Microsoft Fabric Direct Lake analytics model for global crude oil and natural gas trading positions."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "shell-tech-stcb",
@@ -4735,7 +5161,10 @@
     "sampleQuestions": [
       "Design a predictive maintenance system on Databricks monitoring acoustic sensors across 500,000 refinery valves.",
       "Architect a renewable power trading data pipeline ingesting satellite weather models to forecast wind farm electrical generation."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "bp-digital-gcc",
@@ -4767,7 +5196,10 @@
     "sampleQuestions": [
       "Design an energy commodity trading risk aggregation pipeline calculating intraday PnL across international gas pipeline hubs.",
       "Architect an enterprise greenhouse gas accounting platform reconciling Scope 1, 2, and 3 emissions for corporate sustainability audits."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "totalenergies-gcc",
@@ -4800,7 +5232,10 @@
     "sampleQuestions": [
       "Design an automated battery energy dispatching pipeline that triggers grid feed-in during peak wholesale electricity pricing hours.",
       "Architect a geological carbon sequestration monitoring platform tracking CO2 injection pressures across depleted offshore gas fields."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "mckesson-tech-gcc",
@@ -4832,7 +5267,10 @@
     "sampleQuestions": [
       "Design a DSCSA-compliant drug serialization tracking pipeline recording custody handoffs for 50 million medicine bottles daily.",
       "Architect a nationwide prescription medication shortage predictor that dynamically quotas hospital orders during supply crunches."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "optum-uhg",
@@ -4868,7 +5306,10 @@
     "sampleQuestions": [
       "Design a real-time medical insurance claims pre-adjudication pipeline checking policy limits and duplicate billing codes in under 100ms.",
       "Architect a HIPAA-compliant healthcare data clean room allowing pharma researchers to query patient treatment paths without revealing identities."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "elevance-carelon",
@@ -4902,7 +5343,10 @@
     "sampleQuestions": [
       "Design an automated prior authorization review pipeline that approves routine medical procedures within 30 seconds based on patient history.",
       "Architect a Social Determinants of Health (SDOH) analytics pipeline identifying members needing transportation or nutritional assistance."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "cigna-healthcare",
@@ -4935,7 +5379,10 @@
     "sampleQuestions": [
       "Design a real-time pharmacy benefit copay calculation engine checking employer formulary tiers in under 200ms.",
       "Architect a drug interaction safety screening pipeline cross-referencing new prescriptions against a patient's active medication history."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "fedex-gcc",
@@ -4968,7 +5415,10 @@
     "sampleQuestions": [
       "Design a package tracking event stream processing 10,000 barcode scans/sec and publishing real-time delivery estimates to recipients.",
       "Architect an IoT shipment telemetry engine monitoring temperature excursions for organ transplant and biomedical packages."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "ups-technology-india",
@@ -5000,7 +5450,10 @@
     "sampleQuestions": [
       "Design a delivery route recalculation pipeline that adjusts driver delivery sequence in real time based on mid-day traffic and priority package pickups.",
       "Architect a smart facility package location tracking system using Bluetooth beacon pings to alert drivers when a misplaced box is loaded."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "maersk-technology",
@@ -5032,7 +5485,10 @@
     "sampleQuestions": [
       "Design a refrigerated container telemetry platform monitoring temperature and CO2 levels on container ships via satellite with failover storage.",
       "Architect a port terminal optimization engine that schedules container yard cranes to minimize ship turnaround docking times."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "dhl-it-services",
@@ -5065,7 +5521,10 @@
     "sampleQuestions": [
       "Design an automated customs tariff classification pipeline using text parsing and historical import filings to assign HS codes.",
       "Architect a real-time warehouse robotics telemetry pipeline tracking 200 autonomous mobile robots navigating picking aisles."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "delta-air-lines-tech",
@@ -5098,7 +5557,10 @@
     "sampleQuestions": [
       "Design an automated irregular flight operations recovery engine that rebooks displaced passengers onto alternative partner airline flights.",
       "Architect a real-time baggage tracking pipeline ingesting RFID conveyor scan events to alert baggage handlers of misrouted luggage."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "marriott-digital",
@@ -5131,7 +5593,10 @@
     "sampleQuestions": [
       "Design a hotel room inventory distribution pipeline that broadcasts room availability to 50 OTAs and handles instant booking locks.",
       "Architect a dynamic hotel room pricing engine recalculating rates across 1.5 million rooms based on real-time competitor prices and occupancy."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "recommendedPracticeLabel": "Practise CDC Deduplication & Broadcast Decision (PySpark/Spark SQL)"
   },
   {
     "id": "hilton-technology",
@@ -5163,6 +5628,9 @@
     "sampleQuestions": [
       "Design a secure digital room key generation and authorization engine dispatching encrypted Bluetooth tokens upon online guest check-in.",
       "Architect an enterprise RevPAR (Revenue Per Available Room) analytics warehouse calculating nightly metrics across 7,000 hotel properties."
-    ]
+    ],
+    "publicReportProvenance": "Role expectations summarized from public job descriptions and engineering blogs; practice sets below are recommended curriculum matches (not leaked proprietary questions).",
+    "recommendedPracticeHref": "/code-practice?db=python&id=py-merge-k-sorted-logs&mode=practice",
+    "recommendedPracticeLabel": "Practise Streaming Python, SQL Grain & 45-Min Mock Round"
   }
 ]

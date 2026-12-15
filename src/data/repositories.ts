@@ -15,6 +15,8 @@ export interface ProjectRepository {
   githubUrl: string;
   portalHref?: string;
   portalLabel?: string;
+  notebookDeepLink?: string;
+  reproduceGoal?: string;
   featured?: boolean;
 }
 
@@ -40,12 +42,14 @@ export const REPOSITORIES: ProjectRepository[] = [
     name: "data-engineering-handbook",
     title: "Data Engineering Handbook (Unified 6-Track Monorepo)",
     description:
-      "Unified 6-track, 14-sub-track open-source monorepo housing 498 Python/Spark modules, 137 SQL exercises, 680+ runbooks & guides, 90 Staff/Principal talking points, and 74 canonical WebP architecture whiteboards.",
+      "Unified 6-track, 14-sub-track open-source monorepo housing 510 Python/Spark modules, 138 SQL exercises, 661 guides & 71 runbooks, 90 Staff/Principal talking points, and 75 canonical WebP architecture whiteboards.",
     category: "Platform",
-    tags: ["Monorepo", "6 Tracks", "74 Whiteboards", "Interview Prep"],
+    tags: ["Monorepo", "6 Tracks", "75 Whiteboards", "Interview Prep"],
     githubUrl: github("data-engineering-handbook"),
     portalHref: "/whiteboards",
-    portalLabel: "Browse 74 whiteboards",
+    portalLabel: "Browse 75 whiteboards",
+    notebookDeepLink: github("data-engineering-handbook/tree/main/pyspark"),
+    reproduceGoal: "Run the CDC order deduplication & Spark skew/broadcast notebooks locally and confirm exact output [('A','10:03',3,'PAID')] with zero resurrected deletes.",
     featured: true,
   },
   {
@@ -57,7 +61,9 @@ export const REPOSITORIES: ProjectRepository[] = [
     category: "Handbooks",
     tags: ["Python 3.12+", "FastAPI", "Polars", "DuckDB", "Banking Controls"],
     githubUrl: github("data-engineering-handbook/tree/main/python-fullstack-engineering"),
-    portalHref: "/code-practice",
+    portalHref: "/code-practice?db=python",
+    notebookDeepLink: github("data-engineering-handbook/tree/main/python-fullstack-engineering"),
+    reproduceGoal: "Reproduce the Decimal ROUND_HALF_EVEN ledger reconciliation and O(K) heapq log merge exercises passing pytest.",
     portalLabel: "Explore code practice",
     featured: true,
   },
@@ -288,9 +294,9 @@ export const REPOSITORIES: ProjectRepository[] = [
     name: "SantoshJammiProfile",
     title: "Professional Profile & Resume",
     description:
-      "Career profile, technical competencies, Microsoft certifications, project highlights, and links to the live resume.",
+      "4-theme interactive portfolio, skills matrix, benchmark labs, project highlights, and 9 role-specific 2-page FlowCV+ resume PDFs.",
     category: "Profile",
-    tags: ["Portfolio", "Resume", "Certifications"],
+    tags: ["Portfolio", "9 Role PDFs", "Interactive Labs", "Certifications"],
     githubUrl: github("SantoshJammiProfile"),
     portalHref: "https://santoshjammi29.github.io/SantoshJammiProfile/",
     portalLabel: "Open live resume",

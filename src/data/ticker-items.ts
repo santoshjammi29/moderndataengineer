@@ -7,6 +7,41 @@ export interface TickerItem {
 
 export const STATIC_TICKER_ITEMS: TickerItem[] = [
   {
+    "label": "Cold Attempt: Latest Live Order Status (Ties, Deletes & Replay)",
+    "href": "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    "color": "rgba(59,130,246,0.18)|#93c5fd"
+  },
+  {
+    "label": "Incident Triage: Job Succeeded Twice (Crash Before Cursor Commit)",
+    "href": "/cheat-sheet?id=inc-cursor-crash-duplicate-write",
+    "color": "rgba(239,68,68,0.18)|#fca5a5"
+  },
+  {
+    "label": "Architecture Decision: 80 MB Parquet vs 620 MB BroadcastExchange",
+    "href": "/architecture?card=arch-spec-0001",
+    "color": "rgba(168,85,247,0.18)|#d8b4fe"
+  },
+  {
+    "label": "T-SQL Grain Challenge: Order Lines × Payments × Partial Refunds",
+    "href": "/code-practice?db=mssql&id=mssql-order-grain-fanout&mode=practice",
+    "color": "rgba(16,185,129,0.18)|#6ee7b7"
+  },
+  {
+    "label": "Python Streaming: Merge K Sorted Log Iterators Under RAM Cap",
+    "href": "/code-practice?db=python&id=py-merge-k-sorted-logs&mode=practice",
+    "color": "rgba(6,182,212,0.18)|#67e8f9"
+  },
+  {
+    "label": "Timed Mock Interview: 45m Coding · 30m Incident · 60m Design",
+    "href": "/qa-prep?mode=mock",
+    "color": "rgba(245,158,11,0.18)|#fcd34d"
+  },
+  {
+    "label": "Concept Map: Trace AQE -> Query Optimisation -> Broadcast Decision",
+    "href": "/concepts?view=mindmap&concept=spark-aqe",
+    "color": "rgba(20,184,166,0.18)|#5eead4"
+  },
+  {
     "label": "Ambiguous Network Errors & Two-Generals Commit Dilemma",
     "href": "/concepts?term=Ambiguous%20Network%20Errors%20%26%20Two-Generals%20Commit%20Dilemma&id=sql-iceberg-ambiguous-network-errors",
     "color": "rgba(99,102,241,0.18)|#a5b4fc"

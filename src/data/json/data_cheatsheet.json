@@ -1,5 +1,740 @@
 [
   {
+    "id": "inc-cursor-crash-duplicate-write",
+    "problemId": "pipeline-cursor-crash-recovery",
+    "title": "Job Succeeded Twice: Duplicate Writes After Crash Before Cursor Commit",
+    "category": "Debugging & Observability",
+    "categorySlug": "debugging-observability",
+    "impact": "Critical",
+    "effort": "Medium Effort",
+    "symptom": "Yesterday's payment totals doubled in Gold after Attempt 1 failed on metadata DB timeout and Attempt 2 retried while a 7-day backfill ran.",
+    "evidence": "Illustrative log: 02:14 Attempt 1 appended 420,118 rows to gold.daily_payments -> 02:18 cursor update failed (DB timeout) -> 02:19 backfill started -> 02:21 Attempt 2 read stale cursor and appended 420,118 rows again.",
+    "competingHypotheses": [
+      "Upstream source emitted duplicate payment_ids in one batch.",
+      "A join fan-out multiplied rows inside the transformation.",
+      "Split commit boundary: data sink committed before external cursor update, causing replay + overlapping backfill duplicates."
+    ],
+    "distinguishingObservation": "Query `SELECT payment_id, COUNT(*), COUNT(DISTINCT ingestion_run_id) FROM gold.daily_payments WHERE event_date='2026-12-14' GROUP BY payment_id HAVING COUNT(*) > 1`. Distinct run_ids with identical amounts proves duplicate batch ingestion; identical run_id proves join fan-out.",
+    "problem": "Non-atomic separation between append-only data sink writes and external watermark cursor commits causes double-counted metrics whenever a job crashes after writing or overlaps with a backfill.",
+    "solution": "Replace blind APPEND with idempotent MERGE or atomic partition replace (`replaceWhere`), commit data + cursor atomically (SQL transaction or Delta `txnAppId`/`txnVersion`), and add a concurrency lock preventing overlapping backfills on the same partition.",
+    "codeSnippet": "-- 1. Distinguish duplicate batch write vs join fan-out\nSELECT payment_id, COUNT(*) AS rows_seen, COUNT(DISTINCT ingestion_run_id) AS distinct_runs\nFROM gold.daily_payments\nWHERE event_date = DATE '2026-12-14'\nGROUP BY payment_id\nHAVING COUNT(*) > 1;\n\n-- 2. Durable idempotent repair & write (Delta Lake)\nMERGE INTO gold.daily_payments AS t\nUSING dedup_stage AS s\nON t.event_date = DATE '2026-12-14' AND t.payment_id = s.payment_id\nWHEN MATCHED THEN UPDATE SET *\nWHEN NOT MATCHED THEN INSERT *;",
+    "language": "sql",
+    "whyItMatters": "Finance dashboards and automated payouts fail silently when retries double revenue without raising pipeline errors.",
+    "metrics": "Zero duplicate payment_ids across retries; reconciliation delta = $0.00.",
+    "antiPattern": "Using `.mode('append')` paired with a separate non-transactional `UPDATE ops.job_cursors` call.",
+    "recoverySteps": [
+      "Pause downstream consumers and overlapping backfill DAGs.",
+      "Identify affected partition dates via distinct ingestion_run_id audit.",
+      "Rebuild affected dates from immutable Bronze into staging, verify COUNT(*) = COUNT(DISTINCT payment_id) and sum match against source.",
+      "Atomically swap/replace affected partitions via Delta `replaceWhere` and advance cursor to max committed watermark."
+    ],
+    "detectionRule": "Post-load data quality gate asserting `COUNT(*) == COUNT(DISTINCT payment_id)` and day-over-day volume z-score alert.",
+    "tags": [
+      "job succeeded twice",
+      "idempotency",
+      "cursor crash",
+      "duplicate writes",
+      "backfill",
+      "reconciliation"
+    ],
+    "sources": [
+      {
+        "title": "Idempotent table writes in Delta Lake",
+        "url": "https://docs.databricks.com/aws/en/delta/idempotent-writes",
+        "publisher": "Databricks Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "inc-cdc-delete-resurrection",
+    "problemId": "cdc-latest-live-order",
+    "title": "Deleted Orders Reappearing After Late CDC Update (Delete Resurrection)",
+    "category": "SQL & Storage",
+    "categorySlug": "sql-storage",
+    "impact": "Critical",
+    "effort": "Medium Effort",
+    "symptom": "Cancelled/deleted Order B reappears as HELD in Silver after an out-of-order batch delivers an older 10:02 UPSERT after a 10:04 DELETE.",
+    "evidence": "Illustrative audit: Batch 1 committed (B, 10:04, seq 2, DELETE) via physical DELETE; Batch 2 arrived with (B, 10:02, seq 1, UPSERT, HELD) and MERGE saw NOT MATCHED -> INSERT.",
+    "competingHypotheses": [
+      "Source database genuinely un-deleted the order with a newer sequence.",
+      "Silver physically deleted the row, erasing its (10:04, seq 2) ordering metadata so MERGE inserted the stale 10:02 event.",
+      "Filter `op <> 'DELETE'` ran before ROW_NUMBER() inside a single batch."
+    ],
+    "distinguishingObservation": "Inspect immutable Bronze history for Order B: max(utc, seq) is (10:04, 2, DELETE), proving the 10:02 HELD row is stale.",
+    "problem": "Physically removing deleted rows from Silver discards the high-water (utc, seq) metadata needed to reject older late-arriving UPSERTs.",
+    "solution": "Retain soft-delete tombstones (`is_deleted = true, utc, seq`) in Silver (or a compact `last_applied_version` table) for at least the max replay + late-arrival SLA, and guard MERGE with `s.utc > t.utc OR (s.utc = t.utc AND s.seq > t.seq)`.",
+    "codeSnippet": "MERGE INTO silver.order_state AS t\nUSING dedup_batch AS s\nON t.order_id = s.order_id\nWHEN MATCHED AND (s.utc > t.utc OR (s.utc = t.utc AND s.seq > t.seq)) THEN\n  UPDATE SET t.utc = s.utc, t.seq = s.seq, t.status = s.status, t.is_deleted = (s.op = 'DELETE')\nWHEN NOT MATCHED THEN\n  INSERT (order_id, utc, seq, status, is_deleted)\n  VALUES (s.order_id, s.utc, s.seq, s.status, s.op = 'DELETE');",
+    "language": "sql",
+    "whyItMatters": "Resurrected deleted orders trigger false shipments, GDPR compliance breaches, and broken finance counts.",
+    "metrics": "0 resurrected rows across out-of-order replay tests.",
+    "antiPattern": "Physical `WHEN MATCHED AND s.op = 'DELETE' THEN DELETE` without a durable version store.",
+    "recoverySteps": [
+      "Replay affected order_ids from Bronze ordered by (utc DESC, seq DESC) to recompute true winning state.",
+      "Re-apply tombstones for all orders whose winning Bronze event is DELETE."
+    ],
+    "detectionRule": "Daily reconciliation comparing Silver live keys against Bronze max-(utc, seq) winning operations.",
+    "tags": [
+      "cdc",
+      "delete resurrection",
+      "tombstones",
+      "latest row tied timestamp",
+      "merge",
+      "replay"
+    ],
+    "sources": [
+      {
+        "title": "Upsert into a Delta Lake table using merge",
+        "url": "https://docs.databricks.com/aws/en/delta/merge",
+        "publisher": "Databricks Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "inc-join-fanout-doubled-revenue",
+    "problemId": "order-lines-payments-refunds-grain",
+    "title": "Join Doubled Revenue: Many-to-Many Chasm Trap Between Order Lines and Payments",
+    "category": "SQL & Storage",
+    "categorySlug": "sql-storage",
+    "impact": "Critical",
+    "effort": "Low Effort",
+    "symptom": "Executive revenue report shows $200 for Order 101 even though the customer only ordered $100 of items across 2 lines and paid in 2 split payments.",
+    "evidence": "Illustrative query: `order_lines` has 2 rows ($60, $40) and `payments` has 2 rows ($70, $30). Direct join on `order_id` yields 4 rows summing to $200.",
+    "competingHypotheses": [
+      "Duplicate batch ingestion ran twice.",
+      "M×N join fan-out between two child tables sharing only `order_id`."
+    ],
+    "distinguishingObservation": "Compare `SELECT COUNT(*) FROM order_lines WHERE order_id=101` (2) against `SELECT COUNT(*) FROM joined_output WHERE order_id=101` (4). Row explosion inside a single run proves join fan-out.",
+    "problem": "Joining two fact/child tables at different grains directly on their parent key multiplies every line by every payment.",
+    "solution": "Pre-aggregate each child table to unique `order_id` grain in separate CTEs before joining, and assert `COUNT(*) = COUNT(DISTINCT order_id)` on each side.",
+    "codeSnippet": "WITH l AS (SELECT order_id, SUM(line_amt) AS gross_lines FROM order_lines GROUP BY order_id),\n     p AS (SELECT order_id, SUM(paid_amt) AS gross_paid  FROM payments    GROUP BY order_id)\nSELECT l.order_id, l.gross_lines, COALESCE(p.gross_paid, 0) AS gross_paid\nFROM l LEFT JOIN p ON l.order_id = p.order_id;",
+    "language": "sql",
+    "whyItMatters": "Silent metric inflation destroys trust in Gold analytics tables and financial reporting.",
+    "metrics": "Pre-join uniqueness check passes 100%; joined row count equals distinct order count.",
+    "antiPattern": "Adding `SUM(DISTINCT line_amt)` or `SELECT DISTINCT`, which breaks legitimate identical line prices.",
+    "recoverySteps": [
+      "Rebuild Gold order summary from pre-aggregated Silver CTEs and reconcile totals against payment gateway settlement."
+    ],
+    "detectionRule": "dbt / DLT test asserting `total_gold_lines == total_silver_lines` within $0.01.",
+    "tags": [
+      "join doubled revenue",
+      "fan-out",
+      "chasm trap",
+      "grain",
+      "order lines",
+      "payments"
+    ]
+  },
+  {
+    "id": "inc-broadcast-620mb-oom",
+    "problemId": "spark-broadcast-decision",
+    "title": "80 MB Parquet Dimension Causes 620 MB BroadcastExchange & Executor OOM (Exit 137)",
+    "category": "Spark Optimization",
+    "categorySlug": "spark-optimization",
+    "impact": "Critical",
+    "effort": "Medium Effort",
+    "symptom": "Spark jobs fail with Exit Code 137 / driver OOM during peak concurrency after raising `broadcastTimeout` to 1200s.",
+    "evidence": "Illustrative Spark UI SQL tab: Parquet file = 80 MB compressed, BroadcastExchange data size = 620 MB, 4 overlapping queries per 16 GB executor = 2.48 GB broadcast overhead + driver collection spike.",
+    "competingHypotheses": [
+      "Network slowdown caused broadcast timeout.",
+      "Compressed Parquet size inflated ~7.7× into deserialised JVM UnsafeHashedRelation across 4 concurrent queries."
+    ],
+    "distinguishingObservation": "Inspect Spark UI SQL -> BroadcastExchange 'data size' metric (620 MB) vs disk Parquet bytes (80 MB) and executor container RSS memory logs.",
+    "problem": "Compressed columnar size dramatically understates in-memory JVM hash map footprint, and increasing timeout never cures memory exhaustion.",
+    "solution": "Prune unused string columns & apply predicates BEFORE joining so BroadcastExchange shrinks below threshold; otherwise remove explicit `broadcast()` hints and use SortMergeJoin with AQE.",
+    "codeSnippet": "-- Inspect physical join plan & BroadcastExchange estimates\nEXPLAIN FORMATTED\nSELECT f.order_id, d.segment\nFROM fact_orders f\nLEFT JOIN (SELECT cust_id, segment FROM dim_customer WHERE is_active = true) d\n  ON f.cust_id = d.cust_id;",
+    "language": "sql",
+    "whyItMatters": "Forced broadcast hints on wide string dimensions destabilize shared Spark clusters under concurrent load.",
+    "metrics": "BroadcastExchange shrinks from 620 MB -> ~65 MB after pruning 26 unused columns, or switches cleanly to SortMergeJoin.",
+    "antiPattern": "Raising `spark.sql.broadcastTimeout` to mask memory exhaustion.",
+    "recoverySteps": [
+      "Remove forced broadcast() hint, deploy pruned projection, verify BroadcastExchange metric in staging Spark UI."
+    ],
+    "detectionRule": "Alert on Spark SQL BroadcastExchange > 150 MB or executor Exit Code 137.",
+    "tags": [
+      "broadcast oom",
+      "620 mb",
+      "exit 137",
+      "aqe",
+      "sort merge join",
+      "driver oom"
+    ],
+    "sources": [
+      {
+        "title": "Spark SQL Performance Tuning",
+        "url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html",
+        "publisher": "Apache Spark Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "inc-spark-199-of-200-straggler-skew",
+    "problemId": "spark-skew-salting",
+    "title": "199 of 200 Spark Tasks Finish in 12s While Task 200 Spills 45 GB and Crashes",
+    "category": "Spark Optimization",
+    "categorySlug": "spark-optimization",
+    "impact": "High Impact",
+    "effort": "Medium Effort",
+    "symptom": "Stage progress bar freezes at 199/200 tasks for 40 minutes before failing with FetchFailedException / disk spill.",
+    "evidence": "Illustrative Spark UI Stages tab: median task shuffle read = 42 MB (8s), max task shuffle read = 18.4 GB (45 GB spill to disk, key = 'GUEST' or NULL).",
+    "competingHypotheses": [
+      "One degraded worker node has a slow disk.",
+      "Severe key skew (NULL / default sentinel key) routes 40%+ of shuffle records to one hash partition."
+    ],
+    "distinguishingObservation": "Check Spark UI Task Metrics 50th vs 99th/Max Shuffle Read Bytes and run `GROUP BY join_key ORDER BY COUNT(*) DESC LIMIT 5`.",
+    "problem": "Hash partitioning sends every NULL or hot sentinel key to a single reducer task, causing massive spill and OOM.",
+    "solution": "Separate NULL keys before inner joins, enable AQE skew join (`spark.sql.adaptive.skewJoin.enabled=true`), and use isolated salting for non-AQE-eligible aggregations or outer joins.",
+    "codeSnippet": "-- Diagnose top hot keys before tuning memory\nSELECT customer_id, COUNT(*) AS row_cnt\nFROM silver.clickstream\nWHERE event_date = CURRENT_DATE() - 1\nGROUP BY customer_id\nORDER BY row_cnt DESC\nLIMIT 10;",
+    "language": "sql",
+    "whyItMatters": "Adding more executors wastes money and does NOT speed up a single skewed partition.",
+    "metrics": "Max task duration drops from 40m to <45s; disk spill drops to 0.",
+    "antiPattern": "Throwing bigger clusters at a single-key skew bottleneck.",
+    "recoverySteps": [
+      "Filter/separate NULL keys, enable AQE skewJoin, or deploy isolated hot-key salting."
+    ],
+    "detectionRule": "Alert when max_task_duration / median_task_duration > 10x.",
+    "tags": [
+      "skew",
+      "straggler",
+      "199/200",
+      "shuffle spill",
+      "aqe",
+      "salting"
+    ]
+  },
+  {
+    "id": "inc-spark-spill-vs-gc-pressure",
+    "problemId": "spark-spill-vs-gc",
+    "title": "Distinguishing Spark Execution Spill from JVM GC Thrashing",
+    "category": "Spark Core",
+    "categorySlug": "spark-core",
+    "impact": "High Impact",
+    "effort": "Medium Effort",
+    "symptom": "Spark job runtime tripled overnight with executors pausing repeatedly and occasional heartbeat timeouts.",
+    "evidence": "Illustrative Spark UI Executors tab: GC Time = 42% of Task Time (vs <10% healthy), Storage Memory = 95% full from un-unpersisted `.cache()` DataFrames.",
+    "competingHypotheses": [
+      "Data volume grew and caused normal sort-shuffle spill.",
+      "Cached intermediate DataFrames consumed the unified memory pool, starving execution memory and triggering Full GC pauses."
+    ],
+    "distinguishingObservation": "Compare Spark UI 'GC Time / Task Time' (>15% = GC thrashing) and Storage tab memory usage vs 'Spill (Memory/Disk)' bytes.",
+    "problem": "Over-caching wide DataFrames or oversized executor heaps (>32 GB losing CompressedOops) starve Tungsten execution memory and trigger stop-the-world GC.",
+    "solution": "Remove unnecessary `.cache()` calls (or `.unpersist()` promptly), cap executor JVM heap around 16–30 GB with 4–5 cores, and use Kryo/off-heap memory.",
+    "codeSnippet": "# Explicitly release cached DataFrames once downstream actions complete\ndf_stage.persist(StorageLevel.MEMORY_AND_DISK)\ndf_stage.write.mode(\"overwrite\").saveAsTable(\"silver.a\")\ndf_stage.write.mode(\"overwrite\").saveAsTable(\"silver.b\")\ndf_stage.unpersist(blocking=False)",
+    "language": "python",
+    "whyItMatters": "Preventing stop-the-world GC stops cascading executor heartbeat timeouts.",
+    "metrics": "GC time drops from 42% -> <5% of total task time.",
+    "antiPattern": "Calling `.cache()` on every DataFrame in a notebook.",
+    "recoverySteps": [
+      "Audit Storage tab, strip unused caches, tune executor cores/memory ratio."
+    ],
+    "detectionRule": "Flag jobs with GC time > 15% of task execution time.",
+    "tags": [
+      "gc",
+      "spill",
+      "tungsten",
+      "cache",
+      "executor oom",
+      "heartbeat timeout"
+    ]
+  },
+  {
+    "id": "inc-delta-small-files-latency",
+    "problemId": "spark-file-sizing",
+    "title": "Query Latency Spikes 15× from 60,000 Tiny Parquet Files in Streaming Silver Table",
+    "category": "SQL & Storage",
+    "categorySlug": "sql-storage",
+    "impact": "High Impact",
+    "effort": "Low Effort",
+    "symptom": "Simple 1-day dashboard query takes 4 minutes spending 92% of time in file listing / Parquet footer reads.",
+    "evidence": "Illustrative `DESCRIBE DETAIL`: numFiles = 62,400, sizeInBytes = 12.1 GB -> average file size = 194 KB.",
+    "competingHypotheses": [
+      "Cluster lacks compute cores.",
+      "High-frequency micro-batches created tens of thousands of tiny files without compaction."
+    ],
+    "distinguishingObservation": "Run `DESCRIBE DETAIL silver.events` and compute `sizeInBytes / numFiles` (< 10 MB indicates small-files fragmentation).",
+    "problem": "Each Parquet file requires cloud object-store HEAD/GET latency and footer metadata parsing.",
+    "solution": "Enable Liquid Clustering + Auto Optimize (`optimizedWrites` / `autoCompact`) and schedule incremental `OPTIMIZE`.",
+    "codeSnippet": "DESCRIBE DETAIL silver.events;\nALTER TABLE silver.events SET TBLPROPERTIES (\n  'delta.autoOptimize.optimizeWrite' = 'true',\n  'delta.autoOptimize.autoCompact' = 'true'\n);\nOPTIMIZE silver.events;",
+    "language": "sql",
+    "whyItMatters": "File-listing overhead dominates cloud object-store query cost and BI latency.",
+    "metrics": "numFiles drops from 62,400 -> ~100; query drops from 4m to 9s.",
+    "antiPattern": "Partitioning a low-volume table by `(year, month, day, hour, region)` creating 1-row files.",
+    "recoverySteps": [
+      "Run OPTIMIZE, remove over-granular Hive partitions in favor of Liquid Clustering."
+    ],
+    "detectionRule": "Monitor avg_file_size < 16 MB in Unity Catalog / Delta metadata audit.",
+    "tags": [
+      "small files",
+      "optimize",
+      "liquid clustering",
+      "parquet",
+      "latency"
+    ]
+  },
+  {
+    "id": "inc-delta-concurrent-append-conflict",
+    "problemId": "delta-concurrent-writers",
+    "title": "ConcurrentAppendException When Backfill Collides With Live Stream",
+    "category": "SQL & Storage",
+    "categorySlug": "sql-storage",
+    "impact": "High Impact",
+    "effort": "Medium Effort",
+    "symptom": "Hourly historical backfill fails intermittently with `DeltaConcurrentModificationException: ConcurrentAppendException`.",
+    "evidence": "Illustrative stacktrace: Files were added to root of table by concurrent commit V=4812 while backfill scanned whole table.",
+    "competingHypotheses": [
+      "Both writers genuinely modified the exact same order_id rows.",
+      "Backfill MERGE omitted a date/partition filter on target, causing Delta optimistic concurrency to see file-level overlap."
+    ],
+    "distinguishingObservation": "Inspect `DESCRIBE HISTORY` commit parameters for both concurrent versions to see if their target predicates overlap.",
+    "problem": "Without explicit disjoint target predicates (or Deletion Vectors row-level concurrency), Delta treats whole-table scans as conflicting with concurrent appends.",
+    "solution": "Add explicit disjoint target predicates (`t.event_date = DATE '2026-12-10'`) in MERGE ON and enable `delta.enableDeletionVectors = true`.",
+    "codeSnippet": "MERGE INTO silver.orders AS t\nUSING backfill_day AS s\nON t.event_date = DATE '2026-12-10' AND t.order_id = s.order_id\nWHEN MATCHED THEN UPDATE SET *\nWHEN NOT MATCHED THEN INSERT *;",
+    "language": "sql",
+    "whyItMatters": "Allows live 2-minute freshness streams and 48-hour historical replays to coexist safely.",
+    "metrics": "Zero concurrency aborts during parallel backfills.",
+    "antiPattern": "Setting blind retry loops without narrowing the target MERGE predicate.",
+    "recoverySteps": [
+      "Add explicit partition/cluster date guard to MERGE and re-run failed backfill window."
+    ],
+    "detectionRule": "Alert on >2 retries from ConcurrentAppendException/ConcurrentDeleteReadException.",
+    "tags": [
+      "delta",
+      "concurrent writers",
+      "merge",
+      "optimistic concurrency",
+      "deletion vectors"
+    ]
+  },
+  {
+    "id": "inc-kafka-rebalance-duplicate-sink",
+    "problemId": "kafka-rebalance-sink-commit",
+    "title": "Kafka Consumer Rebalance During Slow Sink Write Causes Duplicate Processing",
+    "category": "Orchestration",
+    "categorySlug": "orchestration",
+    "impact": "Critical",
+    "effort": "High Effort",
+    "symptom": "After a slow warehouse flush, consumer logs `CommitFailedException` and downstream sees duplicate events.",
+    "evidence": "Illustrative log: Poll interval exceeded `max.poll.interval.ms` (300s) during slow batch write -> coordinator revoked partition -> new consumer re-read uncommitted offsets.",
+    "competingHypotheses": [
+      "Kafka broker lost messages.",
+      "Slow sink processing exceeded `max.poll.interval.ms`, triggering rebalance after sink already committed rows but before offset commit."
+    ],
+    "distinguishingObservation": "Correlate `CommitFailedException` / `Revoking previously assigned partitions` timestamps with sink commit logs.",
+    "problem": "At-least-once consumer offset commits happen AFTER external sink writes; a rebalance in between replays already-written rows.",
+    "solution": "Make the sink idempotent (natural event_id / offset key MERGE), reduce `max.poll.records`, and tune `max.poll.interval.ms` to exceed p99 sink latency.",
+    "codeSnippet": "# Consumer sizing + idempotent sink boundary\nconsumer_cfg = {\n    \"enable.auto.commit\": False,\n    \"max.poll.records\": 500,          # Smaller batches keep flush latency well below poll timeout\n    \"max.poll.interval.ms\": 600_000,  # 10m ceiling for p99 sink flush\n}\n# Persist (topic, partition, offset) or event_id inside idempotent target MERGE",
+    "language": "python",
+    "whyItMatters": "Kafka 'exactly-once' (EOS) only spans Kafka-to-Kafka; external sinks ALWAYS require idempotent writes or atomic offset storage.",
+    "metrics": "Zero duplicates across forced consumer rebalances.",
+    "antiPattern": "Using `enable.auto.commit=True` (commits offsets BEFORE sink write, causing silent data loss on crash!).",
+    "recoverySteps": [
+      "Deduplicate sink by event_id, disable auto-commit, deploy smaller batch size + idempotent upsert."
+    ],
+    "detectionRule": "Alert on consumer group rebalance rate > 2/hour or CommitFailedException.",
+    "tags": [
+      "kafka",
+      "rebalance",
+      "offsets",
+      "delivery guarantees",
+      "idempotency"
+    ]
+  },
+  {
+    "id": "inc-streaming-watermark-frozen-idle",
+    "problemId": "streaming-watermark-idle",
+    "title": "Structured Streaming Append Output Stops Emitting Because One Partition Is Idle",
+    "category": "Spark Core",
+    "categorySlug": "spark-core",
+    "impact": "High Impact",
+    "effort": "Medium Effort",
+    "symptom": "Append-mode windowed aggregation stops writing rows to Gold even though 11 of 12 Kafka partitions receive active traffic.",
+    "evidence": "Illustrative Spark Streaming progress JSON: `eventTime.max = 12:45`, `eventTime.watermark = 10:02` (stuck for 2+ hours) while Partition 11 has 0 new messages.",
+    "competingHypotheses": [
+      "Output sink is blocked or throttled.",
+      "Global event-time watermark is held back by a single low-traffic/idle partition or skewed clock."
+    ],
+    "distinguishingObservation": "Inspect `query.lastProgress['eventTime']` and per-partition latest event timestamps.",
+    "problem": "In append mode, Spark only emits closed windows once the watermark passes window_end; an idle or heavily lagging partition can stall watermark advancement.",
+    "solution": "Check Spark's `spark.sql.streaming.multipleWatermarkPolicy` (default `min`), send periodic heartbeat/idle signals on quiet partitions, or switch to update mode + Delta MERGE when business requires continuous partial updates.",
+    "codeSnippet": "# Inspect live watermark advancement in StreamingQueryListener / lastProgress\nprogress = query.lastProgress\nprint(\"Watermark:\", progress[\"eventTime\"][\"watermark\"], \"MaxEvent:\", progress[\"eventTime\"][\"max\"])",
+    "language": "python",
+    "whyItMatters": "Stalled watermarks silently freeze downstream real-time dashboards AND cause RocksDB state to grow indefinitely.",
+    "metrics": "Watermark lag stays within 15m SLA; RocksDB state memory stays flat.",
+    "antiPattern": "Assuming streaming append mode emits windows based on wall-clock processing time.",
+    "recoverySteps": [
+      "Identify idle partition/source, remediate producer or heartbeat, verify watermark resumes advancing."
+    ],
+    "detectionRule": "Alert when `processing_time - eventTime.watermark > 2 * watermark_delay`.",
+    "tags": [
+      "watermark",
+      "idle partition",
+      "streaming",
+      "rocksdb",
+      "append mode"
+    ]
+  },
+  {
+    "id": "inc-direct-lake-directquery-fallback",
+    "problemId": "fabric-direct-lake-framing",
+    "title": "Fabric Direct Lake Model Silently Falls Back to Slow DirectQuery",
+    "category": "Production Best Practices",
+    "categorySlug": "production-best-practices",
+    "impact": "High Impact",
+    "effort": "Medium Effort",
+    "symptom": "Power BI visuals backed by a Fabric Direct Lake semantic model jump from 400 ms to 18 seconds after a nightly load.",
+    "evidence": "Illustrative DAX Studio / SQL Profiler trace shows SQL queries hitting the Fabric SQL Analytics Endpoint (DirectQuery fallback) because `gold.fact_sales` reached 1,420 Parquet files on F64 (guardrail = 1,000 files).",
+    "competingHypotheses": [
+      "DAX measure syntax is slow.",
+      "Delta table breached F-SKU Direct Lake guardrails (file count, row groups, or memory), triggering silent fallback to DirectQuery."
+    ],
+    "distinguishingObservation": "Set semantic model `DirectLakeBehavior = DirectLakeOnly` in staging or inspect DAX Studio Server Timings for `DirectQuery` events and run `DESCRIBE DETAIL` on Delta tables.",
+    "problem": "Default Direct Lake behavior falls back silently to DirectQuery when file count, row groups, or column memory exceeds the capacity SKU limit.",
+    "solution": "Run `OPTIMIZE table VORDER` after loads to keep file/row-group counts well under SKU guardrails, remove unused high-cardinality string columns, and monitor framing metrics.",
+    "codeSnippet": "-- Compact & V-Order before framing Direct Lake semantic model\nOPTIMIZE gold.fact_sales VORDER;\nDESCRIBE DETAIL gold.fact_sales;",
+    "language": "sql",
+    "whyItMatters": "DirectQuery fallback increases query latency 10x–40x and spikes Fabric CU consumption.",
+    "metrics": "0% DirectQuery fallback events; p95 visual render < 1.2s.",
+    "antiPattern": "Leaving streaming small files uncompacted underneath Direct Lake semantic models.",
+    "recoverySteps": [
+      "Run OPTIMIZE VORDER, trigger semantic model framing refresh, verify 0 DirectQuery events in Server Timings."
+    ],
+    "detectionRule": "Automated check comparing `numFiles` and `numRowGroups` against F-SKU limits prior to framing.",
+    "tags": [
+      "fabric",
+      "direct lake",
+      "directquery fallback",
+      "v-order",
+      "power bi",
+      "f64"
+    ],
+    "sources": [
+      {
+        "title": "Direct Lake overview and guardrails",
+        "url": "https://learn.microsoft.com/en-us/fabric/get-started/direct-lake-overview",
+        "publisher": "Microsoft Learn",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "inc-powerbi-unexpected-distinct-total",
+    "problemId": "pbi-dax-total-mismatch",
+    "title": "Power BI Table Total Row Does Not Equal Sum of Visible Channel Rows",
+    "category": "Production Best Practices",
+    "categorySlug": "production-best-practices",
+    "impact": "Medium Impact",
+    "effort": "Low Effort",
+    "symptom": "Stakeholders report a 'bug': Online shows 40 customers, Store shows 35 customers, yet the Total row shows 60 instead of 75.",
+    "evidence": "Measure is `Customers = DISTINCTCOUNT(Sales[CustomerKey])`. 15 omnichannel customers bought in both Online and Store.",
+    "competingHypotheses": [
+      "Power BI relationship or data refresh dropped 15 rows.",
+      "DAX evaluates the Total row in the unfiltered filter context (union of channels), so non-additive DISTINCTCOUNT is genuinely 60, not 40 + 35."
+    ],
+    "distinguishingObservation": "Compute `COUNTROWS(INTERSECT(VALUES(OnlineCust), VALUES(StoreCust)))` = 15; 40 + 35 - 15 = 60 confirms exact set math.",
+    "problem": "Business users expect visual Totals to sum visible rows, whereas DAX evaluates every cell independently in its own filter context.",
+    "solution": "Explain non-additive distinct counts clearly (or when business explicitly wants the sum of channel-customer pairs, wrap with `SUMX(VALUES(DimChannel[Channel]), [Customers])` and label it clearly).",
+    "codeSnippet": "-- True unique customers across all channels (60):\nUnique Customers = DISTINCTCOUNT(Sales[CustomerKey])\n\n-- Explicit sum of per-channel customer counts ONLY when business asks for channel-customer pairs (75):\nChannel Customer Pairs = SUMX(VALUES(DimChannel[Channel]), [Unique Customers])",
+    "language": "sql",
+    "whyItMatters": "One of the most frequent BI escalation tickets and Power BI interview questions.",
+    "metrics": "Stakeholder sign-off on exact metric definition.",
+    "antiPattern": "Blindly replacing DISTINCTCOUNT with SUMX without checking whether double-counting omnichannel customers violates the KPI.",
+    "recoverySteps": [
+      "Document metric additivity in the semantic model description and report tooltip."
+    ],
+    "detectionRule": "Semantic model metric tests validating both per-channel and unfiltered total expectations.",
+    "tags": [
+      "power bi",
+      "dax",
+      "filter context",
+      "unexpected total",
+      "distinctcount"
+    ],
+    "sources": [
+      {
+        "title": "Learn DAX basics in Power BI Desktop",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-quickstart-learn-dax-basics",
+        "publisher": "Microsoft Learn",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "inc-airflow-overlapping-backfill-race",
+    "problemId": "airflow-overlapping-backfills",
+    "title": "Airflow Catchup / Backfill Runs Out-of-Order and Overwrites Newer Snapshot",
+    "category": "Orchestration",
+    "categorySlug": "orchestration",
+    "impact": "High Impact",
+    "effort": "Medium Effort",
+    "symptom": "Unpausing a DAG after a 3-day outage launches 3 concurrent runs; Day 1 finishes AFTER Day 3 and overwrites the current state table.",
+    "evidence": "Illustrative DAG config: `max_active_runs=16`, `depends_on_past=False`, target task overwrites unpartitioned `gold.current_inventory`.",
+    "competingHypotheses": [
+      "Upstream source returned stale data on Day 3.",
+      "Concurrent backfill DAG runs raced against a mutable unpartitioned target table."
+    ],
+    "distinguishingObservation": "Check Airflow Gantt chart: `run_id=scheduled__2026-12-10` ended 4 minutes AFTER `scheduled__2026-12-12`.",
+    "problem": "Stateful pipelines without `max_active_runs=1` or date-partitioned isolation corrupt state when backfills run concurrently.",
+    "solution": "Parameterize writes strictly by `data_interval_start` partition (`replaceWhere`), set `max_active_runs=1` for stateful accumulators, and avoid `datetime.now()` inside task logic.",
+    "codeSnippet": "@dag(\n    schedule=\"@daily\",\n    catchup=True,\n    max_active_runs=1,  # Serialize stateful runs so older backfills never overtake newer runs\n    default_args={\"depends_on_past\": True, \"retries\": 2},\n)\ndef inventory_state_dag():\n    ...",
+    "language": "python",
+    "whyItMatters": "Guarantees deterministic backfill recovery after scheduler or upstream outages.",
+    "metrics": "Zero out-of-order state regressions during backfills.",
+    "antiPattern": "Using `datetime.utcnow()` instead of Airflow's `{{ data_interval_start }}`.",
+    "recoverySteps": [
+      "Pause DAG, replay affected intervals sequentially with `max_active_runs=1`, verify latest state date."
+    ],
+    "detectionRule": "Alert if committed max business date regresses below prior run's watermark.",
+    "tags": [
+      "airflow",
+      "backfill",
+      "data interval",
+      "race condition",
+      "idempotency"
+    ]
+  },
+  {
+    "id": "inc-dbt-incremental-delayed-deletes",
+    "problemId": "dbt-incremental-delayed-deletes",
+    "title": "dbt Incremental Model Misses Late-Arriving Source Updates & Soft Deletes",
+    "category": "Orchestration",
+    "categorySlug": "orchestration",
+    "impact": "High Impact",
+    "effort": "Low Effort",
+    "symptom": "dbt incremental Gold table drifts 1.8% from Silver over a month even though every dbt run succeeds.",
+    "evidence": "Illustrative model filter: `WHERE updated_at > (SELECT MAX(updated_at) FROM {{ this }})` with no lookback window and no soft-delete propagation.",
+    "competingHypotheses": [
+      "Warehouse compute dropped rows.",
+      "Late-arriving records with `updated_at` older than `MAX(updated_at)` (or equal timestamps / hard source deletes) were skipped permanently by the incremental predicate."
+    ],
+    "distinguishingObservation": "Compare `dbt run --full-refresh` output in staging against current production table: diff concentrates on late-updated records and deleted keys.",
+    "problem": "Strict `> MAX(updated_at)` misses equal-timestamp rows and late-arriving historical changes.",
+    "solution": "Add a bounded lookback window (`>= DATEADD(day, -3, MAX(updated_at))`) with `incremental_strategy='merge'` + `unique_key`, propagate soft-delete flags, and schedule periodic reconciliation.",
+    "codeSnippet": "{{ config(materialized='incremental', unique_key='order_id', incremental_strategy='merge') }}\nSELECT order_id, updated_at, status, is_deleted\nFROM {{ ref('stg_orders') }}\n{% if is_incremental() %}\nWHERE updated_at >= (SELECT DATEADD(day, -3, MAX(updated_at)) FROM {{ this }})\n{% endif %}",
+    "language": "sql",
+    "whyItMatters": "Silent incremental drift accumulates invisibly until finance audits a quarterly close.",
+    "metrics": "Full-refresh vs incremental diff = 0 rows.",
+    "antiPattern": "Using strict `>` with zero lookback and no soft-delete column.",
+    "recoverySteps": [
+      "Run targeted `--full-refresh` or partition backfill, deploy 3-day lookback + reconciliation test."
+    ],
+    "detectionRule": "Weekly dbt reconciliation test comparing Silver vs Gold row counts and sums.",
+    "tags": [
+      "dbt",
+      "incremental",
+      "late data",
+      "lookback",
+      "deletes"
+    ]
+  },
+  {
+    "id": "inc-breaking-schema-change-outage",
+    "problemId": "dataops-breaking-schema-rollout",
+    "title": "Breaking Column Rename in Upstream PR Breaks Downstream BI & ML Consumers",
+    "category": "Production Best Practices",
+    "categorySlug": "production-best-practices",
+    "impact": "Critical",
+    "effort": "Medium Effort",
+    "symptom": "07:05 UTC deploy renames `net_revenue` -> `net_rev_usd`; downstream dbt models and Power BI semantic models fail across 4 teams.",
+    "evidence": "Illustrative CI log: PR passed unit tests locally, skipped downstream consumer contract check, and dropped old column in one release.",
+    "competingHypotheses": [
+      "Unity Catalog permissions changed.",
+      "In-place breaking column rename deployed without expand-and-contract versioning."
+    ],
+    "distinguishingObservation": "Compare Delta table schema between `VERSION AS OF (N-1)` and `VERSION AS OF N` (`DESCRIBE HISTORY`).",
+    "problem": "Renaming or narrowing types in place breaks tightly coupled downstream consumers immediately.",
+    "solution": "Enforce dbt/ODCS data contracts in CI, roll back immediately via Delta `RESTORE TABLE ... TO VERSION AS OF (N-1)` (or compatibility view), then execute Expand-and-Contract (add `net_rev_usd` alongside `net_revenue`, migrate consumers, deprecate old column later).",
+    "codeSnippet": "-- 1. Immediate safe rollback of broken schema commit\nRESTORE TABLE gold.orders TO VERSION AS OF 418;\n\n-- 2. Expand phase: expose both old and new columns during migration window\nCREATE OR REPLACE VIEW gold.v_orders AS\nSELECT order_id, net_rev_usd, net_rev_usd AS net_revenue\nFROM gold.orders;",
+    "language": "sql",
+    "whyItMatters": "Zero-downtime schema evolution is a core DataOps interview and production reliability skill.",
+    "metrics": "MTTR < 5 minutes via Delta RESTORE; zero breaking PRs merged past contract gate.",
+    "antiPattern": "Dropping or renaming published Gold columns in a single PR.",
+    "recoverySteps": [
+      "RESTORE table or deploy compatibility view, backfill affected consumer runs, add CI contract enforcement."
+    ],
+    "detectionRule": "CI gate running `dbt parse` / ODCS schema diff blocking breaking column removals or type narrows.",
+    "tags": [
+      "schema change",
+      "expand and contract",
+      "rollback",
+      "dataops",
+      "contracts"
+    ]
+  },
+  {
+    "id": "inc-sql-parameter-sniffing-spike",
+    "problemId": "tsql-parameter-sniffing",
+    "title": "SQL Server Stored Proc Jumps From 20 ms to 45s After Plan Cache Recompile",
+    "category": "SQL & Storage",
+    "categorySlug": "sql-storage",
+    "impact": "High Impact",
+    "effort": "Medium Effort",
+    "symptom": "Reporting proc runs instantaneously all week, then suddenly times out for enterprise Tenant 1 after a morning restart.",
+    "evidence": "Illustrative Query Store: Plan compiled for `@tenant_id=9` (50 rows -> Index Seek + Key Lookup) reused for `@tenant_id=1` (4.5M rows -> 4.5M random Key Lookups!).",
+    "competingHypotheses": [
+      "Blocking lock from another session.",
+      "Parameter-sensitive cached plan (parameter sniffing) compiled on an atypical small tenant."
+    ],
+    "distinguishingObservation": "Inspect actual execution plan: `Estimated Number of Rows = 50` vs `Actual Number of Rows = 4,500,000` alongside high Logical Reads.",
+    "problem": "SQL Server caches the first compiled plan's parameter cardinality estimate and reuses it across wildly skewed tenants.",
+    "solution": "Add a covering index eliminating Key Lookups, enable SQL Server 2022 PSP optimization, or add `OPTION (RECOMPILE)` on low-frequency analytical procedures.",
+    "codeSnippet": "-- Inspect cached vs actual plan regression in Query Store\nSELECT q.query_id, p.plan_id, rs.avg_duration/1000.0 AS avg_ms, rs.avg_logical_io_reads\nFROM sys.query_store_query q\nJOIN sys.query_store_plan p ON q.query_id = p.query_id\nJOIN sys.query_store_runtime_stats rs ON p.plan_id = rs.plan_id\nORDER BY rs.avg_logical_io_reads DESC;",
+    "language": "sql",
+    "whyItMatters": "Multi-tenant warehouses hit parameter sniffing repeatedly after failovers or statistics updates.",
+    "metrics": "Tenant 1 latency drops from 45s -> 350 ms.",
+    "antiPattern": "Rebuilding all indexes nightly hoping the bad plan disappears.",
+    "recoverySteps": [
+      "Force good plan in Query Store or deploy covering index / targeted RECOMPILE."
+    ],
+    "detectionRule": "Query Store regression alert on >5x logical reads jump for same query_id.",
+    "tags": [
+      "sql server",
+      "parameter sniffing",
+      "query store",
+      "execution plan",
+      "key lookup"
+    ]
+  },
+  {
+    "id": "inc-adf-equal-watermark-missed-rows",
+    "problemId": "adf-equal-high-watermark",
+    "title": "ADF Incremental Copy Silently Drops Rows Sharing Exact High-Water Mark",
+    "category": "Orchestration",
+    "categorySlug": "orchestration",
+    "impact": "High Impact",
+    "effort": "Low Effort",
+    "symptom": "Monthly audit finds 142 missing orders in ADLS Bronze that exist in source SQL Server, all sharing timestamps identical to previous pipeline watermarks.",
+    "evidence": "Illustrative copy query: `WHERE updated_at > '@{activity('LookupHWM').output.firstRow.hwm}'` dropped same-millisecond concurrent commits.",
+    "competingHypotheses": [
+      "Network packet drop during ADF Copy.",
+      "Strict `>` predicate skipped rows with equal `updated_at` committed right as the previous snapshot ran."
+    ],
+    "distinguishingObservation": "Check missing rows' `updated_at`: every missing row matches a historical `ops_watermark_log.hwm_value` exactly (or falls within in-flight TX window).",
+    "problem": "Strict `>` on non-unique timestamps drops concurrent same-timestamp rows permanently.",
+    "solution": "Use inclusive lookback `updated_at >= DATEADD(MINUTE, -5, @hwm)` (or SQL Server Change Tracking / CDC) paired with idempotent Silver MERGE.",
+    "codeSnippet": "SELECT order_id, updated_at, amount\nFROM dbo.src_orders\nWHERE updated_at >= DATEADD(MINUTE, -5, @last_hwm_ts);",
+    "language": "sql",
+    "whyItMatters": "Silent data loss is far more dangerous than a noisy pipeline failure.",
+    "metrics": "0 missing rows in daily source-vs-Bronze key reconciliation.",
+    "antiPattern": "Strict `>` watermark filter with blind append downstream.",
+    "recoverySteps": [
+      "Run key-diff backfill for missed orders, switch copy query to 5-min overlap + idempotent MERGE."
+    ],
+    "detectionRule": "Daily source-vs-Bronze row count & max-key reconciliation.",
+    "tags": [
+      "adf",
+      "watermark",
+      "missing rows",
+      "incremental copy",
+      "cdc"
+    ]
+  },
+  {
+    "id": "inc-delta-cdf-expired-retention",
+    "problemId": "delta-cdf-recovery",
+    "title": "Downstream CDF Pipeline Fails After Outage Exceeded 7-Day VACUUM Retention",
+    "category": "SQL & Storage",
+    "categorySlug": "sql-storage",
+    "impact": "High Impact",
+    "effort": "Medium Effort",
+    "symptom": "Paused Gold consumer restarts after 10 days and crashes with `DELTA_CHANGE_DATA_FEED_VERSION_NOT_FOUND`.",
+    "evidence": "Illustrative error: Consumer requested `startingVersion = 1200`, but `VACUUM RETAIN 168 HOURS` already removed `_change_data` files older than version 1480.",
+    "competingHypotheses": [
+      "CDF was accidentally disabled on the Silver table.",
+      "VACUUM purged older CDF files beyond the 7-day retention window while the consumer was paused."
+    ],
+    "distinguishingObservation": "Run `DESCRIBE HISTORY silver.orders` and check earliest non-vacuumed commit timestamp vs consumer's saved version.",
+    "problem": "Incremental CDF readers cannot resume from a commit version whose underlying Parquet/CDF files were vacuumed.",
+    "solution": "Execute a controlled full-snapshot resync from current `VERSION AS OF V_now` using idempotent MERGE, advance consumer checkpoint to `V_now`, and raise `delta.deletedFileRetentionDuration` for tables with slow/intermittent consumers.",
+    "codeSnippet": "-- 1. Check earliest available version & current head version\nDESCRIBE HISTORY silver.orders LIMIT 20;\n-- 2. Resync full snapshot at head version V_now via idempotent MERGE, then persist V_now",
+    "language": "sql",
+    "whyItMatters": "Every incremental CDF consumer needs a documented bootstrap/resync path when retention expires.",
+    "metrics": "Clean recovery to head version with zero duplicate rows.",
+    "antiPattern": "Disabling VACUUM forever (skyrockets cloud storage costs).",
+    "recoverySteps": [
+      "Snapshot-MERGE from current version, update consumer checkpoint, configure retention SLA alert."
+    ],
+    "detectionRule": "Alert when consumer lag exceeds 50% of `deletedFileRetentionDuration`.",
+    "tags": [
+      "delta",
+      "cdf",
+      "vacuum",
+      "retention",
+      "recovery"
+    ]
+  },
+  {
+    "id": "inc-python-oom-unbounded-pandas",
+    "problemId": "python-merge-k-sorted-logs",
+    "title": "Container OOMKilled (Exit 137) Merging Multi-GB Log Files in Python",
+    "category": "Debugging & Observability",
+    "categorySlug": "debugging-observability",
+    "impact": "High Impact",
+    "effort": "Low Effort",
+    "symptom": "Kubernetes ETL pod with 2 GB RAM limit crashes with Exit 137 halfway through merging 12 sorted daily log exports (4.5 GB total).",
+    "evidence": "Illustrative code loaded all 12 files with `all_rows.extend(...)` + `sorted(all_rows)` -> peak RSS ~11 GB due to Python object overhead.",
+    "competingHypotheses": [
+      "Memory leak in HTTP client.",
+      "Eager materialization of all rows in RAM instead of streaming K-way heap merge."
+    ],
+    "distinguishingObservation": "Profile with `tracemalloc` or container RSS curve: linear ramp matching input bytes read before any output line is written proves eager buffering.",
+    "problem": "Sorting K already-sorted inputs eagerly requires O(N) RAM (~3x-5x raw file bytes in Python objects).",
+    "solution": "Stream-merge with `heapq` holding exactly 1 frontier item per iterator (O(K) RAM) or use Polars LazyFrame `scan_parquet().collect(engine='streaming')`.",
+    "codeSnippet": "# Stream K sorted iterators in O(K) RAM instead of O(N)\nimport heapq\nmerged_stream = heapq.merge(*open_sorted_iterators, key=lambda r: (r[0], r[1]))",
+    "language": "python",
+    "whyItMatters": "Streaming iterators keep container memory flat regardless of file growth.",
+    "metrics": "Peak RSS drops from 11 GB (OOM) -> 48 MB flat.",
+    "antiPattern": "Calling `list(generator)` or `pd.concat(all_chunks)` inside a bounded container.",
+    "recoverySteps": [
+      "Replace eager list/concat with streaming heapq merge or Polars streaming engine."
+    ],
+    "detectionRule": "Container RSS > 75% limit alert + unit test asserting generator output.",
+    "tags": [
+      "python",
+      "oom",
+      "exit 137",
+      "heapq",
+      "streaming",
+      "memory cap"
+    ]
+  },
+  {
+    "id": "inc-dbu-cost-spike-unpruned-merge",
+    "problemId": "finops-merge-write-amp",
+    "title": "Databricks Monthly DBU Bill Doubles After Enabling Hourly Delta MERGE",
+    "category": "Spark Optimization",
+    "categorySlug": "spark-optimization",
+    "impact": "High Impact",
+    "effort": "Medium Effort",
+    "symptom": "Databricks `system.billing.usage` shows Silver MERGE job DBU spend jumped 2.4× with flat incoming row volume.",
+    "evidence": "Illustrative `DESCRIBE HISTORY` operationMetrics: `numTargetFilesRemoved = 1,840`, `numTargetFilesAdded = 1,840` to update just 3,100 rows (Copy-on-Write write amplification on 240 GB table!).",
+    "competingHypotheses": [
+      "Cluster autoscaling misconfigured max workers.",
+      "Unpruned Copy-on-Write MERGE rewrote 230 GB of Parquet files every hour for 3,100 changed rows."
+    ],
+    "distinguishingObservation": "Inspect `DESCRIBE HISTORY` `operationMetrics`: compare `numTargetRowsUpdated` (3,100) vs `numTargetBytesRemoved` (230 GB).",
+    "problem": "Without Deletion Vectors (Merge-on-Read) or clustering/partition pruning in MERGE ON, touching 1 row per 128 MB file rewrites the entire file.",
+    "solution": "Enable `delta.enableDeletionVectors = true`, add Liquid Clustering on merge keys + date predicate pushdown, and verify bytes rewritten drops >90%.",
+    "codeSnippet": "-- 1. Diagnose MERGE write amplification directly from Delta History\nSELECT version, timestamp, operationMetrics.numTargetRowsUpdated,\n       operationMetrics.numTargetFilesRemoved, operationMetrics.numTargetBytesRemoved\nFROM (DESCRIBE HISTORY silver.orders)\nWHERE operation = 'MERGE'\nORDER BY version DESC LIMIT 10;\n\n-- 2. Enable Deletion Vectors + Liquid Clustering\nALTER TABLE silver.orders SET TBLPROPERTIES ('delta.enableDeletionVectors' = 'true');\nALTER TABLE silver.orders CLUSTER BY (event_date, order_id);",
+    "language": "sql",
+    "whyItMatters": "Eliminating write amplification often cuts lakehouse compute bills by 40%–70% without hurting freshness.",
+    "metrics": "Hourly MERGE runtime drops from 28m -> 2m; DBU spend falls 65%.",
+    "antiPattern": "Downsizing clusters before fixing 230 GB/hour write amplification.",
+    "recoverySteps": [
+      "Enable Deletion Vectors, add date pruning predicate in MERGE, verify DBU reduction in system.billing.usage."
+    ],
+    "detectionRule": "Alert when `numTargetBytesRemoved / GREATEST(numTargetRowsUpdated, 1) > 1 MB/row`.",
+    "tags": [
+      "finops",
+      "dbu spike",
+      "write amplification",
+      "deletion vectors",
+      "merge",
+      "cost"
+    ]
+  },
+  {
     "id": "spark-interface-switching",
     "title": "Catalyst-Unified Interface Switching",
     "category": "Spark Core",
@@ -1583,7 +2318,7 @@
     "effort": "Low Effort",
     "problem": "Pipeline crashes with 'java.lang.OutOfMemoryError: Java heap space' on the Spark Driver node during wide queries or report exports.",
     "solution": "Eliminate driver-side materialization (.collect(), .toPandas()). Use distributed writes directly to Delta Lake, limit result sets with .take(N), or switch to PySpark Pandas API (pandas_on_spark) which executes distributed across workers.",
-    "codeSnippet": "# \u274c ANTI-PATTERN: Pulling 20M rows to driver JVM\n# df.collect() \n# df.toPandas()\n\n# \u2705 REMEDIATION 1: Write directly to distributed Delta table\ndf.write.format(\"delta\").mode(\"overwrite\").saveAsTable(\"prod.gold.summary\")\n\n# \u2705 REMEDIATION 2: Safe bounded preview\nsample_rows = df.limit(500).toPandas()\n\n# \u2705 REMEDIATION 3: Distributed Pandas API\nimport pyspark.pandas as ps\nps_df = ps.read_table(\"prod.silver.orders\")\nresult = ps_df.groupby(\"country\").revenue.sum() # Executes on workers, not driver",
+    "codeSnippet": "# ❌ ANTI-PATTERN: Pulling 20M rows to driver JVM\n# df.collect() \n# df.toPandas()\n\n# ✅ REMEDIATION 1: Write directly to distributed Delta table\ndf.write.format(\"delta\").mode(\"overwrite\").saveAsTable(\"prod.gold.summary\")\n\n# ✅ REMEDIATION 2: Safe bounded preview\nsample_rows = df.limit(500).toPandas()\n\n# ✅ REMEDIATION 3: Distributed Pandas API\nimport pyspark.pandas as ps\nps_df = ps.read_table(\"prod.silver.orders\")\nresult = ps_df.groupby(\"country\").revenue.sum() # Executes on workers, not driver",
     "language": "python",
     "whyItMatters": "The driver node is designed strictly for task orchestration and Catalyst query planning. Collecting distributed partitions forces gigabytes of deserialized JVM objects into driver heap, inevitably crashing the entire cluster.",
     "metrics": "Eliminates 100% of driver crash terminations, saves driver scaling costs",
@@ -1649,7 +2384,7 @@
     "effort": "Medium Effort",
     "problem": "Spark UI stage details show massive 'Spill (Memory): 120 GB' and 'Spill (Disk): 35 GB'. Tasks spend 70%+ of execution time serializing and writing intermediate sort buffers to disk.",
     "solution": "Increase spark.sql.shuffle.partitions so that individual partition data slices fit cleanly within executor execution memory slots. Ensure a minimum of 4 GB RAM per executor core. Eliminate unpartitioned window functions.",
-    "codeSnippet": "# 1. Calculate optimal shuffle partition count:\n# Target partition size = ~128 MB to 200 MB\n# E.g. For a 120 GB dataset: 120,000 MB / 150 MB = 800 partitions\nspark.conf.set(\"spark.sql.shuffle.partitions\", \"800\")\n\n# 2. Enable adaptive coalesce to automatically shrink post-shuffle partitions\nspark.conf.set(\"spark.sql.adaptive.coalescePartitions.enabled\", \"true\")\nspark.conf.set(\"spark.sql.adaptive.advisoryPartitionSizeInBytes\", \"134217728\") # 128 MB\n\n# \u274c BAD: Window.orderBy(\"date\") -> Unpartitioned window shuffles all data to 1 task\n# \u2705 GOOD: Window.partitionBy(\"customer_id\").orderBy(\"date\")",
+    "codeSnippet": "# 1. Calculate optimal shuffle partition count:\n# Target partition size = ~128 MB to 200 MB\n# E.g. For a 120 GB dataset: 120,000 MB / 150 MB = 800 partitions\nspark.conf.set(\"spark.sql.shuffle.partitions\", \"800\")\n\n# 2. Enable adaptive coalesce to automatically shrink post-shuffle partitions\nspark.conf.set(\"spark.sql.adaptive.coalescePartitions.enabled\", \"true\")\nspark.conf.set(\"spark.sql.adaptive.advisoryPartitionSizeInBytes\", \"134217728\") # 128 MB\n\n# ❌ BAD: Window.orderBy(\"date\") -> Unpartitioned window shuffles all data to 1 task\n# ✅ GOOD: Window.partitionBy(\"customer_id\").orderBy(\"date\")",
     "language": "python",
     "whyItMatters": "Disk spill incurs massive I/O serialization, compression, and disk write penalties. Eliminating disk spill often speeds up Spark shuffle stages by 3x to 5x.",
     "metrics": "3x-5x faster shuffle stages, 0 GB disk spill",
@@ -1986,7 +2721,7 @@
   },
   {
     "id": "sql-spark-pandas-polars-rosetta-stone",
-    "title": "Cross-Engine Rosetta Stone (SQL \u2194 PySpark \u2194 Pandas \u2194 Polars)",
+    "title": "Cross-Engine Rosetta Stone (SQL ↔ PySpark ↔ Pandas ↔ Polars)",
     "category": "SQL & Storage",
     "categorySlug": "sql",
     "impact": "Critical (Multi-Engine Developer Velocity)",
@@ -2019,7 +2754,7 @@
     "codeSnippet": "-- 1. SKEW: Enable AQE Skew Join\nspark.conf.set('spark.sql.adaptive.skewJoin.enabled', 'true')\n\n-- 2. SPILL: Size shuffle partitions dynamically (data_size_mb / 150)\nspark.conf.set('spark.sql.shuffle.partitions', str(int(input_mb / 150)))\n\n-- 3. SHUFFLE: Broadcast small dimensions (<100MB)\nfrom pyspark.sql.functions import broadcast\ndf_joined = df_fact.join(broadcast(df_dim), on='dim_id', how='inner')",
     "language": "python",
     "whyItMatters": "Eliminates 95% of production Spark job failures and prevents expensive cluster autoscaling overspend.",
-    "metrics": "Reduces job runtimes by 50%\u201390%; eliminates disk spill I/O.",
+    "metrics": "Reduces job runtimes by 50%–90%; eliminates disk spill I/O.",
     "antiPattern": "Leaving spark.sql.shuffle.partitions at the default 200 for terabyte-scale jobs; using df.collect() on distributed datasets.",
     "tags": [
       "Spark",
@@ -2074,6 +2809,182 @@
       "Azure",
       "Columnstore",
       "Data Warehousing"
+    ]
+  },
+  {
+    "id": "dabs-validate-deploy-oidc-cheatsheet",
+    "title": "Databricks Asset Bundles (DABs) Keyless OIDC Validation & Deploy",
+    "category": "Orchestration",
+    "categorySlug": "orchestration",
+    "impact": "High Impact",
+    "effort": "Low Effort",
+    "problem": "Manual UI job edits in Databricks cause environment drift between DEV, STAGING, and PROD and fail when individual developer tokens expire.",
+    "solution": "Define jobs and Unity Catalog targets in `databricks.yml` with `run_as` Service Principals and deploy via keyless OIDC in CI/CD.",
+    "codeSnippet": "# 1. Validate bundle syntax & target schema in PR CI\ndatabricks bundle validate -t dev\n\n# 2. Deploy to staging/prod using keyless OIDC + run_as SP\ndatabricks bundle deploy -t prod --auto-approve\n\n# 3. Smoke-test a specific workflow\ndatabricks bundle run -t staging silver_medallion_job",
+    "language": "bash",
+    "whyItMatters": "Eliminates click-ops drift and static PATs while guaranteeing identical job definitions across all 5 environments.",
+    "metrics": "100% reproducible deployments; 0 PAT-expiry outages.",
+    "antiPattern": "Editing production Databricks Jobs directly in the workspace UI or running jobs under a personal user identity.",
+    "tags": [
+      "databricks",
+      "dabs",
+      "cicd",
+      "oidc",
+      "dataops"
+    ]
+  },
+  {
+    "id": "dbt-slim-ci-state-deferral-cheatsheet",
+    "title": "dbt Slim CI (`state:modified+ --defer`) PR Acceleration",
+    "category": "SQL & Storage",
+    "categorySlug": "sql",
+    "impact": "Quick Win",
+    "effort": "Low Effort",
+    "problem": "Running a full `dbt build` on every pull request wastes warehouse credits and blocks engineers for 45–90 minutes.",
+    "solution": "Persist production `manifest.json` and run dbt Slim CI to build and test only modified models and downstream dependents while deferring upstream tables to production.",
+    "codeSnippet": "# Run only modified models + downstream dependents, deferring upstream to PROD\ndbt build \\\n  --select state:modified+ \\\n  --defer \\\n  --state ./prod-artifacts \\\n  --target ci_pr \\\n  --fail-fast",
+    "language": "bash",
+    "whyItMatters": "Cuts PR validation time and compute spend by 70–95% while maintaining full downstream regression and contract testing.",
+    "metrics": "70–95% CI compute reduction; PR checks drop from 60m to <5m.",
+    "antiPattern": "Running `dbt run` across the entire DAG on every single pull request.",
+    "tags": [
+      "dbt",
+      "slim-ci",
+      "cicd",
+      "finops",
+      "dataops"
+    ]
+  },
+  {
+    "id": "terraform-oidc-blob-lease-cheatsheet",
+    "title": "Terraform Keyless OIDC + Saved `tfplan` & Checkov Gate",
+    "category": "Production Best Practices",
+    "categorySlug": "production",
+    "impact": "Critical",
+    "effort": "Medium Effort",
+    "problem": "Concurrent `terraform apply` runs corrupt state, static storage keys leak in CI, and unreviewed changes slip in between plan and apply.",
+    "solution": "Use Azure Blob lease locking with `use_azuread_auth = true`, OIDC federation (`use_oidc = true`), Checkov scanning, and immutable `tfplan` artifacts.",
+    "codeSnippet": "# 1. Init with Entra ID RBAC (no storage account keys)\nterraform init -backend-config=\"use_azuread_auth=true\"\n\n# 2. Save exact plan artifact & scan with Checkov\nterraform plan -out=tfplan\nterraform show -json tfplan > tfplan.json\ncheckov -f tfplan.json --framework terraform_plan\n\n# 3. Apply the exact approved plan\nterraform apply -auto-approve tfplan",
+    "language": "bash",
+    "whyItMatters": "Guarantees zero static secrets, prevents concurrent state corruption, and blocks public storage/Key Vault misconfigurations pre-apply.",
+    "metrics": "0 state corruption incidents; 100% IaC policy compliance pre-merge.",
+    "antiPattern": "Running `terraform apply -auto-approve` without a saved plan or storing `ARM_CLIENT_SECRET` in CI variables.",
+    "tags": [
+      "terraform",
+      "oidc",
+      "checkov",
+      "iac",
+      "devsecops"
+    ]
+  },
+  {
+    "id": "trivy-cosign-sbom-container-cheatsheet",
+    "title": "Trivy CVE Gate + CycloneDX SBOM + Cosign Container Signing",
+    "category": "Production Best Practices",
+    "categorySlug": "production",
+    "impact": "Critical",
+    "effort": "Medium Effort",
+    "problem": "Data pipeline Docker images ship with unpatched OS/Python CVEs and unverified provenance into production AKS/Airflow clusters.",
+    "solution": "Scan multi-stage non-root images with Trivy, generate a CycloneDX SBOM, and sign the immutable digest with keyless Sigstore Cosign.",
+    "codeSnippet": "# 1. Fail CI on CRITICAL/HIGH vulnerabilities\ntrivy image --severity CRITICAL,HIGH --exit-code 1 $IMAGE_REF\n\n# 2. Generate CycloneDX SBOM for compliance\ntrivy image --format cyclonedx --output sbom.cdx.json $IMAGE_REF\n\n# 3. Keyless Cosign signing via GitHub Actions OIDC\ncosign sign --yes ${IMAGE_NAME}@${IMAGE_DIGEST}",
+    "language": "bash",
+    "whyItMatters": "Enforces software supply-chain integrity and ensures Kubernetes/serverless runtimes only execute verified, CVE-free images.",
+    "metrics": "0 CRITICAL CVEs in prod; 100% signed container provenance.",
+    "antiPattern": "Pushing `:latest` root containers without CVE scanning or cryptographic signing.",
+    "tags": [
+      "docker",
+      "trivy",
+      "cosign",
+      "sbom",
+      "devsecops"
+    ]
+  },
+  {
+    "id": "delta-time-travel-sev1-rollback-cheatsheet",
+    "title": "SEV-1 Delta Lake Time Travel Atomic Rollback (`[READ-ONLY]` → `[MUTATING]`)",
+    "category": "Debugging & Observability",
+    "categorySlug": "debugging",
+    "impact": "Critical",
+    "effort": "Low Effort",
+    "problem": "A bad deployment or join fan-out corrupts a production Gold Delta table and breaks executive Power BI dashboards.",
+    "solution": "Strictly separate `[READ-ONLY]` history inspection from `[MUTATING]` atomic `RESTORE TABLE` recovery.",
+    "codeSnippet": "-- [READ-ONLY] 1. Inspect commit history & identify last-known-good version\nDESCRIBE HISTORY prod_catalog.gold.fact_settlements LIMIT 10;\n\n-- [READ-ONLY] 2. Compare corrupted current version vs previous version\nSELECT 'current' AS ver, COUNT(*), SUM(amount) FROM prod_catalog.gold.fact_settlements\nUNION ALL\nSELECT 'v41' AS ver, COUNT(*), SUM(amount) FROM prod_catalog.gold.fact_settlements VERSION AS OF 41;\n\n-- [MUTATING] 3. Peer-reviewed atomic rollback\nRESTORE TABLE prod_catalog.gold.fact_settlements TO VERSION AS OF 41;",
+    "language": "sql",
+    "whyItMatters": "Restores petabyte-scale Gold tables in seconds without expensive full backfills or partial-state exposure.",
+    "metrics": "MTTR reduced from hours to <2 minutes.",
+    "antiPattern": "Deleting files manually in ADLS Gen2 or running `VACUUM RETAIN 0 HOURS` during an active incident.",
+    "tags": [
+      "delta-lake",
+      "sev-1",
+      "rollback",
+      "time-travel",
+      "runbook"
+    ]
+  },
+  {
+    "id": "kql-sev1-triage-cheatsheet",
+    "title": "KQL `[READ-ONLY]` SEV-1 Triage Across ADF, Databricks & Key Vault",
+    "category": "Debugging & Observability",
+    "categorySlug": "debugging",
+    "impact": "High Impact",
+    "effort": "Low Effort",
+    "problem": "On-call engineers lose 20+ minutes clicking through separate Azure Portal blades during a multi-service SEV-1 outage.",
+    "solution": "Run a unified KQL diagnostic query in Log Analytics to correlate failed ADF runs and Key Vault 403 denials immediately.",
+    "codeSnippet": "// [READ-ONLY] Correlate failed ADF pipeline runs in last 2 hours\nADFPipelineRun\n| where TimeGenerated > ago(2h) and Status == \"Failed\"\n| project TimeGenerated, PipelineName, RunId, FailureType, Message\n| order by TimeGenerated desc;\n\n// [READ-ONLY] Check Key Vault RBAC / Token 403 denials\nAzureDiagnostics\n| where TimeGenerated > ago(2h)\n  and ResourceProvider == \"MICROSOFT.KEYVAULT\"\n  and ResultSignature == \"Forbidden\"\n| project TimeGenerated, OperationName, CallerIPAddress, identity_claim_appid_g;",
+    "language": "sql",
+    "whyItMatters": "Pinpoints root cause (pipeline bug vs RBAC expiry vs cluster eviction) in under 2 minutes without mutating production.",
+    "metrics": "5x faster root-cause isolation during SEV-1 incidents.",
+    "antiPattern": "Blindly hitting 'Rerun' in ADF before checking whether a Key Vault secret or upstream schema broke.",
+    "tags": [
+      "kql",
+      "observability",
+      "sev-1",
+      "adf",
+      "triage"
+    ]
+  },
+  {
+    "id": "unity-catalog-rls-masking-cheatsheet",
+    "title": "Unity Catalog Dynamic Column Masking & Row-Level Security (RLS)",
+    "category": "SQL & Storage",
+    "categorySlug": "sql",
+    "impact": "Architect Level",
+    "effort": "Low Effort",
+    "problem": "Teams duplicate Gold tables into separate PII and non-PII copies to restrict sensitive columns and regional rows.",
+    "solution": "Attach Unity Catalog SQL masking and row-filter functions directly to the single canonical Gold table.",
+    "codeSnippet": "-- 1. Dynamic PII Column Mask\nCREATE OR REPLACE FUNCTION prod_catalog.sec.mask_email(email STRING)\nRETURN CASE WHEN is_account_group_member('pii_readers') THEN email ELSE '***@redacted' END;\n\nALTER TABLE prod_catalog.gold.customers\nALTER COLUMN email SET MASK prod_catalog.sec.mask_email;\n\n-- 2. Row-Level Security Filter\nCREATE OR REPLACE FUNCTION prod_catalog.sec.filter_uk(region STRING)\nRETURN is_account_group_member('global_admins') OR region = 'UK';\n\nALTER TABLE prod_catalog.gold.customers\nSET ROW FILTER prod_catalog.sec.filter_uk ON (region);",
+    "language": "sql",
+    "whyItMatters": "Enforces zero-trust least-privilege access across SQL, PySpark, and Power BI with zero data duplication.",
+    "metrics": "Eliminates 100% of shadow PII table copies.",
+    "antiPattern": "Granting `SELECT` on raw PII tables or maintaining manual per-team filtered table clones.",
+    "tags": [
+      "unity-catalog",
+      "rls",
+      "masking",
+      "security",
+      "databricks"
+    ]
+  },
+  {
+    "id": "spark-wave-sizing-spill-triage-cheatsheet",
+    "title": "Spark 800 GB Stage Wave-Sizing & Shuffle Spill Fix",
+    "category": "Spark Optimization",
+    "categorySlug": "spark-opt",
+    "impact": "High Impact",
+    "effort": "Low Effort",
+    "problem": "Large shuffle stages (500 GB–1 TB) suffer heavy disk spill and 60% idle executor cores when using default `spark.sql.shuffle.partitions = 200`.",
+    "solution": "Size shuffle partitions to 128–256 MB each, align to cluster core multiples, and enable AQE skew-join + dynamic coalescing.",
+    "codeSnippet": "# Target ~128-256 MB per shuffle partition for an 800 GB stage\nspark.conf.set(\"spark.sql.shuffle.partitions\", \"4096\")\nspark.conf.set(\"spark.sql.adaptive.enabled\", \"true\")\nspark.conf.set(\"spark.sql.adaptive.coalescePartitions.enabled\", \"true\")\nspark.conf.set(\"spark.sql.adaptive.advisoryPartitionSizeInBytes\", \"134217728\") # 128 MB\nspark.conf.set(\"spark.sql.adaptive.skewJoin.enabled\", \"true\")",
+    "language": "python",
+    "whyItMatters": "Eliminates Tungsten shuffle disk spill and tail-latency stragglers while keeping all executor cores saturated.",
+    "metrics": "3–5x faster shuffle stages; 40–60% lower DBU cost.",
+    "antiPattern": "Leaving `spark.sql.shuffle.partitions` at 200 for terabyte-scale shuffles or blindly scaling up cluster size.",
+    "tags": [
+      "spark",
+      "aqe",
+      "shuffle",
+      "spill",
+      "tuning"
     ]
   }
 ]

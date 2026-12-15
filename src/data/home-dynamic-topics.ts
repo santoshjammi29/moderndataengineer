@@ -74,6 +74,78 @@ export interface SimulatorOfTheDay {
    ────────────────────────────────────────────────────────────────────────── */
 export const FEATURED_HERO_GUIDES: FeaturedHeroGuide[] = [
   {
+    id: "worked-cdc-order-dedup-sequence",
+    badge: "Cold Attempt · L1–L4",
+    categoryTag: "Coding & CDC State",
+    title: "Latest Live Status per Order: Ties, Deletes, Conflicts & 50k/s Replay",
+    description:
+      "Attempt the 8-row CDC fixture cold across SQL, Python, and PySpark, discover why pre-filtering deletes resurrects cancelled orders, then defend the 200 MB/s peak design.",
+    author: {
+      name: "Santosh Jammi",
+      role: "Staff Data Architect",
+      avatar: "SJ",
+    },
+    readTime: "20 min drill",
+    studiedCount: "Worked Sequence",
+    href: "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice",
+    buttonLabel: "Attempt Cold",
+    themeColor: "blue",
+  },
+  {
+    id: "incident-cursor-crash-debug",
+    badge: "Debugging Task",
+    categoryTag: "Production Incident",
+    title: "Job Succeeded Twice: Diagnose & Recover After Crash Before Cursor Commit",
+    description:
+      "Inspect the split commit timeline between Gold writes and ops.job_cursors, distinguish duplicate appends from join fan-out, and compare fixes across SQL, Streaming, and dbt.",
+    author: {
+      name: "Santosh Jammi",
+      role: "Staff Data Architect",
+      avatar: "SJ",
+    },
+    readTime: "15 min triage",
+    studiedCount: "Incident Case",
+    href: "/cheat-sheet?id=inc-cursor-crash-duplicate-write",
+    buttonLabel: "Debug Incident",
+    themeColor: "emerald",
+  },
+  {
+    id: "design-broadcast-decision-challenge",
+    badge: "Design Challenge",
+    categoryTag: "System Design",
+    title: "80 MB Parquet vs 620 MB BroadcastExchange Under 4 Concurrent Queries",
+    description:
+      "Work through deserialised memory inflation, explain why raising broadcastTimeout fails, inspect the physical plan, and defend filtered broadcast vs SortMergeJoin.",
+    author: {
+      name: "Santosh Jammi",
+      role: "Staff Data Architect",
+      avatar: "SJ",
+    },
+    readTime: "25 min defence",
+    studiedCount: "Design Case",
+    href: "/architecture?card=arch-spec-0001",
+    buttonLabel: "Defend Design",
+    themeColor: "purple",
+  },
+  {
+    id: "beginner-to-prod-dataops-guide",
+    badge: "New 5-Step Lifecycle",
+    categoryTag: "DataOps & DevSecOps",
+    title: "Beginner-to-Production DataOps & DevSecOps: Git, Terraform OIDC, DABs & SEV-1 Triage",
+    description:
+      "Master the 5-step lakehouse delivery lifecycle: hardened Docker, Terraform Blob lease state, keyless OIDC CI/CD, Databricks Asset Bundles, dbt Slim CI, Write-Audit-Publish (WAP), and 4-layer secret scanning.",
+    author: {
+      name: "Santosh Jammi",
+      role: "Principal Data Architect",
+      avatar: "SJ",
+    },
+    readTime: "16 min read",
+    studiedCount: "3.9k studied",
+    href: "/dataops",
+    buttonLabel: "Explore DataOps Hub",
+    themeColor: "cyan",
+  },
+  {
     id: "sql-engine-execution-guide",
     badge: "Interactive Study Guide",
     categoryTag: "SQL & Query Engines",

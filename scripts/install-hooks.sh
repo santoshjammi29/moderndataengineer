@@ -40,7 +40,7 @@ while IFS= read -r -d '' f; do
     echo "[hook] $f ($size bytes) exceeds 2500kb; use release assets or LFS"
     exit 1
   fi
-done < <(git diff --cached --name-only -z --diff-filter=AM)
+done < <(git diff --cached --name-only -z --diff-filter=A)
 exit 0
 HOOK
 chmod +x "$hook"

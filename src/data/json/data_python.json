@@ -1,5 +1,409 @@
 [
   {
+    "id": "py-latest-order-one-pass",
+    "problemId": "cdc-latest-live-order",
+    "title": "One-Pass Streaming CDC Deduplication with Conflict Quarantine & O(K) RAM",
+    "level": "intermediate",
+    "category": "Streaming & Memory Bounds",
+    "description": "Compute latest live status per order in a single pass over an event iterator using O(distinct orders) memory.",
+    "brief": "Implement latest_live_orders(events) over the 8-row CDC order stream in one pass. Handle timestamp ties via seq DESC, suppress winning DELETEs, quarantine NULL order_ids, and hold conflicting payloads on identical (order_id, utc, seq).",
+    "schemaOrSignature": "def latest_live_orders(events: Iterable[tuple[str | None, str, int, str, str | None]]) -> tuple[list, list, list]",
+    "fixture": "order_id | utc   | seq | op     | status\nA        | 10:00 | 1   | UPSERT | NEW\nA        | 10:03 | 3   | UPSERT | PAID\nA        | 10:03 | 2   | UPSERT | HELD\nA        | 10:03 | 3   | UPSERT | PAID\nB        | 10:01 | 1   | UPSERT | NEW\nB        | 10:04 | 2   | DELETE | NULL\nB        | 10:02 | 1   | UPSERT | HELD\nNULL     | 10:05 | 1   | UPSERT | NEW",
+    "expectedOutput": "Live orders (1 row):\norder_id | utc   | seq | status\nA        | 10:03 | 3   | PAID\n\nQuarantine (1 invalid-key row):\nNULL     | 10:05 | 1   | UPSERT | NEW\n\nSuppressed (deleted): B stays deleted.\nReplay invariance: Reversing arrival order or replaying the batch leaves live output identical.",
+    "hints": [
+      "Keep a dict mapping order_id -> ((utc, seq), set_of_payloads). Memory is O(U) where U is unique order_ids, independent of total event count N.",
+      "When a new event has the SAME (utc, seq), add (op, status) to the set: identical replays keep len(set)==1; conflicting payloads push len(set)>1."
+    ],
+    "code": "from collections.abc import Iterable\n\ndef latest_live_orders(events: Iterable[tuple[str | None, str, int, str, str | None]]):\n    state: dict[str, tuple[tuple[str, int], set[tuple[str, str | None]]]] = {}\n    null_quarantine = []\n\n    for order_id, utc, seq, op, status in events:\n        if order_id is None:\n            null_quarantine.append((order_id, utc, seq, op, status))\n            continue\n        key = (utc, seq)\n        payload = (op, status)\n        prev = state.get(order_id)\n        if prev is None or key > prev[0]:\n            state[order_id] = (key, {payload})\n        elif key == prev[0]:\n            prev[1].add(payload)\n\n    live, conflicts = [], []\n    for oid, (key, payloads) in sorted(state.items()):\n        if len(payloads) > 1:\n            conflicts.append((oid, key[0], key[1], sorted(payloads)))\n        else:\n            op, status = next(iter(payloads))\n            if op != \"DELETE\":\n                live.append((oid, key[0], key[1], status))\n    return live, null_quarantine, conflicts",
+    "wrongSolution": {
+      "title": "Sorting the entire stream in RAM and keeping the last row",
+      "code": "rows = sorted(events, key=lambda r: (r[0] or '', r[1]))",
+      "failingCase": "Materializes O(N) events into RAM, omits seq tie-breaker, merges NULL keys into '', and silently overwrites conflicting payloads."
+    },
+    "complexityOrPhysicalWork": "Time O(N + U log U); Space O(U) where U = distinct order_ids (bounded even if each order has 1,000 updates).",
+    "assertions": [
+      "live == [('A', '10:03', 3, 'PAID')]",
+      "len(null_quarantine) == 1 and conflicts == []",
+      "Appending ('A','10:03',3,'UPSERT','CANCELLED') moves A into conflicts and out of live."
+    ],
+    "followUps": [
+      {
+        "level": "L1",
+        "prompt": "Why can ORDER BY utc DESC alone return HELD for Order A, and why does filtering op <> 'DELETE' before ranking resurrect Order B?",
+        "answer": "At 10:03 UTC, Order A has seq=3 (PAID) and seq=2 (HELD); without seq DESC as a tie-breaker, Spark/SQL may pick seq=2 depending on shuffle order. Filtering DELETE before ranking removes B's 10:04 DELETE so B's older 10:02 HELD becomes rank 1."
+      },
+      {
+        "level": "L2",
+        "prompt": "A conflicting row arrives: (A, 10:03, 3, UPSERT, CANCELLED). What is the safe contract?",
+        "answer": "Never fall back silently to seq=2 (HELD) and never pick arbitrarily between PAID and CANCELLED. Count distinct (op, status) payloads at the winning (order_id, utc, seq) key using DENSE_RANK() = 1; when count > 1, route both rows to conflict_quarantine and hold Order A for reconciliation."
+      },
+      {
+        "level": "L3",
+        "prompt": "Split the input across two batches so B's older 10:02 UPSERT arrives in Batch 2 after B's 10:04 DELETE was already committed in Batch 1. How do you prevent resurrection?",
+        "answer": "Persist durable ordering metadata: either keep soft-delete tombstones (is_deleted=true, last_utc, last_seq) in Silver, or maintain a compact last_applied_version table keyed by order_id. MERGE updates only when incoming (utc, seq) > committed (last_utc, last_seq). Tombstones expire safely only after the maximum replay + late-event horizon (e.g. > 48h + operational buffer)."
+      },
+      {
+        "level": "L4",
+        "prompt": "Scale to 50,000 events/s at 800 B/event sustained for 24h, with 5x peaks and a 2-minute freshness SLA plus 48h replay alongside live traffic.",
+        "answer": "Decimal math: 50,000 * 800 B = 40 MB/s sustained; 40 MB/s * 86,400 s = 3.456 TB/day raw; 5x peak = 200 MB/s; 48h replay = 6.912 TB raw. Size partitions from measured single-partition consumer throughput (never guess a fixed partition count), key by order_id to break merchant hot spots, pre-dedup per micro-batch before MERGE, and isolate the 48h replay onto a separate compute lane writing a reconciliation staging table so live freshness never stalls."
+      }
+    ],
+    "rubric": {
+      "basic": "Produces live row (A, 10:03, 3, PAID), filters NULL order_id, and suppresses B without resurrecting it.",
+      "strong": "Breaks timestamp ties deterministically by seq DESC, explains why pre-filtering DELETE fails, proves replay invariance, and holds conflicting (order_id, utc, seq) payloads for reconciliation.",
+      "architect": "Persists durable delete ordering across batches (tombstones vs version store), derives 40 MB/s avg / 3.456 TB/day / 200 MB/s 5x peak in decimal units, isolates hot keys, and reconciles 48h replay alongside live 2-minute freshness."
+    },
+    "verifiedEngine": "Python 3.12 (executed)",
+    "notes": [
+      "Pure standard library; scales until unique keys exceed RAM, at which point spill/partition by hash(order_id) % P."
+    ],
+    "use_case": "Worked CDC deduplication sequence in pure Python.",
+    "relatedLinks": {
+      "conceptId": "de-cdc",
+      "architectureId": "arch-cdc-50k-order-state"
+    },
+    "sources": [
+      {
+        "title": "Why does df.limit keep changing in PySpark? (Unstable ordering)",
+        "url": "https://stackoverflow.com/questions/37147032/why-does-df-limit-keep-changing-in-pyspark",
+        "publisher": "Stack Overflow",
+        "evidenceType": "community-issue"
+      },
+      {
+        "title": "row_number ranking window function",
+        "url": "https://docs.databricks.com/gcp/en/sql/language-manual/functions/row_number",
+        "publisher": "Databricks Documentation",
+        "evidenceType": "documented-production-case"
+      },
+      {
+        "title": "Upsert into a Delta Lake table using merge",
+        "url": "https://docs.databricks.com/aws/en/delta/merge",
+        "publisher": "Databricks Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "py-merge-k-sorted-logs",
+    "problemId": "python-merge-k-sorted-logs",
+    "title": "Merge K Time-Ordered Log Iterators Under a Memory Cap",
+    "level": "intermediate",
+    "category": "Standard Library & Iterators",
+    "description": "Stream-merge K sorted log iterators in O(K) memory, breaking equal timestamps deterministically and handling empty or unsorted sources.",
+    "brief": "Implement merge_logs(iterators) yielding (timestamp_ms, source_id, message) in global ascending order under a strict memory cap. Break equal timestamps deterministically by source_id, handle empty iterators safely, and explain what guarantee breaks if one source is unsorted.",
+    "schemaOrSignature": "def merge_logs(iterators: list[Iterator[tuple[int, str, str]]]) -> Iterator[tuple[int, str, str]]",
+    "fixture": "s1 = iter([(100, \"api-1\", \"req\"), (105, \"api-1\", \"ok\")])\ns2 = iter([])\ns3 = iter([(100, \"auth-0\", \"login\"), (102, \"auth-0\", \"token\")])",
+    "expectedOutput": "[(100, 'api-1', 'req'), (100, 'auth-0', 'login'), (102, 'auth-0', 'token'), (105, 'api-1', 'ok')]",
+    "orderingRule": "Heap key = (timestamp_ms, source_id, iterator_idx) so ties break deterministically and Python never compares iterator objects.",
+    "hints": [
+      "Prime a min-heap with at most 1 item per non-empty iterator using next(it, None).",
+      "Include iterator_idx in the heap tuple so identical (ts, source_id) rows never compare iterator objects and raise TypeError."
+    ],
+    "code": "import heapq\nfrom collections.abc import Iterator\n\ndef merge_logs(\n    iterators: list[Iterator[tuple[int, str, str]]],\n) -> Iterator[tuple[int, str, str]]:\n    heap: list[tuple[int, str, int, str, Iterator[tuple[int, str, str]]]] = []\n    last_ts: dict[int, int] = {}\n\n    for idx, it in enumerate(iterators):\n        first = next(it, None)\n        if first is not None:\n            ts, src, msg = first\n            last_ts[idx] = ts\n            heapq.heappush(heap, (ts, src, idx, msg, it))\n\n    while heap:\n        ts, src, idx, msg, it = heapq.heappop(heap)\n        yield (ts, src, msg)\n        nxt = next(it, None)\n        if nxt is not None:\n            nts, nsrc, nmsg = nxt\n            if nts < last_ts[idx]:\n                raise ValueError(f\"Unsorted source {nsrc}: {nts} < {last_ts[idx]}\")\n            last_ts[idx] = nts\n            heapq.heappush(heap, (nts, nsrc, idx, nmsg, it))",
+    "wrongSolution": {
+      "title": "Flattening all iterators with sorted()",
+      "code": "return iter(sorted(item for it in iterators for item in it))",
+      "failingCase": "Loads O(N) total log records into RAM and crashes with MemoryError on multi-GB log streams."
+    },
+    "complexityOrPhysicalWork": "Time O(N log K), RAM O(K) — strictly one frontier item per open iterator.",
+    "assertions": [
+      "Empty iterator s2 does not crash priming.",
+      "Equal timestamp 100 yields ('api-1') before ('auth-0').",
+      "Out-of-order item (ts=98 after 102) raises ValueError instead of silently corrupting global order."
+    ],
+    "followUps": [
+      {
+        "level": "L3",
+        "prompt": "One source emits timestamp 98 after 102. What guarantee was lost, and what does bounded lateness permit?",
+        "answer": "Global monotonic output order is lost once 102 has already been yielded. With a bounded-lateness watermark of W ms, you can hold records in a reorder buffer until min(frontier_ts) - W, emitting sorted results within W and routing events older than the watermark to a late-event side output."
+      }
+    ],
+    "rubric": {
+      "basic": "Uses heapq to merge K iterators in O(K) memory and skips empty iterators.",
+      "strong": "Breaks equal timestamps deterministically by source_id without iterator-comparison TypeError and detects unsorted input.",
+      "architect": "Designs bounded-lateness watermark buffering and side-output routing for real-world skewed distributed clocks."
+    },
+    "verifiedEngine": "Python 3.12 (executed)",
+    "notes": [
+      "heapq.merge also exists in stdlib, but explicit heap tracking lets you enforce monotonicity checks and late-event side outputs."
+    ],
+    "use_case": "Merging partitioned WAL/log segments across storage shards under tight container memory limits.",
+    "relatedLinks": {
+      "conceptId": "py-concept-generators"
+    },
+    "sources": [
+      {
+        "title": "heapq — Heap queue algorithm",
+        "url": "https://docs.python.org/3/library/heapq.html",
+        "publisher": "Python Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "py-ledger-reconciliation-diff",
+    "problemId": "python-ledger-reconciliation",
+    "title": "Two-Source Payment Reconciliation Producing Exact Audit Diffs",
+    "level": "intermediate",
+    "category": "Data Quality & Reconciliation",
+    "description": "Compare gateway settlements against internal order payments in O(N) time, reporting missing, extra, and mismatched amounts.",
+    "brief": "Given internal and gateway iterables of (payment_id, Decimal amount), emit missing_in_gateway, missing_in_internal, and amount_mismatches.",
+    "schemaOrSignature": "def reconcile(internal, gateway) -> dict[str, list]",
+    "fixture": "internal=[('p1',Decimal('10')),('p2',Decimal('20'))], gateway=[('p1',Decimal('10')),('p2',Decimal('19.50')),('p3',Decimal('5'))]",
+    "expectedOutput": "missing_in_gateway=[], missing_in_internal=[('p3',5)], mismatches=[('p2',20,19.50)]",
+    "code": "def reconcile(internal, gateway):\n    int_map = dict(internal)\n    gw_map = dict(gateway)\n    all_keys = sorted(set(int_map) | set(gw_map))\n    missing_gw, missing_int, mismatches = [], [], []\n    for k in all_keys:\n        if k not in gw_map:\n            missing_gw.append((k, int_map[k]))\n        elif k not in int_map:\n            missing_int.append((k, gw_map[k]))\n        elif int_map[k] != gw_map[k]:\n            mismatches.append((k, int_map[k], gw_map[k]))\n    return {\n        \"missing_in_gateway\": missing_gw,\n        \"missing_in_internal\": missing_int,\n        \"amount_mismatches\": mismatches,\n    }",
+    "verifiedEngine": "Python 3.12",
+    "notes": [
+      "In production at TB scale, sort-merge partitioned buckets by hash(payment_id) or execute the FULL OUTER JOIN in DuckDB/Spark."
+    ],
+    "use_case": "Daily FinTech payment settlement reconciliation."
+  },
+  {
+    "id": "py-circuit-breaker-api",
+    "problemId": "python-circuit-breaker",
+    "title": "Circuit Breaker & Jittered Backoff for Upstream Pipeline Dependencies",
+    "level": "advanced",
+    "category": "Reliability & Idempotency",
+    "description": "Stop cascading retry storms against a degraded warehouse/API using a 3-state circuit breaker.",
+    "brief": "Implement a minimal CLOSED -> OPEN -> HALF_OPEN circuit breaker that opens after failure_threshold consecutive failures and probes after reset_timeout_sec.",
+    "schemaOrSignature": "class CircuitBreaker(failure_threshold=3, reset_timeout_sec=30)",
+    "fixture": "3 consecutive TimeoutErrors open circuit; 4th call fails fast without hitting downstream.",
+    "expectedOutput": "Fast-fail CircuitOpenError until reset_timeout_sec elapses, then single HALF_OPEN probe closes on success.",
+    "code": "import time\n\nclass CircuitOpenError(RuntimeError):\n    pass\n\nclass CircuitBreaker:\n    def __init__(self, failure_threshold: int = 3, reset_timeout_sec: float = 30.0, clock=time.monotonic):\n        self.failure_threshold = failure_threshold\n        self.reset_timeout_sec = reset_timeout_sec\n        self.clock = clock\n        self.failures = 0\n        self.opened_at: float | None = None\n\n    def call(self, fn, *args, **kwargs):\n        if self.opened_at is not None:\n            if (self.clock() - self.opened_at) < self.reset_timeout_sec:\n                raise CircuitOpenError(\"Circuit is OPEN; failing fast\")\n        try:\n            res = fn(*args, **kwargs)\n            self.failures = 0\n            self.opened_at = None\n            return res\n        except Exception:\n            self.failures += 1\n            if self.failures >= self.failure_threshold:\n                self.opened_at = self.clock()\n            raise",
+    "verifiedEngine": "Python 3.12",
+    "notes": [
+      "Injecting `clock=time.monotonic` makes timeout behavior deterministic and instantly unit-testable."
+    ],
+    "use_case": "Protecting rate-limited ingestion sources and external enrichment APIs."
+  },
+  {
+    "id": "py-chunked-hash-join-bounded-ram",
+    "problemId": "python-chunked-hash-join",
+    "title": "Hash-Join a Large Fact Stream Against a Small Dimension Under a Memory Cap",
+    "level": "intermediate",
+    "category": "Algorithms & Memory Bounds",
+    "description": "Implement a build-probe streaming hash join in Python and guard against dimension fan-out.",
+    "brief": "Build an in-memory hash map on the small dimension (detecting duplicate keys!) and stream-probe a huge fact iterator in O(dim) memory.",
+    "schemaOrSignature": "def stream_hash_join(fact_iter, dim_iter, key='cust_id') -> Iterator[dict]",
+    "fixture": "dim: [{'cust_id':1,'tier':'Gold'}], fact: [{'order_id':10,'cust_id':1}, {'order_id':11,'cust_id':99}]",
+    "expectedOutput": "[{'order_id':10,'cust_id':1,'tier':'Gold'}, {'order_id':11,'cust_id':99,'tier':None}]",
+    "code": "def stream_hash_join(fact_iter, dim_iter, key: str = \"cust_id\"):\n    dim_map: dict = {}\n    for row in dim_iter:\n        k = row[key]\n        if k in dim_map:\n            raise ValueError(f\"Duplicate dimension key {k!r} would cause join fan-out\")\n        dim_map[k] = row\n\n    for fact in fact_iter:\n        matched = dim_map.get(fact.get(key))\n        yield {**fact, \"tier\": matched[\"tier\"] if matched else None}",
+    "complexityOrPhysicalWork": "Time O(|dim| + |fact|), Space O(|dim|). Mirrors Spark BroadcastHashJoin semantics on a single node.",
+    "verifiedEngine": "Python 3.12",
+    "notes": [
+      "Explicitly asserting key uniqueness on build side catches 1:N fan-out bugs immediately."
+    ],
+    "use_case": "Lightweight enrichment workers and teaching physical hash-join mechanics."
+  },
+  {
+    "id": "py-polars-lazy-vs-stdlib",
+    "problemId": "python-polars-lazy-streaming",
+    "title": "Polars LazyFrame Predicate Pushdown & Streaming Aggregation vs Stdlib",
+    "level": "intermediate",
+    "category": "Polars & Arrow",
+    "description": "Compare stdlib row-by-row processing with Polars LazyFrame scan_parquet projection/predicate pushdown.",
+    "brief": "Compute daily revenue per region for 2026-Q1 from a 20 GB Parquet directory without loading unused columns or out-of-range row groups.",
+    "schemaOrSignature": "scan_parquet -> filter -> group_by -> collect(engine='streaming')",
+    "fixture": "Parquet dataset with 40 columns; query needs only (order_date, region, net_amount).",
+    "expectedOutput": "Projected read of 3 columns + Parquet row-group min/max pruning via LazyFrame.",
+    "code": "import polars as pl\n\ndef region_revenue_q1(parquet_glob: str) -> pl.DataFrame:\n    return (\n        pl.scan_parquet(parquet_glob)\n        .filter(\n            (pl.col(\"order_date\") >= pl.date(2026, 1, 1))\n            & (pl.col(\"order_date\") < pl.date(2026, 4, 1))\n        )\n        .group_by(\"region\")\n        .agg(pl.col(\"net_amount\").sum().alias(\"q1_revenue\"))\n        .sort(\"region\")\n        .collect(engine=\"streaming\")\n    )",
+    "alternative": {
+      "title": "Why Polars eager read_parquet() wastes memory",
+      "code": "df = pl.read_parquet(parquet_glob).filter(...)  # Reads all 40 columns & all dates first!",
+      "tradeoff": "scan_parquet pushes both column projection and row-group predicates into the Parquet reader, cutting I/O and RAM by 10x+."
+    },
+    "verifiedEngine": "Polars 1.x syntax (unexecuted locally — polars not installed)",
+    "notes": [
+      "Use stdlib when zero dependencies / row-level custom state machines are needed; use Polars LazyFrame for columnar analytics > 500 MB on a single node."
+    ],
+    "use_case": "Single-node ETL replacing oversized Spark clusters for < 50 GB datasets."
+  },
+  {
+    "id": "py-schema-contract-quarantine",
+    "problemId": "python-schema-quarantine",
+    "title": "Schema Contract Validator Routing Bad Rows to Dead-Letter Queue",
+    "level": "beginner",
+    "category": "Standard Library & Data Quality",
+    "description": "Validate incoming event dicts against strict field types/ranges and route failures with structured error codes.",
+    "brief": "Validate order events requiring non-empty str order_id, positive Decimal amount, and ISO UTC timestamp. Return (valid, dlq) without raising on a single bad row.",
+    "schemaOrSignature": "def validate_batch(rows: Iterable[dict]) -> tuple[list[dict], list[dict]]",
+    "fixture": "[{'order_id':'A','amount':'12.50','ts':'2026-01-01T10:00:00Z'}, {'order_id':'','amount':'-5','ts':'bad'}]",
+    "expectedOutput": "valid=[1 row], dlq=[1 row with errors=['missing_order_id','non_positive_amount','invalid_ts']]",
+    "code": "from datetime import datetime\nfrom decimal import Decimal, InvalidOperation\n\ndef validate_batch(rows):\n    valid, dlq = [], []\n    for row in rows:\n        errors = []\n        if not isinstance(row.get(\"order_id\"), str) or not row[\"order_id\"].strip():\n            errors.append(\"missing_order_id\")\n        try:\n            amt = Decimal(str(row.get(\"amount\")))\n            if amt <= 0:\n                errors.append(\"non_positive_amount\")\n        except (InvalidOperation, TypeError):\n            errors.append(\"invalid_amount\")\n        try:\n            datetime.fromisoformat(str(row.get(\"ts\")).replace(\"Z\", \"+00:00\"))\n        except ValueError:\n            errors.append(\"invalid_ts\")\n        if errors:\n            dlq.append({\"raw\": row, \"errors\": errors})\n        else:\n            valid.append(row)\n    return valid, dlq",
+    "verifiedEngine": "Python 3.12",
+    "notes": [
+      "Never fail an entire 1M-row batch on 1 corrupt record unless a breach threshold (e.g. >1% DLQ rate) triggers a circuit breaker."
+    ],
+    "use_case": "Bronze-to-Silver ingestion quality gates."
+  },
+  {
+    "id": "py-bounded-sliding-dedup",
+    "problemId": "python-bounded-dedup",
+    "title": "Bounded-Memory Event-Time Sliding Window Deduplicator",
+    "level": "hard",
+    "category": "Streaming & Memory Bounds",
+    "description": "Deduplicate event_ids seen within the last W seconds while evicting expired entries so state never grows unbounded.",
+    "brief": "Maintain a deduplicator with window_sec=300. Drop duplicate event_ids within 300s of their first occurrence and evict keys older than watermark - 300s.",
+    "schemaOrSignature": "class SlidingWindowDedup(window_sec: int)",
+    "fixture": "(id='e1', ts=100), (id='e1', ts=250) -> dup; (id='e2', ts=450) evicts e1; (id='e1', ts=460) -> new",
+    "expectedOutput": "Emits ('e1',100), ('e2',450), ('e1',460); drops ('e1',250).",
+    "code": "from collections import deque\n\nclass SlidingWindowDedup:\n    def __init__(self, window_sec: int = 300):\n        self.window_sec = window_sec\n        self.seen: dict[str, int] = {}\n        self.expiry_q: deque[tuple[int, str]] = deque()\n        self.max_ts = 0\n\n    def accept(self, event_id: str, event_ts: int) -> bool:\n        if event_ts > self.max_ts:\n            self.max_ts = event_ts\n        cutoff = self.max_ts - self.window_sec\n        while self.expiry_q and self.expiry_q[0][0] < cutoff:\n            ts, eid = self.expiry_q.popleft()\n            if self.seen.get(eid) == ts:\n                del self.seen[eid]\n        if event_id in self.seen:\n            return False\n        self.seen[event_id] = event_ts\n        self.expiry_q.append((event_ts, event_id))\n        return True",
+    "complexityOrPhysicalWork": "Amortized O(1) per event; Space O(active events in W seconds).",
+    "verifiedEngine": "Python 3.12",
+    "notes": [
+      "Demonstrates why streaming deduplication without a watermark/TTL causes unbounded state OOM."
+    ],
+    "use_case": "Kafka consumer sidecar deduplication and webhook idempotency."
+  },
+  {
+    "id": "py-atomic-restart-partial-writes",
+    "problemId": "python-atomic-write-restart",
+    "title": "Safe Restart After Partial File Writes (Staging + Atomic Rename + Checkpoint)",
+    "level": "intermediate",
+    "category": "Reliability & Idempotency",
+    "description": "Prevent downstream readers from seeing half-written JSONL/Parquet outputs by staging to temp files and committing atomically.",
+    "brief": "Write records for partition_date to a temporary file, fsync, and os.replace() into the final path only after all rows succeed. Skip already-committed partitions on restart.",
+    "schemaOrSignature": "def write_partition_atomically(out_dir: Path, partition: str, records: Iterable[dict]) -> Path",
+    "fixture": "Crash mid-stream after 500 of 1,000 rows; restart must not leave a truncated final file.",
+    "expectedOutput": "Final file exists ONLY if all rows succeeded; retries overwrite stale .tmp cleanly.",
+    "code": "import json, os\nfrom pathlib import Path\n\ndef write_partition_atomically(out_dir: Path, partition: str, records) -> Path:\n    out_dir.mkdir(parents=True, exist_ok=True)\n    final_path = out_dir / f\"{partition}.jsonl\"\n    if final_path.exists():\n        return final_path  # Already committed idempotently\n    tmp_path = out_dir / f\".{partition}.{os.getpid()}.tmp\"\n    try:\n        with open(tmp_path, \"w\", encoding=\"utf-8\") as f:\n            for rec in records:\n                f.write(json.dumps(rec, ensure_ascii=False) + \"\\n\")\n            f.flush()\n            os.fsync(f.fileno())\n        os.replace(tmp_path, final_path)\n        return final_path\n    except Exception:\n        if tmp_path.exists():\n            tmp_path.unlink()\n        raise",
+    "complexityOrPhysicalWork": "O(N) streaming I/O, O(1) memory, POSIX-atomic rename on same filesystem.",
+    "verifiedEngine": "Python 3.12",
+    "notes": [
+      "Always place tmp_path in the same directory/filesystem as final_path so os.replace() is an atomic inode swap rather than a cross-device copy."
+    ],
+    "use_case": "Crash-safe file staging, manifest writers, and batch exporters."
+  },
+  {
+    "id": "py-topological-sort-cycle-detection",
+    "problemId": "python-dag-topo-sort",
+    "title": "Order Dependent Pipeline Jobs & Detect Dependency Cycles (Kahn's Algorithm)",
+    "level": "intermediate",
+    "category": "Orchestration & Graphs",
+    "description": "Produce a deterministic execution order for a DAG of data tasks and surface the exact cyclic nodes if invalid.",
+    "brief": "Given deps: dict[str, list[str]] mapping job -> list of upstream prerequisite jobs, return a deterministic execution order (lexicographical tie-break) or raise ValueError listing cyclic jobs.",
+    "schemaOrSignature": "def schedule_jobs(deps: dict[str, list[str]]) -> list[str]",
+    "fixture": "{'gold': ['silver'], 'silver': ['bronze_a', 'bronze_b'], 'bronze_a': [], 'bronze_b': []}",
+    "expectedOutput": "['bronze_a', 'bronze_b', 'silver', 'gold']; cycle {'a':['b'],'b':['a']} raises ValueError(['a','b'])",
+    "code": "import heapq\nfrom collections import defaultdict\n\ndef schedule_jobs(deps: dict[str, list[str]]) -> list[str]:\n    in_degree = {job: 0 for job in deps}\n    downstream: dict[str, list[str]] = defaultdict(list)\n    for job, parents in deps.items():\n        for p in parents:\n            in_degree.setdefault(p, 0)\n            downstream[p].append(job)\n            in_degree[job] += 1\n\n    ready = [job for job, deg in in_degree.items() if deg == 0]\n    heapq.heapify(ready)\n    order: list[str] = []\n\n    while ready:\n        curr = heapq.heappop(ready)\n        order.append(curr)\n        for nxt in downstream[curr]:\n            in_degree[nxt] -= 1\n            if in_degree[nxt] == 0:\n                heapq.heappush(ready, nxt)\n\n    if len(order) != len(in_degree):\n        stuck = sorted(j for j, deg in in_degree.items() if deg > 0)\n        raise ValueError(f\"Dependency cycle detected involving: {stuck}\")\n    return order",
+    "complexityOrPhysicalWork": "Time O((V + E) log V), Space O(V + E).",
+    "verifiedEngine": "Python 3.12",
+    "notes": [
+      "Using a min-heap for ready nodes guarantees deterministic ordering across runs (critical for CI/CD diffs and tests)."
+    ],
+    "use_case": "Custom DAG validators, dbt model schedulers, and asset dependency resolvers."
+  },
+  {
+    "id": "py-paginated-extractor-cursor-throttle",
+    "problemId": "python-paginated-extractor",
+    "title": "Resilient Paginated API Extractor (Repeated Cursors & 429 Throttling)",
+    "level": "intermediate",
+    "category": "Ingestion & APIs",
+    "description": "Extract paginated REST APIs safely while detecting infinite repeated-cursor loops and honoring Retry-After backoff.",
+    "brief": "Write extract_pages(fetch_page) that yields items across cursor pages, retries 429/5xx with Retry-After + bounded exponential backoff, and aborts cleanly if the API repeats a previously seen cursor.",
+    "schemaOrSignature": "def extract_pages(fetch_page, max_retries=3, sleep_fn=time.sleep) -> Iterator[dict]",
+    "fixture": "Page 1 returns cursor='c2'; Page 2 returns HTTP 429 then succeeds with cursor='c2' (buggy API loop).",
+    "expectedOutput": "Retries 429 once, yields Page 1 + Page 2 items, raises RuntimeError on repeated cursor 'c2' instead of infinite billing loop.",
+    "code": "import time\n\ndef extract_pages(fetch_page, max_retries: int = 3, sleep_fn=time.sleep):\n    cursor = None\n    seen_cursors: set[str] = set()\n    while True:\n        for attempt in range(max_retries + 1):\n            status, body, headers = fetch_page(cursor)\n            if status == 200:\n                break\n            if status in (429, 500, 502, 503, 504) and attempt < max_retries:\n                delay = float(headers.get(\"Retry-After\", 2 ** attempt))\n                sleep_fn(delay)\n                continue\n            raise RuntimeError(f\"Unrecoverable HTTP {status} at cursor={cursor}\")\n\n        for item in body.get(\"items\", []):\n            yield item\n\n        next_cursor = body.get(\"next_cursor\")\n        if not next_cursor:\n            break\n        if next_cursor in seen_cursors:\n            raise RuntimeError(f\"Repeated cursor loop detected: {next_cursor}\")\n        seen_cursors.add(next_cursor)\n        cursor = next_cursor",
+    "complexityOrPhysicalWork": "O(P) memory for seen_cursors set; O(1) memory per yielded record.",
+    "verifiedEngine": "Python 3.12",
+    "notes": [
+      "SaaS APIs regularly emit repeated cursors during pagination drift; always track seen_cursors and persist checkpoints per page."
+    ],
+    "use_case": "Production SaaS ingestion connectors (Stripe, Salesforce, HubSpot)."
+  },
+  {
+    "id": "py-top-k-stable-ties",
+    "problemId": "python-top-k-heap",
+    "title": "Streaming Top-K Items with Deterministic Tie-Breaking in O(K) RAM",
+    "level": "intermediate",
+    "category": "Algorithms & Memory Bounds",
+    "description": "Find top K highest-scoring items from a stream, breaking equal scores alphabetically ascending without sorting N items.",
+    "brief": "Given (item_id, score) pairs, return top K by score DESC, then item_id ASC in O(N log K) time and O(K) memory.",
+    "schemaOrSignature": "def top_k_stable(items: Iterable[tuple[str, int]], k: int) -> list[tuple[str, int]]",
+    "fixture": "[('b', 10), ('a', 10), ('c', 20), ('d', 5)], k=2",
+    "expectedOutput": "[('c', 20), ('a', 10)] — 'a' beats 'b' on equal score 10",
+    "code": "import heapq\nfrom dataclasses import dataclass, field\n\n@dataclass(order=True)\nclass _Entry:\n    score: int\n    rev_id: tuple[int, ...] = field(compare=True)\n    item_id: str = field(compare=False)\n\n    @classmethod\n    def make(cls, item_id: str, score: int) -> \"_Entry\":\n        # Invert characters so lexicographically smaller item_id sorts GREATER (kept in min-heap)\n        return cls(score=score, rev_id=tuple(-ord(c) for c in item_id) + (1,), item_id=item_id)\n\ndef top_k_stable(items, k: int) -> list[tuple[str, int]]:\n    if k <= 0:\n        return []\n    heap: list[_Entry] = []\n    for item_id, score in items:\n        entry = _Entry.make(item_id, score)\n        if len(heap) < k:\n            heapq.heappush(heap, entry)\n        elif entry > heap[0]:\n            heapq.heapreplace(heap, entry)\n    return [(e.item_id, e.score) for e in sorted(heap, reverse=True)]",
+    "complexityOrPhysicalWork": "Time O(N log K), Space O(K).",
+    "verifiedEngine": "Python 3.12",
+    "notes": [
+      "A naive min-heap of (score, item_id) evicts 'a' before 'b' on ties, returning the wrong tie-break winner!"
+    ],
+    "use_case": "Top-K heavy hitters and leaderboards on large streams."
+  },
+  {
+    "id": "py-parse-quoted-csv-malformed",
+    "problemId": "python-quoted-csv",
+    "title": "Stream-Parse Quoted CSV with Embedded Commas, Newlines & Bad Rows",
+    "level": "beginner",
+    "category": "Standard Library & Data Quality",
+    "description": "Parse RFC-4180 CSVs safely where fields contain commas and newlines inside quotes, quarantining wrong-width rows.",
+    "brief": "Parse a CSV stream with expected 3 columns (id, note, amount). A note field contains commas and a newline inside quotes; another line has a missing column. Yield valid dicts and collect bad rows.",
+    "schemaOrSignature": "def parse_csv_stream(text_io) -> tuple[list[dict], list[tuple[int, list[str]]]]",
+    "fixture": "id,note,amount\n1,\"hello, world\nline2\",10.50\n2,missing_col\n",
+    "expectedOutput": "valid=[{'id':'1','note':'hello, world\\nline2','amount':'10.50'}], bad=[(3, ['2','missing_col'])]",
+    "code": "import csv\n\ndef parse_csv_stream(text_io, expected_cols=(\"id\", \"note\", \"amount\")):\n    reader = csv.reader(text_io)\n    header = next(reader, None)\n    valid, bad = [], []\n    for line_no, row in enumerate(reader, start=2):\n        if len(row) != len(expected_cols):\n            bad.append((line_no, row))\n            continue\n        valid.append(dict(zip(expected_cols, row)))\n    return valid, bad",
+    "wrongSolution": {
+      "title": "Splitting lines with line.split(',')",
+      "code": "for line in text_io: parts = line.strip().split(',')",
+      "failingCase": "Splits inside quoted commas and breaks multiline quoted fields into corrupt fragments."
+    },
+    "complexityOrPhysicalWork": "O(bytes) streaming memory using csv.reader.",
+    "verifiedEngine": "Python 3.12",
+    "notes": [
+      "Always open CSV files with newline='' so Python's csv module handles embedded newlines per RFC-4180."
+    ],
+    "use_case": "Ingesting vendor SFTP CSV drops safely."
+  },
+  {
+    "id": "py-flatten-nested-json-empty-arrays",
+    "problemId": "python-flatten-json",
+    "title": "Flatten Nested JSON Preserving Parent Rows on Empty Arrays",
+    "level": "intermediate",
+    "category": "JSON & Semi-Structured",
+    "description": "Flatten nested order/item payloads without dropping orders whose items list is empty or null.",
+    "brief": "Given JSON order dicts with nested customer dicts and an items array (which may be empty or None), emit one flat row per item and preserve parent orders with 0 items using item fields = None.",
+    "schemaOrSignature": "def flatten_orders(records: Iterable[dict]) -> Iterator[dict]",
+    "fixture": "[{'id':1,'cust':{'tier':'Gold'},'items':[{'sku':'X','qty':2}]}, {'id':2,'cust':{'tier':'Free'},'items':[]}]",
+    "expectedOutput": "[{'id':1,'cust_tier':'Gold','sku':'X','qty':2}, {'id':2,'cust_tier':'Free','sku':None,'qty':None}]",
+    "code": "def flatten_orders(records):\n    for rec in records:\n        base = {\n            \"id\": rec.get(\"id\"),\n            \"cust_tier\": (rec.get(\"cust\") or {}).get(\"tier\"),\n        }\n        items = rec.get(\"items\") or []\n        if not items:\n            yield {**base, \"sku\": None, \"qty\": None}\n        else:\n            for item in items:\n                yield {**base, \"sku\": item.get(\"sku\"), \"qty\": item.get(\"qty\")}",
+    "wrongSolution": {
+      "title": "Unconditional inner loop over rec['items']",
+      "code": "for item in rec['items']: yield {**base, **item}",
+      "failingCase": "Silently drops order 2 (empty items list) and crashes with TypeError when items is None."
+    },
+    "complexityOrPhysicalWork": "O(N + M) time, O(1) streaming memory.",
+    "verifiedEngine": "Python 3.12",
+    "notes": [
+      "Mirrors PySpark explode() vs explode_outer() semantics."
+    ],
+    "use_case": "Webhook ingestion and API JSON normalization."
+  },
+  {
+    "id": "py-group-records-banking-decimal",
+    "problemId": "python-group-decimal",
+    "title": "Group Financial Records Using Exact Decimal (ROUND_HALF_EVEN)",
+    "level": "beginner",
+    "category": "Standard Library & Data Quality",
+    "description": "Aggregate ledger amounts per currency/account without binary floating-point drift.",
+    "brief": "Sum transaction amounts per (account_id, currency) from raw string records using Decimal and banker's rounding (ROUND_HALF_EVEN). Quarantine malformed numeric strings.",
+    "schemaOrSignature": "def summarize_ledger(rows: Iterable[dict]) -> tuple[dict, list]",
+    "fixture": "[{'acct':'A1','ccy':'GBP','amt':'0.10'}, {'acct':'A1','ccy':'GBP','amt':'0.20'}, {'acct':'A1','ccy':'GBP','amt':'bad'}]",
+    "expectedOutput": "totals={('A1','GBP'): Decimal('0.30')} (not 0.30000000000000004), quarantine=[{'acct':'A1','ccy':'GBP','amt':'bad'}]",
+    "code": "from collections import defaultdict\nfrom decimal import Decimal, InvalidOperation, ROUND_HALF_EVEN\n\ndef summarize_ledger(rows):\n    totals = defaultdict(lambda: Decimal(\"0.00\"))\n    quarantine = []\n    for row in rows:\n        try:\n            amt = Decimal(str(row[\"amt\"]))\n        except (InvalidOperation, KeyError, TypeError):\n            quarantine.append(row)\n            continue\n        totals[(row[\"acct\"], row[\"ccy\"])] += amt\n    return (\n        {k: v.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_EVEN) for k, v in totals.items()},\n        quarantine,\n    )",
+    "wrongSolution": {
+      "title": "Summing Python floats directly",
+      "code": "totals[k] += float(row['amt'])",
+      "failingCase": "0.1 + 0.2 == 0.30000000000000004 causes penny-reconciliation failures against general ledgers."
+    },
+    "complexityOrPhysicalWork": "Time O(N), Space O(U) distinct (account, currency) pairs.",
+    "verifiedEngine": "Python 3.12 (executed)",
+    "notes": [
+      "Never cast raw monetary strings through float() before constructing Decimal."
+    ],
+    "use_case": "Banking reconciliation, settlement files, and invoice totals."
+  },
+  {
     "id": "py-b-01",
     "title": "Python Basics: Data Types & Variables",
     "level": "beginner",

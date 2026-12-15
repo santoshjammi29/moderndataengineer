@@ -4,6 +4,11 @@ export interface ProductionTopic {
   title: string;
   summary: string;
   labFolder: string;
+  incidentTimeline?: string;
+  evidence?: string;
+  competingHypotheses?: string[];
+  rootCause?: string;
+  recoveryExerciseHref?: string;
 }
 
 export interface ProductionDomain {
@@ -37,6 +42,11 @@ export const PRODUCTION_DEEP_DIVES: ProductionDomain[] = [
         title: "AQE query-stage re-optimization boundaries",
         summary: "Trace which completed exchanges provide runtime statistics and why later physical-plan sections can change.",
         labFolder: "001-aqe-query-stage-re-optimization-boundaries",
+        incidentTimeline: "03:00 Stage 1 filters 900 MB dim to 18 MB -> 03:02 AQE re-plans SortMergeJoin to BroadcastHashJoin -> 03:03 custom UDF later blocks pushdown and reverts plan.",
+        evidence: "EXPLAIN EXTENDED shows AdaptiveSparkPlan isFinalPlan=true switching join strategy at Exchange barrier.",
+        competingHypotheses: ["Stale Hive stats caused bad static plan", "Opaque Python UDF blocked pre-exchange filter reduction"],
+        rootCause: "AQE can only re-optimize using observed map-output sizes after shuffle boundaries; native expressions before exchange unlock dynamic broadcast.",
+        recoveryExerciseHref: "/architecture?card=arch-spec-0002",
       },
       {
         id: 2,

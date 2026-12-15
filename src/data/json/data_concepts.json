@@ -293,7 +293,7 @@
     "category": "POWER BI",
     "difficulty": "MEDIUM",
     "definition": "The active filtering parameters applied to a visual at the time of DAX measure execution.",
-    "explanation": "Filter Context defines what subset of data is computed in a visual. It is created by slicers, page filters, row headers, visual cross-filtering, and manual filters applied in DAX code (like CALCULATE). All DAX measures evaluate strictly against the rows permitted by the active Filter Context.",
+    "explanation": "Filter context is the set of active visual, slicer, relationship, and CALCULATE filters evaluated BEFORE an aggregation runs. Example: DISTINCTCOUNT(CustomerKey) shows 40 Online and 35 Store, while the Total row legitimately shows 60 because 15 customers bought in both channels. Misconception: assuming Total rows sum visible rows instead of re-evaluating the measure in the total filter context.",
     "keyPoints": [
       "Dynamic and calculated at the exact moment a visual renders.",
       "Propagates automatically across active relationships from dimensions to facts.",
@@ -1009,7 +1009,7 @@
     "category": "SPARK & DATABRICKS",
     "difficulty": "MEDIUM",
     "definition": "An optimization framework that dynamically adjusts Spark physical execution plans during runtime based on intermediate stage statistics.",
-    "explanation": "Traditional query planners must predict execution paths based on static statistics. AQE changes this by re-optimizing the query plan *during* execution. When a map/shuffle stage completes, Spark inspects partition sizes. If partitions are too small, AQE merges them. If a join was planned as a shuffle but data is small, it converts it to a broadcast join.",
+    "explanation": "Adaptive Query Execution (AQE) re-optimizes physical plans between shuffle stages using observed map-output statistics. Example: an 80 MB Parquet dimension filtered down to 6 MB triggers a dynamic SortMergeJoin -> BroadcastHashJoin switch. Misconception: AQE does not protect against an explicit F.broadcast() hint that forces a 620 MB hash map onto busy executors. Practise this in /architecture?card=arch-spec-0001.",
     "keyPoints": [
       "Dynamically coalesces post-shuffle partition sizes to prevent overhead.",
       "Converts Sort-Merge Joins into Broadcast Hash Joins on-the-fly.",
@@ -1220,7 +1220,7 @@
     "category": "GENERAL DE",
     "difficulty": "HARD",
     "definition": "A data pipeline design property ensuring that executing a pipeline multiple times with the same input produces the exact same output.",
-    "explanation": "Idempotency prevents data duplication and corruption when pipelines crash and rerun. An idempotent pipeline is self-correcting: if it processes the same daily batch twice, it updates/overwrites target records instead of appending duplicate rows, usually implemented using Upserts or transactional overrides.",
+    "explanation": "Idempotent pipelines produce the exact same target state whether executed once or retried during an overlapping backfill. Example: committing a Delta write with txnAppId/txnVersion or scoped MERGE prevents duplicate rows when a job crashes before updating its external cursor. Practise the incident runbook at /cheat-sheet?id=inc-cursor-crash-duplicate-write.",
     "keyPoints": [
       "Crucial for high reliability; prevents duplicate records on retry executions.",
       "Requires using SQL Merge (Upsert) or overwrite-partition write patterns.",
@@ -15333,7 +15333,7 @@
     "category": "SQL SERVER",
     "difficulty": "EASY",
     "definition": "The three primary SQL ranking window functions that assign integer ordinals to rows based on an ORDER BY specification within a partition.",
-    "explanation": "Each function handles identical values (ties) differently. Given input values [100, 100, 80, 70]: ROW_NUMBER() assigns strictly consecutive distinct integers [1, 2, 3, 4] with arbitrary tie-breaking; RANK() assigns identical ranks to ties and skips subsequent numbers [1, 1, 3, 4]; DENSE_RANK() assigns identical ranks to ties without skipping subsequent numbers [1, 1, 2, 3]. DENSE_RANK() is the standard industry choice for finding the Nth highest value without gaps.",
+    "explanation": "ROW_NUMBER() emits unique sequential integers (requiring a deterministic tie-breaker like seq DESC on equal timestamps); RANK() assigns equal ranks with gaps (1,1,3); DENSE_RANK() assigns equal ranks without gaps (1,1,2 — required for Nth distinct salary). Misconception: ranking CDC rows by timestamp alone or filtering DELETE rows before ranking causes nondeterministic winners and resurrected deletes. Practise this in /code-practice?db=mssql&id=mssql-latest-order-ties&mode=practice.",
     "keyPoints": [
       "ROW_NUMBER(): Monotonically increasing unique integers [1, 2, 3, 4], regardless of value ties.",
       "RANK(): Tied values share ranks; subsequent rank skips positions [1, 1, 3, 4].",
@@ -16010,7 +16010,7 @@
     "category": "SPARK & DATABRICKS",
     "difficulty": "HARD",
     "definition": "Join fan-out occurs when non-unique keys on the right-hand dimension or SCD2 table silently multiply fact rows during a join, inflating financial aggregates even when the Spark job succeeds cleanly.",
-    "explanation": "In the Settlement Reconciliation Lab, a successful Spark job overstated 10,000,000 cents of payments as 19,000,000 cents (90% overstatement) due to unguarded many-to-many join keys. Tuning join speed before proving grain simply returns the wrong number faster. Always assert key uniqueness on the right-hand side before joining, enforce SCD2 date-range predicates, and avoid masking upstream bugs with .distinct().",
+    "explanation": "Joining two tables where both sides contain multiple rows per key multiplies cardinality (M × N). Example: Order 101 with 2 lines ($60+$40) and 2 payments ($70+$30) creates 4 rows and falsely sums to $200. Misconception: adding SUM(DISTINCT ...) fails whenever two order lines share the same price ($50 + $50). Always pre-aggregate to unique order_id grain before joining (/code-practice?db=mssql&id=mssql-order-grain-fanout&mode=practice).",
     "keyPoints": [
       "Correctness precedes performance: assert row counts before and after every join",
       "SCD2 joins require business key equality AND event_ts BETWEEN effective_from AND effective_to",
@@ -16082,6 +16082,370 @@
         "url": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/python-fullstack-engineering/governance",
         "title": "Python Full-Stack Governance Track"
       }
+    ]
+  },
+  {
+    "id": "beginner-to-prod-dataops-lifecycle",
+    "term": "5-Step Beginner-to-Production DataOps & DevSecOps Lifecycle",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "ARCHITECT",
+    "definition": "A progressive 5-stage delivery framework mapping Local Dev (Git/Docker), IaC & Private Networking (Terraform/Checkov), Keyless CI/CD (OIDC/DABs/dbt Slim CI), Production Rollout & SEV-1 Triage (WAP/12-Step RCA), and Zero-Trust DevSecOps (4-Layer Secret Scanning, SBOM, Unity Catalog RLS).",
+    "explanation": "Classic DevOps tools map directly to lakehouse DataOps controls: multi-stage non-root Docker guarantees runtime parity, Terraform with Blob lease locking prevents infrastructure drift, GitHub Actions/AzDO with OIDC + Databricks Asset Bundles (DABs) + dbt Slim CI enforce build-once immutability across DEV→TEST→SIT→UAT→PROD, Write-Audit-Publish (WAP) protects Gold tables, and continuous DevSecOps enforces least-privilege security.",
+    "keyPoints": [
+      "Step 1 (L1): Trunk-based Git, pre-commit hooks, multi-stage non-root distroless Docker, local pytest & Trivy.",
+      "Step 2 (L2): Terraform remote state with Blob lease locking, keyless Entra WIF (use_oidc = true), saved tfplan, Checkov & Private Endpoints.",
+      "Step 3 (L2–L3): Build-once immutable artifacts, OIDC keyless CI/CD, Databricks Asset Bundles (run_as SPs), and dbt Slim CI state deferral.",
+      "Step 4 (L3–L4): 5-environment promotion, Write-Audit-Publish (WAP), [READ-ONLY] vs [MUTATING] incident triage, and Delta Time Travel rollbacks.",
+      "Step 5 (L3–L4): 4-layer secret scanning, SAST/SCA/Trivy/Cosign/SBOM, envelope encryption (DEK+KEK), and Unity Catalog RLS/column masking."
+    ],
+    "relatedTerms": [
+      "Databricks Asset Bundles (DABs)",
+      "Write-Audit-Publish (WAP)",
+      "DevSecOps Supply-Chain Security",
+      "Keyless OIDC Workload Identity Federation"
+    ]
+  },
+  {
+    "id": "devsecops-four-layer-secret-scanning",
+    "term": "4-Layer Secret Scanning & DevSecOps Defense-in-Depth",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "HARD",
+    "definition": "A multi-layered credential protection architecture combining local pre-commit hooks (Gitleaks), PR CI scanners, GitHub Push Protection, and runtime Key Vault RBAC / short-lived OIDC tokens to eliminate static secrets.",
+    "explanation": "Relying on a single secret scanner leaves blind spots when developers bypass local hooks or commit encoded credentials. Enforcing four independent gates—pre-commit Gitleaks, CI SAST/SCA/Trivy scanning, platform-level push protection, and keyless OIDC workload identity federation—prevents leaks and enables a 15-minute credential revocation SLA if exposure occurs.",
+    "keyPoints": [
+      "Layer 1: Local .pre-commit-config.yaml running Gitleaks before commits leave the workstation.",
+      "Layer 2: CI pipeline gates running Gitleaks, Trivy, Checkov, and Semgrep on every Pull Request.",
+      "Layer 3: Repository-level Push Protection blocking secret-bearing pushes at the Git remote.",
+      "Layer 4: Keyless OIDC federation (Entra WIF / AWS STS) and Key Vault RBAC eliminating long-lived PATs and client secrets."
+    ],
+    "relatedTerms": [
+      "Cosign & SBOM Supply-Chain Attestation",
+      "Envelope Encryption (DEK + KEK)",
+      "5-Step Beginner-to-Production DataOps & DevSecOps Lifecycle"
+    ]
+  },
+  {
+    "id": "keyless-oidc-workload-identity-federation",
+    "term": "Keyless OIDC Workload Identity Federation (WIF)",
+    "category": "MODERN LAKEHOUSE",
+    "difficulty": "HARD",
+    "definition": "An authentication pattern where CI/CD runners (GitHub Actions, Azure Pipelines) exchange a short-lived, signed OpenID Connect JWT for temporary cloud credentials instead of storing static Service Principal secrets or PATs.",
+    "explanation": "Static cloud secrets stored in CI/CD variables are high-value exfiltration targets and cause outages when they expire. With OIDC federation (`use_oidc = true` in Terraform `azurerm ~> 4.0` and Databricks DABs), trust is scoped strictly to a specific repository, branch, or environment, issuing short-lived tokens automatically per workflow run.",
+    "keyPoints": [
+      "Eliminates long-lived client secrets, access keys, and Databricks PATs from CI/CD stores.",
+      "Scopes federated trust strictly by GitHub repo, environment (prod), or tag ref.",
+      "Works natively with Terraform (use_oidc = true, use_azuread_auth = true) and Databricks Asset Bundles.",
+      "Enforces zero-rotation maintenance and fine-grained audit trails in Entra ID / CloudTrail."
+    ],
+    "relatedTerms": [
+      "Databricks Asset Bundles (DABs)",
+      "4-Layer Secret Scanning & DevSecOps Defense-in-Depth"
+    ]
+  },
+  {
+    "id": "dbt-slim-ci-state-deferral",
+    "term": "dbt Slim CI & State Deferral",
+    "category": "DBT",
+    "difficulty": "MEDIUM",
+    "definition": "A CI optimization pattern that compares the PR's dbt manifest against the production manifest (`state:modified+`) and defers unmodified upstream models to production tables (`--defer`), cutting CI compute and runtime by 70–95%.",
+    "explanation": "Running a full `dbt build` on every pull request in a large lakehouse wastes compute and slows developer velocity. By persisting production `manifest.json` as a CI artifact and running `dbt build --select state:modified+ --defer --state prod-artifacts/`, CI builds and tests only changed models and their downstream dependents while reading unmodified parents directly from production.",
+    "keyPoints": [
+      "Uses `state:modified+` to isolate changed models and downstream dependencies.",
+      "Uses `--defer` so upstream unmodified references resolve to production schemas without rebuilding them.",
+      "Pairs with dbt Model Contracts (`contract: {enforced: true}`) to catch breaking schema changes pre-merge.",
+      "Reduces PR validation latency from hours to minutes while preserving full regression coverage."
+    ],
+    "relatedTerms": [
+      "5-Step Beginner-to-Production DataOps & DevSecOps Lifecycle",
+      "Write-Audit-Publish (WAP)"
+    ]
+  },
+  {
+    "id": "write-audit-publish-wap-pattern",
+    "term": "Write-Audit-Publish (WAP) Lakehouse Pattern",
+    "category": "MODERN LAKEHOUSE",
+    "difficulty": "HARD",
+    "definition": "A zero-downtime data release pattern that writes new batches into an isolated staging branch or table, runs automated data quality and schema audits, and atomically publishes/swaps to production only after all gates pass.",
+    "explanation": "Publishing unvalidated data directly to Gold tables causes broken BI dashboards, silent financial overstatements, and downstream ML drift. WAP isolates writes (via Delta/Iceberg branches, staging schemas, or Lakeflow expectations), executes row-count, null, uniqueness, and reconciliation checks, and atomically promotes or rolls back via Time Travel without exposing partial state.",
+    "keyPoints": [
+      "Write: Land transformed data into an isolated branch, temporary table, or staged partition.",
+      "Audit: Run automated dbt tests, Great Expectations, or Lakeflow expectations (grain, nulls, referential integrity).",
+      "Publish: Atomically fast-forward branch or swap/merge into production Gold tables.",
+      "Rollback: Instant recovery via Delta `RESTORE TABLE ... TO VERSION AS OF` or Iceberg snapshot rollback."
+    ],
+    "relatedTerms": [
+      "5-Step Beginner-to-Production DataOps & DevSecOps Lifecycle",
+      "Twelve-Step SEV-1 Incident Triage Methodology"
+    ]
+  },
+  {
+    "id": "twelve-step-sev1-incident-triage",
+    "term": "Twelve-Step SEV-1 Incident Triage & Read-Only Safety",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "ARCHITECT",
+    "definition": "A disciplined production incident response protocol that strictly separates `[READ-ONLY]` diagnostic queries from `[MUTATING]` recovery actions, establishes blast radius and timeline before touching state, and closes with a blameless RCA.",
+    "explanation": "During high-pressure SEV-1 data outages, ad-hoc mutations (like re-running non-idempotent pipelines or manually deleting checkpoints) often compound data corruption. Separating read-only triage (KQL logs, Spark UI stage metrics, Delta history) from peer-reviewed mutating actions (Delta Time Travel restore, DACPAC rollback, circuit-breaker pause) guarantees safe, auditable recovery.",
+    "keyPoints": [
+      "Strict command tagging: separate `[READ-ONLY]` inspection from `[MUTATING]` state changes.",
+      "Establish blast radius, affected SLAs, and last-known-good Delta/commit version first.",
+      "Execute deterministic rollbacks (Delta RESTORE, DABs rollback, DACPAC) rather than hot-patching in prod.",
+      "Close with a blameless Post-Incident Review (RCA) and permanent automated regression/monitoring gates."
+    ],
+    "relatedTerms": [
+      "Write-Audit-Publish (WAP) Lakehouse Pattern",
+      "5-Step Beginner-to-Production DataOps & DevSecOps Lifecycle"
+    ]
+  },
+  {
+    "id": "cosign-sbom-supply-chain-security",
+    "term": "Cosign Image Signing & SBOM Supply-Chain Security",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "HARD",
+    "definition": "Cryptographic signing of container images with Sigstore Cosign and generation of CycloneDX/SPDX Software Bills of Materials (SBOMs) during CI to verify artifact provenance and block vulnerable dependencies before production.",
+    "explanation": "Modern data platforms ship Docker images containing Python, dbt, Airflow, and Spark dependencies. Generating an SBOM (via Syft/Trivy), failing builds on CRITICAL/HIGH CVEs, and signing the digest with keyless Cosign ensures that Kubernetes (AKS) or serverless runtimes execute only verified, untampered artifacts.",
+    "keyPoints": [
+      "Multi-stage non-root distroless Docker minimizes attack surface and image size.",
+      "Trivy scans OS packages and Python/uv lockfiles for CVEs before push.",
+      "CycloneDX/SPDX SBOMs provide full transitive dependency visibility for compliance audits.",
+      "Cosign keyless signing binds container digests to the exact GitHub Actions OIDC identity."
+    ],
+    "relatedTerms": [
+      "4-Layer Secret Scanning & DevSecOps Defense-in-Depth",
+      "Keyless OIDC Workload Identity Federation (WIF)"
+    ]
+  },
+  {
+    "id": "terraform-remote-state-blob-lease-locking",
+    "term": "Terraform Remote State & Azure Blob Lease Locking",
+    "category": "MODERN LAKEHOUSE",
+    "difficulty": "MEDIUM",
+    "definition": "Storing Terraform state in an encrypted remote backend (Azure Storage / S3) with atomic lease locking and Entra ID RBAC (`use_azuread_auth = true`) to prevent concurrent state corruption across teams and CI pipelines.",
+    "explanation": "Local `terraform.tfstate` files leak sensitive outputs and break team collaboration. Remote backends with native Blob lease locking serialize concurrent `terraform apply` runs, while saving `terraform plan -out=tfplan` as an immutable CI artifact guarantees that the exact reviewed infrastructure diff is what gets applied after approval.",
+    "keyPoints": [
+      "Enables atomic lease locking so concurrent CI runs cannot corrupt cloud infrastructure state.",
+      "Uses `use_azuread_auth = true` and `use_oidc = true` to avoid storage account access keys.",
+      "Saves `tfplan` artifact between Plan and Apply stages to prevent TOCTOU drift.",
+      "Pairs with Checkov/tfsec policy-as-code checks and Private Endpoint enforcement."
+    ],
+    "relatedTerms": [
+      "Keyless OIDC Workload Identity Federation (WIF)",
+      "5-Step Beginner-to-Production DataOps & DevSecOps Lifecycle"
+    ]
+  },
+  {
+    "id": "multi-stage-non-root-distroless-docker",
+    "term": "Multi-Stage Non-Root Distroless Docker for Data Pipelines",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "MEDIUM",
+    "definition": "A container hardening pattern that compiles Python/uv/dbt dependencies in a builder stage and copies only the virtual environment and application code into a minimal non-root runtime image, eliminating compilers, shells, and root privileges in production.",
+    "explanation": "Data engineering containers often ship bloated base images with gcc, curl, and root users, creating massive CVE surfaces and slow Kubernetes pod cold-starts. Separating build-time toolchains (`uv sync --frozen`) from a slim non-root runtime (`USER 10001:10001`) reduces image size by 60–80%, passes Trivy CRITICAL/HIGH gates, and guarantees identical execution between local laptops and AKS/Airflow/CI runners.",
+    "keyPoints": [
+      "Builder stage installs wheels via `uv sync --frozen --no-dev` for deterministic lockfile builds.",
+      "Runtime stage copies only `.venv` and `src/` with no package managers or build headers.",
+      "Drops root privileges (`USER 10001`) and sets read-only root filesystem where supported.",
+      "Scanned in CI with `trivy image --severity CRITICAL,HIGH --exit-code 1` before registry push."
+    ],
+    "relatedTerms": [
+      "Cosign Image Signing & SBOM Supply-Chain Security",
+      "5-Step Beginner-to-Production DataOps & DevSecOps Lifecycle"
+    ]
+  },
+  {
+    "id": "checkov-policy-as-code-iac-guardrails",
+    "term": "Checkov Policy-as-Code & IaC Compliance Guardrails",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "MEDIUM",
+    "definition": "Automated static analysis of Terraform, Bicep, Kubernetes YAML, and Dockerfiles in CI using Checkov/tfsec to block misconfigurations—such as public storage accounts, unencrypted disks, or missing Private Endpoints—before `terraform apply`.",
+    "explanation": "Manual PR reviews routinely miss subtle cloud security regressions like `public_network_access_enabled = true` on ADLS Gen2 or Key Vault. Running Checkov against both HCL source and the compiled `tfplan.json` enforces organizational security baselines automatically on every pull request.",
+    "keyPoints": [
+      "Scans Terraform HCL and compiled `tfplan.json` for CIS, SOC2, and Azure Security Benchmark violations.",
+      "Blocks public ADLS Gen2, unencrypted Key Vaults, and wildcard NSG rules pre-deployment.",
+      "Supports inline justification annotations (`# checkov:skip=CKV_AZURE_...`) requiring peer review.",
+      "Integrates natively with GitHub Actions SARIF uploads for inline PR security annotations."
+    ],
+    "relatedTerms": [
+      "Terraform Remote State & Azure Blob Lease Locking",
+      "Private Endpoints & VNet Injection for Lakehouse"
+    ]
+  },
+  {
+    "id": "private-endpoints-vnet-injection-lakehouse",
+    "term": "Private Endpoints & VNet Injection for Enterprise Lakehouses",
+    "category": "DATALAKE ARCHITECTURE",
+    "difficulty": "ARCHITECT",
+    "definition": "A zero-trust cloud networking topology that injects Databricks compute planes into customer-managed VNets and routes all ADLS Gen2, Key Vault, and SQL traffic over private IP addresses via Azure Private Link, completely disabling public internet ingress/egress.",
+    "explanation": "Default cloud PaaS endpoints expose storage and warehouse APIs over public IPs. VNet Injection + Private Endpoints + Private DNS Zones ensure data plane traffic never traverses the public internet, neutralizing credential-stuffing and data exfiltration vectors.",
+    "keyPoints": [
+      "Disables `public_network_access_enabled` on ADLS Gen2, Key Vault, and Synapse/SQL Server.",
+      "Uses Private DNS Zones (`privatelink.dfs.core.windows.net`, `privatelink.vaultcore.azure.net`) for transparent resolution.",
+      "Pairs Databricks VNet Injection with No Public IP (NPIP / Secure Cluster Connectivity).",
+      "Enforces egress filtering via Azure Firewall or NAT Gateway with explicit FQDN allowlists."
+    ],
+    "relatedTerms": [
+      "Checkov Policy-as-Code & IaC Compliance Guardrails",
+      "Envelope Encryption (DEK + KEK) in Cloud Lakehouses"
+    ]
+  },
+  {
+    "id": "build-once-immutable-artifact-promotion",
+    "term": "Build-Once Immutable Artifact Promotion (5-Env Pipeline)",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "HARD",
+    "definition": "A CI/CD delivery invariant where Python wheels, Docker images, DABs bundles, and DACPACs are compiled once on commit, tagged by immutable Git SHA / digest, and promoted unchanged across `DEV → TEST → SIT → UAT → PROD` with only externalized environment configs changing.",
+    "explanation": "Rebuilding code separately for UAT and PROD introduces subtle dependency drift, broken builds during emergency rollouts, and invalidates UAT sign-off. Promoting the exact SHA-pinned artifact guarantees that what passed SIT/UAT is bit-for-bit identical to what runs in PROD.",
+    "keyPoints": [
+      "Artifacts are referenced by immutable digest (`@sha256:...`) or versioned wheel, never `:latest`.",
+      "Environment differences (catalog names, SP IDs, warehouse sizes) live strictly in parameterized target configs.",
+      "Enables instant deterministic rollback by re-deploying the previous immutable release artifact.",
+      "Pairs with Azure DevOps / GitHub Environments Exclusive Lock and CAB approval gates."
+    ],
+    "relatedTerms": [
+      "5-Step Beginner-to-Production DataOps & DevSecOps Lifecycle",
+      "Databricks Asset Bundles (DABs)"
+    ]
+  },
+  {
+    "id": "envelope-encryption-dek-kek-lakehouse",
+    "term": "Envelope Encryption (DEK + KEK) in Cloud Lakehouses",
+    "category": "DATALAKE ARCHITECTURE",
+    "difficulty": "HARD",
+    "definition": "A two-tier cryptographic architecture where fast symmetric Data Encryption Keys (DEKs) encrypt Parquet/Delta storage blocks, while Customer-Managed Key Encryption Keys (KEKs) stored in Azure Key Vault HSM / AWS KMS wrap and protect the DEKs.",
+    "explanation": "Encrypting petabytes directly through an HSM is too slow and hits API rate limits. Envelope encryption encrypts data locally with per-object AES-256 DEKs and wraps only the tiny DEK with the cloud HSM KEK, enabling instant cryptographic key rotation and customer-controlled revocation (crypto-shredding).",
+    "keyPoints": [
+      "DEK (AES-256) encrypts data blocks at line speed without HSM round-trips.",
+      "KEK (Customer-Managed Key in Key Vault RBAC / KMS) wraps the DEK and never leaves the HSM.",
+      "Rotating the KEK re-wraps DEKs without rewriting petabytes of Parquet files.",
+      "Revoking KEK access immediately renders stored data unreadable for compliance or breach containment."
+    ],
+    "relatedTerms": [
+      "4-Layer Secret Scanning & DevSecOps Defense-in-Depth",
+      "Unity Catalog Dynamic Column Masking & Row-Level Security"
+    ]
+  },
+  {
+    "id": "unity-catalog-dynamic-masking-rls",
+    "term": "Unity Catalog Dynamic Column Masking & Row-Level Security (RLS)",
+    "category": "DATABRICKS",
+    "difficulty": "HARD",
+    "definition": "Fine-grained, policy-driven access controls in Databricks Unity Catalog that attach SQL UDFs directly to table columns (masking PII like SSN/email) and rows (filtering by region/tenant) evaluated dynamically via `is_account_group_member()` at query time.",
+    "explanation": "Maintaining separate sanitized table copies for every business unit multiplies storage costs and breaks single-source-of-truth governance. Unity Catalog column masks and row filters enforce least-privilege access on a single Gold table across SQL Warehouses, PySpark, and BI tools automatically.",
+    "keyPoints": [
+      "Column masks (`SET MASK mask_pii`) redact or hash sensitive fields for non-privileged Entra ID groups.",
+      "Row filters (`SET ROW FILTER filter_region ON (region)`) isolate multi-tenant or regional rows transparently.",
+      "Eliminates view sprawl and duplicate Gold table copies while preserving full audit logs in `system.access.audit`.",
+      "Managed as code via Terraform / DABs alongside Unity Catalog grants."
+    ],
+    "relatedTerms": [
+      "Envelope Encryption (DEK + KEK) in Cloud Lakehouses",
+      "4-Layer Secret Scanning & DevSecOps Defense-in-Depth"
+    ]
+  },
+  {
+    "id": "kql-production-incident-diagnostics",
+    "term": "KQL Production Incident Diagnostics & Log Analytics Triage",
+    "category": "GENERAL DE",
+    "difficulty": "MEDIUM",
+    "definition": "Using Kusto Query Language (KQL) in Azure Log Analytics / Monitor to correlate ADF pipeline failures, Databricks cluster OOM/evictions, Key Vault 403s, and Synapse query timeouts during `[READ-ONLY]` SEV-1 triage.",
+    "explanation": "When a nightly lakehouse SLA breaches, clicking through 5 separate portal blades wastes critical MTTR minutes. Pre-built KQL triage queries join `ADFPipelineRun`, `DatabricksJobs`, and `AzureDiagnostics` across a shared correlation ID to pinpoint root cause in under 2 minutes.",
+    "keyPoints": [
+      "Strictly `[READ-ONLY]` diagnostic queries run first during Step 1–4 of 12-Step SEV-1 Triage.",
+      "Correlates ADF activity errors, Databricks driver logs, and Key Vault RBAC denials on a single timeline.",
+      "Powers automated SLA breach alerts and anomaly detection on row counts and run durations.",
+      "Version-controlled alongside incident runbooks so on-call engineers never write KQL from scratch at 3 AM."
+    ],
+    "relatedTerms": [
+      "Twelve-Step SEV-1 Incident Triage & Read-Only Safety",
+      "5-Step Beginner-to-Production DataOps & DevSecOps Lifecycle"
+    ]
+  },
+  {
+    "id": "dacpac-state-based-sql-deployments",
+    "term": "DACPAC State-Based SQL Deployments & Drift Detection",
+    "category": "SQL SERVER",
+    "difficulty": "MEDIUM",
+    "definition": "A declarative database deployment mechanism using SQL Server Data Tools (SSDT) and `SqlPackage` that compiles schema definitions into a `.dacpac` artifact and computes an idempotent diff script against target databases.",
+    "explanation": "Hand-written migration scripts fail when environments drift or deployments are partially applied. Building a `.dacpac` once in CI and running `SqlPackage /Action:DeployReport` before `/Action:Publish` catches destructive drops (`BlockOnPossibleDataLoss=true`) and guarantees schema parity across `DEV → PROD`.",
+    "keyPoints": [
+      "Generates a pre-deployment `DeployReport.xml` for DBA/CAB review before mutating PROD.",
+      "Enforces `BlockOnPossibleDataLoss=true` to prevent accidental column/table drops.",
+      "Combines declarative `.dacpac` schema state with idempotent post-deployment seed scripts.",
+      "Integrates cleanly with Azure DevOps / GitHub Actions using Entra ID OIDC authentication."
+    ],
+    "relatedTerms": [
+      "Build-Once Immutable Artifact Promotion (5-Env Pipeline)",
+      "Twelve-Step SEV-1 Incident Triage & Read-Only Safety"
+    ]
+  },
+  {
+    "id": "autoloader-schema-evolution-rescue",
+    "term": "Databricks Auto Loader Schema Evolution & Rescued Data Column",
+    "category": "DATABRICKS",
+    "difficulty": "HARD",
+    "definition": "Incremental cloud file ingestion (`cloudFiles`) using RocksDB checkpoint state and `_rescued_data` JSON capture to handle upstream schema drift without crashing production Bronze pipelines or silently dropping data.",
+    "explanation": "Upstream SaaS and ERP exports routinely add columns or change data types without notice. Auto Loader's `cloudFiles.schemaEvolutionMode = 'addNewColumns'` (or `'rescue'`) automatically evolves schemas or quarantines type-mismatched fields into `_rescued_data` for zero-data-loss replay.",
+    "keyPoints": [
+      "File notification mode (Event Grid/SQS) scales to millions of files without costly `LIST` API scans.",
+      "`_rescued_data` captures unexpected columns or type mismatches as JSON instead of failing the stream.",
+      "Always pin `cloudFiles.schemaLocation` in durable cloud storage separate from ephemeral compute.",
+      "Never delete the Auto Loader checkpoint directory in production without planning an idempotent replay."
+    ],
+    "relatedTerms": [
+      "Write-Audit-Publish (WAP) Lakehouse Pattern",
+      "Liquid Clustering vs Z-Ordering Migration"
+    ]
+  },
+  {
+    "id": "liquid-clustering-vs-zordering-migration",
+    "term": "Delta Lake Liquid Clustering vs Legacy Partitioning & Z-Ordering",
+    "category": "DATABRICKS",
+    "difficulty": "HARD",
+    "definition": "An adaptive Delta Lake 3.2+ physical data layout (`CLUSTER BY`) that incrementally clusters data using Hilbert space-filling curves without rigid directory partitions or full-table Z-Order rewrites.",
+    "explanation": "Static Hive-style partitioning causes small-file explosions on high-cardinality keys and forces full table rewrites when query filters change. Liquid Clustering allows changing clustering keys on the fly (`ALTER TABLE ... CLUSTER BY`), skips files automatically via data skipping stats, and runs incrementally via `OPTIMIZE` or Predictive Optimization.",
+    "keyPoints": [
+      "Replaces both static `PARTITIONED BY` and `OPTIMIZE ... ZORDER BY` on new Delta 3.2+ tables.",
+      "Supports up to 4 clustering columns with no cardinality limit and zero small-file directory explosion.",
+      "Incremental `OPTIMIZE` only clusters newly written data instead of re-sorting entire partitions.",
+      "Changing clustering keys requires only `ALTER TABLE ... CLUSTER BY (new_cols)` with zero table rewrite."
+    ],
+    "relatedTerms": [
+      "Delta Lake Deletion Vectors (DVs)",
+      "Photon Vectorized Execution Cost Break-Even"
+    ]
+  },
+  {
+    "id": "photon-vectorized-cost-breakeven",
+    "term": "Databricks Photon Vectorized Execution & Cost Break-Even",
+    "category": "SPARK & DATABRICKS",
+    "difficulty": "HARD",
+    "definition": "A C++ native vectorized query engine for Databricks that accelerates SQL/DataFrame joins, aggregations, and Parquet/Delta I/O by 2–8x, requiring workload-level DBU break-even analysis since Photon doubles the DBU rate.",
+    "explanation": "Enabling Photon blindly on every cluster can increase costs if a job is bottlenecked by Python UDFs, external API calls, or single-threaded driver code (which fall back to JVM/Python). Photon is FinOps-positive when wall-clock runtime drops by more than ~40–50%, reducing both VM hours and total DBU spend.",
+    "keyPoints": [
+      "Accelerates native Spark SQL, Delta MERGE, hash joins, and wide aggregations using SIMD CPU instructions.",
+      "Falls back to JVM/Python for non-vectorized Python UDFs—check the Spark UI `Photon` operator badges.",
+      "FinOps Break-Even Rule: Photon saves money when `Speedup > (Photon DBU + VM) / (Standard DBU + VM)`.",
+      "Measure before/after via `system.billing.usage` joined with `system.lakeflow.job_run_timeline`."
+    ],
+    "relatedTerms": [
+      "Delta Lake Liquid Clustering vs Legacy Partitioning & Z-Ordering",
+      "5-Step Beginner-to-Production DataOps & DevSecOps Lifecycle"
+    ]
+  },
+  {
+    "id": "py-concept-banking-decimal-outbox-ledger-integrity",
+    "term": "Banking Decimal Precision (ROUND_HALF_EVEN) & Transactional Outbox",
+    "category": "PYTHON",
+    "difficulty": "ARCHITECT",
+    "definition": "A financial engineering standard combining Python `decimal.Decimal` (banker's rounding) for double-entry ledgers with the Transactional Outbox pattern so database commits and Kafka/Lakehouse event publications succeed atomically with zero dual-write loss.",
+    "explanation": "IEEE-754 binary floats (`0.1 + 0.2 != 0.3`) cause penny drift in financial reconciliations, while dual-writing to Postgres and Kafka without an outbox loses events on process crashes. Writing ledger entries and outbox events in one ACID transaction—then tailing the outbox via Debezium CDC—guarantees exact financial parity downstream.",
+    "keyPoints": [
+      "Enforces `Decimal` with `ROUND_HALF_EVEN` (banker's rounding) across FastAPI, Pydantic v2, and SQLAlchemy.",
+      "Idempotency keys on ledger POST endpoints prevent double-posting on client/network retries.",
+      "Transactional Outbox writes domain state + event row in a single ACID commit; CDC relays to Kafka/Lakehouse.",
+      "Reconciled downstream in Polars/DuckDB/Delta with zero-tolerance balance assertions."
+    ],
+    "relatedTerms": [
+      "Write-Audit-Publish (WAP) Lakehouse Pattern",
+      "Twelve-Step SEV-1 Incident Triage & Read-Only Safety"
     ]
   }
 ]

@@ -107,7 +107,9 @@
         "type": "tip",
         "html": "💡 <b>Architecture Rule:</b> Liquid clustering replaces Z-Order and static partitions. Cluster keys can be evolved at runtime without costly data restructurings.",
         "text": "💡 Architecture Rule: Liquid clustering replaces Z-Order and static partitions. Cluster keys can be evolved at runtime without costly data restructurings."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🏛️ Unity Catalog 3-Level Namespace & DDL (Governance)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (sparksql)"
     },
     {
       "id": "sparksql-2",
@@ -144,7 +146,9 @@
         "type": "perf",
         "html": "⚡ <b>Performance:</b> Always cluster or Z-Order target tables by the MERGE join key to activate Dynamic File Pruning (DFP).",
         "text": "⚡ Performance: Always cluster or Z-Order target tables by the MERGE join key to activate Dynamic File Pruning (DFP)."
-      }
+      },
+      "failureSignature": "DELTA_MULTIPLE_SOURCE_ROW_MATCHING_TARGET_ROW or high MERGE write amplification",
+      "diagnosticMetric": "DESCRIBE HISTORY operationMetrics.numTargetBytesRemoved vs numTargetRowsUpdated"
     },
     {
       "id": "sparksql-3",
@@ -181,7 +185,9 @@
         "type": "warn",
         "html": "⚠️ <b>Vacuum Caution:</b> Never set retention < 168 hours in production. Vacuuming 0 hours breaks concurrent active readers and invalidates time travel.",
         "text": "⚠️ Vacuum Caution: Never set retention < 168 hours in production. Vacuuming 0 hours breaks concurrent active readers and invalidates time travel."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🛠️ Compaction, Z-Order & Vacuum (FinOps / Performance)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (sparksql)"
     },
     {
       "id": "sparksql-4",
@@ -218,7 +224,9 @@
         "type": "sec",
         "html": "🔒 <b>Auditability:</b> Delta time travel is guaranteed up to the VACUUM retention threshold. Use for reproducibility in regulatory reporting.",
         "text": "🔒 Auditability: Delta time travel is guaranteed up to the VACUUM retention threshold. Use for reproducibility in regulatory reporting."
-      }
+      },
+      "failureSignature": "DELTA_MULTIPLE_SOURCE_ROW_MATCHING_TARGET_ROW or high MERGE write amplification",
+      "diagnosticMetric": "DESCRIBE HISTORY operationMetrics.numTargetBytesRemoved vs numTargetRowsUpdated"
     },
     {
       "id": "sparksql-5",
@@ -255,7 +263,9 @@
         "type": "tip",
         "html": "💡 <b>Catalyst Optimization:</b> Predicates applied after CTE definitions (e.g. <code>rk &lt;= 10</code>) are automatically pushed down to limit window processing.",
         "text": "💡 Catalyst Optimization: Predicates applied after CTE definitions (e.g. rk <= 10 ) are automatically pushed down to limit window processing."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🔗 Chained CTEs, Window Slicing & Set Operations (Core SQL)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (sparksql)"
     },
     {
       "id": "sparksql-6",
@@ -292,7 +302,9 @@
         "type": "perf",
         "html": "⚡ <b>Engine Performance:</b> QUALIFY enables Catalyst to execute top-1 window pruning during physical execution, reducing shuffle data transfer by up to 90%.",
         "text": "⚡ Engine Performance: QUALIFY enables Catalyst to execute top-1 window pruning during physical execution, reducing shuffle data transfer by up to 90%."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🥇 Medallion SQL & QUALIFY Deduplication (Architecture)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (sparksql)"
     },
     {
       "id": "sparksql-7",
@@ -329,7 +341,9 @@
         "type": "perf",
         "html": "⚡ <b>Pro Tip:</b> If source data is clustered/sorted by the window partition key, Catalyst executes windowing without any network shuffle!",
         "text": "⚡ Pro Tip: If source data is clustered/sorted by the window partition key, Catalyst executes windowing without any network shuffle!"
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 📊 Window Functions & Analytical Framing (Analytics)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (sparksql)"
     },
     {
       "id": "sparksql-8",
@@ -366,7 +380,9 @@
         "type": "tip",
         "html": "💡 <b>Storage Recommendation:</b> Store semi-structured payloads as native Parquet STRUCTs to achieve column pruning and 10x faster query scans.",
         "text": "💡 Storage Recommendation: Store semi-structured payloads as native Parquet STRUCTs to achieve column pruning and 10x faster query scans."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🧩 Complex Types: Structs, Arrays & Maps (Semi-Structured)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (sparksql)"
     },
     {
       "id": "sparksql-9",
@@ -403,7 +419,9 @@
         "type": "perf",
         "html": "🚀 <b>Vectorized Speed:</b> Higher-Order functions run in CPU registers inside Tungsten/Photon C++, avoiding Java object allocations and row explosion shuffles.",
         "text": "🚀 Vectorized Speed: Higher-Order functions run in CPU registers inside Tungsten/Photon C++, avoiding Java object allocations and row explosion shuffles."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in ⚡ Higher-Order Functions (In-Engine Array Ops) (Photon Vectorized)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (sparksql)"
     },
     {
       "id": "sparksql-10",
@@ -440,7 +458,9 @@
         "type": "sec",
         "html": "🔒 <b>Universal Governance:</b> Row filters and masks apply uniformly across SQL, PySpark, Power BI Direct Lake, and Databricks SQL Warehouses.",
         "text": "🔒 Universal Governance: Row filters and masks apply uniformly across SQL, PySpark, Power BI Direct Lake, and Databricks SQL Warehouses."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🔒 Unity Catalog Row Filters & Column Masks (Security)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (sparksql)"
     },
     {
       "id": "sparksql-11",
@@ -477,7 +497,9 @@
         "type": "tip",
         "html": "💡 <b>CUBE vs ROLLUP:</b> <code>CUBE</code> generates all combinatorial cross-product subtotals; <code>ROLLUP</code> generates strictly hierarchical rollups.",
         "text": "💡 CUBE vs ROLLUP: CUBE generates all combinatorial cross-product subtotals; ROLLUP generates strictly hierarchical rollups."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🔄 Dynamic Pivot, Unpivot & Grouping Sets (Dimensional Modeling)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (sparksql)"
     },
     {
       "id": "sparksql-12",
@@ -514,7 +536,9 @@
         "type": "perf",
         "html": "⚡ <b>Engine Auto-Tuning:</b> In DBR 15.4+, <code>spark.sql.shuffle.partitions = auto</code> lets AQE dynamically tune shuffle partitions at runtime.",
         "text": "⚡ Engine Auto-Tuning: In DBR 15.4+, spark.sql.shuffle.partitions = auto lets AQE dynamically tune shuffle partitions at runtime."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in ⚡ Spark SQL Performance Hints & Config Knobs (Tuning & FinOps)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (sparksql)"
     },
     {
       "id": "pyspark-1",
@@ -551,7 +575,9 @@
         "type": "perf",
         "html": "⚡ <b>Serverless Note:</b> On Databricks Serverless compute, the SparkSession is pre-initialized and instantly auto-tuned for sub-second scaling.",
         "text": "⚡ Serverless Note: On Databricks Serverless compute, the SparkSession is pre-initialized and instantly auto-tuned for sub-second scaling."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🚀 SparkSession Initialization & DBR Sizing (Configuration)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (pyspark)"
     },
     {
       "id": "pyspark-2",
@@ -588,7 +614,9 @@
         "type": "tip",
         "html": "💡 <b>Optimization:</b> Chain transformations lazily; Catalyst combines consecutive filter and project operators into a single pipelined stage.",
         "text": "💡 Optimization: Chain transformations lazily; Catalyst combines consecutive filter and project operators into a single pipelined stage."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🧱 DataFrame Projections, Transforms & Filters (DataFrame API)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (pyspark)"
     },
     {
       "id": "pyspark-3",
@@ -625,7 +653,9 @@
         "type": "perf",
         "html": "⚡ <b>FinOps Sizing:</b> Enforcing schemas on read eliminates full file body scans across cloud storage landing zones.",
         "text": "⚡ FinOps Sizing: Enforcing schemas on read eliminates full file body scans across cloud storage landing zones."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 📐 Strict Schema Definition (StructType & StructField) (Data Quality)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (pyspark)"
     },
     {
       "id": "pyspark-4",
@@ -662,7 +692,9 @@
         "type": "perf",
         "html": "⚡ <b>Vectorization Rule:</b> Never implement custom Python UDFs when equivalent native <code>F.</code> functions exist.",
         "text": "⚡ Vectorization Rule: Never implement custom Python UDFs when equivalent native F. functions exist."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🧰 pyspark.sql.functions (F) Master Reference (Functions)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (pyspark)"
     },
     {
       "id": "pyspark-5",
@@ -699,7 +731,9 @@
         "type": "perf",
         "html": "⚡ <b>Threshold Knob:</b> Configure <code>spark.sql.autoBroadcastJoinThreshold = 104857600</code> (100MB) to tune auto-broadcast eligibility.",
         "text": "⚡ Threshold Knob: Configure spark.sql.autoBroadcastJoinThreshold = 104857600 (100MB) to tune auto-broadcast eligibility."
-      }
+      },
+      "failureSignature": "199/200 straggler task spill or BroadcastExchange OOM (Exit 137)",
+      "diagnosticMetric": "Spark UI SQL BroadcastExchange data size & Stages 50th vs Max Shuffle Read"
     },
     {
       "id": "pyspark-6",
@@ -736,7 +770,9 @@
         "type": "tip",
         "html": "💡 <b>Range vs Rows:</b> <code>rangeBetween</code> handles continuous value ranges; <code>rowsBetween</code> operates strictly on physical row indices.",
         "text": "💡 Range vs Rows: rangeBetween handles continuous value ranges; rowsBetween operates strictly on physical row indices."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🪟 Analytical Window Specifications (pyspark.sql.Window) (Analytics)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (pyspark)"
     },
     {
       "id": "pyspark-7",
@@ -773,7 +809,9 @@
         "type": "perf",
         "html": "⚡ <b>Deletion Vectors:</b> In DBR 14.1+, enable Deletion Vectors (<code>delta.enableDeletionVectors = true</code>) to execute row updates without file rewrites!",
         "text": "⚡ Deletion Vectors: In DBR 14.1+, enable Deletion Vectors ( delta.enableDeletionVectors = true ) to execute row updates without file rewrites!"
-      }
+      },
+      "failureSignature": "DELTA_MULTIPLE_SOURCE_ROW_MATCHING_TARGET_ROW or high MERGE write amplification",
+      "diagnosticMetric": "DESCRIBE HISTORY operationMetrics.numTargetBytesRemoved vs numTargetRowsUpdated"
     },
     {
       "id": "pyspark-8",
@@ -810,7 +848,9 @@
         "type": "perf",
         "html": "⚡ <b>FinOps Note:</b> <code>availableNow=True</code> achieves streaming exactly-once semantics with scheduled batch infrastructure costs.",
         "text": "⚡ FinOps Note: availableNow=True achieves streaming exactly-once semantics with scheduled batch infrastructure costs."
-      }
+      },
+      "failureSignature": "Stalled watermark, _rescued_data spikes, or checkpoint schema mismatch",
+      "diagnosticMetric": "StreamingQuery lastProgress.eventTime.watermark lag & numInputRows"
     },
     {
       "id": "pyspark-9",
@@ -847,7 +887,9 @@
         "type": "tip",
         "html": "💡 <b>Type Contract:</b> Python type hints <code>(pd.Series) -&gt; pd.Series</code> determine the vectorization execution model in PySpark 3.0+.",
         "text": "💡 Type Contract: Python type hints (pd.Series) -> pd.Series determine the vectorization execution model in PySpark 3.0+."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🏹 Vectorized Apache Arrow UDFs (@pandas_udf) (Vectorization)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (pyspark)"
     },
     {
       "id": "pyspark-10",
@@ -884,7 +926,9 @@
         "type": "warn",
         "html": "⚠️ <b>Anti-Pattern:</b> Calling <code>coalesce(1)</code> on large datasets collapses upstream execution to a single executor, triggering Driver OOM!",
         "text": "⚠️ Anti-Pattern: Calling coalesce(1) on large datasets collapses upstream execution to a single executor, triggering Driver OOM!"
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 📦 Partitioning Strategy (repartition vs coalesce) (Partitioning)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (pyspark)"
     },
     {
       "id": "pyspark-11",
@@ -921,7 +965,9 @@
         "type": "perf",
         "html": "⚡ <b>Off-Heap Option:</b> <code>StorageLevel.OFF_HEAP</code> stores data in Tungsten managed memory outside the JVM garbage collector, eliminating GC pauses!",
         "text": "⚡ Off-Heap Option: StorageLevel.OFF_HEAP stores data in Tungsten managed memory outside the JVM garbage collector, eliminating GC pauses!"
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 💾 Storage Levels & Memory Persistence (Memory Management)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (pyspark)"
     },
     {
       "id": "pyspark-12",
@@ -958,7 +1004,9 @@
         "type": "tip",
         "html": "💡 <b>Streaming Rule:</b> Cache <code>microbatch_df</code> inside <code>foreachBatch</code> if reading it multiple times to prevent re-evaluating the streaming plan.",
         "text": "💡 Streaming Rule: Cache microbatch_df inside foreachBatch if reading it multiple times to prevent re-evaluating the streaming plan."
-      }
+      },
+      "failureSignature": "DELTA_MULTIPLE_SOURCE_ROW_MATCHING_TARGET_ROW or high MERGE write amplification",
+      "diagnosticMetric": "DESCRIBE HISTORY operationMetrics.numTargetBytesRemoved vs numTargetRowsUpdated"
     },
     {
       "id": "spark_core-1",
@@ -995,7 +1043,9 @@
         "type": "tip",
         "html": "💡 <b>Golden Rule:</b> 1 Task = 1 CPU Core = 1 Data Partition. Cluster throughput depends on balancing task counts to total available executor cores.",
         "text": "💡 Golden Rule: 1 Task = 1 CPU Core = 1 Data Partition. Cluster throughput depends on balancing task counts to total available executor cores."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🌐 Cluster Topography & Execution Hierarchy (Architecture)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (spark_core)"
     },
     {
       "id": "spark_core-2",
@@ -1032,7 +1082,9 @@
         "type": "perf",
         "html": "⚡ <b>Tuning Knob:</b> <code>spark.memory.fraction = 0.6</code> controls the size of the combined execution/storage pool relative to total JVM heap.",
         "text": "⚡ Tuning Knob: spark.memory.fraction = 0.6 controls the size of the combined execution/storage pool relative to total JVM heap."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🧠 JVM Unified Memory Management (Heap & Off-Heap) (Memory Pools)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (spark_core)"
     },
     {
       "id": "spark_core-3",
@@ -1069,7 +1121,9 @@
         "type": "tip",
         "html": "💡 <b>Architect Principle:</b> Structure transformations so narrow operations filter and prune data prior to invoking wide shuffle operations.",
         "text": "💡 Architect Principle: Structure transformations so narrow operations filter and prune data prior to invoking wide shuffle operations."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🔗 Dependency Graph: Narrow vs Wide Transformations (Execution DAG)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (spark_core)"
     },
     {
       "id": "spark_core-4",
@@ -1106,7 +1160,9 @@
         "type": "warn",
         "html": "⚠️ <b>Diagnostic Alert:</b> When Spark UI shows Spill (Memory) > 0, increase partition counts or scale up executor RAM to eliminate disk thrashing.",
         "text": "⚠️ Diagnostic Alert: When Spark UI shows Spill (Memory) > 0, increase partition counts or scale up executor RAM to eliminate disk thrashing."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🔀 Shuffle Mechanics & Spill Bottlenecks (Engine Bottlenecks)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (spark_core)"
     },
     {
       "id": "spark_core-5",
@@ -1143,7 +1199,9 @@
         "type": "perf",
         "html": "⚡ <b>Plan Indicator:</b> In <code>df.explain()</code>, an asterisk <code>*(1) HashAggregate</code> confirms that the operator is compiled with Whole-Stage CodeGen!",
         "text": "⚡ Plan Indicator: In df.explain() , an asterisk *(1) HashAggregate confirms that the operator is compiled with Whole-Stage CodeGen!"
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in ⚡ Catalyst Query Optimizer & Whole-Stage CodeGen (Catalyst / Tungsten)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (spark_core)"
     },
     {
       "id": "spark_core-6",
@@ -1180,7 +1238,9 @@
         "type": "perf",
         "html": "⚡ <b>Parallelism Rule:</b> Configure <code>spark.default.parallelism = total_executor_cores * 2 to 3</code> (For 145 cores = ~300-450 partitions).",
         "text": "⚡ Parallelism Rule: Configure spark.default.parallelism = total_executor_cores * 2 to 3 (For 145 cores = ~300-450 partitions)."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🧮 Production Executor Sizing Formula (Cluster Math)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (spark_core)"
     },
     {
       "id": "spark_core-7",
@@ -1217,7 +1277,9 @@
         "type": "perf",
         "html": "⚡ <b>FinOps ROI:</b> Photon instances cost slightly more DBUs but deliver 3x-5x throughput, lowering the net total compute cost per pipeline run.",
         "text": "⚡ FinOps ROI: Photon instances cost slightly more DBUs but deliver 3x-5x throughput, lowering the net total compute cost per pipeline run."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🚀 Databricks Photon Native Vectorized Engine (Photon C++)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (spark_core)"
     },
     {
       "id": "spark_core-8",
@@ -1254,7 +1316,9 @@
         "type": "tip",
         "html": "💡 <b>Production Note:</b> AQE is enabled by default in Databricks Runtime 13+; always verify that skew join is active for heavy ETL pipelines.",
         "text": "💡 Production Note: AQE is enabled by default in Databricks Runtime 13+; always verify that skew join is active for heavy ETL pipelines."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🧠 Adaptive Query Execution (AQE) 3 Superpowers (Adaptive Tuning)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (spark_core)"
     },
     {
       "id": "spark_core-9",
@@ -1291,7 +1355,9 @@
         "type": "warn",
         "html": "⚠️ <b>Triage Playbook:</b> Always check the Stages tab first; identify the longest stage, then inspect task duration distribution to find bottlenecks.",
         "text": "⚠️ Triage Playbook: Always check the Stages tab first; identify the longest stage, then inspect task duration distribution to find bottlenecks."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🔍 Spark UI Diagnostic & Triage Playbook (Diagnostics)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (spark_core)"
     },
     {
       "id": "spark_core-10",
@@ -1328,7 +1394,9 @@
         "type": "tip",
         "html": "💡 <b>Detection:</b> Run <code>df.groupBy(\"key\").count().orderBy(F.desc(\"count\")).show(10)</code> to identify high-cardinality skew keys.",
         "text": "💡 Detection: Run df.groupBy(\"key\").count().orderBy(F.desc(\"count\")).show(10) to identify high-cardinality skew keys."
-      }
+      },
+      "failureSignature": "199/200 straggler task spill or BroadcastExchange OOM (Exit 137)",
+      "diagnosticMetric": "Spark UI SQL BroadcastExchange data size & Stages 50th vs Max Shuffle Read"
     },
     {
       "id": "spark_core-11",
@@ -1365,7 +1433,9 @@
         "type": "sec",
         "html": "🔒 <b>Architect Rule:</b> Use <code>persist()</code> for reusing intermediate DataFrames in the same job; use <code>checkpoint()</code> to break huge recursive lineages.",
         "text": "🔒 Architect Rule: Use persist() for reusing intermediate DataFrames in the same job; use checkpoint() to break huge recursive lineages."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 💾 Storage Levels & Checkpoint Decision Matrix (Persistence)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (spark_core)"
     },
     {
       "id": "spark_core-12",
@@ -1402,7 +1472,9 @@
         "type": "perf",
         "html": "⚡ <b>AQE Advisory Size:</b> Set <code>spark.sql.adaptive.advisoryPartitionSizeInBytes = 134217728</code> (128MB) for automatic post-shuffle partition sizing.",
         "text": "⚡ AQE Advisory Size: Set spark.sql.adaptive.advisoryPartitionSizeInBytes = 134217728 (128MB) for automatic post-shuffle partition sizing."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in ⚙️ JVM Garbage Collection (G1GC) & Shuffle Math (Tuning Knobs)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (spark_core)"
     },
     {
       "id": "python-1",
@@ -1439,7 +1511,9 @@
         "type": "sec",
         "html": "🔒 <b>Security Hardening:</b> Never hardcode secrets in notebooks; always configure Unity Catalog Secret Scopes with Key Vault backing.",
         "text": "🔒 Security Hardening: Never hardcode secrets in notebooks; always configure Unity Catalog Secret Scopes with Key Vault backing."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🧰 dbutils Master Reference (fs, secrets, notebook) (Databricks Utilities)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (python)"
     },
     {
       "id": "python-2",
@@ -1476,7 +1550,9 @@
         "type": "perf",
         "html": "⚡ <b>Serverless DLT:</b> Serverless DLT pipelines eliminate cluster spin-up time and dynamically allocate compute as streaming queues fluctuate.",
         "text": "⚡ Serverless DLT: Serverless DLT pipelines eliminate cluster spin-up time and dynamically allocate compute as streaming queues fluctuate."
-      }
+      },
+      "failureSignature": "DELTA_MULTIPLE_SOURCE_ROW_MATCHING_TARGET_ROW or high MERGE write amplification",
+      "diagnosticMetric": "DESCRIBE HISTORY operationMetrics.numTargetBytesRemoved vs numTargetRowsUpdated"
     },
     {
       "id": "python-3",
@@ -1513,7 +1589,9 @@
         "type": "tip",
         "html": "💡 <b>SCD Type 1 vs 2:</b> Use SCD 1 for current-state lookup dimensions; use SCD 2 for point-in-time compliance and financial audits.",
         "text": "💡 SCD Type 1 vs 2: Use SCD 1 for current-state lookup dimensions; use SCD 2 for point-in-time compliance and financial audits."
-      }
+      },
+      "failureSignature": "Stalled watermark, _rescued_data spikes, or checkpoint schema mismatch",
+      "diagnosticMetric": "StreamingQuery lastProgress.eventTime.watermark lag & numInputRows"
     },
     {
       "id": "python-4",
@@ -1550,7 +1628,9 @@
         "type": "warn",
         "html": "⚠️ <b>Anti-Pattern:</b> Avoid calling <code>.to_pandas()</code> or <code>.iloc</code> on large DataFrames as it pulls all distributed data into driver RAM, risking OOM!",
         "text": "⚠️ Anti-Pattern: Avoid calling .to_pandas() or .iloc on large DataFrames as it pulls all distributed data into driver RAM, risking OOM!"
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🐼 Pandas API on Spark (pyspark.pandas as ps) (Distributed Pandas)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (python)"
     },
     {
       "id": "python-5",
@@ -1587,7 +1667,9 @@
         "type": "tip",
         "html": "💡 <b>Thin Client:</b> Databricks Connect v2 sends unresolved DataFrame plans via gRPC; execution runs entirely on the remote Databricks cluster.",
         "text": "💡 Thin Client: Databricks Connect v2 sends unresolved DataFrame plans via gRPC; execution runs entirely on the remote Databricks cluster."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🔌 Databricks Connect v2 & Databricks Python SDK (Developer Tooling)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (python)"
     },
     {
       "id": "python-6",
@@ -1624,7 +1706,9 @@
         "type": "sec",
         "html": "🔒 <b>%run vs dbutils.notebook.run:</b> <code>%run</code> shares memory & variables in the same session; <code>dbutils.notebook.run</code> executes in an isolated ephemeral job context.",
         "text": "🔒 %run vs dbutils.notebook.run: %run shares memory & variables in the same session; dbutils.notebook.run executes in an isolated ephemeral job context."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🪄 Databricks Magic Commands & Scoping (Notebook Magic)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (python)"
     },
     {
       "id": "python-7",
@@ -1661,7 +1745,9 @@
         "type": "tip",
         "html": "💡 <b>Volumes for Libraries:</b> Replacing legacy DBFS root with Unity Catalog Volumes ensures strict access control and auditing for third-party binary artifacts.",
         "text": "💡 Volumes for Libraries: Replacing legacy DBFS root with Unity Catalog Volumes ensures strict access control and auditing for third-party binary artifacts."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 📦 Wheels & Unity Catalog Volumes (Packaging)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (python)"
     },
     {
       "id": "python-8",
@@ -1698,7 +1784,9 @@
         "type": "perf",
         "html": "⚡ <b>Modern DevOps:</b> Databricks Asset Bundles (DABs) are the standard for deploying enterprise data engineering projects in 2025/2026.",
         "text": "⚡ Modern DevOps: Databricks Asset Bundles (DABs) are the standard for deploying enterprise data engineering projects in 2025/2026."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🚀 Databricks Asset Bundles (DABs) CI/CD (DevOps)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (python)"
     },
     {
       "id": "python-9",
@@ -1735,7 +1823,9 @@
         "type": "sec",
         "html": "🔒 <b>Enterprise Standard:</b> Standardized JSON logging links cluster run IDs and pipeline commits directly into enterprise monitoring dashboards.",
         "text": "🔒 Enterprise Standard: Standardized JSON logging links cluster run IDs and pipeline commits directly into enterprise monitoring dashboards."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 📊 Structured Logging & Observability (Observability)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (python)"
     },
     {
       "id": "python-10",
@@ -1772,7 +1862,9 @@
         "type": "perf",
         "html": "⚡ <b>Thread Concurrency:</b> Use Python <code>ThreadPoolExecutor</code> on the driver for I/O-bound REST calls, then parallelize the dataset with <code>spark.createDataFrame()</code>.",
         "text": "⚡ Thread Concurrency: Use Python ThreadPoolExecutor on the driver for I/O-bound REST calls, then parallelize the dataset with spark.createDataFrame() ."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🔄 Concurrent Extraction & Exponential Retries (Resilience)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (python)"
     },
     {
       "id": "python-11",
@@ -1809,7 +1901,9 @@
         "type": "tip",
         "html": "💡 <b>Fail Fast:</b> Pre-flight contract validation prevents pipelines from burning expensive compute hours on downstream schema errors.",
         "text": "💡 Fail Fast: Pre-flight contract validation prevents pipelines from burning expensive compute hours on downstream schema errors."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🛡️ Type Annotations & Schema Contracts (Data Quality)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (python)"
     },
     {
       "id": "python-12",
@@ -1846,7 +1940,9 @@
         "type": "perf",
         "html": "⚡ <b>CI/CD Speed:</b> Run PySpark unit tests using local mode (<code>local[2]</code>) in CI runners to validate logic prior to deploying Asset Bundles.",
         "text": "⚡ CI/CD Speed: Run PySpark unit tests using local mode ( local[2] ) in CI runners to validate logic prior to deploying Asset Bundles."
-      }
+      },
+      "failureSignature": "Unexpected latency, memory spill, or silent row drift in 🧪 Unit Testing PySpark Pipelines in CI/CD (Testing)",
+      "diagnosticMetric": "Spark UI Stages Spill/GC % or EXPLAIN FORMATTED physical plan (python)"
     }
   ]
 }

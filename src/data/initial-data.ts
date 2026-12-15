@@ -1,408 +1,421 @@
-import { CONTENT_COUNTS, formatContentCount } from "@/data/content-counts";
+import { CONTENT_COUNTS } from "@/data/content-counts";
 // Auto-generated lean initial datasets for sub-50ms SSR without loading multi-megabyte JSONs
-import type { UnifiedQuestion, ArchitectureQuestion, Concept } from '@/types/data';
+import type { UnifiedQuestion, ArchitectureQuestion, Concept } from "@/types/data";
 
 export const TOTAL_QA_COUNT = CONTENT_COUNTS.qa;
 export const INITIAL_QA_ITEMS: UnifiedQuestion[] = ([
   {
-    "id": "sdlc-qa-001",
-    "question": "How do you implement and enforce project intake and problem statement in an enterprise data engineering lifecycle? Explain the architecture, failure modes, and governance controls.",
-    "answer": "In enterprise data engineering, \"Project intake and problem statement\" serves as a mission-critical control within the Product Discovery & Work Shaping phase. Grounded in NIST SSDF PO.1 & Google Cloud Well-Architected Framework (Operational Excellence), this control establishes rigorous guardrails for problem framing, baseline measurement, stakeholder mapping, and scoping boundaries.\n\n### 1. Architecture & Implementation Mechanics\nAt an architectural level, Record the user or business problem, current workaround, affected decisions, and why the work matters now. Teams establish this control by standardizing operational workflows across the platform stack. This includes integrating automated checks into pipeline orchestration, defining clear interface specifications, and binding data assets to verifiable metadata records. For example, during execution, metadata is captured directly into the platform catalog (e.g., Unity Catalog, Purview, or Data Catalog) to verify that ownership, schemas, and operational boundaries conform to enterprise standards.\n\n### 2. Failure Modes & Blast Radius\nNeglecting this control introduces significant systemic risk: pipelines suffer from uncoordinated breaking changes, unmonitored schema drift, orphan compute resources, or compliance exposure. When upstream or downstream dependencies fail to adhere to \"Project intake and problem statement\", failure blast radius expands across downstream analytical models, dashboard consumers, and machine learning feature stores, leading to costly data contamination or silent pipeline degradation.\n\n### 3. Production Verification & Metrics\nTo ensure continuous enforcement, production teams institute automated quality gates: (a) CI/CD pre-merge validation, (b) continuous monitoring with explicit SLO thresholds, and (c) quarterly governance audits. Success is quantified through measurable key performance indicators including mean time to detect (MTTD), zero unmanaged breaking changes, adherence to data contract specifications, and strict compliance with the platform SLA.",
-    "difficulty": "Staff",
-    "category": "DataOps & SDLC",
-    "categoryLabel": "DataOps & SDLC",
-    "niche": "Product Discovery & Work Shaping",
-    "domain": "DataOps & Architecture Governance",
-    "subdomain": "Discovery",
-    "source": "Enterprise SDLC 360°",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Enterprise SDLC",
-    "code": "",
+    "id": "de-oral-cursor-crash-idempotency",
+    "question": "A pipeline wrote 420k rows to Gold, crashed before updating its watermark cursor, and retried while a backfill ran. How do you diagnose, recover, and prevent recurrence across SQL, Streaming, and dbt?",
+    "answer": "**Diagnosis:** Distinct `ingestion_run_id` values for the same `payment_id` prove duplicate batch writes; a single `run_id` with multiplied rows proves join fan-out.\n\n**Engine Comparison:**\n- **SQL Warehouse**: Wrap target `MERGE` and cursor advance in one `BEGIN TRAN ... COMMIT TRAN`.\n- **Structured Streaming**: Use Delta `txnAppId` + `txnVersion` (epoch ID) so replayed micro-batches commit at most once.\n- **dbt Incremental**: Switch from `append` to `merge` or `insert_overwrite` with a `unique_key` and serialize overlapping backfills.",
+    "difficulty": "HARD",
+    "category": "DATA ENGINEERING",
+    "categoryLabel": "DATA ENGINEERING",
+    "niche": "Idempotency & Crash Recovery",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Reliability & Recovery",
+    "source": "Worked Interview Sequence",
+    "sourceDb": "general",
+    "sourceLabel": "Data Engineering",
     "tags": [
-      "SDLC",
-      "Discovery",
-      "Project intake and problem statement",
-      "Control 001",
-      "sdlc-001",
-      "NIST SSDF",
-      "DataOps",
-      "Architecture Governance"
+      "DATA ENGINEERING",
+      "Idempotency & Crash Recovery"
     ],
-    "rubricPoints": [
-      "Explains the core architectural purpose and implementation pattern for Project intake and problem statement.",
-      "Identifies concrete failure modes, root causes, and blast radius of omitting this control.",
-      "Defines quantifiable production verification metrics, SLO targets, and automated audit mechanisms."
+    "sources": [
+      {
+        "title": "Idempotent table writes in Delta Lake",
+        "url": "https://docs.databricks.com/aws/en/delta/idempotent-writes",
+        "publisher": "Databricks Documentation",
+        "evidenceType": "documented-production-case"
+      }
     ],
-    "companyTargets": [
-      "Google",
-      "Netflix",
-      "Databricks",
-      "Snowflake",
-      "Microsoft",
-      "Amazon",
-      "Meta"
-    ],
-    "topic": "Project intake and problem statement"
+    "oralAnswer": "First confirm duplicate batch ingestion vs join fan-out by grouping on natural key + ingestion_run_id. Pause overlapping runs, rebuild affected dates from immutable Bronze into staging, verify counts/sums, and atomically replace partitions. Permanently eliminate split-brain commits using single-transaction SQL MERGE+cursor updates, Delta txnAppId/txnVersion for streaming, and merge/insert_overwrite + concurrency locks in dbt.",
+    "misconception": "Thinking retry logic alone makes a pipeline reliable when the underlying sink uses blind APPEND mode.",
+    "followUps": [
+      {
+        "level": "L3",
+        "prompt": "How do you prevent a historical 7-day backfill from accidentally moving the live watermark cursor backwards?",
+        "answer": "Advance the cursor monotonically (`CASE WHEN @batch_max > current_hwm THEN @batch_max ELSE current_hwm END`) or decouple backfill execution from the live cursor table completely."
+      }
+    ]
   },
   {
-    "id": "sdlc-qa-002",
-    "question": "How do you implement and enforce stakeholder and data-consumer map in an enterprise data engineering lifecycle? Explain the architecture, failure modes, and governance controls.",
-    "answer": "In enterprise data engineering, \"Stakeholder and data-consumer map\" serves as a mission-critical control within the Product Discovery & Work Shaping phase. Grounded in NIST SSDF PO.1 & Google Cloud Well-Architected Framework (Operational Excellence), this control establishes rigorous guardrails for problem framing, baseline measurement, stakeholder mapping, and scoping boundaries.\n\n### 1. Architecture & Implementation Mechanics\nAt an architectural level, Name producer, owner, steward, operators, downstream consumers, approvers, and support contacts. Teams establish this control by standardizing operational workflows across the platform stack. This includes integrating automated checks into pipeline orchestration, defining clear interface specifications, and binding data assets to verifiable metadata records. For example, during execution, metadata is captured directly into the platform catalog (e.g., Unity Catalog, Purview, or Data Catalog) to verify that ownership, schemas, and operational boundaries conform to enterprise standards.\n\n### 2. Failure Modes & Blast Radius\nNeglecting this control introduces significant systemic risk: pipelines suffer from uncoordinated breaking changes, unmonitored schema drift, orphan compute resources, or compliance exposure. When upstream or downstream dependencies fail to adhere to \"Stakeholder and data-consumer map\", failure blast radius expands across downstream analytical models, dashboard consumers, and machine learning feature stores, leading to costly data contamination or silent pipeline degradation.\n\n### 3. Production Verification & Metrics\nTo ensure continuous enforcement, production teams institute automated quality gates: (a) CI/CD pre-merge validation, (b) continuous monitoring with explicit SLO thresholds, and (c) quarterly governance audits. Success is quantified through measurable key performance indicators including mean time to detect (MTTD), zero unmanaged breaking changes, adherence to data contract specifications, and strict compliance with the platform SLA.",
-    "difficulty": "Staff",
-    "category": "DataOps & SDLC",
-    "categoryLabel": "DataOps & SDLC",
-    "niche": "Product Discovery & Work Shaping",
-    "domain": "DataOps & Architecture Governance",
-    "subdomain": "Discovery",
-    "source": "Enterprise SDLC 360°",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Enterprise SDLC",
-    "code": "",
+    "id": "de-oral-broadcast-vs-smj",
+    "question": "A Parquet dimension is 80 MB compressed on disk, yet Spark UI shows a 620 MB BroadcastExchange and jobs fail with OOM under 4 concurrent queries. Why did raising broadcastTimeout fail, and how do you decide between broadcast and SortMergeJoin?",
+    "answer": "**Mechanism:** BroadcastExchange collects rows to the driver and builds an uncompressed `UnsafeHashedRelation` broadcast to every executor. Always inspect `EXPLAIN FORMATTED` and Spark UI SQL `BroadcastExchange data size`.\n\n**Decision Rule:** Project only needed join/attribute columns and push filters BEFORE joining. If observed post-pruning `concurrent_queries × exchange_bytes` still threatens driver or executor memory headroom, remove forced `broadcast()` hints and let SortMergeJoin + AQE handle the join safely.",
+    "difficulty": "HARD",
+    "category": "SPARK & DATABRICKS",
+    "categoryLabel": "SPARK & DATABRICKS",
+    "niche": "Broadcast Decision & OOM Prevention",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Spark Join Strategies",
+    "source": "Worked Interview Sequence",
+    "sourceDb": "general",
+    "sourceLabel": "Data Engineering",
     "tags": [
-      "SDLC",
-      "Discovery",
-      "Stakeholder and data-consumer map",
-      "Control 002",
-      "sdlc-002",
-      "NIST SSDF",
-      "DataOps",
-      "Architecture Governance"
+      "SPARK & DATABRICKS",
+      "Broadcast Decision & OOM Prevention"
     ],
-    "rubricPoints": [
-      "Explains the core architectural purpose and implementation pattern for Stakeholder and data-consumer map.",
-      "Identifies concrete failure modes, root causes, and blast radius of omitting this control.",
-      "Defines quantifiable production verification metrics, SLO targets, and automated audit mechanisms."
+    "sources": [
+      {
+        "title": "Spark SQL Performance Tuning",
+        "url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html",
+        "publisher": "Apache Spark Documentation",
+        "evidenceType": "documented-production-case"
+      }
     ],
-    "companyTargets": [
-      "Google",
-      "Netflix",
-      "Databricks",
-      "Snowflake",
-      "Microsoft",
-      "Amazon",
-      "Meta"
-    ],
-    "topic": "Stakeholder and data-consumer map"
+    "oralAnswer": "Compressed Parquet size misleads: deserialised into a JVM hash map it inflated nearly 8x to 620 MB, and 4 concurrent queries hold ~2.48 GB of broadcast memory per executor plus driver heap pressure. Raising broadcastTimeout never cures memory exhaustion. Measure projected columns, post-filter selectivity, driver headroom, and fact shuffle skew — prune/filter the dimension first or switch to SortMergeJoin with AQE.",
+    "misconception": "Comparing compressed disk file size to `autoBroadcastJoinThreshold` or increasing `broadcastTimeout` when the root cause is memory exhaustion.",
+    "followUps": [
+      {
+        "level": "L4",
+        "prompt": "What condition would reverse your choice back to BroadcastHashJoin?",
+        "answer": "If pruning 26 unused wide string columns and filtering active rows shrinks the observed BroadcastExchange from 620 MB down to <50 MB while the fact table is multi-TB and unbucketed, pruned broadcast eliminates a massive network shuffle safely."
+      }
+    ]
   },
   {
-    "id": "sdlc-qa-003",
-    "question": "How do you implement and enforce value hypothesis and baseline in an enterprise data engineering lifecycle? Explain the architecture, failure modes, and governance controls.",
-    "answer": "In enterprise data engineering, \"Value hypothesis and baseline\" serves as a mission-critical control within the Product Discovery & Work Shaping phase. Grounded in NIST SSDF PO.1 & Google Cloud Well-Architected Framework (Operational Excellence), this control establishes rigorous guardrails for problem framing, baseline measurement, stakeholder mapping, and scoping boundaries.\n\n### 1. Architecture & Implementation Mechanics\nAt an architectural level, Define the expected outcome and measure the current state before implementation. Teams establish this control by standardizing operational workflows across the platform stack. This includes integrating automated checks into pipeline orchestration, defining clear interface specifications, and binding data assets to verifiable metadata records. For example, during execution, metadata is captured directly into the platform catalog (e.g., Unity Catalog, Purview, or Data Catalog) to verify that ownership, schemas, and operational boundaries conform to enterprise standards.\n\n### 2. Failure Modes & Blast Radius\nNeglecting this control introduces significant systemic risk: pipelines suffer from uncoordinated breaking changes, unmonitored schema drift, orphan compute resources, or compliance exposure. When upstream or downstream dependencies fail to adhere to \"Value hypothesis and baseline\", failure blast radius expands across downstream analytical models, dashboard consumers, and machine learning feature stores, leading to costly data contamination or silent pipeline degradation.\n\n### 3. Production Verification & Metrics\nTo ensure continuous enforcement, production teams institute automated quality gates: (a) CI/CD pre-merge validation, (b) continuous monitoring with explicit SLO thresholds, and (c) quarterly governance audits. Success is quantified through measurable key performance indicators including mean time to detect (MTTD), zero unmanaged breaking changes, adherence to data contract specifications, and strict compliance with the platform SLA.",
-    "difficulty": "Staff",
-    "category": "DataOps & SDLC",
-    "categoryLabel": "DataOps & SDLC",
-    "niche": "Product Discovery & Work Shaping",
-    "domain": "DataOps & Architecture Governance",
-    "subdomain": "Discovery",
-    "source": "Enterprise SDLC 360°",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Enterprise SDLC",
-    "code": "",
+    "id": "de-oral-cdc-ties-deletes",
+    "question": "How do you compute the latest live status per order from out-of-order CDC events with tied timestamps, deletes, and replays — and prevent late updates from resurrecting deleted orders?",
+    "answer": "**Mechanism:** Ranking before filtering deletes ensures a newer DELETE suppresses an older UPSERT. Using `DENSE_RANK() = 1` over distinct `(order_id, utc, seq, op, status)` also detects conflicting payloads on the exact same ordering key so they route to quarantine rather than silently falling back to an older sequence.\n\n**Cross-Batch Safety:** Retain soft-delete tombstones (`is_deleted = true, last_utc, last_seq`) until past the maximum upstream replay + late-arrival SLA, and guard ingestion against replays older than the tombstone purge horizon.",
+    "difficulty": "HARD",
+    "category": "DATA ENGINEERING",
+    "categoryLabel": "DATA ENGINEERING",
+    "niche": "CDC Deduplication, Ties & Tombstones",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "CDC & Replay Safety",
+    "source": "Worked Interview Sequence",
+    "sourceDb": "general",
+    "sourceLabel": "Data Engineering",
     "tags": [
-      "SDLC",
-      "Discovery",
-      "Value hypothesis and baseline",
-      "Control 003",
-      "sdlc-003",
-      "NIST SSDF",
-      "DataOps",
-      "Architecture Governance"
+      "DATA ENGINEERING",
+      "CDC Deduplication, Ties & Tombstones"
     ],
-    "rubricPoints": [
-      "Explains the core architectural purpose and implementation pattern for Value hypothesis and baseline.",
-      "Identifies concrete failure modes, root causes, and blast radius of omitting this control.",
-      "Defines quantifiable production verification metrics, SLO targets, and automated audit mechanisms."
+    "sources": [
+      {
+        "title": "row_number ranking window function",
+        "url": "https://docs.databricks.com/gcp/en/sql/language-manual/functions/row_number",
+        "publisher": "Databricks Documentation",
+        "evidenceType": "documented-production-case"
+      }
     ],
-    "companyTargets": [
-      "Google",
-      "Netflix",
-      "Databricks",
-      "Snowflake",
-      "Microsoft",
-      "Amazon",
-      "Meta"
-    ],
-    "topic": "Value hypothesis and baseline"
+    "oralAnswer": "Quarantine NULL keys first, deduplicate exact replays, then rank ALL operations (including DELETE) per order_id using (event_ts DESC, source_seq DESC) before suppressing winning deletes. Across batches, persist soft-delete tombstones (or a last-applied-version store) and guard MERGE so older events never overwrite a newer committed (event_ts, seq).",
+    "misconception": "Filtering `WHERE op <> 'DELETE'` before ROW_NUMBER() or physically deleting rows from Silver without retaining version ordering metadata.",
+    "followUps": [
+      {
+        "level": "L3",
+        "prompt": "What if two rows arrive with the exact same (order_id, utc, seq) but one says PAID and one says CANCELLED?",
+        "answer": "Never pick arbitrarily and never fall back to seq-1. Quarantine both rows as a conflicting payload and hold that order for reconciliation."
+      },
+      {
+        "level": "L4",
+        "prompt": "At 50,000 events/s (800 B each) with 5x peaks, what is the raw daily volume and how do you run a 48h replay without missing a 2-minute live SLA?",
+        "answer": "40 MB/s sustained, 3.456 TB/day raw, 200 MB/s peak, and 6.912 TB for a 48h replay. Isolate the replay onto a dedicated batch cluster reading immutable Bronze into a reconciled staging merge rather than saturating the live Kafka consumer."
+      }
+    ]
   },
   {
-    "id": "sdlc-qa-004",
-    "question": "How do you implement and enforce prioritization and dependency map in an enterprise data engineering lifecycle? Explain the architecture, failure modes, and governance controls.",
-    "answer": "In enterprise data engineering, \"Prioritization and dependency map\" serves as a mission-critical control within the Product Discovery & Work Shaping phase. Grounded in NIST SSDF PO.1 & Google Cloud Well-Architected Framework (Operational Excellence), this control establishes rigorous guardrails for problem framing, baseline measurement, stakeholder mapping, and scoping boundaries.\n\n### 1. Architecture & Implementation Mechanics\nAt an architectural level, Rank work against value, risk, cost of delay, platform dependencies, and team capacity. Teams establish this control by standardizing operational workflows across the platform stack. This includes integrating automated checks into pipeline orchestration, defining clear interface specifications, and binding data assets to verifiable metadata records. For example, during execution, metadata is captured directly into the platform catalog (e.g., Unity Catalog, Purview, or Data Catalog) to verify that ownership, schemas, and operational boundaries conform to enterprise standards.\n\n### 2. Failure Modes & Blast Radius\nNeglecting this control introduces significant systemic risk: pipelines suffer from uncoordinated breaking changes, unmonitored schema drift, orphan compute resources, or compliance exposure. When upstream or downstream dependencies fail to adhere to \"Prioritization and dependency map\", failure blast radius expands across downstream analytical models, dashboard consumers, and machine learning feature stores, leading to costly data contamination or silent pipeline degradation.\n\n### 3. Production Verification & Metrics\nTo ensure continuous enforcement, production teams institute automated quality gates: (a) CI/CD pre-merge validation, (b) continuous monitoring with explicit SLO thresholds, and (c) quarterly governance audits. Success is quantified through measurable key performance indicators including mean time to detect (MTTD), zero unmanaged breaking changes, adherence to data contract specifications, and strict compliance with the platform SLA.",
-    "difficulty": "Staff",
-    "category": "DataOps & SDLC",
-    "categoryLabel": "DataOps & SDLC",
-    "niche": "Product Discovery & Work Shaping",
-    "domain": "DataOps & Architecture Governance",
-    "subdomain": "Discovery",
-    "source": "Enterprise SDLC 360°",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Enterprise SDLC",
-    "code": "",
+    "id": "scraped-q-1",
+    "question": "Can you explain the process of ETL (Extract, Transform, Load) and how you have used it in your previous projects?",
+    "answer": "In my previous projects, I have extensively used ETL processes to extract data from various sources, transform it based on business rules, and load it into the target data warehouse. The process starts with extracting data from source systems such as databases or APIs. This can be done using SQL queries or programming languages like Python or Pyspark. Once the data is extracted, it goes through a series of transformations like cleaning, filtering, aggregating, or joining. These transformations are performed using SQL or programming languages like Python or Pyspark. Finally, the transformed data is loaded into the target data warehouse using tools like Azure Data Factory, AWS Glue, or custom scripts. I have experience working with Azure Data Factory and have designed pipelines to schedule and orchestrate the ETL process. Overall, ETL plays a crucial role in data engineering as it ensures data quality, consistency, and availability for downstream analytics and reporting.",
+    "difficulty": "MEDIUM",
+    "category": "Big Data",
+    "categoryLabel": "Big Data",
+    "niche": "",
+    "domain": "Big Data",
+    "subdomain": "",
+    "source": "General Data Engineering",
+    "sourceDb": "general",
+    "sourceLabel": "Data Engineering",
     "tags": [
-      "SDLC",
-      "Discovery",
-      "Prioritization and dependency map",
-      "Control 004",
-      "sdlc-004",
-      "NIST SSDF",
-      "DataOps",
-      "Architecture Governance"
+      "Big Data",
+      ""
     ],
-    "rubricPoints": [
-      "Explains the core architectural purpose and implementation pattern for Prioritization and dependency map.",
-      "Identifies concrete failure modes, root causes, and blast radius of omitting this control.",
-      "Defines quantifiable production verification metrics, SLO targets, and automated audit mechanisms."
-    ],
-    "companyTargets": [
-      "Google",
-      "Netflix",
-      "Databricks",
-      "Snowflake",
-      "Microsoft",
-      "Amazon",
-      "Meta"
-    ],
-    "topic": "Prioritization and dependency map"
+    "sources": [],
+    "oralAnswer": null,
+    "misconception": null,
+    "followUps": null
   },
   {
-    "id": "sdlc-qa-005",
-    "question": "How do you implement and enforce data product scope and boundaries in an enterprise data engineering lifecycle? Explain the architecture, failure modes, and governance controls.",
-    "answer": "In enterprise data engineering, \"Data product scope and boundaries\" serves as a mission-critical control within the Product Discovery & Work Shaping phase. Grounded in NIST SSDF PO.1 & Google Cloud Well-Architected Framework (Operational Excellence), this control establishes rigorous guardrails for problem framing, baseline measurement, stakeholder mapping, and scoping boundaries.\n\n### 1. Architecture & Implementation Mechanics\nAt an architectural level, State included sources, outputs, transformations, consumers, exclusions, and explicit ownership boundaries. Teams establish this control by standardizing operational workflows across the platform stack. This includes integrating automated checks into pipeline orchestration, defining clear interface specifications, and binding data assets to verifiable metadata records. For example, during execution, metadata is captured directly into the platform catalog (e.g., Unity Catalog, Purview, or Data Catalog) to verify that ownership, schemas, and operational boundaries conform to enterprise standards.\n\n### 2. Failure Modes & Blast Radius\nNeglecting this control introduces significant systemic risk: pipelines suffer from uncoordinated breaking changes, unmonitored schema drift, orphan compute resources, or compliance exposure. When upstream or downstream dependencies fail to adhere to \"Data product scope and boundaries\", failure blast radius expands across downstream analytical models, dashboard consumers, and machine learning feature stores, leading to costly data contamination or silent pipeline degradation.\n\n### 3. Production Verification & Metrics\nTo ensure continuous enforcement, production teams institute automated quality gates: (a) CI/CD pre-merge validation, (b) continuous monitoring with explicit SLO thresholds, and (c) quarterly governance audits. Success is quantified through measurable key performance indicators including mean time to detect (MTTD), zero unmanaged breaking changes, adherence to data contract specifications, and strict compliance with the platform SLA.",
-    "difficulty": "Staff",
-    "category": "DataOps & SDLC",
-    "categoryLabel": "DataOps & SDLC",
-    "niche": "Product Discovery & Work Shaping",
-    "domain": "DataOps & Architecture Governance",
-    "subdomain": "Discovery",
-    "source": "Enterprise SDLC 360°",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Enterprise SDLC",
-    "code": "",
+    "id": "scraped-q-2",
+    "question": "Can you explain your experience with ETL orchestration and scheduling tools?",
+    "answer": "In my previous projects, I have utilized ETL orchestration and scheduling tools to automate and manage the ETL processes. I have hands-on experience with tools like Airflow and Azure Data Factory. With Airflow, I have designed workflows and DAGs (Directed Acyclic Graphs) to define and schedule ETL tasks. I have used it for dependencies management, error handling, and retry mechanisms. Azure Data Factory, on the other hand, provides a serverless ETL and data integration service in the cloud. I have used it to create and manage data pipelines, define data flows, and schedule the execution of ETL jobs. These tools have helped me streamline the ETL process, ensure data accuracy, and save time through automation. Overall, my experience with ETL orchestration and scheduling tools has been instrumental in efficient data processing and management.",
+    "difficulty": "MEDIUM",
+    "category": "ETL & Pipelines",
+    "categoryLabel": "ETL & Pipelines",
+    "niche": "",
+    "domain": "ETL & Pipelines",
+    "subdomain": "",
+    "source": "General Data Engineering",
+    "sourceDb": "general",
+    "sourceLabel": "Data Engineering",
     "tags": [
-      "SDLC",
-      "Discovery",
-      "Data product scope and boundaries",
-      "Control 005",
-      "sdlc-005",
-      "NIST SSDF",
-      "DataOps",
-      "Architecture Governance"
+      "ETL & Pipelines",
+      ""
     ],
-    "rubricPoints": [
-      "Explains the core architectural purpose and implementation pattern for Data product scope and boundaries.",
-      "Identifies concrete failure modes, root causes, and blast radius of omitting this control.",
-      "Defines quantifiable production verification metrics, SLO targets, and automated audit mechanisms."
-    ],
-    "companyTargets": [
-      "Google",
-      "Netflix",
-      "Databricks",
-      "Snowflake",
-      "Microsoft",
-      "Amazon",
-      "Meta"
-    ],
-    "topic": "Data product scope and boundaries"
+    "sources": [],
+    "oralAnswer": null,
+    "misconception": null,
+    "followUps": null
   },
   {
-    "id": "sdlc-qa-006",
-    "question": "How do you implement and enforce source authority and usage rights in an enterprise data engineering lifecycle? Explain the architecture, failure modes, and governance controls.",
-    "answer": "In enterprise data engineering, \"Source authority and usage rights\" serves as a mission-critical control within the Product Discovery & Work Shaping phase. Grounded in NIST SSDF PO.1 & Google Cloud Well-Architected Framework (Operational Excellence), this control establishes rigorous guardrails for problem framing, baseline measurement, stakeholder mapping, and scoping boundaries.\n\n### 1. Architecture & Implementation Mechanics\nAt an architectural level, Confirm source owner, access permission, licensing, permitted purpose, and operational contact. Teams establish this control by standardizing operational workflows across the platform stack. This includes integrating automated checks into pipeline orchestration, defining clear interface specifications, and binding data assets to verifiable metadata records. For example, during execution, metadata is captured directly into the platform catalog (e.g., Unity Catalog, Purview, or Data Catalog) to verify that ownership, schemas, and operational boundaries conform to enterprise standards.\n\n### 2. Failure Modes & Blast Radius\nNeglecting this control introduces significant systemic risk: pipelines suffer from uncoordinated breaking changes, unmonitored schema drift, orphan compute resources, or compliance exposure. When upstream or downstream dependencies fail to adhere to \"Source authority and usage rights\", failure blast radius expands across downstream analytical models, dashboard consumers, and machine learning feature stores, leading to costly data contamination or silent pipeline degradation.\n\n### 3. Production Verification & Metrics\nTo ensure continuous enforcement, production teams institute automated quality gates: (a) CI/CD pre-merge validation, (b) continuous monitoring with explicit SLO thresholds, and (c) quarterly governance audits. Success is quantified through measurable key performance indicators including mean time to detect (MTTD), zero unmanaged breaking changes, adherence to data contract specifications, and strict compliance with the platform SLA.",
-    "difficulty": "Staff",
-    "category": "DataOps & SDLC",
-    "categoryLabel": "DataOps & SDLC",
-    "niche": "Product Discovery & Work Shaping",
-    "domain": "DataOps & Architecture Governance",
-    "subdomain": "Discovery",
-    "source": "Enterprise SDLC 360°",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Enterprise SDLC",
-    "code": "",
+    "id": "scraped-q-3",
+    "question": "How have you used SQL and database management systems in your previous projects as a Data Engineer?",
+    "answer": "As a Data Engineer, SQL and database management systems have been an integral part of my work. I am proficient in writing complex SQL queries to retrieve, manipulate, and analyze data from relational databases such as SQL Server and MySQL. I have used SQL to perform various tasks, including data extraction, data transformation, data loading, and data validation. Additionally, I have experience in database design, creating tables, indexes, and views for efficient data storage and retrieval. I have optimized SQL queries by using indexes, query tuning, and performance optimization techniques. SQL Server Management Studio and MySQL Workbench have been my go-to tools for database management. In summary, SQL and database management systems are essential tools for a Data Engineer, and I have leveraged them extensively in my previous projects.",
+    "difficulty": "HARD",
+    "category": "ETL & Pipelines",
+    "categoryLabel": "ETL & Pipelines",
+    "niche": "",
+    "domain": "ETL & Pipelines",
+    "subdomain": "",
+    "source": "General Data Engineering",
+    "sourceDb": "general",
+    "sourceLabel": "Data Engineering",
     "tags": [
-      "SDLC",
-      "Discovery",
-      "Source authority and usage rights",
-      "Control 006",
-      "sdlc-006",
-      "NIST SSDF",
-      "DataOps",
-      "Architecture Governance"
+      "ETL & Pipelines",
+      ""
     ],
-    "rubricPoints": [
-      "Explains the core architectural purpose and implementation pattern for Source authority and usage rights.",
-      "Identifies concrete failure modes, root causes, and blast radius of omitting this control.",
-      "Defines quantifiable production verification metrics, SLO targets, and automated audit mechanisms."
-    ],
-    "companyTargets": [
-      "Google",
-      "Netflix",
-      "Databricks",
-      "Snowflake",
-      "Microsoft",
-      "Amazon",
-      "Meta"
-    ],
-    "topic": "Source authority and usage rights"
+    "sources": [],
+    "oralAnswer": null,
+    "misconception": null,
+    "followUps": null
   },
   {
-    "id": "sdlc-qa-007",
-    "question": "How do you implement and enforce assumptions, constraints, and risk tier in an enterprise data engineering lifecycle? Explain the architecture, failure modes, and governance controls.",
-    "answer": "In enterprise data engineering, \"Assumptions, constraints, and risk tier\" serves as a mission-critical control within the Product Discovery & Work Shaping phase. Grounded in NIST SSDF PO.1 & Google Cloud Well-Architected Framework (Operational Excellence), this control establishes rigorous guardrails for problem framing, baseline measurement, stakeholder mapping, and scoping boundaries.\n\n### 1. Architecture & Implementation Mechanics\nAt an architectural level, Make volume, residency, compliance, availability, and vendor constraints visible before design. Teams establish this control by standardizing operational workflows across the platform stack. This includes integrating automated checks into pipeline orchestration, defining clear interface specifications, and binding data assets to verifiable metadata records. For example, during execution, metadata is captured directly into the platform catalog (e.g., Unity Catalog, Purview, or Data Catalog) to verify that ownership, schemas, and operational boundaries conform to enterprise standards.\n\n### 2. Failure Modes & Blast Radius\nNeglecting this control introduces significant systemic risk: pipelines suffer from uncoordinated breaking changes, unmonitored schema drift, orphan compute resources, or compliance exposure. When upstream or downstream dependencies fail to adhere to \"Assumptions, constraints, and risk tier\", failure blast radius expands across downstream analytical models, dashboard consumers, and machine learning feature stores, leading to costly data contamination or silent pipeline degradation.\n\n### 3. Production Verification & Metrics\nTo ensure continuous enforcement, production teams institute automated quality gates: (a) CI/CD pre-merge validation, (b) continuous monitoring with explicit SLO thresholds, and (c) quarterly governance audits. Success is quantified through measurable key performance indicators including mean time to detect (MTTD), zero unmanaged breaking changes, adherence to data contract specifications, and strict compliance with the platform SLA.",
-    "difficulty": "Staff",
-    "category": "DataOps & SDLC",
-    "categoryLabel": "DataOps & SDLC",
-    "niche": "Product Discovery & Work Shaping",
-    "domain": "DataOps & Architecture Governance",
-    "subdomain": "Discovery",
-    "source": "Enterprise SDLC 360°",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Enterprise SDLC",
-    "code": "",
+    "id": "scraped-q-4",
+    "question": "Explain your experience in working with big data technologies like Hadoop and Spark.",
+    "answer": "I have worked extensively with big data technologies like Hadoop and Spark in my previous projects. As a Data Engineer, I have used Hadoop for distributed storage and processing of large datasets. I have experience working with Hadoop Distributed File System (HDFS) for data storage and have implemented data ingestion pipelines using tools like Azure Event Hubs / Kafka (legacy Flume) or custom scripts. I have also used Spark for distributed data processing and analytics. In Spark, I have worked with SparkSQL for querying structured data, Spark Streaming for real-time data processing, and Spark MLlib for machine learning tasks. I have used Scala or Python to write Spark code depending on the project requirements. Additionally, I have experience with Spark cluster management frameworks like YARN and Kubernetes. Overall, my experience with big data technologies has enabled me to handle large-scale data processing and analysis efficiently.",
+    "difficulty": "HARD",
+    "category": "Big Data",
+    "categoryLabel": "Big Data",
+    "niche": "",
+    "domain": "Big Data",
+    "subdomain": "",
+    "source": "General Data Engineering",
+    "sourceDb": "general",
+    "sourceLabel": "Data Engineering",
     "tags": [
-      "SDLC",
-      "Discovery",
-      "Assumptions, constraints, and risk tier",
-      "Control 007",
-      "sdlc-007",
-      "NIST SSDF",
-      "DataOps",
-      "Architecture Governance"
+      "Big Data",
+      ""
     ],
-    "rubricPoints": [
-      "Explains the core architectural purpose and implementation pattern for Assumptions, constraints, and risk tier.",
-      "Identifies concrete failure modes, root causes, and blast radius of omitting this control.",
-      "Defines quantifiable production verification metrics, SLO targets, and automated audit mechanisms."
-    ],
-    "companyTargets": [
-      "Google",
-      "Netflix",
-      "Databricks",
-      "Snowflake",
-      "Microsoft",
-      "Amazon",
-      "Meta"
-    ],
-    "topic": "Assumptions, constraints, and risk tier"
+    "sources": [],
+    "oralAnswer": null,
+    "misconception": null,
+    "followUps": null
   },
   {
-    "id": "sdlc-qa-008",
-    "question": "How do you implement and enforce incremental release and acceptance outcome in an enterprise data engineering lifecycle? Explain the architecture, failure modes, and governance controls.",
-    "answer": "In enterprise data engineering, \"Incremental release and acceptance outcome\" serves as a mission-critical control within the Product Discovery & Work Shaping phase. Grounded in NIST SSDF PO.1 & Google Cloud Well-Architected Framework (Operational Excellence), this control establishes rigorous guardrails for problem framing, baseline measurement, stakeholder mapping, and scoping boundaries.\n\n### 1. Architecture & Implementation Mechanics\nAt an architectural level, Break work into releasable slices with observable user or data outcomes. Teams establish this control by standardizing operational workflows across the platform stack. This includes integrating automated checks into pipeline orchestration, defining clear interface specifications, and binding data assets to verifiable metadata records. For example, during execution, metadata is captured directly into the platform catalog (e.g., Unity Catalog, Purview, or Data Catalog) to verify that ownership, schemas, and operational boundaries conform to enterprise standards.\n\n### 2. Failure Modes & Blast Radius\nNeglecting this control introduces significant systemic risk: pipelines suffer from uncoordinated breaking changes, unmonitored schema drift, orphan compute resources, or compliance exposure. When upstream or downstream dependencies fail to adhere to \"Incremental release and acceptance outcome\", failure blast radius expands across downstream analytical models, dashboard consumers, and machine learning feature stores, leading to costly data contamination or silent pipeline degradation.\n\n### 3. Production Verification & Metrics\nTo ensure continuous enforcement, production teams institute automated quality gates: (a) CI/CD pre-merge validation, (b) continuous monitoring with explicit SLO thresholds, and (c) quarterly governance audits. Success is quantified through measurable key performance indicators including mean time to detect (MTTD), zero unmanaged breaking changes, adherence to data contract specifications, and strict compliance with the platform SLA.",
-    "difficulty": "Staff",
-    "category": "DataOps & SDLC",
-    "categoryLabel": "DataOps & SDLC",
-    "niche": "Product Discovery & Work Shaping",
-    "domain": "DataOps & Architecture Governance",
-    "subdomain": "Discovery",
-    "source": "Enterprise SDLC 360°",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Enterprise SDLC",
-    "code": "",
+    "id": "scraped-q-5",
+    "question": "Have you worked with cloud-based data platforms like Azure Data Lake or AWS S3? If so, explain your experience and use cases.",
+    "answer": "Yes, I have worked with cloud-based data platforms like Azure Data Lake and AWS S3 in my previous projects. These platforms provide scalable and reliable cloud storage for big data analytics. I have used Azure Data Lake Storage Gen2 (ADLS Gen2) to store and analyze large volumes of structured and unstructured data. It offers seamless integration with other Azure services like Azure Data Factory and Azure Databricks. For example, I have built data ingestion pipelines using Azure Data Factory to bring data from on-premises sources into Azure Data Lake. I have also used AWS S3 for cloud-based data storage and have integrated it with AWS Glue for ETL processes. These platforms have provided me with the flexibility to handle large datasets, perform parallel processing, and leverage cloud-based resources for data engineering tasks.",
+    "difficulty": "MEDIUM",
+    "category": "Big Data",
+    "categoryLabel": "Big Data",
+    "niche": "",
+    "domain": "Big Data",
+    "subdomain": "",
+    "source": "General Data Engineering",
+    "sourceDb": "general",
+    "sourceLabel": "Data Engineering",
     "tags": [
-      "SDLC",
-      "Discovery",
-      "Incremental release and acceptance outcome",
-      "Control 008",
-      "sdlc-008",
-      "NIST SSDF",
-      "DataOps",
-      "Architecture Governance"
+      "Big Data",
+      ""
     ],
-    "rubricPoints": [
-      "Explains the core architectural purpose and implementation pattern for Incremental release and acceptance outcome.",
-      "Identifies concrete failure modes, root causes, and blast radius of omitting this control.",
-      "Defines quantifiable production verification metrics, SLO targets, and automated audit mechanisms."
-    ],
-    "companyTargets": [
-      "Google",
-      "Netflix",
-      "Databricks",
-      "Snowflake",
-      "Microsoft",
-      "Amazon",
-      "Meta"
-    ],
-    "topic": "Incremental release and acceptance outcome"
+    "sources": [],
+    "oralAnswer": null,
+    "misconception": null,
+    "followUps": null
   },
   {
-    "id": "sdlc-qa-009",
-    "question": "How do you implement and enforce functional and transformation rules in an enterprise data engineering lifecycle? Explain the architecture, failure modes, and governance controls.",
-    "answer": "In enterprise data engineering, \"Functional and transformation rules\" serves as a mission-critical control within the Requirements, Contracts & Acceptance phase. Grounded in NIST SSDF PO.2 & Enterprise Data Mesh Architectural Governance, this control establishes rigorous guardrails for data contracts, schema compatibility policies, SLA/SLO definition, and access governance.\n\n### 1. Architecture & Implementation Mechanics\nAt an architectural level, Specify filters, joins, deduplication, calculations, edge cases, and authoritative business definitions. Teams establish this control by standardizing operational workflows across the platform stack. This includes integrating automated checks into pipeline orchestration, defining clear interface specifications, and binding data assets to verifiable metadata records. For example, during execution, metadata is captured directly into the platform catalog (e.g., Unity Catalog, Purview, or Data Catalog) to verify that ownership, schemas, and operational boundaries conform to enterprise standards.\n\n### 2. Failure Modes & Blast Radius\nNeglecting this control introduces significant systemic risk: pipelines suffer from uncoordinated breaking changes, unmonitored schema drift, orphan compute resources, or compliance exposure. When upstream or downstream dependencies fail to adhere to \"Functional and transformation rules\", failure blast radius expands across downstream analytical models, dashboard consumers, and machine learning feature stores, leading to costly data contamination or silent pipeline degradation.\n\n### 3. Production Verification & Metrics\nTo ensure continuous enforcement, production teams institute automated quality gates: (a) CI/CD pre-merge validation, (b) continuous monitoring with explicit SLO thresholds, and (c) quarterly governance audits. Success is quantified through measurable key performance indicators including mean time to detect (MTTD), zero unmanaged breaking changes, adherence to data contract specifications, and strict compliance with the platform SLA.",
-    "difficulty": "Staff",
-    "category": "DataOps & SDLC",
-    "categoryLabel": "DataOps & SDLC",
-    "niche": "Requirements, Contracts & Acceptance",
-    "domain": "DataOps & Architecture Governance",
-    "subdomain": "Contracts",
-    "source": "Enterprise SDLC 360°",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Enterprise SDLC",
-    "code": "",
+    "id": "scraped-q-6",
+    "question": "Explain your experience with data warehousing and dimensional modeling.",
+    "answer": "I have extensive experience with data warehousing and dimensional modeling in my previous projects. Data warehousing involves designing and implementing a centralized repository for storing large amounts of structured data. I have designed and implemented data warehouses using star schema and snowflake schema dimensional modeling techniques. To create dimensional models, I have used tools like ERwin or custom scripts to define fact tables, dimension tables, and relationships between them. I have also worked with OLAP (Online Analytical Processing) cubes for efficient analytical processing of data. Additionally, I have optimized data warehouse performance by implementing indexing strategies and partitioning methods. In summary, my experience with data warehousing and dimensional modeling has enabled me to design scalable and efficient data storage solutions.",
+    "difficulty": "HARD",
+    "category": "Big Data",
+    "categoryLabel": "Big Data",
+    "niche": "",
+    "domain": "Big Data",
+    "subdomain": "",
+    "source": "General Data Engineering",
+    "sourceDb": "general",
+    "sourceLabel": "Data Engineering",
     "tags": [
-      "SDLC",
-      "Contracts",
-      "Functional and transformation rules",
-      "Control 009",
-      "sdlc-009",
-      "NIST SSDF",
-      "DataOps",
-      "Architecture Governance"
+      "Big Data",
+      ""
     ],
-    "rubricPoints": [
-      "Explains the core architectural purpose and implementation pattern for Functional and transformation rules.",
-      "Identifies concrete failure modes, root causes, and blast radius of omitting this control.",
-      "Defines quantifiable production verification metrics, SLO targets, and automated audit mechanisms."
-    ],
-    "companyTargets": [
-      "Google",
-      "Netflix",
-      "Databricks",
-      "Snowflake",
-      "Microsoft",
-      "Amazon",
-      "Meta"
-    ],
-    "topic": "Functional and transformation rules"
+    "sources": [],
+    "oralAnswer": null,
+    "misconception": null,
+    "followUps": null
   },
   {
-    "id": "sdlc-qa-010",
-    "question": "How do you implement and enforce testable acceptance criteria in an enterprise data engineering lifecycle? Explain the architecture, failure modes, and governance controls.",
-    "answer": "In enterprise data engineering, \"Testable acceptance criteria\" serves as a mission-critical control within the Requirements, Contracts & Acceptance phase. Grounded in NIST SSDF PO.2 & Enterprise Data Mesh Architectural Governance, this control establishes rigorous guardrails for data contracts, schema compatibility policies, SLA/SLO definition, and access governance.\n\n### 1. Architecture & Implementation Mechanics\nAt an architectural level, Express expected output with examples, boundary cases, and a clear pass/fail condition. Teams establish this control by standardizing operational workflows across the platform stack. This includes integrating automated checks into pipeline orchestration, defining clear interface specifications, and binding data assets to verifiable metadata records. For example, during execution, metadata is captured directly into the platform catalog (e.g., Unity Catalog, Purview, or Data Catalog) to verify that ownership, schemas, and operational boundaries conform to enterprise standards.\n\n### 2. Failure Modes & Blast Radius\nNeglecting this control introduces significant systemic risk: pipelines suffer from uncoordinated breaking changes, unmonitored schema drift, orphan compute resources, or compliance exposure. When upstream or downstream dependencies fail to adhere to \"Testable acceptance criteria\", failure blast radius expands across downstream analytical models, dashboard consumers, and machine learning feature stores, leading to costly data contamination or silent pipeline degradation.\n\n### 3. Production Verification & Metrics\nTo ensure continuous enforcement, production teams institute automated quality gates: (a) CI/CD pre-merge validation, (b) continuous monitoring with explicit SLO thresholds, and (c) quarterly governance audits. Success is quantified through measurable key performance indicators including mean time to detect (MTTD), zero unmanaged breaking changes, adherence to data contract specifications, and strict compliance with the platform SLA.",
-    "difficulty": "Staff",
-    "category": "DataOps & SDLC",
-    "categoryLabel": "DataOps & SDLC",
-    "niche": "Requirements, Contracts & Acceptance",
-    "domain": "DataOps & Architecture Governance",
-    "subdomain": "Contracts",
-    "source": "Enterprise SDLC 360°",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Enterprise SDLC",
-    "code": "",
+    "id": "scraped-q-7",
+    "question": "Explain your experience with version control systems like Git and how you have utilized them in your previous projects.",
+    "answer": "I have extensive experience with Git, a popular version control system, in my previous projects as a Data Engineer. Git has been crucial for collaboration and tracking changes in source code and configuration files. I have used Git for managing ETL scripts, SQL queries, and configuration files related to data pipelines. With Git, I have been able to keep track of changes, maintain different versions of the code, and collaborate with team members seamlessly. I have utilized features like branching and merging to work on different features or bug fixes simultaneously. Moreover, Git has helped me maintain the integrity of the codebase and easily roll back changes if needed. In summary, Git has been a valuable tool for version control and collaboration in my data engineering projects.",
+    "difficulty": "EASY",
+    "category": "ETL & Pipelines",
+    "categoryLabel": "ETL & Pipelines",
+    "niche": "",
+    "domain": "ETL & Pipelines",
+    "subdomain": "",
+    "source": "General Data Engineering",
+    "sourceDb": "general",
+    "sourceLabel": "Data Engineering",
     "tags": [
-      "SDLC",
-      "Contracts",
-      "Testable acceptance criteria",
-      "Control 010",
-      "sdlc-010",
-      "NIST SSDF",
-      "DataOps",
-      "Architecture Governance"
+      "ETL & Pipelines",
+      ""
     ],
-    "rubricPoints": [
-      "Explains the core architectural purpose and implementation pattern for Testable acceptance criteria.",
-      "Identifies concrete failure modes, root causes, and blast radius of omitting this control.",
-      "Defines quantifiable production verification metrics, SLO targets, and automated audit mechanisms."
+    "sources": [],
+    "oralAnswer": null,
+    "misconception": null,
+    "followUps": null
+  },
+  {
+    "id": "scraped-q-8",
+    "question": "Can you explain your experience with streaming data processing and technologies like Apache Kafka or AWS Kinesis?",
+    "answer": "I have experience with streaming data processing and technologies like Apache Kafka and AWS Kinesis in my previous projects. These technologies are instrumental in handling real-time data ingestion and processing. I have worked with Apache Kafka, a distributed streaming platform, for building real-time data pipelines. I have designed Kafka producers and consumers to publish and consume data streams efficiently. For example, I have used Kafka to ingest data from IoT devices or log files into a data lake for further processing. Similarly, I have worked with AWS Kinesis, a fully managed streaming service, to collect, process, and analyze real-time streaming data. These technologies have allowed me to process continuous data streams, enable event-driven architectures, and build scalable real-time analytics solutions.",
+    "difficulty": "HARD",
+    "category": "Big Data",
+    "categoryLabel": "Big Data",
+    "niche": "",
+    "domain": "Big Data",
+    "subdomain": "",
+    "source": "General Data Engineering",
+    "sourceDb": "general",
+    "sourceLabel": "Data Engineering",
+    "tags": [
+      "Big Data",
+      ""
     ],
-    "companyTargets": [
-      "Google",
-      "Netflix",
-      "Databricks",
-      "Snowflake",
-      "Microsoft",
-      "Amazon",
-      "Meta"
+    "sources": [],
+    "oralAnswer": null,
+    "misconception": null,
+    "followUps": null
+  },
+  {
+    "id": "scraped-q-9",
+    "question": "Explain your experience with cloud computing platforms like Microsoft Azure or Amazon Web Services (AWS).",
+    "answer": "I have significant experience with cloud computing platforms like Microsoft Azure and Amazon Web Services (AWS). These platforms provide scalable and reliable infrastructure for data engineering tasks. In Azure, I have utilized services like Azure Data Factory, Azure Databricks, and Azure Synapse to build end-to-end data engineering solutions. I have created data pipelines, transformed data using Azure Databricks, and orchestrated the execution using Azure Data Factory. Similarly, in AWS, I have worked with services like AWS Glue, AWS S3, and AWS Redshift for data integration, storage, and analytics. These cloud platforms have provided me with the ability to scale resources based on demand, ensure data security, and leverage managed services for efficient data engineering.",
+    "difficulty": "MEDIUM",
+    "category": "Big Data",
+    "categoryLabel": "Big Data",
+    "niche": "",
+    "domain": "Big Data",
+    "subdomain": "",
+    "source": "General Data Engineering",
+    "sourceDb": "general",
+    "sourceLabel": "Data Engineering",
+    "tags": [
+      "Big Data",
+      ""
     ],
-    "topic": "Testable acceptance criteria"
+    "sources": [],
+    "oralAnswer": null,
+    "misconception": null,
+    "followUps": null
+  },
+  {
+    "id": "fabric-lakehouse-vs-warehouse-01",
+    "question": "When should you choose Microsoft Fabric Data Warehouse over Fabric Lakehouse, and how do OneLake Shortcuts connect both without copying data?",
+    "answer": "**Decision Matrix:**\n- **Fabric Lakehouse**: Best for PySpark/Spark SQL, Auto Loader/Notebooks, semi-structured JSON/Parquet landing, and ML. Its SQL Analytics Endpoint is **read-only** for T-SQL.\n- **Fabric Warehouse**: Best for T-SQL-first analytics teams needing full `INSERT/UPDATE/DELETE/MERGE`, multi-table transactions, and stored procedures.\n- **Zero-Copy Integration**: Mount external ADLS Gen2 / S3 Delta tables via **OneLake Shortcuts** and join across Lakehouse and Warehouse in OneLake without duplicating storage.",
+    "difficulty": "MEDIUM",
+    "category": "FABRIC",
+    "categoryLabel": "FABRIC",
+    "niche": "Lakehouse vs Warehouse Platform Choice",
+    "domain": "Data Lakehouse & Architecture",
+    "subdomain": "Microsoft Fabric Engines",
+    "source": "Production Fabric Operations Bank",
+    "sourceDb": "fabric_pbi",
+    "sourceLabel": "Fabric & PBI",
+    "tags": [
+      "FABRIC",
+      "Lakehouse vs Warehouse Platform Choice"
+    ],
+    "sources": [
+      {
+        "title": "Fabric decision guide: choose a data store",
+        "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store",
+        "publisher": "Microsoft Learn",
+        "evidenceType": "documented-production-case"
+      }
+    ],
+    "oralAnswer": "Choose Fabric Lakehouse for Spark/Python engineering, unstructured files, and Delta pipelines; choose Fabric Warehouse when T-SQL teams need full multi-table ACID transactions, stored procedures, and T-SQL DML. Both store open Delta Parquet on OneLake and read each other zero-copy via OneLake Shortcuts or cross-database queries.",
+    "misconception": "Copying data between Lakehouse and Warehouse via Data Pipelines instead of referencing Delta tables directly over OneLake.",
+    "followUps": [
+      {
+        "level": "L3",
+        "prompt": "What breaks if you apply RLS on the Fabric Warehouse SQL layer while granting workspace Member access to OneLake files?",
+        "answer": "Workspace Contributors/Members can read underlying Parquet files directly via Spark/OneLake, bypassing SQL-only RLS. Enforce least-privilege Viewer roles + OneLake Security (object/folder-level RBAC) alongside semantic model RLS."
+      }
+    ]
+  },
+  {
+    "id": "fabric-directlake-fallback-01",
+    "question": "A Fabric F64 Direct Lake semantic model suddenly slows from 400 ms to 18 seconds after a nightly Spark load. How do you verify DirectQuery fallback and fix it?",
+    "answer": "**Root Cause & Verification:** Direct Lake defaults to `Automatic` fallback. When nightly streaming/append jobs leave >1,000 tiny Parquet files or breach F64's 25 GB column memory limit, framing falls back to DirectQuery against the SQL Analytics Endpoint.\n\n**Fix:** Run `OPTIMIZE gold.fact_sales VORDER`, verify `numFiles` via `DESCRIBE DETAIL`, prune high-cardinality unused string columns from the semantic model, and test with `DirectLakeBehavior = DirectLakeOnly` in staging.",
+    "difficulty": "HARD",
+    "category": "FABRIC",
+    "categoryLabel": "FABRIC",
+    "niche": "Direct Lake Guardrails & Fallback Triage",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Direct Lake & F-SKU Capacity",
+    "source": "Production Fabric Operations Bank",
+    "sourceDb": "fabric_pbi",
+    "sourceLabel": "Fabric & PBI",
+    "tags": [
+      "FABRIC",
+      "Direct Lake Guardrails & Fallback Triage"
+    ],
+    "sources": [
+      {
+        "title": "Learn about Direct Lake in Power BI and Microsoft Fabric",
+        "url": "https://learn.microsoft.com/en-us/fabric/get-started/direct-lake-overview",
+        "publisher": "Microsoft Learn",
+        "evidenceType": "documented-production-case"
+      }
+    ],
+    "oralAnswer": "Check DAX Studio Server Timings for SQL queries hitting the SQL Analytics Endpoint and inspect `DESCRIBE DETAIL` on the underlying Delta table. On F64, exceeding 1,000 Parquet files, row-group limits, or the 25 GB memory guardrail silently falls back to DirectQuery; running `OPTIMIZE table VORDER` restores Direct Lake framing.",
+    "misconception": "Blaming DAX syntax or scaling up from F64 to F128 before checking small-file counts created by uncompacted micro-batches.",
+    "followUps": [
+      {
+        "level": "L4",
+        "prompt": "How do you stop heavy nightly Spark jobs on the same F64 capacity from throttling interactive Power BI users at 09:00 AM?",
+        "answer": "Inspect Fabric Capacity Metrics App for 24-hour background smoothing carryover; isolate bursty ETL onto a dedicated pauseable F-capacity (or Databricks job compute writing to shortcutted ADLS Gen2 Delta tables) so interactive CU budgets stay protected."
+      }
+    ]
+  },
+  {
+    "id": "pbi-dax-distinct-total-01",
+    "question": "A Power BI table shows 40 unique customers in Online and 35 in Store, yet the Total row shows 60 instead of 75. Is Power BI broken, and how do you explain or adjust it?",
+    "answer": "**30-Second Answer:** DAX evaluates every visual cell independently in its own filter context. The Total row removes the Channel filter and computes `DISTINCTCOUNT(Sales[CustomerKey])` across the union of both channels. Because 15 customers bought both Online and in Store, the true unique customer count is `40 + 35 - 15 = 60`.\n\n**When to Change It:** Keep 60 if executives want true unique customers. Only if Finance explicitly wants total channel-customer touchpoints (75) should you author `SUMX(VALUES(DimChannel[Channel]), [Unique Customers])` and rename the measure clearly.",
+    "difficulty": "MEDIUM",
+    "category": "POWER BI",
+    "categoryLabel": "POWER BI",
+    "niche": "DAX Filter Context & Non-Additive Totals",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "DAX Evaluation Context",
+    "source": "Production BI & DAX Interview Bank",
+    "sourceDb": "fabric_pbi",
+    "sourceLabel": "Fabric & PBI",
+    "tags": [
+      "POWER BI",
+      "DAX Filter Context & Non-Additive Totals"
+    ],
+    "sources": [
+      {
+        "title": "Learn DAX basics in Power BI Desktop",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-quickstart-learn-dax-basics",
+        "publisher": "Microsoft Learn",
+        "evidenceType": "documented-production-case"
+      }
+    ],
+    "oralAnswer": "No — Power BI is mathematically right. DAX does not sum visual rows; it re-evaluates DISTINCTCOUNT(CustomerKey) in the Total row's unfiltered channel context, where 15 omnichannel customers bought in both channels (40 + 35 - 15 = 60).",
+    "misconception": "Assuming visual totals always equal the arithmetic sum of displayed rows or blindly wrapping every measure in SUMX without verifying business intent.",
+    "followUps": [
+      {
+        "level": "L3",
+        "prompt": "What happens if an inactive relationship exists between OrderDate and ShipDate and you write CALCULATE([Revenue], USERELATIONSHIP(Sales[ShipDate], DimDate[Date]))?",
+        "answer": "USERELATIONSHIP temporarily activates the inactive ShipDate relationship strictly inside that CALCULATE filter context while deactivating the default OrderDate relationship for that evaluation."
+      }
+    ]
   },
   {
     "id": "adf-ir-1",
@@ -417,13 +430,14 @@ export const INITIAL_QA_ITEMS: UnifiedQuestion[] = ([
     "source": "Core Architect",
     "sourceDb": "fabric_pbi",
     "sourceLabel": "Fabric & PBI",
-    "code": "",
     "tags": [
+      "ADF",
       "Integration Runtimes & Hybrid Network Security Architecture"
     ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
+    "sources": [],
+    "oralAnswer": null,
+    "misconception": null,
+    "followUps": null
   },
   {
     "id": "adf-ir-2",
@@ -438,13 +452,14 @@ export const INITIAL_QA_ITEMS: UnifiedQuestion[] = ([
     "source": "Core Architect",
     "sourceDb": "fabric_pbi",
     "sourceLabel": "Fabric & PBI",
-    "code": "",
     "tags": [
+      "ADF",
       "Integration Runtimes & Hybrid Network Security Architecture"
     ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
+    "sources": [],
+    "oralAnswer": null,
+    "misconception": null,
+    "followUps": null
   },
   {
     "id": "adf-ir-3",
@@ -459,13 +474,14 @@ export const INITIAL_QA_ITEMS: UnifiedQuestion[] = ([
     "source": "Core Architect",
     "sourceDb": "fabric_pbi",
     "sourceLabel": "Fabric & PBI",
-    "code": "",
     "tags": [
+      "ADF",
       "Integration Runtimes & Hybrid Network Security Architecture"
     ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
+    "sources": [],
+    "oralAnswer": null,
+    "misconception": null,
+    "followUps": null
   },
   {
     "id": "adf-ir-4",
@@ -480,13 +496,14 @@ export const INITIAL_QA_ITEMS: UnifiedQuestion[] = ([
     "source": "Core Architect",
     "sourceDb": "fabric_pbi",
     "sourceLabel": "Fabric & PBI",
-    "code": "",
     "tags": [
+      "ADF",
       "Integration Runtimes & Hybrid Network Security Architecture"
     ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
+    "sources": [],
+    "oralAnswer": null,
+    "misconception": null,
+    "followUps": null
   },
   {
     "id": "adf-ir-5",
@@ -501,13 +518,14 @@ export const INITIAL_QA_ITEMS: UnifiedQuestion[] = ([
     "source": "Core Architect",
     "sourceDb": "fabric_pbi",
     "sourceLabel": "Fabric & PBI",
-    "code": "",
     "tags": [
+      "ADF",
       "Integration Runtimes & Hybrid Network Security Architecture"
     ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
+    "sources": [],
+    "oralAnswer": null,
+    "misconception": null,
+    "followUps": null
   },
   {
     "id": "adf-ir-6",
@@ -522,13 +540,14 @@ export const INITIAL_QA_ITEMS: UnifiedQuestion[] = ([
     "source": "Core Architect",
     "sourceDb": "fabric_pbi",
     "sourceLabel": "Fabric & PBI",
-    "code": "",
     "tags": [
+      "ADF",
       "Integration Runtimes & Hybrid Network Security Architecture"
     ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
+    "sources": [],
+    "oralAnswer": null,
+    "misconception": null,
+    "followUps": null
   },
   {
     "id": "adf-ir-7",
@@ -543,13 +562,14 @@ export const INITIAL_QA_ITEMS: UnifiedQuestion[] = ([
     "source": "Core Architect",
     "sourceDb": "fabric_pbi",
     "sourceLabel": "Fabric & PBI",
-    "code": "",
     "tags": [
+      "ADF",
       "Integration Runtimes & Hybrid Network Security Architecture"
     ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
+    "sources": [],
+    "oralAnswer": null,
+    "misconception": null,
+    "followUps": null
   },
   {
     "id": "adf-ir-8",
@@ -564,13 +584,14 @@ export const INITIAL_QA_ITEMS: UnifiedQuestion[] = ([
     "source": "Core Architect",
     "sourceDb": "fabric_pbi",
     "sourceLabel": "Fabric & PBI",
-    "code": "",
     "tags": [
+      "ADF",
       "Integration Runtimes & Hybrid Network Security Architecture"
     ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
+    "sources": [],
+    "oralAnswer": null,
+    "misconception": null,
+    "followUps": null
   },
   {
     "id": "adf-ir-9",
@@ -585,500 +606,581 @@ export const INITIAL_QA_ITEMS: UnifiedQuestion[] = ([
     "source": "Core Architect",
     "sourceDb": "fabric_pbi",
     "sourceLabel": "Fabric & PBI",
-    "code": "",
     "tags": [
+      "ADF",
       "Integration Runtimes & Hybrid Network Security Architecture"
     ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-10",
-    "question": "How do you integrate Azure Key Vault with ADF when the Key Vault is behind a firewall and ADF relies on a Managed Service Identity (MSI) within a restricted tenant?",
-    "answer": "1. Firewall Bypass: To allow ADF to access an Azure Key Vault behind a firewall, you must enable 'Allow trusted Microsoft services to bypass this firewall' in the Key Vault networking settings.\n\n2. Private Endpoints: If trusted services bypass is restricted by corporate policy, create a Private Endpoint for the Key Vault within the ADF's VNet (or Managed VNet). ADF will then access the Key Vault via its private IP.\n\n3. MSI Permission: In the Key Vault Access Policies (or Azure RBAC), grant the ADF's System-Assigned Managed Identity 'Key Vault Secrets User' or secret 'Get' and 'List' permissions.\n\n4. Restricted Tenants: If the Key Vault is in Tenant A and ADF is in Tenant B, you must use a Multi-Tenant Service Principal instead of MSI. Register the Service Principal in Tenant A, grant it access to the Key Vault, and configure the ADF linked service in Tenant B to use this Service Principal for authentication, supplying its credential via client secret.",
-    "difficulty": "EASY",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-11",
-    "question": "Describe the precise sequence of events and network hops when an ADF pipeline invokes a Web activity referencing a private endpoint inside an internal-only App Service Environment (ASE).",
-    "answer": "When a Web activity in ADF targets an internal ASE private endpoint, the network flow behaves as follows:\n\n1. Invocation: The ADF control plane schedules the Web activity. If using the default Azure IR, the request originates from public Azure IP addresses, which will fail to reach the internal-only ASE.\n\n2. Integration Runtime Selection: The Web activity must be configured to run on an Azure Integration Runtime with Managed VNet, or an on-premises SHIR that has network routing to the ASE.\n\n3. Network Hop (Managed VNet): ADF routes the Web request to the Managed Private Endpoint created for the ASE's private IP. The DNS request for the App Service URL resolves to the private IP via the private DNS zone linked to the VNet.\n\n4. Network Hop (SHIR): If using a SHIR, the request is pulled by the SHIR node from the ADF gateway. The SHIR node executes the HTTP request locally. The request travels through the local VM's network adapter, hops across the corporate router/firewall (or ExpressRoute/VPN if ASE is in Azure), and hits the private IP of the ASE internal load balancer (ILB), which forwards the request to the App Service worker node.",
-    "difficulty": "EASY",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-12",
-    "question": "What are the cryptographic differences between using a customer-managed key (CMK) for encrypting ADF factory metadata vs. relying on Microsoft-managed keys?",
-    "answer": "1. Key Ownership: Microsoft-managed keys (MMK) are generated, rotated, and managed automatically by Azure. Customer-managed keys (CMK) are hosted in your Azure Key Vault or Managed HSM, giving you full control over key lifecycle, access policies, and rotation intervals.\n\n2. Encryption Scope: With MMK, ADF data is encrypted at rest using AES-256. With CMK, ADF encrypts its metadata (pipelines, datasets, linked services) using a double-encryption approach: first with a Microsoft-managed key, and second with the key wrapper provided by your CMK.\n\n3. Key Access Control: If you use CMK, you can revoke ADF's access to the key at any time by changing Key Vault permissions. Revoking the key immediately prevents ADF from reading or writing metadata, effectively locking the factory. This provides an additional layer of security for regulatory compliance but introduces risk: if the Key Vault goes offline or the key is accidentally deleted, ADF operations will fail.",
-    "difficulty": "EASY",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-13",
-    "question": "How do you design an active-passive cross-region disaster recovery strategy for a Self-Hosted Integration Runtime cluster supporting on-premises SAP HANA extraction?",
-    "answer": "An active-passive cross-region DR strategy for a SAP HANA SHIR setup requires the following components:\n\n1. SHIR Provisioning: Deploy two separate SHIR clusters: Cluster A in the primary region (Active) and Cluster B in the secondary DR region (Passive). Both clusters must have network connectivity to the on-premises SAP HANA database (via ExpressRoute or VPN in both regions).\n\n2. Gateway Configuration: In ADF, configure two distinct Self-Hosted Integration Runtimes. The pipeline Linked Services for SAP HANA should be parameterized to accept the Integration Runtime name as a dynamic parameter.\n\n3. Failover Orchestration: Use a global parameter or an Azure Key Vault configuration to store the active IR name. When a primary region failure is declared, an automated PowerShell/CLI script updates the active IR parameter in ADF from Cluster A to Cluster B. The next pipeline executions will pull tasks from the DR SHIR cluster, resuming SAP HANA data extraction without changing pipeline code.",
-    "difficulty": "MEDIUM",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-14",
-    "question": "Under what exact conditions will an ADF Managed VNet Integration Runtime throw a \"Private Endpoint Provisioning Failed\" state, and how do you bypass the 20-minute resource allocation timeout?",
-    "answer": "1. Conditions for Failure: The error occurs if: (a) The target resource (e.g., Azure SQL, Blob Storage) has private endpoint limit exhaustion. (b) The Azure subscription has resource provider limitations or quota limits. (c) Subnet IP address depletion occurs within the managed VNet address space.\n\n2. Timeouts: Azure allocates up to 20 minutes for private endpoint provisioning. If resource allocation hangs, ADF throws a timeout error.\n\n3. Bypassing the Timeout: To avoid waiting for automatic timeout resolution: (a) Pre-create and validate private endpoints before scheduling high-frequency pipelines. (b) If provisioning fails, delete the failed private endpoint immediately via the ADF REST API or Azure portal, which frees up the locks on the managed VNet and allows a retry. (c) Utilize the `Shared Private Link` model with a dedicated subnet to ensure consistent resource allocation.",
-    "difficulty": "MEDIUM",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-15",
-    "question": "How do you configure an SSIS Integration Runtime (SSIS-IR) within an ADF instance to securely connect to an on-premises SSISDB hosted on a SQL Server Always On Availability Group?",
-    "answer": "1. Network Connectivity: Join the SSIS-IR to a Virtual Network that has a secure hybrid connection (ExpressRoute or VPN) to the on-premises network where the SQL Server Always On Availability Group resides.\n\n2. DNS Configuration: Set up custom DNS servers in the SSIS-IR VNet configuration to ensure that the Availability Group Listener FQDN resolves to the active SQL Server node's IP address.\n\n3. SQL Server Authentication: Configure the SSIS-IR to use SQL Server Authentication or Windows Authentication (via a domain-joined SSIS-IR). Connect using the Availability Group Listener name in the connection string.\n\n4. Failover support: Include `MultiSubnetFailover=True` in the connection string properties to ensure that the SSIS-IR quickly reconnects to the new primary replica during a database failover event without causing job aborts.",
-    "difficulty": "MEDIUM",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-16",
-    "question": "How do you isolate network traffic for Mapping Data Flows when you require specific, predictable outbound public IP addresses from ADF for a third-party firewall whitelist?",
-    "answer": "Mapping Data Flows run on serverless Spark clusters, which do not have static public IP addresses. To isolate and route this traffic via static IPs:\n\n1. Managed Virtual Network: Enable Managed VNet on your Azure Integration Runtime. This routes your Mapping Data Flow compute traffic inside a virtual network managed by Azure.\n\n2. Virtual Network NAT: Associate a NAT Gateway with the subnet of the virtual network (or hub VNet if routing via Azure Firewall). The NAT Gateway is assigned one or more static Public IP addresses.\n\n3. Routing: Configure the outbound traffic from the Mapping Data Flow to route through the NAT Gateway. All outbound connections to the third-party source will originate from the NAT Gateway's static public IPs, allowing the third party to whitelist these static IPs.",
-    "difficulty": "MEDIUM",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-17",
-    "question": "Explain the internal mechanism of proxy nodes in an SHIR topology. When should a proxy node be used over a direct worker node?",
-    "answer": "1. Internal Mechanism: In an SHIR topology, a proxy node acts as a gateway that routes request and response payloads between ADF and target sources, without executing the data movement compute itself. The worker node does the compute and data transfer, but routes its control messages and data payloads through the designated proxy node.\n\n2. When to Use: Use a proxy node when: (a) Security policies forbid direct outbound internet connections (port 443) from the database VMs hosting the SHIR worker nodes. The proxy VM is placed in a DMZ with outbound internet access, while the worker VMs remain in a private subnet. (b) You want to consolidate all data traffic through a single ingress/egress point in a hub-and-spoke VNet topology for auditing and firewall tracking.",
-    "difficulty": "MEDIUM",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-18",
-    "question": "How do you debug an intermittent \"Shared Memory Connection Broken\" error occurring exclusively inside a containerized SHIR running on Kubernetes (AKS)?",
-    "answer": "1. Root Cause: This error indicates a failure in IPC (Inter-Process Communication) or socket exhaustion between the integration runtime container and the host node, or between pods in the cluster.\n\n2. Debugging Steps: (a) Check resource limits on the AKS Pod; container CPU/Memory throttling can cause connection timeouts. (b) Inspect the container logs using `kubectl logs <shir-pod-name>`. (c) Ensure memory mapping is configured correctly: containerized SHIR requires proper volume mounts and shared memory allocation (`/dev/shm` size configuration in Kubernetes pod spec).\n\n3. Resolution: Increase the `shm-size` limit in the Pod spec to at least 2GB, or configure the SHIR container to run with host networking if node isolation policies allow, avoiding intermediate network stack overhead.",
-    "difficulty": "MEDIUM",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-19",
-    "question": "How do you enforce Azure Policy definitions to prevent any developer from creating an unmanaged, public-facing Integration Runtime within an enterprise landing zone?",
-    "answer": "1. Policy Rule: Create a custom Azure Policy definition with the effect set to `Deny` when specific Integration Runtime properties are matched.\n\n2. Target Properties: Set the policy to evaluate resources of type `Microsoft.DataFactory/factories/integrationRuntimes`. Evaluate the property `properties.type` (should equal `Managed`) and `properties.typeProperties.computeProperties.vNetProperties.publicIPs` or check if the VNet settings are null.\n\n3. Enforcement: Assign the policy at the subscription or management group level representing your landing zone. When a developer attempts to deploy an ARM template or create an IR via the portal that does not have Managed VNet enabled, the Azure Resource Manager blocks the deployment, throwing a Policy violation error.",
-    "difficulty": "MEDIUM",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-20",
-    "question": "What is the impact of Azure ExpressRoute circuit throttling on the heartbeat communication channel between an on-premises SHIR and the ADF control plane?",
-    "answer": "1. Heartbeat Drops: If an ExpressRoute circuit is throttled due to high bandwidth utilization from heavy data transfer activities, the network packets containing the SHIR node heartbeats are delayed or dropped.\n\n2. Node Offline State: The ADF control plane expects a heartbeat signal from each active SHIR node every few seconds. If it misses multiple consecutive signals, it marks the node status as 'Offline' or 'Inactive'.\n\n3. Pipeline Failure: Active pipelines scheduled to run on that SHIR will fail with connection timeout errors. To prevent this, implement Quality of Service (QoS) rules on your ExpressRoute router to prioritize SHIR control plane traffic (destined for `*.servicebus.windows.net`) over bulk data egress traffic.",
-    "difficulty": "MEDIUM",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-21",
-    "question": "How do you implement a dual-region high-availability architecture for Azure-SSIS IR with custom setup scripts stored in a geo-replicated storage account?",
-    "answer": "1. Storage Configuration: Upload your custom setup scripts to an Azure Blob Storage account configured with Read-Access Geo-Redundant Storage (RA-GRS) or Geo-Redundant Storage (GRS) across your primary and secondary DR regions.\n\n2. Multi-region IR: Provision an Azure-SSIS IR in the primary region and a separate one in the secondary region. Both IRs should reference the same storage account container URI containing the setup scripts.\n\n3. Script Pathing: Parameterize the SAS URI of the setup container. During failover, update the SAS token to point to the secondary region endpoint if the primary region storage goes offline.\n\n4. Failover Strategy: In the event of primary region failure, start the secondary SSIS IR using an automated Azure Automation Runbook, ensuring it loads the custom scripts from the geo-replicated backup location.",
-    "difficulty": "MEDIUM",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-22",
-    "question": "How do you design role-based access control (RBAC) at the Linked Service level to prevent users with \"Data Factory Contributor\" from viewing or mutating underlying credential references?",
-    "answer": "1. RBAC Limitation: Standard RBAC in ADF operates at the factory level. A 'Data Factory Contributor' can read and modify all resources, including Linked Services, which reveals credential templates.\n\n2. Key Vault Integration: To prevent developers from viewing passwords, enforce a policy that all credentials must be retrieved dynamically from Azure Key Vault. Do not store passwords inside Linked Services.\n\n3. Separate Roles: Grant developers 'Reader' access to the Azure Key Vault secrets, while the ADF Managed Service Identity (MSI) is granted 'Key Vault Secrets User'.\n\n4. Repository Isolation: Store linked service JSON templates in a Git repository where developers have branch protection rules and cannot modify the credentials files directly. CI/CD pipelines inject Key Vault secret references during deployment, preventing developers from accessing credentials.",
-    "difficulty": "MEDIUM",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-23",
-    "question": "Detail how to resolve a scenario where an SHIR node becomes \"Inactive\" due to a strict TLS 1.2 enforcement policy implemented via corporate Group Policy Objects (GPOs).",
-    "answer": "1. Root Cause: Strict TLS 1.2 enforcement blocks legacy TLS 1.0/1.1 connections. If the SHIR runtime or host registry is not configured to force TLS 1.2, handshake negotiations with Azure Relay will fail, marking the node 'Inactive'.\n\n2. Registry Fix: On the SHIR VM, configure the .NET Framework registry keys to enforce Strong Cryptography. Set `SchUseStrongCrypto` to `1` (DWORD) under `HKLM\\SOFTWARE\\Microsoft\\.NETFramework\\v4.0.30319` and `HKLM\\SOFTWARE\\Wow6432Node\\Microsoft\\.NETFramework\\v4.0.30319`.\n\n3. Windows Schannel: Ensure TLS 1.2 is enabled in Schannel registry settings (`HKLM\\SYSTEM\\CurrentControlSet\\Control\\SecurityProviders\\SCHANNEL\\Protocols\\TLS 1.2\\Client`).\n\n4. Verification: Restart the Integration Runtime service. Use PowerShell (`[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12`) to verify outbound TLS connection capacity.",
-    "difficulty": "MEDIUM",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-24",
-    "question": "How do you audit every outbound internet connection attempted by an ADF pipeline execution using native cloud logs and Azure Firewall log analytics?",
-    "answer": "1. Routing outbound traffic: Route all ADF traffic (including SHIR and Managed VNet egress) through an Azure Firewall instance.\n\n2. Diagnostic Settings: In the Azure Firewall resource, enable diagnostic logging. Stream the logs to a Log Analytics Workspace, targeting `AZFWNetworkRule` and `AZFWApplicationRule` tables.\n\n3. KQL Querying: Write Kusto queries to analyze outbound traffic. Search for requests coming from the subnet IPs allocated to the ADF Integration Runtime. Extract the destination FQDN, protocol, and port to ensure only authorized endpoints are contacted.\n\n4. Alerting: Configure Azure Monitor alerts to trigger if the firewall blocks an outbound connection attempt from the ADF subnet, which indicates potential data exfiltration attempts or unauthorized endpoint access.",
-    "difficulty": "MEDIUM",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-25",
-    "question": "What happens under the hood when a Copy Activity uses a staging Azure Blob Storage account over an SHIR? Detail the precise data path from the on-premises source to the staging blob to the cloud sink.",
-    "answer": "When using staging over an SHIR, the data path is divided into two distinct logical steps:\n\n1. First Stage (Source to Staging): The SHIR node reads data from the on-premises source (e.g., local database). It compresses the rows and streams the data outbound over HTTPS (port 443) directly to the designated Staging Azure Blob Storage account. The data is temporarily stored as compressed blob files.\n\n2. Second Stage (Staging to Sink): Once the write to staging is completed, the ADF cloud compute (or target Integration Runtime) picks up the staging files. It decompresses, transforms, and writes the data to the destination sink (e.g., Azure Synapse). The staging blobs are automatically cleaned up (deleted) after the copy task completes successfully.\n\n3. Security advantage: This prevents holding large data streams in memory on the SHIR nodes and bypasses network timeouts on slow connections.",
-    "difficulty": "HARD",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-26",
-    "question": "How do you handle authentication when an ADF pipeline must access an AWS S3 bucket utilizing an IAM Role that requires an external ID rather than static access keys?",
-    "answer": "To authenticate to AWS S3 using an IAM Role with an External ID:\n\n1. Set up an AWS IAM Trust Policy that allows Azure Data Factory's Tenant ID and Service Principal to assume the target IAM Role.\n\n2. In the ADF S3 Linked Service, configure the authentication method to use 'Service Principal' or 'Active Directory Managed Identity' (if federated).\n\n3. Specify the AWS IAM Role ARN and the required External ID in the Linked Service JSON definition. This instructs the ADF connector to execute the `AssumeRole` API call to AWS Security Token Service (STS) using the specified External ID.\n\n4. AWS STS returns temporary security credentials (access key, secret key, and session token), which ADF uses to stream files from the S3 bucket, satisfying the IAM role constraints without static credentials.",
-    "difficulty": "HARD",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-27",
-    "question": "How can you programmatically detect that a SHIR node is running low on disk space or memory before it begins dropping pipeline heartbeats?",
-    "answer": "1. DMV querying: Query the ADF REST API or use Azure PowerShell (`Get-AzDataFactoryV2IntegrationRuntimeMetric`) to fetch real-time runtime metrics for the target SHIR node.\n\n2. Performance Counters: Install the Log Analytics agent on the SHIR host VM. Configure it to collect the Windows Performance Counters: `% Processor Time`, `Available MBytes` (memory), and `% Free Space` (disk).\n\n3. Logic Apps alerting: Set up an Azure Monitor Alert that triggers a Logic App if `Available MBytes` drops below 10% or Free Disk Space drops below 5GB. The Logic App sends an alert to the operations team or runs a script to clean up temporary crash dumps and files on the VM before heartbeat drops occur.",
-    "difficulty": "HARD",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-28",
-    "question": "Explain how to configure a Service Principal with multi-tenant access tokens to allow an ADF instance in Tenant A to orchestrate data movement from an Azure Data Lake in Tenant B.",
-    "answer": "To configure multi-tenant cross-tenant access:\n\n1. Register a Multi-tenant Application in Tenant B. This generates a Client ID that is valid across Microsoft Entra ID tenants.\n\n2. Consent: Create a service principal for this application in Tenant A. An administrator in Tenant A must consent to the application's access.\n\n3. Access Permissions: In Tenant B, assign the Multi-tenant Service Principal the role 'Storage Blob Data Reader' on the ADLS Gen2 resource.\n\n4. ADF Linked Service: In the ADF instance located in Tenant A, configure the ADLS Gen2 Linked Service to authenticate using Service Principal. Provide the Client ID, Tenant B ID, and the Client Secret stored in Tenant A's Key Vault. The ADF token request will target Tenant B's token endpoint to authorize cross-tenant access.",
-    "difficulty": "HARD",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-29",
-    "question": "What are the specific memory management parameters you must adjust on an SHIR server when executing ultra-large memory-mapped transformations via native ODBC drivers?",
-    "answer": "When running large memory-mapped transformations via ODBC, you must fine-tune host-level settings:\n\n1. JVM Heap Size: If the ODBC driver uses Java (e.g., SAP, Salesforce), configure the environment variable `_JAVA_OPTIONS` (e.g., `-Xmx4g` to allocate 4GB heap size) on the host machine to prevent OutOfMemory exceptions.\n\n2. Windows Registry Page File: Ensure the Windows page file is configured to dynamically expand on SSD storage to handle memory mappings that exceed physical RAM limits.\n\n3. Driver Caching: In the ODBC Driver configuration DSN, disable 'Row Cache' or set a low 'Fetch Size' (e.g., 1000 rows) to force the driver to stream rows in chunks rather than buffering the entire dataset in RAM, preventing the SHIR service process from crashing due to memory exhaustion.",
-    "difficulty": "HARD",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
-  },
-  {
-    "id": "adf-ir-30",
-    "question": "How do you prevent a token expiration error during a 12-hour continuous Copy Activity running via an Azure Integration Runtime accessing a REST API?",
-    "answer": "1. Token Refresh Policy: A standard OAuth2 access token expires in 1 hour. To prevent failure during a long-running copy activity, configure the linked service to use Azure Key Vault to store a client secret, allowing ADF to request a new token during execution.\n\n2. Activity Splitting: Instead of a single 12-hour Copy Activity, split the execution into smaller, incremental chunks using a ForEach loop (e.g., copying data partition-by-partition every hour). This ensures each copy task executes within the token's validity window.\n\n3. Session Token Refresh: If using native pagination, configure the REST connector pagination rules to dynamically query the auth endpoint for token updates during page requests, ensuring continuous authentication.",
-    "difficulty": "HARD",
-    "category": "ADF",
-    "categoryLabel": "ADF",
-    "niche": "Integration Runtimes & Hybrid Network Security Architecture",
-    "domain": "Data Pipelines & Ingestion",
-    "subdomain": "Integration Runtimes & Hybrid Network Security Architecture",
-    "source": "Core Architect",
-    "sourceDb": "fabric_pbi",
-    "sourceLabel": "Fabric & PBI",
-    "code": "",
-    "tags": [
-      "Integration Runtimes & Hybrid Network Security Architecture"
-    ],
-    "rubricPoints": [],
-    "companyTargets": [],
-    "topic": "ADF"
+    "sources": [],
+    "oralAnswer": null,
+    "misconception": null,
+    "followUps": null
   }
 ]) as unknown as UnifiedQuestion[];
 
 export const TOTAL_SCENARIO_COUNT = CONTENT_COUNTS.scenarios;
 export const INITIAL_SCENARIO_ITEMS: ArchitectureQuestion[] = ([
   {
+    "id": "arch-cdc-50k-order-state",
+    "problemId": "cdc-latest-live-order",
+    "source": "Worked Flagship Architect Sequence",
+    "category": "Streaming & Lakehouse Architecture",
+    "niche": "50k Events/s CDC Order State & 48h Replay",
+    "difficulty": "ARCHITECT",
+    "question": "Design the order-state platform for 50,000 events/s average (800 B/event) sustained 24h, 5× peak bursts, 2-minute freshness SLA, durable delete ordering, and a 48-hour replay running alongside live traffic.",
+    "constraints": [
+      "Sustained rate: 50,000 events/s × 800 B = 40 MB/s (decimal).",
+      "Daily raw volume: 40 MB/s × 86,400 s = 3.456 TB/day.",
+      "Peak 5× burst: 250,000 events/s = 200 MB/s.",
+      "Freshness SLA: <= 2 minutes end-to-end; 48h replay = 6.912 TB raw alongside live traffic."
+    ],
+    "sizingMath": "Decimal units: 50,000 × 800 B = 40,000,000 B/s = 40 MB/s avg. 40 MB/s × 86,400 s = 3,456,000 MB = 3.456 TB/day. 5× peak = 200 MB/s. 48h replay = 6.912 TB. Partition count = ceil(peak_MB_s / measured_per_partition_throughput_MB_s) × safety_headroom (never guess a magic number without benchmarking sink & deserializer throughput).",
+    "alternatives": [
+      {
+        "name": "Option A: Kafka (Keyed by order_id) -> Spark Structured Streaming Micro-Batch (30s) -> Delta Silver with Deletion Vectors + Tombstones",
+        "pros": "Meets 2-minute freshness comfortably with lower cost than continuous sub-second engines; Bronze is immutable for replay; Delta MERGE + DVs cut write amplification.",
+        "cons": "Requires pre-dedup inside each micro-batch and explicit replay-lane isolation so 6.912 TB replay does not saturate live consumer lag."
+      },
+      {
+        "name": "Option B: Apache Flink Stateful Keyed Upsert -> Iceberg/Delta + Low-Latency Serving KV (RocksDB / Lakebase)",
+        "pros": "Sub-second freshness and native RocksDB last-applied-version state per order_id without scanning Parquet during every event.",
+        "cons": "Higher operational complexity (checkpoint tuning, state migration) than needed if SLA is 2 minutes."
+      }
+    ],
+    "constraintShock": {
+      "prompt": "Mid-interview shock: A 48-hour upstream bug replay (6.912 TB) must run during peak business hours without pushing live freshness past 2 minutes.",
+      "impact": "Never push 6.912 TB through the live Kafka topic/consumer group! Isolate replay on a dedicated batch backfill cluster reading from immutable Bronze into a staging snapshot, reconcile via `(utc, seq)` version comparison, and merge disjoint partitions with Deletion Vectors enabled."
+    },
+    "rubric": {
+      "basic": "Derives 40 MB/s, 3.456 TB/day, 200 MB/s peak and chooses order_id partitioning + append-only Bronze.",
+      "strong": "Sizes partitions from measured consumer throughput, keeps durable tombstones/version store against late deletes, and handles hot keys.",
+      "architect": "Separates live lane from 48h replay lane, quantifies Delta DV vs CoW write cost, defines conflict quarantine + reconciliation gates, and names exact Flink vs Spark reversal threshold (<5s SLA)."
+    },
+    "answer": "### 1. Worked Sizing Calculation (Decimal Units)\n- **Average ingest**: `50,000 events/s × 800 bytes = 40 MB/s`\n- **Sustained daily raw volume**: `40 MB/s × 86,400 s = 3.456 TB/day`\n- **5× peak throughput**: `250,000 events/s × 800 bytes = 200 MB/s`\n- **48-hour replay payload**: `2 × 3.456 TB = 6.912 TB raw`\n- **Partition sizing rule**: Do **not** guess a partition count. Measure single-partition consumer + JSON/Avro deserialization + sink throughput under realistic skew (`T_part` MB/s), then provision `ceil(200 MB/s / T_part) × 1.5` headroom (e.g., if measured `T_part = 5 MB/s`, start near 60 partitions and validate p99 batch duration < 30s).\n\n### 2. Write Path, Commit Boundaries & Delete Safety\n- **Kafka topic** keyed by `order_id` (not `merchant_id`, breaking merchant hot spots while preserving per-order ordering).\n- **Bronze**: Immutable append-only Delta table storing every raw event + arrival metadata + quarantine side table for NULL keys.\n- **Silver (`order_state`)**: 30-second micro-batch pre-deduplicates per `(order_id, utc DESC, seq DESC)` with `DENSE_RANK()=1` conflict hold, then executes Delta MERGE with **Deletion Vectors enabled** (`delta.enableDeletionVectors=true`) and **soft-delete tombstones** (`is_deleted=true, last_utc, last_seq`) so older late events never resurrect deleted orders.\n- **Gold (`live_orders` view/table)**: Filters `WHERE NOT is_deleted`, clustered via Liquid Clustering on `(order_date, order_id)`.\n\n### 3. Isolating the 48-Hour Replay Alongside Live Traffic\nRun the 6.912 TB replay on an **isolated backfill cluster** reading Bronze (not re-injecting into live Kafka). Pre-aggregate replay events per `order_id` to their winning `(utc, seq)`, then MERGE into Silver guarded by `s.utc > t.utc OR (s.utc = t.utc AND s.seq > t.seq)` across disjoint date slices so live 2-minute freshness is untouched.",
+    "sources": [
+      {
+        "title": "Why does df.limit keep changing in PySpark? (Unstable ordering)",
+        "url": "https://stackoverflow.com/questions/37147032/why-does-df-limit-keep-changing-in-pyspark",
+        "publisher": "Stack Overflow",
+        "evidenceType": "community-issue"
+      },
+      {
+        "title": "row_number ranking window function",
+        "url": "https://docs.databricks.com/gcp/en/sql/language-manual/functions/row_number",
+        "publisher": "Databricks Documentation",
+        "evidenceType": "documented-production-case"
+      },
+      {
+        "title": "Upsert into a Delta Lake table using merge",
+        "url": "https://docs.databricks.com/aws/en/delta/merge",
+        "publisher": "Databricks Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "arch-batch-to-stream-migration",
+    "problemId": "migration-batch-to-stream",
+    "source": "Documented Production Case (Meta Engineering Methodology)",
+    "category": "Migrations & Modernization",
+    "niche": "Batch-to-Stream Shadow Run, Delayed Truth & Cutover",
+    "difficulty": "ARCHITECT",
+    "question": "Migrate a mission-critical daily batch revenue & engagement pipeline to continuous streaming with delayed truth, shadow-run parity checks, zero-downtime cutover, and instant rollback.",
+    "constraints": [
+      "Late mobile/offline events arrive up to 6 hours after event time ('delayed truth').",
+      "Legacy batch pipeline runs at 04:00 UTC and drives finance/executive dashboards.",
+      "Cutover requires <= 0.05% reconciled variance over 14 consecutive shadow days."
+    ],
+    "sizingMath": "1.8 TB/day events; shadow phase runs batch + stream in parallel (~1.6x temporary compute cost for 2–4 weeks), bounded by a hard sunset date once parity holds.",
+    "alternatives": [
+      {
+        "name": "Option A: Dual-Run Shadow + Automated Key-Grain Parity Harness + Alias Cutover",
+        "pros": "Proves exact numerical equivalence on delayed truth before any consumer switches; rollback is a single view/alias flip back to batch.",
+        "cons": "Temporary dual-compute spend during shadow verification window."
+      },
+      {
+        "name": "Option B: Big-Bang Weekend Cutover",
+        "pros": "Zero parallel compute cost.",
+        "cons": "Unacceptable risk: late-event watermark semantics and timezone edge cases almost always diverge silently from batch SQL."
+      }
+    ],
+    "constraintShock": {
+      "prompt": "Mid-interview shock: During shadow day 9, streaming and batch disagree by 1.4% on yesterday's totals at 05:00 UTC.",
+      "impact": "Halt cutover immediately. Separate true logic bugs from delayed-truth timing by comparing at identical event-time watermark cutoffs (e.g. events with `arrival_ts <= 04:00 UTC`), run a key-grain diff (`FULL OUTER JOIN`), and fix late-event retraction/watermark horizon before restarting the 14-day parity clock."
+    },
+    "rubric": {
+      "basic": "Proposes shadow run alongside batch and explains delayed truth / late arrivals.",
+      "strong": "Compares batch vs stream at identical arrival cutoffs, automates key-grain diffing, and uses a view/table alias for instant rollback.",
+      "architect": "Handles late corrections/retractions after watermark expiry (Kappa + scheduled late-correction sweep), sets explicit parity SLOs, and plans legacy batch decommissioning."
+    },
+    "answer": "### 1. Delayed Truth & Dual-Run Shadow Architecture\nInspired by Meta Engineering's reusable batch-to-streaming migration methodology, treat parity verification as a first-class pipeline:\n1. **Shared Ingestion Backbone**: Both legacy batch and new streaming jobs read the exact same immutable raw event log so input drift never masks logic bugs.\n2. **Delayed Truth Contract**: Explicitly model two horizons — **live streaming** (2-minute freshness, watermark = 6h handling 99.7% of events) plus a **late-arrival correction path** (or retraction/recompute sweep for events arriving >6h late) so finance closes match 100%.\n3. **Automated Parity Harness**: Run a daily key-grain `FULL OUTER JOIN` comparing batch vs stream at an identical `arrival_ts` cutoff, classifying `MATCHED`, `MISSING_IN_STREAM`, `EXTRA_IN_STREAM`, and `VALUE_DELTA`.\n\n### 2. Zero-Downtime Cutover & Rollback\nConsumers read from a stable logical alias (`gold.v_metrics`). Flip the alias from `gold.metrics_batch` to `gold.metrics_stream` only after 14 consecutive days within the <= 0.05% parity gate. Keep batch warm for 7 days post-cutover so rollback is an atomic 1-second metadata swap.",
+    "sources": [
+      {
+        "title": "From Batch to Streaming: Reusing a Migration Methodology at Meta Scale",
+        "url": "https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale/",
+        "publisher": "Meta Engineering",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "arch-payment-reconciliation-platform",
+    "problemId": "design-payment-reconciliation",
+    "source": "Staff Data Architect Design",
+    "category": "FinTech & Transactional Data Systems",
+    "niche": "Dual-Ledger Payment Reconciliation & Partial Refunds",
+    "difficulty": "ARCHITECT",
+    "question": "Design a payment reconciliation platform ingesting internal order events, PSP settlement files (Stripe/Adyen), chargebacks, and partial refunds with penny-exact Decimal accounting and auditability.",
+    "constraints": [
+      "12M transactions/day; PSP settlement files arrive T+1 with late corrections up to T+30.",
+      "Strict accounting rule: never overwrite closed monthly ledger periods."
+    ],
+    "sizingMath": "12M tx/day × 1.2 KB = 14.4 GB/day raw; 5-year regulatory retention = ~26 TB compressed Parquet (~$600/mo object storage).",
+    "alternatives": [
+      {
+        "name": "Option A: Append-Only Double-Entry Ledger + Daily Reconciliation State Machine",
+        "pros": "Immutable audit trail, clean handling of partial refunds/FX fees/chargebacks without mutating closed periods.",
+        "cons": "Queries for current open exceptions read a derived reconciliation state view."
+      },
+      {
+        "name": "Option B: Mutable Single-Row Orders Table Updated In Place",
+        "pros": "Simpler initial SQL.",
+        "cons": "Fails financial audits: partial refunds and FX adjustments destroy historical point-in-time balances."
+      }
+    ],
+    "constraintShock": {
+      "prompt": "Mid-interview shock: A PSP settles a batch in EUR for GBP orders with a 3-day FX delay, causing 180,000 false mismatch alerts.",
+      "impact": "Store both transaction currency + settlement currency + FX rate reference IDs as explicit ledger lines; reconcile gross captured amount in transaction currency separately from FX fee/variance entries."
+    },
+    "rubric": {
+      "basic": "Uses Decimal precision, pre-aggregates order lines vs payments, and runs FULL OUTER JOIN reconciliation.",
+      "strong": "Models immutable double-entry ledger lines with accounting_date vs event_date and routes exceptions to an ops queue.",
+      "architect": "Handles multi-currency FX settlements, T+30 chargebacks, idempotent replay of duplicate PSP files, and SOX audit lineage."
+    },
+    "answer": "### 1. Data Model: Immutable Double-Entry Ledger\nNever mutate closed accounting entries. Model `fact_ledger_entries` at `(entry_id, order_id, entry_type [AUTH|CAPTURE|SETTLEMENT|REFUND|FEE|FX_ADJ|CHARGEBACK], currency, amount_decimal_18_4, event_ts, accounting_date)`. Keep `fact_order_lines` separate from `fact_payments` so M×N joins never inflate revenue.\n\n### 2. Reconciliation State Machine\nMatch internal captures against PSP settlement batches via deterministic `psp_tx_id`, classifying every transaction as `RECONCILED`, `PENDING_SETTLEMENT (<= T+3)`, `AMOUNT_MISMATCH`, `MISSING_IN_PSP`, or `ORPHAN_PSP`. Deduplicate re-sent PSP SFTP files using SHA-256 file hash + row idempotency keys."
+  },
+  {
+    "id": "arch-clickstream-analytics-scale",
+    "problemId": "design-clickstream-analytics",
+    "source": "Staff Data Architect Design",
+    "category": "Streaming & Lakehouse Architecture",
+    "niche": "Real-Time Clickstream, Sessionization & Funnel Serving",
+    "difficulty": "ARCHITECT",
+    "question": "Design a clickstream analytics platform ingesting 100,000 events/s (500 B/event), computing 30-minute inactivity sessions, funnel conversion, and sub-second product dashboards.",
+    "constraints": [
+      "100k events/s × 500 B = 50 MB/s avg (4.32 TB/day), 4× peak = 200 MB/s.",
+      "Dashboard p95 query latency < 2 seconds for 90-day rolling funnels."
+    ],
+    "sizingMath": "50 MB/s × 86,400 = 4.32 TB/day raw JSON -> ~650 GB/day ZSTD Parquet (~58 TB for 90 days).",
+    "alternatives": [
+      {
+        "name": "Option A: Kafka -> Lakehouse Silver (Delta/Iceberg) + ClickHouse/Pinot Serving Layer for Sub-Second Funnels",
+        "pros": "Cheap object-store raw/Silver retention + sub-second OLAP funnel/cohort queries in ClickHouse/Pinot.",
+        "cons": "Two storage engines to operate and keep consistent."
+      },
+      {
+        "name": "Option B: Lakehouse-Only (Databricks SQL Serverless / Photon + Materialized Views)",
+        "pros": "Single governed Unity Catalog copy; zero dual-sync complexity.",
+        "cons": "High-QPS concurrent sub-second user-facing dashboards cost significantly more DBUs than ClickHouse/Pinot."
+      }
+    ],
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Finance requires a 40% infrastructure cost reduction while keeping 90-day funnel dashboards under 3 seconds.",
+      "impact": "Drop unused raw JSON attributes at edge/Bronze compression, pre-aggregate session-level summaries (reducing row count ~15× before ClickHouse/Gold serving), tier raw Bronze >14 days to cold archive, and switch batch rollups to Spot/Serverless auto-termination."
+    },
+    "rubric": {
+      "basic": "Derives 50 MB/s & 4.32 TB/day and outlines Kafka -> Bronze/Silver -> serving DB.",
+      "strong": "Handles 30-min sessionization state bounds, bot traffic filtering, and serving engine trade-offs.",
+      "architect": "Quantifies 15× session rollup compression, solves the 40% FinOps shock cleanly, and protects against late mobile events."
+    },
+    "answer": "### 1. Sizing & Ingestion\n`100,000 events/s × 500 B = 50 MB/s` (`4.32 TB/day` raw, `200 MB/s` at 4× peak). Serialize at the edge with Protobuf/Avro (cutting wire & Kafka storage ~3×), key by `user_id`/`device_id`, and land raw events in immutable Bronze.\n\n### 2. Sessionization & Serving Trade-Off\nCompute 30-minute inactivity sessions in Silver (with a hard 4-hour max session cap so bot loops never hold unbounded state). Roll up raw clicks (15–25 events/session) into compact `fact_sessions` and funnel milestone tables (~15× row reduction) before loading into ClickHouse/Pinot (for >50 QPS sub-second product UI) or Databricks SQL Serverless (for internal BI <10 QPS)."
+  },
+  {
+    "id": "arch-inventory-availability-consistency",
+    "problemId": "design-inventory-availability",
+    "source": "Staff Data Architect Design",
+    "category": "Distributed Systems & Lakehouse",
+    "niche": "Real-Time Inventory Availability & Oversell Prevention",
+    "difficulty": "ARCHITECT",
+    "question": "Design an inventory availability and analytics platform serving real-time stock counts across 500 warehouses while feeding lakehouse demand forecasting without overselling hot SKUs.",
+    "constraints": [
+      "Checkout reservations need strong per-(sku, warehouse) consistency (<50 ms).",
+      "Analytics/forecasting needs 5-minute freshness across all historical stock movements."
+    ],
+    "sizingMath": "500 warehouses × 200k SKUs = 100M inventory rows (~12 GB operational state); 20k movements/s peak.",
+    "alternatives": [
+      {
+        "name": "Option A: OLTP Reservation Store (PostgreSQL/Spanner) + Transactional Outbox CDC -> Lakehouse Analytics",
+        "pros": "Strong ACID stock reservations prevent overselling; outbox guarantees zero lost events to analytical forecasting.",
+        "cons": "Operational DB must shard/partition cleanly for flash-sale hot SKUs."
+      },
+      {
+        "name": "Option B: Lakehouse-Direct Reservation Updates",
+        "pros": "Single system.",
+        "cons": "Rejected: Delta/Iceberg optimistic concurrency cannot sustain 20k/s sub-50ms row reservations on hot SKUs."
+      }
+    ],
+    "constraintShock": {
+      "prompt": "Mid-interview shock: One viral sneaker SKU receives 8,000 checkout reservations/second at Warehouse 1, causing severe row-lock contention.",
+      "impact": "Split the hot SKU's stock across N virtual inventory buckets (e.g. 16 sub-rows per hot SKU) with atomic `WHERE qty >= req` updates or Redis/Lua pre-reservation backed by async ledger reconciliation."
+    },
+    "rubric": {
+      "basic": "Separates OLTP reservation consistency from OLAP lakehouse analytics via CDC.",
+      "strong": "Uses transactional outbox pattern and explicit `WHERE available_qty >= requested` atomic updates.",
+      "architect": "Solves hot-SKU lock contention via inventory bucket sharding and designs periodic physical-vs-logical stock reconciliation."
+    },
+    "answer": "### 1. Separating Operational Consistency from Analytical Scale\nNever put checkout stock locks on a lakehouse table. Keep authoritative `(sku_id, warehouse_id)` balances in a strongly consistent OLTP store (PostgreSQL/CockroachDB/Spanner) updated via atomic conditional SQL (`UPDATE inventory SET available = available - :n WHERE sku_id = :s AND warehouse_id = :w AND available >= :n`) paired with a **Transactional Outbox** table.\n\n### 2. CDC to Lakehouse & Hot-SKU Sharding\nDebezium streams the outbox into Kafka -> Bronze/Silver Delta inventory ledger for 5-minute demand forecasting and stockout alerts. Under 8,000/s flash-sale contention on one SKU, shard hot SKU inventory into 16 sub-buckets to divide single-row lock contention 16×."
+  },
+  {
+    "id": "arch-tenant-isolated-lakehouse",
+    "problemId": "design-multi-tenant-platform",
+    "source": "Staff Data Architect Design",
+    "category": "Governance, Security & Multi-Tenancy",
+    "niche": "Multi-Tenant Lakehouse Isolation & Noisy-Neighbor Control",
+    "difficulty": "ARCHITECT",
+    "question": "Design a multi-tenant SaaS data platform serving 500 enterprise tenants where one whale tenant generates 45% of total load, while enforcing strict data isolation, per-tenant FinOps chargeback, and regional residency.",
+    "constraints": [
+      "500 tenants (499 small/medium + 1 whale = 45% of compute & storage).",
+      "EU/UK GDPR residency requires strict regional storage boundaries and right-to-be-forgotten deletes."
+    ],
+    "sizingMath": "Total 8 TB/day -> whale tenant = 3.6 TB/day; remaining 499 tenants average ~8.8 GB/day each.",
+    "alternatives": [
+      {
+        "name": "Option A: Hybrid Tiered Isolation (Shared Pooled Catalog + RLS/ABAC for Standard Tenants; Dedicated Compute & Storage Silo for Whale/Regulated Tenants)",
+        "pros": "Eliminates noisy-neighbor blasts from the whale tenant while avoiding 500× cluster/metadata management overhead.",
+        "cons": "Control plane must route jobs/queries based on tenant tier metadata."
+      },
+      {
+        "name": "Option B: Single Shared Table & Cluster for All 500 Tenants",
+        "pros": "Simplest schema.",
+        "cons": "Whale tenant starves shared clusters, skews partitions, and makes GDPR deletion/offboarding slow and risky."
+      }
+    ],
+    "constraintShock": {
+      "prompt": "Mid-interview shock: One EU region fails completely during peak hours and Enterprise Tier tenants demand RPO <= 15 minutes, RTO <= 30 minutes.",
+      "impact": "Replicate encrypted Delta/Iceberg object storage asynchronously cross-region within the EU sovereignty zone (e.g. West Europe <-> North Europe), mirror Unity Catalog metadata via DABs/Terraform, and fail over DNS/SQL endpoints with warm standby serverless compute."
+    },
+    "rubric": {
+      "basic": "Proposes tenant_id isolation with RLS/ABAC and separate EU/US regional storage.",
+      "strong": "Uses hybrid silo-for-whale + pooled-for-SMB compute isolation and tags every job for `system.billing.usage` chargeback.",
+      "architect": "Designs regional DR (RPO/RTO) respecting data sovereignty, GDPR Deletion Vectors + crypto-shredding, and automated tenant onboarding via IaC."
+    },
+    "answer": "### 1. Hybrid Isolation (Pool vs Silo)\nPut the 499 SMB tenants in a pooled regional lakehouse clustered by `(tenant_id, event_date)` with Unity Catalog row-level security (RLS) and per-tenant compute tags. Promote the 45%-load whale tenant (and strict regulatory tiers) into a **dedicated catalog/storage prefix + dedicated job/SQL compute pool** so flash-sale surges never starve other tenants.\n\n### 2. Regional Residency, GDPR & Chargeback\nDeploy independent regional data planes (UK/EU/US) with zero cross-border raw data replication. Enable Deletion Vectors + per-tenant customer-managed KMS keys (crypto-shredding) for rapid offboarding, and attribute 100% of compute DBUs via mandatory `tenant_id` cluster/warehouse tags joined with `system.billing.usage`."
+  },
+  {
+    "id": "arch-legacy-warehouse-cutover",
+    "problemId": "design-warehouse-migration",
+    "source": "Staff Data Architect Design",
+    "category": "Migrations & Modernization",
+    "niche": "Legacy EDW to Lakehouse Cutover & Disagreement Resolution",
+    "difficulty": "ARCHITECT",
+    "question": "Plan a zero-downtime migration of a 120 TB legacy enterprise data warehouse (2,400 stored procedures, 600 BI reports) to a modern Lakehouse, including how you handle old-vs-new number disagreements at cutover.",
+    "constraints": [
+      "120 TB historical data; 2,400 legacy T-SQL/Teradata procedures.",
+      "Finance prohibits silent metric changes; cutover window must support instant rollback."
+    ],
+    "sizingMath": "120 TB bulk export over 10 Gbps dedicated circuit (ExpressRoute/DirectConnect ~1 GB/s usable) takes ~34 hours raw -> stage historical partitions in parallel over 1 week, then switch to incremental CDC delta sync.",
+    "alternatives": [
+      {
+        "name": "Option A: Domain-by-Domain Strangler Fig + Automated Reconciliation Harness",
+        "pros": "Delivers incremental business value in 6-week waves, limits blast radius, and builds a reusable SQL diff/parity framework.",
+        "cons": "Requires temporary bridge views/sync between migrated and unmigrated domains."
+      },
+      {
+        "name": "Option B: Lift-and-Shift Automated Transpiler Big-Bang Cutover",
+        "pros": "Looks fast on paper.",
+        "cons": "Ports row-by-row cursors and non-SARGable anti-patterns onto cloud compute, causing 3× cost overruns and un-debuggable cutover failures."
+      }
+    ],
+    "constraintShock": {
+      "prompt": "Mid-interview shock: 48 hours before Finance Wave 1 cutover, automated parity flags a 0.6% revenue discrepancy between legacy EDW and the new Lakehouse.",
+      "impact": "Freeze cutover and run automated root-cause triage: (1) check floating-point vs Decimal rounding (`FLOAT` vs `DECIMAL(18,4)`), (2) check NULL/collation/timezone differences, (3) check legacy bugs that Finance unknowingly relied on! Document any discovered legacy bug formally and obtain Finance sign-off before choosing whether to match legacy temporarily or publish a documented restatement."
+    },
+    "rubric": {
+      "basic": "Recommends phased domain waves, bulk historical load + CDC catch-up, and parallel validation.",
+      "strong": "Calculates network transfer time, prioritizes top 20% highest-value reports, and builds automated key-grain parity diffs.",
+      "architect": "Handles legacy-vs-new disagreements with formal triage (rounding, timezone, legacy bugs), dual-run sunset criteria, and instant rollback aliases."
+    },
+    "answer": "### 1. Phased Strangler Fig Strategy & Transfer Math\nDo not lift-and-shift 2,400 legacy procedures blindly. Inventory lineage first — typically 30%–40% of legacy tables/reports are unused and can be retired. Transfer 120 TB historical data by domain over a dedicated ExpressRoute/DirectConnect link (~34h raw wire time at 1 GB/s, run incrementally over days), then trail with CDC.\n\n### 2. Resolving Old-vs-New Disagreements at Cutover\nRun dual-production shadow waves with an automated key-grain reconciliation harness (`FULL OUTER JOIN` + column-level tolerance checks). Classify every discrepancy into: (a) **Data type/rounding drift** (float vs Decimal), (b) **Timezone/DST or NULL semantics**, (c) **Transformation bug in new code**, or (d) **Pre-existing legacy EDW bug**. Never silently 'fix' a legacy bug on cutover day without Finance sign-off."
+  },
+  {
+    "id": "arch-finops-40pct-cost-reduction",
+    "problemId": "design-finops-40pct-cut",
+    "source": "Staff Data Architect Design",
+    "category": "FinOps & Cost Engineering",
+    "niche": "Quantified 40% Lakehouse Cost Reduction Without Breaking SLAs",
+    "difficulty": "ARCHITECT",
+    "question": "Your lakehouse cloud + Databricks/Fabric bill grew to $180k/month. Leadership mandates a 40% reduction ($72k/month savings) within 60 days without breaking Tier-1 2-hour freshness SLAs. Walk through your measurement-first plan.",
+    "constraints": [
+      "Current spend: $180k/mo ($115k compute/DBUs, $40k SQL BI warehouses, $25k storage/egress).",
+      "Target: <= $108k/mo ($72k/mo verified savings) with Tier-1 SLAs intact."
+    ],
+    "sizingMath": "Compute triage: (1) Right-size/Job-cluster migration from All-Purpose (-$28k/mo), (2) Enable Deletion Vectors + Liquid Clustering eliminating CoW MERGE write amplification (-$22k/mo), (3) Auto-suspend/Serverless BI SQL warehouses + query caching (-$14k/mo), (4) VACUUM + cold-tier raw Bronze >30d (-$10k/mo) = $74k/mo verified savings (41%).",
+    "alternatives": [
+      {
+        "name": "Option A: Telemetry-Driven Workload Optimization (System Tables + Unit Cost per TB/Job)",
+        "pros": "Cuts genuine waste (idle clusters, CoW write amp, All-Purpose jobs) while often IMPROVING job latency.",
+        "cons": "Requires 2–4 weeks of profiling and targeted engineering changes."
+      },
+      {
+        "name": "Option B: Blanket Cluster Downsizing & Relaxing All Schedules to Daily",
+        "pros": "Fast to apply.",
+        "cons": "Breaks Tier-1 SLAs and can actually INCREASE cost when undersized clusters spill heavily to disk for 3× longer."
+      }
+    ],
+    "constraintShock": {
+      "prompt": "Mid-interview shock: After 3 weeks, savings are tracking at only 22% because ad-hoc analyst notebooks keep spinning up un-capped GPU/memory clusters.",
+      "impact": "Enforce Databricks Cluster Policies (mandatory auto-termination <= 20m, max workers cap, allowed VM families, Photon opt-in benchmarks) and route analysts to governed Serverless SQL Warehouses with budget alerts."
+    },
+    "rubric": {
+      "basic": "Starts from billing/system tables rather than guessing and moves jobs off All-Purpose clusters.",
+      "strong": "Quantifies unit cost per job/TB, targets write amplification + idle BI warehouses + storage VACUUM.",
+      "architect": "Pairs technical fixes with FinOps guardrails (Cluster Policies, mandatory cost tags, showback) and verifies savings against baseline unit economics."
+    },
+    "answer": "### 1. Measure First (`system.billing.usage` & Unit Economics)\nRank the top 20 pipelines by **cost per successful run** and **cost per TB processed** before touching a single config.\n\n### 2. Ranked 40% Savings Plan ($74k/mo Verified)\n1. **Eliminate All-Purpose Clusters for Scheduled Jobs (-$28k/mo)**: Job compute is ~50%–65% cheaper per DBU than All-Purpose interactive clusters; combine with Spot workers for fault-tolerant Bronze/Silver stages (keeping driver On-Demand).\n2. **Kill Copy-on-Write MERGE Write Amplification (-$22k/mo)**: Enable Deletion Vectors + Liquid Clustering on top 10 MERGE tables (cuts bytes rewritten >85%).\n3. **BI SQL Warehouse Governance (-$14k/mo)**: Aggressive auto-stop (5–10m), Photon benchmark check (keep Photon only where speedup exceeds DBU multiplier), and result caching.\n4. **Storage Hygiene (-$10k/mo)**: Enforce 7–14 day `VACUUM` cadence and lifecycle-tier raw Bronze >30 days to Cool/Archive storage."
+  },
+  {
+    "id": "arch-fabric-lakehouse-vs-warehouse-directlake",
+    "problemId": "design-fabric-serving",
+    "source": "Microsoft Fabric & BI Architecture",
+    "category": "Microsoft Fabric Architecture",
+    "niche": "Fabric Lakehouse vs Warehouse, OneLake Shortcuts & F64 Sizing",
+    "difficulty": "ARCHITECT",
+    "question": "Choose between Microsoft Fabric Lakehouse, Fabric Data Warehouse, and OneLake Shortcuts for an enterprise with existing ADLS Gen2 Delta tables, 40 T-SQL analysts, and 800 Power BI viewers on an F64 capacity.",
+    "constraints": [
+      "30 TB existing Delta tables in ADLS Gen2 (managed by Databricks).",
+      "40 T-SQL analysts need multi-table ACID transactions; 800 Power BI viewers need Direct Lake.",
+      "F64 capacity: 64 CUs with 24-hour background smoothing and 25 GB Direct Lake memory ceiling."
+    ],
+    "sizingMath": "Keep 30 TB in ADLS Gen2 via zero-copy OneLake Shortcuts (zero duplication cost = ~$690/mo saved + zero sync lag). Compact Gold Direct Lake tables via V-Order so resident VertiPaq columns stay < 18 GB (leaving 7 GB headroom under F64 25 GB guardrail).",
+    "alternatives": [
+      {
+        "name": "Option A: OneLake Shortcuts to ADLS Delta + Fabric Lakehouse for Spark/Direct Lake + Fabric Warehouse for T-SQL Curated Marts",
+        "pros": "Zero data copy from Databricks ADLS, native T-SQL DML/transactions for analysts, and Direct Lake framing for Power BI.",
+        "cons": "Requires cross-workspace governance alignment between Unity Catalog and Purview/Fabric roles."
+      },
+      {
+        "name": "Option B: Copy All 30 TB Into Fabric Warehouse via Pipelines",
+        "pros": "Everything sits physically inside Fabric storage.",
+        "cons": "Doubles storage, adds ETL lag and F64 CU burn, and creates two conflicting sources of truth."
+      }
+    ],
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Heavy nightly Spark jobs cause morning interactive Power BI reports to hit F64 CU throttling.",
+      "impact": "Use Fabric Capacity Metrics App to inspect background smoothing carryover, isolate heavy ETL onto a separate pauseable capacity (or Databricks job compute writing to shortcutted ADLS), and set workload-specific Spark pool limits."
+    },
+    "rubric": {
+      "basic": "Uses OneLake Shortcuts to avoid copying ADLS data and chooses Direct Lake for Power BI.",
+      "strong": "Distinguishes Lakehouse (Spark/Delta) vs Warehouse (full T-SQL DML) and respects F64 25 GB & file-count guardrails.",
+      "architect": "Designs capacity isolation against CU smoothing/throttling, V-Order compaction before framing, and Purview/RLS security governance."
+    },
+    "answer": "### 1. Zero-Copy Storage & Engine Split\nMount the existing 30 TB ADLS Gen2 Delta tables using **OneLake Shortcuts** rather than duplicating bytes. Use **Fabric Lakehouse** for Spark engineering and **Direct Lake** semantic models; use **Fabric Data Warehouse** specifically for the 40 T-SQL analysts requiring full multi-table T-SQL transactions and stored procedures.\n\n### 2. Protecting F64 Capacity & Direct Lake Guardrails\nRun `OPTIMIZE ... VORDER` on Gold tables so file counts stay well under the F64 1,000-file guardrail and VertiPaq memory stays below 25 GB (avoiding silent DirectQuery fallback). Separate bursty batch ETL onto an independent pauseable capacity if background smoothing threatens interactive morning BI SLAs."
+  },
+  {
+    "id": "arch-kafka-streaming-exactly-once-boundary",
+    "problemId": "design-streaming-guarantees",
+    "source": "Streaming Systems Architecture",
+    "category": "Streaming & Lakehouse Architecture",
+    "niche": "Exact Boundaries of At-Least-Once vs Exactly-Once Delivery",
+    "difficulty": "ARCHITECT",
+    "question": "A product manager insists on 'end-to-end exactly-once delivery' from mobile app -> API -> Kafka -> Spark/Flink -> Delta Lake -> downstream REST webhook. Show the exact boundary where Kafka EOS stops and how you achieve effective exactly-once across every hop.",
+    "constraints": [
+      "Mobile clients retry over flaky 4G networks.",
+      "Downstream REST webhook does not support distributed 2PC transactions."
+    ],
+    "sizingMath": "Each hop has a distinct failure boundary: Mobile->API (client retries), Kafka->Stream (rebalances), Stream->Delta (txnAppId/txnVersion), Delta->Webhook (outbox + idempotency key).",
+    "alternatives": [
+      {
+        "name": "Option A: End-to-End Idempotency Keys + Atomic Sink Transactions (Effective Exactly-Once)",
+        "pros": "Works across arbitrary networks, mobile clients, lakehouse sinks, and third-party REST APIs without 2PC.",
+        "cons": "Requires deterministic event_id generation at the producer and bounded dedup state / MERGE at each consumer."
+      },
+      {
+        "name": "Option B: Kafka Transactions Alone (`isolation.level=read_committed`)",
+        "pros": "Built-in for Kafka-to-Kafka topologies.",
+        "cons": "Fails completely at mobile retry boundary and external REST/Delta sink boundaries."
+      }
+    ],
+    "constraintShock": {
+      "prompt": "Mid-interview shock: The third-party webhook ignores `Idempotency-Key` headers and charges customers twice on retry.",
+      "impact": "Never blindly retry a non-idempotent external side effect! Record `PENDING -> CONFIRMED` state in an outbox, query the partner's status API before retrying ambiguous timeouts, and escalate unresolved payments to manual reconciliation."
+    },
+    "rubric": {
+      "basic": "Explains why Kafka EOS only covers Kafka-to-Kafka and requires idempotent sinks.",
+      "strong": "Traces every boundary (producer retries, consumer offsets, Delta txnVersion, REST Idempotency-Key).",
+      "architect": "Handles non-idempotent downstream APIs via outbox + read-before-retry reconciliation rather than blind retries."
+    },
+    "answer": "### 1. Mapping Every Delivery Boundary\nKafka's `enable.idempotence=true` and transactions guarantee **Kafka-to-Kafka** atomicity — they do **not** cover mobile retries or external sinks:\n1. **Mobile -> API**: Generate a deterministic UUID `event_id` on the client; API persists idempotently.\n2. **Kafka -> Stream -> Delta**: Disable auto-commit, use Spark checkpointing + Delta `txnAppId`/`txnVersion` (or natural-key MERGE) so replayed micro-batches commit at most once.\n3. **Delta -> External Webhook**: Use a transactional outbox + partner `Idempotency-Key` header; if the partner lacks idempotency, verify state via GET before any retry."
+  },
+  {
+    "id": "arch-dataops-zero-downtime-schema-release",
+    "problemId": "dataops-breaking-schema-rollout",
+    "source": "DataOps & Platform Engineering",
+    "category": "DataOps & Release Engineering",
+    "niche": "Breaking Schema Rollout, WAP Release Gates & Safe Reprocessing",
+    "difficulty": "ARCHITECT",
+    "question": "Walk a breaking schema change (`amount_cents INT` -> `amount_decimal DECIMAL(18,4)` + column rename) from pull request through CI/CD, Write-Audit-Publish (WAP), failed consumer detection, data repair, and rollback.",
+    "constraints": [
+      "12 downstream teams consume Gold via dbt, Spark, and Power BI.",
+      "Zero-credential OIDC CI/CD via GitHub Actions + Databricks Asset Bundles (DABs)."
+    ],
+    "sizingMath": "Expand-and-Contract dual-column window = 14 days; WAP audit adds < 90s to nightly pipeline before atomic publish.",
+    "alternatives": [
+      {
+        "name": "Option A: Expand-and-Contract + Write-Audit-Publish (WAP) + Keyless OIDC DABs",
+        "pros": "Zero consumer breakage, automated pre-publish quality gates, instant Delta RESTORE rollback.",
+        "cons": "Requires two-PR lifecycle (Expand, then Contract after consumer migration)."
+      },
+      {
+        "name": "Option B: Single-PR Direct Table Alter in Prod",
+        "pros": "One PR.",
+        "cons": "Guaranteed downstream outage across 12 teams."
+      }
+    ],
+    "constraintShock": {
+      "prompt": "Mid-interview shock: A bug in the Expand calculation populates `amount_decimal` 100× too large (forgetting `/ 100.0`) and slips past schema-only checks.",
+      "impact": "Schema contracts alone cannot catch semantic math bugs! A Write-Audit-Publish (WAP) gate running value-invariant assertions (`ABS(amount_decimal - amount_cents/100.0) < 0.0001`) blocks publishing the bad branch/table; if already published, `RESTORE TABLE` rolls back immediately and replays from immutable Bronze."
+    },
+    "rubric": {
+      "basic": "Uses Expand-and-Contract (add new column, migrate consumers, drop old later) and CI tests.",
+      "strong": "Integrates dbt Slim CI / DABs OIDC deployment, WAP pre-publish value assertions, and Delta RESTORE rollback.",
+      "architect": "Coordinates consumer deprecation tracking via Unity Catalog lineage, automated incident repair from Bronze, and postmortem guardrail hardening."
+    },
+    "answer": "### 1. PR -> CI -> WAP -> Rollback Lifecycle\n1. **PR & Contract Gate**: Open Expand PR adding `amount_decimal DECIMAL(18,4)` while preserving `amount_cents`. CI runs dbt Slim CI (`state:modified+ --defer`), unit tests, and ODCS contract validation using keyless OIDC (`run_as` Service Principal via DABs).\n2. **Write-Audit-Publish (WAP)**: Write transformed data to a staging/branch table, run semantic value invariants (`ABS(amount_decimal * 100 - amount_cents) = 0`), and publish atomically ONLY on 100% pass.\n3. **Failure & Rollback**: If a consumer fails or bad math slips through, execute `RESTORE TABLE gold.orders TO VERSION AS OF <prev>` (instant metadata rollback), fix the transform, and replay idempotently from Bronze.\n4. **Contract Phase**: Query Unity Catalog column lineage to confirm 0 active readers on `amount_cents` before scheduling the Contract PR."
+  },
+  {
     "id": "arch-spec-0001",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Broadcast Hash Joins Core Principles",
-    "difficulty": "EASY",
-    "question": "How do you determine the optimal memory budget and autoBroadcastJoinThreshold in PySpark to avoid driver OOM when broadcasting high-cardinality dimension tables?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, implementing **Broadcast Hash Joins** within the **Advanced PySpark & Spark Core Optimization** domain establishes robust isolation boundaries and predictable execution characteristics. Architecturally, **Broadcast Hash Joins** governs how physical compute resources, memory buffers, and distributed state structures coordinate under high-throughput production workloads. By formalizing this design pattern, data platforms mitigate cross-node resource contention, prevent cascading cluster failures, and enforce deterministic performance SLAs across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nImplementing this pattern requires the following setup steps and configuration files:\n\n1. **Architecture Setup**: Filter small dimension table and verify payload size is within broadcast threshold boundaries.\n2. **Implementation Snippet**:\n```python\nfrom pyspark.sql.functions import broadcast\n\n# Force driver to broadcast small dimension table (<100MB) to all executors\n# Eliminates network shuffle stage across worker nodes entirely\ndf_joined = df_large_fact.join(broadcast(df_small_dim), 'client_id', 'inner')\ndf_joined.write.mode('overwrite').parquet('/mnt/gold/fact_summary')\n```\n3. **Parameter Tuning**: Tune `spark.sql.autoBroadcastJoinThreshold` (e.g. 64MB-100MB) and configure `spark.sql.broadcastTimeout` to 600s.\n\n### Phase 3: Production Hardening & Gotchas\nIn a production environment, several failure states can cause this design to degrade:\n\n- **Driver Node OutOfMemory (OOM)**: Driver collects the entire broadcast table into RAM before serialization. *Remediation*: Never broadcast uncompressed tables exceeding 100MB; use sort-merge joins for larger dimensions.\n- **Broadcast Timeout Hangs**: Network latency during multi-executor broadcast transfers causes query termination. *Remediation*: Increase `spark.sql.broadcastTimeout` from default 300s to 1200s.\n- **Dynamic Filter Pushdown Loss**: In complex subqueries, broadcast hints can be dropped by Catalyst. *Remediation*: Explicitly wrap the DataFrame reference with `broadcast()` in the join statement.",
-    "title": "How do you determine the optimal memory budget and autoBroadcastJoinThreshold in PySpark to avoid driver OOM when broadcasting high-cardinality dimension tables?",
-    "problemStatement": "How do you determine the optimal memory budget and autoBroadcastJoinThreshold in PySpark to avoid driver OOM when broadcasting high-cardinality dimension tables?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, implementing **Broadcast Hash Joins** within the **Advanced PySpark & Spark Core Optimization** domain establishes robust isolation boundaries and predictable execution characteristics. Architecturally, **Broadcast Hash Joins** governs how physical compute resources, memory buffers, and distributed state structures coordinate under high-throughput production workloads. By formalizing this design pattern, data platforms mitigate cross-node resource contention, prevent cascading cluster failures, and enforce deterministic performance SLAs across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nImplementing this pattern requires the following setup steps and configuration files:\n\n1. **Architecture Setup**: Filter small dimension table and verify payload size is within broadcast threshold boundaries.\n2. **Implementation Snippet**:\n```python\nfrom pyspark.sql.functions import broadcast\n\n# Force driver to broadcast small dimension table (<100MB) to all executors\n# Eliminates network shuffle stage across worker nodes entirely\ndf_joined = df_large_fact.join(broadcast(df_small_dim), 'client_id', 'inner')\ndf_joined.write.mode('overwrite').parquet('/mnt/gold/fact_summary')\n```\n3. **Parameter Tuning**: Tune `spark.sql.autoBroadcastJoinThreshold` (e.g. 64MB-100MB) and configure `spark.sql.broadcastTimeout` to 600s.\n\n### Phase 3: Production Hardening & Gotchas\nIn a production environment, several failure states can cause this design to degrade:\n\n- **Driver Node OutOfMemory (OOM)**: Driver collects the entire broadcast table into RAM before serialization. *Remediation*: Never broadcast uncompressed tables exceeding 100MB; use sort-merge joins for larger dimensions.\n- **Broadcast Timeout Hangs**: Network latency during multi-executor broadcast transfers causes query termination. *Remediation*: Increase `spark.sql.broadcastTimeout` from default 300s to 1200s.\n- **Dynamic Filter Pushdown Loss**: In complex subqueries, broadcast hints can be dropped by Catalyst. *Remediation*: Explicitly wrap the DataFrame reference with `broadcast()` in the join statement.",
-    "tradeoffs": []
+    "problemId": "spark-broadcast-decision",
+    "source": "Spark Physical Execution & Capacity Design",
+    "category": "Apache Spark & Compute Architecture",
+    "niche": "Broadcast Decision & Memory Budget",
+    "difficulty": "ARCHITECT",
+    "question": "A dimension table is 80 MB compressed Parquet, yet a prior run shows a 620 MB BroadcastExchange and 4 queries can overlap per executor. How do you decide between filtered broadcast and SortMergeJoin, what else must be measured, and why won't increasing broadcastTimeout cure the failure?",
+    "constraints": [
+      "Compressed Parquet on disk: 80 MB (1.8M rows, 28 string columns).",
+      "Observed Spark UI BroadcastExchange: 620 MB deserialised UnsafeHashedRelation.",
+      "Concurrency: up to 4 overlapping queries per 16 GB executor (4 cores).",
+      "Driver heap: 8 GB shared across concurrent sessions."
+    ],
+    "sizingMath": "Deserialised inflation factor = 620 MB / 80 MB = 7.75x. Concurrent broadcast memory per executor = 4 × 620 MB = 2,480 MB (2.48 GB) BEFORE execution shuffle buffers and storage cache. Driver concurrently builds up to 4 hash relations (2.48 GB+ GC peak), risking Exit Code 137 OOM.",
+    "alternatives": [
+      {
+        "name": "Option A: Column-Pruned & Predicate-Filtered Broadcast",
+        "pros": "Zero shuffle of the multi-TB fact table; sub-minute join latency if pruning 26 unused string columns + active filter shrinks BroadcastExchange from 620 MB down to ~45–65 MB.",
+        "cons": "Still consumes driver heap during build; unsafe if dimension grows unpredictably without AQE guardrails."
+      },
+      {
+        "name": "Option B: SortMergeJoin (with AQE Coalescing + Skew Join)",
+        "pros": "Scales linearly with cluster size; zero driver broadcast bottleneck; safe under arbitrary dimension growth and high concurrency.",
+        "cons": "Requires shuffling both fact and dimension tables across the network unless pre-bucketed/storage-partitioned."
+      }
+    ],
+    "constraintShock": {
+      "prompt": "Mid-interview shock: During Black Friday, concurrent analyst queries jump from 4 to 12 per executor and the dimension doubles to 3.6M rows.",
+      "impact": "Even a pruned 65 MB broadcast × 2 × 12 concurrent queries = 1.56 GB per executor (and an unpruned one = 14.8 GB -> instant OOM). Remove explicit broadcast() hints, cap `autoBroadcastJoinThreshold` conservatively (e.g. 20–50 MB), let AQE decide dynamically from observed post-filter size, and isolate ad-hoc BI concurrency onto a dedicated SQL Warehouse / Serverless pool."
+    },
+    "rubric": {
+      "basic": "Distinguishes 80 MB compressed disk bytes from 620 MB in-memory BroadcastExchange and explains why broadcastTimeout cannot fix OOM.",
+      "strong": "Computes 4 × 620 MB = 2.48 GB concurrent footprint, inspects Spark UI SQL/EXPLAIN plans, and compares pruned broadcast vs SortMergeJoin.",
+      "architect": "Measures all 4 missing signals (projected width, predicate selectivity, driver headroom, fact shuffle skew), removes unsafe hints in favor of AQE + concurrency isolation, and names exact reversal conditions."
+    },
+    "answer": "### 1. Why Compressed Size Misleads & Why Timeout Never Cures OOM\nStorage bytes (80 MB Snappy Parquet) use dictionary and RLE columnar compression. When Spark executes `BroadcastExchange`, the driver collects rows and builds an uncompressed JVM `UnsafeHashedRelation` — here **620 MB** (a **7.75× inflation**). With 4 overlapping queries, each executor can hold **4 × 620 MB = 2.48 GB** of broadcast maps simultaneously while the driver allocates multiple hash builds in parallel. Raising `spark.sql.broadcastTimeout` only lets a GC-thrashing driver stall longer before crashing with OOM / Exit Code 137.\n\n### 2. Four Measurements Required Before Choosing\n1. **Projected column footprint**: How many of the 28 string columns are actually referenced? Selecting only `(cust_id, segment)` often cuts BroadcastExchange by 6×–10×.\n2. **Post-filter selectivity**: Does `WHERE is_active = true` drop 70% of rows before the exchange?\n3. **Driver & executor memory headroom**: Peak concurrent queries × deserialised exchange size vs available off-heap/on-heap headroom.\n4. **Fact-side shuffle volume & skew**: If switching to `SortMergeJoin`, how many GB of fact data must shuffle and are join keys skewed?\n\n### 3. Plan Inspection & Two Viable Designs\nRun `df.explain(\"formatted\")` and verify `BroadcastExchange` bytes in the Spark UI SQL tab (not just `CBO` table stats).\n- **Design A (Pruned/Filtered Broadcast)**: Project only needed keys/attributes and filter dimension BEFORE joining; verify observed exchange < 64 MB. Best when fact table is huge (>500 GB) and dimension cardinality is bounded.\n- **Design B (SortMergeJoin + AQE)**: Drop forced `F.broadcast()` hints, set conservative `spark.sql.autoBroadcastJoinThreshold` (e.g., 32 MB), and let AQE coalesce shuffle partitions and split skewed keys. Best when dimension grows unbounded or concurrency is high.\n\n### 4. Reversal Condition & Mid-Interview Shock\nReverse from Broadcast to SortMergeJoin whenever observed `concurrent_queries × BroadcastExchange_bytes` exceeds ~15% of executor usable memory or driver heap safety margin. Under a 3× concurrency surge (12 queries) + 2× dimension growth, never hardcode `broadcast()` — rely on AQE + isolated serverless BI pools.",
+    "sources": [
+      {
+        "title": "Spark SQL Performance Tuning",
+        "url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html",
+        "publisher": "Apache Spark Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
   },
   {
     "id": "arch-spec-0002",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Adaptive Query Execution (AQE) Core Principles",
-    "difficulty": "EASY",
-    "question": "How does Spark's Adaptive Query Execution (AQE) dynamically coalesce post-shuffle partitions and convert SortMergeJoin to BroadcastHashJoin at runtime based on runtime metrics?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, implementing **Adaptive Query Execution (AQE)** within the **Advanced PySpark & Spark Core Optimization** domain establishes robust isolation boundaries and predictable execution characteristics. Architecturally, **Adaptive Query Execution (AQE)** governs how physical compute resources, memory buffers, and distributed state structures coordinate under high-throughput production workloads. By formalizing this design pattern, data platforms mitigate cross-node resource contention, prevent cascading cluster failures, and enforce deterministic performance SLAs across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nImplementing this pattern requires the following setup steps and configuration files:\n\n1. **Architecture Setup**: Enable adaptive execution parameters on SparkSession initialization before building the DAG.\n2. **Implementation Snippet**:\n```python\n# Runtime dynamic optimization using Adaptive Query Execution\nspark.conf.set('spark.sql.adaptive.enabled', 'true')\nspark.conf.set('spark.sql.adaptive.coalescePartitions.enabled', 'true')\nspark.conf.set('spark.sql.adaptive.skewJoin.enabled', 'true')\nspark.conf.set('spark.sql.adaptive.advisoryPartitionSizeInBytes', '67108864') # 64MB\n\ndf_result = df_a.join(df_b, 'transaction_id')\n```\n3. **Parameter Tuning**: Adjust advisory partition sizing (`64MB` to `128MB`) to balance task parallelism with I/O throughput.\n\n### Phase 3: Production Hardening & Gotchas\nIn a production environment, several failure states can cause this design to degrade:\n\n- **Over-Coalescing on High Concurrency Clusters**: AQE merging too aggressively reduces parallel execution slots. *Remediation*: Set `spark.sql.adaptive.coalescePartitions.minPartitionNum` matching total executor cores.\n- **Skew Join Threshold Mismatches**: Partitions with moderate skew may bypass default skew detection factors. *Remediation*: Lower `spark.sql.adaptive.skewJoin.skewedPartitionFactor` from 5 to 3.\n- **Cache Desynchronization**: Caching DataFrames before AQE optimization can lock execution plans into non-adaptive paths. *Remediation*: Cache only post-optimized DataFrames or persist at stage outputs.",
-    "title": "How does Spark's Adaptive Query Execution (AQE) dynamically coalesce post-shuffle partitions and convert SortMergeJoin to BroadcastHashJoin at runtime based on runtime metrics?",
-    "problemStatement": "How does Spark's Adaptive Query Execution (AQE) dynamically coalesce post-shuffle partitions and convert SortMergeJoin to BroadcastHashJoin at runtime based on runtime metrics?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, implementing **Adaptive Query Execution (AQE)** within the **Advanced PySpark & Spark Core Optimization** domain establishes robust isolation boundaries and predictable execution characteristics. Architecturally, **Adaptive Query Execution (AQE)** governs how physical compute resources, memory buffers, and distributed state structures coordinate under high-throughput production workloads. By formalizing this design pattern, data platforms mitigate cross-node resource contention, prevent cascading cluster failures, and enforce deterministic performance SLAs across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nImplementing this pattern requires the following setup steps and configuration files:\n\n1. **Architecture Setup**: Enable adaptive execution parameters on SparkSession initialization before building the DAG.\n2. **Implementation Snippet**:\n```python\n# Runtime dynamic optimization using Adaptive Query Execution\nspark.conf.set('spark.sql.adaptive.enabled', 'true')\nspark.conf.set('spark.sql.adaptive.coalescePartitions.enabled', 'true')\nspark.conf.set('spark.sql.adaptive.skewJoin.enabled', 'true')\nspark.conf.set('spark.sql.adaptive.advisoryPartitionSizeInBytes', '67108864') # 64MB\n\ndf_result = df_a.join(df_b, 'transaction_id')\n```\n3. **Parameter Tuning**: Adjust advisory partition sizing (`64MB` to `128MB`) to balance task parallelism with I/O throughput.\n\n### Phase 3: Production Hardening & Gotchas\nIn a production environment, several failure states can cause this design to degrade:\n\n- **Over-Coalescing on High Concurrency Clusters**: AQE merging too aggressively reduces parallel execution slots. *Remediation*: Set `spark.sql.adaptive.coalescePartitions.minPartitionNum` matching total executor cores.\n- **Skew Join Threshold Mismatches**: Partitions with moderate skew may bypass default skew detection factors. *Remediation*: Lower `spark.sql.adaptive.skewJoin.skewedPartitionFactor` from 5 to 3.\n- **Cache Desynchronization**: Caching DataFrames before AQE optimization can lock execution plans into non-adaptive paths. *Remediation*: Cache only post-optimized DataFrames or persist at stage outputs.",
-    "tradeoffs": []
+    "problemId": "spark-aqe-runtime-replan",
+    "source": "Spark Physical Execution & Capacity Design",
+    "category": "Apache Spark & Compute Architecture",
+    "niche": "Adaptive Query Execution (AQE) Runtime Plan Changes",
+    "difficulty": "ARCHITECT",
+    "question": "How does Spark AQE re-plan a running query at shuffle boundaries (SortMergeJoin -> BroadcastHashJoin, partition coalescing, skew splitting), what exact runtime statistics trigger each rewrite, and when does AQE fail to help?",
+    "constraints": [
+      "Query joins 1.2 TB fact table with a 900 MB dimension filtered by a runtime predicate.",
+      "Default `spark.sql.shuffle.partitions = 200` leaves 195 tiny partitions and 1 skewed 4 GB partition."
+    ],
+    "sizingMath": "Post-filter dimension shrinks from 900 MB to 18 MB observed map-output bytes -> below 32 MB AQE broadcast threshold. Coalescing 195 × 500 KB partitions into 64 MB advisory target partitions collapses 195 tiny tasks into 2 tasks, eliminating task-scheduling overhead.",
+    "alternatives": [
+      {
+        "name": "Option A: AQE Dynamic Re-Planning (Runtime Statistics)",
+        "pros": "Adapts automatically to selective predicates and runtime skew without maintaining fragile ANALYZE TABLE histograms.",
+        "cons": "Only fires at shuffle/exchange stage boundaries; cannot optimize narrow stages or un-shuffled scans, and cannot split skew on non-supported join types (e.g. certain full outer joins)."
+      },
+      {
+        "name": "Option B: Static CBO + Explicit Bucketing / Liquid Clustering",
+        "pros": "Eliminates shuffles completely before execution when join/filter patterns are stable and well-known.",
+        "cons": "Requires ongoing maintenance (`ANALYZE TABLE`, clustering layout alignment) and breaks down on ad-hoc predicates."
+      }
+    ],
+    "constraintShock": {
+      "prompt": "Mid-interview shock: A team adds a custom Python UDF inside the join filter and AQE stops switching the join to BroadcastHashJoin.",
+      "impact": "Opaque Python UDFs block predicate pushdown and prevent accurate pre-exchange filtering; move the predicate into native Spark SQL expressions before the shuffle boundary so AQE observes the true shrunken map-output bytes."
+    },
+    "rubric": {
+      "basic": "Explains AQE runs between shuffle stages using actual map-output sizes for coalescing, join switching, and skew splitting.",
+      "strong": "Cites exact triggers (`advisoryPartitionSizeInBytes`, `skewedPartitionFactor/ThresholdInBytes`, `autoBroadcastJoinThreshold`) and explains how `AdaptiveSparkPlan isFinalPlan=true` confirms the switch.",
+      "architect": "Identifies AQE blind spots (explicit broadcast hints, non-equi joins, skew in groupBy aggregations, opaque UDFs) and combines AQE with storage clustering."
+    },
+    "answer": "### 1. Exact Runtime Trigger Mechanism\nStatic Catalyst plans estimate sizes from file metadata before Stage 1 runs. When a selective filter shrinks a 900 MB dimension to 18 MB, static Catalyst still chooses `SortMergeJoin`. With `spark.sql.adaptive.enabled = true`, Spark materializes shuffle map-output statistics at each exchange barrier and re-runs physical planning on the **actual bytes**:\n1. **Dynamic Join Switch**: If observed post-shuffle bytes on either side drop below `spark.sql.autoBroadcastJoinThreshold` (and the join type supports broadcast), AQE replaces `SortMergeJoin` with `BroadcastHashJoin` (reading locally via `CustomShuffleReader`).\n2. **Shuffle Partition Coalescing**: Merges adjacent tiny partitions toward `spark.sql.adaptive.advisoryPartitionSizeInBytes` (default 64 MB), preventing 200-task scheduling storms and small output files.\n3. **Skew Join Optimization**: When a partition exceeds BOTH `skewedPartitionFactor` (default 5× median) AND `skewedPartitionThresholdInBytes` (default 256 MB), AQE splits it into sub-partitions and replicates the matching partition on the other side.\n\n### 2. Verifying the Plan Change\nInspect `EXPLAIN EXTENDED` or Spark UI SQL tab for `AdaptiveSparkPlan isFinalPlan=true`: initial plan shows `SortMergeJoin`, final plan shows `BroadcastHashJoin` + `AQEShuffleRead coalesced` / `skewed`.\n\n### 3. When AQE Cannot Help (Reversal Conditions)\n- **Aggregations (`GROUP BY` skew)**: AQE skew optimization targets joins, not skewed aggregations — use two-stage salting.\n- **Explicit hints (`F.broadcast()`)**: Override AQE's safety threshold and can still trigger OOM.\n- **Non-equi joins or opaque UDFs** preventing filter reduction before the exchange barrier.",
+    "sources": [
+      {
+        "title": "Adaptive Query Execution (AQE) — Apache Spark SQL Performance Tuning",
+        "url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html#adaptive-query-execution",
+        "publisher": "Apache Spark Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
   },
   {
     "id": "arch-spec-0003",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Salting Skewed Keys Core Principles",
-    "difficulty": "EASY",
-    "question": "How do you design a salted key distribution strategy to disperse hot partitions across Spark executors without exponentially expanding downstream table volume?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, implementing **Salting Skewed Keys** within the **Advanced PySpark & Spark Core Optimization** domain establishes robust isolation boundaries and predictable execution characteristics. Architecturally, **Salting Skewed Keys** governs how physical compute resources, memory buffers, and distributed state structures coordinate under high-throughput production workloads. By formalizing this design pattern, data platforms mitigate cross-node resource contention, prevent cascading cluster failures, and enforce deterministic performance SLAs across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nImplementing this pattern requires the following setup steps and configuration files:\n\n1. **Architecture Setup**: Analyze join key frequency distribution to isolate high-cardinality hot keys causing task stragglers.\n2. **Implementation Snippet**:\n```python\nfrom pyspark.sql.functions import concat, lit, floor, rand\n\n# 1. Salt the skewed fact table with a random integer suffix (0-9)\ndf_salted_fact = df_fact.withColumn('salt_key', concat(col('customer_id'), lit('_'), floor(rand() * 10)))\n\n# 2. Replicate dimension table rows across all 10 salt values using explode\ndf_exploded_dim = df_dim.withColumn('salt_val', explode(array([lit(i) for i in range(10)]))) \\\n    .withColumn('salt_key', concat(col('customer_id'), lit('_'), col('salt_val')))\n\n# 3. Join on uniform salt_key to distribute load evenly across 10x partitions\ndf_joined = df_salted_fact.join(df_exploded_dim, 'salt_key', 'inner')\n```\n3. **Parameter Tuning**: Choose salt factor `N` (e.g. 8-16) to divide hot partition size down to standard 128MB chunks.\n\n### Phase 3: Production Hardening & Gotchas\nIn a production environment, several failure states can cause this design to degrade:\n\n- **Memory Multiplier on Dimension Explode**: Exploding a 5GB dimension by factor of 10 creates a 50GB dataset, inducing OOM. *Remediation*: Isolate and explode strictly the subset of skewed keys, unioning unskewed keys natively.\n- **Non-Deterministic Join Output Ordering**: Salting scrambles record order across shuffle partitions. *Remediation*: Perform explicit window ordering only at the final consumption stage.\n- **Over-Salting Partition Proliferation**: Using salt factor 100 on small tables creates thousands of microscopic tasks. *Remediation*: Scale salt factor proportionally: `Salt = Skewed_Partition_Bytes / 128MB`.",
-    "title": "How do you design a salted key distribution strategy to disperse hot partitions across Spark executors without exponentially expanding downstream table volume?",
-    "problemStatement": "How do you design a salted key distribution strategy to disperse hot partitions across Spark executors without exponentially expanding downstream table volume?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, implementing **Salting Skewed Keys** within the **Advanced PySpark & Spark Core Optimization** domain establishes robust isolation boundaries and predictable execution characteristics. Architecturally, **Salting Skewed Keys** governs how physical compute resources, memory buffers, and distributed state structures coordinate under high-throughput production workloads. By formalizing this design pattern, data platforms mitigate cross-node resource contention, prevent cascading cluster failures, and enforce deterministic performance SLAs across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nImplementing this pattern requires the following setup steps and configuration files:\n\n1. **Architecture Setup**: Analyze join key frequency distribution to isolate high-cardinality hot keys causing task stragglers.\n2. **Implementation Snippet**:\n```python\nfrom pyspark.sql.functions import concat, lit, floor, rand\n\n# 1. Salt the skewed fact table with a random integer suffix (0-9)\ndf_salted_fact = df_fact.withColumn('salt_key', concat(col('customer_id'), lit('_'), floor(rand() * 10)))\n\n# 2. Replicate dimension table rows across all 10 salt values using explode\ndf_exploded_dim = df_dim.withColumn('salt_val', explode(array([lit(i) for i in range(10)]))) \\\n    .withColumn('salt_key', concat(col('customer_id'), lit('_'), col('salt_val')))\n\n# 3. Join on uniform salt_key to distribute load evenly across 10x partitions\ndf_joined = df_salted_fact.join(df_exploded_dim, 'salt_key', 'inner')\n```\n3. **Parameter Tuning**: Choose salt factor `N` (e.g. 8-16) to divide hot partition size down to standard 128MB chunks.\n\n### Phase 3: Production Hardening & Gotchas\nIn a production environment, several failure states can cause this design to degrade:\n\n- **Memory Multiplier on Dimension Explode**: Exploding a 5GB dimension by factor of 10 creates a 50GB dataset, inducing OOM. *Remediation*: Isolate and explode strictly the subset of skewed keys, unioning unskewed keys natively.\n- **Non-Deterministic Join Output Ordering**: Salting scrambles record order across shuffle partitions. *Remediation*: Perform explicit window ordering only at the final consumption stage.\n- **Over-Salting Partition Proliferation**: Using salt factor 100 on small tables creates thousands of microscopic tasks. *Remediation*: Scale salt factor proportionally: `Salt = Skewed_Partition_Bytes / 128MB`.",
-    "tradeoffs": []
+    "problemId": "spark-skew-salting",
+    "source": "Spark Physical Execution & Capacity Design",
+    "category": "Apache Spark & Compute Architecture",
+    "niche": "Hot-Key Calculation & Isolated Salting",
+    "difficulty": "ARCHITECT",
+    "question": "One merchant generates 35% of a 2 TB daily fact table (700 GB on a single key) joined against a 12 GB dimension table. Show the hot-key math and compare naive full-table salting against isolated hot-key salting.",
+    "constraints": [
+      "Fact table: 2 TB/day; single hot key `M_999` = 700 GB (35%).",
+      "Dimension table: 12 GB (too large for full broadcast).",
+      "Target max partition size: <= 256 MB–512 MB per Spark task."
+    ],
+    "sizingMath": "Hot key volume = 700 GB. To keep per-task input <= 500 MB requires ~1,400 salt buckets (or at least 128–256 buckets for ~2.7–5.5 GB tasks on high-memory workers). Naive salting of the ENTIRE 12 GB dimension by 128× would explode the dimension to 1.536 TB! Isolated salting replicates ONLY the single 1-row hot key `M_999` 128× (< 1 MB) while normal keys join untouched.",
+    "alternatives": [
+      {
+        "name": "Option A: Isolated Hot-Key Salting (Split Skewed vs Normal)",
+        "pros": "Explodes ONLY the detected hot keys (~1–50 keys), keeping dimension expansion < 10 MB while spreading 700 GB across 128–512 parallel tasks.",
+        "cons": "Adds a lightweight top-K detection step and union of hot + normal join branches."
+      },
+      {
+        "name": "Option B: AQE Skew Join Optimization",
+        "pros": "Zero custom code when inner/left-outer equi-join meets AQE thresholds.",
+        "cons": "Does not help skewed `GROUP BY` / window functions or full outer joins; still requires separating NULL keys."
+      }
+    ],
+    "constraintShock": {
+      "prompt": "Mid-interview shock: Hot keys change every day (flash sales shift across different merchants) so hardcoding `M_999` fails tomorrow.",
+      "impact": "Compute dynamic heavy hitters via a fast pre-pass (`approx_count_distinct` / sampled `groupBy().count()` > threshold, e.g. > 0.5% of batch) and broadcast the tiny list of today's hot keys (< 10 KB) to drive isolated salting automatically."
+    },
+    "rubric": {
+      "basic": "Calculates why full-table salting explodes the 12 GB dimension (12 GB × S) and recommends isolating hot keys.",
+      "strong": "Sizes salt buckets from 700 GB / target_partition_size and handles NULL keys separately.",
+      "architect": "Automates dynamic hot-key discovery per run and knows when AQE suffices vs when isolated salting is mandatory."
+    },
+    "answer": "### 1. Hot-Key Sizing Math\n- **Fact hot key (`M_999`)**: 35% of 2 TB = **700 GB** routed to 1 task if unmitigated.\n- **Naive full-table salting trap**: Salting with `S = 128` replicates the entire 12 GB dimension 128 times = **1.536 TB** of artificial dimension shuffle!\n- **Isolated salting math**: Split fact into `fact_hot` (700 GB, 1 key) and `fact_normal` (1.3 TB, millions of keys). Replicate ONLY `dim_hot` (1 row × 256 buckets = **~64 KB**) -> broadcast `dim_hot` or salted-join with zero dimension explosion.\n\n### 2. Dynamic Detection (Surviving Shifting Flash Sales)\nNever hardcode hot IDs. Sample 1% of fact keys (or read Delta stats) to detect keys exceeding `> 0.5%` of batch rows, collect the tiny list (`< 100` keys) on the driver, and route only those keys through the salted/broadcast-isolated branch, then `unionByName` with the normal SortMergeJoin branch.\n\n### 3. When to Prefer AQE Instead\nIf the operation is a standard inner or left-outer equi-join on Spark 3.5+/4.0, enable AQE skew join first (`spark.sql.adaptive.skewJoin.enabled = true`) because AQE automatically splits the 700 GB partition at runtime with zero code complexity. Reserve custom isolated salting for skewed `GROUP BY`, `Window`, or full outer joins.",
+    "sources": [
+      {
+        "title": "Spark SQL Performance Tuning — Optimizing Skew Joins",
+        "url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html#optimizing-skew-joins",
+        "publisher": "Apache Spark Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
   },
   {
     "id": "arch-spec-0004",
@@ -1087,12 +1189,7 @@ export const INITIAL_SCENARIO_ITEMS: ArchitectureQuestion[] = ([
     "niche": "Custom Accumulator Logging Core Principles",
     "difficulty": "EASY",
     "question": "How do you design fault-tolerant custom accumulators in Spark to capture distributed operational metrics (e.g., malformed records) without skewing executor execution?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, implementing **Custom Accumulator Logging** within the **Advanced PySpark & Spark Core Optimization** domain establishes robust isolation boundaries and predictable execution characteristics. Architecturally, **Custom Accumulator Logging** governs how physical compute resources, memory buffers, and distributed state structures coordinate under high-throughput production workloads. By formalizing this design pattern, data platforms mitigate cross-node resource contention, prevent cascading cluster failures, and enforce deterministic performance SLAs across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nImplementing this pattern requires the following setup steps and configuration files:\n\n1. **Architecture Setup**: Register accumulator variables on the SparkContext driver node before dispatching distributed worker tasks.\n2. **Implementation Snippet**:\n```python\nfrom pyspark.accumulators import AccumulatorParam\n\n# Cluster-wide accumulator tracking corrupted payload records\ncorrupt_counter = spark.sparkContext.accumulator(0)\n\ndef parse_and_count_errors(row):\n    global corrupt_counter\n    if not row['transaction_id']:\n        corrupt_counter.add(1)\n        return None\n    return row\n\nparsed_rdd = df_raw.rdd.map(parse_and_count_errors).filter(lambda x: x is not None)\nprint(f'Total corrupted records detected: {corrupt_counter.value}')\n```\n3. **Parameter Tuning**: Ensure accumulator reads occur strictly after an action evaluation (`count()`, `write()`) finishes.\n\n### Phase 3: Production Hardening & Gotchas\nIn a production environment, several failure states can cause this design to degrade:\n\n- **Duplicate Counting on Task Retries**: When an executor fails and restarts, accumulators inside transformations recount rows. *Remediation*: Use accumulators strictly inside `foreach()` actions or for diagnostic metrics.\n- **Driver Serialization Locks**: Frequent accumulator updates from millions of tiny tasks saturate driver thread pools. *Remediation*: Buffer increments locally within task partitions before updating.\n- **Lazy Evaluation Zero Readings**: Reading accumulator `.value` before triggering an action returns 0. *Remediation*: Explicitly invoke `df.count()` or write action before logging accumulator metrics.",
-    "title": "How do you design fault-tolerant custom accumulators in Spark to capture distributed operational metrics (e.g., malformed records) without skewing executor execution?",
-    "problemStatement": "How do you design fault-tolerant custom accumulators in Spark to capture distributed operational metrics (e.g., malformed records) without skewing executor execution?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, implementing **Custom Accumulator Logging** within the **Advanced PySpark & Spark Core Optimization** domain establishes robust isolation boundaries and predictable execution characteristics. Architecturally, **Custom Accumulator Logging** governs how physical compute resources, memory buffers, and distributed state structures coordinate under high-throughput production workloads. By formalizing this design pattern, data platforms mitigate cross-node resource contention, prevent cascading cluster failures, and enforce deterministic performance SLAs across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nImplementing this pattern requires the following setup steps and configuration files:\n\n1. **Architecture Setup**: Register accumulator variables on the SparkContext driver node before dispatching distributed worker tasks.\n2. **Implementation Snippet**:\n```python\nfrom pyspark.accumulators import AccumulatorParam\n\n# Cluster-wide accumulator tracking corrupted payload records\ncorrupt_counter = spark.sparkContext.accumulator(0)\n\ndef parse_and_count_errors(row):\n    global corrupt_counter\n    if not row['transaction_id']:\n        corrupt_counter.add(1)\n        return None\n    return row\n\nparsed_rdd = df_raw.rdd.map(parse_and_count_errors).filter(lambda x: x is not None)\nprint(f'Total corrupted records detected: {corrupt_counter.value}')\n```\n3. **Parameter Tuning**: Ensure accumulator reads occur strictly after an action evaluation (`count()`, `write()`) finishes.\n\n### Phase 3: Production Hardening & Gotchas\nIn a production environment, several failure states can cause this design to degrade:\n\n- **Duplicate Counting on Task Retries**: When an executor fails and restarts, accumulators inside transformations recount rows. *Remediation*: Use accumulators strictly inside `foreach()` actions or for diagnostic metrics.\n- **Driver Serialization Locks**: Frequent accumulator updates from millions of tiny tasks saturate driver thread pools. *Remediation*: Buffer increments locally within task partitions before updating.\n- **Lazy Evaluation Zero Readings**: Reading accumulator `.value` before triggering an action returns 0. *Remediation*: Explicitly invoke `df.count()` or write action before logging accumulator metrics.",
-    "tradeoffs": []
+    "answer": "### Architectural Decision & Mechanism (Custom Accumulator Logging)\nAddressing **How do you design fault-tolerant custom accumulators in Spark to capture distributed operational metrics (e.g., malformed records) without skewing executor execution?** requires evaluating observed runtime metrics, failure boundaries, and workload constraints in **Advanced PySpark & Spark Core Optimization** rather than applying default tuning values.\n\n### Phase 2: Low-Level Mechanics & Implementation\nImplementing this pattern requires the following setup steps and configuration files:\n\n1. **Architecture Setup**: Register accumulator variables on the SparkContext driver node before dispatching distributed worker tasks.\n2. **Implementation Snippet**:\n```python\nfrom pyspark.accumulators import AccumulatorParam\n\n# Cluster-wide accumulator tracking corrupted payload records\ncorrupt_counter = spark.sparkContext.accumulator(0)\n\ndef parse_and_count_errors(row):\n    global corrupt_counter\n    if not row['transaction_id']:\n        corrupt_counter.add(1)\n        return None\n    return row\n\nparsed_rdd = df_raw.rdd.map(parse_and_count_errors).filter(lambda x: x is not None)\nprint(f'Total corrupted records detected: {corrupt_counter.value}')\n```\n3. **Parameter Tuning**: Ensure accumulator reads occur strictly after an action evaluation (`count()`, `write()`) finishes.\n\n### Phase 3: Production Hardening & Gotchas\nIn a production environment, several failure states can cause this design to degrade:\n\n- **Duplicate Counting on Task Retries**: When an executor fails and restarts, accumulators inside transformations recount rows. *Remediation*: Use accumulators strictly inside `foreach()` actions or for diagnostic metrics.\n- **Driver Serialization Locks**: Frequent accumulator updates from millions of tiny tasks saturate driver thread pools. *Remediation*: Buffer increments locally within task partitions before updating.\n- **Lazy Evaluation Zero Readings**: Reading accumulator `.value` before triggering an action returns 0. *Remediation*: Explicitly invoke `df.count()` or write action before logging accumulator metrics."
   },
   {
     "id": "arch-spec-0005",
@@ -1101,12 +1198,14 @@ export const INITIAL_SCENARIO_ITEMS: ArchitectureQuestion[] = ([
     "niche": "Kryo Serialization Tuning Core Principles",
     "difficulty": "EASY",
     "question": "How does Kryo serialization reduce shuffle spill and memory overhead compared to default Java serialization in large-scale Spark clusters?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, implementing **Kryo Serialization Tuning** within the **Advanced PySpark & Spark Core Optimization** domain establishes robust isolation boundaries and predictable execution characteristics. Architecturally, **Kryo Serialization Tuning** governs how physical compute resources, memory buffers, and distributed state structures coordinate under high-throughput production workloads. By formalizing this design pattern, data platforms mitigate cross-node resource contention, prevent cascading cluster failures, and enforce deterministic performance SLAs across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nImplementing this pattern requires the following setup steps and configuration files:\n\n1. **Architecture Setup**: Set Kryo serializer in Spark configuration parameters prior to context instantiation.\n2. **Implementation Snippet**:\n```python\nfrom pyspark.sql import SparkSession\n\n# Register KryoSerializer with buffer limits and pre-registered classes\nspark = SparkSession.builder \\\n    .appName('HighThroughputKryo') \\\n    .config('spark.serializer', 'org.apache.spark.serializer.KryoSerializer') \\\n    .config('spark.kryoserializer.buffer.max', '1024m') \\\n    .config('spark.kryoserializer.buffer', '64m') \\\n    .config('spark.kryo.referenceTracking', 'false') \\\n    .getOrCreate()\n```\n3. **Parameter Tuning**: Allocate sufficient `spark.kryoserializer.buffer.max` (e.g. 512MB-1GB) to serialize large object graphs.\n\n### Phase 3: Production Hardening & Gotchas\nIn a production environment, several failure states can cause this design to degrade:\n\n- **KryoBufferOverflowException**: Serializing single partition records exceeding buffer max crashes executors. *Remediation*: Increase `spark.kryoserializer.buffer.max` to 1024m.\n- **Class Registration Failures**: Setting `spark.kryo.registrationRequired=true` crashes jobs with un-registered custom classes. *Remediation*: Explicitly register all domain entities via `spark.kryo.classesToRegister`.\n- **Reference Tracking Garbage Latency**: Cyclic object references increase serialization overhead. *Remediation*: Disable reference tracking if datasets contain only acyclic primitives (`spark.kryo.referenceTracking=false`).",
-    "title": "How does Kryo serialization reduce shuffle spill and memory overhead compared to default Java serialization in large-scale Spark clusters?",
-    "problemStatement": "How does Kryo serialization reduce shuffle spill and memory overhead compared to default Java serialization in large-scale Spark clusters?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, implementing **Kryo Serialization Tuning** within the **Advanced PySpark & Spark Core Optimization** domain establishes robust isolation boundaries and predictable execution characteristics. Architecturally, **Kryo Serialization Tuning** governs how physical compute resources, memory buffers, and distributed state structures coordinate under high-throughput production workloads. By formalizing this design pattern, data platforms mitigate cross-node resource contention, prevent cascading cluster failures, and enforce deterministic performance SLAs across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nImplementing this pattern requires the following setup steps and configuration files:\n\n1. **Architecture Setup**: Set Kryo serializer in Spark configuration parameters prior to context instantiation.\n2. **Implementation Snippet**:\n```python\nfrom pyspark.sql import SparkSession\n\n# Register KryoSerializer with buffer limits and pre-registered classes\nspark = SparkSession.builder \\\n    .appName('HighThroughputKryo') \\\n    .config('spark.serializer', 'org.apache.spark.serializer.KryoSerializer') \\\n    .config('spark.kryoserializer.buffer.max', '1024m') \\\n    .config('spark.kryoserializer.buffer', '64m') \\\n    .config('spark.kryo.referenceTracking', 'false') \\\n    .getOrCreate()\n```\n3. **Parameter Tuning**: Allocate sufficient `spark.kryoserializer.buffer.max` (e.g. 512MB-1GB) to serialize large object graphs.\n\n### Phase 3: Production Hardening & Gotchas\nIn a production environment, several failure states can cause this design to degrade:\n\n- **KryoBufferOverflowException**: Serializing single partition records exceeding buffer max crashes executors. *Remediation*: Increase `spark.kryoserializer.buffer.max` to 1024m.\n- **Class Registration Failures**: Setting `spark.kryo.registrationRequired=true` crashes jobs with un-registered custom classes. *Remediation*: Explicitly register all domain entities via `spark.kryo.classesToRegister`.\n- **Reference Tracking Garbage Latency**: Cyclic object references increase serialization overhead. *Remediation*: Disable reference tracking if datasets contain only acyclic primitives (`spark.kryo.referenceTracking=false`).",
-    "tradeoffs": []
+    "answer": "### Architectural Decision & Mechanism (Kryo Serialization Tuning)\nAddressing **How does Kryo serialization reduce shuffle spill and memory overhead compared to default Java serialization in large-scale Spark clusters?** requires evaluating observed runtime metrics, failure boundaries, and workload constraints in **Advanced PySpark & Spark Core Optimization** rather than applying default tuning values.\n\n### Phase 2: Low-Level Mechanics & Implementation\nImplementing this pattern requires the following setup steps and configuration files:\n\n1. **Architecture Setup**: Set Kryo serializer in Spark configuration parameters prior to context instantiation.\n2. **Implementation Snippet**:\n```python\nfrom pyspark.sql import SparkSession\n\n# Register KryoSerializer with buffer limits and pre-registered classes\nspark = SparkSession.builder \\\n    .appName('HighThroughputKryo') \\\n    .config('spark.serializer', 'org.apache.spark.serializer.KryoSerializer') \\\n    .config('spark.kryoserializer.buffer.max', '1024m') \\\n    .config('spark.kryoserializer.buffer', '64m') \\\n    .config('spark.kryo.referenceTracking', 'false') \\\n    .getOrCreate()\n```\n3. **Parameter Tuning**: Allocate sufficient `spark.kryoserializer.buffer.max` (e.g. 512MB-1GB) to serialize large object graphs.\n\n### Phase 3: Production Hardening & Gotchas\nIn a production environment, several failure states can cause this design to degrade:\n\n- **KryoBufferOverflowException**: Serializing single partition records exceeding buffer max crashes executors. *Remediation*: Increase `spark.kryoserializer.buffer.max` to 1024m.\n- **Class Registration Failures**: Setting `spark.kryo.registrationRequired=true` crashes jobs with un-registered custom classes. *Remediation*: Explicitly register all domain entities via `spark.kryo.classesToRegister`.\n- **Reference Tracking Garbage Latency**: Cyclic object references increase serialization overhead. *Remediation*: Disable reference tracking if datasets contain only acyclic primitives (`spark.kryo.referenceTracking=false`).",
+    "sources": [
+      {
+        "title": "Apache Spark Official Memory Management & Configuration Guide",
+        "url": "https://spark.apache.org/docs/latest/tuning.html",
+        "publisher": "Apache Software Foundation"
+      }
+    ]
   },
   {
     "id": "arch-spec-0006",
@@ -1115,12 +1214,7 @@ export const INITIAL_SCENARIO_ITEMS: ArchitectureQuestion[] = ([
     "niche": "Dynamic Partition Pruning (DPP) Core Principles",
     "difficulty": "EASY",
     "question": "How does Dynamic Partition Pruning (DPP) leverage runtime dimension filters to prune fact table partitions before disk scan in star-schema queries?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, implementing **Dynamic Partition Pruning (DPP)** within the **Advanced PySpark & Spark Core Optimization** domain establishes robust isolation boundaries and predictable execution characteristics. Architecturally, **Dynamic Partition Pruning (DPP)** governs how physical compute resources, memory buffers, and distributed state structures coordinate under high-throughput production workloads. By formalizing this design pattern, data platforms mitigate cross-node resource contention, prevent cascading cluster failures, and enforce deterministic performance SLAs across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nImplementing this pattern requires the following setup steps and configuration files:\n\n1. **Architecture Setup**: Ensure fact table is physically partitioned by the join key and dimension filter is selective.\n2. **Implementation Snippet**:\n```python\n# Dynamic Partition Pruning (DPP) automatically filters fact partitions\n# at runtime based on dimension table predicate evaluations\nspark.conf.set('spark.sql.optimizer.dynamicPartitionPruning.enabled', 'true')\nspark.conf.set('spark.sql.optimizer.dynamicPartitionPruning.reuseBroadcastExchange', 'true')\n\n# Partitioned fact table joined with highly selective dimension\ndf_fact = spark.read.parquet('/mnt/lake/fact_sales') # Partitioned by sale_date\ndf_dim = spark.read.parquet('/mnt/lake/dim_calendar').filter(\"fiscal_quarter = 'Q4'\")\n\ndf_dpp_result = df_fact.join(df_dim, 'sale_date')\n```\n3. **Parameter Tuning**: Enable DPP broadcast reuse to eliminate redundant table scans across stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn a production environment, several failure states can cause this design to degrade:\n\n- **Silent DPP Fallback on Non-Partitioned Tables**: If target fact table is not partitioned by join key, DPP disables silently. *Remediation*: Verify physical partition layout via `EXPLAIN` query plans (`DynamicPruningExpression`).\n- **Subquery Cost Filter Thresholds**: If dimension filter matches >50% of partitions, Spark bypasses DPP. *Remediation*: Optimize dimension selectivity to keep filtered partition ratio low.\n- **Driver Metadata Thrashing**: Extremely high partition counts (100,000+) overwhelm driver during runtime pruning calculation. *Remediation*: Coalesce physical partition hierarchy (e.g. `year/month` instead of `year/month/day/hour`).",
-    "title": "How does Dynamic Partition Pruning (DPP) leverage runtime dimension filters to prune fact table partitions before disk scan in star-schema queries?",
-    "problemStatement": "How does Dynamic Partition Pruning (DPP) leverage runtime dimension filters to prune fact table partitions before disk scan in star-schema queries?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, implementing **Dynamic Partition Pruning (DPP)** within the **Advanced PySpark & Spark Core Optimization** domain establishes robust isolation boundaries and predictable execution characteristics. Architecturally, **Dynamic Partition Pruning (DPP)** governs how physical compute resources, memory buffers, and distributed state structures coordinate under high-throughput production workloads. By formalizing this design pattern, data platforms mitigate cross-node resource contention, prevent cascading cluster failures, and enforce deterministic performance SLAs across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nImplementing this pattern requires the following setup steps and configuration files:\n\n1. **Architecture Setup**: Ensure fact table is physically partitioned by the join key and dimension filter is selective.\n2. **Implementation Snippet**:\n```python\n# Dynamic Partition Pruning (DPP) automatically filters fact partitions\n# at runtime based on dimension table predicate evaluations\nspark.conf.set('spark.sql.optimizer.dynamicPartitionPruning.enabled', 'true')\nspark.conf.set('spark.sql.optimizer.dynamicPartitionPruning.reuseBroadcastExchange', 'true')\n\n# Partitioned fact table joined with highly selective dimension\ndf_fact = spark.read.parquet('/mnt/lake/fact_sales') # Partitioned by sale_date\ndf_dim = spark.read.parquet('/mnt/lake/dim_calendar').filter(\"fiscal_quarter = 'Q4'\")\n\ndf_dpp_result = df_fact.join(df_dim, 'sale_date')\n```\n3. **Parameter Tuning**: Enable DPP broadcast reuse to eliminate redundant table scans across stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn a production environment, several failure states can cause this design to degrade:\n\n- **Silent DPP Fallback on Non-Partitioned Tables**: If target fact table is not partitioned by join key, DPP disables silently. *Remediation*: Verify physical partition layout via `EXPLAIN` query plans (`DynamicPruningExpression`).\n- **Subquery Cost Filter Thresholds**: If dimension filter matches >50% of partitions, Spark bypasses DPP. *Remediation*: Optimize dimension selectivity to keep filtered partition ratio low.\n- **Driver Metadata Thrashing**: Extremely high partition counts (100,000+) overwhelm driver during runtime pruning calculation. *Remediation*: Coalesce physical partition hierarchy (e.g. `year/month` instead of `year/month/day/hour`).",
-    "tradeoffs": []
+    "answer": "### Architectural Decision & Mechanism (Dynamic Partition Pruning (DPP))\nAddressing **How does Dynamic Partition Pruning (DPP) leverage runtime dimension filters to prune fact table partitions before disk scan in star-schema queries?** requires evaluating observed runtime metrics, failure boundaries, and workload constraints in **Advanced PySpark & Spark Core Optimization** rather than applying default tuning values.\n\n### Phase 2: Low-Level Mechanics & Implementation\nImplementing this pattern requires the following setup steps and configuration files:\n\n1. **Architecture Setup**: Ensure fact table is physically partitioned by the join key and dimension filter is selective.\n2. **Implementation Snippet**:\n```python\n# Dynamic Partition Pruning (DPP) automatically filters fact partitions\n# at runtime based on dimension table predicate evaluations\nspark.conf.set('spark.sql.optimizer.dynamicPartitionPruning.enabled', 'true')\nspark.conf.set('spark.sql.optimizer.dynamicPartitionPruning.reuseBroadcastExchange', 'true')\n\n# Partitioned fact table joined with highly selective dimension\ndf_fact = spark.read.parquet('/mnt/lake/fact_sales') # Partitioned by sale_date\ndf_dim = spark.read.parquet('/mnt/lake/dim_calendar').filter(\"fiscal_quarter = 'Q4'\")\n\ndf_dpp_result = df_fact.join(df_dim, 'sale_date')\n```\n3. **Parameter Tuning**: Enable DPP broadcast reuse to eliminate redundant table scans across stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn a production environment, several failure states can cause this design to degrade:\n\n- **Silent DPP Fallback on Non-Partitioned Tables**: If target fact table is not partitioned by join key, DPP disables silently. *Remediation*: Verify physical partition layout via `EXPLAIN` query plans (`DynamicPruningExpression`).\n- **Subquery Cost Filter Thresholds**: If dimension filter matches >50% of partitions, Spark bypasses DPP. *Remediation*: Optimize dimension selectivity to keep filtered partition ratio low.\n- **Driver Metadata Thrashing**: Extremely high partition counts (100,000+) overwhelm driver during runtime pruning calculation. *Remediation*: Coalesce physical partition hierarchy (e.g. `year/month` instead of `year/month/day/hour`)."
   },
   {
     "id": "arch-spec-0007",
@@ -1129,12 +1223,14 @@ export const INITIAL_SCENARIO_ITEMS: ArchitectureQuestion[] = ([
     "niche": "JVM Garbage Collection Settings Core Principles",
     "difficulty": "EASY",
     "question": "How do you tune G1GC parameters (initiating heap occupancy, pause time targets) to eliminate executor pause spikes during heavy Spark shuffle operations?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **JVM Garbage Collection Settings** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nspark.executor.extraJavaOptions = \"\"\"\n-XX:+UseG1GC\n-XX:InitiatingHeapOccupancyPercent=35\n-XX:G1ReservePercent=15\n-XX:MaxGCPauseMillis=200\n-XX:G1HeapRegionSize=32m\n\"\"\"\nspark.conf.set(\"spark.memory.offHeap.enabled\", \"true\")\nspark.conf.set(\"spark.memory.offHeap.size\", \"8g\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Concurrent Mode Failure During Shuffle**: Heap allocations outpace G1GC marking cycles, triggering catastrophic multi-second Full GC pauses. *Remediation*: Lower `InitiatingHeapOccupancyPercent` to 35% so marking starts earlier.\n- **Humongous Object Allocation Spikes**: Objects larger than 50% of the G1 region size bypass standard generational collection. *Remediation*: Increase `-XX:G1HeapRegionSize` to 32m and split large arrays into chunks.\n- **Survivor Space Overflow**: Sudden bursts of intermediate records cause premature tenuring into old gen. *Remediation*: Increase `spark.executor.memoryOverhead` to give the OS off-heap headroom.",
-    "title": "How do you tune G1GC parameters (initiating heap occupancy, pause time targets) to eliminate executor pause spikes during heavy Spark shuffle operations?",
-    "problemStatement": "How do you tune G1GC parameters (initiating heap occupancy, pause time targets) to eliminate executor pause spikes during heavy Spark shuffle operations?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **JVM Garbage Collection Settings** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nspark.executor.extraJavaOptions = \"\"\"\n-XX:+UseG1GC\n-XX:InitiatingHeapOccupancyPercent=35\n-XX:G1ReservePercent=15\n-XX:MaxGCPauseMillis=200\n-XX:G1HeapRegionSize=32m\n\"\"\"\nspark.conf.set(\"spark.memory.offHeap.enabled\", \"true\")\nspark.conf.set(\"spark.memory.offHeap.size\", \"8g\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Concurrent Mode Failure During Shuffle**: Heap allocations outpace G1GC marking cycles, triggering catastrophic multi-second Full GC pauses. *Remediation*: Lower `InitiatingHeapOccupancyPercent` to 35% so marking starts earlier.\n- **Humongous Object Allocation Spikes**: Objects larger than 50% of the G1 region size bypass standard generational collection. *Remediation*: Increase `-XX:G1HeapRegionSize` to 32m and split large arrays into chunks.\n- **Survivor Space Overflow**: Sudden bursts of intermediate records cause premature tenuring into old gen. *Remediation*: Increase `spark.executor.memoryOverhead` to give the OS off-heap headroom.",
-    "tradeoffs": []
+    "answer": "### Decision Context & Measured Constraints (JVM Garbage Collection Settings)\nSolving **How do you tune G1GC parameters (initiating heap occupancy, pause time targets) to eliminate executor pause spikes during heavy Spark shuffle operations?** in **Advanced PySpark & Spark Core Optimization** starts from observed query plans, volume/skew metrics, and failure boundaries rather than generic tuning defaults.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nspark.executor.extraJavaOptions = \"\"\"\n-XX:+UseG1GC\n-XX:InitiatingHeapOccupancyPercent=35\n-XX:G1ReservePercent=15\n-XX:MaxGCPauseMillis=200\n-XX:G1HeapRegionSize=32m\n\"\"\"\nspark.conf.set(\"spark.memory.offHeap.enabled\", \"true\")\nspark.conf.set(\"spark.memory.offHeap.size\", \"8g\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Concurrent Mode Failure During Shuffle**: Heap allocations outpace G1GC marking cycles, triggering catastrophic multi-second Full GC pauses. *Remediation*: Lower `InitiatingHeapOccupancyPercent` to 35% so marking starts earlier.\n- **Humongous Object Allocation Spikes**: Objects larger than 50% of the G1 region size bypass standard generational collection. *Remediation*: Increase `-XX:G1HeapRegionSize` to 32m and split large arrays into chunks.\n- **Survivor Space Overflow**: Sudden bursts of intermediate records cause premature tenuring into old gen. *Remediation*: Increase `spark.executor.memoryOverhead` to give the OS off-heap headroom.",
+    "sources": [
+      {
+        "title": "Apache Spark Official Memory Management & Configuration Guide",
+        "url": "https://spark.apache.org/docs/latest/tuning.html",
+        "publisher": "Apache Software Foundation"
+      }
+    ]
   },
   {
     "id": "arch-spec-0008",
@@ -1143,12 +1239,7 @@ export const INITIAL_SCENARIO_ITEMS: ArchitectureQuestion[] = ([
     "niche": "PySpark UDF Vectorization Core Principles",
     "difficulty": "EASY",
     "question": "How do Apache Arrow and Pandas UDFs eliminate Python-JVM IPC serialization bottlenecks compared to standard Python UDFs in PySpark?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **PySpark UDF Vectorization** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark.sql.functions import pandas_udf\nimport pandas as pd\n\n@pandas_udf(\"double\")\ndef calculate_risk_index(score: pd.Series, exposure: pd.Series) -> pd.Series:\n    return (score * 0.4) + (exposure * 0.6)\n\nspark.conf.set(\"spark.sql.execution.arrow.pyspark.enabled\", \"true\")\nspark.conf.set(\"spark.sql.execution.arrow.maxRecordsPerBatch\", 10000)\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Python Worker Out-of-Memory**: Large batch sizes cause Pandas dataframes to exceed the Python worker process memory ceiling. *Remediation*: Reduce `spark.sql.execution.arrow.maxRecordsPerBatch` to 5,000-10,000.\n- **Arrow Type Serialization Mismatches**: Pandas nullable integer types (Int64) failing conversion to Spark LongType. *Remediation*: Explicitly cast data types in the UDF return signature and schema.\n- **Unvectorized Iterative Loops Inside UDF**: Writing Python for-loops inside a Pandas UDF defeats vectorization, performing worse than standard UDFs. *Remediation*: Enforce native vectorized NumPy/Pandas array operations.",
-    "title": "How do Apache Arrow and Pandas UDFs eliminate Python-JVM IPC serialization bottlenecks compared to standard Python UDFs in PySpark?",
-    "problemStatement": "How do Apache Arrow and Pandas UDFs eliminate Python-JVM IPC serialization bottlenecks compared to standard Python UDFs in PySpark?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **PySpark UDF Vectorization** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark.sql.functions import pandas_udf\nimport pandas as pd\n\n@pandas_udf(\"double\")\ndef calculate_risk_index(score: pd.Series, exposure: pd.Series) -> pd.Series:\n    return (score * 0.4) + (exposure * 0.6)\n\nspark.conf.set(\"spark.sql.execution.arrow.pyspark.enabled\", \"true\")\nspark.conf.set(\"spark.sql.execution.arrow.maxRecordsPerBatch\", 10000)\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Python Worker Out-of-Memory**: Large batch sizes cause Pandas dataframes to exceed the Python worker process memory ceiling. *Remediation*: Reduce `spark.sql.execution.arrow.maxRecordsPerBatch` to 5,000-10,000.\n- **Arrow Type Serialization Mismatches**: Pandas nullable integer types (Int64) failing conversion to Spark LongType. *Remediation*: Explicitly cast data types in the UDF return signature and schema.\n- **Unvectorized Iterative Loops Inside UDF**: Writing Python for-loops inside a Pandas UDF defeats vectorization, performing worse than standard UDFs. *Remediation*: Enforce native vectorized NumPy/Pandas array operations.",
-    "tradeoffs": []
+    "answer": "### Decision Context & Measured Constraints (PySpark UDF Vectorization)\nSolving **How do Apache Arrow and Pandas UDFs eliminate Python-JVM IPC serialization bottlenecks compared to standard Python UDFs in PySpark?** in **Advanced PySpark & Spark Core Optimization** starts from observed query plans, volume/skew metrics, and failure boundaries rather than generic tuning defaults.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark.sql.functions import pandas_udf\nimport pandas as pd\n\n@pandas_udf(\"double\")\ndef calculate_risk_index(score: pd.Series, exposure: pd.Series) -> pd.Series:\n    return (score * 0.4) + (exposure * 0.6)\n\nspark.conf.set(\"spark.sql.execution.arrow.pyspark.enabled\", \"true\")\nspark.conf.set(\"spark.sql.execution.arrow.maxRecordsPerBatch\", 10000)\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Python Worker Out-of-Memory**: Large batch sizes cause Pandas dataframes to exceed the Python worker process memory ceiling. *Remediation*: Reduce `spark.sql.execution.arrow.maxRecordsPerBatch` to 5,000-10,000.\n- **Arrow Type Serialization Mismatches**: Pandas nullable integer types (Int64) failing conversion to Spark LongType. *Remediation*: Explicitly cast data types in the UDF return signature and schema.\n- **Unvectorized Iterative Loops Inside UDF**: Writing Python for-loops inside a Pandas UDF defeats vectorization, performing worse than standard UDFs. *Remediation*: Enforce native vectorized NumPy/Pandas array operations."
   },
   {
     "id": "arch-spec-0009",
@@ -1157,310 +1248,17 @@ export const INITIAL_SCENARIO_ITEMS: ArchitectureQuestion[] = ([
     "niche": "Cache and Persist storage levels Core Principles",
     "difficulty": "EASY",
     "question": "What are the architectural tradeoffs between MEMORY_ONLY, MEMORY_AND_DISK_SER, and OFF_HEAP storage levels when persisting intermediate Spark DataFrames?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Cache and Persist storage levels** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark import StorageLevel\n\ndf_stage1 = df_raw.filter(\"event_date >= '2026-01-01'\").repartition(200)\ndf_stage1.persist(StorageLevel.MEMORY_AND_DISK_SER)\n\ntry:\n    df_stage1.write.mode(\"overwrite\").parquet(\"/mnt/silver/stage1_output\")\nfinally:\n    df_stage1.unpersist(blocking=True)\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Unserialized JVM Object Bloat**: Using `MEMORY_ONLY` stores raw JVM objects, consuming 3x-5x more memory than on-disk Parquet. *Remediation*: Use `MEMORY_AND_DISK_SER` with Kryo serialization to compress cached blocks.\n- **Silent Eviction and Lineage Re-evaluation**: When memory pressure mounts, LRU cache silently evicts blocks, forcing unexpected expensive recomputations. *Remediation*: Monitor Storage tab in Spark UI and adjust executor storage fraction.\n- **Orphaned Cache on Long-Running Contexts**: Failing to unpersist intermediate DataFrames leads to progressive heap starvation in Databricks notebooks. *Remediation*: Always wrap cache operations in try-finally blocks.",
-    "title": "What are the architectural tradeoffs between MEMORY_ONLY, MEMORY_AND_DISK_SER, and OFF_HEAP storage levels when persisting intermediate Spark DataFrames?",
-    "problemStatement": "What are the architectural tradeoffs between MEMORY_ONLY, MEMORY_AND_DISK_SER, and OFF_HEAP storage levels when persisting intermediate Spark DataFrames?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Cache and Persist storage levels** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark import StorageLevel\n\ndf_stage1 = df_raw.filter(\"event_date >= '2026-01-01'\").repartition(200)\ndf_stage1.persist(StorageLevel.MEMORY_AND_DISK_SER)\n\ntry:\n    df_stage1.write.mode(\"overwrite\").parquet(\"/mnt/silver/stage1_output\")\nfinally:\n    df_stage1.unpersist(blocking=True)\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Unserialized JVM Object Bloat**: Using `MEMORY_ONLY` stores raw JVM objects, consuming 3x-5x more memory than on-disk Parquet. *Remediation*: Use `MEMORY_AND_DISK_SER` with Kryo serialization to compress cached blocks.\n- **Silent Eviction and Lineage Re-evaluation**: When memory pressure mounts, LRU cache silently evicts blocks, forcing unexpected expensive recomputations. *Remediation*: Monitor Storage tab in Spark UI and adjust executor storage fraction.\n- **Orphaned Cache on Long-Running Contexts**: Failing to unpersist intermediate DataFrames leads to progressive heap starvation in Databricks notebooks. *Remediation*: Always wrap cache operations in try-finally blocks.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0010",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Shuffle Partition adjustment Core Principles",
-    "difficulty": "EASY",
-    "question": "How do you calculate the optimal `spark.sql.shuffle.partitions` setting based on input volume, cluster core count, and target 100MB-200MB partition sizes?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Shuffle Partition adjustment** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\ndef calculate_shuffle_partitions(spark, input_path, target_mb=128):\n    fs = spark._jvm.org.apache.hadoop.fs.FileSystem.get(spark._jsc.hadoopConfiguration())\n    path = spark._jvm.org.apache.hadoop.fs.Path(input_path)\n    total_bytes = fs.getContentSummary(path).getLength()\n    target_bytes = target_mb * 1024 * 1024\n    return max(200, int(total_bytes / target_bytes))\n\nspark.conf.set(\"spark.sql.shuffle.partitions\", calculate_shuffle_partitions(spark, \"abfss://data@lake.dfs.core.windows.net/raw\"))\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Small File Explosion from Default 200 Partitions**: Running small queries with the default 200 shuffle partitions generates thousands of 1KB files. *Remediation*: Lower shuffle partitions for small jobs or rely on AQE partition coalescing.\n- **Disk Spill and OOM from Under-Partitioning**: Setting shuffle partitions too low (e.g. 50 on 1TB) causes executor shuffle memory spill to disk, killing I/O. *Remediation*: Ensure individual task partition size stays between 100MB and 200MB.\n- **Core Starvation**: Setting partition count lower than total executor core count leaves worker CPU cores idle. *Remediation*: Ensure shuffle partitions is an integer multiple (2x-3x) of total cluster cores.",
-    "title": "How do you calculate the optimal `spark.sql.shuffle.partitions` setting based on input volume, cluster core count, and target 100MB-200MB partition sizes?",
-    "problemStatement": "How do you calculate the optimal `spark.sql.shuffle.partitions` setting based on input volume, cluster core count, and target 100MB-200MB partition sizes?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Shuffle Partition adjustment** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\ndef calculate_shuffle_partitions(spark, input_path, target_mb=128):\n    fs = spark._jvm.org.apache.hadoop.fs.FileSystem.get(spark._jsc.hadoopConfiguration())\n    path = spark._jvm.org.apache.hadoop.fs.Path(input_path)\n    total_bytes = fs.getContentSummary(path).getLength()\n    target_bytes = target_mb * 1024 * 1024\n    return max(200, int(total_bytes / target_bytes))\n\nspark.conf.set(\"spark.sql.shuffle.partitions\", calculate_shuffle_partitions(spark, \"abfss://data@lake.dfs.core.windows.net/raw\"))\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Small File Explosion from Default 200 Partitions**: Running small queries with the default 200 shuffle partitions generates thousands of 1KB files. *Remediation*: Lower shuffle partitions for small jobs or rely on AQE partition coalescing.\n- **Disk Spill and OOM from Under-Partitioning**: Setting shuffle partitions too low (e.g. 50 on 1TB) causes executor shuffle memory spill to disk, killing I/O. *Remediation*: Ensure individual task partition size stays between 100MB and 200MB.\n- **Core Starvation**: Setting partition count lower than total executor core count leaves worker CPU cores idle. *Remediation*: Ensure shuffle partitions is an integer multiple (2x-3x) of total cluster cores.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0011",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Custom Accumulator Logging Implementation",
-    "difficulty": "MEDIUM",
-    "question": "What failure modes cause Spark accumulators to double-count metric values during stage retries, and how do you ensure idempotent reporting?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Custom Accumulator Logging** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark.accumulators import AccumulatorParam\n\nclass MetricDictAccumulator(AccumulatorParam):\n    def zero(self, initial_value):\n        return {}\n    def addInPlace(self, v1, v2):\n        for k, v in v2.items():\n            v1[k] = v1.get(k, 0) + v\n        return v1\n\nmetric_acc = sc.accumulator({}, MetricDictAccumulator())\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Stage Retry Double Counting**: When an executor fails, Spark reruns the lost task, causing accumulator values inside transformations to increment twice. *Remediation*: Only inspect accumulator values inside terminal Actions or use foreachPartition.\n- **Driver Memory Pressure from Large Accumulator Objects**: Accumulating large serialized Python dictionaries or lists stresses driver JVM heap during task completion. *Remediation*: Keep accumulator payloads strictly primitive or aggregated counters.\n- **Serialization Protocol Desync**: Complex custom accumulator classes failing Py4J serialization during distributed executor handshakes. *Remediation*: Implement explicit pickling and deserialization methods.",
-    "title": "What failure modes cause Spark accumulators to double-count metric values during stage retries, and how do you ensure idempotent reporting?",
-    "problemStatement": "What failure modes cause Spark accumulators to double-count metric values during stage retries, and how do you ensure idempotent reporting?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Custom Accumulator Logging** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark.accumulators import AccumulatorParam\n\nclass MetricDictAccumulator(AccumulatorParam):\n    def zero(self, initial_value):\n        return {}\n    def addInPlace(self, v1, v2):\n        for k, v in v2.items():\n            v1[k] = v1.get(k, 0) + v\n        return v1\n\nmetric_acc = sc.accumulator({}, MetricDictAccumulator())\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Stage Retry Double Counting**: When an executor fails, Spark reruns the lost task, causing accumulator values inside transformations to increment twice. *Remediation*: Only inspect accumulator values inside terminal Actions or use foreachPartition.\n- **Driver Memory Pressure from Large Accumulator Objects**: Accumulating large serialized Python dictionaries or lists stresses driver JVM heap during task completion. *Remediation*: Keep accumulator payloads strictly primitive or aggregated counters.\n- **Serialization Protocol Desync**: Complex custom accumulator classes failing Py4J serialization during distributed executor handshakes. *Remediation*: Implement explicit pickling and deserialization methods.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0012",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Kryo Serialization Tuning Implementation",
-    "difficulty": "MEDIUM",
-    "question": "How do you configure strict class registration (`spark.kryo.registrationRequired`) to eliminate silent fallbacks and performance degradation in production pipelines?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Kryo Serialization Tuning** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nconf = SparkConf() \\\n    .set(\"spark.serializer\", \"org.apache.spark.serializer.KryoSerializer\") \\\n    .set(\"spark.kryoserializer.buffer.max\", \"512m\") \\\n    .set(\"spark.kryoserializer.buffer\", \"64m\") \\\n    .set(\"spark.kryo.registrationRequired\", \"true\") \\\n    .set(\"spark.kryo.referenceTracking\", \"false\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Buffer Overflow on Nested Structs**: Serializing deeply nested or multi-megabyte objects exceeds `spark.kryoserializer.buffer.max`. *Remediation*: Increase buffer.max to 512m or 1024m and flatten nested arrays prior to shuffle.\n- **Unregistered Class Crash**: When `registrationRequired=true`, encountering any unregistered custom class immediately terminates the job. *Remediation*: Comprehensive unit tests verifying all POJOs/dataclasses are registered.\n- **Reference Tracking CPU Penalty**: Enabling reference tracking introduces significant CPU overhead traversing object graphs. *Remediation*: Set `spark.kryo.referenceTracking=false` if objects lack circular references.",
-    "title": "How do you configure strict class registration (`spark.kryo.registrationRequired`) to eliminate silent fallbacks and performance degradation in production pipelines?",
-    "problemStatement": "How do you configure strict class registration (`spark.kryo.registrationRequired`) to eliminate silent fallbacks and performance degradation in production pipelines?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Kryo Serialization Tuning** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nconf = SparkConf() \\\n    .set(\"spark.serializer\", \"org.apache.spark.serializer.KryoSerializer\") \\\n    .set(\"spark.kryoserializer.buffer.max\", \"512m\") \\\n    .set(\"spark.kryoserializer.buffer\", \"64m\") \\\n    .set(\"spark.kryo.registrationRequired\", \"true\") \\\n    .set(\"spark.kryo.referenceTracking\", \"false\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Buffer Overflow on Nested Structs**: Serializing deeply nested or multi-megabyte objects exceeds `spark.kryoserializer.buffer.max`. *Remediation*: Increase buffer.max to 512m or 1024m and flatten nested arrays prior to shuffle.\n- **Unregistered Class Crash**: When `registrationRequired=true`, encountering any unregistered custom class immediately terminates the job. *Remediation*: Comprehensive unit tests verifying all POJOs/dataclasses are registered.\n- **Reference Tracking CPU Penalty**: Enabling reference tracking introduces significant CPU overhead traversing object graphs. *Remediation*: Set `spark.kryo.referenceTracking=false` if objects lack circular references.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0013",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Dynamic Partition Pruning (DPP) Implementation",
-    "difficulty": "MEDIUM",
-    "question": "Why does DPP fail to activate when queries involve non-equi joins or subquery correlation, and how do you structure SQL plans to guarantee DPP execution?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Dynamic Partition Pruning (DPP)** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nspark.conf.set(\"spark.sql.optimizer.dynamicPartitionPruning.enabled\", \"true\")\nspark.conf.set(\"spark.sql.optimizer.dynamicPartitionPruning.useStats\", \"true\")\n\nquery = \"\"\"\nSELECT f.transaction_id, f.amount, d.region\nFROM fact_sales f\nJOIN dim_store d ON f.store_id = d.store_id\nWHERE d.region = 'APAC' AND d.is_active = true\n\"\"\"\nspark.sql(query).explain(\"formatted\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Non-Partitioned Fact Join Key**: DPP requires the fact table join column to be an explicit physical partition column. *Remediation*: Ensure fact tables are physically partitioned on the dimension foreign key or use liquid clustering.\n- **Filter Selectivity Threshold Failure**: Catalyst disables DPP if estimated dimension size exceeds broadcast threshold. *Remediation*: Keep dimension tables compact and run ANALYZE TABLE COMPUTE STATISTICS.\n- **Subquery Reuse Invalidation**: Volatile functions (e.g. current_timestamp()) inside the dimension filter prevent subquery broadcast caching. *Remediation*: Use deterministic date literals in partition filters.",
-    "title": "Why does DPP fail to activate when queries involve non-equi joins or subquery correlation, and how do you structure SQL plans to guarantee DPP execution?",
-    "problemStatement": "Why does DPP fail to activate when queries involve non-equi joins or subquery correlation, and how do you structure SQL plans to guarantee DPP execution?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Dynamic Partition Pruning (DPP)** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nspark.conf.set(\"spark.sql.optimizer.dynamicPartitionPruning.enabled\", \"true\")\nspark.conf.set(\"spark.sql.optimizer.dynamicPartitionPruning.useStats\", \"true\")\n\nquery = \"\"\"\nSELECT f.transaction_id, f.amount, d.region\nFROM fact_sales f\nJOIN dim_store d ON f.store_id = d.store_id\nWHERE d.region = 'APAC' AND d.is_active = true\n\"\"\"\nspark.sql(query).explain(\"formatted\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Non-Partitioned Fact Join Key**: DPP requires the fact table join column to be an explicit physical partition column. *Remediation*: Ensure fact tables are physically partitioned on the dimension foreign key or use liquid clustering.\n- **Filter Selectivity Threshold Failure**: Catalyst disables DPP if estimated dimension size exceeds broadcast threshold. *Remediation*: Keep dimension tables compact and run ANALYZE TABLE COMPUTE STATISTICS.\n- **Subquery Reuse Invalidation**: Volatile functions (e.g. current_timestamp()) inside the dimension filter prevent subquery broadcast caching. *Remediation*: Use deterministic date literals in partition filters.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0014",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "JVM Garbage Collection Settings Implementation",
-    "difficulty": "MEDIUM",
-    "question": "How do you diagnose Full GC pauses and allocate off-heap memory (`spark.memory.offHeap.enabled`) to isolate caching from JVM heap garbage collection?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **JVM Garbage Collection Settings** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nspark.executor.extraJavaOptions = \"\"\"\n-XX:+UseG1GC\n-XX:InitiatingHeapOccupancyPercent=35\n-XX:G1ReservePercent=15\n-XX:MaxGCPauseMillis=200\n-XX:G1HeapRegionSize=32m\n\"\"\"\nspark.conf.set(\"spark.memory.offHeap.enabled\", \"true\")\nspark.conf.set(\"spark.memory.offHeap.size\", \"8g\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Concurrent Mode Failure During Shuffle**: Heap allocations outpace G1GC marking cycles, triggering catastrophic multi-second Full GC pauses. *Remediation*: Lower `InitiatingHeapOccupancyPercent` to 35% so marking starts earlier.\n- **Humongous Object Allocation Spikes**: Objects larger than 50% of the G1 region size bypass standard generational collection. *Remediation*: Increase `-XX:G1HeapRegionSize` to 32m and split large arrays into chunks.\n- **Survivor Space Overflow**: Sudden bursts of intermediate records cause premature tenuring into old gen. *Remediation*: Increase `spark.executor.memoryOverhead` to give the OS off-heap headroom.",
-    "title": "How do you diagnose Full GC pauses and allocate off-heap memory (`spark.memory.offHeap.enabled`) to isolate caching from JVM heap garbage collection?",
-    "problemStatement": "How do you diagnose Full GC pauses and allocate off-heap memory (`spark.memory.offHeap.enabled`) to isolate caching from JVM heap garbage collection?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **JVM Garbage Collection Settings** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nspark.executor.extraJavaOptions = \"\"\"\n-XX:+UseG1GC\n-XX:InitiatingHeapOccupancyPercent=35\n-XX:G1ReservePercent=15\n-XX:MaxGCPauseMillis=200\n-XX:G1HeapRegionSize=32m\n\"\"\"\nspark.conf.set(\"spark.memory.offHeap.enabled\", \"true\")\nspark.conf.set(\"spark.memory.offHeap.size\", \"8g\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Concurrent Mode Failure During Shuffle**: Heap allocations outpace G1GC marking cycles, triggering catastrophic multi-second Full GC pauses. *Remediation*: Lower `InitiatingHeapOccupancyPercent` to 35% so marking starts earlier.\n- **Humongous Object Allocation Spikes**: Objects larger than 50% of the G1 region size bypass standard generational collection. *Remediation*: Increase `-XX:G1HeapRegionSize` to 32m and split large arrays into chunks.\n- **Survivor Space Overflow**: Sudden bursts of intermediate records cause premature tenuring into old gen. *Remediation*: Increase `spark.executor.memoryOverhead` to give the OS off-heap headroom.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0015",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "PySpark UDF Vectorization Implementation",
-    "difficulty": "MEDIUM",
-    "question": "How do you manage PyArrow buffer allocations and configure `spark.sql.execution.arrow.maxRecordsPerBatch` to avoid executor OOMs in vectorized UDFs?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **PySpark UDF Vectorization** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark.sql.functions import pandas_udf\nimport pandas as pd\n\n@pandas_udf(\"double\")\ndef calculate_risk_index(score: pd.Series, exposure: pd.Series) -> pd.Series:\n    return (score * 0.4) + (exposure * 0.6)\n\nspark.conf.set(\"spark.sql.execution.arrow.pyspark.enabled\", \"true\")\nspark.conf.set(\"spark.sql.execution.arrow.maxRecordsPerBatch\", 10000)\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Python Worker Out-of-Memory**: Large batch sizes cause Pandas dataframes to exceed the Python worker process memory ceiling. *Remediation*: Reduce `spark.sql.execution.arrow.maxRecordsPerBatch` to 5,000-10,000.\n- **Arrow Type Serialization Mismatches**: Pandas nullable integer types (Int64) failing conversion to Spark LongType. *Remediation*: Explicitly cast data types in the UDF return signature and schema.\n- **Unvectorized Iterative Loops Inside UDF**: Writing Python for-loops inside a Pandas UDF defeats vectorization, performing worse than standard UDFs. *Remediation*: Enforce native vectorized NumPy/Pandas array operations.",
-    "title": "How do you manage PyArrow buffer allocations and configure `spark.sql.execution.arrow.maxRecordsPerBatch` to avoid executor OOMs in vectorized UDFs?",
-    "problemStatement": "How do you manage PyArrow buffer allocations and configure `spark.sql.execution.arrow.maxRecordsPerBatch` to avoid executor OOMs in vectorized UDFs?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **PySpark UDF Vectorization** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark.sql.functions import pandas_udf\nimport pandas as pd\n\n@pandas_udf(\"double\")\ndef calculate_risk_index(score: pd.Series, exposure: pd.Series) -> pd.Series:\n    return (score * 0.4) + (exposure * 0.6)\n\nspark.conf.set(\"spark.sql.execution.arrow.pyspark.enabled\", \"true\")\nspark.conf.set(\"spark.sql.execution.arrow.maxRecordsPerBatch\", 10000)\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Python Worker Out-of-Memory**: Large batch sizes cause Pandas dataframes to exceed the Python worker process memory ceiling. *Remediation*: Reduce `spark.sql.execution.arrow.maxRecordsPerBatch` to 5,000-10,000.\n- **Arrow Type Serialization Mismatches**: Pandas nullable integer types (Int64) failing conversion to Spark LongType. *Remediation*: Explicitly cast data types in the UDF return signature and schema.\n- **Unvectorized Iterative Loops Inside UDF**: Writing Python for-loops inside a Pandas UDF defeats vectorization, performing worse than standard UDFs. *Remediation*: Enforce native vectorized NumPy/Pandas array operations.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0016",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Cache and Persist storage levels Implementation",
-    "difficulty": "MEDIUM",
-    "question": "How do you enforce automated `.unpersist()` lifecycle boundaries to prevent memory leak accumulation across long-running Spark streaming and iterative jobs?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Cache and Persist storage levels** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark import StorageLevel\n\ndf_stage1 = df_raw.filter(\"event_date >= '2026-01-01'\").repartition(200)\ndf_stage1.persist(StorageLevel.MEMORY_AND_DISK_SER)\n\ntry:\n    df_stage1.write.mode(\"overwrite\").parquet(\"/mnt/silver/stage1_output\")\nfinally:\n    df_stage1.unpersist(blocking=True)\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Unserialized JVM Object Bloat**: Using `MEMORY_ONLY` stores raw JVM objects, consuming 3x-5x more memory than on-disk Parquet. *Remediation*: Use `MEMORY_AND_DISK_SER` with Kryo serialization to compress cached blocks.\n- **Silent Eviction and Lineage Re-evaluation**: When memory pressure mounts, LRU cache silently evicts blocks, forcing unexpected expensive recomputations. *Remediation*: Monitor Storage tab in Spark UI and adjust executor storage fraction.\n- **Orphaned Cache on Long-Running Contexts**: Failing to unpersist intermediate DataFrames leads to progressive heap starvation in Databricks notebooks. *Remediation*: Always wrap cache operations in try-finally blocks.",
-    "title": "How do you enforce automated `.unpersist()` lifecycle boundaries to prevent memory leak accumulation across long-running Spark streaming and iterative jobs?",
-    "problemStatement": "How do you enforce automated `.unpersist()` lifecycle boundaries to prevent memory leak accumulation across long-running Spark streaming and iterative jobs?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Cache and Persist storage levels** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark import StorageLevel\n\ndf_stage1 = df_raw.filter(\"event_date >= '2026-01-01'\").repartition(200)\ndf_stage1.persist(StorageLevel.MEMORY_AND_DISK_SER)\n\ntry:\n    df_stage1.write.mode(\"overwrite\").parquet(\"/mnt/silver/stage1_output\")\nfinally:\n    df_stage1.unpersist(blocking=True)\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Unserialized JVM Object Bloat**: Using `MEMORY_ONLY` stores raw JVM objects, consuming 3x-5x more memory than on-disk Parquet. *Remediation*: Use `MEMORY_AND_DISK_SER` with Kryo serialization to compress cached blocks.\n- **Silent Eviction and Lineage Re-evaluation**: When memory pressure mounts, LRU cache silently evicts blocks, forcing unexpected expensive recomputations. *Remediation*: Monitor Storage tab in Spark UI and adjust executor storage fraction.\n- **Orphaned Cache on Long-Running Contexts**: Failing to unpersist intermediate DataFrames leads to progressive heap starvation in Databricks notebooks. *Remediation*: Always wrap cache operations in try-finally blocks.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0017",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Shuffle Partition adjustment Implementation",
-    "difficulty": "MEDIUM",
-    "question": "What failure symptoms (spill to disk, straggler tasks) indicate shuffle partition misconfiguration, and how do you resolve them in non-AQE pipelines?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Shuffle Partition adjustment** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\ndef calculate_shuffle_partitions(spark, input_path, target_mb=128):\n    fs = spark._jvm.org.apache.hadoop.fs.FileSystem.get(spark._jsc.hadoopConfiguration())\n    path = spark._jvm.org.apache.hadoop.fs.Path(input_path)\n    total_bytes = fs.getContentSummary(path).getLength()\n    target_bytes = target_mb * 1024 * 1024\n    return max(200, int(total_bytes / target_bytes))\n\nspark.conf.set(\"spark.sql.shuffle.partitions\", calculate_shuffle_partitions(spark, \"abfss://data@lake.dfs.core.windows.net/raw\"))\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Small File Explosion from Default 200 Partitions**: Running small queries with the default 200 shuffle partitions generates thousands of 1KB files. *Remediation*: Lower shuffle partitions for small jobs or rely on AQE partition coalescing.\n- **Disk Spill and OOM from Under-Partitioning**: Setting shuffle partitions too low (e.g. 50 on 1TB) causes executor shuffle memory spill to disk, killing I/O. *Remediation*: Ensure individual task partition size stays between 100MB and 200MB.\n- **Core Starvation**: Setting partition count lower than total executor core count leaves worker CPU cores idle. *Remediation*: Ensure shuffle partitions is an integer multiple (2x-3x) of total cluster cores.",
-    "title": "What failure symptoms (spill to disk, straggler tasks) indicate shuffle partition misconfiguration, and how do you resolve them in non-AQE pipelines?",
-    "problemStatement": "What failure symptoms (spill to disk, straggler tasks) indicate shuffle partition misconfiguration, and how do you resolve them in non-AQE pipelines?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Shuffle Partition adjustment** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\ndef calculate_shuffle_partitions(spark, input_path, target_mb=128):\n    fs = spark._jvm.org.apache.hadoop.fs.FileSystem.get(spark._jsc.hadoopConfiguration())\n    path = spark._jvm.org.apache.hadoop.fs.Path(input_path)\n    total_bytes = fs.getContentSummary(path).getLength()\n    target_bytes = target_mb * 1024 * 1024\n    return max(200, int(total_bytes / target_bytes))\n\nspark.conf.set(\"spark.sql.shuffle.partitions\", calculate_shuffle_partitions(spark, \"abfss://data@lake.dfs.core.windows.net/raw\"))\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Small File Explosion from Default 200 Partitions**: Running small queries with the default 200 shuffle partitions generates thousands of 1KB files. *Remediation*: Lower shuffle partitions for small jobs or rely on AQE partition coalescing.\n- **Disk Spill and OOM from Under-Partitioning**: Setting shuffle partitions too low (e.g. 50 on 1TB) causes executor shuffle memory spill to disk, killing I/O. *Remediation*: Ensure individual task partition size stays between 100MB and 200MB.\n- **Core Starvation**: Setting partition count lower than total executor core count leaves worker CPU cores idle. *Remediation*: Ensure shuffle partitions is an integer multiple (2x-3x) of total cluster cores.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0018",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Broadcast Hash Joins Implementation",
-    "difficulty": "MEDIUM",
-    "question": "What root causes lead to broadcast exchange timeouts during high-throughput Spark joins, and how do you configure timeout thresholds and executor network buffers?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Broadcast Hash Joins** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark.sql.functions import broadcast\n\nspark.conf.set(\"spark.sql.autoBroadcastJoinThreshold\", 64 * 1024 * 1024)\nspark.conf.set(\"spark.sql.broadcastTimeout\", 600)\n\ndf_joined = df_large_fact.join(\n    broadcast(df_small_dim.select(\"client_id\", \"tier_code\")),\n    on=\"client_id\",\n    how=\"inner\"\n)\ndf_joined.write.format(\"delta\").mode(\"append\").save(\"/mnt/gold/fact_transactions\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Driver Memory Exhaustion (OOM)**: The driver collects the entire broadcast relation into memory before serializing it to executors. *Remediation*: Never broadcast tables exceeding 100MB; use SortMergeJoin or range bucketing.\n- **Broadcast Exchange Timeout**: Slow network transfer between driver and hundreds of executors triggers a timeout abort. *Remediation*: Increase `spark.sql.broadcastTimeout` to 600s and ensure driver bandwidth is 10Gbps+.\n- **Catalyst Filter Drop Regressions**: Subqueries or complex transformations can strip broadcast hints during logical optimization. *Remediation*: Explicitly project columns before wrapping in broadcast() to preserve hints.",
-    "title": "What root causes lead to broadcast exchange timeouts during high-throughput Spark joins, and how do you configure timeout thresholds and executor network buffers?",
-    "problemStatement": "What root causes lead to broadcast exchange timeouts during high-throughput Spark joins, and how do you configure timeout thresholds and executor network buffers?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Broadcast Hash Joins** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark.sql.functions import broadcast\n\nspark.conf.set(\"spark.sql.autoBroadcastJoinThreshold\", 64 * 1024 * 1024)\nspark.conf.set(\"spark.sql.broadcastTimeout\", 600)\n\ndf_joined = df_large_fact.join(\n    broadcast(df_small_dim.select(\"client_id\", \"tier_code\")),\n    on=\"client_id\",\n    how=\"inner\"\n)\ndf_joined.write.format(\"delta\").mode(\"append\").save(\"/mnt/gold/fact_transactions\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Driver Memory Exhaustion (OOM)**: The driver collects the entire broadcast relation into memory before serializing it to executors. *Remediation*: Never broadcast tables exceeding 100MB; use SortMergeJoin or range bucketing.\n- **Broadcast Exchange Timeout**: Slow network transfer between driver and hundreds of executors triggers a timeout abort. *Remediation*: Increase `spark.sql.broadcastTimeout` to 600s and ensure driver bandwidth is 10Gbps+.\n- **Catalyst Filter Drop Regressions**: Subqueries or complex transformations can strip broadcast hints during logical optimization. *Remediation*: Explicitly project columns before wrapping in broadcast() to preserve hints.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0019",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Adaptive Query Execution (AQE) Implementation",
-    "difficulty": "MEDIUM",
-    "question": "How do you configure AQE skew join thresholds (`spark.sql.adaptive.skewJoin.skewedPartitionFactor`) to eliminate executor stragglers in skewed production ETL pipelines?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Adaptive Query Execution (AQE)** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nspark.conf.set(\"spark.sql.adaptive.enabled\", \"true\")\nspark.conf.set(\"spark.sql.adaptive.coalescePartitions.enabled\", \"true\")\nspark.conf.set(\"spark.sql.adaptive.coalescePartitions.initialPartitionNum\", 1000)\nspark.conf.set(\"spark.sql.adaptive.skewJoin.enabled\", \"true\")\nspark.conf.set(\"spark.sql.adaptive.skewJoin.skewedPartitionFactor\", 5)\nspark.conf.set(\"spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes\", 256 * 1024 * 1024)\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Post-Shuffle Over-Coalescing**: AQE merges partitions too aggressively when minPartitionSize is configured too high, creating massive 2GB+ partitions. *Remediation*: Tune `spark.sql.adaptive.advisoryPartitionSizeInBytes` to 128MB.\n- **Dynamic Join Conversion Failure**: AQE attempts to broadcast a partition that runtime statistics underestimate, blowing up executor RAM. *Remediation*: Set `spark.sql.adaptive.autoBroadcastJoinThreshold` conservatively.\n- **Pipeline Metric Stagnation**: Cached intermediate DataFrames bypass AQE dynamic re-planning stages. *Remediation*: Avoid unneeded intermediate `.persist()` calls before AQE join barriers.",
-    "title": "How do you configure AQE skew join thresholds (`spark.sql.adaptive.skewJoin.skewedPartitionFactor`) to eliminate executor stragglers in skewed production ETL pipelines?",
-    "problemStatement": "How do you configure AQE skew join thresholds (`spark.sql.adaptive.skewJoin.skewedPartitionFactor`) to eliminate executor stragglers in skewed production ETL pipelines?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Adaptive Query Execution (AQE)** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nspark.conf.set(\"spark.sql.adaptive.enabled\", \"true\")\nspark.conf.set(\"spark.sql.adaptive.coalescePartitions.enabled\", \"true\")\nspark.conf.set(\"spark.sql.adaptive.coalescePartitions.initialPartitionNum\", 1000)\nspark.conf.set(\"spark.sql.adaptive.skewJoin.enabled\", \"true\")\nspark.conf.set(\"spark.sql.adaptive.skewJoin.skewedPartitionFactor\", 5)\nspark.conf.set(\"spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes\", 256 * 1024 * 1024)\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Post-Shuffle Over-Coalescing**: AQE merges partitions too aggressively when minPartitionSize is configured too high, creating massive 2GB+ partitions. *Remediation*: Tune `spark.sql.adaptive.advisoryPartitionSizeInBytes` to 128MB.\n- **Dynamic Join Conversion Failure**: AQE attempts to broadcast a partition that runtime statistics underestimate, blowing up executor RAM. *Remediation*: Set `spark.sql.adaptive.autoBroadcastJoinThreshold` conservatively.\n- **Pipeline Metric Stagnation**: Cached intermediate DataFrames bypass AQE dynamic re-planning stages. *Remediation*: Avoid unneeded intermediate `.persist()` calls before AQE join barriers.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0020",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Salting Skewed Keys Implementation",
-    "difficulty": "MEDIUM",
-    "question": "How do you implement isolated dynamic salting specifically on identified outlier keys while keeping uniformly distributed keys untouched to minimize join amplification?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Salting Skewed Keys** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark.sql.functions import col, concat_ws, floor, rand, explode, array, lit\n\nsalt_factor = 10\ndf_fact_salted = df_fact.withColumn(\"salt\", floor(rand() * salt_factor)) \\\n    .withColumn(\"salted_key\", concat_ws(\"_\", col(\"customer_id\"), col(\"salt\")))\n\nsalt_array = array([lit(i) for i in range(salt_factor)])\ndf_dim_replicated = df_dim.withColumn(\"salt\", explode(salt_array)) \\\n    .withColumn(\"salted_key\", concat_ws(\"_\", col(\"customer_id\"), col(\"salt\")))\n\ndf_result = df_fact_salted.join(df_dim_replicated, on=\"salted_key\", how=\"inner\").drop(\"salted_key\", \"salt\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Salt Factor Dimension Explosion**: Exploding high salt factors (e.g. 100+) on medium-sized dimensions leads to exponential memory expansion. *Remediation*: Only salt top skewed keys dynamically identified via partition profiling.\n- **Downstream Spill Over Unsalted Columns**: Grouping or windowing immediately following a salted join requires removing the salt, triggering another shuffle. *Remediation*: Coalesce and group on the primary key in a single stage where feasible.\n- **Randomness Seed Skew**: Using non-uniform hash or weak pseudorandom distributions concentrates records back onto salt 0. *Remediation*: Use cryptographic or uniform hashing algorithms like `murmur3`.",
-    "title": "How do you implement isolated dynamic salting specifically on identified outlier keys while keeping uniformly distributed keys untouched to minimize join amplification?",
-    "problemStatement": "How do you implement isolated dynamic salting specifically on identified outlier keys while keeping uniformly distributed keys untouched to minimize join amplification?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Salting Skewed Keys** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark.sql.functions import col, concat_ws, floor, rand, explode, array, lit\n\nsalt_factor = 10\ndf_fact_salted = df_fact.withColumn(\"salt\", floor(rand() * salt_factor)) \\\n    .withColumn(\"salted_key\", concat_ws(\"_\", col(\"customer_id\"), col(\"salt\")))\n\nsalt_array = array([lit(i) for i in range(salt_factor)])\ndf_dim_replicated = df_dim.withColumn(\"salt\", explode(salt_array)) \\\n    .withColumn(\"salted_key\", concat_ws(\"_\", col(\"customer_id\"), col(\"salt\")))\n\ndf_result = df_fact_salted.join(df_dim_replicated, on=\"salted_key\", how=\"inner\").drop(\"salted_key\", \"salt\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Salt Factor Dimension Explosion**: Exploding high salt factors (e.g. 100+) on medium-sized dimensions leads to exponential memory expansion. *Remediation*: Only salt top skewed keys dynamically identified via partition profiling.\n- **Downstream Spill Over Unsalted Columns**: Grouping or windowing immediately following a salted join requires removing the salt, triggering another shuffle. *Remediation*: Coalesce and group on the primary key in a single stage where feasible.\n- **Randomness Seed Skew**: Using non-uniform hash or weak pseudorandom distributions concentrates records back onto salt 0. *Remediation*: Use cryptographic or uniform hashing algorithms like `murmur3`.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0021",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "PySpark UDF Vectorization Advanced Architecture",
-    "difficulty": "HARD",
-    "question": "When should you rewrite Pandas Series UDFs into native Catalyst expressions or Spark SQL functions to bypass the Python daemon entirely?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **PySpark UDF Vectorization** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark.sql.functions import pandas_udf\nimport pandas as pd\n\n@pandas_udf(\"double\")\ndef calculate_risk_index(score: pd.Series, exposure: pd.Series) -> pd.Series:\n    return (score * 0.4) + (exposure * 0.6)\n\nspark.conf.set(\"spark.sql.execution.arrow.pyspark.enabled\", \"true\")\nspark.conf.set(\"spark.sql.execution.arrow.maxRecordsPerBatch\", 10000)\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Python Worker Out-of-Memory**: Large batch sizes cause Pandas dataframes to exceed the Python worker process memory ceiling. *Remediation*: Reduce `spark.sql.execution.arrow.maxRecordsPerBatch` to 5,000-10,000.\n- **Arrow Type Serialization Mismatches**: Pandas nullable integer types (Int64) failing conversion to Spark LongType. *Remediation*: Explicitly cast data types in the UDF return signature and schema.\n- **Unvectorized Iterative Loops Inside UDF**: Writing Python for-loops inside a Pandas UDF defeats vectorization, performing worse than standard UDFs. *Remediation*: Enforce native vectorized NumPy/Pandas array operations.",
-    "title": "When should you rewrite Pandas Series UDFs into native Catalyst expressions or Spark SQL functions to bypass the Python daemon entirely?",
-    "problemStatement": "When should you rewrite Pandas Series UDFs into native Catalyst expressions or Spark SQL functions to bypass the Python daemon entirely?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **PySpark UDF Vectorization** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark.sql.functions import pandas_udf\nimport pandas as pd\n\n@pandas_udf(\"double\")\ndef calculate_risk_index(score: pd.Series, exposure: pd.Series) -> pd.Series:\n    return (score * 0.4) + (exposure * 0.6)\n\nspark.conf.set(\"spark.sql.execution.arrow.pyspark.enabled\", \"true\")\nspark.conf.set(\"spark.sql.execution.arrow.maxRecordsPerBatch\", 10000)\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Python Worker Out-of-Memory**: Large batch sizes cause Pandas dataframes to exceed the Python worker process memory ceiling. *Remediation*: Reduce `spark.sql.execution.arrow.maxRecordsPerBatch` to 5,000-10,000.\n- **Arrow Type Serialization Mismatches**: Pandas nullable integer types (Int64) failing conversion to Spark LongType. *Remediation*: Explicitly cast data types in the UDF return signature and schema.\n- **Unvectorized Iterative Loops Inside UDF**: Writing Python for-loops inside a Pandas UDF defeats vectorization, performing worse than standard UDFs. *Remediation*: Enforce native vectorized NumPy/Pandas array operations.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0022",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Cache and Persist storage levels Advanced Architecture",
-    "difficulty": "HARD",
-    "question": "How do you determine whether re-computing a DataFrame via lineage is more cost-effective than caching it across distributed executor memory?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Cache and Persist storage levels** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark import StorageLevel\n\ndf_stage1 = df_raw.filter(\"event_date >= '2026-01-01'\").repartition(200)\ndf_stage1.persist(StorageLevel.MEMORY_AND_DISK_SER)\n\ntry:\n    df_stage1.write.mode(\"overwrite\").parquet(\"/mnt/silver/stage1_output\")\nfinally:\n    df_stage1.unpersist(blocking=True)\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Unserialized JVM Object Bloat**: Using `MEMORY_ONLY` stores raw JVM objects, consuming 3x-5x more memory than on-disk Parquet. *Remediation*: Use `MEMORY_AND_DISK_SER` with Kryo serialization to compress cached blocks.\n- **Silent Eviction and Lineage Re-evaluation**: When memory pressure mounts, LRU cache silently evicts blocks, forcing unexpected expensive recomputations. *Remediation*: Monitor Storage tab in Spark UI and adjust executor storage fraction.\n- **Orphaned Cache on Long-Running Contexts**: Failing to unpersist intermediate DataFrames leads to progressive heap starvation in Databricks notebooks. *Remediation*: Always wrap cache operations in try-finally blocks.",
-    "title": "How do you determine whether re-computing a DataFrame via lineage is more cost-effective than caching it across distributed executor memory?",
-    "problemStatement": "How do you determine whether re-computing a DataFrame via lineage is more cost-effective than caching it across distributed executor memory?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Cache and Persist storage levels** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark import StorageLevel\n\ndf_stage1 = df_raw.filter(\"event_date >= '2026-01-01'\").repartition(200)\ndf_stage1.persist(StorageLevel.MEMORY_AND_DISK_SER)\n\ntry:\n    df_stage1.write.mode(\"overwrite\").parquet(\"/mnt/silver/stage1_output\")\nfinally:\n    df_stage1.unpersist(blocking=True)\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Unserialized JVM Object Bloat**: Using `MEMORY_ONLY` stores raw JVM objects, consuming 3x-5x more memory than on-disk Parquet. *Remediation*: Use `MEMORY_AND_DISK_SER` with Kryo serialization to compress cached blocks.\n- **Silent Eviction and Lineage Re-evaluation**: When memory pressure mounts, LRU cache silently evicts blocks, forcing unexpected expensive recomputations. *Remediation*: Monitor Storage tab in Spark UI and adjust executor storage fraction.\n- **Orphaned Cache on Long-Running Contexts**: Failing to unpersist intermediate DataFrames leads to progressive heap starvation in Databricks notebooks. *Remediation*: Always wrap cache operations in try-finally blocks.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0023",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Shuffle Partition adjustment Advanced Architecture",
-    "difficulty": "HARD",
-    "question": "How do you dynamically compute and set shuffle partition counts per query stage in heterogeneous pipelines that process both gigabyte and terabyte datasets?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Shuffle Partition adjustment** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\ndef calculate_shuffle_partitions(spark, input_path, target_mb=128):\n    fs = spark._jvm.org.apache.hadoop.fs.FileSystem.get(spark._jsc.hadoopConfiguration())\n    path = spark._jvm.org.apache.hadoop.fs.Path(input_path)\n    total_bytes = fs.getContentSummary(path).getLength()\n    target_bytes = target_mb * 1024 * 1024\n    return max(200, int(total_bytes / target_bytes))\n\nspark.conf.set(\"spark.sql.shuffle.partitions\", calculate_shuffle_partitions(spark, \"abfss://data@lake.dfs.core.windows.net/raw\"))\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Small File Explosion from Default 200 Partitions**: Running small queries with the default 200 shuffle partitions generates thousands of 1KB files. *Remediation*: Lower shuffle partitions for small jobs or rely on AQE partition coalescing.\n- **Disk Spill and OOM from Under-Partitioning**: Setting shuffle partitions too low (e.g. 50 on 1TB) causes executor shuffle memory spill to disk, killing I/O. *Remediation*: Ensure individual task partition size stays between 100MB and 200MB.\n- **Core Starvation**: Setting partition count lower than total executor core count leaves worker CPU cores idle. *Remediation*: Ensure shuffle partitions is an integer multiple (2x-3x) of total cluster cores.",
-    "title": "How do you dynamically compute and set shuffle partition counts per query stage in heterogeneous pipelines that process both gigabyte and terabyte datasets?",
-    "problemStatement": "How do you dynamically compute and set shuffle partition counts per query stage in heterogeneous pipelines that process both gigabyte and terabyte datasets?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Shuffle Partition adjustment** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\ndef calculate_shuffle_partitions(spark, input_path, target_mb=128):\n    fs = spark._jvm.org.apache.hadoop.fs.FileSystem.get(spark._jsc.hadoopConfiguration())\n    path = spark._jvm.org.apache.hadoop.fs.Path(input_path)\n    total_bytes = fs.getContentSummary(path).getLength()\n    target_bytes = target_mb * 1024 * 1024\n    return max(200, int(total_bytes / target_bytes))\n\nspark.conf.set(\"spark.sql.shuffle.partitions\", calculate_shuffle_partitions(spark, \"abfss://data@lake.dfs.core.windows.net/raw\"))\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Small File Explosion from Default 200 Partitions**: Running small queries with the default 200 shuffle partitions generates thousands of 1KB files. *Remediation*: Lower shuffle partitions for small jobs or rely on AQE partition coalescing.\n- **Disk Spill and OOM from Under-Partitioning**: Setting shuffle partitions too low (e.g. 50 on 1TB) causes executor shuffle memory spill to disk, killing I/O. *Remediation*: Ensure individual task partition size stays between 100MB and 200MB.\n- **Core Starvation**: Setting partition count lower than total executor core count leaves worker CPU cores idle. *Remediation*: Ensure shuffle partitions is an integer multiple (2x-3x) of total cluster cores.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0024",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Broadcast Hash Joins Advanced Architecture",
-    "difficulty": "HARD",
-    "question": "Under what table size thresholds and memory constraints should you force SortMergeJoin or ShuffleHashJoin over BroadcastHashJoin to prevent executor GC storms in multi-terabyte pipelines?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Broadcast Hash Joins** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark.sql.functions import broadcast\n\nspark.conf.set(\"spark.sql.autoBroadcastJoinThreshold\", 64 * 1024 * 1024)\nspark.conf.set(\"spark.sql.broadcastTimeout\", 600)\n\ndf_joined = df_large_fact.join(\n    broadcast(df_small_dim.select(\"client_id\", \"tier_code\")),\n    on=\"client_id\",\n    how=\"inner\"\n)\ndf_joined.write.format(\"delta\").mode(\"append\").save(\"/mnt/gold/fact_transactions\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Driver Memory Exhaustion (OOM)**: The driver collects the entire broadcast relation into memory before serializing it to executors. *Remediation*: Never broadcast tables exceeding 100MB; use SortMergeJoin or range bucketing.\n- **Broadcast Exchange Timeout**: Slow network transfer between driver and hundreds of executors triggers a timeout abort. *Remediation*: Increase `spark.sql.broadcastTimeout` to 600s and ensure driver bandwidth is 10Gbps+.\n- **Catalyst Filter Drop Regressions**: Subqueries or complex transformations can strip broadcast hints during logical optimization. *Remediation*: Explicitly project columns before wrapping in broadcast() to preserve hints.",
-    "title": "Under what table size thresholds and memory constraints should you force SortMergeJoin or ShuffleHashJoin over BroadcastHashJoin to prevent executor GC storms in multi-terabyte pipelines?",
-    "problemStatement": "Under what table size thresholds and memory constraints should you force SortMergeJoin or ShuffleHashJoin over BroadcastHashJoin to prevent executor GC storms in multi-terabyte pipelines?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Broadcast Hash Joins** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark.sql.functions import broadcast\n\nspark.conf.set(\"spark.sql.autoBroadcastJoinThreshold\", 64 * 1024 * 1024)\nspark.conf.set(\"spark.sql.broadcastTimeout\", 600)\n\ndf_joined = df_large_fact.join(\n    broadcast(df_small_dim.select(\"client_id\", \"tier_code\")),\n    on=\"client_id\",\n    how=\"inner\"\n)\ndf_joined.write.format(\"delta\").mode(\"append\").save(\"/mnt/gold/fact_transactions\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Driver Memory Exhaustion (OOM)**: The driver collects the entire broadcast relation into memory before serializing it to executors. *Remediation*: Never broadcast tables exceeding 100MB; use SortMergeJoin or range bucketing.\n- **Broadcast Exchange Timeout**: Slow network transfer between driver and hundreds of executors triggers a timeout abort. *Remediation*: Increase `spark.sql.broadcastTimeout` to 600s and ensure driver bandwidth is 10Gbps+.\n- **Catalyst Filter Drop Regressions**: Subqueries or complex transformations can strip broadcast hints during logical optimization. *Remediation*: Explicitly project columns before wrapping in broadcast() to preserve hints.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0025",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Adaptive Query Execution (AQE) Advanced Architecture",
-    "difficulty": "HARD",
-    "question": "Under what pipeline conditions can AQE misestimate shuffle file statistics, and how do you safeguard against query plan regressions in petabyte-scale lakehouses?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Adaptive Query Execution (AQE)** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nspark.conf.set(\"spark.sql.adaptive.enabled\", \"true\")\nspark.conf.set(\"spark.sql.adaptive.coalescePartitions.enabled\", \"true\")\nspark.conf.set(\"spark.sql.adaptive.coalescePartitions.initialPartitionNum\", 1000)\nspark.conf.set(\"spark.sql.adaptive.skewJoin.enabled\", \"true\")\nspark.conf.set(\"spark.sql.adaptive.skewJoin.skewedPartitionFactor\", 5)\nspark.conf.set(\"spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes\", 256 * 1024 * 1024)\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Post-Shuffle Over-Coalescing**: AQE merges partitions too aggressively when minPartitionSize is configured too high, creating massive 2GB+ partitions. *Remediation*: Tune `spark.sql.adaptive.advisoryPartitionSizeInBytes` to 128MB.\n- **Dynamic Join Conversion Failure**: AQE attempts to broadcast a partition that runtime statistics underestimate, blowing up executor RAM. *Remediation*: Set `spark.sql.adaptive.autoBroadcastJoinThreshold` conservatively.\n- **Pipeline Metric Stagnation**: Cached intermediate DataFrames bypass AQE dynamic re-planning stages. *Remediation*: Avoid unneeded intermediate `.persist()` calls before AQE join barriers.",
-    "title": "Under what pipeline conditions can AQE misestimate shuffle file statistics, and how do you safeguard against query plan regressions in petabyte-scale lakehouses?",
-    "problemStatement": "Under what pipeline conditions can AQE misestimate shuffle file statistics, and how do you safeguard against query plan regressions in petabyte-scale lakehouses?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Adaptive Query Execution (AQE)** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nspark.conf.set(\"spark.sql.adaptive.enabled\", \"true\")\nspark.conf.set(\"spark.sql.adaptive.coalescePartitions.enabled\", \"true\")\nspark.conf.set(\"spark.sql.adaptive.coalescePartitions.initialPartitionNum\", 1000)\nspark.conf.set(\"spark.sql.adaptive.skewJoin.enabled\", \"true\")\nspark.conf.set(\"spark.sql.adaptive.skewJoin.skewedPartitionFactor\", 5)\nspark.conf.set(\"spark.sql.adaptive.skewJoin.skewedPartitionThresholdInBytes\", 256 * 1024 * 1024)\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Post-Shuffle Over-Coalescing**: AQE merges partitions too aggressively when minPartitionSize is configured too high, creating massive 2GB+ partitions. *Remediation*: Tune `spark.sql.adaptive.advisoryPartitionSizeInBytes` to 128MB.\n- **Dynamic Join Conversion Failure**: AQE attempts to broadcast a partition that runtime statistics underestimate, blowing up executor RAM. *Remediation*: Set `spark.sql.adaptive.autoBroadcastJoinThreshold` conservatively.\n- **Pipeline Metric Stagnation**: Cached intermediate DataFrames bypass AQE dynamic re-planning stages. *Remediation*: Avoid unneeded intermediate `.persist()` calls before AQE join barriers.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0026",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Salting Skewed Keys Advanced Architecture",
-    "difficulty": "HARD",
-    "question": "When should you prefer key salting over range repartitioning or bucketing when optimizing high-cardinality foreign key lookups in 100TB+ workloads?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Salting Skewed Keys** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark.sql.functions import col, concat_ws, floor, rand, explode, array, lit\n\nsalt_factor = 10\ndf_fact_salted = df_fact.withColumn(\"salt\", floor(rand() * salt_factor)) \\\n    .withColumn(\"salted_key\", concat_ws(\"_\", col(\"customer_id\"), col(\"salt\")))\n\nsalt_array = array([lit(i) for i in range(salt_factor)])\ndf_dim_replicated = df_dim.withColumn(\"salt\", explode(salt_array)) \\\n    .withColumn(\"salted_key\", concat_ws(\"_\", col(\"customer_id\"), col(\"salt\")))\n\ndf_result = df_fact_salted.join(df_dim_replicated, on=\"salted_key\", how=\"inner\").drop(\"salted_key\", \"salt\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Salt Factor Dimension Explosion**: Exploding high salt factors (e.g. 100+) on medium-sized dimensions leads to exponential memory expansion. *Remediation*: Only salt top skewed keys dynamically identified via partition profiling.\n- **Downstream Spill Over Unsalted Columns**: Grouping or windowing immediately following a salted join requires removing the salt, triggering another shuffle. *Remediation*: Coalesce and group on the primary key in a single stage where feasible.\n- **Randomness Seed Skew**: Using non-uniform hash or weak pseudorandom distributions concentrates records back onto salt 0. *Remediation*: Use cryptographic or uniform hashing algorithms like `murmur3`.",
-    "title": "When should you prefer key salting over range repartitioning or bucketing when optimizing high-cardinality foreign key lookups in 100TB+ workloads?",
-    "problemStatement": "When should you prefer key salting over range repartitioning or bucketing when optimizing high-cardinality foreign key lookups in 100TB+ workloads?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Salting Skewed Keys** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark.sql.functions import col, concat_ws, floor, rand, explode, array, lit\n\nsalt_factor = 10\ndf_fact_salted = df_fact.withColumn(\"salt\", floor(rand() * salt_factor)) \\\n    .withColumn(\"salted_key\", concat_ws(\"_\", col(\"customer_id\"), col(\"salt\")))\n\nsalt_array = array([lit(i) for i in range(salt_factor)])\ndf_dim_replicated = df_dim.withColumn(\"salt\", explode(salt_array)) \\\n    .withColumn(\"salted_key\", concat_ws(\"_\", col(\"customer_id\"), col(\"salt\")))\n\ndf_result = df_fact_salted.join(df_dim_replicated, on=\"salted_key\", how=\"inner\").drop(\"salted_key\", \"salt\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Salt Factor Dimension Explosion**: Exploding high salt factors (e.g. 100+) on medium-sized dimensions leads to exponential memory expansion. *Remediation*: Only salt top skewed keys dynamically identified via partition profiling.\n- **Downstream Spill Over Unsalted Columns**: Grouping or windowing immediately following a salted join requires removing the salt, triggering another shuffle. *Remediation*: Coalesce and group on the primary key in a single stage where feasible.\n- **Randomness Seed Skew**: Using non-uniform hash or weak pseudorandom distributions concentrates records back onto salt 0. *Remediation*: Use cryptographic or uniform hashing algorithms like `murmur3`.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0027",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Custom Accumulator Logging Advanced Architecture",
-    "difficulty": "HARD",
-    "question": "How do you aggregate high-throughput executor-side telemetry into custom accumulators without creating lock contention on the driver thread pool?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Custom Accumulator Logging** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark.accumulators import AccumulatorParam\n\nclass MetricDictAccumulator(AccumulatorParam):\n    def zero(self, initial_value):\n        return {}\n    def addInPlace(self, v1, v2):\n        for k, v in v2.items():\n            v1[k] = v1.get(k, 0) + v\n        return v1\n\nmetric_acc = sc.accumulator({}, MetricDictAccumulator())\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Stage Retry Double Counting**: When an executor fails, Spark reruns the lost task, causing accumulator values inside transformations to increment twice. *Remediation*: Only inspect accumulator values inside terminal Actions or use foreachPartition.\n- **Driver Memory Pressure from Large Accumulator Objects**: Accumulating large serialized Python dictionaries or lists stresses driver JVM heap during task completion. *Remediation*: Keep accumulator payloads strictly primitive or aggregated counters.\n- **Serialization Protocol Desync**: Complex custom accumulator classes failing Py4J serialization during distributed executor handshakes. *Remediation*: Implement explicit pickling and deserialization methods.",
-    "title": "How do you aggregate high-throughput executor-side telemetry into custom accumulators without creating lock contention on the driver thread pool?",
-    "problemStatement": "How do you aggregate high-throughput executor-side telemetry into custom accumulators without creating lock contention on the driver thread pool?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Custom Accumulator Logging** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark.accumulators import AccumulatorParam\n\nclass MetricDictAccumulator(AccumulatorParam):\n    def zero(self, initial_value):\n        return {}\n    def addInPlace(self, v1, v2):\n        for k, v in v2.items():\n            v1[k] = v1.get(k, 0) + v\n        return v1\n\nmetric_acc = sc.accumulator({}, MetricDictAccumulator())\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Stage Retry Double Counting**: When an executor fails, Spark reruns the lost task, causing accumulator values inside transformations to increment twice. *Remediation*: Only inspect accumulator values inside terminal Actions or use foreachPartition.\n- **Driver Memory Pressure from Large Accumulator Objects**: Accumulating large serialized Python dictionaries or lists stresses driver JVM heap during task completion. *Remediation*: Keep accumulator payloads strictly primitive or aggregated counters.\n- **Serialization Protocol Desync**: Complex custom accumulator classes failing Py4J serialization during distributed executor handshakes. *Remediation*: Implement explicit pickling and deserialization methods.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0028",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Kryo Serialization Tuning Advanced Architecture",
-    "difficulty": "HARD",
-    "question": "What memory buffer and buffer max configurations are required to serialize multi-megabyte complex nested schemas without triggering Kryo buffer overflow exceptions?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Kryo Serialization Tuning** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nconf = SparkConf() \\\n    .set(\"spark.serializer\", \"org.apache.spark.serializer.KryoSerializer\") \\\n    .set(\"spark.kryoserializer.buffer.max\", \"512m\") \\\n    .set(\"spark.kryoserializer.buffer\", \"64m\") \\\n    .set(\"spark.kryo.registrationRequired\", \"true\") \\\n    .set(\"spark.kryo.referenceTracking\", \"false\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Buffer Overflow on Nested Structs**: Serializing deeply nested or multi-megabyte objects exceeds `spark.kryoserializer.buffer.max`. *Remediation*: Increase buffer.max to 512m or 1024m and flatten nested arrays prior to shuffle.\n- **Unregistered Class Crash**: When `registrationRequired=true`, encountering any unregistered custom class immediately terminates the job. *Remediation*: Comprehensive unit tests verifying all POJOs/dataclasses are registered.\n- **Reference Tracking CPU Penalty**: Enabling reference tracking introduces significant CPU overhead traversing object graphs. *Remediation*: Set `spark.kryo.referenceTracking=false` if objects lack circular references.",
-    "title": "What memory buffer and buffer max configurations are required to serialize multi-megabyte complex nested schemas without triggering Kryo buffer overflow exceptions?",
-    "problemStatement": "What memory buffer and buffer max configurations are required to serialize multi-megabyte complex nested schemas without triggering Kryo buffer overflow exceptions?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Kryo Serialization Tuning** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nconf = SparkConf() \\\n    .set(\"spark.serializer\", \"org.apache.spark.serializer.KryoSerializer\") \\\n    .set(\"spark.kryoserializer.buffer.max\", \"512m\") \\\n    .set(\"spark.kryoserializer.buffer\", \"64m\") \\\n    .set(\"spark.kryo.registrationRequired\", \"true\") \\\n    .set(\"spark.kryo.referenceTracking\", \"false\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Buffer Overflow on Nested Structs**: Serializing deeply nested or multi-megabyte objects exceeds `spark.kryoserializer.buffer.max`. *Remediation*: Increase buffer.max to 512m or 1024m and flatten nested arrays prior to shuffle.\n- **Unregistered Class Crash**: When `registrationRequired=true`, encountering any unregistered custom class immediately terminates the job. *Remediation*: Comprehensive unit tests verifying all POJOs/dataclasses are registered.\n- **Reference Tracking CPU Penalty**: Enabling reference tracking introduces significant CPU overhead traversing object graphs. *Remediation*: Set `spark.kryo.referenceTracking=false` if objects lack circular references.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0029",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "Dynamic Partition Pruning (DPP) Advanced Architecture",
-    "difficulty": "HARD",
-    "question": "How do you evaluate DPP performance in physical execution plans, verifying subquery broadcast reuse and partition scan reductions?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Dynamic Partition Pruning (DPP)** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nspark.conf.set(\"spark.sql.optimizer.dynamicPartitionPruning.enabled\", \"true\")\nspark.conf.set(\"spark.sql.optimizer.dynamicPartitionPruning.useStats\", \"true\")\n\nquery = \"\"\"\nSELECT f.transaction_id, f.amount, d.region\nFROM fact_sales f\nJOIN dim_store d ON f.store_id = d.store_id\nWHERE d.region = 'APAC' AND d.is_active = true\n\"\"\"\nspark.sql(query).explain(\"formatted\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Non-Partitioned Fact Join Key**: DPP requires the fact table join column to be an explicit physical partition column. *Remediation*: Ensure fact tables are physically partitioned on the dimension foreign key or use liquid clustering.\n- **Filter Selectivity Threshold Failure**: Catalyst disables DPP if estimated dimension size exceeds broadcast threshold. *Remediation*: Keep dimension tables compact and run ANALYZE TABLE COMPUTE STATISTICS.\n- **Subquery Reuse Invalidation**: Volatile functions (e.g. current_timestamp()) inside the dimension filter prevent subquery broadcast caching. *Remediation*: Use deterministic date literals in partition filters.",
-    "title": "How do you evaluate DPP performance in physical execution plans, verifying subquery broadcast reuse and partition scan reductions?",
-    "problemStatement": "How do you evaluate DPP performance in physical execution plans, verifying subquery broadcast reuse and partition scan reductions?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **Dynamic Partition Pruning (DPP)** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nspark.conf.set(\"spark.sql.optimizer.dynamicPartitionPruning.enabled\", \"true\")\nspark.conf.set(\"spark.sql.optimizer.dynamicPartitionPruning.useStats\", \"true\")\n\nquery = \"\"\"\nSELECT f.transaction_id, f.amount, d.region\nFROM fact_sales f\nJOIN dim_store d ON f.store_id = d.store_id\nWHERE d.region = 'APAC' AND d.is_active = true\n\"\"\"\nspark.sql(query).explain(\"formatted\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Non-Partitioned Fact Join Key**: DPP requires the fact table join column to be an explicit physical partition column. *Remediation*: Ensure fact tables are physically partitioned on the dimension foreign key or use liquid clustering.\n- **Filter Selectivity Threshold Failure**: Catalyst disables DPP if estimated dimension size exceeds broadcast threshold. *Remediation*: Keep dimension tables compact and run ANALYZE TABLE COMPUTE STATISTICS.\n- **Subquery Reuse Invalidation**: Volatile functions (e.g. current_timestamp()) inside the dimension filter prevent subquery broadcast caching. *Remediation*: Use deterministic date literals in partition filters.",
-    "tradeoffs": []
-  },
-  {
-    "id": "arch-spec-0030",
-    "source": "Architecture Hub",
-    "category": "Advanced PySpark & Spark Core Optimization",
-    "niche": "JVM Garbage Collection Settings Advanced Architecture",
-    "difficulty": "HARD",
-    "question": "What are the tradeoffs between G1GC and ZGC/Shenandoah low-latency collectors when running terabyte-scale Spark driver and executor nodes?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **JVM Garbage Collection Settings** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nspark.executor.extraJavaOptions = \"\"\"\n-XX:+UseG1GC\n-XX:InitiatingHeapOccupancyPercent=35\n-XX:G1ReservePercent=15\n-XX:MaxGCPauseMillis=200\n-XX:G1HeapRegionSize=32m\n\"\"\"\nspark.conf.set(\"spark.memory.offHeap.enabled\", \"true\")\nspark.conf.set(\"spark.memory.offHeap.size\", \"8g\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Concurrent Mode Failure During Shuffle**: Heap allocations outpace G1GC marking cycles, triggering catastrophic multi-second Full GC pauses. *Remediation*: Lower `InitiatingHeapOccupancyPercent` to 35% so marking starts earlier.\n- **Humongous Object Allocation Spikes**: Objects larger than 50% of the G1 region size bypass standard generational collection. *Remediation*: Increase `-XX:G1HeapRegionSize` to 32m and split large arrays into chunks.\n- **Survivor Space Overflow**: Sudden bursts of intermediate records cause premature tenuring into old gen. *Remediation*: Increase `spark.executor.memoryOverhead` to give the OS off-heap headroom.",
-    "title": "What are the tradeoffs between G1GC and ZGC/Shenandoah low-latency collectors when running terabyte-scale Spark driver and executor nodes?",
-    "problemStatement": "What are the tradeoffs between G1GC and ZGC/Shenandoah low-latency collectors when running terabyte-scale Spark driver and executor nodes?",
-    "constraints": [],
-    "architectureSolution": "### Phase 1: Conceptual Foundation & Core Architecture\nIn enterprise data architecture, designing **JVM Garbage Collection Settings** within the **Advanced PySpark & Spark Core Optimization** domain requires balancing throughput, isolation, and distributed resource coordination. Under high-scale production workloads, data platforms must enforce deterministic execution boundaries to prevent cross-node contention and cascading failovers.\n\nArchitecturally, this pattern establishes clear separation between compute allocation, state synchronization, and storage consistency, ensuring high availability and strict SLA compliance across analytical pipelines.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nspark.executor.extraJavaOptions = \"\"\"\n-XX:+UseG1GC\n-XX:InitiatingHeapOccupancyPercent=35\n-XX:G1ReservePercent=15\n-XX:MaxGCPauseMillis=200\n-XX:G1HeapRegionSize=32m\n\"\"\"\nspark.conf.set(\"spark.memory.offHeap.enabled\", \"true\")\nspark.conf.set(\"spark.memory.offHeap.size\", \"8g\")\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Concurrent Mode Failure During Shuffle**: Heap allocations outpace G1GC marking cycles, triggering catastrophic multi-second Full GC pauses. *Remediation*: Lower `InitiatingHeapOccupancyPercent` to 35% so marking starts earlier.\n- **Humongous Object Allocation Spikes**: Objects larger than 50% of the G1 region size bypass standard generational collection. *Remediation*: Increase `-XX:G1HeapRegionSize` to 32m and split large arrays into chunks.\n- **Survivor Space Overflow**: Sudden bursts of intermediate records cause premature tenuring into old gen. *Remediation*: Increase `spark.executor.memoryOverhead` to give the OS off-heap headroom.",
-    "tradeoffs": []
+    "answer": "### Decision Context & Measured Constraints (Cache and Persist storage levels)\nSolving **What are the architectural tradeoffs between MEMORY_ONLY, MEMORY_AND_DISK_SER, and OFF_HEAP storage levels when persisting intermediate Spark DataFrames?** in **Advanced PySpark & Spark Core Optimization** starts from observed query plans, volume/skew metrics, and failure boundaries rather than generic tuning defaults.\n\n### Phase 2: Low-Level Mechanics & Implementation\nThe following implementation demonstrates the production architecture, configuration parameters, and execution logic:\n\n```python\nfrom pyspark import StorageLevel\n\ndf_stage1 = df_raw.filter(\"event_date >= '2026-01-01'\").repartition(200)\ndf_stage1.persist(StorageLevel.MEMORY_AND_DISK_SER)\n\ntry:\n    df_stage1.write.mode(\"overwrite\").parquet(\"/mnt/silver/stage1_output\")\nfinally:\n    df_stage1.unpersist(blocking=True)\n```\n\nKey operational parameters:\n- Enforce strict concurrency limits and timeouts to protect shared cluster resources.\n- Configure buffer memory quotas to absorb traffic spikes without triggering executor OOM.\n- Implement structured telemetry emission across all critical execution stages.\n\n### Phase 3: Production Hardening & Gotchas\nIn high-throughput enterprise pipelines, several critical failure states must be anticipated and mitigated:\n\n- **Unserialized JVM Object Bloat**: Using `MEMORY_ONLY` stores raw JVM objects, consuming 3x-5x more memory than on-disk Parquet. *Remediation*: Use `MEMORY_AND_DISK_SER` with Kryo serialization to compress cached blocks.\n- **Silent Eviction and Lineage Re-evaluation**: When memory pressure mounts, LRU cache silently evicts blocks, forcing unexpected expensive recomputations. *Remediation*: Monitor Storage tab in Spark UI and adjust executor storage fraction.\n- **Orphaned Cache on Long-Running Contexts**: Failing to unpersist intermediate DataFrames leads to progressive heap starvation in Databricks notebooks. *Remediation*: Always wrap cache operations in try-finally blocks.",
+    "sources": [
+      {
+        "title": "Apache Spark Official Memory Management & Configuration Guide",
+        "url": "https://spark.apache.org/docs/latest/tuning.html",
+        "publisher": "Apache Software Foundation"
+      }
+    ]
   }
 ]) as unknown as ArchitectureQuestion[];
 
-export const TOTAL_CONCEPT_COUNT = CONTENT_COUNTS.concepts;
 export const INITIAL_CONCEPT_ITEMS: Concept[] = ([
   {
     "id": "fabric-onelake",

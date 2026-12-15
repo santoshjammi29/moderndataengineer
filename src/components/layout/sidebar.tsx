@@ -8,7 +8,13 @@ import { ThemeSwitcher } from "@/components/ui/theme-switcher";
 import { TextSizeController } from "@/components/ui/text-size-controller";
 import { ChevronLeft, Columns2, ChevronDown, Search } from "lucide-react";
 import { BrandLogo } from "@/components/ui/brand-logo";
-import { NAV_GROUPS, isSubHrefActive, NavItem } from "@/data/navigation-data";
+import {
+  NAV_GROUPS,
+  isSubHrefActive,
+  isNavItemActive,
+  hasActiveSubItem,
+  NavItem,
+} from "@/data/navigation-data";
 import { useHasMounted } from "@/lib/url-tab-sync";
 
 const pillVariants: Record<string, string> = {
@@ -57,10 +63,7 @@ function SidebarInner() {
   }, []);
 
   const isItemActiveForExpand = (item: NavItem) => {
-    if (!pathname) return false;
-    if (item.href === "/") return pathname === "/";
-    if (pathname === item.href || pathname.startsWith(`${item.href}/`)) return true;
-    return Boolean(item.matches?.some((m) => pathname === m || pathname.startsWith(`${m}/`)));
+    return isNavItemActive(pathname, searchParams, item, currentHash);
   };
 
   const isItemExpanded = (item: NavItem) => {
@@ -213,20 +216,7 @@ function SidebarInner() {
   };
 
   const isItemActive = (item: NavItem) => {
-    if (!pathname) return false;
-    if (item.href === "/") return pathname === "/";
-    if (item.matches && item.matches.some((m) => pathname === m || pathname.startsWith(m + "/"))) {
-      return true;
-    }
-    if (item.href.includes("?")) {
-      const [itemPath, itemQuery] = item.href.split("?");
-      if (pathname !== itemPath) return false;
-      const subParams = new URLSearchParams(itemQuery);
-      return Array.from(subParams.entries()).every(
-        ([k, v]) => searchParams?.get(k) === v
-      );
-    }
-    return pathname === item.href || pathname.startsWith(item.href + "/");
+    return isNavItemActive(pathname, searchParams, item, currentHash);
   };
 
   const openSearch = () => {
@@ -419,18 +409,23 @@ function SidebarInner() {
                   const expanded = isItemExpanded(item);
                   const Icon = item.icon;
                   const hasChildren = Boolean(item.subItems && item.subItems.length > 0);
+                  const childActive =
+                    expanded && !collapsed && hasChildren && hasActiveSubItem(pathname, searchParams, item, currentHash);
+                  const isLeafActive = active && !childActive;
 
                   return (
                     <li key={item.href}>
                       <div className="flex items-center justify-between w-full group/navitem">
                         <Link
                           href={item.href}
-                          aria-current={active ? "page" : undefined}
+                          aria-current={isLeafActive ? "page" : undefined}
                           className={cn(
                             "flex items-start gap-2.5 px-3 py-2 rounded-xl text-sm font-medium transition-all duration-150 flex-1 min-w-0",
                             "hover:bg-[var(--surface-3)]",
-                            active
+                            isLeafActive
                               ? "bg-blue-500/10 text-blue-600 dark:text-blue-400 font-semibold shadow-[inset_2px_0_0_rgb(59,130,246)]"
+                              : active
+                              ? "text-[var(--foreground)] font-semibold"
                               : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]",
                             collapsed && "justify-center px-0 py-2.5 items-center"
                           )}
@@ -545,15 +540,20 @@ function SidebarInner() {
           ))}
         </nav>
 
-        {/* Studio Quick Reference & Progress Hub */}
+        {/* Direct Jump to Interviews & Studio */}
         {!collapsed && (
-          <div className="p-2.5 sm:px-3 text-[11px] text-[var(--muted-foreground)] border-t border-[var(--border)] shrink-0 bg-[var(--surface-2)]/40 flex items-center justify-between">
-            <span>Keep your place:</span>
+          <div className="p-2.5 sm:px-3 text-[11px] text-[var(--muted-foreground)] border-t border-[var(--border)] shrink-0 bg-[var(--surface-2)]/40 flex items-center justify-between gap-2">
+            <Link
+              href="/qa-prep?mode=mock"
+              className="text-amber-600 dark:text-amber-400 hover:underline font-semibold inline-flex items-center gap-1"
+            >
+              Mock Interview →
+            </Link>
             <Link
               href="/studio"
               className="text-blue-500 hover:text-blue-400 font-semibold inline-flex items-center gap-0.5"
             >
-              My Studio →
+              My Studio
             </Link>
           </div>
         )}

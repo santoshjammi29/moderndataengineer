@@ -29,7 +29,6 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { LakehouseMedallionFlow } from "@/components/concepts/lakehouse-medallion-flow";
 import { Concept, Difficulty } from "@/types/data";
 import { ArchitectureDiagramItem } from "@/data/diagrams";
 import { fisherYatesShuffle, createSeededRandom } from "@/lib/shuffle";
@@ -203,8 +202,11 @@ export function ConceptsClient({ initialConcepts, categories, diagrams = [] }: C
   const [shuffleSeed, setShuffleSeed] = useState(0);
   const [statusAnnouncement, setStatusAnnouncement] = useState("");
 
-  // Unified View Mode State (Mindmap, Glossary, Study)
+  // Unified View Mode State: Glossary → Concept Map → Flashcards (preserving selected concept)
   const [viewMode, setViewMode] = useState<ConceptViewMode>(() => resolveConceptViewMode(searchParams));
+  const [selectedConceptId, setSelectedConceptId] = useState<string | null>(
+    () => searchParams.get("concept") || searchParams.get("card") || searchParams.get("id") || null
+  );
   const isStudyMode = viewMode === "study";
   const [studyIndex, setStudyIndex] = useState(0);
   const [isCardFlipped, setIsCardFlipped] = useState(false);
@@ -213,20 +215,36 @@ export function ConceptsClient({ initialConcepts, categories, diagrams = [] }: C
   const scrollTimerRef = useRef<NodeJS.Timeout | null>(null);
   const copyTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const handleViewChange = useCallback((mode: ConceptViewMode) => {
-    setViewMode(mode);
-    pushUrlQuery(
-      (params) => {
-        params.delete("tab");
-        if (mode === "glossary") {
-          params.delete("view");
-        } else {
-          params.set("view", mode);
+  const handleViewChange = useCallback(
+    (mode: ConceptViewMode) => {
+      setViewMode(mode);
+      if (mode === "glossary" && selectedConceptId) {
+        setExpandedIds((prev) => new Set([...prev, selectedConceptId]));
+      }
+      if (mode === "study" && selectedConceptId) {
+        const idx = initialConcepts.findIndex((c) => c.id === selectedConceptId);
+        if (idx >= 0) {
+          setStudyIndex(idx);
+          setIsCardFlipped(false);
         }
-      },
-      { clearHash: true }
-    );
-  }, []);
+      }
+      pushUrlQuery(
+        (params) => {
+          params.delete("tab");
+          if (mode === "glossary") {
+            params.delete("view");
+          } else {
+            params.set("view", mode);
+          }
+          if (selectedConceptId) {
+            params.set("concept", selectedConceptId);
+          }
+        },
+        { clearHash: true }
+      );
+    },
+    [initialConcepts, selectedConceptId]
+  );
 
   const handleShuffle = useCallback(() => {
     setIsShuffled(true);
@@ -256,9 +274,12 @@ export function ConceptsClient({ initialConcepts, categories, diagrams = [] }: C
       const termParam = params.get("term") || params.get("q") || params.get("search");
       const catParam = params.get("category");
       const diffParam = params.get("difficulty");
-      const cardParam = params.get("card") || params.get("id");
+      const cardParam = params.get("concept") || params.get("card") || params.get("id");
 
       setViewMode(resolveConceptViewMode(params));
+      if (cardParam) {
+        setSelectedConceptId(cardParam);
+      }
 
       if (termParam !== null) {
         setSearchQuery(termParam);
@@ -431,6 +452,7 @@ export function ConceptsClient({ initialConcepts, categories, diagrams = [] }: C
   }, [isReadAllMode, handleExpandAll, handleCollapseAll]);
 
   const toggleExpand = useCallback((id: string) => {
+    setSelectedConceptId(id);
     if (isReadAllMode) {
       setCollapsedInReadMode((prev) => {
         const next = new Set(prev);
@@ -486,133 +508,79 @@ export function ConceptsClient({ initialConcepts, categories, diagrams = [] }: C
 
   return (
     <div className="space-y-3.5 pb-16 w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6">
-      {/* Header Banner - Compact Reference Standard */}
-      <div className="relative overflow-hidden rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-3 sm:p-4 shadow-xs isolate">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div className="space-y-1 max-w-4xl 2xl:max-w-6xl 3xl:max-w-none">
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/20 text-[10px] font-semibold text-blue-400">
-              <BookOpen size={12} />
-              <span>Core Architectural Definitions</span>
-            </div>
-            <h1 className="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)] break-words">
-              Enterprise Data Platform Concepts Library
-            </h1>
-            <p className="text-xs text-[var(--muted-foreground)] leading-relaxed break-words">
-              Master the foundational and architectural definitions across Microsoft Fabric, Azure Databricks, Apache Airflow, Delta Lake, and Modern Data Stack.
-            </p>
-          </div>
+      {/* Compact Title & Ordered View Switcher: Glossary → Concept Map → Flashcards */}
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div className="space-y-0.5 min-w-0">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)] break-words">
+            {viewMode === "mindmap" ? "Concept Map" : viewMode === "study" ? "Concept Flashcards" : "Concepts"}
+          </h1>
+          <p className="text-xs text-[var(--muted-foreground)] break-words">
+            {initialConcepts.length} unique concepts across {categories.length} domains. Switch views without losing your selected concept.
+          </p>
+        </div>
 
-          <div className="flex items-center gap-2 shrink-0 self-start md:self-auto flex-wrap">
-            <Link
-              href="/mindmap"
-              className="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors shrink-0"
-            >
-              <GitBranch size={13} />
-              <span>Dedicated /mindmap Canvas</span>
-              <ArrowRight size={12} />
-            </Link>
-            <div className="px-3 py-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-right shadow-2xs">
-              <div className="text-xs sm:text-sm font-bold text-blue-500 font-mono leading-none">
-                {initialConcepts.length}
-              </div>
-              <div className="text-[10px] text-[var(--muted-foreground)] font-medium mt-0.5">
-                Definitions
-              </div>
-            </div>
-            <div className="px-3 py-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-right shadow-2xs">
-              <div className="text-xs sm:text-sm font-bold text-purple-400 font-mono leading-none">
-                {categories.length}
-              </div>
-              <div className="text-[10px] text-[var(--muted-foreground)] font-medium mt-0.5">
-                Domains
-              </div>
-            </div>
-          </div>
+        <div
+          role="tablist"
+          aria-label="Concepts views"
+          className="flex items-center gap-1 p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] overflow-x-auto scrollbar-none max-w-fit shrink-0"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={viewMode === "glossary"}
+            onClick={() => handleViewChange("glossary")}
+            className={cn(
+              "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap",
+              viewMode === "glossary"
+                ? "bg-blue-700 text-white shadow-xs"
+                : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            )}
+          >
+            <BookOpen size={13} aria-hidden="true" />
+            <span>Glossary</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={viewMode === "mindmap"}
+            onClick={() => handleViewChange("mindmap")}
+            className={cn(
+              "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap",
+              viewMode === "mindmap"
+                ? "bg-emerald-700 text-white shadow-xs"
+                : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            )}
+          >
+            <GitBranch size={13} aria-hidden="true" />
+            <span>Concept Map</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={viewMode === "study"}
+            onClick={() => handleViewChange("study")}
+            className={cn(
+              "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap",
+              viewMode === "study"
+                ? "bg-blue-700 text-white shadow-xs"
+                : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            )}
+          >
+            <Sparkles size={13} aria-hidden="true" />
+            <span>Flashcards</span>
+          </button>
         </div>
       </div>
 
-      {/* ─── INTERACTIVE MEDALLION ARCHITECTURE FLOW ─── */}
-      <LakehouseMedallionFlow
-        onSelectConceptQuery={(query) => {
-          setSearchQuery(query);
-          if (viewMode === "study") {
-            handleViewChange("glossary");
-          }
-        }}
-      />
-
-      {/* ─── UNIFIED VIEW MODE SWITCHER (Single Roof) ─── */}
-      <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] overflow-x-auto scrollbar-none max-w-fit shadow-xs">
-        <button
-          type="button"
-          onClick={() => handleViewChange("mindmap")}
-          className={cn(
-            "flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap",
-            viewMode === "mindmap"
-              ? "bg-purple-600 text-white shadow-xs font-bold"
-              : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-          )}
-        >
-          <GitBranch size={13} />
-          <span>Interactive Mind Map ({initialConcepts.length} Terms)</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => handleViewChange("glossary")}
-          className={cn(
-            "flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap",
-            viewMode === "glossary"
-              ? "bg-blue-600 text-white shadow-xs font-bold"
-              : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-          )}
-        >
-          <BookOpen size={13} />
-          <span>Glossary Cards &amp; Definitions</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => handleViewChange("study")}
-          className={cn(
-            "flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap",
-            viewMode === "study"
-              ? "bg-blue-600 text-white shadow-xs font-bold"
-              : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-          )}
-        >
-          <Sparkles size={13} />
-          <span>Flashcard Study Mode</span>
-        </button>
-      </div>
-
-      {/* ─── MIND MAP VIEW (Single Roof Integration) ─── */}
+      {/* ─── CONCEPT MAP VIEW (Immediately in First Viewport) ─── */}
       {viewMode === "mindmap" && (
-        <div className="space-y-4 animate-in fade-in duration-200">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs">
-            <div className="flex items-center gap-2">
-              <GitBranch size={15} className="text-blue-400 shrink-0" />
-              <span className="text-[var(--foreground)] font-medium">
-                Looking for the dedicated full-canvas linked concept hierarchy?
-              </span>
-            </div>
-            <Link
-              href="/mindmap"
-              className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold transition-colors inline-flex items-center gap-1.5 shrink-0 self-start sm:self-auto"
-            >
-              <span>Open Dedicated /mindmap</span>
-              <ArrowRight size={13} />
-            </Link>
-          </div>
-          <ConceptsMindmapView
-            concepts={initialConcepts}
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
-            selectedCategory={selectedCategory}
-            onCategoryChange={setSelectedCategory}
-            initialLayoutMode="mindmap"
-          />
-        </div>
+        <ConceptsMindmapView
+          concepts={initialConcepts}
+          selectedConceptId={selectedConceptId}
+          onSelectConcept={setSelectedConceptId}
+        />
       )}
 
       {/* ─── GLOSSARY & FLASHCARD VIEWS ─── */}

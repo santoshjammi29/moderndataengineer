@@ -65,10 +65,31 @@ export type SourceDatabase =
 // Evidence sources
 // ==========================================
 
+export type EvidenceType =
+  | 'candidate-reported'
+  | 'practice-platform'
+  | 'community-issue'
+  | 'documented-production-case'
+  | 'original-extension';
+
 export interface EvidenceSource {
   title: string;
   url: string;
   publisher?: string;
+  evidenceType?: EvidenceType;
+  note?: string;
+}
+
+export interface ProgressiveFollowUp {
+  level: 'L1' | 'L2' | 'L3' | 'L4';
+  prompt: string;
+  answer: string;
+}
+
+export interface ScoringRubric {
+  basic: string;
+  strong: string;
+  architect: string;
 }
 
 // ==========================================
@@ -88,6 +109,10 @@ export interface Question {
   mergedFrom?: string[];
   linked_concept_id?: string;
   sources?: EvidenceSource[];
+  problemId?: string;
+  oralAnswer?: string;
+  misconception?: string;
+  followUps?: ProgressiveFollowUp[];
 }
 
 // ==========================================
@@ -103,6 +128,12 @@ export interface ArchitectureQuestion {
   question: string;
   answer: string;
   sources?: EvidenceSource[];
+  problemId?: string;
+  constraints?: string[];
+  sizingMath?: string;
+  alternatives?: Array<{ name: string; pros: string; cons: string }>;
+  constraintShock?: { prompt: string; impact: string };
+  rubric?: ScoringRubric;
 }
 
 // ==========================================
@@ -134,6 +165,35 @@ export interface CodeSheetItem {
   code: string;
   notes: string[];
   use_case: string;
+  problemId?: string;
+  brief?: string;
+  schemaOrSignature?: string;
+  fixture?: string;
+  expectedOutput?: string;
+  orderingRule?: string;
+  hints?: string[];
+  wrongSolution?: {
+    title: string;
+    code: string;
+    failingCase: string;
+  };
+  alternative?: {
+    title: string;
+    code: string;
+    tradeoff: string;
+  };
+  complexityOrPhysicalWork?: string;
+  assertions?: string[];
+  followUps?: ProgressiveFollowUp[];
+  rubric?: ScoringRubric;
+  verifiedEngine?: string;
+  relatedLinks?: {
+    conceptId?: string;
+    qaId?: string;
+    architectureId?: string;
+    runbookId?: string;
+  };
+  sources?: EvidenceSource[];
 }
 
 /** Alias for CodeSheetItem */
@@ -188,6 +248,10 @@ export interface ModernConcept {
 
 export interface ModernCodeMatrix {
   topic: string;
+  inputDataset?: string;
+  expectedResult?: string;
+  dialectGaps?: string;
+  extensions?: Record<string, string>;
   python: string;
   pyspark: string;
   sparksql: string;
@@ -309,6 +373,10 @@ export interface UnifiedQuestion {
   rubricPoints?: string[];
   companyTargets?: string[];
   sources?: EvidenceSource[];
+  problemId?: string;
+  oralAnswer?: string;
+  misconception?: string;
+  followUps?: ProgressiveFollowUp[];
 }
 
 // ==========================================
@@ -361,6 +429,14 @@ export interface CheatCode {
   whyItMatters: string;
   metrics: string;
   antiPattern: string;
+  problemId?: string;
+  symptom?: string;
+  evidence?: string;
+  competingHypotheses?: string[];
+  distinguishingObservation?: string;
+  recoverySteps?: string[];
+  detectionRule?: string;
+  sources?: EvidenceSource[];
   tags: string[];
   docLinks?: { label: string; url?: string }[];
 }

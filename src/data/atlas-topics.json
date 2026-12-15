@@ -20,7 +20,8 @@
       "Iterators and generators",
       "Exceptions and resource cleanup",
       "Profiling and concurrency"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "SQL",
@@ -43,7 +44,8 @@
       "Joins and NULL semantics",
       "Windows and aggregation",
       "Transactions and execution plans"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Spark SQL",
@@ -66,7 +68,8 @@
       "Expressions and complex types",
       "Catalyst and join operators",
       "Adaptive execution"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "PySpark",
@@ -89,7 +92,8 @@
       "Transformations and actions",
       "Partitioning and windows",
       "UDF boundaries and tests"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Python data libraries",
@@ -112,7 +116,8 @@
       "Pandas and nullable types",
       "Polars lazy plans",
       "Arrow interchange"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Apache Spark",
@@ -135,7 +140,8 @@
       "Tasks and partitions",
       "Stages and exchanges",
       "Retry and recomputation"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Spark memory",
@@ -158,7 +164,8 @@
       "Execution and storage",
       "Spill and garbage collection",
       "Driver and executor diagnostics"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Spark optimization",
@@ -181,7 +188,8 @@
       "Pruning and pushdown",
       "Join selection and skew",
       "Adaptive plans and benchmarks"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Structured Streaming",
@@ -204,7 +212,8 @@
       "Event time and watermarks",
       "Stateful windows and joins",
       "Sink delivery and replay"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Distributed systems",
@@ -227,7 +236,8 @@
       "Replication and consensus",
       "Idempotent retries",
       "Partitions and recovery"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Databricks",
@@ -250,7 +260,8 @@
       "Compute and SQL warehouses",
       "Delta and governance",
       "Jobs and observability"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Delta Lake",
@@ -273,7 +284,8 @@
       "Snapshot reconstruction",
       "Concurrent writes and MERGE",
       "Retention and maintenance"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Unity Catalog",
@@ -296,7 +308,8 @@
       "Catalogs and schemas",
       "Principals and grants",
       "Lineage and auditing"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Lakeflow",
@@ -319,7 +332,8 @@
       "Declarative pipelines",
       "Dependencies and quality",
       "Backfills and recovery"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Storage formats",
@@ -342,7 +356,8 @@
       "Encoding and compression",
       "Metadata and row groups",
       "Projection and predicate filtering"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Open table formats",
@@ -365,7 +380,8 @@
       "Schema and partition changes",
       "Commit coordination",
       "Reader compatibility"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Lakehouse architecture",
@@ -388,7 +404,8 @@
       "Bronze to silver contracts",
       "Curated serving tables",
       "Replay and governance"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Data engineering",
@@ -411,7 +428,8 @@
       "Batch and incremental loads",
       "Quality and publication",
       "Backfill and reconciliation"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Data modeling",
@@ -434,7 +452,8 @@
       "Facts and dimensions",
       "SCD and historical joins",
       "Business measure validation"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Kafka and CDC",
@@ -457,7 +476,8 @@
       "Partition keys and ordering",
       "Offsets and deletes",
       "Replay and deduplication"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Airflow",
@@ -480,7 +500,8 @@
       "Operators and dependencies",
       "Pools and retry limits",
       "Catchup and backfills"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "dbt",
@@ -503,7 +524,8 @@
       "References and models",
       "Incremental materialization",
       "Tests and documentation"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "SQL Server and MPP",
@@ -526,7 +548,8 @@
       "Plan estimates and operators",
       "Distribution and exchanges",
       "Spills and skew"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Azure data platform",
@@ -549,7 +572,8 @@
       "Storage and ingestion",
       "Compute and serving",
       "Monitoring and recovery"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Azure Data Factory",
@@ -572,7 +596,8 @@
       "Copy activities",
       "Integration runtimes",
       "Triggers and reruns"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Microsoft Fabric",
@@ -595,7 +620,8 @@
       "OneLake and lakehouses",
       "Warehouses and models",
       "Capacity diagnostics"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Power BI",
@@ -618,7 +644,8 @@
       "Relationships and filters",
       "DAX measures and context",
       "Refresh and query profiling"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "DataOps and DevOps",
@@ -641,7 +668,8 @@
       "Build and test",
       "Approval and promotion",
       "Rollback and reconciliation"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Security and governance",
@@ -664,7 +692,8 @@
       "Identity and grants",
       "Masking and lineage",
       "Audit and access reviews"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Reliability and FinOps",
@@ -687,7 +716,8 @@
       "Workload telemetry",
       "Unit cost and budgets",
       "Capacity and recovery"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "AI data engineering",
@@ -710,7 +740,8 @@
       "Embeddings and indexes",
       "Access-aware retrieval",
       "Evaluation and monitoring"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   },
   {
     "title": "Enterprise data architecture",
@@ -733,6 +764,7 @@
       "Sizing and isolation",
       "Cost and failure analysis",
       "Migration and recovery"
-    ]
+    ],
+    "recordTrace": "Trace order_id='A' (10:03 UTC, seq=3, PAID) end-to-end from ingestion through deduplication, layout clustering, and BI serving."
   }
 ]

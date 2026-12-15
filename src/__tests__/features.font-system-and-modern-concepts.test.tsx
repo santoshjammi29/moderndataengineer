@@ -137,20 +137,20 @@ describe("Core Concepts in Table Matrix Page (/modern-stack)", () => {
 });
 
 describe("Left Bar Navigation & Subpages Sequence", () => {
-  it("verifies focused subpage sequence for Modern Stack", () => {
-    const modernStackItem = NAV_GROUPS.find((g) => g.title === "Design & Operate")?.items.find((i) => i.href === "/modern-stack");
+  it("verifies focused subpage sequence for Platform Choices (/modern-stack)", () => {
+    const modernStackItem = NAV_GROUPS.find((g) => g.id === "design")?.items.find((i) => i.href === "/modern-stack");
     expect(modernStackItem).toBeDefined();
     expect(modernStackItem?.subItems).toBeDefined();
 
     const subHrefs = modernStackItem!.subItems!.map((s) => s.href);
     expect(subHrefs).toContain("/modern-stack?tab=compatibility");
-    expect(subHrefs).toContain("/modern-stack?tab=cost");
+    expect(subHrefs).toContain("/modern-stack?tab=blueprints");
     expect(subHrefs).toContain("/modern-stack?tab=simulators");
     expect(subHrefs).toContain("/modern-stack?tab=ai");
   });
 
-  it("verifies focused subpage sequence for Architecture", () => {
-    const archItem = NAV_GROUPS.find((g) => g.title === "Design & Operate")?.items.find((i) => i.href === "/architecture");
+  it("verifies focused subpage sequence for System Design (/architecture)", () => {
+    const archItem = NAV_GROUPS.find((g) => g.id === "design")?.items.find((i) => i.href === "/architecture");
     expect(archItem).toBeDefined();
     expect(archItem?.subItems).toBeDefined();
 
@@ -162,19 +162,16 @@ describe("Left Bar Navigation & Subpages Sequence", () => {
   it("renders expand/collapse controls with subpages collapsed by default on desktop", () => {
     render(<Sidebar />);
 
-    // By default on desktop, inactive subpages are collapsed, showing Expand all subpages
     const toggleBtn = screen.getByRole("button", { name: /Expand all subpages/i });
     expect(toggleBtn).toBeDefined();
 
-    // Clicking toggle expands all subpages
     act(() => {
       fireEvent.click(toggleBtn);
     });
 
-    // Verify key sub-items become visible in the expanded tree
-    expect(screen.getByText("Topic Tracks")).toBeDefined();
-    expect(screen.getByText("Lakehouse Flow")).toBeDefined();
-    expect(screen.getByText("PySpark Drills")).toBeDefined();
+    expect(screen.getByText("By Topic")).toBeDefined();
+    expect(screen.getByText("Concept Map")).toBeDefined();
+    expect(screen.getByText("SQL (T-SQL)")).toBeDefined();
     expect(screen.getByText("Incident Runbooks")).toBeDefined();
     expect(screen.getByRole("button", { name: /Collapse all subpages/i })).toBeDefined();
   });

@@ -48,5 +48,20 @@
     "glyph": "⚡",
     "label": "Photon",
     "color": "#A855F7"
+  },
+  "replay-safety": {
+    "glyph": "RS",
+    "label": "Replay Safety",
+    "color": "#047857"
+  },
+  "join-diagnosis": {
+    "glyph": "JD",
+    "label": "Join Diagnosis",
+    "color": "#1d4ed8"
+  },
+  "grain-audit": {
+    "glyph": "GA",
+    "label": "Grain Audit",
+    "color": "#b45309"
   }
 }

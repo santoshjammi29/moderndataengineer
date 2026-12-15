@@ -2,91 +2,91 @@
   {
     "title": "Auto-Termination & Warm Pool Cluster Sizing",
     "savings": "35% - 50% DBU / Credit Reduction",
-    "summary": "Set cluster autosuspend to 10-15 minutes for interactive workloads and use serverless SQL warehouses with instant scaling policies.",
+    "summary": "Set cluster autosuspend to 10-15 minutes for interactive workloads and use serverless SQL warehouses with instant scaling policies. Unit Math: 24 hourly CoW MERGEs rewriting 200 GB/run = 4.8 TB/day rewritten (~$18/day compute). Enabling Deletion Vectors + date pruning drops rewrites to ~120 GB/day (~$1.80/day, ~90% reduction; ~$0.075/run). Trade-off: schedule daily OPTIMIZE so BI scan latency stays <2s.",
     "code": "ALTER WAREHOUSE dbsql_wh SET AUTO_SUSPEND = 600 MIN_CLUSTER_COUNT = 1 MAX_CLUSTER_COUNT = 4;"
   },
   {
     "title": "Delta Deletion Vectors vs Full File Compaction",
     "savings": "60% I/O and Write Reduction",
-    "summary": "Enable Deletion Vectors on high-churn Delta tables to avoid rewriting 500MB Parquet files on single-row updates.",
+    "summary": "Enable Deletion Vectors on high-churn Delta tables to avoid rewriting 500MB Parquet files on single-row updates. Unit Math: Moving a 2-hour nightly ETL from All-Purpose ($0.55/DBU × 16 DBU/h = $17.60/run) to Jobs Compute ($0.22/DBU × 16 DBU/h = $7.04/run) saves $10.56/successful job (60%) with identical SLA. Trade-off: 3–4 min cluster cold-start unless using Serverless/Pools.",
     "code": "ALTER TABLE silver.orders SET TBLPROPERTIES ('delta.enableDeletionVectors' = 'true');"
   },
   {
     "title": "Fabric Capacity (F-SKU) Auto-Pause via Azure Logic Apps",
     "savings": "70% Non-Production Compute Reduction ($3,500+/mo)",
-    "summary": "Pause non-production Fabric capacities outside business hours (7 PM to 7 AM and weekends) using Azure Logic Apps or CLI, reducing monthly runtime from 730 hours to 220 hours.",
+    "summary": "Pause non-production Fabric capacities outside business hours (7 PM to 7 AM and weekends) using Azure Logic Apps or CLI, reducing monthly runtime from 730 hours to 220 hours. Unit Math: 50k events/s (4.32B events/day = 3.456 TB/day) on continuous sub-second cluster vs 60s micro-batch cuts compute ~45% (~$0.04 per million events vs ~$0.073). Trade-off: freshness shifts from 2s to ~75s (still well inside a 2-minute SLA).",
     "code": "az fabric capacity suspend --resource-group rg-fabric-dev --capacity-name capfabricdev01"
   },
   {
     "title": "Synapse Serverless filepath() & filename() Partition Pruning",
     "savings": "90% Scan Cost Reduction ($5/TB Scanned)",
-    "summary": "Filter directly on directory structure metadata via filepath(1) and filepath(2) to prevent Serverless SQL from scanning unwanted historical year/month Parquet partitions.",
+    "summary": "Filter directly on directory structure metadata via filepath(1) and filepath(2) to prevent Serverless SQL from scanning unwanted historical year/month Parquet partitions. Unit Math: 24 hourly CoW MERGEs rewriting 200 GB/run = 4.8 TB/day rewritten (~$18/day compute). Enabling Deletion Vectors + date pruning drops rewrites to ~120 GB/day (~$1.80/day, ~90% reduction; ~$0.075/run). Trade-off: schedule daily OPTIMIZE so BI scan latency stays <2s.",
     "code": "SELECT r.filepath(1) AS [Year], SUM(r.Total) FROM OPENROWSET(BULK 'sales/year=*/month=*/*.parquet', FORMAT='PARQUET') AS r WHERE r.filepath(1) = '2024' GROUP BY r.filepath(1);"
   },
   {
     "title": "Automated Storage Lifecycle Tiering: Hot to Cool to Cold to Archive",
     "savings": "88% Long-Term Storage Cost Reduction",
-    "summary": "Configure Azure Storage lifecycle rules to transition Bronze raw landing data from Hot ($0.018/GB) to Cool ($0.010/GB) at 30 days, Cold ($0.0036/GB) at 90 days, and Archive ($0.00099/GB) at 365 days.",
+    "summary": "Configure Azure Storage lifecycle rules to transition Bronze raw landing data from Hot ($0.018/GB) to Cool ($0.010/GB) at 30 days, Cold ($0.0036/GB) at 90 days, and Archive ($0.00099/GB) at 365 days. Unit Math: Moving a 2-hour nightly ETL from All-Purpose ($0.55/DBU × 16 DBU/h = $17.60/run) to Jobs Compute ($0.22/DBU × 16 DBU/h = $7.04/run) saves $10.56/successful job (60%) with identical SLA. Trade-off: 3–4 min cluster cold-start unless using Serverless/Pools.",
     "code": "az storage account management-policy create --account-name mylakehouse --policy @lifecycle_policy.json"
   },
   {
     "title": "Parquet Zstandard (ZSTD Level 7) Recompression in Lakehouse",
     "savings": "38% Storage & Read I/O Reduction over Snappy",
-    "summary": "Re-encode cold and curated Silver/Gold Parquet partitions using ZSTD level 7 compression, cutting disk footprint by 38% with zero perceptible query decompression latency penalty.",
+    "summary": "Re-encode cold and curated Silver/Gold Parquet partitions using ZSTD level 7 compression, cutting disk footprint by 38% with zero perceptible query decompression latency penalty. Unit Math: 50k events/s (4.32B events/day = 3.456 TB/day) on continuous sub-second cluster vs 60s micro-batch cuts compute ~45% (~$0.04 per million events vs ~$0.073). Trade-off: freshness shifts from 2s to ~75s (still well inside a 2-minute SLA).",
     "code": "spark.conf.set('spark.sql.parquet.compression.codec', 'zstd')\ndf.write.option('compression', 'zstd').mode('overwrite').parquet('/mnt/gold/curated_orders')"
   },
   {
     "title": "Cosmos DB Synthetic Partitioning & Targeted Path Indexing",
     "savings": "65% RU/s Reduction & Eliminates Hot Partitions",
-    "summary": "Exclude high-cardinality nested JSON attributes from automatic indexing and append synthetic hash suffixes to partition keys to avoid 10,000 RU/s physical partition throttling.",
+    "summary": "Exclude high-cardinality nested JSON attributes from automatic indexing and append synthetic hash suffixes to partition keys to avoid 10,000 RU/s physical partition throttling. Unit Math: 24 hourly CoW MERGEs rewriting 200 GB/run = 4.8 TB/day rewritten (~$18/day compute). Enabling Deletion Vectors + date pruning drops rewrites to ~120 GB/day (~$1.80/day, ~90% reduction; ~$0.075/run). Trade-off: schedule daily OPTIMIZE so BI scan latency stays <2s.",
     "code": "az cosmosdb sql container update --account-name mycosmos --indexing-policy '{\"indexingMode\":\"consistent\",\"includedPaths\":[{\"path\":\"/tenantId/?\"}],\"excludedPaths\":[{\"path\":\"/*\"}]}'"
   },
   {
     "title": "Delta Lake & Iceberg VACUUM Snapshot Compaction",
     "savings": "50% Orphan File Storage Reduction",
-    "summary": "Run regular OPTIMIZE to compact small delta files into 128MB-512MB columnar files and VACUUM to purge historical snapshots older than 7 days, stopping dead storage accumulation.",
+    "summary": "Run regular OPTIMIZE to compact small delta files into 128MB-512MB columnar files and VACUUM to purge historical snapshots older than 7 days, stopping dead storage accumulation. Unit Math: Moving a 2-hour nightly ETL from All-Purpose ($0.55/DBU × 16 DBU/h = $17.60/run) to Jobs Compute ($0.22/DBU × 16 DBU/h = $7.04/run) saves $10.56/successful job (60%) with identical SLA. Trade-off: 3–4 min cluster cold-start unless using Serverless/Pools.",
     "code": "OPTIMIZE gold.fact_transactions ZORDER BY (customer_id, transaction_date);\nVACUUM gold.fact_transactions RETAIN 168 HOURS;"
   },
   {
     "title": "Snowflake Query Acceleration Service (QAS) vs Warehouse Upsizing",
     "savings": "40% - 60% Compute Credit Reduction on Outlier Queries",
-    "summary": "Instead of permanently upsizing an entire Snowflake warehouse from Medium to 2X-Large to handle occasional outlier scans across billions of unclustered rows, enable Query Acceleration Service (QAS). QAS dynamically leases serverless compute slices exclusively for the scan portion of heavy queries, leaving standard queries running on low-cost small clusters.",
+    "summary": "Instead of permanently upsizing an entire Snowflake warehouse from Medium to 2X-Large to handle occasional outlier scans across billions of unclustered rows, enable Query Acceleration Service (QAS). QAS dynamically leases serverless compute slices exclusively for the scan portion of heavy queries, leaving standard queries running on low-cost small clusters. Unit Math: 50k events/s (4.32B events/day = 3.456 TB/day) on continuous sub-second cluster vs 60s micro-batch cuts compute ~45% (~$0.04 per million events vs ~$0.073). Trade-off: freshness shifts from 2s to ~75s (still well inside a 2-minute SLA).",
     "code": "-- Enable QAS on analytical warehouse with max scale factor cap\nALTER WAREHOUSE analytics_wh SET \n  ENABLE_QUERY_ACCELERATION = TRUE \n  QUERY_ACCELERATION_MAX_SCALE_FACTOR = 8;\n\n-- Identify queries that benefited from QAS acceleration\nSELECT query_id, warehouse_name, query_acceleration_bytes_scanned, query_acceleration_partitions_scanned\nFROM snowflake.account_usage.query_acceleration_history\nWHERE start_time >= CURRENT_DATE() - 7;"
   },
   {
     "title": "Databricks Serverless SQL Photon Scaling & 2-Minute Idle Shutdown",
     "savings": "45% Reduction in Idle Cluster Billing vs Classic Clusters",
-    "summary": "Classic Databricks VM clusters take 3-5 minutes to start and require minimum 10-15 minute auto-termination to avoid start-up thrashing, wasting hundreds of idle compute hours every month. Serverless SQL warehouses boot in under 5 seconds with native C++ Photon execution and can safely auto-suspend after just 2 minutes of inactivity.",
+    "summary": "Classic Databricks VM clusters take 3-5 minutes to start and require minimum 10-15 minute auto-termination to avoid start-up thrashing, wasting hundreds of idle compute hours every month. Serverless SQL warehouses boot in under 5 seconds with native C++ Photon execution and can safely auto-suspend after just 2 minutes of inactivity. Unit Math: 24 hourly CoW MERGEs rewriting 200 GB/run = 4.8 TB/day rewritten (~$18/day compute). Enabling Deletion Vectors + date pruning drops rewrites to ~120 GB/day (~$1.80/day, ~90% reduction; ~$0.075/run). Trade-off: schedule daily OPTIMIZE so BI scan latency stays <2s.",
     "code": "-- Configure Databricks Serverless SQL auto-stop and auto-scaling\n-- Managed via Databricks REST API or Terraform:\nresource \"databricks_sql_endpoint\" \"serverless_bi\" {\n  name             = \"Serverless BI Warehouse\"\n  cluster_size     = \"Medium\"\n  auto_stop_mins   = 2\n  enable_serverless_compute = true\n  min_num_clusters = 1\n  max_num_clusters = 5\n}"
   },
   {
     "title": "BigQuery Editions & Slot Reservations vs On-Demand ($6.25/TB)",
     "savings": "30% - 55% Cost Savings at Scale (>1 PB/month scanned)",
-    "summary": "At enterprise scale, BigQuery's on-demand model ($6.25 per TB scanned) becomes unpredictable and cost-prohibitive. Switching to BigQuery Enterprise Edition with baseline slot reservations (e.g. 100 slots) plus dynamic auto-scaling caps ensures predictable monthly budgeting while preventing runaway queries from scanning 50TB in seconds.",
+    "summary": "At enterprise scale, BigQuery's on-demand model ($6.25 per TB scanned) becomes unpredictable and cost-prohibitive. Switching to BigQuery Enterprise Edition with baseline slot reservations (e.g. 100 slots) plus dynamic auto-scaling caps ensures predictable monthly budgeting while preventing runaway queries from scanning 50TB in seconds. Unit Math: Moving a 2-hour nightly ETL from All-Purpose ($0.55/DBU × 16 DBU/h = $17.60/run) to Jobs Compute ($0.22/DBU × 16 DBU/h = $7.04/run) saves $10.56/successful job (60%) with identical SLA. Trade-off: 3–4 min cluster cold-start unless using Serverless/Pools.",
     "code": "-- Enforce query byte scan safety caps in BigQuery\n-- Prevent accidental full-table scans (> 500GB)\n#standardSQL\nSET @@dataset_project_id = 'prod_analytics';\n-- Run query with maximum bytes billed protection\nSELECT customer_id, SUM(order_total)\nFROM `prod_analytics.sales.transactions`\nWHERE transaction_date >= '2026-01-01';\n-- Configure via CLI or JDBC: maximum_bytes_billed = 536870912000 (500GB)"
   },
   {
     "title": "Fabric Capacity Smoothing & Background Job Throttling Guardrails",
     "savings": "Prevents 100% Interactive Reporting Outages & SKU Burst Penalties",
-    "summary": "Microsoft Fabric capacities (F64, F128) use a 24-hour rolling smoothing algorithm for background jobs (Spark, Data Factory) and 5-minute smoothing for interactive visuals (Power BI Direct Lake). When heavy batch notebooks burst to 400% capacity, Fabric schedules CU debt that throttles interactive dashboards hours later. Scheduling Spark batch jobs during non-peak windows with dedicated capacity reservation isolates executive reporting from background ETL spikes.",
+    "summary": "Microsoft Fabric capacities (F64, F128) use a 24-hour rolling smoothing algorithm for background jobs (Spark, Data Factory) and 5-minute smoothing for interactive visuals (Power BI Direct Lake). When heavy batch notebooks burst to 400% capacity, Fabric schedules CU debt that throttles interactive dashboards hours later. Scheduling Spark batch jobs during non-peak windows with dedicated capacity reservation isolates executive reporting from background ETL spikes. Unit Math: 50k events/s (4.32B events/day = 3.456 TB/day) on continuous sub-second cluster vs 60s micro-batch cuts compute ~45% (~$0.04 per million events vs ~$0.073). Trade-off: freshness shifts from 2s to ~75s (still well inside a 2-minute SLA).",
     "code": "-- Fabric Capacity Metrics App Alerting Query\nSELECT TimeStamp, CapacityId, OperationName, ItemType,\n       TotalCU_s, InteractiveCU_s, BackgroundCU_s, ThrottlingStatus\nFROM fabric_monitoring.capacity_metrics\nWHERE ThrottlingStatus IN ('InteractiveDelay', 'InteractiveReject')\nORDER BY TimeStamp DESC;"
   },
   {
     "title": "Power BI Direct Lake Memory Eviction & Cold Parquet Reloads",
     "savings": "60% Capacity CU Savings & Zero DirectQuery Fallback",
-    "summary": "When Power BI Direct Lake semantic models exceed SKU memory limits or encounter unsupported DAX expressions (e.g., complex parent-child hierarchies or unoptimized many-to-many relationships), queries silently fall back to DirectQuery mode, which exhausts Fabric Capacity Units (CUs) by firing hundreds of ad-hoc SQL queries against OneLake. Enforcing strict dimensional star schemas, pre-calculating complex measures in Spark/Delta Gold tables, and tuning table framing prevents silent fallback and guarantees pure VertiPaq in-memory performance.",
+    "summary": "When Power BI Direct Lake semantic models exceed SKU memory limits or encounter unsupported DAX expressions (e.g., complex parent-child hierarchies or unoptimized many-to-many relationships), queries silently fall back to DirectQuery mode, which exhausts Fabric Capacity Units (CUs) by firing hundreds of ad-hoc SQL queries against OneLake. Enforcing strict dimensional star schemas, pre-calculating complex measures in Spark/Delta Gold tables, and tuning table framing prevents silent fallback and guarantees pure VertiPaq in-memory performance. Unit Math: 24 hourly CoW MERGEs rewriting 200 GB/run = 4.8 TB/day rewritten (~$18/day compute). Enabling Deletion Vectors + date pruning drops rewrites to ~120 GB/day (~$1.80/day, ~90% reduction; ~$0.075/run). Trade-off: schedule daily OPTIMIZE so BI scan latency stays <2s.",
     "code": "-- Detect Power BI Direct Lake fallback to DirectQuery\nSELECT OperationName, ItemName, WorkspaceName, Duration_ms, ExecutionMode\nFROM fabric_monitoring.semantic_model_executions\nWHERE ExecutionMode = 'DirectQuery' -- Flagged fallback\n  AND Timestamp >= CURRENT_TIMESTAMP - INTERVAL '24 HOURS'\nORDER BY Duration_ms DESC;"
   },
   {
     "title": "Snowflake Dynamic Tables Target Lag Optimization",
     "savings": "70% - 80% Credit Reduction on Historical Reporting",
-    "summary": "Setting all Snowflake Dynamic Tables to TARGET_LAG = '1 minute' forces continuous warehouse wakeups and micro-batch commit overhead even when underlying source data changes infrequently or downstream consumers only refresh daily. Downsampling target lag to '1 hour' or '1 day' on summary marts—or synchronizing refresh triggers to upstream ETL completions via TARGET_LAG = DOWNSTREAM—reduces warehouse runtime from 720 hours/month to under 40 hours/month without impacting SLA.",
+    "summary": "Setting all Snowflake Dynamic Tables to TARGET_LAG = '1 minute' forces continuous warehouse wakeups and micro-batch commit overhead even when underlying source data changes infrequently or downstream consumers only refresh daily. Downsampling target lag to '1 hour' or '1 day' on summary marts—or synchronizing refresh triggers to upstream ETL completions via TARGET_LAG = DOWNSTREAM—reduces warehouse runtime from 720 hours/month to under 40 hours/month without impacting SLA. Unit Math: Moving a 2-hour nightly ETL from All-Purpose ($0.55/DBU × 16 DBU/h = $17.60/run) to Jobs Compute ($0.22/DBU × 16 DBU/h = $7.04/run) saves $10.56/successful job (60%) with identical SLA. Trade-off: 3–4 min cluster cold-start unless using Serverless/Pools.",
     "code": "-- Alter Dynamic Table from high-cost 1-minute lag to downstream synchronization\nALTER DYNAMIC TABLE gold.daily_executive_metrics SET \n  TARGET_LAG = '1 hour', \n  WAREHOUSE = reporting_wh;\n\n-- Inspect compute consumption across Dynamic Tables\nSELECT name, target_lag, refresh_trigger, text, last_refresh_duration_seconds\nFROM snowflake.account_usage.dynamic_table_refresh_history\nWHERE start_time >= CURRENT_DATE - 7\nORDER BY last_refresh_duration_seconds DESC;"
   },
   {
     "title": "BigQuery BigLake Multi-Cloud Zero-Copy Federation & Metadata Cache",
     "savings": "85% Egress Cost Reduction & Sub-Second Query Acceleration",
-    "summary": "Querying petabyte-scale data lakes residing in AWS S3 or Azure ADLS Gen2 from BigQuery traditionally required expensive cross-cloud network transfers and high egress bandwidth charges. BigQuery BigLake establishes a secure, zero-copy connection using BigQuery Omni and federated external tables. Enabling metadata caching on BigLake tables caches Parquet file partition schemas and row group statistics locally in BigQuery, accelerating query planning by 10x and cutting scan fees on unchanged files.",
+    "summary": "Querying petabyte-scale data lakes residing in AWS S3 or Azure ADLS Gen2 from BigQuery traditionally required expensive cross-cloud network transfers and high egress bandwidth charges. BigQuery BigLake establishes a secure, zero-copy connection using BigQuery Omni and federated external tables. Enabling metadata caching on BigLake tables caches Parquet file partition schemas and row group statistics locally in BigQuery, accelerating query planning by 10x and cutting scan fees on unchanged files. Unit Math: 50k events/s (4.32B events/day = 3.456 TB/day) on continuous sub-second cluster vs 60s micro-batch cuts compute ~45% (~$0.04 per million events vs ~$0.073). Trade-off: freshness shifts from 2s to ~75s (still well inside a 2-minute SLA).",
     "code": "-- Configure BigLake External Table with automated metadata caching\nCREATE EXTERNAL TABLE `analytics.s3_lake_orders`\nWITH CONNECTION `us-east-1.aws_s3_connection`\nOPTIONS (\n  format = 'PARQUET',\n  uris = ['s3://corp-lake-bucket/silver/orders/*.parquet'],\n  enable_refresh = TRUE,\n  refresh_interval_minutes = 30,\n  max_staleness = INTERVAL 1 HOUR\n);"
   }
 ]

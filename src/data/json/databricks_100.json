@@ -33,7 +33,8 @@
       "Snapshot isolation allows concurrent readers to query consistent states without acquiring file locks."
     ],
     "codeSnippet": "-- Inspecting the transaction log commits in Unity Catalog\nDESCRIBE HISTORY prod_catalog.gold.sales;\n-- Reading raw log metadata via Unity Catalog Volumes\n-- /Volumes/prod_catalog/gold/sales_volume/_delta_log/00000000000000000000.json",
-    "certificationMapping": "Databricks Associate / Professional Data Engineer"
+    "certificationMapping": "Databricks Associate / Professional Data Engineer",
+    "cumulativeInput": "Builds on Day 1 output (Day 1) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-003-time-travel-restore",
@@ -51,7 +52,8 @@
       "Historical time travel is bounded by the VACUUM retention window (default 7 days / 168 hours)."
     ],
     "codeSnippet": "-- Querying historical snapshot\nSELECT * FROM sales VERSION AS OF 12;\nSELECT * FROM sales TIMESTAMP AS OF '2026-10-10 12:00:00';\n-- Rollback accidental modification\nRESTORE TABLE sales TO VERSION AS OF 11;",
-    "certificationMapping": "Databricks Associate / Professional Data Engineer"
+    "certificationMapping": "Databricks Associate / Professional Data Engineer",
+    "cumulativeInput": "Builds on Day 2 output (Day 2) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-004-schema-enforcement-vs-evolution",
@@ -69,7 +71,8 @@
       "overwriteSchema allows completely replacing schema during full table overwrites."
     ],
     "codeSnippet": "# PySpark Schema Evolution on write\ndf_new.write \\\n  .format('delta') \\\n  .mode('append') \\\n  .option('mergeSchema', 'true') \\\n  .saveAsTable('sales')",
-    "certificationMapping": "Databricks Associate Data Engineer"
+    "certificationMapping": "Databricks Associate Data Engineer",
+    "cumulativeInput": "Builds on Day 3 output (Day 3) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-005-liquid-clustering",
@@ -87,7 +90,8 @@
       "Allows altering clustering keys via ALTER TABLE CLUSTER BY without rewriting existing data files."
     ],
     "codeSnippet": "-- Next-generation layout optimization\nCREATE TABLE sales_events (\n  event_id BIGINT, event_date DATE, customer_id STRING, amount DOUBLE\n) USING DELTA\nCLUSTER BY (event_date, customer_id);\n\n-- Dynamic clustering re-clustering\nOPTIMIZE sales_events;",
-    "certificationMapping": "Databricks Associate / Professional Data Engineer"
+    "certificationMapping": "Databricks Associate / Professional Data Engineer",
+    "cumulativeInput": "Builds on Day 4 output (Day 4) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-006-optimize-file-compaction",
@@ -105,7 +109,8 @@
       "Predictive Optimization in Unity Catalog automates OPTIMIZE runs without manual cron jobs."
     ],
     "codeSnippet": "-- Compacting fragmented files into ~1GB files\nOPTIMIZE sales;\n-- Compacting specific partition or range\nOPTIMIZE sales WHERE event_date >= '2026-10-01';",
-    "certificationMapping": "Databricks Associate Data Engineer"
+    "certificationMapping": "Databricks Associate Data Engineer",
+    "cumulativeInput": "Builds on Day 5 output (Day 5) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-007-vacuum-storage-lifecycle",
@@ -123,7 +128,8 @@
       "Disabling retention safety (spark.databricks.delta.vacuum.parallelDelete.enabled) is strongly discouraged in production."
     ],
     "codeSnippet": "-- Storage hygiene: removing tombstoned Parquet files past 7 days\nVACUUM sales RETAIN 168 HOURS;\n-- Dry run check\nVACUUM sales DRY RUN;",
-    "certificationMapping": "Databricks Associate / Professional Data Engineer"
+    "certificationMapping": "Databricks Associate / Professional Data Engineer",
+    "cumulativeInput": "Builds on Day 6 output (Day 6) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-008-change-data-feed-cdf",
@@ -141,7 +147,8 @@
       "Stores change logs inside _delta_log or inline within committed data files."
     ],
     "codeSnippet": "-- Enable Change Data Feed\nALTER TABLE sales SET TBLPROPERTIES (delta.enableChangeDataFeed = true);\n-- Querying CDC events\nSELECT * FROM table_changes('sales', 2, 5);",
-    "certificationMapping": "Databricks Professional Data Engineer"
+    "certificationMapping": "Databricks Professional Data Engineer",
+    "cumulativeInput": "Builds on Day 7 output (Day 7) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-009-deletion-vectors",
@@ -159,7 +166,8 @@
       "Physical file rewriting is deferred until OPTIMIZE compaction is executed."
     ],
     "codeSnippet": "-- Deletion Vectors enable soft-deletes\nALTER TABLE sales SET TBLPROPERTIES (delta.enableDeletionVectors = true);\n-- Soft delete modifies DV bitmap without rewriting the full Parquet file\nDELETE FROM sales WHERE status = 'CANCELLED';",
-    "certificationMapping": "Databricks Professional Data Engineer"
+    "certificationMapping": "Databricks Professional Data Engineer",
+    "cumulativeInput": "Builds on Day 8 output (Day 8) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-010-delta-table-properties-configuration",
@@ -177,7 +185,8 @@
       "delta.checkpointInterval tunes the frequency of Parquet checkpoint generation (default every 10 commits)."
     ],
     "codeSnippet": "-- Delta table configuration & feature flags\nALTER TABLE sales SET TBLPROPERTIES (\n  'delta.minReaderVersion' = '2',\n  'delta.minWriterVersion' = '5',\n  'delta.columnMapping.mode' = 'name',\n  'delta.checkpointInterval' = '10'\n);",
-    "certificationMapping": "Databricks Professional Data Engineer"
+    "certificationMapping": "Databricks Professional Data Engineer",
+    "milestoneReview": "Milestone Day 10 Review: Reuse Days 1–9 Bronze/Silver Delta outputs, inject one failure (duplicate replay, schema drift, or hot-key skew), verify idempotent recovery, and record unit cost per TB."
   },
   {
     "id": "db100-011-lazy-evaluation-actions",
@@ -195,7 +204,8 @@
       "Lazy evaluation enables whole-stage code generation, filter pushdown, and partition pruning optimizations."
     ],
     "codeSnippet": "# Transformations build DAG; Action triggers execution\ndf_filtered = df.filter(df.amount > 100).select('customer_id', 'amount') # Lazy\ntotal_records = df_filtered.count() # Action: triggers Catalyst & Spark jobs",
-    "certificationMapping": "Databricks Associate Data Engineer"
+    "certificationMapping": "Databricks Associate Data Engineer",
+    "cumulativeInput": "Builds on Day 10 output (Day 10) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-012-photon-engine",
@@ -213,7 +223,8 @@
       "Enabled automatically on Serverless SQL Warehouses and modern Databricks runtimes."
     ],
     "codeSnippet": "-- Verify Photon in query plan\nEXPLAIN FORMATTED SELECT sum(amount) FROM sales GROUP BY country;\n-- Look for 'PhotonGroupingAgg' and 'PhotonScan'",
-    "certificationMapping": "Databricks Associate / Professional Data Engineer"
+    "certificationMapping": "Databricks Associate / Professional Data Engineer",
+    "cumulativeInput": "Builds on Day 11 output (Day 11) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-013-catalyst-optimizer-query-plans",
@@ -231,7 +242,8 @@
       "Physical planning selects optimal join algorithms based on data size, broadcast thresholds, and sorting."
     ],
     "codeSnippet": "# Reading Catalyst Optimizer Physical Plan\ndf.explain(extended=True)\n# Outputs: Parsed Logical Plan -> Analyzed Logical Plan -> Optimized Logical Plan -> Physical Plan",
-    "certificationMapping": "Databricks Professional Data Engineer"
+    "certificationMapping": "Databricks Professional Data Engineer",
+    "cumulativeInput": "Builds on Day 12 output (Day 12) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-014-adaptive-query-execution-aqe",
@@ -249,7 +261,8 @@
       "Converts sort-merge joins into broadcast hash joins at runtime if stage outputs are below broadcast thresholds."
     ],
     "codeSnippet": "-- Adaptive Query Execution (AQE) enabled by default in Spark 3.x\nSET spark.sql.adaptive.enabled = true;\nSET spark.sql.adaptive.coalescePartitions.enabled = true;\nSET spark.sql.adaptive.skewJoin.enabled = true;",
-    "certificationMapping": "Databricks Associate / Professional Data Engineer"
+    "certificationMapping": "Databricks Associate / Professional Data Engineer",
+    "cumulativeInput": "Builds on Day 13 output (Day 13) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-015-shuffle-operations",
@@ -267,7 +280,8 @@
       "Shuffle is often the primary bottleneck in distributed compute; minimizing shuffle volume maximizes throughput."
     ],
     "codeSnippet": "# Operations that cause shuffles across cluster network\ndf_shuffled = df.groupBy('department').agg({'salary': 'avg'})\n# Inspect shuffle read/write sizes in Spark UI Stages tab",
-    "certificationMapping": "Databricks Professional Data Engineer"
+    "certificationMapping": "Databricks Professional Data Engineer",
+    "cumulativeInput": "Builds on Day 14 output (Day 14) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-016-join-strategies",
@@ -285,7 +299,8 @@
       "Shuffle Hash Join (SHJ): Hashes one side into memory per partition when sorting overhead exceeds hash build cost."
     ],
     "codeSnippet": "# Forcing Broadcast Hash Join for small lookup table\nfrom pyspark.sql.functions import broadcast\ndf_joined = df_large.join(broadcast(df_small), 'dim_key')",
-    "certificationMapping": "Databricks Associate / Professional Data Engineer"
+    "certificationMapping": "Databricks Associate / Professional Data Engineer",
+    "cumulativeInput": "Builds on Day 15 output (Day 15) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-017-reading-the-spark-ui",
@@ -303,7 +318,8 @@
       "SQL tab provides graphical Directed Acyclic Graphs (DAGs) with row counts and scan durations."
     ],
     "codeSnippet": "# Spark UI Diagnostics Checklist:\n# 1. Jobs & Stages: Identify longest stage duration.\n# 2. Tasks: Compare Min, Median, Max task runtimes (detect skew).\n# 3. Storage & Shuffle: Check Spill (Memory) and Spill (Disk).",
-    "certificationMapping": "Databricks Professional Data Engineer"
+    "certificationMapping": "Databricks Professional Data Engineer",
+    "cumulativeInput": "Builds on Day 16 output (Day 16) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-018-partitioning-parallelism",
@@ -321,7 +337,8 @@
       "repartition() triggers a full cluster shuffle to evenly redistribute or increase partition count."
     ],
     "codeSnippet": "# Controlling shuffle parallelism\nspark.conf.set('spark.sql.shuffle.partitions', '400')\n# Coalesce vs Repartition\ndf.coalesce(10) # Combines partitions without full shuffle\ndf.repartition(100, 'region') # Forces full hash shuffle",
-    "certificationMapping": "Databricks Professional Data Engineer"
+    "certificationMapping": "Databricks Professional Data Engineer",
+    "cumulativeInput": "Builds on Day 17 output (Day 17) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-019-data-skew-detection-mitigation",
@@ -339,7 +356,8 @@
       "Manual key salting appends randomized suffixes to disperse hot keys evenly across all worker cores."
     ],
     "codeSnippet": "# Key Salting pattern for skewed join keys\nfrom pyspark.sql.functions import concat, lit, floor, rand\ndf_skewed = df_large.withColumn('salted_key', concat('key', lit('_'), floor(rand() * 10)))\ndf_lookup_salted = df_lookup.withColumn('salt', explode(array([lit(i) for i in range(10)]))) \\\n  .withColumn('salted_key', concat('key', lit('_'), 'salt'))",
-    "certificationMapping": "Databricks Professional Data Engineer"
+    "certificationMapping": "Databricks Professional Data Engineer",
+    "cumulativeInput": "Builds on Day 18 output (Day 18) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-020-memory-management-spill",
@@ -357,7 +375,8 @@
       "Spill severely degrades performance due to serialization and disk I/O; mitigate by tuning partition counts."
     ],
     "codeSnippet": "# Diagnosing memory spill: Spark unified memory divides into Storage (cache) and Execution (shuffle/join)\n# Increase executor memory or reduce shuffle partitions to prevent Spill (Disk)",
-    "certificationMapping": "Databricks Professional Data Engineer"
+    "certificationMapping": "Databricks Professional Data Engineer",
+    "milestoneReview": "Milestone Day 20 Review: Reuse Days 11–19 Bronze/Silver Delta outputs, inject one failure (duplicate replay, schema drift, or hot-key skew), verify idempotent recovery, and record unit cost per TB."
   },
   {
     "id": "db100-021-dataframe-api-core-operations",
@@ -375,7 +394,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for DataFrame API: Core Operations\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 20 output (Day 20) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-022-temp-views-global-temp-views",
@@ -393,7 +413,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Temp Views & Global Temp Views\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 21 output (Day 21) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-023-window-functions",
@@ -411,7 +432,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Window Functions\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 22 output (Day 22) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-024-complex-types-array-struct-map",
@@ -429,7 +451,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Complex Types: ARRAY, STRUCT, MAP\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 23 output (Day 23) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-025-higher-order-functions",
@@ -447,7 +470,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Higher-Order Functions\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 24 output (Day 24) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-026-ctes-pivot-subqueries",
@@ -465,7 +489,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for CTEs, PIVOT & Subqueries\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 25 output (Day 25) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-027-udfs-vs-native-functions",
@@ -483,7 +508,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for UDFs vs. Native Functions\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 26 output (Day 26) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-028-variant-type",
@@ -501,7 +527,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for VARIANT Type\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 27 output (Day 27) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-029-merge-into-upsert-patterns",
@@ -519,7 +546,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for MERGE INTO & Upsert Patterns\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 28 output (Day 28) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-030-table-constraints-generated-columns",
@@ -537,7 +565,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Table Constraints & Generated Columns\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "milestoneReview": "Milestone Day 30 Review: Reuse Days 21–29 Bronze/Silver Delta outputs, inject one failure (duplicate replay, schema drift, or hot-key skew), verify idempotent recovery, and record unit cost per TB."
   },
   {
     "id": "db100-031-copy-into-vs-auto-loader",
@@ -555,7 +584,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for COPY INTO vs. Auto Loader\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 30 output (Day 30) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-032-file-formats-in-the-lakehouse",
@@ -573,7 +603,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for File Formats in the Lakehouse\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 31 output (Day 31) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-033-volumes",
@@ -591,7 +622,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Volumes\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 32 output (Day 32) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-034-auto-loader-file-discovery",
@@ -609,7 +641,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Auto Loader: File Discovery\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 33 output (Day 33) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-035-auto-loader-schema-evolution-rescued-data",
@@ -627,7 +660,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Auto Loader: Schema Evolution & Rescued Data\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 34 output (Day 34) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-036-multi-hop-medallion-architecture",
@@ -645,7 +679,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Multi-Hop Medallion Architecture\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 35 output (Day 35) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-037-incremental-processing-patterns",
@@ -663,7 +698,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Incremental Processing Patterns\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 36 output (Day 36) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-038-lakehouse-federation",
@@ -681,7 +717,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Lakehouse Federation\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 37 output (Day 37) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-039-idempotent-pipeline-design",
@@ -699,7 +736,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Idempotent Pipeline Design\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 38 output (Day 38) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-040-scd-type-1-type-2-patterns",
@@ -717,7 +755,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for SCD Type 1 & Type 2 Patterns\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "milestoneReview": "Milestone Day 40 Review: Reuse Days 31–39 Bronze/Silver Delta outputs, inject one failure (duplicate replay, schema drift, or hot-key skew), verify idempotent recovery, and record unit cost per TB."
   },
   {
     "id": "db100-041-structured-streaming-fundamentals",
@@ -735,7 +774,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Structured Streaming Fundamentals\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 40 output (Day 40) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-042-triggers",
@@ -753,7 +793,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Triggers\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 41 output (Day 41) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-043-output-modes",
@@ -771,7 +812,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Output Modes\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 42 output (Day 42) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-044-stream-static-joins",
@@ -789,7 +831,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Stream-Static Joins\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 43 output (Day 43) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-045-windowed-aggregations",
@@ -807,7 +850,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Windowed Aggregations\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 44 output (Day 44) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-046-foreachbatch-pattern",
@@ -825,7 +869,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for foreachBatch Pattern\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 45 output (Day 45) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-047-streaming-tables-in-lakeflow-pipelines",
@@ -843,7 +888,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Streaming Tables in Lakeflow Pipelines\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 46 output (Day 46) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-048-checkpointing-exactly-once",
@@ -861,7 +907,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Checkpointing & Exactly-Once\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 47 output (Day 47) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-049-watermarks-late-data",
@@ -879,7 +926,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Watermarks & Late Data\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 48 output (Day 48) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-050-stream-stream-joins",
@@ -897,7 +945,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Stream-Stream Joins\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "milestoneReview": "Milestone Day 50 Review: Reuse Days 41–49 Bronze/Silver Delta outputs, inject one failure (duplicate replay, schema drift, or hot-key skew), verify idempotent recovery, and record unit cost per TB."
   },
   {
     "id": "db100-051-serverless-compute-economics",
@@ -915,7 +964,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Serverless Compute Economics\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 50 output (Day 50) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-052-predicate-pushdown-data-skipping",
@@ -933,7 +983,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Predicate Pushdown & Data Skipping\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 51 output (Day 51) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-053-predictive-optimization",
@@ -951,7 +1002,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Predictive Optimization\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 52 output (Day 52) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-054-column-statistics-file-pruning",
@@ -969,7 +1021,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Column Statistics & File Pruning\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 53 output (Day 53) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-055-write-optimization",
@@ -987,7 +1040,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Write Optimization\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 54 output (Day 54) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-056-cluster-sizing-autoscaling",
@@ -1005,7 +1059,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Cluster Sizing & Autoscaling\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 55 output (Day 55) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-057-dbu-cost-model-billing",
@@ -1023,7 +1078,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for DBU Cost Model & Billing\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 56 output (Day 56) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-058-query-profile-execution-plans",
@@ -1041,7 +1097,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Query Profile & Execution Plans\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 57 output (Day 57) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-059-join-performance-diagnosis",
@@ -1059,7 +1116,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Join Performance Diagnosis\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 58 output (Day 58) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-060-merge-write-amplification",
@@ -1077,7 +1135,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for MERGE Write Amplification\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "milestoneReview": "Milestone Day 60 Review: Reuse Days 51–59 Bronze/Silver Delta outputs, inject one failure (duplicate replay, schema drift, or hot-key skew), verify idempotent recovery, and record unit cost per TB."
   },
   {
     "id": "db100-061-three-level-namespace",
@@ -1095,7 +1154,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Three-Level Namespace\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 60 output (Day 60) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-062-permission-model-inheritance",
@@ -1113,7 +1173,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Permission Model & Inheritance\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 61 output (Day 61) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-063-dynamic-views-for-security",
@@ -1131,7 +1192,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Dynamic Views for Security\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 62 output (Day 62) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-064-data-lineage",
@@ -1149,7 +1211,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Data Lineage\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 63 output (Day 63) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-065-information-schema-metadata-queries",
@@ -1167,7 +1230,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Information Schema & Metadata Queries\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 64 output (Day 64) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-066-external-locations-storage-credentials",
@@ -1185,7 +1249,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for External Locations & Storage Credentials\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 65 output (Day 65) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-067-service-principals-managed-identity",
@@ -1203,7 +1268,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Service Principals & Managed Identity\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 66 output (Day 66) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-068-audit-logging",
@@ -1221,7 +1287,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Audit Logging\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 67 output (Day 67) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-069-row-filters-column-masks",
@@ -1239,7 +1306,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Row Filters & Column Masks\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 68 output (Day 68) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-070-delta-sharing",
@@ -1257,7 +1325,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Delta Sharing\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "milestoneReview": "Milestone Day 70 Review: Reuse Days 61–69 Bronze/Silver Delta outputs, inject one failure (duplicate replay, schema drift, or hot-key skew), verify idempotent recovery, and record unit cost per TB."
   },
   {
     "id": "db100-071-python-vs-sql-pipeline-syntax",
@@ -1275,7 +1344,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Python vs. SQL Pipeline Syntax\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 70 output (Day 70) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-072-streaming-tables-vs-materialized-views",
@@ -1293,7 +1363,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Streaming Tables vs. Materialized Views\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 71 output (Day 71) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-073-expectations-quality-rules",
@@ -1311,7 +1382,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Expectations (Quality Rules)\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 72 output (Day 72) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-074-pipeline-development-testing",
@@ -1329,7 +1401,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Pipeline Development & Testing\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 73 output (Day 73) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-075-pipeline-monitoring-event-log",
@@ -1347,7 +1420,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Pipeline Monitoring & Event Log\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 74 output (Day 74) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-076-pipeline-modes-triggered-vs-continuous",
@@ -1365,7 +1439,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Pipeline Modes: Triggered vs. Continuous\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 75 output (Day 75) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-077-cdc-processing-auto-cdc-into",
@@ -1383,7 +1458,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for CDC Processing: AUTO CDC INTO\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 76 output (Day 76) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-078-error-handling-dead-letter-patterns",
@@ -1401,7 +1477,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Error Handling & Dead Letter Patterns\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 77 output (Day 77) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-079-pipeline-parameters-configuration",
@@ -1419,7 +1496,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Pipeline Parameters & Configuration\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 78 output (Day 78) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-080-multi-pipeline-architecture",
@@ -1437,7 +1515,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Multi-Pipeline Architecture\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "milestoneReview": "Milestone Day 80 Review: Reuse Days 71–79 Bronze/Silver Delta outputs, inject one failure (duplicate replay, schema drift, or hot-key skew), verify idempotent recovery, and record unit cost per TB."
   },
   {
     "id": "db100-081-choosing-compute-for-jobs",
@@ -1455,7 +1534,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Choosing Compute for Jobs\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 80 output (Day 80) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-082-secrets-management",
@@ -1473,7 +1553,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Secrets Management\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 81 output (Day 81) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-083-parameterization-widgets-job-parameters-task-values",
@@ -1491,7 +1572,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Parameterization: Widgets, Job Parameters, Task Values\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 82 output (Day 82) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-084-notebook-development-patterns",
@@ -1509,7 +1591,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Notebook Development Patterns\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 83 output (Day 83) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-085-databricks-workflows-multi-task-jobs",
@@ -1527,7 +1610,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Databricks Workflows: Multi-Task Jobs\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 84 output (Day 84) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-086-task-dependencies-retries-conditional-logic",
@@ -1545,7 +1629,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Task Dependencies, Retries & Conditional Logic\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 85 output (Day 85) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-087-git-integration-repos",
@@ -1563,7 +1648,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Git Integration & Repos\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 86 output (Day 86) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-088-monitoring-alerting-sql-alerts",
@@ -1581,7 +1667,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Monitoring, Alerting & SQL Alerts\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 87 output (Day 87) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-089-system-tables-for-operations",
@@ -1599,7 +1686,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for System Tables for Operations\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 88 output (Day 88) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-090-databricks-asset-bundles-dabs",
@@ -1617,7 +1705,8 @@
       "Automated CI/CD integration using 'databricks bundle validate', topological DAG dependency checks, and keyless OIDC authentication."
     ],
     "codeSnippet": "# databricks.yml: Production Declarative Automation Bundle\nbundle:\n  name: lakehouse_daily_etl\n\ntargets:\n  dev:\n    mode: development\n    default: true\n  prod:\n    mode: production\n    workspace:\n      host: https://adb-prod.azuredatabricks.net\n    run_as:\n      service_principal_name: 11111111-2222-3333-4444-555555555555",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "milestoneReview": "Milestone Day 90 Review: Reuse Days 81–89 Bronze/Silver Delta outputs, inject one failure (duplicate replay, schema drift, or hot-key skew), verify idempotent recovery, and record unit cost per TB."
   },
   {
     "id": "db100-091-shallow-vs-deep-clones",
@@ -1635,7 +1724,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Shallow vs. Deep Clones\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 90 output (Day 90) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-092-managed-vs-external-tables-architecture-tradeoffs",
@@ -1653,7 +1743,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Managed vs. External Tables: Architecture Tradeoffs\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 91 output (Day 91) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-093-legacy-partitioning-z-order",
@@ -1671,7 +1762,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Legacy: Partitioning & Z-ORDER\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 92 output (Day 92) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-094-lakehouse-table-design-patterns",
@@ -1689,7 +1781,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Lakehouse Table Design Patterns\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 93 output (Day 93) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-095-delta-uniform-multi-engine-interoperability",
@@ -1707,7 +1800,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Delta UniForm & Multi-Engine Interoperability\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 94 output (Day 94) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-096-compute-policies-cluster-governance",
@@ -1725,7 +1819,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Compute Policies & Cluster Governance\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 95 output (Day 95) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-097-ai-functions-for-data-engineers",
@@ -1743,7 +1838,8 @@
       "Runs serverless inside the Photon engine with automatic batching and cached inference."
     ],
     "codeSnippet": "-- Classify sentiment, extract entities and mask PII in SQL\nSELECT \n    ticket_id,\n    -- Classify ticket priority using zero-shot inference\n    ai_classify(description, ARRAY('urgent', 'normal', 'low')) AS priority,\n    -- Extract product model and defect reason as JSON\n    ai_extract(description, ARRAY('model_id', 'defect_code')) AS extracted_info,\n    -- Anonymize customer email and credit card numbers\n    ai_mask(description, ARRAY('email_address', 'credit_card_number')) AS safe_text\nFROM bronze_support_tickets;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 96 output (Day 96) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-098-multi-workspace-architecture",
@@ -1761,7 +1857,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Multi-Workspace Architecture\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 97 output (Day 97) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-099-performance-troubleshooting-methodology",
@@ -1779,7 +1876,8 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Performance Troubleshooting Methodology\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "cumulativeInput": "Builds on Day 98 output (Day 98) in the shared lakehouse lab schema."
   },
   {
     "id": "db100-100-testing-patterns-for-data-pipelines",
@@ -1797,6 +1895,7 @@
       "Essential architectural pattern for enterprise lakehouse systems."
     ],
     "codeSnippet": "-- Example for Testing Patterns for Data Pipelines\nSELECT 1;",
-    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional"
+    "certificationMapping": "Databricks Certified Data Engineer Associate / Professional",
+    "milestoneReview": "Milestone Day 100 Review: Reuse Days 91–99 Bronze/Silver Delta outputs, inject one failure (duplicate replay, schema drift, or hot-key skew), verify idempotent recovery, and record unit cost per TB."
   }
 ]

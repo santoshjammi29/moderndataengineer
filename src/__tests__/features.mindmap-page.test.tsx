@@ -37,9 +37,9 @@ describe("Mindmap Dedicated Page (/mindmap)", () => {
     expect(screen.getByText("Glossary List View")).toBeDefined();
     expect(screen.getByText("Interview Q&A Bank")).toBeDefined();
 
-    // Integrated Mind Map component checks
-    expect(screen.getByText("Concepts Multi-Level Mind Map")).toBeDefined();
-    expect(screen.getByText("Microsoft Fabric")).toBeDefined();
-    expect(screen.getByText("Apache Spark Core Engine")).toBeDefined();
+    // Rebuilt Concept Map 5 starting areas checks
+    expect(screen.getByText("Queries & code")).toBeDefined();
+    expect(screen.getByText("Analytics & BI")).toBeDefined();
+    expect(screen.getByText("Pipelines & compute")).toBeDefined();
   });
 });

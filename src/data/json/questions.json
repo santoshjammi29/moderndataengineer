@@ -1,5 +1,89 @@
 [
   {
+    "id": "fabric-lakehouse-vs-warehouse-01",
+    "source": "Production Fabric Operations Bank",
+    "category": "FABRIC",
+    "niche": "Lakehouse vs Warehouse Platform Choice",
+    "difficulty": "MEDIUM",
+    "domain": "Data Lakehouse & Architecture",
+    "subdomain": "Microsoft Fabric Engines",
+    "question": "When should you choose Microsoft Fabric Data Warehouse over Fabric Lakehouse, and how do OneLake Shortcuts connect both without copying data?",
+    "oralAnswer": "Choose Fabric Lakehouse for Spark/Python engineering, unstructured files, and Delta pipelines; choose Fabric Warehouse when T-SQL teams need full multi-table ACID transactions, stored procedures, and T-SQL DML. Both store open Delta Parquet on OneLake and read each other zero-copy via OneLake Shortcuts or cross-database queries.",
+    "misconception": "Copying data between Lakehouse and Warehouse via Data Pipelines instead of referencing Delta tables directly over OneLake.",
+    "answer": "**Decision Matrix:**\n- **Fabric Lakehouse**: Best for PySpark/Spark SQL, Auto Loader/Notebooks, semi-structured JSON/Parquet landing, and ML. Its SQL Analytics Endpoint is **read-only** for T-SQL.\n- **Fabric Warehouse**: Best for T-SQL-first analytics teams needing full `INSERT/UPDATE/DELETE/MERGE`, multi-table transactions, and stored procedures.\n- **Zero-Copy Integration**: Mount external ADLS Gen2 / S3 Delta tables via **OneLake Shortcuts** and join across Lakehouse and Warehouse in OneLake without duplicating storage.",
+    "followUps": [
+      {
+        "level": "L3",
+        "prompt": "What breaks if you apply RLS on the Fabric Warehouse SQL layer while granting workspace Member access to OneLake files?",
+        "answer": "Workspace Contributors/Members can read underlying Parquet files directly via Spark/OneLake, bypassing SQL-only RLS. Enforce least-privilege Viewer roles + OneLake Security (object/folder-level RBAC) alongside semantic model RLS."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Fabric decision guide: choose a data store",
+        "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-data-store",
+        "publisher": "Microsoft Learn",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "fabric-directlake-fallback-01",
+    "source": "Production Fabric Operations Bank",
+    "category": "FABRIC",
+    "niche": "Direct Lake Guardrails & Fallback Triage",
+    "difficulty": "HARD",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Direct Lake & F-SKU Capacity",
+    "question": "A Fabric F64 Direct Lake semantic model suddenly slows from 400 ms to 18 seconds after a nightly Spark load. How do you verify DirectQuery fallback and fix it?",
+    "oralAnswer": "Check DAX Studio Server Timings for SQL queries hitting the SQL Analytics Endpoint and inspect `DESCRIBE DETAIL` on the underlying Delta table. On F64, exceeding 1,000 Parquet files, row-group limits, or the 25 GB memory guardrail silently falls back to DirectQuery; running `OPTIMIZE table VORDER` restores Direct Lake framing.",
+    "misconception": "Blaming DAX syntax or scaling up from F64 to F128 before checking small-file counts created by uncompacted micro-batches.",
+    "answer": "**Root Cause & Verification:** Direct Lake defaults to `Automatic` fallback. When nightly streaming/append jobs leave >1,000 tiny Parquet files or breach F64's 25 GB column memory limit, framing falls back to DirectQuery against the SQL Analytics Endpoint.\n\n**Fix:** Run `OPTIMIZE gold.fact_sales VORDER`, verify `numFiles` via `DESCRIBE DETAIL`, prune high-cardinality unused string columns from the semantic model, and test with `DirectLakeBehavior = DirectLakeOnly` in staging.",
+    "followUps": [
+      {
+        "level": "L4",
+        "prompt": "How do you stop heavy nightly Spark jobs on the same F64 capacity from throttling interactive Power BI users at 09:00 AM?",
+        "answer": "Inspect Fabric Capacity Metrics App for 24-hour background smoothing carryover; isolate bursty ETL onto a dedicated pauseable F-capacity (or Databricks job compute writing to shortcutted ADLS Gen2 Delta tables) so interactive CU budgets stay protected."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Learn about Direct Lake in Power BI and Microsoft Fabric",
+        "url": "https://learn.microsoft.com/en-us/fabric/get-started/direct-lake-overview",
+        "publisher": "Microsoft Learn",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "pbi-dax-distinct-total-01",
+    "source": "Production BI & DAX Interview Bank",
+    "category": "POWER BI",
+    "niche": "DAX Filter Context & Non-Additive Totals",
+    "difficulty": "MEDIUM",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "DAX Evaluation Context",
+    "question": "A Power BI table shows 40 unique customers in Online and 35 in Store, yet the Total row shows 60 instead of 75. Is Power BI broken, and how do you explain or adjust it?",
+    "oralAnswer": "No — Power BI is mathematically right. DAX does not sum visual rows; it re-evaluates DISTINCTCOUNT(CustomerKey) in the Total row's unfiltered channel context, where 15 omnichannel customers bought in both channels (40 + 35 - 15 = 60).",
+    "misconception": "Assuming visual totals always equal the arithmetic sum of displayed rows or blindly wrapping every measure in SUMX without verifying business intent.",
+    "answer": "**30-Second Answer:** DAX evaluates every visual cell independently in its own filter context. The Total row removes the Channel filter and computes `DISTINCTCOUNT(Sales[CustomerKey])` across the union of both channels. Because 15 customers bought both Online and in Store, the true unique customer count is `40 + 35 - 15 = 60`.\n\n**When to Change It:** Keep 60 if executives want true unique customers. Only if Finance explicitly wants total channel-customer touchpoints (75) should you author `SUMX(VALUES(DimChannel[Channel]), [Unique Customers])` and rename the measure clearly.",
+    "followUps": [
+      {
+        "level": "L3",
+        "prompt": "What happens if an inactive relationship exists between OrderDate and ShipDate and you write CALCULATE([Revenue], USERELATIONSHIP(Sales[ShipDate], DimDate[Date]))?",
+        "answer": "USERELATIONSHIP temporarily activates the inactive ShipDate relationship strictly inside that CALCULATE filter context while deactivating the default OrderDate relationship for that evaluation."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Learn DAX basics in Power BI Desktop",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-quickstart-learn-dax-basics",
+        "publisher": "Microsoft Learn",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
     "id": "adf-ir-1",
     "source": "Core Architect",
     "category": "ADF",

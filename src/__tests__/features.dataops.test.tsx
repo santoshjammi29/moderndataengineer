@@ -85,76 +85,56 @@ describe("DataOps Data Integrity & DAL", () => {
 });
 
 describe("DataOpsClient Component", () => {
-  it("renders page header and tabs correctly", () => {
+  it("renders page header and ordered 5 DataOps tabs correctly", () => {
     render(<DataOpsClient initialData={dataOpsData} />);
 
-    expect(
-      screen.getByText(/Tool Connectivity, CI\/CD Alternatives & E2E Lifecycle/i)
-    ).toBeDefined();
-    expect(screen.getByText(/1\. Tool Connectivity & Secrets/i)).toBeDefined();
-    expect(screen.getByText(/2\. CI\/CD Alternatives & Pipelines/i)).toBeDefined();
-    expect(screen.getByText(/3\. End-to-End Project Lifecycle/i)).toBeDefined();
-    expect(screen.getByText(/4\. Interactive Architecture Diagram/i)).toBeDefined();
+    expect(screen.getByText(/1\. Delivery Lifecycle/i)).toBeDefined();
+    expect(screen.getByText(/2\. Connections & Secrets/i)).toBeDefined();
+    expect(screen.getByText(/3\. CI\/CD/i)).toBeDefined();
+    expect(screen.getByText(/4\. Deployment Flow/i)).toBeDefined();
+    expect(screen.getByText(/5\. Recovery/i)).toBeDefined();
   });
 
-  it("renders connectivity items by default and allows search filtering", () => {
+  it("renders Delivery Lifecycle by default and steps through stages", () => {
     render(<DataOpsClient initialData={dataOpsData} />);
-
-    // Default tab is connectivity
-    const adfMatches = screen.getAllByText(/ADF/i);
-    expect(adfMatches.length).toBeGreaterThan(0);
-    expect(adfMatches[0]).toBeDefined();
-
-    const searchInput = screen.getByPlaceholderText(/Search connectivity/i);
-    fireEvent.change(searchInput, { target: { value: "Airflow" } });
-
-    // Should match Airflow connectivity items
-    const airflowMatches = screen.getAllByText(/Apache Airflow/i);
-    expect(airflowMatches.length).toBeGreaterThan(0);
-    expect(airflowMatches[0]).toBeDefined();
-  });
-
-  it("switches to CI/CD alternatives tab and displays blueprints", () => {
-    render(<DataOpsClient initialData={dataOpsData} />);
-
-    const cicdTabButton = screen.getByText(/2\. CI\/CD Alternatives & Pipelines/i);
-    fireEvent.click(cicdTabButton);
-
-    const matches = screen.getAllByText(/Declarative Automation Bundles|Databricks Asset Bundles/i);
-    expect(matches.length).toBeGreaterThan(0);
-    expect(matches[0]).toBeDefined();
-  });
-
-  it("switches to End-to-End Lifecycle tab and steps through stages", () => {
-    render(<DataOpsClient initialData={dataOpsData} />);
-
-    const lifecycleTabButton = screen.getByText(/3\. End-to-End Project Lifecycle/i);
-    fireEvent.click(lifecycleTabButton);
 
     const stageMatches = screen.getAllByText(/Architecture Inception/i);
     expect(stageMatches.length).toBeGreaterThan(0);
-    expect(stageMatches[0]).toBeDefined();
 
     const nextButton = screen.getByText(/Next Stage →/i);
     fireEvent.click(nextButton);
 
     const nextStageMatches = screen.getAllByText(/Ingestion & Landing Zone/i);
     expect(nextStageMatches.length).toBeGreaterThan(0);
-    expect(nextStageMatches[0]).toBeDefined();
   });
 
-  it("switches to Interactive Architecture Diagram tab and displays legend", () => {
+  it("switches to Connections & Secrets tab and allows search filtering", () => {
     render(<DataOpsClient initialData={dataOpsData} />);
 
-    const diagramTabButton = screen.getByText(/4\. Interactive Architecture Diagram/i);
-    fireEvent.click(diagramTabButton);
+    fireEvent.click(screen.getByText(/2\. Connections & Secrets/i));
+    const searchInput = screen.getByPlaceholderText(/Search connectivity/i);
+    fireEvent.change(searchInput, { target: { value: "Airflow" } });
 
-    const legendMatches = screen.getAllByText(/Visual Hierarchy/i);
-    expect(legendMatches.length).toBeGreaterThan(0);
-    expect(legendMatches[0]).toBeDefined();
+    const airflowMatches = screen.getAllByText(/Apache Airflow/i);
+    expect(airflowMatches.length).toBeGreaterThan(0);
+  });
 
-    expect(
-      screen.getByText(/Indigo: Schedulers & Compute \(Airflow, Databricks, Spark\)/i)
-    ).toBeDefined();
+  it("switches to CI/CD tab and displays blueprints", () => {
+    render(<DataOpsClient initialData={dataOpsData} />);
+
+    fireEvent.click(screen.getByText(/3\. CI\/CD/i));
+    const matches = screen.getAllByText(/Declarative Automation Bundles|Databricks Asset Bundles/i);
+    expect(matches.length).toBeGreaterThan(0);
+  });
+
+  it("switches to Deployment Flow tab and Recovery tab cleanly", () => {
+    render(<DataOpsClient initialData={dataOpsData} />);
+
+    fireEvent.click(screen.getByText(/4\. Deployment Flow/i));
+    expect(screen.getAllByText(/Visual Hierarchy/i).length).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByText(/5\. Recovery/i));
+    expect(screen.getByText(/Breaking Schema Change Walkthrough/i)).toBeDefined();
+    expect(screen.getByText(/RESTORE TABLE gold\.orders/i)).toBeDefined();
   });
 });

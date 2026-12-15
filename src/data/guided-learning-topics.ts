@@ -46,30 +46,6 @@ export const GUIDED_DOMAINS = [
 
 export const GUIDED_TOPICS: GuidedTopic[] = [
   {
-    key: 'python',
-    label: 'Python for Data Engineering',
-    icon: '🐍',
-    domain: 'Distributed Compute',
-    tier: 'Tier 1: Foundations & Modeling',
-    tierNum: 1,
-    difficulty: 'Beginner',
-    gradient: 'from-emerald-500 to-teal-600',
-    description: 'Polars vs Pandas, Arrow memory model, GIL, async pipelines, PySpark internals & Pydantic',
-    executiveSummary: 'Master high-performance Python data engineering: Apache Arrow in-memory zero-copy IPC, lazy vectorized execution in Polars, CPython GIL internals, multiprocessing/asyncio for IO concurrency, and robust data contracts with Pydantic.',
-    diagramId: 'python-arrow-polars-architecture',
-    relatedDiagramIds: ['spark-catalyst-photon-engine', 'rag-vector-search-data-pipeline', 'spark-shuffle-memory-execution'],
-    conceptCategories: ['PYTHON'],
-    questionCategories: ['PYTHON', 'PYTHON DATA ENGINEERING'],
-    archKeywords: ['PYTHON', 'POLARS', 'PYSPARK'],
-    deKeywords: ['PYTHON', 'BIG DATA'],
-    stages: {
-      foundations: 'Memory management, mutable vs immutable primitives, list/dict comprehensions, generators, and virtual environments.',
-      core: 'Pandas vs Polars DataFrame APIs, vectorized execution, schema enforcement with Pydantic, and unit testing with pytest.',
-      advanced: 'CPython GIL, multiprocessing vs threading vs asyncio, Cython/Rust extensions, memory profiling with memory_profiler/tracemalloc, and PyArrow zero-copy interchange.',
-      architect: 'Distributed Python runtime topologies, high-throughput streaming consumers, polyglot Arrow IPC pipelines, and Petabyte-scale Python microservice architecture.'
-    }
-  },
-  {
     key: 'sql',
     label: 'SQL Server & Distributed SQL',
     icon: '🗄️',
@@ -78,8 +54,8 @@ export const GUIDED_TOPICS: GuidedTopic[] = [
     tierNum: 1,
     difficulty: 'Beginner',
     gradient: 'from-emerald-500 to-teal-600',
-    description: 'T-SQL internals, query execution plans, MVCC, storage engines & relational theory',
-    executiveSummary: 'Deep-dive into SQL & database systems: B-Tree leaf traversal, Volcano vs Vectorized SIMD execution, SSI isolation & Write Skew, MVCC autovacuum freeze & XTID wraparound, WCOJ graph joins, and deep relational algebra.',
+    description: 'T-SQL internals, window tie-breaking, grain safety, query execution plans & MVCC',
+    executiveSummary: 'Start with SQL execution order, window functions (ROW_NUMBER vs RANK vs DENSE_RANK, ROWS vs RANGE), NULL-safe anti-joins, grain reconciliation, SARGable seeks, parameter sniffing, and isolation levels.',
     diagramId: 'sql-server-query-engine-optimization',
     relatedDiagramIds: ['kimball-dimensional-star-schema'],
     conceptCategories: ['SQL SERVER', 'DATABASE ARCHITECTURE'],
@@ -87,10 +63,34 @@ export const GUIDED_TOPICS: GuidedTopic[] = [
     archKeywords: ['SQL', 'MPP', 'MASSIVE PARALLEL PROCESSING', 'DATABASE ARCHITECTURE', 'MODERN DATABASE ARCHITECTURE'],
     deKeywords: ['DATABASES & SQL'],
     stages: {
-      foundations: 'Relational algebra, SELECT processing phases, 3VL truth tables, JOIN varieties, and bulk data loading primitives (COPY INTO, PolyBase, OPENROWSET).',
-      core: 'Execution plan analysis, index seek vs scan, parameter sniffing, columnstore compression, and Parquet/ORC schema mapping.',
-      advanced: 'MVCC garbage collection, MPP resource classes (smallrc vs xlargerc), decimal precision alignment, and TempDB spill mitigation.',
+      foundations: 'Relational algebra, SELECT processing phases, 3VL NULL truth tables, JOIN varieties, and deterministic window tie-breaking.',
+      core: 'Execution plan analysis, SARGable index seeks vs scans, parameter sniffing, ROWS vs RANGE framing, and grain-safe multi-fact joins.',
+      advanced: 'MVCC garbage collection, RCSI locking/deadlock ordering, columnstore compression, and TempDB spill mitigation.',
       architect: 'Volcano vs Vectorized SIMD, 100TB staged ingestion with atomic partition switching, Direct Lake zero-ETL memory paging, and storage IOPS governors.'
+    }
+  },
+  {
+    key: 'python',
+    label: 'Python for Data Engineering',
+    icon: '🐍',
+    domain: 'Distributed Compute',
+    tier: 'Tier 1: Foundations & Modeling',
+    tierNum: 1,
+    difficulty: 'Beginner',
+    gradient: 'from-emerald-500 to-teal-600',
+    description: 'Stdlib streaming iterators, Decimal precision, heapq merges, Polars, Arrow & Pydantic',
+    executiveSummary: 'Master bounded-memory Python standard library pipelines (generators, heapq K-way merges, Decimal ROUND_HALF_EVEN, RFC-4180 CSV, DAG topological sorting), then graduate to Polars LazyFrame, Apache Arrow IPC, and Pydantic contracts.',
+    diagramId: 'python-arrow-polars-architecture',
+    relatedDiagramIds: ['spark-catalyst-photon-engine', 'rag-vector-search-data-pipeline', 'spark-shuffle-memory-execution'],
+    conceptCategories: ['PYTHON'],
+    questionCategories: ['PYTHON', 'PYTHON DATA ENGINEERING'],
+    archKeywords: ['PYTHON', 'POLARS', 'PYSPARK'],
+    deKeywords: ['PYTHON', 'BIG DATA'],
+    stages: {
+      foundations: 'Generators, streaming file/CSV/JSON parsing, Decimal banking precision, and O(K) heapq K-way merges.',
+      core: 'Paginated extractors with throttling/cursor-loop guards, atomic staging writes, Pydantic contracts, and Polars LazyFrame.',
+      advanced: 'CPython GIL, multiprocessing vs threading vs asyncio, tracemalloc memory profiling, and PyArrow zero-copy interchange.',
+      architect: 'Distributed Python runtime topologies, high-throughput streaming consumers, polyglot Arrow IPC pipelines, and bounded-state event deduplicators.'
     }
   },
   {
@@ -410,6 +410,30 @@ export const GUIDED_TOPICS: GuidedTopic[] = [
       core: 'Build a searchable semantic context layer with access-aware retrieval. Connect CDC and event streams to governed tables, use replayable ingestion, and record source, event time, and freshness evidence.',
       advanced: 'Add isolated tool execution, least-privilege delegation, policy checks, human approval for high-impact actions, audit trails, quality evidence, and recovery paths for checkpoint or commit failures.',
       architect: 'Set SLOs for delivery, trust, freshness, and recovery; compare managed services with Kubernetes or self-operated components; measure total workload cost and egress; expand agent autonomy only when reliability and review evidence support it.'
+    }
+  },
+  {
+    key: 'dataops-devsecops',
+    label: 'Beginner-to-Prod DataOps & DevSecOps',
+    icon: '🛡️',
+    domain: 'Platform Engineering & AI',
+    tier: 'Tier 3: Distributed Engines & Storage',
+    tierNum: 3,
+    difficulty: 'Advanced',
+    gradient: 'from-sky-500 to-indigo-600',
+    description: '5-step lakehouse delivery: Docker, Terraform OIDC, GitHub Actions, DABs, dbt Slim CI, WAP & SEV-1 triage',
+    executiveSummary: 'Progress from Day-1 local Git and hardened multi-stage Docker to remote Terraform state with Blob lease locking, keyless OIDC CI/CD, Databricks Asset Bundles (DABs), dbt Slim CI, Write-Audit-Publish (WAP) release gates, 12-step SEV-1 incident triage, and 4-layer DevSecOps.',
+    diagramId: 'lakehouse-cicd-promotion-lifecycle',
+    relatedDiagramIds: ['enterprise-devsecops-scanner-pipeline', 'secret-scanning-defense-in-depth', 'databricks-medallion-pipeline'],
+    conceptCategories: ['SYSTEM DESIGN', 'MODERN LAKEHOUSE', 'DBT', 'DATABRICKS'],
+    questionCategories: ['DATAOPS & SDLC', 'DBT', 'DATABRICKS', 'SYSTEM DESIGN'],
+    archKeywords: ['DATAOPS', 'CI/CD', 'SECURITY', 'GOVERNANCE', 'DEVSECOPS'],
+    deKeywords: ['DATAOPS', 'SECURITY', 'GOVERNANCE', 'DATABRICKS'],
+    stages: {
+      foundations: 'Trunk-based Git, squash merges, .pre-commit-config.yaml with Gitleaks, multi-stage non-root distroless Docker, and local pytest/Trivy checks.',
+      core: 'Terraform remote state with Azure Blob lease locking, keyless Entra WIF (use_oidc = true), saved tfplan artifacts, Checkov policy scans, and Private Endpoints.',
+      advanced: 'Build-once immutable CI/CD artifacts, Databricks Asset Bundles (databricks.yml with run_as Service Principals), and dbt Slim CI (state:modified+ --defer).',
+      architect: '5-environment promotion (DEV→TEST→SIT→UAT→PROD), Write-Audit-Publish (WAP), [READ-ONLY] vs [MUTATING] 12-step SEV-1 triage, Cosign/SBOM signing, and 15-minute leak revocation.'
     }
   },
 ];

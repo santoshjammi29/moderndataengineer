@@ -1,5 +1,283 @@
 [
   {
+    "id": "sparksql-latest-order-cdc",
+    "problemId": "cdc-latest-live-order",
+    "title": "Latest Live Status per Order in Spark SQL (Paired with PySpark Fixture)",
+    "level": "intermediate",
+    "category": "Window Functions & Deduplication",
+    "description": "Spark SQL implementation of the worked 8-row CDC deduplication sequence using QUALIFY and conflict-hold detection.",
+    "brief": "Produce the exact same live status output and conflict quarantine as pyspark-recipe-dedup-timestamp using Spark SQL.",
+    "schemaOrSignature": "order_events(order_id STRING, utc STRING, seq INT, op STRING, status STRING)",
+    "fixture": "order_id | utc   | seq | op     | status\nA        | 10:00 | 1   | UPSERT | NEW\nA        | 10:03 | 3   | UPSERT | PAID\nA        | 10:03 | 2   | UPSERT | HELD\nA        | 10:03 | 3   | UPSERT | PAID\nB        | 10:01 | 1   | UPSERT | NEW\nB        | 10:04 | 2   | DELETE | NULL\nB        | 10:02 | 1   | UPSERT | HELD\nNULL     | 10:05 | 1   | UPSERT | NEW",
+    "expectedOutput": "Live orders (1 row):\norder_id | utc   | seq | status\nA        | 10:03 | 3   | PAID\n\nQuarantine (1 invalid-key row):\nNULL     | 10:05 | 1   | UPSERT | NEW\n\nSuppressed (deleted): B stays deleted.\nReplay invariance: Reversing arrival order or replaying the batch leaves live output identical.",
+    "code": "WITH dedup_exact AS (\n    SELECT DISTINCT order_id, utc, seq, op, status\n    FROM order_events\n    WHERE order_id IS NOT NULL\n),\nwinning AS (\n    SELECT\n        order_id, utc, seq, op, status,\n        COUNT(*) OVER (PARTITION BY order_id, utc, seq) AS payload_variants\n    FROM dedup_exact\n    QUALIFY DENSE_RANK() OVER (PARTITION BY order_id ORDER BY utc DESC, seq DESC) = 1\n)\nSELECT order_id, utc, seq, status\nFROM winning\nWHERE payload_variants = 1\n  AND op <> 'DELETE'\nORDER BY order_id;",
+    "complexityOrPhysicalWork": "Spark 3.4+ evaluates QUALIFY directly on top of the Window operator without needing an extra outer subquery.",
+    "followUps": [
+      {
+        "level": "L1",
+        "prompt": "Why can ORDER BY utc DESC alone return HELD for Order A, and why does filtering op <> 'DELETE' before ranking resurrect Order B?",
+        "answer": "At 10:03 UTC, Order A has seq=3 (PAID) and seq=2 (HELD); without seq DESC as a tie-breaker, Spark/SQL may pick seq=2 depending on shuffle order. Filtering DELETE before ranking removes B's 10:04 DELETE so B's older 10:02 HELD becomes rank 1."
+      },
+      {
+        "level": "L2",
+        "prompt": "A conflicting row arrives: (A, 10:03, 3, UPSERT, CANCELLED). What is the safe contract?",
+        "answer": "Never fall back silently to seq=2 (HELD) and never pick arbitrarily between PAID and CANCELLED. Count distinct (op, status) payloads at the winning (order_id, utc, seq) key using DENSE_RANK() = 1; when count > 1, route both rows to conflict_quarantine and hold Order A for reconciliation."
+      },
+      {
+        "level": "L3",
+        "prompt": "Split the input across two batches so B's older 10:02 UPSERT arrives in Batch 2 after B's 10:04 DELETE was already committed in Batch 1. How do you prevent resurrection?",
+        "answer": "Persist durable ordering metadata: either keep soft-delete tombstones (is_deleted=true, last_utc, last_seq) in Silver, or maintain a compact last_applied_version table keyed by order_id. MERGE updates only when incoming (utc, seq) > committed (last_utc, last_seq). Tombstones expire safely only after the maximum replay + late-event horizon (e.g. > 48h + operational buffer)."
+      },
+      {
+        "level": "L4",
+        "prompt": "Scale to 50,000 events/s at 800 B/event sustained for 24h, with 5x peaks and a 2-minute freshness SLA plus 48h replay alongside live traffic.",
+        "answer": "Decimal math: 50,000 * 800 B = 40 MB/s sustained; 40 MB/s * 86,400 s = 3.456 TB/day raw; 5x peak = 200 MB/s; 48h replay = 6.912 TB raw. Size partitions from measured single-partition consumer throughput (never guess a fixed partition count), key by order_id to break merchant hot spots, pre-dedup per micro-batch before MERGE, and isolate the 48h replay onto a separate compute lane writing a reconciliation staging table so live freshness never stalls."
+      }
+    ],
+    "rubric": {
+      "basic": "Produces live row (A, 10:03, 3, PAID), filters NULL order_id, and suppresses B without resurrecting it.",
+      "strong": "Breaks timestamp ties deterministically by seq DESC, explains why pre-filtering DELETE fails, proves replay invariance, and holds conflicting (order_id, utc, seq) payloads for reconciliation.",
+      "architect": "Persists durable delete ordering across batches (tombstones vs version store), derives 40 MB/s avg / 3.456 TB/day / 200 MB/s 5x peak in decimal units, isolates hot keys, and reconciles 48h replay alongside live 2-minute freshness."
+    },
+    "verifiedEngine": "Spark SQL 3.4+ / Databricks SQL syntax (paired with SQLite-verified logic)",
+    "notes": [
+      "Notice QUALIFY filters window results cleanly after DENSE_RANK() while preserving conflicting rows for payload_variants > 1."
+    ],
+    "use_case": "Paired Spark SQL counterpart for the flagship CDC deduplication sequence.",
+    "sources": [
+      {
+        "title": "Why does df.limit keep changing in PySpark? (Unstable ordering)",
+        "url": "https://stackoverflow.com/questions/37147032/why-does-df-limit-keep-changing-in-pyspark",
+        "publisher": "Stack Overflow",
+        "evidenceType": "community-issue"
+      },
+      {
+        "title": "row_number ranking window function",
+        "url": "https://docs.databricks.com/gcp/en/sql/language-manual/functions/row_number",
+        "publisher": "Databricks Documentation",
+        "evidenceType": "documented-production-case"
+      },
+      {
+        "title": "Upsert into a Delta Lake table using merge",
+        "url": "https://docs.databricks.com/aws/en/delta/merge",
+        "publisher": "Databricks Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "sparksql-direct-lake-vorder-check",
+    "problemId": "fabric-direct-lake-framing",
+    "title": "Optimize Delta Table Layout for Fabric Direct Lake (Avoiding DirectQuery Fallback)",
+    "level": "advanced",
+    "category": "Lakehouse & Delta Lake",
+    "description": "Reduce parquet row-group fragmentation and file count so Direct Lake stays within F-SKU guardrails.",
+    "brief": "A Fabric F64 semantic model falls back to DirectQuery because a Delta table has 2,400 small Parquet files (exceeding the F64 1,000-file guardrail). Compact with V-Order and verify file count.",
+    "schemaOrSignature": "OPTIMIZE gold.fact_sales VORDER; DESCRIBE DETAIL gold.fact_sales;",
+    "fixture": "2,400 Parquet files on F64 (max 1,000 files guardrail) -> triggers DirectQuery fallback.",
+    "expectedOutput": "numFiles drops below 100 with V-Order encoding; Direct Lake frames directly into VertiPaq memory.",
+    "code": "-- Compact small Parquet files and apply V-Order for VertiPaq Direct Lake framing\nOPTIMIZE gold.fact_sales VORDER;\n\n-- Verify numFiles and sizeInBytes stay comfortably below F-SKU Direct Lake guardrails\nDESCRIBE DETAIL gold.fact_sales;",
+    "verifiedEngine": "Microsoft Fabric Spark SQL syntax",
+    "notes": [
+      "Watch all 4 Direct Lake guardrails: Parquet files per table, row groups per table, rows per table, and total VertiPaq memory on the F-SKU."
+    ],
+    "use_case": "Fixing sudden Power BI Direct Lake performance drops."
+  },
+  {
+    "id": "sparksql-tombstone-retention-expiry",
+    "problemId": "cdc-tombstone-expiry",
+    "title": "Expiring CDC Delete Tombstones Safely Without Risking Resurrection",
+    "level": "architect",
+    "category": "Lakehouse & Delta Lake",
+    "description": "Design the purge rule for soft-deleted tombstones once past the upstream replay and late-arrival window.",
+    "brief": "Soft-deleted rows accumulate in silver.order_state over years. Write the safe purge predicate that deletes tombstones older than the maximum replay + late-arrival SLA (e.g. 30 days) while archiving the last_applied_version cutoff.",
+    "schemaOrSignature": "DELETE FROM silver.order_state WHERE is_deleted = TRUE AND deleted_at < CURRENT_TIMESTAMP() - INTERVAL 30 DAYS",
+    "fixture": "Max upstream Kafka retention = 7 days; max batch replay window = 48 hours; purge SLA = 30 days.",
+    "expectedOutput": "Purges aged tombstones safely; any replay older than 30 days is rejected by an ingestion watermark gate rather than resurrecting old orders.",
+    "code": "-- Purge tombstones strictly older than (max_replay_window + late_arrival_SLA)\nDELETE FROM silver.order_state\nWHERE is_deleted = TRUE\n  AND event_ts < CURRENT_TIMESTAMP() - INTERVAL 30 DAYS;\n\n-- Companion ingestion guard: reject/quarantine any event older than the 30-day purge horizon\n-- so an accidental historical replay can never resurrect a purged tombstone.",
+    "verifiedEngine": "Spark SQL / Delta Lake syntax",
+    "notes": [
+      "A tombstone purge is ONLY safe when paired with an ingestion-side lower-bound watermark guard at the same horizon."
+    ],
+    "use_case": "Long-term storage hygiene for CDC state tables."
+  },
+  {
+    "id": "sparksql-iceberg-delta-delete-costs",
+    "problemId": "lakehouse-delete-costs",
+    "title": "Merge-on-Read (Deletion Vectors / Iceberg Position Deletes) vs Copy-on-Write",
+    "level": "architect",
+    "category": "Lakehouse & Delta Lake",
+    "description": "Quantify write amplification vs read penalty for GDPR deletes and high-frequency CDC MERGE workloads.",
+    "brief": "A 500 GB table has 4,000 Parquet files (128 MB each). Daily GDPR/CDC deletes touch 2,000 rows scattered across 1,500 files. Compare CoW rewrite cost (~192 GB rewritten) against MoR Deletion Vectors / Iceberg position-delete files.",
+    "schemaOrSignature": "delta.enableDeletionVectors = true  |  Iceberg write.delete.mode = 'merge-on-read'",
+    "fixture": "1,500 touched files × 128 MB = 192 GB CoW rewrite vs ~2 MB deletion bitmaps / position delete files.",
+    "expectedOutput": "MoR cuts MERGE write I/O ~95% immediately; schedule periodic OPTIMIZE / rewrite_data_files compaction so read-side delete merging stays fast.",
+    "code": "-- Delta Lake: Enable Deletion Vectors (MoR) + scheduled compaction\nALTER TABLE silver.customers\nSET TBLPROPERTIES ('delta.enableDeletionVectors' = 'true');\n\n-- Periodically materialize deletes into clean Parquet files for BI read speed\nOPTIMIZE silver.customers;\n\n-- Apache Iceberg equivalent table property:\n-- ALTER TABLE catalog.silver.customers SET TBLPROPERTIES (\n--   'write.delete.mode' = 'merge-on-read',\n--   'write.update.mode' = 'merge-on-read',\n--   'write.merge.mode'  = 'merge-on-read'\n-- );",
+    "verifiedEngine": "Delta Lake 3.2+ / Apache Iceberg 1.6+ syntax",
+    "notes": [
+      "Uncompacted MoR delete files degrade BI scan latency over time — pair MoR writes with regular compaction jobs."
+    ],
+    "use_case": "Eliminating 2-hour MERGE write amplification in Lakehouse GDPR & CDC tables."
+  },
+  {
+    "id": "sparksql-delta-concurrent-writers",
+    "problemId": "delta-concurrent-writers",
+    "title": "Delta Lake Concurrent Writer Conflicts (ConcurrentAppendException)",
+    "level": "hard",
+    "category": "Lakehouse & Delta Lake",
+    "description": "Prevent optimistic concurrency failures when two pipelines write to the same Delta table simultaneously.",
+    "brief": "A live streaming job and an hourly backfill both run MERGE on silver.orders, triggering ConcurrentAppendException. Explain Delta's isolation check and fix with disjoint partition/cluster predicates + Deletion Vectors.",
+    "schemaOrSignature": "MERGE INTO silver.orders WHERE t.event_date = '2026-12-10'",
+    "fixture": "Stream writes event_date='2026-12-15'; Backfill writes event_date='2026-12-10'.",
+    "expectedOutput": "Explicit partition/filter predicate in MERGE ON clause + row-level concurrency (Deletion Vectors) lets both writers commit without conflict.",
+    "code": "-- Enable row-level concurrency via Deletion Vectors\nALTER TABLE silver.orders\nSET TBLPROPERTIES ('delta.enableDeletionVectors' = 'true');\n\n-- Scope MERGE target predicate strictly to the backfill's disjoint date range\nMERGE INTO silver.orders AS t\nUSING backfill_2026_12_10 AS s\nON t.event_date = DATE '2026-12-10' AND t.order_id = s.order_id\nWHEN MATCHED THEN UPDATE SET *\nWHEN NOT MATCHED THEN INSERT *;",
+    "verifiedEngine": "Delta Lake 3.2+ syntax",
+    "notes": [
+      "Without `t.event_date = ...` in the MERGE condition, Delta scans all files and detects overlapping file reads against the live stream."
+    ],
+    "use_case": "Running historical backfills concurrently with live streaming ingestion."
+  },
+  {
+    "id": "sparksql-cdf-incremental-expired-recovery",
+    "problemId": "delta-cdf-recovery",
+    "title": "Delta Change Data Feed (CDF) Consumption & Expired-Retention Recovery",
+    "level": "hard",
+    "category": "Lakehouse & Delta Lake",
+    "description": "Read incremental Silver changes via table_changes() and recover safely when VACUUM or log retention expired the starting version.",
+    "brief": "A downstream Gold pipeline was paused for 10 days; its saved Delta commit version 1200 has been vacuumed beyond the 7-day retention window. Show the normal CDF query and the safe full-snapshot resync fallback.",
+    "schemaOrSignature": "SELECT * FROM table_changes('silver.orders', 1200)",
+    "fixture": "table_changes fails with DELTA_CHANGE_DATA_FEED_VERSION_NOT_FOUND because version 1200 was vacuumed.",
+    "expectedOutput": "Normal path reads _change_type IN ('insert','update_postimage','delete'); expired path falls back to an idempotent full snapshot MERGE + advances stored commit version to current max version.",
+    "code": "-- Normal incremental CDF read (filter out update_preimage to avoid duplicate rows)\nSELECT order_id, utc, seq, status, _change_type, _commit_version\nFROM table_changes('silver.orders', 1200)\nWHERE _change_type IN ('insert', 'update_postimage', 'delete');\n\n-- Recovery when version 1200 is expired past retention:\n-- 1. Capture current snapshot version V_now via DESCRIBE HISTORY silver.orders LIMIT 1\n-- 2. Run idempotent MERGE from silver.orders VERSION AS OF V_now into gold.orders\n-- 3. Commit V_now as the new consumer watermark",
+    "verifiedEngine": "Databricks SQL / Delta Lake 3.2+ syntax",
+    "notes": [
+      "Filtering out 'update_preimage' is essential: every Delta UPDATE emits BOTH preimage and postimage rows in CDF."
+    ],
+    "use_case": "Incremental Bronze → Silver → Gold propagation and outage recovery."
+  },
+  {
+    "id": "sparksql-scd2-late-split-history",
+    "problemId": "delta-scd2-late-change",
+    "title": "Late-Arriving Change Splitting SCD Type 2 History",
+    "level": "architect",
+    "category": "Lakehouse & Delta Lake",
+    "description": "Insert a backdated effective-date change into an existing SCD Type 2 timeline without overlapping or gapping intervals.",
+    "brief": "Customer C1 has Silver [Jan 1, Mar 1) and Gold [Mar 1, 9999-12-31). A late source correction arrives saying C1 was Platinum effective Feb 1. Recompute the continuous non-overlapping timeline.",
+    "schemaOrSignature": "dim_cust_scd2(cust_id, tier, valid_from, valid_to)",
+    "fixture": "Existing: Silver [Jan 1..Mar 1), Gold [Mar 1..∞). Late event: Platinum effective Feb 1.",
+    "expectedOutput": "Silver [Jan 1..Feb 1), Platinum [Feb 1..Mar 1), Gold [Mar 1..∞).",
+    "code": "-- Re-derive contiguous [valid_from, valid_to) timeline for affected business keys using LEAD()\nWITH affected_keys AS (\n    SELECT DISTINCT cust_id FROM stg_late_changes\n),\ncombined_events AS (\n    SELECT cust_id, tier, valid_from AS eff_dt FROM dim_cust_scd2\n    WHERE cust_id IN (SELECT cust_id FROM affected_keys)\n    UNION\n    SELECT cust_id, tier, eff_dt FROM stg_late_changes\n)\nSELECT\n    cust_id,\n    tier,\n    eff_dt AS valid_from,\n    COALESCE(\n        LEAD(eff_dt) OVER (PARTITION BY cust_id ORDER BY eff_dt),\n        DATE '9999-12-31'\n    ) AS valid_to,\n    CASE WHEN LEAD(eff_dt) OVER (PARTITION BY cust_id ORDER BY eff_dt) IS NULL THEN TRUE ELSE FALSE END AS is_current\nFROM combined_events;",
+    "verifiedEngine": "Spark SQL / ANSI SQL",
+    "notes": [
+      "Rebuilding affected keys' timeline via UNION + LEAD is far cleaner and less error-prone than trying to patch mid-history intervals with a single MERGE."
+    ],
+    "use_case": "Backdated CRM/ERP corrections in enterprise SCD2 dimensions."
+  },
+  {
+    "id": "sparksql-repartition-vs-coalesce-files",
+    "problemId": "spark-file-sizing",
+    "title": "Target File Sizing & Small-Files Prevention (Liquid Clustering vs Optimize)",
+    "level": "intermediate",
+    "category": "Lakehouse & Delta Lake",
+    "description": "Eliminate small Parquet files and choose between Liquid Clustering, Auto Optimize, and explicit repartitioning.",
+    "brief": "A streaming Silver table accumulates 48,000 tiny 200 KB Parquet files per day, slowing BI queries 12x. Enable Liquid Clustering and run incremental compaction safely.",
+    "schemaOrSignature": "ALTER TABLE silver.orders CLUSTER BY (order_date, region); OPTIMIZE silver.orders;",
+    "fixture": "48,000 files × 200 KB = 9.6 GB across 1 day.",
+    "expectedOutput": "~75-100 well-sized Parquet files (~100-128 MB each) with data skipping stats preserved.",
+    "code": "-- Enable Liquid Clustering (replaces legacy Hive partitioning + Z-ORDER)\nALTER TABLE silver.orders\nCLUSTER BY (order_date, region);\n\n-- Incrementally compact & cluster newly arrived small files\nOPTIMIZE silver.orders;\n\n-- Clean up unreferenced old files after retention horizon (>= 7 days default)\nVACUUM silver.orders RETAIN 168 HOURS;",
+    "verifiedEngine": "Delta Lake 3.2+ / Databricks SQL syntax",
+    "notes": [
+      "Never run VACUUM RETAIN 0 HOURS on an active table — it can corrupt concurrent readers and destroy time travel recovery."
+    ],
+    "use_case": "Lakehouse storage maintenance and query latency optimization."
+  },
+  {
+    "id": "sparksql-window-sessionization",
+    "problemId": "analytics-sessionize-clicks",
+    "title": "Clickstream Sessionization in Spark SQL (Paired Fixture)",
+    "level": "intermediate",
+    "category": "Analytics SQL",
+    "description": "Sessionize user clicks in Spark SQL where gaps strictly > 1800 seconds start a new session.",
+    "brief": "Identical fixture to the T-SQL sessionization exercise: 10:00, 10:30, 10:55 stay in Session 1; 11:26 starts Session 2.",
+    "schemaOrSignature": "clicks(user_id INT, event_ts TIMESTAMP)",
+    "fixture": "(1,'10:00'), (1,'10:30'), (1,'10:55'), (1,'11:26')",
+    "expectedOutput": "S1, S1, S1, S2",
+    "code": "WITH gaps AS (\n    SELECT\n        user_id,\n        event_ts,\n        CASE\n            WHEN LAG(event_ts) OVER (PARTITION BY user_id ORDER BY event_ts) IS NULL\n              OR UNIX_TIMESTAMP(event_ts) - UNIX_TIMESTAMP(LAG(event_ts) OVER (PARTITION BY user_id ORDER BY event_ts)) > 1800\n            THEN 1 ELSE 0\n        END AS is_new\n    FROM clicks\n)\nSELECT\n    user_id,\n    event_ts,\n    SUM(is_new) OVER (\n        PARTITION BY user_id\n        ORDER BY event_ts\n        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) AS session_num\nFROM gaps;",
+    "verifiedEngine": "Spark SQL 3.5+ syntax",
+    "notes": [
+      "UNIX_TIMESTAMP subtraction compares exact seconds rather than truncated minutes."
+    ],
+    "use_case": "Spark clickstream session pipelines."
+  },
+  {
+    "id": "sparksql-grain-prejoin-check",
+    "problemId": "order-lines-payments-refunds-grain",
+    "title": "Spark SQL Pre-Join Grain Verification & Fan-Out Prevention",
+    "level": "intermediate",
+    "category": "Joins & Query Plans",
+    "description": "Aggregate order_lines, payments, and refunds to unique order_id grain in Spark SQL before joining.",
+    "brief": "Paired Spark SQL exercise for the Order 101 ($60+$40 lines, $70+$30 payments, $25 refund) chasm trap.",
+    "schemaOrSignature": "order_lines | payments | refunds",
+    "fixture": "Order 101: lines(60,40), payments(70,30), refunds(25).",
+    "expectedOutput": "order_id=101 | gross_lines=100 | gross_paid=100 | total_refund=25 | net_collected=75",
+    "code": "WITH l AS (SELECT order_id, SUM(line_amt) AS gross_lines FROM order_lines GROUP BY order_id),\n     p AS (SELECT order_id, SUM(paid_amt) AS gross_paid FROM payments GROUP BY order_id),\n     r AS (SELECT order_id, SUM(refund_amt) AS total_refund FROM refunds GROUP BY order_id)\nSELECT l.order_id, l.gross_lines, COALESCE(p.gross_paid, 0) AS gross_paid,\n       COALESCE(r.total_refund, 0) AS total_refund,\n       COALESCE(p.gross_paid, 0) - COALESCE(r.total_refund, 0) AS net_collected\nFROM l\nLEFT JOIN p ON l.order_id = p.order_id\nLEFT JOIN r ON l.order_id = r.order_id;",
+    "verifiedEngine": "Logic verified on SQLite 3; Spark SQL ANSI",
+    "notes": [
+      "Run a pre-join assertion `COUNT(*) = COUNT(DISTINCT order_id)` in CI/DLT expectations on every dimension/aggregated CTE."
+    ],
+    "use_case": "Preventing silent revenue inflation in Lakehouse Gold tables."
+  },
+  {
+    "id": "sparksql-anti-join-null-safety",
+    "problemId": "spark-anti-join-null",
+    "title": "Left Anti Join vs NOT IN with NULL Keys in Spark SQL",
+    "level": "beginner",
+    "category": "Spark SQL Semantics",
+    "description": "Compare Spark's BroadcastNestedLoopJoin / NullAwareAntiJoin trap on NOT IN against explicit LEFT ANTI JOIN.",
+    "brief": "Find accounts in dim_accounts that have no entries in blocked_accounts when blocked_accounts.account_id may contain NULLs.",
+    "schemaOrSignature": "dim_accounts(account_id STRING) | blocked_accounts(account_id STRING NULL)",
+    "fixture": "dim: ('A1'),('A2') | blocked: ('A1'),(NULL)",
+    "expectedOutput": "('A2') via LEFT ANTI JOIN (NOT IN returns 0 rows!).",
+    "code": "SELECT a.account_id\nFROM dim_accounts a\nLEFT ANTI JOIN blocked_accounts b\n  ON a.account_id = b.account_id\nORDER BY a.account_id;",
+    "verifiedEngine": "Spark SQL 3.5+ syntax",
+    "notes": [
+      "LEFT ANTI JOIN is both NULL-safe and avoids Spark's slow BroadcastNestedLoopJoin fallback on non-null-aware NOT IN plans."
+    ],
+    "use_case": "Exclusion lists and suppression pipelines."
+  },
+  {
+    "id": "sparksql-unstable-limit-order",
+    "problemId": "spark-unstable-limit",
+    "title": "Why LIMIT Without Deterministic ORDER BY Changes Results Across Runs",
+    "level": "beginner",
+    "category": "Spark SQL Semantics",
+    "description": "Explain why SELECT * FROM events LIMIT 10 returns different rows on repeated Spark executions and fix deterministically.",
+    "brief": "An analyst runs SELECT order_id, amount FROM orders LIMIT 5 twice and gets two different sets of rows. Explain the Spark physical execution reason and provide the deterministic query.",
+    "schemaOrSignature": "orders(order_id STRING, event_ts TIMESTAMP, amount DECIMAL(12,2))",
+    "fixture": "Multi-partition Parquet table read across 8 parallel tasks.",
+    "expectedOutput": "Global ORDER BY event_ts DESC, order_id ASC LIMIT 5 compiles to TakeOrderedAndProject (top-N heap per partition -> single merge), returning stable rows.",
+    "code": "-- Deterministic top-5 using Spark's TakeOrderedAndProject optimization\nSELECT order_id, event_ts, amount\nFROM orders\nORDER BY event_ts DESC, order_id ASC\nLIMIT 5;",
+    "wrongSolution": {
+      "title": "Unordered LIMIT or ORDER BY non-unique timestamp",
+      "code": "SELECT order_id, event_ts, amount FROM orders ORDER BY event_ts DESC LIMIT 5;",
+      "failingCase": "Without order_id as tie-breaker, tied event_ts rows still shuffle nondeterministically across runs."
+    },
+    "complexityOrPhysicalWork": "Spark uses TakeOrderedAndProject (bounded heap of size K per partition) — much cheaper than a full global sort.",
+    "verifiedEngine": "Spark SQL 3.5+ syntax",
+    "notes": [
+      "Always include a unique tie-breaker column in ORDER BY before LIMIT."
+    ],
+    "use_case": "Reproducible pagination, QA sampling, and interview debugging.",
+    "sources": [
+      {
+        "title": "Why does df.limit keep changing in PySpark?",
+        "url": "https://stackoverflow.com/questions/37147032/why-does-df-limit-keep-changing-in-pyspark",
+        "publisher": "Stack Overflow",
+        "evidenceType": "community-issue"
+      }
+    ]
+  },
+  {
     "id": "beg_001",
     "title": "spark.sql() Basics – Running SQL in PySpark",
     "level": "beginner",

@@ -1,5 +1,260 @@
 [
   {
+    "id": "pyspark-stream-stream-join-bounds",
+    "problemId": "streaming-stream-stream-join",
+    "title": "Stream-to-Stream Join with Dual Watermarks & Time-Range Bounds",
+    "level": "architect",
+    "category": "Structured Streaming",
+    "description": "Join impressions and clicks streams with watermarks on BOTH sides and a strict event-time range condition so state expires safely.",
+    "brief": "Join ad_impressions and ad_clicks where click occurs within [0, 30 minutes] of impression. Explain why omitting the time-range predicate causes unbounded state growth.",
+    "schemaOrSignature": "impressions.withWatermark(...) JOIN clicks.withWatermark(...) ON ad_id AND click_ts BETWEEN imp_ts AND imp_ts + 30m",
+    "fixture": "Impressions stream (2h watermark) + Clicks stream (3h watermark).",
+    "expectedOutput": "Spark evicts unmatched impressions after 3h30m; state store size stays flat at steady throughput.",
+    "code": "from pyspark.sql import functions as F\n\nimp = impressions.withWatermark(\"imp_ts\", \"2 hours\").alias(\"i\")\nclk = clicks.withWatermark(\"click_ts\", \"3 hours\").alias(\"c\")\n\nmatched = imp.join(\n    clk,\n    F.expr(\n        \"i.ad_id = c.ad_id AND c.click_ts >= i.imp_ts AND c.click_ts <= i.imp_ts + interval 30 minutes\"\n    ),\n    how=\"leftOuter\",\n)",
+    "verifiedEngine": "Spark 3.5+ Structured Streaming syntax",
+    "notes": [
+      "Both sides need watermarks AND a bounded time-range join predicate for Spark to calculate state eviction thresholds."
+    ],
+    "use_case": "Ad-tech attribution, payment authorization-to-capture matching, and fraud joins."
+  },
+  {
+    "id": "pyspark-streaming-watermark-idle",
+    "problemId": "streaming-watermark-idle",
+    "title": "Structured Streaming Watermark, Late Data & Idle Partition Stalls",
+    "level": "advanced",
+    "category": "Structured Streaming",
+    "description": "Configure event-time watermarking for 10-minute tumbling windows with 15-minute allowed lateness and explain why idle Kafka partitions freeze watermarks.",
+    "brief": "Aggregate click counts per 10-minute event-time window with a 15-minute watermark in append mode. Explain what happens when Partition 3 receives no events for 2 hours.",
+    "schemaOrSignature": "withWatermark('event_ts', '15 minutes').groupBy(window('event_ts', '10 minutes'), 'region').count()",
+    "fixture": "Partitions 0-2 advance to 12:00; Partition 3 sits idle at 10:00.",
+    "expectedOutput": "Global watermark tracks min across active partitions unless configured properly; late events older than watermark - 15m are dropped cleanly, keeping RocksDB state bounded.",
+    "code": "from pyspark.sql import functions as F\n\nwindowed = (\n    kafka_events\n    .withWatermark(\"event_ts\", \"15 minutes\")\n    .groupBy(F.window(\"event_ts\", \"10 minutes\"), F.col(\"region\"))\n    .agg(F.count(\"*\").alias(\"click_count\"))\n)\n\nquery = (\n    windowed.writeStream\n    .format(\"delta\")\n    .outputMode(\"append\")\n    .option(\"checkpointLocation\", \"/mnt/checkpoints/clicks_10m\")\n    .toTable(\"gold.clicks_10m\")\n)",
+    "verifiedEngine": "Spark 3.5+ Structured Streaming syntax",
+    "notes": [
+      "Enable RocksDB state store (`spark.sql.streaming.stateStore.providerClass`) for large stateful windows so state does not blow up JVM heap."
+    ],
+    "use_case": "Bounded-state real-time aggregations."
+  },
+  {
+    "id": "pyspark-autoloader-schema-rescue",
+    "problemId": "databricks-autoloader-rescue",
+    "title": "Auto Loader Schema Evolution with _rescued_data Quarantine",
+    "level": "intermediate",
+    "category": "Lakehouse & Delta Lake",
+    "description": "Ingest drifting JSON files incrementally with Auto Loader without failing pipelines or losing unexpected columns.",
+    "brief": "Configure cloudFiles Auto Loader with schemaEvolutionMode='rescue' so unexpected/mismatched fields land in _rescued_data for monitoring while valid columns flow cleanly into Bronze.",
+    "schemaOrSignature": "spark.readStream.format('cloudFiles').option('cloudFiles.schemaEvolutionMode', 'rescue')",
+    "fixture": "Vendor adds new field 'promo_code' and sends string 'N/A' in numeric 'amount' column.",
+    "expectedOutput": "Pipeline stays green; mismatched 'amount':'N/A' and 'promo_code' captured in _rescued_data JSON column.",
+    "code": "df_bronze = (\n    spark.readStream\n    .format(\"cloudFiles\")\n    .option(\"cloudFiles.format\", \"json\")\n    .option(\"cloudFiles.schemaLocation\", \"abfss://checkpoints@acct.dfs.core.windows.net/orders/schema\")\n    .option(\"cloudFiles.schemaEvolutionMode\", \"rescue\")\n    .option(\"rescuedDataColumn\", \"_rescued_data\")\n    .load(\"abfss://landing@acct.dfs.core.windows.net/orders/\")\n)\n\nquery = (\n    df_bronze.writeStream\n    .format(\"delta\")\n    .option(\"checkpointLocation\", \"abfss://checkpoints@acct.dfs.core.windows.net/orders/ckpt\")\n    .trigger(availableNow=True)\n    .toTable(\"bronze.raw_orders\")\n)",
+    "verifiedEngine": "Databricks DBR 15.4+ syntax",
+    "notes": [
+      "Alert whenever COUNT(_rescued_data IS NOT NULL) > 0 so upstream contract drift is caught immediately."
+    ],
+    "use_case": "Resilient cloud object storage ingestion."
+  },
+  {
+    "id": "pyspark-delta-merge-multi-source-match",
+    "problemId": "delta-merge-multi-match",
+    "title": "Delta MERGE Failure: Multiple Source Rows Matched One Target Row",
+    "level": "intermediate",
+    "category": "Lakehouse & Delta Lake",
+    "description": "Diagnose DELTA_MULTIPLE_SOURCE_ROW_MATCHING_TARGET_ROW_IN_MERGE and enforce deterministic pre-MERGE deduplication.",
+    "brief": "Delta MERGE throws UnsupportedOperationException because source batch contains two updates for order_id='A'. Deduplicate the source deterministically on (utc DESC, seq DESC) before executing MERGE.",
+    "schemaOrSignature": "DeltaTable.forName(spark, 'silver.orders').merge(dedup_src, 't.order_id = s.order_id')",
+    "fixture": "Source batch has ('A','10:03',2,'HELD') and ('A','10:03',3,'PAID').",
+    "expectedOutput": "Exactly 1 winning row per order_id enters MERGE; target updates cleanly to PAID.",
+    "code": "from delta.tables import DeltaTable\nfrom pyspark.sql import functions as F\nfrom pyspark.sql.window import Window\n\nw = Window.partitionBy(\"order_id\").orderBy(F.col(\"utc\").desc(), F.col(\"seq\").desc())\nsrc_latest = (\n    raw_batch\n    .filter(F.col(\"order_id\").isNotNull())\n    .withColumn(\"rn\", F.row_number().over(w))\n    .filter(F.col(\"rn\") == 1)\n    .drop(\"rn\")\n)\n\ntarget = DeltaTable.forName(spark, \"silver.orders\")\n(\n    target.alias(\"t\")\n    .merge(src_latest.alias(\"s\"), \"t.order_id = s.order_id\")\n    .whenMatchedUpdate(\n        condition=\"s.utc > t.utc OR (s.utc = t.utc AND s.seq > t.seq)\",\n        set={\"utc\": \"s.utc\", \"seq\": \"s.seq\", \"status\": \"s.status\", \"is_deleted\": \"s.op = 'DELETE'\"},\n    )\n    .whenNotMatchedInsertAll()\n    .execute()\n)",
+    "verifiedEngine": "Delta Lake 3.2+ syntax",
+    "notes": [
+      "Delta intentionally fails ambiguous MERGE updates rather than picking randomly."
+    ],
+    "use_case": "Production CDC MERGE pipelines on Databricks and Fabric."
+  },
+  {
+    "id": "pyspark-idempotent-txn-sink",
+    "problemId": "pipeline-cursor-crash-recovery",
+    "title": "Idempotent Delta Lake Sink Using txnAppId & txnVersion",
+    "level": "advanced",
+    "category": "Lakehouse & Delta Lake",
+    "description": "Prevent duplicate commits when a Spark batch or Structured Streaming foreachBatch retries after a crash before checkpointing.",
+    "brief": "A foreachBatch sink writes to Delta, crashes before updating its external cursor/checkpoint, and replays epoch_id=42. Use Delta's native idempotent write options so epoch 42 is committed at most once.",
+    "schemaOrSignature": "write.format('delta').option('txnAppId', app_id).option('txnVersion', epoch_id)",
+    "fixture": "Batch epoch 42 succeeds writing Delta files, then driver dies before external cursor commit; replay submits epoch 42 again.",
+    "expectedOutput": "Delta transaction log detects committed (app_id, 42) and skips the duplicate write atomically.",
+    "code": "def write_idempotent_microbatch(batch_df, epoch_id: int):\n    (\n        batch_df.write\n        .format(\"delta\")\n        .mode(\"append\")\n        .option(\"txnAppId\", \"orders_gold_stream_v1\")\n        .option(\"txnVersion\", epoch_id)\n        .saveAsTable(\"gold.daily_payments\")\n    )",
+    "verifiedEngine": "Delta Lake 3.2+ / Databricks syntax",
+    "notes": [
+      "Delta stores the (txnAppId, txnVersion) tuple inside the atomic _delta_log JSON commit itself — eliminating split-brain cursor drift."
+    ],
+    "use_case": "Exactly-once foreachBatch streaming sinks and crash-safe retries.",
+    "relatedLinks": {
+      "runbookId": "inc-cursor-crash-duplicate-write"
+    },
+    "sources": [
+      {
+        "title": "Idempotent table writes in Delta Lake",
+        "url": "https://docs.databricks.com/aws/en/delta/idempotent-writes",
+        "publisher": "Databricks Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "pyspark-driver-oom-avoid-collect",
+    "problemId": "spark-driver-oom-collect",
+    "title": "Eliminate Driver OOM from .collect() / .toPandas() on Large Results",
+    "level": "intermediate",
+    "category": "Memory & OOM Triage",
+    "description": "Replace driver-side collection loops with distributed writes or bounded .toLocalIterator() streaming.",
+    "brief": "A pipeline calls df.collect() on 15M rows to send alerts or write JSON, crashing the Spark driver with java.lang.OutOfMemoryError: Java heap space. Refactor safely.",
+    "schemaOrSignature": "df_alerts: DataFrame (15M rows) -> partition-parallel sink via foreachPartition",
+    "fixture": "Driver 8 GB heap vs 15M collected Python Row objects (~12 GB).",
+    "expectedOutput": "Zero driver row collection; each executor partition streams batches with connection reuse.",
+    "code": "def send_partition_batch(rows_iter):\n    # Initialize HTTP/DB client once per partition, not per row\n    batch = []\n    for row in rows_iter:\n        batch.append(row.asDict(recursive=True))\n        if len(batch) >= 500:\n            # post_idempotent_batch(batch)\n            batch.clear()\n    if batch:\n        # post_idempotent_batch(batch)\n        pass\n\ndf_alerts.repartition(16).foreachPartition(send_partition_batch)",
+    "verifiedEngine": "PySpark 3.5+ syntax",
+    "notes": [
+      "Watch downstream rate limits: repartition(16) bounds concurrent outbound connections to 16 partitions."
+    ],
+    "use_case": "Reverse ETL and fixing Spark driver heap crashes."
+  },
+  {
+    "id": "pyspark-arrow-pandas-udf",
+    "problemId": "spark-arrow-udf",
+    "title": "Vectorized Arrow Pandas UDF vs Row-at-a-Time Python UDF",
+    "level": "advanced",
+    "category": "Performance & Skew",
+    "description": "Replace a slow pickled Python UDF with a vectorized Apache Arrow pandas_udf.",
+    "brief": "Convert a row-by-row Python UDF that serializes every row across JVM↔Python into a vectorized Arrow pandas_udf operating on pd.Series batches.",
+    "schemaOrSignature": "@F.pandas_udf('double') def normalize_score(s: pd.Series) -> pd.Series",
+    "fixture": "10M float scores requiring custom domain clamping and log scaling.",
+    "expectedOutput": "10x-50x faster execution via columnar Arrow batches (still prefer native Spark expressions whenever expressible!).",
+    "code": "import numpy as np\nimport pandas as pd\nfrom pyspark.sql import functions as F\n\n@F.pandas_udf(\"double\")\ndef clamp_log_score(s: pd.Series) -> pd.Series:\n    clipped = s.clip(lower=0.0, upper=1000.0)\n    return np.log1p(clipped)\n\ndf_scored = df.withColumn(\"norm_score\", clamp_log_score(F.col(\"raw_score\")))",
+    "verifiedEngine": "PySpark 3.5+ syntax",
+    "notes": [
+      "Rule of thumb: Native Spark/Photon expressions > Arrow Pandas UDF > Standard Python UDF (avoid standard Python UDFs on large tables)."
+    ],
+    "use_case": "ML feature scoring and statistical transforms inside Spark."
+  },
+  {
+    "id": "pyspark-hof-replace-explode",
+    "problemId": "spark-hof-vs-explode",
+    "title": "Replace Explode-Then-Reaggregate with Higher-Order Functions (Zero Shuffle)",
+    "level": "intermediate",
+    "category": "Nested Data & Arrays",
+    "description": "Filter and sum nested line-item arrays inside each row using F.filter and F.aggregate without shuffling.",
+    "brief": "Compute total_paid_items per order where item.status == 'PAID' without calling explode() + groupBy().",
+    "schemaOrSignature": "orders(order_id: string, items: array<struct<status:string, price:double>>)",
+    "fixture": "('O1', [{'status':'PAID','price':30.0}, {'status':'VOID','price':10.0}, {'status':'PAID','price':20.0}])",
+    "expectedOutput": "('O1', 50.0) computed in a single narrow Project stage (zero shuffle).",
+    "code": "from pyspark.sql import functions as F\n\nresult = orders.select(\n    \"order_id\",\n    F.aggregate(\n        F.filter(F.col(\"items\"), lambda x: x[\"status\"] == F.lit(\"PAID\")),\n        F.lit(0.0),\n        lambda acc, x: acc + x[\"price\"],\n    ).alias(\"paid_total\"),\n)",
+    "complexityOrPhysicalWork": "100% narrow transformation (Whole-Stage CodeGen / Photon vectorized) — zero shuffle exchange.",
+    "verifiedEngine": "PySpark 3.5+ syntax",
+    "notes": [
+      "Eliminates both array-explosion memory blowup and subsequent shuffle re-aggregation."
+    ],
+    "use_case": "High-throughput e-commerce and clickstream array rollups."
+  },
+  {
+    "id": "pyspark-skew-salting-vs-aqe",
+    "problemId": "spark-skew-salting",
+    "title": "Mitigate Extreme Key Skew: AQE Skew Join vs Isolated Hot-Key Salting",
+    "level": "hard",
+    "category": "Performance & Skew",
+    "description": "Handle a single hot key carrying 40% of rows in a groupBy or join without multiplying the entire dimension table.",
+    "brief": "A fact table has 40% of rows with customer_id='GUEST' (or NULL). Show AQE skew join configuration AND isolated two-stage salting when AQE cannot split an aggregation or outer join.",
+    "schemaOrSignature": "events(cust_id: string, amount: double) -> total amount per cust_id",
+    "fixture": "40M rows for cust_id='GUEST', 60M rows spread evenly across 2M real customers.",
+    "expectedOutput": "Balanced tasks with zero 199/200 straggler stall and exact per-customer totals.",
+    "code": "from pyspark.sql import functions as F\n\nSALT_BUCKETS = 32\n\n# Two-stage salted aggregation breaks hot-key shuffle skew without exploding non-skewed joins\nstage1 = (\n    events\n    .withColumn(\"salt\", (F.rand(seed=42) * SALT_BUCKETS).cast(\"int\"))\n    .groupBy(\"cust_id\", \"salt\")\n    .agg(F.sum(\"amount\").alias(\"partial_sum\"), F.count(\"*\").alias(\"partial_cnt\"))\n)\n\nfinal_totals = (\n    stage1\n    .groupBy(\"cust_id\")\n    .agg(F.sum(\"partial_sum\").alias(\"total_amount\"), F.sum(\"partial_cnt\").alias(\"event_cnt\"))\n)",
+    "verifiedEngine": "PySpark 3.5+ syntax",
+    "notes": [
+      "For joins, only salt the detected hot keys (isolated salting) instead of exploding the whole dimension table by SALT_BUCKETS."
+    ],
+    "use_case": "Fixing 199/200 straggler tasks and executor shuffle-spill OOMs.",
+    "relatedLinks": {
+      "conceptId": "spark-data-skew",
+      "architectureId": "arch-spec-0003"
+    }
+  },
+  {
+    "id": "pyspark-ambiguous-column-self-join",
+    "problemId": "spark-ambiguous-columns",
+    "title": "Resolve Ambiguous Columns Safely in Multi-Hop & Self Joins",
+    "level": "beginner",
+    "category": "Joins & Query Plans",
+    "description": "Prevent AnalysisException: Reference 'updated_at' is ambiguous without fragile manual column drops.",
+    "brief": "Self-join employees to find each employee's manager name and salary delta cleanly without ambiguous column references.",
+    "schemaOrSignature": "employees(emp_id, name, manager_id, salary)",
+    "fixture": "(1,'Ada',None,200), (2,'Bob',1,150)",
+    "expectedOutput": "(2, 'Bob', 'Ada', -50)",
+    "code": "from pyspark.sql import functions as F\n\ne = employees.alias(\"e\")\nm = employees.alias(\"m\")\n\nresult = (\n    e.join(m, F.col(\"e.manager_id\") == F.col(\"m.emp_id\"), how=\"left\")\n    .select(\n        F.col(\"e.emp_id\"),\n        F.col(\"e.name\").alias(\"employee_name\"),\n        F.col(\"m.name\").alias(\"manager_name\"),\n        (F.col(\"e.salary\") - F.col(\"m.salary\")).alias(\"salary_delta\"),\n    )\n)",
+    "verifiedEngine": "PySpark 3.5+ syntax",
+    "notes": [
+      "For equi-joins on identically named keys, df1.join(df2, on=['id']) automatically coalesces the join key, whereas expression joins (df1.id == df2.id) keep both copies."
+    ],
+    "use_case": "Hierarchy traversals and before/after snapshot diffs."
+  },
+  {
+    "id": "pyspark-broadcast-decision-plan",
+    "problemId": "spark-broadcast-decision",
+    "title": "Broadcast Join Decision: 80 MB Compressed Parquet vs 620 MB Exchange",
+    "level": "architect",
+    "category": "Joins & Query Plans",
+    "description": "Inspect physical BroadcastExchange size, prune columns before broadcasting, and decide between filtered broadcast and SortMergeJoin.",
+    "brief": "A dimension is 80 MB compressed Parquet, yet Spark UI shows a 620 MB BroadcastExchange and 4 queries overlap per executor. Prune/filter the dimension before joining and inspect df.explain('formatted') to verify join strategy.",
+    "schemaOrSignature": "fact_orders(order_id, cust_id, amount) JOIN dim_customer(cust_id, segment, is_active, ...28 cols)",
+    "fixture": "80 MB compressed Parquet -> 620 MB deserialised hash map; 4 concurrent queries = 2.48 GB executor overhead.",
+    "expectedOutput": "Selecting only (cust_id, segment) + filtering active customers shrinks BroadcastExchange ~8x; otherwise disable auto-broadcast and use SortMergeJoin with AQE skew handling.",
+    "code": "from pyspark.sql import functions as F\n\n# 1. Prune unused columns & filter BEFORE joining so BroadcastExchange shrinks dramatically\ndim_slim = (\n    dim_customer\n    .filter(F.col(\"is_active\") == True)\n    .select(\"cust_id\", \"segment\")\n    .dropDuplicates([\"cust_id\"])  # Guard against 1:N dimension fan-out\n)\n\n# 2. Verify physical plan without hardcoding an unsafe broadcast() hint when size is uncertain\njoined = fact_orders.join(dim_slim, on=\"cust_id\", how=\"left\")\njoined.explain(\"formatted\")",
+    "wrongSolution": {
+      "title": "Raising spark.sql.broadcastTimeout + forcing F.broadcast(dim_customer)",
+      "code": "spark.conf.set('spark.sql.broadcastTimeout', 1200)\nfact_orders.join(F.broadcast(dim_customer), 'cust_id')",
+      "failingCase": "Increasing broadcastTimeout only delays failure; 4 overlapping 620 MB broadcasts still exhaust driver/executor memory (Exit 137 OOM)."
+    },
+    "complexityOrPhysicalWork": "Compare driver heap + 4 × broadcast_bytes vs shuffle bytes of SortMergeJoin. Always inspect Spark UI SQL BroadcastExchange metrics, not file size on disk.",
+    "verifiedEngine": "PySpark 3.5+ / Spark 4.0 syntax",
+    "notes": [
+      "Never judge broadcast safety from compressed Parquet size alone; deserialised UnsafeHashedRelation can be 5x-10x larger."
+    ],
+    "use_case": "Resolving BroadcastExchange OOM and timeout incidents.",
+    "relatedLinks": {
+      "conceptId": "spark-broadcast-hash-join",
+      "architectureId": "arch-spec-0001"
+    },
+    "sources": [
+      {
+        "title": "Spark SQL Performance Tuning",
+        "url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html",
+        "publisher": "Apache Spark Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "pyspark-explode-outer-parent-loss",
+    "problemId": "spark-explode-parent-loss",
+    "title": "Explode Nested Arrays Without Losing Empty or Null Parent Rows",
+    "level": "beginner",
+    "category": "Nested Data & Arrays",
+    "description": "Demonstrate how F.explode() silently drops parent rows with empty/null arrays and fix with F.explode_outer().",
+    "brief": "Given orders(order_id, items: array<struct<sku, qty>>), produce one row per item while keeping orders with items=[] or items=NULL so total order count stays exact.",
+    "schemaOrSignature": "orders(order_id: string, items: array<struct<sku:string, qty:int>>)",
+    "fixture": "[('O1', [('X', 2)]), ('O2', []), ('O3', None)]",
+    "expectedOutput": "[('O1','X',2), ('O2',None,None), ('O3',None,None)] — all 3 orders preserved",
+    "code": "from pyspark.sql import functions as F\n\ndf_flat = (\n    orders\n    .withColumn(\"item\", F.explode_outer(\"items\"))\n    .select(\"order_id\", F.col(\"item.sku\").alias(\"sku\"), F.col(\"item.qty\").alias(\"qty\"))\n)",
+    "wrongSolution": {
+      "title": "Using F.explode('items')",
+      "code": "orders.select('order_id', F.explode('items').alias('item'))",
+      "failingCase": "Drops O2 and O3 silently, under-reporting order counts by 66% on this fixture."
+    },
+    "verifiedEngine": "PySpark 3.5+ syntax",
+    "notes": [
+      "When you only need an aggregate over the array (e.g. sum of qty), prefer higher-order F.aggregate() to avoid row explosion completely."
+    ],
+    "use_case": "Semi-structured JSON ingestion in Silver tables."
+  },
+  {
     "id": "py-b-01",
     "title": "SparkSession Initialization and Config",
     "level": "beginner",
@@ -481,16 +736,97 @@
   },
   {
     "id": "pyspark-recipe-dedup-timestamp",
-    "title": "Deduplication Retaining Latest Timestamp via Window Functions",
+    "problemId": "cdc-latest-live-order",
+    "title": "Latest Live Status per Order (CDC Ties, Deletes, Conflicts & Replay)",
     "level": "intermediate",
     "category": "Window Functions & Deduplication",
-    "description": "Deterministically removes duplicate records for an entity by ranking rows based on timestamp descending and filtering for rank 1.",
-    "code": "from pyspark.sql import functions as F\nfrom pyspark.sql.window import Window\n\n# Sample dataset with customer updates\ndata = [\n    (\"cust_101\", \"2026-10-01 10:00:00\", \"Logged In\"),\n    (\"cust_101\", \"2026-10-01 14:30:00\", \"Purchased Item\"),  # Latest for 101\n    (\"cust_102\", \"2026-10-01 09:15:00\", \"Added to Cart\"),\n    (\"cust_102\", \"2026-10-01 09:00:00\", \"Viewed Page\")\n]\ndf = spark.createDataFrame(data, [\"customer_id\", \"event_time\", \"activity\"])\n\n# Define partition window ordered by event_time descending\nwindow_spec = Window.partitionBy(\"customer_id\").orderBy(F.col(\"event_time\").desc())\n\n# Assign row number and retain only the latest record\ndf_latest = df.withColumn(\"row_num\", F.row_number().over(window_spec)) \\\n    .filter(F.col(\"row_num\") == 1) \\\n    .drop(\"row_num\")\n\ndf_latest.show(truncate=False)",
-    "notes": [
-      "Avoid using dropDuplicates(['customer_id']) when you need the most recent row, as dropDuplicates drops non-deterministically.",
-      "Add a secondary column in orderBy() to break exact timestamp ties consistently."
+    "description": "Produce the latest live status per order from full-state CDC events with timestamp ties, winning deletes, NULL keys, conflicting payloads, and replay invariance.",
+    "brief": "Produce the latest live status per order. These are full-state events for one UTC date, shown in arrival order. Event time wins, then the larger source sequence within a timestamp. An identical replay is harmless. A winning delete suppresses the order. Quarantine null keys. If the same (order_id, utc, seq) carries conflicting payloads, quarantine the conflict, hold the order for reconciliation, and never fall back silently to seq 2.",
+    "schemaOrSignature": "df: DataFrame[order_id: string, utc: string, seq: int, op: string, status: string]",
+    "fixture": "order_id | utc   | seq | op     | status\nA        | 10:00 | 1   | UPSERT | NEW\nA        | 10:03 | 3   | UPSERT | PAID\nA        | 10:03 | 2   | UPSERT | HELD\nA        | 10:03 | 3   | UPSERT | PAID\nB        | 10:01 | 1   | UPSERT | NEW\nB        | 10:04 | 2   | DELETE | NULL\nB        | 10:02 | 1   | UPSERT | HELD\nNULL     | 10:05 | 1   | UPSERT | NEW",
+    "expectedOutput": "Live orders (1 row):\norder_id | utc   | seq | status\nA        | 10:03 | 3   | PAID\n\nQuarantine (1 invalid-key row):\nNULL     | 10:05 | 1   | UPSERT | NEW\n\nSuppressed (deleted): B stays deleted.\nReplay invariance: Reversing arrival order or replaying the batch leaves live output identical.",
+    "orderingRule": "Drop exact duplicates -> quarantine NULL keys -> DENSE_RANK() OVER (PARTITION BY order_id ORDER BY utc DESC, seq DESC) -> hold any order with >1 payload variant at dr=1 -> filter op != 'DELETE'.",
+    "hints": [
+      "Split NULL keys into a quarantine DataFrame before windowing so NULLs do not collapse into one partition.",
+      "Rank across ALL operations (UPSERT and DELETE) first; filtering DELETE beforehand resurrects Order B at 10:02 HELD.",
+      "Use DENSE_RANK() = 1 after dropDuplicates() so conflicting payloads at (A, 10:03, 3) have count > 1 and route to conflict_quarantine instead of falling back to seq 2."
     ],
-    "use_case": "Ensuring dimensional tables reflect the most recent state of a customer profile during real-time or batch event ingestion."
+    "code": "from pyspark.sql import functions as F\nfrom pyspark.sql.window import Window\n\nrows = [\n    (\"A\", \"10:00\", 1, \"UPSERT\", \"NEW\"),\n    (\"A\", \"10:03\", 3, \"UPSERT\", \"PAID\"),\n    (\"A\", \"10:03\", 2, \"UPSERT\", \"HELD\"),\n    (\"A\", \"10:03\", 3, \"UPSERT\", \"PAID\"),\n    (\"B\", \"10:01\", 1, \"UPSERT\", \"NEW\"),\n    (\"B\", \"10:04\", 2, \"DELETE\", None),\n    (\"B\", \"10:02\", 1, \"UPSERT\", \"HELD\"),\n    (None, \"10:05\", 1, \"UPSERT\", \"NEW\"),\n]\ndf = spark.createDataFrame(rows, [\"order_id\", \"utc\", \"seq\", \"op\", \"status\"])\n\n# 1. Quarantine NULL keys\nnull_quarantine = df.filter(F.col(\"order_id\").isNull())\n\n# 2. Collapse harmless identical replays, then rank all ops by (utc DESC, seq DESC)\nvalid = df.filter(F.col(\"order_id\").isNotNull()).dropDuplicates([\"order_id\", \"utc\", \"seq\", \"op\", \"status\"])\nw_rank = Window.partitionBy(\"order_id\").orderBy(F.col(\"utc\").desc(), F.col(\"seq\").desc())\nw_key  = Window.partitionBy(\"order_id\", \"utc\", \"seq\")\n\nwinning = (\n    valid\n    .withColumn(\"dr\", F.dense_rank().over(w_rank))\n    .filter(F.col(\"dr\") == 1)\n    .withColumn(\"payload_variants\", F.count(\"*\").over(w_key))\n)\n\n# 3. Quarantine conflicting payloads at the winning key (never fall back to seq 2)\nconflict_quarantine = winning.filter(F.col(\"payload_variants\") > 1)\n\n# 4. Suppress winning deletes; emit exact live state\nlive_orders = (\n    winning\n    .filter((F.col(\"payload_variants\") == 1) & (F.col(\"op\") != \"DELETE\"))\n    .select(\"order_id\", \"utc\", \"seq\", \"status\")\n)",
+    "wrongSolution": {
+      "title": "Timestamp-only ROW_NUMBER() + pre-filtering DELETE",
+      "code": "w = Window.partitionBy(\"order_id\").orderBy(F.col(\"utc\").desc())\ndf.filter(F.col(\"op\") != \"DELETE\").withColumn(\"rn\", F.row_number().over(w)).filter(\"rn = 1\")",
+      "failingCase": "Two production bugs: (1) omits seq DESC so Order A at 10:03 can pick HELD (seq 2) over PAID (seq 3); (2) filters DELETE before ranking so Order B resurrects at 10:02 HELD."
+    },
+    "alternative": {
+      "title": "Cross-batch durable tombstones with Delta MERGE",
+      "code": "MERGE INTO silver.order_state AS t\nUSING batch_winning_clean AS s\nON t.order_id = s.order_id\nWHEN MATCHED AND (s.utc > t.utc OR (s.utc = t.utc AND s.seq > t.seq)) THEN\n  UPDATE SET t.utc = s.utc, t.seq = s.seq, t.status = s.status, t.is_deleted = (s.op = 'DELETE')\nWHEN NOT MATCHED THEN\n  INSERT (order_id, utc, seq, status, is_deleted)\n  VALUES (s.order_id, s.utc, s.seq, s.status, s.op = 'DELETE');",
+      "tradeoff": "Retains soft-deleted tombstones (is_deleted=true) so a late-arriving older UPSERT in Batch 2 cannot resurrect Order B; gold views filter WHERE NOT is_deleted."
+    },
+    "complexityOrPhysicalWork": "One hash exchange partitioned by order_id (shared by dropDuplicates and Window sort) + O(N log N) local partition sort. Watch hot order_ids causing partition skew.",
+    "assertions": [
+      "live_orders.collect() == [Row(order_id='A', utc='10:03', seq=3, status='PAID')]",
+      "null_quarantine.count() == 1 and conflict_quarantine.count() == 0",
+      "Reversing input rows and unioning with itself produces identical live_orders.",
+      "Adding ('A','10:03',3,'UPSERT','CANCELLED') yields live_orders.count()==0 and conflict_quarantine.count()==2."
+    ],
+    "followUps": [
+      {
+        "level": "L1",
+        "prompt": "Why can ORDER BY utc DESC alone return HELD for Order A, and why does filtering op <> 'DELETE' before ranking resurrect Order B?",
+        "answer": "At 10:03 UTC, Order A has seq=3 (PAID) and seq=2 (HELD); without seq DESC as a tie-breaker, Spark/SQL may pick seq=2 depending on shuffle order. Filtering DELETE before ranking removes B's 10:04 DELETE so B's older 10:02 HELD becomes rank 1."
+      },
+      {
+        "level": "L2",
+        "prompt": "A conflicting row arrives: (A, 10:03, 3, UPSERT, CANCELLED). What is the safe contract?",
+        "answer": "Never fall back silently to seq=2 (HELD) and never pick arbitrarily between PAID and CANCELLED. Count distinct (op, status) payloads at the winning (order_id, utc, seq) key using DENSE_RANK() = 1; when count > 1, route both rows to conflict_quarantine and hold Order A for reconciliation."
+      },
+      {
+        "level": "L3",
+        "prompt": "Split the input across two batches so B's older 10:02 UPSERT arrives in Batch 2 after B's 10:04 DELETE was already committed in Batch 1. How do you prevent resurrection?",
+        "answer": "Persist durable ordering metadata: either keep soft-delete tombstones (is_deleted=true, last_utc, last_seq) in Silver, or maintain a compact last_applied_version table keyed by order_id. MERGE updates only when incoming (utc, seq) > committed (last_utc, last_seq). Tombstones expire safely only after the maximum replay + late-event horizon (e.g. > 48h + operational buffer)."
+      },
+      {
+        "level": "L4",
+        "prompt": "Scale to 50,000 events/s at 800 B/event sustained for 24h, with 5x peaks and a 2-minute freshness SLA plus 48h replay alongside live traffic.",
+        "answer": "Decimal math: 50,000 * 800 B = 40 MB/s sustained; 40 MB/s * 86,400 s = 3.456 TB/day raw; 5x peak = 200 MB/s; 48h replay = 6.912 TB raw. Size partitions from measured single-partition consumer throughput (never guess a fixed partition count), key by order_id to break merchant hot spots, pre-dedup per micro-batch before MERGE, and isolate the 48h replay onto a separate compute lane writing a reconciliation staging table so live freshness never stalls."
+      }
+    ],
+    "rubric": {
+      "basic": "Produces live row (A, 10:03, 3, PAID), filters NULL order_id, and suppresses B without resurrecting it.",
+      "strong": "Breaks timestamp ties deterministically by seq DESC, explains why pre-filtering DELETE fails, proves replay invariance, and holds conflicting (order_id, utc, seq) payloads for reconciliation.",
+      "architect": "Persists durable delete ordering across batches (tombstones vs version store), derives 40 MB/s avg / 3.456 TB/day / 200 MB/s 5x peak in decimal units, isolates hot keys, and reconciles 48h replay alongside live 2-minute freshness."
+    },
+    "verifiedEngine": "Logic verified on SQLite 3 + Python 3; PySpark 3.5+ syntax checked",
+    "notes": [
+      "Never use dropDuplicates(['order_id']) to pick latest state — it chooses arbitrarily.",
+      "Always keep durable ordering metadata (tombstones or last-applied-version store) across batches to prevent delete resurrection."
+    ],
+    "use_case": "Flagship worked sequence connecting Learn (Concept Map) → Practise (SQL/PySpark/Python) → Design (50k/s CDC platform) → Operate (Delete resurrection incident).",
+    "relatedLinks": {
+      "conceptId": "de-cdc",
+      "architectureId": "arch-cdc-50k-order-state",
+      "runbookId": "inc-cdc-delete-resurrection"
+    },
+    "sources": [
+      {
+        "title": "Why does df.limit keep changing in PySpark? (Unstable ordering)",
+        "url": "https://stackoverflow.com/questions/37147032/why-does-df-limit-keep-changing-in-pyspark",
+        "publisher": "Stack Overflow",
+        "evidenceType": "community-issue"
+      },
+      {
+        "title": "row_number ranking window function",
+        "url": "https://docs.databricks.com/gcp/en/sql/language-manual/functions/row_number",
+        "publisher": "Databricks Documentation",
+        "evidenceType": "documented-production-case"
+      },
+      {
+        "title": "Upsert into a Delta Lake table using merge",
+        "url": "https://docs.databricks.com/aws/en/delta/merge",
+        "publisher": "Databricks Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
   },
   {
     "id": "pyspark-recipe-autoloader-stream",

@@ -44,14 +44,14 @@ describe("Consolidated Stages, Code Practice, and Clubbed Redirects Verification
         (i) => i.href === "/stages"
       );
       expect(stagesNav).toBeDefined();
-      expect(stagesNav?.label).toBe("Mastery Stages");
+      expect(stagesNav?.label).toBe("Learning Stages");
       expect(stagesNav?.subItems?.length).toBe(3);
 
       const stagesFlat = ALL_FLAT_PAGES_AND_SUBPAGES.find(
         (p) => p.href === "/stages"
       );
       expect(stagesFlat).toBeDefined();
-      expect(stagesFlat?.category).toBe("Learn");
+      expect(stagesFlat?.category).toBe("1 · Learn");
     });
 
     it("defaults to mastery tab when search params are empty on /stages", () => {
@@ -204,8 +204,8 @@ describe("Consolidated Stages, Code Practice, and Clubbed Redirects Verification
     });
   });
 
-  describe("3. Unified Code Practice Hub (/code-practice)", () => {
-    it("renders all 4 tabs: Interactive Drills, Databricks, Polyglot Matrix, and Python Runbooks", () => {
+  describe("3. Coding Problems Hub (/code-practice)", () => {
+    it("renders all 4 top tabs and ordered languages (SQL T-SQL -> Python -> PySpark -> Spark SQL -> Databricks)", () => {
       mockPathname = "/code-practice";
       mockSearchParams = new URLSearchParams();
 
@@ -222,15 +222,15 @@ describe("Consolidated Stages, Code Practice, and Clubbed Redirects Verification
         />
       );
 
-      expect(screen.getByRole("heading", { level: 1, name: /Interactive Code Practice & Production Runbooks/i })).toBeDefined();
-      expect(screen.getByText("Unified Code Practice & Runbooks Hub")).toBeDefined();
-      expect(screen.getByRole("button", { name: /Interactive Drills/i })).toBeDefined();
-      expect(screen.getByRole("button", { name: /Databricks Coding Hub/i })).toBeDefined();
-      expect(screen.getByRole("button", { name: /Polyglot Translation Matrix/i })).toBeDefined();
-      expect(screen.getByRole("button", { name: /Python & Lakehouse Runbooks/i })).toBeDefined();
+      expect(screen.getByRole("heading", { level: 1, name: /Coding Problems/i })).toBeDefined();
+      expect(screen.getByRole("button", { name: /^Problems \(/i })).toBeDefined();
+      expect(screen.getByRole("button", { name: /^Databricks \(/i })).toBeDefined();
+      expect(screen.getByRole("button", { name: /^Compare Code \(/i })).toBeDefined();
+      expect(screen.getByRole("button", { name: /^Python Runbooks \(/i })).toBeDefined();
+      expect(screen.getByText("SQL (T-SQL)")).toBeDefined();
     });
 
-    it("switches to Databricks Hub tab and shows Databricks coding operations", () => {
+    it("switches to Databricks tab and shows Databricks coding operations", () => {
       mockPathname = "/code-practice";
       mockSearchParams = new URLSearchParams();
 
@@ -247,7 +247,7 @@ describe("Consolidated Stages, Code Practice, and Clubbed Redirects Verification
         />
       );
 
-      const dbxTabBtn = screen.getByRole("button", { name: /Databricks Coding Hub/i });
+      const dbxTabBtn = screen.getByRole("button", { name: /^Databricks \(/i });
       fireEvent.click(dbxTabBtn);
 
       expect(screen.getByText("Databricks Polyglot Coding Hub")).toBeDefined();
@@ -255,7 +255,7 @@ describe("Consolidated Stages, Code Practice, and Clubbed Redirects Verification
       expect(screen.getByText(/100 Architecture Ops/i)).toBeDefined();
     });
 
-    it("switches to Polyglot Matrix tab and shows multi-engine code comparisons", () => {
+    it("switches to Compare Code tab and compares two engines by default", () => {
       mockPathname = "/code-practice";
       mockSearchParams = new URLSearchParams();
 
@@ -272,11 +272,12 @@ describe("Consolidated Stages, Code Practice, and Clubbed Redirects Verification
         />
       );
 
-      const matrixTabBtn = screen.getByRole("button", { name: /Polyglot Translation Matrix/i });
+      const matrixTabBtn = screen.getByRole("button", { name: /^Compare Code \(/i });
       fireEvent.click(matrixTabBtn);
 
-      expect(screen.getByText(/Polyglot Engine Translation Matrix/i)).toBeDefined();
-      expect(screen.getByText(/Side-by-Side \(3-Engine\)/i)).toBeDefined();
+      expect(screen.getByRole("heading", { level: 1, name: /Compare Code/i })).toBeDefined();
+      expect(screen.getByText(/Compare two engines:/i)).toBeDefined();
+      expect(screen.getByRole("button", { name: /Show All 8 Engines/i })).toBeDefined();
     });
 
     it("switches to Python Runbooks tab and displays architecture runbooks", () => {
@@ -296,7 +297,7 @@ describe("Consolidated Stages, Code Practice, and Clubbed Redirects Verification
         />
       );
 
-      const runbooksTabBtn = screen.getByRole("button", { name: /Python & Lakehouse Runbooks/i });
+      const runbooksTabBtn = screen.getByRole("button", { name: /^Python Runbooks \(/i });
       fireEvent.click(runbooksTabBtn);
 
       expect(screen.getByText(/Python Lakehouse & Architecture Runbooks/i)).toBeDefined();

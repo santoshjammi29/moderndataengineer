@@ -93,27 +93,27 @@ const TAB_AND_VIEW_CASES: TabCase[] = [
   // /code-practice
   {
     url: "/code-practice?db=pyspark",
-    expectedText: /PySpark 3\.4\+ \/ 4\.0/i,
+    expectedText: /Coding Problems[\s\S]*PySpark/i,
   },
   {
     url: "/code-practice?db=sparksql",
-    expectedText: /Spark SQL & Unity/i,
+    expectedText: /Coding Problems[\s\S]*Spark SQL/i,
   },
   {
     url: "/code-practice?db=mssql",
-    expectedText: /MS SQL \/ T-SQL/i,
+    expectedText: /SQL \(T-SQL\)/i,
   },
   {
     url: "/code-practice?db=python",
-    expectedText: /Python \(Pandas & Polars\)/i,
+    expectedText: /Coding Problems[\s\S]*Python/i,
   },
   {
     url: "/code-practice?tab=matrix",
-    expectedText: /Polyglot Engine Translation Matrix/i,
+    expectedText: /Compare Code|Compare Two Engines|Cross-Engine/i,
   },
   {
     url: "/code-practice?tab=runbooks",
-    expectedText: /Python Lakehouse & Architecture Runbooks/i,
+    expectedText: /Python Lakehouse & Architecture Runbooks|Python Runbooks/i,
   },
   {
     url: "/code-practice?tab=databricks",
@@ -121,7 +121,7 @@ const TAB_AND_VIEW_CASES: TabCase[] = [
   },
   {
     url: "/code-practice?tab=unknown_invalid_tab",
-    expectedText: /PySpark 3\.4\+ \/ 4\.0/i,
+    expectedText: /Coding Problems/i,
   },
 
   // /code-practice/databricks
@@ -251,23 +251,27 @@ const TAB_AND_VIEW_CASES: TabCase[] = [
   // /dataops
   {
     url: "/dataops?tab=connectivity",
-    expectedText: /Tool Connectivity & Secrets/i,
+    expectedText: /Connections & Secrets/i,
   },
   {
     url: "/dataops?tab=cicd",
-    expectedText: /CI\/CD Alternatives & Pipelines/i,
+    expectedText: /CI\/CD/i,
   },
   {
     url: "/dataops?tab=lifecycle",
-    expectedText: /Architecture Inception/i,
+    expectedText: /Delivery Lifecycle|Architecture Inception/i,
   },
   {
     url: "/dataops?tab=diagram",
-    expectedText: /Visual Hierarchy/i,
+    expectedText: /Deployment Flow|Visual Hierarchy/i,
+  },
+  {
+    url: "/dataops?tab=recovery",
+    expectedText: /Breaking Schema Change|Recovery/i,
   },
   {
     url: "/dataops?tab=unknown_invalid_tab",
-    expectedText: /Tool Connectivity & Secrets/i,
+    expectedText: /Delivery Lifecycle|Architecture Inception/i,
   },
 
   {
@@ -275,8 +279,16 @@ const TAB_AND_VIEW_CASES: TabCase[] = [
     expectedText: /All Categories|Glossary|Concepts/i,
   },
   {
+    url: "/concepts?view=mindmap",
+    expectedText: /Queries & code/i,
+  },
+  {
     url: "/concepts?view=study",
     expectedText: /Flashcard/i,
+  },
+  {
+    url: "/qa-prep?mode=mock",
+    expectedText: /45-Minute Coding Round/i,
   },
   {
     url: "/concepts?tab=concepts",
@@ -411,7 +423,7 @@ test.describe("Site Link, Redirect, Tab & Navigation Crawl", () => {
 
     // 3. DataOps tab sync + Back/Forward
     await page.goto("/dataops", { waitUntil: "networkidle" });
-    await page.getByRole("button", { name: /2\. CI\/CD Alternatives & Pipelines/i }).click();
+    await page.getByRole("button", { name: /3\. CI\/CD/i }).click();
     await expect(page).toHaveURL(/\/dataops\?tab=cicd/);
     await expect(page.locator("main")).toContainText(/CI\/CD/i);
 
@@ -466,11 +478,13 @@ test.describe("Site Link, Redirect, Tab & Navigation Crawl", () => {
     const practiseLink = mobileNav.getByRole("link", { name: /Practise/i });
     await expect(practiseLink).toHaveAttribute("aria-current", "page");
 
-    const exploreBtn = mobileNav.getByRole("button", { name: /Open all modules menu/i });
-    await expect(exploreBtn).not.toHaveClass(/text-blue-600/);
+    const moreBtn = mobileNav.getByRole("button", { name: /Open More menu/i });
+    await expect(moreBtn).not.toHaveClass(/text-blue-600/);
 
-    await exploreBtn.click();
+    await moreBtn.click();
     const drawer = page.getByRole("dialog", { name: /Study Navigation Drawer/i });
     await expect(drawer).toBeVisible();
+    await expect(drawer).toContainText(/3 · Design/i);
+    await expect(drawer).toContainText(/4 · Operate/i);
   });
 });

@@ -26,45 +26,33 @@ describe("Architecture & Systems Reorder, Word Wrap & Resizable Sidebar Tests", 
     vi.restoreAllMocks();
   });
 
-  it("places Architecture, Whiteboards, and Modern Stack cleanly under Design & Operate and Code Practice + Spark Lab under Practise", () => {
-    const designOperateGroup = NAV_GROUPS.find((g) => g.title === "Design & Operate");
-    expect(designOperateGroup).toBeDefined();
+  it("places System Design, Whiteboards, and Platform Choices under 3 · Design and Coding Problems + Spark Lab + Compare Code under 2 · Practise", () => {
+    const designGroup = NAV_GROUPS.find((g) => g.id === "design");
+    expect(designGroup).toBeDefined();
 
-    const items = designOperateGroup!.items;
-    expect(items.length).toBeGreaterThanOrEqual(4);
-
-    expect(items[0].label).toBe("Architecture");
+    const items = designGroup!.items;
+    expect(items.map((i) => i.label)).toEqual(["System Design", "Whiteboards", "Platform Choices"]);
     expect(items[0].href).toBe("/architecture");
+    expect(items[2].href).toBe("/modern-stack");
+    expect(items[2].pill?.text).toBe("Matrix");
 
-    const modernStackItem = items.find((i) => i.href === "/modern-stack");
-    expect(modernStackItem?.label).toBe("Modern Stack");
-    expect(modernStackItem?.pill?.text).toBe("Matrix");
-
-    // Practise group has Code Practice and Spark Lab
-    const practiseGroup = NAV_GROUPS.find((g) => g.title === "Practise");
+    const practiseGroup = NAV_GROUPS.find((g) => g.id === "practise");
     expect(practiseGroup).toBeDefined();
-    expect(practiseGroup!.items[0].label).toBe("Code Practice");
-    expect(practiseGroup!.items[0].href).toBe("/code-practice");
-    expect(practiseGroup!.items[1].label).toBe("Spark Lab");
-    expect(practiseGroup!.items[1].href).toBe("/spark-engine");
+    expect(practiseGroup!.items.map((i) => i.label)).toEqual(["Coding Problems", "Spark Lab", "Compare Code"]);
   });
 
   it("renders Sidebar with word-wrap enabled classes and resizer handle", () => {
     const { container } = render(<Sidebar />);
-
-    // Check that sidebar aside element is present
     const aside = container.querySelector("aside");
     expect(aside).not.toBeNull();
 
-    // Check that resize separator handle is present
     const resizer = screen.getByRole("separator", { name: /resize nav bar width/i });
     expect(resizer).toBeDefined();
     expect(resizer.getAttribute("title")).toContain("Drag to resize nav bar width");
 
-    // Check word-wrap text styling on navigation items
-    const archLabel = screen.getByText("Architecture");
-    expect(archLabel.className).toContain("break-words");
-    expect(archLabel.className).toContain("whitespace-normal");
+    const designLabel = screen.getByText("System Design");
+    expect(designLabel.className).toContain("break-words");
+    expect(designLabel.className).toContain("whitespace-normal");
   });
 
   it("supports adjusting sidebar width via presets and local storage persistence", () => {
@@ -87,7 +75,7 @@ describe("Architecture & Systems Reorder, Word Wrap & Resizable Sidebar Tests", 
     render(<AllPagesFooter />);
 
     // High signal content remains
-    expect(screen.getByText("Lakehouse Architect Notes")).toBeDefined();
+    expect(screen.getByText("Modern Data Engineer")).toBeDefined();
     expect(screen.getByText("2026 Edition")).toBeDefined();
     expect(screen.getByText(new RegExp(formatContentCount(CONTENT_COUNTS.searchDocuments)))).toBeDefined();
 

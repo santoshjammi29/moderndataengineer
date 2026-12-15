@@ -1,180 +1,126 @@
 import React from "react";
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { ConceptsMindmapView } from "@/components/concepts/concepts-mindmap-view";
-import { buildConceptsMultiLevelTree, TOPIC_PILLARS_CONFIG } from "@/data/concepts-tree-data";
+import {
+  buildConceptsMultiLevelTree,
+  buildConceptMapHierarchy,
+  TOPIC_PILLARS_CONFIG,
+  CONCEPT_MAP_AREAS,
+} from "@/data/concepts-tree-data";
 import { Concept } from "@/types/data";
 
 const mockConcepts: Concept[] = [
   {
-    id: "fab-1",
+    id: "spark-aqe",
+    term: "Adaptive Query Execution (AQE)",
+    category: "SPARK & DATABRICKS",
+    difficulty: "HARD",
+    definition: "Runtime query re-optimization at shuffle boundaries.",
+    explanation: "AQE adjusts join strategy, coalesces partitions, and splits skew at runtime.",
+    keyPoints: ["Dynamic SortMergeJoin to BroadcastHashJoin switch"],
+  },
+  {
+    id: "spark-broadcast-hash-join",
+    term: "Spark Broadcast Hash Join (BHJ)",
+    category: "SPARK & DATABRICKS",
+    difficulty: "MEDIUM",
+    definition: "Broadcasts a small table hash map to every executor.",
+    explanation: "Eliminates shuffling the large fact table.",
+    keyPoints: ["Inspect BroadcastExchange size vs disk Parquet bytes"],
+  },
+  {
+    id: "sql-row-number-vs-rank-vs-dense-rank",
+    term: "ROW_NUMBER() vs. RANK() vs. DENSE_RANK()",
+    category: "SQL SERVER",
+    difficulty: "MEDIUM",
+    definition: "Window ranking functions with distinct tie semantics.",
+    explanation: "Add a deterministic tie-breaker to ROW_NUMBER().",
+    keyPoints: ["ROW_NUMBER requires tie-breaker on equal timestamps"],
+  },
+  {
+    id: "fabric-onelake",
     term: "OneLake",
     category: "FABRIC",
     difficulty: "EASY",
-    definition: "Unified logical data lake for the entire organization.",
-    explanation: "OneLake serves as the single storage repository in Microsoft Fabric.",
-    keyPoints: ["Built on ADLS Gen2", "Cross-workspace shortcuts"],
-  },
-  {
-    id: "fab-2",
-    term: "Direct Lake Mode",
-    category: "FABRIC",
-    difficulty: "ARCHITECT",
-    definition: "Direct memory framing from Delta Parquet into VertiPaq memory.",
-    explanation: "Eliminates data duplication by mapping lakehouse storage into memory.",
-    keyPoints: ["No refresh needed", "Sub-second analytical queries"],
-  },
-  {
-    id: "spark-1",
-    term: "Catalyst Optimizer",
-    category: "SPARK & DATABRICKS",
-    difficulty: "HARD",
-    definition: "Query optimization framework in Apache Spark.",
-    explanation: "Applies rule-based and cost-based optimizations to execution plans.",
-    keyPoints: ["Logical plan trees", "Code generation"],
-  },
-  {
-    id: "dbx-1",
-    term: "Liquid Clustering",
-    category: "DATABRICKS",
-    difficulty: "HARD",
-    definition: "Next-generation flexible data layout mechanism replacing partitioning and Z-Order.",
-    explanation: "Allows clustering on multiple keys without data rewrites.",
-    keyPoints: ["Incremental clustering", "No partition skew"],
+    definition: "Unified SaaS data lake for Microsoft Fabric.",
+    explanation: "Provides Shortcuts across ADLS Gen2 and S3.",
+    keyPoints: ["Zero-copy shortcuts"],
   },
 ];
 
-describe("Concepts Multi-Level Mind Map Data Builder", () => {
-  it("builds topic pillars with subtopics and correct concept mappings", () => {
+describe("Concept Map Hierarchy & Component Tests", () => {
+  beforeEach(() => {
+    window.history.replaceState({}, "", "/concepts?view=mindmap");
+    window.localStorage.clear();
+  });
+  it("groups all 14 preserved domains into 5 starting areas with consistent unique counts", () => {
+    const hierarchy = buildConceptMapHierarchy([...mockConcepts, mockConcepts[0]]);
+    expect(hierarchy.areas.length).toBe(CONCEPT_MAP_AREAS.length);
+    expect(hierarchy.areas.length).toBe(5);
+    expect(hierarchy.domains.length).toBe(TOPIC_PILLARS_CONFIG.length);
+    expect(hierarchy.domains.length).toBe(14);
+    expect(hierarchy.totalUniqueConcepts).toBe(4);
+    const sumAreas = hierarchy.areas.reduce((acc, a) => acc + a.totalCount, 0);
+    expect(sumAreas).toBe(hierarchy.totalUniqueConcepts);
+  });
+
+  it("maintains backward-compatible buildConceptsMultiLevelTree derived from unique hierarchy", () => {
     const tree = buildConceptsMultiLevelTree(mockConcepts);
     expect(tree.length).toBe(TOPIC_PILLARS_CONFIG.length);
-
-    const fabricTopic = tree.find((t) => t.categoryKey === "FABRIC");
-    expect(fabricTopic).toBeDefined();
-    expect(fabricTopic?.totalCount).toBe(2);
-
-    const sparkTopic = tree.find((t) => t.categoryKey === "SPARK & DATABRICKS");
-    expect(sparkTopic).toBeDefined();
-    expect(sparkTopic?.totalCount).toBe(1);
-
-    const dbxTopic = tree.find((t) => t.categoryKey === "DATABRICKS");
-    expect(dbxTopic).toBeDefined();
-    expect(dbxTopic?.totalCount).toBe(1);
-  });
-});
-
-describe("ConceptsMindmapView Component", () => {
-  it("renders Mind Map title, stretch depth controls, and topic nodes", () => {
-    render(<ConceptsMindmapView concepts={mockConcepts} />);
-
-    expect(screen.getByText("Concepts Multi-Level Mind Map")).toBeDefined();
-    expect(screen.getByText("Topics")).toBeDefined();
-    expect(screen.getByText("Subtopics")).toBeDefined();
-    expect(screen.getByText("Full Tree")).toBeDefined();
-    expect(screen.getByText("Deep")).toBeDefined();
-
-    // Check that Level 1 topics are rendered
-    expect(screen.getByText("Microsoft Fabric")).toBeDefined();
-    expect(screen.getByText("Apache Spark Core Engine")).toBeDefined();
-    expect(screen.getByText("Databricks Lakehouse")).toBeDefined();
   });
 
-  it("filters concepts via search bar input and highlights matching paths", () => {
+  it("renders single compact toolbar (Find a concept, Map/Outline, Reset, Full screen) and 5 starting areas", () => {
     render(<ConceptsMindmapView concepts={mockConcepts} />);
 
-    const searchInput = screen.getByPlaceholderText(/Search concepts across the multi-level tree/i);
-    fireEvent.change(searchInput, { target: { value: "Liquid Clustering" } });
+    expect(screen.getByLabelText("Find a concept")).toBeDefined();
+    expect(screen.getByRole("button", { name: /^Map$/i })).toBeDefined();
+    expect(screen.getByRole("button", { name: /^Outline$/i })).toBeDefined();
+    expect(screen.getByRole("button", { name: /Reset/i })).toBeDefined();
+    expect(screen.getByRole("button", { name: /Full screen/i })).toBeDefined();
 
-    // Should find Liquid Clustering
-    expect(screen.getByText("Liquid Clustering")).toBeDefined();
+    expect(screen.getByText("Queries & code")).toBeDefined();
+    expect(screen.getByText("Modelling & storage")).toBeDefined();
+    expect(screen.getByText("Pipelines & compute")).toBeDefined();
+    expect(screen.getByText("Analytics & BI")).toBeDefined();
+    expect(screen.getByText("Architecture & scale")).toBeDefined();
   });
 
-  it("opens Concept Detail Inspector when a concept node is clicked", () => {
+  it("supports Benchmark Journey 1: search AQE -> expand Spark Internals -> Query optimisation -> open broadcast decision", () => {
     render(<ConceptsMindmapView concepts={mockConcepts} />);
+    const input = screen.getByLabelText("Find a concept");
+    fireEvent.focus(input);
+    fireEvent.change(input, { target: { value: "AQE" } });
 
-    // Click on OneLake
-    const onelakeNode = screen.getByText("OneLake");
-    fireEvent.click(onelakeNode);
+    const option = screen.getByRole("option", { name: /Adaptive Query Execution/i });
+    fireEvent.mouseDown(option);
 
-    // Inspector dialog should be displayed with title and definition
-    const dialog = screen.getByRole("dialog");
-    expect(dialog).toBeDefined();
-    expect(screen.getAllByRole("heading", { name: "OneLake" }).length).toBe(2);
-    expect(screen.getByText("Official Definition")).toBeDefined();
-    expect(screen.getAllByText("Unified logical data lake for the entire organization.").length).toBe(2);
-    expect(screen.getByText("Practice in Q&A")).toBeDefined();
-
-    // Close button should dismiss the inspector
-    const closeBtn = screen.getByLabelText("Close Inspector");
-    fireEvent.click(closeBtn);
-
-    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByText(/Pipelines & compute → Spark Internals → Query optimisation/i)).toBeDefined();
+    const problemLink = screen.getByRole("link", { name: /Attempt the broadcast decision/i });
+    expect(problemLink.getAttribute("href")).toContain("/architecture?card=arch-spec-0001");
+    expect(problemLink.getAttribute("href")).toContain("from=mindmap");
+    expect(problemLink.getAttribute("href")).toContain("concept=spark-aqe");
   });
 
-  it("supports previous and next item navigation in focus mode via buttons and arrow keys", () => {
+  it("supports Benchmark Journey 2: browse Queries & code -> SQL Server -> Window functions -> ROW_NUMBER -> tied timestamp problem", () => {
     render(<ConceptsMindmapView concepts={mockConcepts} />);
 
-    // Click on OneLake (first concept in Fabric topic)
-    const onelakeNode = screen.getByText("OneLake");
-    fireEvent.click(onelakeNode);
+    fireEvent.click(screen.getByText("Queries & code"));
+    fireEvent.click(screen.getByText("SQL Server"));
+    fireEvent.click(screen.getByText("Window functions"));
+    fireEvent.click(screen.getByText("ROW_NUMBER() vs. RANK() vs. DENSE_RANK()"));
 
-    // Dialog should be open with OneLake
-    const dialog = screen.getByRole("dialog");
-    expect(dialog).toBeDefined();
-    expect(screen.getByText(/1 of 4/i)).toBeDefined();
-
-    // The Previous buttons should be disabled on first item
-    const prevIconBtn = screen.getByRole("button", { name: "Previous Concept" });
-    expect((prevIconBtn as HTMLButtonElement).disabled).toBe(true);
-
-    // Click Next button in footer
-    const nextBtn = screen.getByRole("button", { name: "Next" });
-    expect((nextBtn as HTMLButtonElement).disabled).toBe(false);
-    fireEvent.click(nextBtn);
-
-    // Should now show Direct Lake Mode (second concept)
-    expect(screen.getByText(/2 of 4/i)).toBeDefined();
-    expect(screen.getAllByRole("heading", { name: "Direct Lake Mode" }).length).toBeGreaterThan(0);
-
-    // Navigate to next via keyboard ArrowRight
-    fireEvent.keyDown(window, { key: "ArrowRight" });
-    // Should now show Catalyst Optimizer (third concept)
-    expect(screen.getByText(/3 of 4/i)).toBeDefined();
-    expect(screen.getAllByRole("heading", { name: "Catalyst Optimizer" }).length).toBeGreaterThan(0);
-
-    // Navigate back via keyboard ArrowLeft
-    fireEvent.keyDown(window, { key: "ArrowLeft" });
-    expect(screen.getByText(/2 of 4/i)).toBeDefined();
-    expect(screen.getAllByRole("heading", { name: "Direct Lake Mode" }).length).toBeGreaterThan(0);
-
-    // Navigate back to first via Prev button in footer
-    const prevBtn = screen.getByRole("button", { name: "Prev" });
-    fireEvent.click(prevBtn);
-    expect(screen.getByText(/1 of 4/i)).toBeDefined();
-    expect(screen.getAllByRole("heading", { name: "OneLake" }).length).toBeGreaterThan(0);
-
-    // Press Escape to close modal
-    fireEvent.keyDown(window, { key: "Escape" });
-    expect(screen.queryByRole("dialog")).toBeNull();
+    const solveLink = screen.getByRole("link", { name: /Solve the tied timestamp example/i });
+    expect(solveLink.getAttribute("href")).toContain("/code-practice?db=mssql&id=mssql-latest-order-ties");
+    expect(solveLink.getAttribute("href")).toContain("from=mindmap");
   });
 
-  it("toggles stretch depth to Topics Only", () => {
-    render(<ConceptsMindmapView concepts={mockConcepts} />);
+  it("supports mobile drill-down Outline mode without drag or pinch gestures", () => {
+    render(<ConceptsMindmapView concepts={mockConcepts} initialLayoutMode="outline" />);
 
-    const l1Btn = screen.getByText("Topics");
-    fireEvent.click(l1Btn);
-
-    // In Topics mode, topic nodes are rendered, but concepts are collapsed
-    expect(screen.getByText("Microsoft Fabric")).toBeDefined();
-  });
-
-  it("toggles stretch depth to Deep with inline mechanism", () => {
-    render(<ConceptsMindmapView concepts={mockConcepts} />);
-
-    const l4Btn = screen.getByText("Deep");
-    fireEvent.click(l4Btn);
-
-    // Deep mechanism preview should appear
-    expect(screen.getAllByText("Deep Mechanism:").length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByText("Analytics & BI"));
+    expect(screen.getByText(/Back to all 5 areas/i)).toBeDefined();
+    fireEvent.click(screen.getByText("Microsoft Fabric"));
+    expect(screen.getByText(/Back to Analytics & BI/i)).toBeDefined();
   });
 });

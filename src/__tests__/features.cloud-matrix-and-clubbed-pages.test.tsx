@@ -50,61 +50,57 @@ describe("Cloud × Table Matrix First & Consolidated Clubbed Pages Verification"
       ).toBe(false);
     });
 
-    it("verifies Cloud × Table Compatibility is cataloged in ALL_FLAT_PAGES_AND_SUBPAGES", () => {
+    it("verifies Platform Choices · Compatibility is cataloged in ALL_FLAT_PAGES_AND_SUBPAGES", () => {
       const compatPage = ALL_FLAT_PAGES_AND_SUBPAGES.find(
         (p) => p.href === "/modern-stack?tab=compatibility"
       );
       expect(compatPage).toBeDefined();
-      expect(compatPage?.label).toBe("Cloud × Table Compatibility");
-      expect(compatPage?.category).toBe("Design & Operate");
+      expect(compatPage?.label).toBe("Platform Choices · Compatibility");
+      expect(compatPage?.category).toBe("3 · Design");
     });
   });
 
   describe("2. Coding Pages Cleanly Cataloged & Clubbed", () => {
-    it("clubs code practice drills under Practise and cheat sheets under Build and operate", () => {
-      const practiseGroup = NAV_GROUPS.find((g) => g.title === "Practise");
+    it("places Coding Problems under 2 · Practise and Troubleshooting under 4 · Operate", () => {
+      const practiseGroup = NAV_GROUPS.find((g) => g.id === "practise");
       expect(practiseGroup).toBeDefined();
+      expect(practiseGroup?.items.map((s) => s.label)).toContain("Coding Problems");
 
-      const practiseLabels = practiseGroup?.items.map((s) => s.label) || [];
-      expect(practiseLabels).toContain("Code Practice");
-
-      const designOperateGroup = NAV_GROUPS.find((g) => g.title === "Design & Operate");
-      expect(designOperateGroup).toBeDefined();
-
-      const buildLabels = designOperateGroup?.items.map((s) => s.label) || [];
-      expect(buildLabels).toContain("Cheat Sheets");
+      const operateGroup = NAV_GROUPS.find((g) => g.id === "operate");
+      expect(operateGroup).toBeDefined();
+      expect(operateGroup?.items.map((s) => s.label)).toContain("Troubleshooting");
     });
 
-    it("assigns Category 'Practise' to flat code drills in catalog", () => {
+    it("assigns Category '2 · Practise' to flat code drills in catalog", () => {
       const codePages = ALL_FLAT_PAGES_AND_SUBPAGES.filter(
-        (p) => p.category === "Practise"
+        (p) => p.category === "2 · Practise"
       );
       expect(codePages.length).toBeGreaterThanOrEqual(7);
 
       const hrefs = codePages.map((p) => p.href);
-      expect(hrefs).toContain("/code-practice?db=pyspark");
-      expect(hrefs).toContain("/code-practice?db=sparksql");
       expect(hrefs).toContain("/code-practice?db=mssql");
       expect(hrefs).toContain("/code-practice?db=python");
+      expect(hrefs).toContain("/code-practice?db=pyspark");
+      expect(hrefs).toContain("/code-practice?db=sparksql");
       expect(hrefs).toContain("/code-practice/databricks");
     });
   });
 
   describe("3. Concepts Pages Cleanly Cataloged & Clubbed", () => {
-    it("clubs glossary and mind map under Concepts in Learn", () => {
-      const learnGroup = NAV_GROUPS.find((g) => g.title === "Learn");
+    it("clubs Glossary, Concept Map, and Flashcards under Concepts in 1 · Learn", () => {
+      const learnGroup = NAV_GROUPS.find((g) => g.id === "learn");
       expect(learnGroup).toBeDefined();
 
       const conceptsItem = learnGroup?.items.find((s) => s.label === "Concepts");
       expect(conceptsItem).toBeDefined();
-      expect(conceptsItem?.subItems?.map((s) => s.label)).toContain("Mind Map");
+      expect(conceptsItem?.subItems?.map((s) => s.label)).toEqual(["Glossary", "Concept Map", "Flashcards"]);
     });
 
-    it("assigns Category 'Learn' to flat concepts subpages in catalog", () => {
+    it("assigns Category '1 · Learn' to flat concepts subpages in catalog", () => {
       const conceptPages = ALL_FLAT_PAGES_AND_SUBPAGES.filter(
-        (p) => p.category === "Learn"
+        (p) => p.category === "1 · Learn"
       );
-      expect(conceptPages.length).toBeGreaterThanOrEqual(3);
+      expect(conceptPages.length).toBeGreaterThanOrEqual(4);
 
       const hrefs = conceptPages.map((p) => p.href);
       expect(hrefs).toContain("/concepts");
@@ -112,22 +108,16 @@ describe("Cloud × Table Matrix First & Consolidated Clubbed Pages Verification"
     });
   });
 
-  describe("4. Platform & Architecture Pages Cleanly Clubbed Together", () => {
-    it("clubs Architecture scenarios and Spark lab under Practise, and Modern Stack and DataOps under Build and operate", () => {
-      const practiseGroup = NAV_GROUPS.find((g) => g.title === "Practise");
-      expect(practiseGroup).toBeDefined();
+  describe("4. Platform & Architecture Pages Cleanly Separated by Learner Intent", () => {
+    it("places Coding/Spark/Compare under 2 · Practise, Design under 3 · Design, and Operate under 4 · Operate", () => {
+      const practiseGroup = NAV_GROUPS.find((g) => g.id === "practise");
+      expect(practiseGroup?.items.map((s) => s.href)).toEqual(["/code-practice", "/spark-engine", "/code-practice?tab=matrix"]);
 
-      const practiseHrefs = practiseGroup?.items.map((s) => s.href) || [];
-      expect(practiseHrefs).toContain("/code-practice");
-      expect(practiseHrefs).toContain("/spark-engine");
+      const designGroup = NAV_GROUPS.find((g) => g.id === "design");
+      expect(designGroup?.items.map((s) => s.href)).toEqual(["/architecture", "/whiteboards", "/modern-stack"]);
 
-      const designOperateGroup = NAV_GROUPS.find((g) => g.title === "Design & Operate");
-      expect(designOperateGroup).toBeDefined();
-
-      const buildHrefs = designOperateGroup?.items.map((s) => s.href) || [];
-      expect(buildHrefs).toContain("/architecture");
-      expect(buildHrefs).toContain("/modern-stack");
-      expect(buildHrefs).toContain("/dataops");
+      const operateGroup = NAV_GROUPS.find((g) => g.id === "operate");
+      expect(operateGroup?.items.map((s) => s.href)).toEqual(["/cheat-sheet", "/dataops", "/modern-stack?tab=cost"]);
     });
   });
 
@@ -139,64 +129,49 @@ describe("Cloud × Table Matrix First & Consolidated Clubbed Pages Verification"
     });
   });
 
-  describe("6. Q&A & Interview Prep Cleanly Clubbed Together", () => {
-    it("clubs Interview Practice and Company Research under Assess and explore careers", () => {
-      const careerGroup = NAV_GROUPS.find((g) => g.title === "Career & Workspace");
-      expect(careerGroup).toBeDefined();
+  describe("6. Interviews Section Cleanly Ordered", () => {
+    it("places Interview Questions, Mock Interviews, and Company Research under 5 · Interviews", () => {
+      const interviewsGroup = NAV_GROUPS.find((g) => g.id === "interviews");
+      expect(interviewsGroup).toBeDefined();
+      expect(interviewsGroup?.items.map((s) => s.href)).toEqual(["/qa-prep", "/qa-prep?mode=mock", "/company-research"]);
 
-      const hrefs = careerGroup?.items.map((s) => s.href) || [];
-      expect(hrefs).toContain("/qa-prep");
-      expect(hrefs).toContain("/company-research");
-
-      // Verify Career Curricula is unified under Guided Learning in Learn
-      const learnGroup = NAV_GROUPS.find((g) => g.title === "Learn");
+      const learnGroup = NAV_GROUPS.find((g) => g.id === "learn");
       const guidedItem = learnGroup?.items.find((i) => i.href === "/guided-learning");
-      expect(guidedItem?.subItems?.map((s) => s.label)).toContain("Career Curricula");
+      expect(guidedItem?.subItems?.map((s) => s.label)).toContain("By Role");
     });
 
-    it("assigns Category 'Career & Workspace' to Interview Practice Bank and Target Company Intel", () => {
+    it("assigns Category '5 · Interviews' to Interview Questions, Mock Interviews, and Company Research", () => {
       const qaPages = ALL_FLAT_PAGES_AND_SUBPAGES.filter(
-        (p) => p.category === "Career & Workspace"
+        (p) => p.category === "5 · Interviews"
       );
-      expect(qaPages.length).toBeGreaterThanOrEqual(2);
-
-      const hrefs = qaPages.map((p) => p.href);
-      expect(hrefs).toContain("/qa-prep");
-      expect(hrefs).toContain("/company-research");
+      expect(qaPages.length).toBe(3);
+      expect(qaPages.map((p) => p.href)).toEqual(["/qa-prep", "/qa-prep?mode=mock", "/company-research"]);
     });
   });
 
-  describe("7. Simple Left Side Nav Bar Rendering (Un-nested)", () => {
-    it("renders all simplified navigation groups and flat direct links without nested sub-trees", () => {
+  describe("7. Left Side Nav Bar Rendering", () => {
+    it("renders all 5 ordered curriculum sections plus Home and Utilities", () => {
       render(<Sidebar />);
 
-      // 5 Streamlined Pillar Groups
-      expect(screen.getByText("Start")).toBeDefined();
-      expect(screen.getByText("Learn")).toBeDefined();
-      expect(screen.getByText("Practise")).toBeDefined();
-      expect(screen.getByText("Design & Operate")).toBeDefined();
-      expect(screen.getByText("Career & Workspace")).toBeDefined();
+      expect(screen.getAllByText("Home").length).toBeGreaterThanOrEqual(1);
+      expect(screen.getByText("1 · Learn")).toBeDefined();
+      expect(screen.getByText("2 · Practise")).toBeDefined();
+      expect(screen.getByText("3 · Design")).toBeDefined();
+      expect(screen.getByText("4 · Operate")).toBeDefined();
+      expect(screen.getByText("5 · Interviews")).toBeDefined();
+      expect(screen.getByText("Utilities")).toBeDefined();
 
-      // Flat direct navigation pages
-      expect(screen.getByText("Modern Stack")).toBeDefined();
-      expect(screen.getByText("Architecture")).toBeDefined();
+      expect(screen.getByText("Platform Choices")).toBeDefined();
+      expect(screen.getByText("System Design")).toBeDefined();
       expect(screen.getByText("Spark Lab")).toBeDefined();
       expect(screen.getByText("DataOps")).toBeDefined();
       expect(screen.getAllByText("Concepts")[0]).toBeDefined();
-      expect(screen.getByText("Code Practice")).toBeDefined();
-      expect(screen.getByText("Cheat Sheets")).toBeDefined();
-      expect(screen.getByText("Interview Practice")).toBeDefined();
-      expect(screen.getByText("Guided Learning")).toBeDefined();
+      expect(screen.getByText("Coding Problems")).toBeDefined();
+      expect(screen.getByText("Troubleshooting")).toBeDefined();
+      expect(screen.getByText("Interview Questions")).toBeDefined();
+      expect(screen.getByText("Learning Paths")).toBeDefined();
       expect(screen.getByText("Company Research")).toBeDefined();
-      expect(screen.getByText("My Studio")).toBeDefined();
-
-      // Verify Concepts Mind Map is unified under Concepts
-      const conceptsItem = NAV_GROUPS.find((g) => g.title === "Learn")?.items.find((i) => i.label === "Concepts");
-      expect(conceptsItem?.subItems?.map((s) => s.label)).toContain("Mind Map");
-
-      // Verify Career Curricula is unified under Guided Learning
-      const guidedItem = NAV_GROUPS.find((g) => g.title === "Learn")?.items.find((i) => i.label === "Guided Learning");
-      expect(guidedItem?.subItems?.map((s) => s.label)).toContain("Career Curricula");
+      expect(screen.getAllByText("My Studio")[0]).toBeDefined();
     });
   });
 

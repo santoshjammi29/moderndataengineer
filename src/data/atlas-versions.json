@@ -10,7 +10,8 @@
     "source": "Fixture repository",
     "target": "Local ledger file",
     "edge": "Provides deterministic test input",
-    "risk": "Fixture drift invalidates comparisons."
+    "risk": "Fixture drift invalidates comparisons.",
+    "answerChangingDiff": "Version-sensitive behavior: Spark 3.2+ enables AQE by default; Delta 3.2+ enables Deletion Vectors & Liquid Clustering (replacing legacy Hive partitioning + Z-ORDER); Airflow 3.0 replaces execution_date with logical_date & Asset-driven scheduling."
   },
   {
     "id": "V01",
@@ -23,7 +24,8 @@
     "source": "Local ledger file",
     "target": "Transaction parser",
     "edge": "Reads source rows",
-    "risk": "Malformed rows can disappear from totals."
+    "risk": "Malformed rows can disappear from totals.",
+    "answerChangingDiff": "Version-sensitive behavior: Spark 3.2+ enables AQE by default; Delta 3.2+ enables Deletion Vectors & Liquid Clustering (replacing legacy Hive partitioning + Z-ORDER); Airflow 3.0 replaces execution_date with logical_date & Asset-driven scheduling."
   },
   {
     "id": "V02",
@@ -36,7 +38,8 @@
     "source": "Transaction parser",
     "target": "Ledger database",
     "edge": "Commits validated transactions",
-    "risk": "Duplicate events may be counted twice."
+    "risk": "Duplicate events may be counted twice.",
+    "answerChangingDiff": "Version-sensitive behavior: Spark 3.2+ enables AQE by default; Delta 3.2+ enables Deletion Vectors & Liquid Clustering (replacing legacy Hive partitioning + Z-ORDER); Airflow 3.0 replaces execution_date with logical_date & Asset-driven scheduling."
   },
   {
     "id": "V03",
@@ -49,7 +52,8 @@
     "source": "ETL runner",
     "target": "Transaction parser",
     "edge": "Controls replay by batch ID",
-    "risk": "A retry can publish a batch twice."
+    "risk": "A retry can publish a batch twice.",
+    "answerChangingDiff": "Version-sensitive behavior: Spark 3.2+ enables AQE by default; Delta 3.2+ enables Deletion Vectors & Liquid Clustering (replacing legacy Hive partitioning + Z-ORDER); Airflow 3.0 replaces execution_date with logical_date & Asset-driven scheduling."
   },
   {
     "id": "V04",
@@ -62,7 +66,8 @@
     "source": "Ledger database",
     "target": "Spark processing",
     "edge": "Supplies a partitioned extract",
-    "risk": "Skew can overload a single executor."
+    "risk": "Skew can overload a single executor.",
+    "answerChangingDiff": "Version-sensitive behavior: Spark 3.2+ enables AQE by default; Delta 3.2+ enables Deletion Vectors & Liquid Clustering (replacing legacy Hive partitioning + Z-ORDER); Airflow 3.0 replaces execution_date with logical_date & Asset-driven scheduling."
   },
   {
     "id": "V05",
@@ -75,7 +80,8 @@
     "source": "Spark processing",
     "target": "Daily balances",
     "edge": "Aggregates account activity",
-    "risk": "An incorrect join grain changes reported totals."
+    "risk": "An incorrect join grain changes reported totals.",
+    "answerChangingDiff": "Version-sensitive behavior: Spark 3.2+ enables AQE by default; Delta 3.2+ enables Deletion Vectors & Liquid Clustering (replacing legacy Hive partitioning + Z-ORDER); Airflow 3.0 replaces execution_date with logical_date & Asset-driven scheduling."
   },
   {
     "id": "V06",
@@ -88,7 +94,8 @@
     "source": "Spark processing",
     "target": "Delta ledger",
     "edge": "Publishes versioned data",
-    "risk": "Concurrent writes may require a safe retry."
+    "risk": "Concurrent writes may require a safe retry.",
+    "answerChangingDiff": "Version-sensitive behavior: Spark 3.2+ enables AQE by default; Delta 3.2+ enables Deletion Vectors & Liquid Clustering (replacing legacy Hive partitioning + Z-ORDER); Airflow 3.0 replaces execution_date with logical_date & Asset-driven scheduling."
   },
   {
     "id": "V07",
@@ -101,7 +108,8 @@
     "source": "Delta ledger",
     "target": "Curated products",
     "edge": "Provides replayable source history",
-    "risk": "A schema change can break downstream contracts."
+    "risk": "A schema change can break downstream contracts.",
+    "answerChangingDiff": "Version-sensitive behavior: Spark 3.2+ enables AQE by default; Delta 3.2+ enables Deletion Vectors & Liquid Clustering (replacing legacy Hive partitioning + Z-ORDER); Airflow 3.0 replaces execution_date with logical_date & Asset-driven scheduling."
   },
   {
     "id": "V08",
@@ -114,7 +122,8 @@
     "source": "Ledger database",
     "target": "CDC applier",
     "edge": "Emits changes with source positions",
-    "risk": "Late or out-of-order updates can corrupt history."
+    "risk": "Late or out-of-order updates can corrupt history.",
+    "answerChangingDiff": "Version-sensitive behavior: Spark 3.2+ enables AQE by default; Delta 3.2+ enables Deletion Vectors & Liquid Clustering (replacing legacy Hive partitioning + Z-ORDER); Airflow 3.0 replaces execution_date with logical_date & Asset-driven scheduling."
   },
   {
     "id": "V09",
@@ -127,7 +136,8 @@
     "source": "Scheduled DAG",
     "target": "CDC applier",
     "edge": "Schedules incremental intervals",
-    "risk": "Overlapping backfills can exceed source capacity."
+    "risk": "Overlapping backfills can exceed source capacity.",
+    "answerChangingDiff": "Version-sensitive behavior: Spark 3.2+ enables AQE by default; Delta 3.2+ enables Deletion Vectors & Liquid Clustering (replacing legacy Hive partitioning + Z-ORDER); Airflow 3.0 replaces execution_date with logical_date & Asset-driven scheduling."
   },
   {
     "id": "V10",
@@ -140,7 +150,8 @@
     "source": "CDC applier",
     "target": "Fraud stream",
     "edge": "Supplies transaction change events",
-    "risk": "Late events and sink retries affect alerts."
+    "risk": "Late events and sink retries affect alerts.",
+    "answerChangingDiff": "Version-sensitive behavior: Spark 3.2+ enables AQE by default; Delta 3.2+ enables Deletion Vectors & Liquid Clustering (replacing legacy Hive partitioning + Z-ORDER); Airflow 3.0 replaces execution_date with logical_date & Asset-driven scheduling."
   },
   {
     "id": "V11",
@@ -153,7 +164,8 @@
     "source": "Execution telemetry",
     "target": "Spark processing",
     "edge": "Informs join and partition tuning",
-    "risk": "A faster plan may silently change the output grain."
+    "risk": "A faster plan may silently change the output grain.",
+    "answerChangingDiff": "Version-sensitive behavior: Spark 3.2+ enables AQE by default; Delta 3.2+ enables Deletion Vectors & Liquid Clustering (replacing legacy Hive partitioning + Z-ORDER); Airflow 3.0 replaces execution_date with logical_date & Asset-driven scheduling."
   },
   {
     "id": "V12",
@@ -166,7 +178,8 @@
     "source": "Catalog policies",
     "target": "Curated products",
     "edge": "Authorize reads of governed tables",
-    "risk": "Uncontrolled export paths can bypass table rules."
+    "risk": "Uncontrolled export paths can bypass table rules.",
+    "answerChangingDiff": "Version-sensitive behavior: Spark 3.2+ enables AQE by default; Delta 3.2+ enables Deletion Vectors & Liquid Clustering (replacing legacy Hive partitioning + Z-ORDER); Airflow 3.0 replaces execution_date with logical_date & Asset-driven scheduling."
   },
   {
     "id": "V13",
@@ -179,7 +192,8 @@
     "source": "Release pipeline",
     "target": "Scheduled DAG",
     "edge": "Promotes the versioned workflow",
-    "risk": "Partial promotion can mix incompatible versions."
+    "risk": "Partial promotion can mix incompatible versions.",
+    "answerChangingDiff": "Version-sensitive behavior: Spark 3.2+ enables AQE by default; Delta 3.2+ enables Deletion Vectors & Liquid Clustering (replacing legacy Hive partitioning + Z-ORDER); Airflow 3.0 replaces execution_date with logical_date & Asset-driven scheduling."
   },
   {
     "id": "V14",
@@ -192,7 +206,8 @@
     "source": "Scheduled DAG",
     "target": "Freshness monitor",
     "edge": "Emits interval completion evidence",
-    "risk": "A healthy job can still publish stale data."
+    "risk": "A healthy job can still publish stale data.",
+    "answerChangingDiff": "Version-sensitive behavior: Spark 3.2+ enables AQE by default; Delta 3.2+ enables Deletion Vectors & Liquid Clustering (replacing legacy Hive partitioning + Z-ORDER); Airflow 3.0 replaces execution_date with logical_date & Asset-driven scheduling."
   },
   {
     "id": "V15",
@@ -205,7 +220,8 @@
     "source": "Compute usage",
     "target": "Cost allocation",
     "edge": "Provides metered workload records",
-    "risk": "Idle costs can distort product-level estimates."
+    "risk": "Idle costs can distort product-level estimates.",
+    "answerChangingDiff": "Version-sensitive behavior: Spark 3.2+ enables AQE by default; Delta 3.2+ enables Deletion Vectors & Liquid Clustering (replacing legacy Hive partitioning + Z-ORDER); Airflow 3.0 replaces execution_date with logical_date & Asset-driven scheduling."
   },
   {
     "id": "V16",
@@ -218,7 +234,8 @@
     "source": "Delta ledger",
     "target": "Recovery environment",
     "edge": "Supplies retained restore inputs",
-    "risk": "Missing dependencies can invalidate a restore."
+    "risk": "Missing dependencies can invalidate a restore.",
+    "answerChangingDiff": "Version-sensitive behavior: Spark 3.2+ enables AQE by default; Delta 3.2+ enables Deletion Vectors & Liquid Clustering (replacing legacy Hive partitioning + Z-ORDER); Airflow 3.0 replaces execution_date with logical_date & Asset-driven scheduling."
   },
   {
     "id": "V17",
@@ -231,7 +248,8 @@
     "source": "Authorized policy index",
     "target": "Policy retrieval",
     "edge": "Returns evidence within the user access scope",
-    "risk": "Revoked policy content may remain in an index."
+    "risk": "Revoked policy content may remain in an index.",
+    "answerChangingDiff": "Version-sensitive behavior: Spark 3.2+ enables AQE by default; Delta 3.2+ enables Deletion Vectors & Liquid Clustering (replacing legacy Hive partitioning + Z-ORDER); Airflow 3.0 replaces execution_date with logical_date & Asset-driven scheduling."
   },
   {
     "id": "V18",
@@ -244,6 +262,7 @@
     "source": "Product owners",
     "target": "Service objectives",
     "edge": "Assign ownership and acceptance thresholds",
-    "risk": "An unowned dependency can invalidate recovery goals."
+    "risk": "An unowned dependency can invalidate recovery goals.",
+    "answerChangingDiff": "Version-sensitive behavior: Spark 3.2+ enables AQE by default; Delta 3.2+ enables Deletion Vectors & Liquid Clustering (replacing legacy Hive partitioning + Z-ORDER); Airflow 3.0 replaces execution_date with logical_date & Asset-driven scheduling."
   }
 ]

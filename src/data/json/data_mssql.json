@@ -1,5 +1,693 @@
 [
   {
+    "id": "mssql-latest-order-ties",
+    "problemId": "cdc-latest-live-order",
+    "title": "Latest Live Status per Order (Ties, Deletes, Conflicts & Replay)",
+    "level": "intermediate",
+    "category": "Window Functions & CDC",
+    "description": "Compute the latest live order state from full-state CDC events with timestamp ties, out-of-order deletes, NULL keys, and conflicting payloads.",
+    "brief": "Produce the latest live status per order from full-state events for one UTC date (arrival order). Event time wins, then larger seq within a timestamp. Identical replays are harmless. A winning DELETE suppresses the order. Quarantine NULL keys. If the winning (order_id, utc, seq) has conflicting payloads, quarantine the conflict and hold the order.",
+    "schemaOrSignature": "order_events(order_id VARCHAR(32) NULL, utc CHAR(5), seq INT, op VARCHAR(10), status VARCHAR(20) NULL)",
+    "fixture": "order_id | utc   | seq | op     | status\nA        | 10:00 | 1   | UPSERT | NEW\nA        | 10:03 | 3   | UPSERT | PAID\nA        | 10:03 | 2   | UPSERT | HELD\nA        | 10:03 | 3   | UPSERT | PAID\nB        | 10:01 | 1   | UPSERT | NEW\nB        | 10:04 | 2   | DELETE | NULL\nB        | 10:02 | 1   | UPSERT | HELD\nNULL     | 10:05 | 1   | UPSERT | NEW",
+    "expectedOutput": "Live orders (1 row):\norder_id | utc   | seq | status\nA        | 10:03 | 3   | PAID\n\nQuarantine (1 invalid-key row):\nNULL     | 10:05 | 1   | UPSERT | NEW\n\nSuppressed (deleted): B stays deleted.\nReplay invariance: Reversing arrival order or replaying the batch leaves live output identical.",
+    "orderingRule": "Partition by order_id; rank by utc DESC, seq DESC using DENSE_RANK() after DISTINCT deduplication of exact replays.",
+    "hints": [
+      "Separate NULL order_id rows into quarantine first so they never merge into one NULL partition.",
+      "Do NOT filter WHERE op <> 'DELETE' before ranking, or Order B's older 10:02 HELD row will resurrect.",
+      "Use DENSE_RANK() = 1 over DISTINCT (order_id, utc, seq, op, status) so conflicting payloads at the winning key produce COUNT(*) > 1 and can be quarantined instead of falling back to seq 2."
+    ],
+    "code": "-- Exact live output + conflict hold (T-SQL / ANSI SQL)\nWITH dedup_exact AS (\n    SELECT DISTINCT order_id, utc, seq, op, status\n    FROM order_events\n    WHERE order_id IS NOT NULL\n),\nranked AS (\n    SELECT\n        order_id, utc, seq, op, status,\n        DENSE_RANK() OVER (\n            PARTITION BY order_id\n            ORDER BY utc DESC, seq DESC\n        ) AS dr\n    FROM dedup_exact\n),\nwinning_key_stats AS (\n    SELECT order_id, COUNT(*) AS payload_variants\n    FROM ranked\n    WHERE dr = 1\n    GROUP BY order_id\n)\nSELECT r.order_id, r.utc, r.seq, r.status\nFROM ranked r\nINNER JOIN winning_key_stats s ON r.order_id = s.order_id\nWHERE r.dr = 1\n  AND s.payload_variants = 1\n  AND r.op <> 'DELETE'\nORDER BY r.order_id;",
+    "wrongSolution": {
+      "title": "Pre-filtering deletes and ranking by timestamp only",
+      "code": "SELECT order_id, utc, seq, status\nFROM (\n    SELECT *, ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY utc DESC) AS rn\n    FROM order_events\n    WHERE order_id IS NOT NULL AND op <> 'DELETE'\n) t\nWHERE rn = 1;",
+      "failingCase": "Resurrects Order B at (10:02, seq 1, HELD) because the 10:04 DELETE was dropped before ranking, and can nondeterministically return HELD (seq 2) instead of PAID (seq 3) for Order A at 10:03."
+    },
+    "alternative": {
+      "title": "Separate conflict quarantine query",
+      "code": "-- Quarantine invalid keys and conflicting winning payloads\nSELECT order_id, utc, seq, op, status, 'NULL_KEY' AS reason\nFROM order_events WHERE order_id IS NULL\nUNION ALL\nSELECT r.order_id, r.utc, r.seq, r.op, r.status, 'CONFLICTING_PAYLOAD' AS reason\nFROM ranked r\nINNER JOIN winning_key_stats s ON r.order_id = s.order_id\nWHERE r.dr = 1 AND s.payload_variants > 1;",
+      "tradeoff": "Makes reconciliation explicit and prevents silent fallback to seq 2 when upstream emits conflicting payloads for the same (order_id, utc, seq)."
+    },
+    "complexityOrPhysicalWork": "One hash/sort distinct + one Window Spool / Segment sort partitioned by order_id (O(N log N)); an index on (order_id, utc DESC, seq DESC) eliminates the sort.",
+    "assertions": [
+      "Returns exactly [('A', '10:03', 3, 'PAID')] on the 8-row fixture.",
+      "Reversing arrival order and duplicating every row yields identical output.",
+      "Adding ('A','10:03',3,'UPSERT','CANCELLED') yields 0 live rows for A and 2 rows in conflict quarantine."
+    ],
+    "followUps": [
+      {
+        "level": "L1",
+        "prompt": "Why can ORDER BY utc DESC alone return HELD for Order A, and why does filtering op <> 'DELETE' before ranking resurrect Order B?",
+        "answer": "At 10:03 UTC, Order A has seq=3 (PAID) and seq=2 (HELD); without seq DESC as a tie-breaker, Spark/SQL may pick seq=2 depending on shuffle order. Filtering DELETE before ranking removes B's 10:04 DELETE so B's older 10:02 HELD becomes rank 1."
+      },
+      {
+        "level": "L2",
+        "prompt": "A conflicting row arrives: (A, 10:03, 3, UPSERT, CANCELLED). What is the safe contract?",
+        "answer": "Never fall back silently to seq=2 (HELD) and never pick arbitrarily between PAID and CANCELLED. Count distinct (op, status) payloads at the winning (order_id, utc, seq) key using DENSE_RANK() = 1; when count > 1, route both rows to conflict_quarantine and hold Order A for reconciliation."
+      },
+      {
+        "level": "L3",
+        "prompt": "Split the input across two batches so B's older 10:02 UPSERT arrives in Batch 2 after B's 10:04 DELETE was already committed in Batch 1. How do you prevent resurrection?",
+        "answer": "Persist durable ordering metadata: either keep soft-delete tombstones (is_deleted=true, last_utc, last_seq) in Silver, or maintain a compact last_applied_version table keyed by order_id. MERGE updates only when incoming (utc, seq) > committed (last_utc, last_seq). Tombstones expire safely only after the maximum replay + late-event horizon (e.g. > 48h + operational buffer)."
+      },
+      {
+        "level": "L4",
+        "prompt": "Scale to 50,000 events/s at 800 B/event sustained for 24h, with 5x peaks and a 2-minute freshness SLA plus 48h replay alongside live traffic.",
+        "answer": "Decimal math: 50,000 * 800 B = 40 MB/s sustained; 40 MB/s * 86,400 s = 3.456 TB/day raw; 5x peak = 200 MB/s; 48h replay = 6.912 TB raw. Size partitions from measured single-partition consumer throughput (never guess a fixed partition count), key by order_id to break merchant hot spots, pre-dedup per micro-batch before MERGE, and isolate the 48h replay onto a separate compute lane writing a reconciliation staging table so live freshness never stalls."
+      }
+    ],
+    "rubric": {
+      "basic": "Produces live row (A, 10:03, 3, PAID), filters NULL order_id, and suppresses B without resurrecting it.",
+      "strong": "Breaks timestamp ties deterministically by seq DESC, explains why pre-filtering DELETE fails, proves replay invariance, and holds conflicting (order_id, utc, seq) payloads for reconciliation.",
+      "architect": "Persists durable delete ordering across batches (tombstones vs version store), derives 40 MB/s avg / 3.456 TB/day / 200 MB/s 5x peak in decimal units, isolates hot keys, and reconciles 48h replay alongside live 2-minute freshness."
+    },
+    "verifiedEngine": "SQLite 3 (executed) + T-SQL ANSI",
+    "notes": [
+      "Always rank all operations (UPSERT + DELETE) together before suppressing deletes.",
+      "Retain soft-delete tombstones or a last_applied_version table across batches so late updates cannot resurrect deleted orders."
+    ],
+    "use_case": "Core CDC Silver-layer deduplication interview problem spanning SQL, PySpark, Python, and distributed systems.",
+    "relatedLinks": {
+      "conceptId": "sql-row-number-vs-rank-vs-dense-rank",
+      "architectureId": "arch-cdc-50k-order-state",
+      "runbookId": "inc-cdc-delete-resurrection"
+    },
+    "sources": [
+      {
+        "title": "Why does df.limit keep changing in PySpark? (Unstable ordering)",
+        "url": "https://stackoverflow.com/questions/37147032/why-does-df-limit-keep-changing-in-pyspark",
+        "publisher": "Stack Overflow",
+        "evidenceType": "community-issue"
+      },
+      {
+        "title": "row_number ranking window function",
+        "url": "https://docs.databricks.com/gcp/en/sql/language-manual/functions/row_number",
+        "publisher": "Databricks Documentation",
+        "evidenceType": "documented-production-case"
+      },
+      {
+        "title": "Upsert into a Delta Lake table using merge",
+        "url": "https://docs.databricks.com/aws/en/delta/merge",
+        "publisher": "Databricks Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "mssql-order-grain-fanout",
+    "problemId": "order-lines-payments-refunds-grain",
+    "title": "Fix Order Lines × Payments × Refunds Fan-Out (Chasm Trap)",
+    "level": "intermediate",
+    "category": "Joins & Grain Modeling",
+    "description": "Diagnose why joining order_lines directly to payments doubles gross revenue, fix the grain, and reconcile net collected revenue.",
+    "brief": "Order 101 has two order lines ($60 and $40), two payments ($70 and $30), and one partial refund ($25). Compute the inflated naive join total, then write the grain-safe query returning exact gross_lines ($100), gross_paid ($100), total_refund ($25), and net_collected ($75).",
+    "schemaOrSignature": "order_lines(order_id, line_id, line_amt) | payments(order_id, payment_id, paid_amt) | refunds(order_id, refund_id, refund_amt)",
+    "fixture": "order_lines: (101, 1, 60), (101, 2, 40)\npayments:    (101, 1, 70), (101, 2, 30)\nrefunds:     (101, 1, 25)",
+    "expectedOutput": "Naive join (WRONG): gross_lines = 200, gross_paid = 200 (2x2 Cartesian fan-out)\nGrain-safe output:  order_id=101 | gross_lines=100 | gross_paid=100 | total_refund=25 | net_collected=75",
+    "orderingRule": "Aggregate each fact table independently to order_id grain BEFORE joining.",
+    "hints": [
+      "Joining 2 order lines to 2 payments on order_id creates 2 × 2 = 4 rows before SUM runs.",
+      "Pre-aggregate each table in its own CTE keyed strictly by unique order_id, then LEFT JOIN from the canonical order backbone."
+    ],
+    "code": "WITH lines_by_order AS (\n    SELECT order_id, SUM(line_amt) AS gross_lines\n    FROM order_lines\n    GROUP BY order_id\n),\npayments_by_order AS (\n    SELECT order_id, SUM(paid_amt) AS gross_paid\n    FROM payments\n    GROUP BY order_id\n),\nrefunds_by_order AS (\n    SELECT order_id, SUM(refund_amt) AS total_refund\n    FROM refunds\n    GROUP BY order_id\n)\nSELECT\n    l.order_id,\n    l.gross_lines,\n    COALESCE(p.gross_paid, 0) AS gross_paid,\n    COALESCE(r.total_refund, 0) AS total_refund,\n    COALESCE(p.gross_paid, 0) - COALESCE(r.total_refund, 0) AS net_collected\nFROM lines_by_order l\nLEFT JOIN payments_by_order p ON l.order_id = p.order_id\nLEFT JOIN refunds_by_order r ON l.order_id = r.order_id\nORDER BY l.order_id;",
+    "wrongSolution": {
+      "title": "Direct multi-fact join with SELECT DISTINCT",
+      "code": "SELECT l.order_id, SUM(DISTINCT l.line_amt) AS gross_lines, SUM(DISTINCT p.paid_amt) AS gross_paid\nFROM order_lines l\nJOIN payments p ON l.order_id = p.order_id\nGROUP BY l.order_id;",
+      "failingCase": "SUM(DISTINCT ...) corrupts revenue whenever an order has two lines with the same price (e.g. two $50 items sum to $50 instead of $100)."
+    },
+    "complexityOrPhysicalWork": "Three independent hash/stream aggregations reducing cardinality to 1 row per order_id, followed by 1:1 merge/hash joins with zero fan-out.",
+    "assertions": [
+      "Naive join produces 4 rows and (200, 200).",
+      "Fixed query produces (101, 100, 100, 25, 75).",
+      "Order with two identical $50 lines still sums to $100."
+    ],
+    "followUps": [
+      {
+        "level": "L3",
+        "prompt": "What if a payment or refund exists for an order_id missing from order_lines (orphan settlement)?",
+        "answer": "Anchor the final query on a canonical orders header table (or FULL OUTER JOIN / UNION of keys) so orphan payments and refunds surface in reconciliation rather than disappearing silently."
+      },
+      {
+        "level": "L4",
+        "prompt": "In Power BI / DAX, why can a Distinct Customer Count total row legitimately be less than the sum of visible channel rows?",
+        "answer": "Because DISTINCTCOUNT is non-additive: if 40 customers bought Online and 35 in Store with 15 buying in both, the Total row evaluates DISTINCTCOUNT over the unfiltered union (60), not 40 + 35 = 75."
+      }
+    ],
+    "rubric": {
+      "basic": "Identifies M×N fan-out and pre-aggregates lines, payments, and refunds to order_id grain.",
+      "strong": "Rejects SUM(DISTINCT) with a duplicate-price counterexample and handles orders with zero refunds via COALESCE.",
+      "architect": "Designs separate fact tables sharing conformed dim_order + explains non-additive distinct totals in BI semantic models."
+    },
+    "verifiedEngine": "SQLite 3 (executed) + T-SQL ANSI",
+    "notes": [
+      "Never join two fact tables at different grains directly; reconcile at a shared conformed grain."
+    ],
+    "use_case": "Fixing 'join doubled revenue' incidents in e-commerce, payments, and executive BI semantic layers.",
+    "relatedLinks": {
+      "conceptId": "spark-join-fanout-grain-verification",
+      "runbookId": "inc-join-fanout-doubled-revenue"
+    },
+    "sources": [
+      {
+        "title": "Understand star schema and the importance for Power BI",
+        "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
+        "publisher": "Microsoft Learn",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "mssql-reconciliation-diff-query",
+    "problemId": "migration-reconciliation-diff",
+    "title": "Warehouse Cutover Reconciliation Query (Row Count, Sum & Missing Keys)",
+    "level": "intermediate",
+    "category": "Data Quality & Reconciliation",
+    "description": "Write a single cutover verification query separating missing keys, extra keys, and value mismatches between legacy and target tables.",
+    "brief": "Compare legacy_orders and new_orders on order_id and net_amount. Report exact counts of MATCHED, MISSING_IN_NEW, EXTRA_IN_NEW, and AMOUNT_MISMATCH.",
+    "schemaOrSignature": "legacy_orders(order_id, net_amount) | new_orders(order_id, net_amount)",
+    "fixture": "legacy: (1,100),(2,50),(3,75) | new: (1,100),(2,55),(4,20)",
+    "expectedOutput": "MATCHED=1 | AMOUNT_MISMATCH=1 (id 2) | MISSING_IN_NEW=1 (id 3) | EXTRA_IN_NEW=1 (id 4)",
+    "code": "SELECT\n    CASE\n        WHEN l.order_id IS NULL THEN 'EXTRA_IN_NEW'\n        WHEN n.order_id IS NULL THEN 'MISSING_IN_NEW'\n        WHEN l.net_amount <> n.net_amount THEN 'AMOUNT_MISMATCH'\n        ELSE 'MATCHED'\n    END AS diff_status,\n    COUNT(*) AS row_count,\n    SUM(COALESCE(n.net_amount, 0) - COALESCE(l.net_amount, 0)) AS net_delta\nFROM legacy_orders l\nFULL OUTER JOIN new_orders n ON l.order_id = n.order_id\nGROUP BY\n    CASE\n        WHEN l.order_id IS NULL THEN 'EXTRA_IN_NEW'\n        WHEN n.order_id IS NULL THEN 'MISSING_IN_NEW'\n        WHEN l.net_amount <> n.net_amount THEN 'AMOUNT_MISMATCH'\n        ELSE 'MATCHED'\n    END;",
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Row counts and grand totals alone can mask offsetting bugs (+$50 on one row, -$50 on another). Always reconcile at key grain."
+    ],
+    "use_case": "Shadow-run validation and warehouse migration cutover gates."
+  },
+  {
+    "id": "mssql-equal-high-watermark-trap",
+    "problemId": "adf-equal-high-watermark",
+    "title": "Incremental Copy Equal High-Water Mark Trap (Boundary Missing Rows)",
+    "level": "intermediate",
+    "category": "Pipelines & Ingestion",
+    "description": "Prevent silently dropping rows that share the exact timestamp of the previous high-water mark in ADF/SQL incremental copies.",
+    "brief": "At 10:00:00.123, 5 rows commit, but 2 arrive in the source snapshot after the first extract captured max updated_at = 10:00:00.123. Strictly greater `>` misses those 2 rows forever. Fix the extraction predicate.",
+    "schemaOrSignature": "src_orders(order_id BIGINT, updated_at DATETIME2)",
+    "fixture": "Run 1 captures max updated_at = 10:00:00.123 (order 100); late commit inserts order 101 with updated_at = 10:00:00.123.",
+    "expectedOutput": "Inclusive overlap `updated_at >= @last_hwm` (or composite `(updated_at, order_id) > (@last_ts, @last_id)`) paired with idempotent MERGE downstream.",
+    "code": "-- Safe composite cursor OR inclusive overlap + downstream MERGE\nSELECT order_id, updated_at, amount\nFROM dbo.src_orders\nWHERE (updated_at > @last_hwm_ts)\n   OR (updated_at = @last_hwm_ts AND order_id > @last_hwm_id)\nORDER BY updated_at, order_id;",
+    "wrongSolution": {
+      "title": "Strict updated_at > @last_hwm_ts",
+      "code": "SELECT * FROM dbo.src_orders WHERE updated_at > @last_hwm_ts;",
+      "failingCase": "Silently drops any row committed with the same timestamp as @last_hwm_ts (or in-flight transactions with earlier timestamps)."
+    },
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "For long-running OLTP transactions, add a safety lookback window (e.g. >= DATEADD(MINUTE, -5, @last_hwm_ts)) + downstream idempotent MERGE, or use SQL Server Change Tracking / CDC."
+    ],
+    "use_case": "ADF Copy Activity and Fabric incremental ingestion pipelines."
+  },
+  {
+    "id": "mssql-transaction-cursor-atomic",
+    "problemId": "pipeline-cursor-crash-recovery",
+    "title": "Atomic Data Write + Watermark Cursor Commit in One SQL Transaction",
+    "level": "intermediate",
+    "category": "T-SQL Transactions & Concurrency",
+    "description": "Eliminate duplicate writes after crash-before-cursor-update by committing target MERGE and cursor advance atomically.",
+    "brief": "A SQL ETL job appends rows and updates ops.job_cursors in a separate connection. When the second call times out, retries double the target table. Make the load + cursor update atomic and idempotent.",
+    "schemaOrSignature": "gold_payments(payment_id PRIMARY KEY, amount) | ops_cursors(job_name PRIMARY KEY, high_water_ts)",
+    "fixture": "Crash between gold_payments write and ops_cursors update.",
+    "expectedOutput": "Single BEGIN TRAN ... COMMIT TRAN containing idempotent MERGE + monotonic cursor advance; rollback leaves zero partial state.",
+    "code": "SET XACT_ABORT ON;\nBEGIN TRAN;\n    MERGE dbo.gold_payments WITH (HOLDLOCK) AS tgt\n    USING dbo.stg_payments AS src ON tgt.payment_id = src.payment_id\n    WHEN MATCHED THEN UPDATE SET tgt.amount = src.amount\n    WHEN NOT MATCHED THEN INSERT (payment_id, amount) VALUES (src.payment_id, src.amount);\n\n    UPDATE dbo.ops_cursors\n    SET high_water_ts = CASE\n        WHEN @batch_max_ts > high_water_ts THEN @batch_max_ts\n        ELSE high_water_ts\n    END\n    WHERE job_name = 'daily_payments';\nCOMMIT TRAN;",
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Even if the scheduler retries or a backfill overlaps, MERGE prevents duplicates and the CASE guard prevents a backfill from regressing high_water_ts."
+    ],
+    "use_case": "Fixing 'job succeeded twice' incidents in warehouse SQL pipelines.",
+    "relatedLinks": {
+      "runbookId": "inc-cursor-crash-duplicate-write"
+    }
+  },
+  {
+    "id": "mssql-refund-net-revenue-restatement",
+    "problemId": "modeling-refund-restatement",
+    "title": "Split Shipments & Partial Refund Attribution (Event vs Accounting Date)",
+    "level": "hard",
+    "category": "Analytics SQL",
+    "description": "Contrast gross-vs-net revenue reported by original order date (restated cohort) versus refund accounting date (immutable ledger).",
+    "brief": "Order 101 ($100) shipped in Jan ($60 + $40) and had a $25 partial refund in Feb. Produce both monthly ledger net revenue (Jan $100, Feb -$25) and order-date restated net revenue (Jan $75).",
+    "schemaOrSignature": "shipments(order_id, ship_month, amt) | refunds(order_id, order_month, refund_month, refund_amt)",
+    "fixture": "shipments: (101,'2026-01',60),(101,'2026-01',40) | refunds: (101,'2026-01','2026-02',25)",
+    "expectedOutput": "Accounting ledger view: Jan=$100, Feb=-$25 (total $75) | Restated cohort view: Jan=$75.",
+    "code": "-- Immutable Accounting Ledger View (never mutates closed January books)\nWITH ledger_events AS (\n    SELECT ship_month AS acct_month, amt AS signed_amt FROM shipments\n    UNION ALL\n    SELECT refund_month AS acct_month, -refund_amt AS signed_amt FROM refunds\n)\nSELECT acct_month, SUM(signed_amt) AS ledger_net_revenue\nFROM ledger_events\nGROUP BY acct_month\nORDER BY acct_month;",
+    "verifiedEngine": "SQLite 3 / T-SQL",
+    "notes": [
+      "Finance closes monthly books and requires immutable accounting-date entries; Marketing wants restated order-date cohort LTV. Expose both explicitly."
+    ],
+    "use_case": "Preventing Finance vs Growth dashboard disagreements."
+  },
+  {
+    "id": "mssql-merge-atomic-upsert",
+    "problemId": "tsql-merge-concurrency",
+    "title": "Safe T-SQL MERGE with HOLDLOCK Preventing Duplicate Key Violations",
+    "level": "hard",
+    "category": "T-SQL Transactions & Concurrency",
+    "description": "Prevent race-condition primary key violations under concurrent T-SQL MERGE executions.",
+    "brief": "Two concurrent batch workers upsert overlapping order_ids into silver_orders using MERGE. Without serialization hints, both see 'NOT MATCHED' and throw Error 2627. Fix the MERGE locking contract.",
+    "schemaOrSignature": "silver_orders(order_id VARCHAR(32) PRIMARY KEY, utc CHAR(5), seq INT, status VARCHAR(20))",
+    "fixture": "Concurrent MERGE for new order_id='C' from two parallel workers.",
+    "expectedOutput": "Single atomic upsert with WITH (HOLDLOCK) + monotonic (utc, seq) guard preventing older updates from overwriting newer state.",
+    "code": "MERGE dbo.silver_orders WITH (HOLDLOCK) AS tgt\nUSING dbo.stg_orders_dedup AS src\n   ON tgt.order_id = src.order_id\nWHEN MATCHED AND (\n    src.utc > tgt.utc OR (src.utc = tgt.utc AND src.seq > tgt.seq)\n) THEN\n    UPDATE SET tgt.utc = src.utc, tgt.seq = src.seq, tgt.status = src.status\nWHEN NOT MATCHED BY TARGET THEN\n    INSERT (order_id, utc, seq, status)\n    VALUES (src.order_id, src.utc, src.seq, src.status);",
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "In SQL Server, MERGE is NOT immune to concurrent insert races unless the target uses WITH (HOLDLOCK) (serializable range lock)."
+    ],
+    "use_case": "Concurrent warehouse upserts in SQL Server and Fabric Warehouse."
+  },
+  {
+    "id": "mssql-asof-scd2-join",
+    "problemId": "modeling-asof-scd2-join",
+    "title": "Point-in-Time (As-Of) Fact-to-SCD2 Dimension Join & Late Arrivals",
+    "level": "hard",
+    "category": "Joins & Grain Modeling",
+    "description": "Join transactions to the exact SCD Type 2 customer tier active at event_ts without duplicating boundary rows.",
+    "brief": "Join orders(order_id, cust_id, event_ts, amount) to dim_customer_scd2(cust_sk, cust_id, tier, valid_from, valid_to) using half-open [valid_from, valid_to) intervals so an event landing exactly on valid_from matches once.",
+    "schemaOrSignature": "orders(order_id, cust_id, event_ts, amount) | dim_customer_scd2(cust_sk, cust_id, tier, valid_from, valid_to)",
+    "fixture": "dim: (10, 'C1', 'Silver', '2026-01-01', '2026-02-01'), (11, 'C1', 'Gold', '2026-02-01', '9999-12-31') | order: (500, 'C1', '2026-02-01', 100)",
+    "expectedOutput": "Exactly 1 row: order 500 -> cust_sk 11 ('Gold'). BETWEEN would match BOTH rows!",
+    "code": "SELECT\n    o.order_id,\n    COALESCE(d.cust_sk, -1) AS cust_sk,\n    COALESCE(d.tier, 'UNKNOWN_LATE_DIM') AS tier,\n    o.amount\nFROM orders o\nLEFT JOIN dim_customer_scd2 d\n  ON o.cust_id = d.cust_id\n AND o.event_ts >= d.valid_from\n AND o.event_ts <  d.valid_to\nORDER BY o.order_id;",
+    "wrongSolution": {
+      "title": "Using BETWEEN valid_from AND valid_to",
+      "code": "ON o.cust_id = d.cust_id AND o.event_ts BETWEEN d.valid_from AND d.valid_to",
+      "failingCase": "Order at exact boundary '2026-02-01' matches BOTH Silver (valid_to='2026-02-01') and Gold (valid_from='2026-02-01'), doubling revenue."
+    },
+    "verifiedEngine": "SQLite 3 / T-SQL",
+    "notes": [
+      "Half-open [valid_from, valid_to) intervals prevent boundary double-counting; COALESCE(-1) flags late-arriving dimensions for backfill."
+    ],
+    "use_case": "Historical financial reporting and slowly changing pricing/tier attribution."
+  },
+  {
+    "id": "mssql-dst-revenue-boundary",
+    "problemId": "analytics-dst-boundary",
+    "title": "Daylight Saving Time (DST) Boundary Hourly & Daily Revenue",
+    "level": "hard",
+    "category": "Analytics SQL",
+    "description": "Prevent 23-hour / 25-hour local-day distortion by storing UTC instants and converting explicitly via AT TIME ZONE.",
+    "brief": "Aggregate hourly revenue for Europe/London on spring-forward / fall-back DST transition days without collapsing the repeated 01:00 local hour.",
+    "schemaOrSignature": "orders(order_id BIGINT, created_utc DATETIMEOFFSET, amount DECIMAL(12,2))",
+    "fixture": "Fall-back day 2026-10-25: 00:30 UTC (01:30 BST +01:00) and 01:30 UTC (01:30 GMT +00:00).",
+    "expectedOutput": "Two distinct offset-aware local hours (01:00+01:00 and 01:00+00:00) instead of one merged 01:00 bucket.",
+    "code": "SELECT\n    CAST(created_utc AT TIME ZONE 'GMT Standard Time' AS DATE) AS local_date,\n    DATEPART(HOUR, created_utc AT TIME ZONE 'GMT Standard Time') AS local_hour,\n    DATEPART(TZOFFSET, created_utc AT TIME ZONE 'GMT Standard Time') AS tz_offset_mins,\n    SUM(amount) AS hourly_revenue\nFROM orders\nGROUP BY\n    CAST(created_utc AT TIME ZONE 'GMT Standard Time' AS DATE),\n    DATEPART(HOUR, created_utc AT TIME ZONE 'GMT Standard Time'),\n    DATEPART(TZOFFSET, created_utc AT TIME ZONE 'GMT Standard Time')\nORDER BY local_date, tz_offset_mins DESC, local_hour;",
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Never strip timezone offsets before grouping hourly metrics across DST transitions."
+    ],
+    "use_case": "UK/EU retail and energy metering pipelines."
+  },
+  {
+    "id": "mssql-top-n-ties-cutoff",
+    "problemId": "sql-top-n-per-group-ties",
+    "title": "Top 2 Products per Category: Exact Ties at the Cutoff",
+    "level": "beginner",
+    "category": "Window Functions & Ranking",
+    "description": "Compare strict Top-2 (ROW_NUMBER) vs inclusive cutoff ties (RANK / DENSE_RANK) when two products tie for 2nd place.",
+    "brief": "Given sales(category, product, rev), return Top 2 products per category including ties at rank 2, ordered deterministically by rev DESC, product ASC.",
+    "schemaOrSignature": "sales(category VARCHAR(20), product VARCHAR(20), rev INT)",
+    "fixture": "('Tech','A',500), ('Tech','B',400), ('Tech','C',400), ('Tech','D',300)",
+    "expectedOutput": "Inclusive ties (RANK <= 2): A(500), B(400), C(400). Strict 2 rows: A(500), B(400) via ROW_NUMBER() ORDER BY rev DESC, product ASC.",
+    "code": "WITH ranked AS (\n    SELECT\n        category, product, rev,\n        RANK() OVER (PARTITION BY category ORDER BY rev DESC) AS rnk\n    FROM sales\n)\nSELECT category, product, rev, rnk\nFROM ranked\nWHERE rnk <= 2\nORDER BY category, rnk, product;",
+    "verifiedEngine": "SQLite 3 / T-SQL",
+    "notes": [
+      "Ask whether 'Top N' means at most N rows (ROW_NUMBER with tie-breaker) or all rows tied within top N ranks (RANK/DENSE_RANK)."
+    ],
+    "use_case": "Merchandising leaderboards and SLA exception lists."
+  },
+  {
+    "id": "mssql-deadlock-lock-ordering",
+    "problemId": "tsql-deadlock-prevention",
+    "title": "Resolve T-SQL Deadlock via Consistent Lock Ordering & RCSI",
+    "level": "hard",
+    "category": "T-SQL Transactions & Concurrency",
+    "description": "Break a cyclic AB/BA deadlock between account transfer transactions and prevent reader/writer blocking.",
+    "brief": "Session 1 transfers $50 from Account 10 -> 20 while Session 2 transfers $30 from Account 20 -> 10. Both update the source row first, causing Error 1205 deadlock victims. Fix the lock acquisition order and transaction boundary.",
+    "schemaOrSignature": "accounts(account_id INT PRIMARY KEY, balance DECIMAL(18,2))",
+    "fixture": "Concurrent calls: transfer(10, 20, 50) and transfer(20, 10, 30).",
+    "expectedOutput": "Zero deadlocks: both sessions acquire UPDLOCK in ascending account_id order (10 then 20) inside a single XACT_ABORT ON transaction.",
+    "code": "CREATE OR ALTER PROCEDURE dbo.usp_transfer_funds\n    @from_id INT,\n    @to_id   INT,\n    @amount  DECIMAL(18,2)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SET XACT_ABORT ON;\n\n    DECLARE @first_id  INT = CASE WHEN @from_id < @to_id THEN @from_id ELSE @to_id END;\n    DECLARE @second_id INT = CASE WHEN @from_id < @to_id THEN @to_id ELSE @from_id END;\n\n    BEGIN TRAN;\n        -- Deterministic lock order prevents AB/BA cycle\n        SELECT account_id FROM dbo.accounts WITH (UPDLOCK, ROWLOCK)\n        WHERE account_id IN (@first_id, @second_id)\n        ORDER BY account_id;\n\n        UPDATE dbo.accounts SET balance = balance - @amount WHERE account_id = @from_id;\n        UPDATE dbo.accounts SET balance = balance + @amount WHERE account_id = @to_id;\n    COMMIT TRAN;\nEND;",
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Enabling READ_COMMITTED_SNAPSHOT (RCSI) at the DB level also eliminates reader-vs-writer deadlocks on reporting queries."
+    ],
+    "use_case": "High-concurrency ledger updates and operational ETL upserts."
+  },
+  {
+    "id": "mssql-parameter-sniffing-plan",
+    "problemId": "tsql-parameter-sniffing",
+    "title": "Diagnose & Mitigate Parameter-Sensitive Execution Plans in T-SQL",
+    "level": "hard",
+    "category": "T-SQL Indexing & Plans",
+    "description": "Handle extreme tenant skew in stored procedures where a cached Nested Loops plan stalls for giant tenants.",
+    "brief": "Stored procedure usp_get_tenant_orders(@tenant_id INT) runs in 20 ms for Tenant 9 (50 rows) but times out after 45 seconds for Tenant 1 (4.5M rows) when compiled first for Tenant 9. Inspect why and apply a safe mitigation.",
+    "schemaOrSignature": "usp_get_tenant_orders(@tenant_id INT) on orders(tenant_id, order_date, amount)",
+    "fixture": "Tenant 9: 50 rows (Nested Loops + Key Lookup optimal) | Tenant 1: 4.5M rows (Clustered Scan / Hash Match optimal)",
+    "expectedOutput": "Plan handles both small and giant tenants predictably via SQL Server 2022 Parameter Sensitive Plan (PSP) optimization, covering index, or targeted OPTION (RECOMPILE) for low-frequency analytical procs.",
+    "code": "CREATE OR ALTER PROCEDURE dbo.usp_get_tenant_orders\n    @tenant_id INT,\n    @since_date DATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    -- For low-QPS analytical/reporting procs with heavy tenant skew,\n    -- OPTION (RECOMPILE) generates an exact histogram-driven plan per call.\n    -- For high-QPS OLTP procs, create a covering index or rely on SQL 2022 PSP.\n    SELECT order_id, order_date, amount\n    FROM dbo.orders\n    WHERE tenant_id = @tenant_id\n      AND order_date >= @since_date\n    OPTION (RECOMPILE);\nEND;",
+    "wrongSolution": {
+      "title": "Blindly applying OPTIMIZE FOR UNKNOWN",
+      "code": "SELECT order_id, order_date, amount FROM dbo.orders WHERE tenant_id = @tenant_id OPTION (OPTIMIZE FOR UNKNOWN);",
+      "failingCase": "Uses average density across all tenants, which can pick a mediocre plan that is suboptimal for BOTH tiny and giant tenants."
+    },
+    "verifiedEngine": "T-SQL (SQL Server 2022)",
+    "notes": [
+      "Check sys.dm_exec_query_stats / Query Store plan regression before adding RECOMPILE on high-frequency procedures (watch CPU compile overhead)."
+    ],
+    "use_case": "Multi-tenant SaaS warehouses and operational SQL Server databases."
+  },
+  {
+    "id": "mssql-sargable-index-seek",
+    "problemId": "tsql-sargability-seek",
+    "title": "Rewrite Non-SARGable Predicate to Restore Clustered Index Seek",
+    "level": "beginner",
+    "category": "T-SQL Indexing & Plans",
+    "description": "Eliminate function-wrapped date and implicit-conversion predicates that force full clustered index scans in SQL Server.",
+    "brief": "Rewrite WHERE YEAR(created_at) = 2026 AND MONTH(created_at) = 3 AND account_code = 1042 (where account_code is VARCHAR(20)) so SQL Server executes an Index Seek.",
+    "schemaOrSignature": "orders(order_id BIGINT, account_code VARCHAR(20), created_at DATETIME2) — IX(account_code, created_at)",
+    "fixture": "12M row orders table with composite index IX(account_code, created_at).",
+    "expectedOutput": "Half-open date range [2026-03-01, 2026-04-01) and VARCHAR literal '1042' producing an Index Seek with zero CONVERT_IMPLICIT warning.",
+    "code": "SELECT order_id, account_code, created_at\nFROM orders\nWHERE account_code = '1042'\n  AND created_at >= '2026-03-01T00:00:00'\n  AND created_at <  '2026-04-01T00:00:00';",
+    "wrongSolution": {
+      "title": "Function wrapping + integer-to-varchar implicit conversion",
+      "code": "SELECT order_id FROM orders WHERE account_code = 1042 AND YEAR(created_at) = 2026 AND MONTH(created_at) = 3;",
+      "failingCase": "Integer literal has higher type precedence than VARCHAR in SQL Server, forcing CONVERT_IMPLICIT(int, account_code) on every row and turning an Index Seek into a full scan."
+    },
+    "complexityOrPhysicalWork": "Index Seek reads ~O(log N + K) pages instead of scanning all 12M rows.",
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Half-open intervals (>= start AND < next_month_start) also avoid DATETIME2 precision gaps like 23:59:59.9999999."
+    ],
+    "use_case": "Fixing sudden latency spikes and CPU saturation on OLTP and operational reporting SQL Server tables."
+  },
+  {
+    "id": "mssql-cohort-retention-changing-denom",
+    "problemId": "analytics-cohort-retention",
+    "title": "Monthly Cohort Retention with Refunded-Signup Denominator Control",
+    "level": "hard",
+    "category": "Analytics SQL",
+    "description": "Compute month-0..month-N retention rates keeping cohort denominators fixed while excluding fully cancelled/refunded signups consistently.",
+    "brief": "Compute cohort_month, month_offset, active_users, cohort_size, and retention_pct. Users whose initial signup order was refunded are excluded from both numerator and denominator.",
+    "schemaOrSignature": "signups(user_id INT, signup_date DATE, is_refunded BIT) | activity(user_id INT, active_date DATE)",
+    "fixture": "signups: (1,'2026-01-05',0), (2,'2026-01-10',0), (3,'2026-01-12',1)\nactivity: (1,'2026-01-05'), (1,'2026-02-02'), (2,'2026-01-10'), (3,'2026-02-01')",
+    "expectedOutput": "2026-01 | m0: 2/2 (100%) | m1: 1/2 (50%) — refunded user 3 excluded from both",
+    "code": "WITH valid_cohorts AS (\n    SELECT\n        user_id,\n        DATEFROMPARTS(YEAR(signup_date), MONTH(signup_date), 1) AS cohort_month\n    FROM signups\n    WHERE is_refunded = 0\n),\ncohort_sizes AS (\n    SELECT cohort_month, COUNT(*) AS cohort_size\n    FROM valid_cohorts\n    GROUP BY cohort_month\n),\nuser_months AS (\n    SELECT DISTINCT\n        c.cohort_month,\n        DATEDIFF(MONTH, c.cohort_month, DATEFROMPARTS(YEAR(a.active_date), MONTH(a.active_date), 1)) AS month_offset,\n        c.user_id\n    FROM valid_cohorts c\n    INNER JOIN activity a\n      ON a.user_id = c.user_id\n     AND a.active_date >= c.cohort_month\n)\nSELECT\n    u.cohort_month,\n    u.month_offset,\n    COUNT(*) AS active_users,\n    s.cohort_size,\n    CAST(100.0 * COUNT(*) / s.cohort_size AS DECIMAL(5,2)) AS retention_pct\nFROM user_months u\nINNER JOIN cohort_sizes s ON u.cohort_month = s.cohort_month\nGROUP BY u.cohort_month, u.month_offset, s.cohort_size\nORDER BY u.cohort_month, u.month_offset;",
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Joining activity against valid_cohorts guarantees the numerator is always a strict subset of the fixed cohort denominator."
+    ],
+    "use_case": "SaaS subscription retention and growth analytics."
+  },
+  {
+    "id": "mssql-rolling-7d-active-calendar-vs-row",
+    "problemId": "analytics-rolling-active-users",
+    "title": "Rolling 7-Day Active Users: Calendar Spine vs Row-Count Trap",
+    "level": "intermediate",
+    "category": "Analytics SQL",
+    "description": "Compute 7-day rolling active users over a calendar spine so sparse days with zero logins do not stretch the window across weeks.",
+    "brief": "Given daily_logins(login_date, user_id), return rolling 7-day distinct active users for every calendar day from 2026-01-01 to 2026-01-07, including dates with zero logins.",
+    "schemaOrSignature": "daily_logins(login_date DATE, user_id INT)",
+    "fixture": "('2026-01-01',1), ('2026-01-01',2), ('2026-01-04',2), ('2026-01-04',3)",
+    "expectedOutput": "Jan 1: 2 | Jan 2: 2 | Jan 3: 2 | Jan 4: 3 | Jan 5: 3 | Jan 6: 3 | Jan 7: 3",
+    "code": "WITH calendar AS (\n    SELECT CAST('2026-01-01' AS DATE) AS dt\n    UNION ALL\n    SELECT DATEADD(DAY, 1, dt) FROM calendar WHERE dt < '2026-01-07'\n)\nSELECT\n    c.dt,\n    COUNT(DISTINCT d.user_id) AS wau_7d\nFROM calendar c\nLEFT JOIN daily_logins d\n  ON d.login_date BETWEEN DATEADD(DAY, -6, c.dt) AND c.dt\nGROUP BY c.dt\nORDER BY c.dt;",
+    "wrongSolution": {
+      "title": "ROWS BETWEEN 6 PRECEDING AND CURRENT ROW on aggregated daily counts",
+      "code": "SELECT login_date, SUM(dau) OVER (ORDER BY login_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) FROM daily_counts;",
+      "failingCase": "Two bugs: (1) double-counts user 2 across Jan 1 and Jan 4, and (2) ROWS 6 PRECEDING spans > 7 calendar days whenever days are missing."
+    },
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Never sum daily distinct counts to compute WAU/MAU, and always anchor rolling calendar windows on a date dimension spine."
+    ],
+    "use_case": "DAU/WAU/MAU product metrics."
+  },
+  {
+    "id": "mssql-funnel-out-of-order",
+    "problemId": "analytics-funnel-conversion",
+    "title": "Strict Ordered Funnel Conversion with Out-of-Order Steps",
+    "level": "intermediate",
+    "category": "Analytics SQL",
+    "description": "Compute View → Cart → Purchase conversion where a user must complete each step strictly after the previous step within 24 hours.",
+    "brief": "Given events(user_id, step, event_ts), count distinct users reaching View, then Cart AFTER View, then Purchase AFTER Cart (all within 24h of View). A user who purchases before viewing must not count as converted.",
+    "schemaOrSignature": "events(user_id INT, step VARCHAR(20), event_ts DATETIME2)",
+    "fixture": "(1,'view','10:00'),(1,'cart','10:10'),(1,'purchase','10:20')\n(2,'purchase','09:00'),(2,'view','10:00'),(2,'cart','10:05')",
+    "expectedOutput": "views=2 | carts_after_view=2 | purchases_after_cart=1 (user 2 purchased before viewing)",
+    "code": "WITH first_view AS (\n    SELECT user_id, MIN(event_ts) AS view_ts\n    FROM events WHERE step = 'view' GROUP BY user_id\n),\nfirst_cart AS (\n    SELECT v.user_id, v.view_ts, MIN(e.event_ts) AS cart_ts\n    FROM first_view v\n    LEFT JOIN events e\n      ON e.user_id = v.user_id AND e.step = 'cart'\n     AND e.event_ts >= v.view_ts\n     AND e.event_ts <= DATEADD(HOUR, 24, v.view_ts)\n    GROUP BY v.user_id, v.view_ts\n),\nfirst_purchase AS (\n    SELECT c.user_id, c.view_ts, c.cart_ts, MIN(e.event_ts) AS purchase_ts\n    FROM first_cart c\n    LEFT JOIN events e\n      ON e.user_id = c.user_id AND e.step = 'purchase'\n     AND c.cart_ts IS NOT NULL\n     AND e.event_ts >= c.cart_ts\n     AND e.event_ts <= DATEADD(HOUR, 24, c.view_ts)\n    GROUP BY c.user_id, c.view_ts, c.cart_ts\n)\nSELECT\n    COUNT(*) AS viewed_users,\n    COUNT(cart_ts) AS carted_users,\n    COUNT(purchase_ts) AS purchased_users\nFROM first_purchase;",
+    "wrongSolution": {
+      "title": "Independent MAX(CASE WHEN step=...) flags without timestamp ordering",
+      "code": "SELECT COUNT(DISTINCT CASE WHEN step='purchase' THEN user_id END) FROM events;",
+      "failingCase": "Counts user 2 as a funnel conversion even though their purchase happened an hour before their view."
+    },
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Always constrain step N+1 timestamp >= step N timestamp and within the conversion window."
+    ],
+    "use_case": "Product conversion funnels where deep links or async telemetry arrive out of step order."
+  },
+  {
+    "id": "mssql-repeated-payments-anchored-vs-sliding",
+    "problemId": "analytics-repeated-payments",
+    "title": "Repeated Payments Within 10 Minutes: Anchored vs Sliding Window Ambiguity",
+    "level": "hard",
+    "category": "Analytics SQL",
+    "description": "Count repeated identical merchant/card payments within 10 minutes and explicitly resolve whether chained payments slide or stay anchored to the first charge.",
+    "brief": "Detect duplicate payments with the same (merchant_id, credit_card_id, amount) within <= 10 minutes (600 seconds) of a prior transaction. Show why events at 10:00, 10:08, and 10:15 produce 2 duplicates under sliding rules vs 1 under first-charge anchoring.",
+    "schemaOrSignature": "transactions(tx_id INT, merchant_id INT, card_id INT, amount DECIMAL(10,2), tx_ts DATETIME2)",
+    "fixture": "(1,10,99,50,'10:00:00'), (2,10,99,50,'10:08:00'), (3,10,99,50,'10:15:00')",
+    "expectedOutput": "Sliding rule (gap from prior <= 10m): tx 2 and tx 3 flagged (count = 2).\nAnchored rule (gap from original non-duplicate <= 10m): tx 2 flagged (8m), tx 3 is 15m from tx 1 -> starts new anchor (count = 1).",
+    "hints": [
+      "Always ask the interviewer whether the 10-minute boundary slides after every repeated click or stays anchored to the first legitimate transaction."
+    ],
+    "code": "-- Standard sliding-gap rule (LAG <= 600s)\nWITH lagged AS (\n    SELECT\n        tx_id, merchant_id, card_id, amount, tx_ts,\n        LAG(tx_ts) OVER (\n            PARTITION BY merchant_id, card_id, amount\n            ORDER BY tx_ts, tx_id\n        ) AS prev_ts\n    FROM transactions\n)\nSELECT COUNT(*) AS repeated_payment_count\nFROM lagged\nWHERE prev_ts IS NOT NULL\n  AND DATEDIFF(SECOND, prev_ts, tx_ts) <= 600;",
+    "alternative": {
+      "title": "First-event anchored window (Recursive CTE)",
+      "code": "WITH ordered AS (\n    SELECT tx_id, merchant_id, card_id, amount, tx_ts,\n           ROW_NUMBER() OVER (PARTITION BY merchant_id, card_id, amount ORDER BY tx_ts, tx_id) AS rn\n    FROM transactions\n),\nanchored AS (\n    SELECT merchant_id, card_id, amount, tx_ts, rn, tx_ts AS anchor_ts, 0 AS is_dup\n    FROM ordered WHERE rn = 1\n    UNION ALL\n    SELECT o.merchant_id, o.card_id, o.amount, o.tx_ts, o.rn,\n           CASE WHEN DATEDIFF(SECOND, a.anchor_ts, o.tx_ts) <= 600 THEN a.anchor_ts ELSE o.tx_ts END,\n           CASE WHEN DATEDIFF(SECOND, a.anchor_ts, o.tx_ts) <= 600 THEN 1 ELSE 0 END\n    FROM ordered o\n    JOIN anchored a\n      ON o.merchant_id = a.merchant_id AND o.card_id = a.card_id\n     AND o.amount = a.amount AND o.rn = a.rn + 1\n)\nSELECT SUM(is_dup) AS anchored_duplicate_count FROM anchored;",
+      "tradeoff": "Sliding LAG is O(N log N) set-based; first-charge anchoring requires recursive/procedural state per key and yields a different business count on chained retries."
+    },
+    "complexityOrPhysicalWork": "Sliding LAG runs in one partition-sort pass; recursive anchoring scales with max chain length per (merchant, card, amount).",
+    "assertions": [
+      "10:00, 10:08, 10:15 -> 2 (sliding) vs 1 (anchored)."
+    ],
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Explicitly clarify boundary semantics before coding in interviews."
+    ],
+    "use_case": "Payment gateway double-charge detection and fraud alerting.",
+    "sources": [
+      {
+        "title": "Repeated Payments",
+        "url": "https://datalemur.com/questions/repeated-payments",
+        "publisher": "DataLemur",
+        "evidenceType": "practice-platform"
+      }
+    ]
+  },
+  {
+    "id": "mssql-sessionize-clicks-30m",
+    "problemId": "analytics-sessionize-clicks",
+    "title": "Sessionize Clickstream Events (Exact 30-Min Boundary & Chained Events)",
+    "level": "intermediate",
+    "category": "Analytics SQL",
+    "description": "Assign session IDs where a gap strictly greater than 30 minutes starts a new session while chained events <= 30 min extend the current session.",
+    "brief": "Given clicks(user_id, event_ts), assign session_num per user. A new session starts ONLY when the gap from the previous click is strictly > 30 minutes (exactly 30 minutes stays in the same session).",
+    "schemaOrSignature": "clicks(user_id INT, event_ts DATETIME2)",
+    "fixture": "(1,'10:00'), (1,'10:30'), (1,'10:55'), (1,'11:26')",
+    "expectedOutput": "10:00->S1, 10:30->S1 (exactly 30m), 10:55->S1 (chained +25m), 11:26->S2 (+31m > 30m)",
+    "hints": [
+      "Check DATEDIFF(SECOND, prev_ts, event_ts) > 1800 rather than DATEDIFF(MINUTE, ...) > 30, because DATEDIFF(MINUTE) truncates seconds!"
+    ],
+    "code": "WITH lagged AS (\n    SELECT\n        user_id,\n        event_ts,\n        LAG(event_ts) OVER (PARTITION BY user_id ORDER BY event_ts) AS prev_ts\n    FROM clicks\n),\nflags AS (\n    SELECT\n        user_id,\n        event_ts,\n        CASE\n            WHEN prev_ts IS NULL OR DATEDIFF(SECOND, prev_ts, event_ts) > 1800 THEN 1\n            ELSE 0\n        END AS is_new_session\n    FROM lagged\n)\nSELECT\n    user_id,\n    event_ts,\n    SUM(is_new_session) OVER (\n        PARTITION BY user_id\n        ORDER BY event_ts\n        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) AS session_num\nFROM flags\nORDER BY user_id, event_ts;",
+    "wrongSolution": {
+      "title": "Using DATEDIFF(MINUTE, prev_ts, event_ts) > 30",
+      "code": "CASE WHEN DATEDIFF(MINUTE, prev_ts, event_ts) > 30 THEN 1 ELSE 0 END",
+      "failingCase": "In T-SQL, DATEDIFF(MINUTE, '10:00:59', '10:31:00') returns 31 minutes even though elapsed time is only 30m 01s (or returns 30 for 30m 59s)."
+    },
+    "complexityOrPhysicalWork": "One sort on (user_id, event_ts) shared by LAG and running SUM.",
+    "assertions": [
+      "10:00 to 10:30 stays S1; 10:55 to 11:26 starts S2."
+    ],
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Inactivity-based sessions chain indefinitely while gaps stay <= 30m; if product requires a hard max session cap, ask about anchored windows."
+    ],
+    "use_case": "Web/mobile engagement attribution and product analytics."
+  },
+  {
+    "id": "mssql-overlapping-intervals-merge",
+    "problemId": "sql-overlapping-intervals",
+    "title": "Merge Overlapping Subscription Intervals & Detect Gaps",
+    "level": "hard",
+    "category": "Analytics SQL",
+    "description": "Coalesce overlapping and touching [start_date, end_date] intervals per customer into minimal disjoint ranges.",
+    "brief": "Given subscriptions(cust_id, start_dt, end_dt), merge any intervals where start_dt <= running MAX(end_dt) of prior rows for the same customer (including enclosed intervals!).",
+    "schemaOrSignature": "subscriptions(cust_id INT, start_dt DATE, end_dt DATE)",
+    "fixture": "(1,'2026-01-01','2026-01-10'), (1,'2026-01-03','2026-01-05'), (1,'2026-01-08','2026-01-12'), (1,'2026-01-15','2026-01-20')",
+    "expectedOutput": "(1,'2026-01-01','2026-01-12'), (1,'2026-01-15','2026-01-20')",
+    "hints": [
+      "LAG(end_dt) FAILS on enclosed intervals like [Jan 3, Jan 5] inside [Jan 1, Jan 10]! Use running MAX(end_dt) OVER (... ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING)."
+    ],
+    "code": "WITH prev_max AS (\n    SELECT\n        cust_id,\n        start_dt,\n        end_dt,\n        MAX(end_dt) OVER (\n            PARTITION BY cust_id\n            ORDER BY start_dt, end_dt\n            ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING\n        ) AS max_prev_end\n    FROM subscriptions\n),\nflagged AS (\n    SELECT\n        cust_id,\n        start_dt,\n        end_dt,\n        SUM(CASE WHEN max_prev_end IS NULL OR start_dt > max_prev_end THEN 1 ELSE 0 END)\n            OVER (PARTITION BY cust_id ORDER BY start_dt, end_dt ROWS UNBOUNDED PRECEDING) AS grp\n    FROM prev_max\n)\nSELECT cust_id, MIN(start_dt) AS merged_start, MAX(end_dt) AS merged_end\nFROM flagged\nGROUP BY cust_id, grp\nORDER BY cust_id, merged_start;",
+    "wrongSolution": {
+      "title": "Comparing start_dt against LAG(end_dt) only",
+      "code": "SELECT *, CASE WHEN start_dt > LAG(end_dt) OVER (PARTITION BY cust_id ORDER BY start_dt) THEN 1 ELSE 0 END FROM subscriptions;",
+      "failingCase": "On [Jan 1..10], [Jan 3..5], [Jan 8..12], LAG(end_dt) for [Jan 8..12] is Jan 5, falsely starting a new island even though Jan 8 is inside [Jan 1..10]."
+    },
+    "complexityOrPhysicalWork": "Two linear window scans over a single (cust_id, start_dt, end_dt) sort order.",
+    "assertions": [
+      "Enclosed [Jan 3..5] does not split [Jan 1..12]."
+    ],
+    "verifiedEngine": "SQLite 3 / T-SQL",
+    "notes": [
+      "Classic senior SQL gotcha: always use running MAX(end_dt) up to 1 PRECEDING instead of LAG(end_dt)."
+    ],
+    "use_case": "Active subscription billing windows, clinical coverage periods, and SCD Type 2 timeline coalescing."
+  },
+  {
+    "id": "mssql-gaps-and-islands-missing-dates",
+    "problemId": "sql-gaps-islands-dates",
+    "title": "Gaps & Islands: Consecutive Active Day Streaks with Duplicate Logins",
+    "level": "intermediate",
+    "category": "Analytics SQL",
+    "description": "Group consecutive active dates per user into start/end islands after deduplicating multiple same-day logins.",
+    "brief": "Given user_logins(user_id, login_date), output each user's contiguous active date ranges (start_date, end_date, streak_days). Users may log in multiple times on the same date.",
+    "schemaOrSignature": "user_logins(user_id INT, login_date DATE)",
+    "fixture": "(1,'2026-01-01'), (1,'2026-01-01'), (1,'2026-01-02'), (1,'2026-01-03'), (1,'2026-01-05')",
+    "expectedOutput": "(1, '2026-01-01', '2026-01-03', 3), (1, '2026-01-05', '2026-01-05', 1)",
+    "hints": [
+      "Deduplicate (user_id, login_date) first, then subtract ROW_NUMBER() days from login_date to produce a constant island key."
+    ],
+    "code": "WITH distinct_days AS (\n    SELECT DISTINCT user_id, login_date\n    FROM user_logins\n),\nislands AS (\n    SELECT\n        user_id,\n        login_date,\n        DATEADD(DAY, -ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date), login_date) AS island_key\n    FROM distinct_days\n)\nSELECT\n    user_id,\n    MIN(login_date) AS start_date,\n    MAX(login_date) AS end_date,\n    COUNT(*) AS streak_days\nFROM islands\nGROUP BY user_id, island_key\nORDER BY user_id, start_date;",
+    "wrongSolution": {
+      "title": "Skipping DISTINCT before ROW_NUMBER()",
+      "code": "SELECT user_id, DATEADD(DAY, -ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date), login_date) AS grp FROM user_logins;",
+      "failingCase": "Two logins on 2026-01-01 advance ROW_NUMBER by 2 while the date advances by 0, splitting a single 3-day island into broken groups."
+    },
+    "complexityOrPhysicalWork": "Deduplicate + one sorted window pass + hash/stream aggregate.",
+    "assertions": [
+      "Duplicate 2026-01-01 rows do not break the 3-day streak."
+    ],
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "In ANSI/Spark SQL replace DATEADD(DAY, -rn, login_date) with login_date - INTERVAL 1 DAY * rn."
+    ],
+    "use_case": "Subscription tenure, SLA uptime windows, and user retention streak reporting."
+  },
+  {
+    "id": "mssql-running-balance-rows-vs-range",
+    "problemId": "sql-rows-vs-range-balance",
+    "title": "Running Account Balance: ROWS vs RANGE on Tied Dates",
+    "level": "intermediate",
+    "category": "Window Functions & Framing",
+    "description": "Demonstrate why default RANGE framing merges same-day ledger entries and write an exact row-by-row running balance.",
+    "brief": "Calculate a deterministic running balance per account_id ordered by tx_date, tx_id. Two transactions occur on 2026-01-02.",
+    "schemaOrSignature": "ledger(account_id INT, tx_date DATE, tx_id INT, amount DECIMAL(12,2))",
+    "fixture": "(1,'2026-01-01',1,100), (1,'2026-01-02',2,-30), (1,'2026-01-02',3,-20)",
+    "expectedOutput": "tx_id 1 -> 100 | tx_id 2 -> 70 | tx_id 3 -> 50 (default RANGE on tx_date alone gives 50 for BOTH tx_id 2 and 3!)",
+    "hints": [
+      "When ORDER BY omits a unique tie-breaker, SQL defaults to RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW, grouping peer rows."
+    ],
+    "code": "SELECT\n    account_id,\n    tx_date,\n    tx_id,\n    amount,\n    SUM(amount) OVER (\n        PARTITION BY account_id\n        ORDER BY tx_date, tx_id\n        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) AS running_balance\nFROM ledger\nORDER BY account_id, tx_date, tx_id;",
+    "wrongSolution": {
+      "title": "Omitting ROWS frame and tie-breaker",
+      "code": "SELECT account_id, tx_date, tx_id, SUM(amount) OVER (PARTITION BY account_id ORDER BY tx_date) FROM ledger;",
+      "failingCase": "Outputs 50 for tx_id 2 instead of 70 because RANGE includes all peer rows with tx_date = '2026-01-02'."
+    },
+    "complexityOrPhysicalWork": "ROWS frame uses an in-memory fast-track Window Spool in SQL Server instead of an on-disk TempDB spool required by RANGE.",
+    "assertions": [
+      "tx_id 2 running_balance == 70",
+      "tx_id 3 running_balance == 50"
+    ],
+    "verifiedEngine": "SQLite 3 / T-SQL",
+    "notes": [
+      "In SQL Server, explicit ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW is both semantically exact and dramatically faster than RANGE (avoids TempDB worktable)."
+    ],
+    "use_case": "Banking ledgers, inventory running stocks, and avoiding TempDB spills in T-SQL window queries.",
+    "sources": [
+      {
+        "title": "SELECT - OVER Clause (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql",
+        "publisher": "Microsoft Learn",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "mssql-customers-no-orders-null-trap",
+    "problemId": "sql-null-in-not-in",
+    "title": "Customers With No Orders & the NULL-in-NOT-IN Trap",
+    "level": "beginner",
+    "category": "SQL Semantics & Anti-Joins",
+    "description": "Find customers who never placed a completed order without falling into three-valued SQL NULL logic traps.",
+    "brief": "Return customer_ids from customers that have no matching row in orders. The orders table contains a corrupt row with customer_id = NULL.",
+    "schemaOrSignature": "customers(customer_id INT) | orders(order_id INT, customer_id INT NULL)",
+    "fixture": "customers: (1), (2), (3)\norders: (10, 1), (11, NULL)",
+    "expectedOutput": "customer_id: 2, 3",
+    "hints": [
+      "In SQL three-valued logic, `2 NOT IN (1, NULL)` evaluates to UNKNOWN, returning 0 rows!"
+    ],
+    "code": "SELECT c.customer_id\nFROM customers c\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM orders o\n    WHERE o.customer_id = c.customer_id\n)\nORDER BY c.customer_id;",
+    "wrongSolution": {
+      "title": "NOT IN against a nullable column",
+      "code": "SELECT customer_id FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM orders);",
+      "failingCase": "Returns 0 rows whenever ANY single row in orders has customer_id IS NULL."
+    },
+    "complexityOrPhysicalWork": "SQL Server compiles NOT EXISTS into a Left Anti Semi Join (Hash or Merge Anti Join) with short-circuiting.",
+    "assertions": [
+      "Returns [2, 3] even when orders contains (11, NULL)."
+    ],
+    "verifiedEngine": "SQLite 3 / T-SQL ANSI",
+    "notes": [
+      "Prefer NOT EXISTS over NOT IN on nullable foreign keys; LEFT JOIN ... WHERE o.customer_id IS NULL is also NULL-safe."
+    ],
+    "use_case": "Preventing silent zero-row anti-join bugs in production reconciliation and customer churn queries.",
+    "sources": [
+      {
+        "title": "Amazon Data Engineer Interview Experience",
+        "url": "https://leetcode.com/discuss/post/8401103/amazon-data-engineer-interview-experienc-ubdx/",
+        "publisher": "LeetCode Discuss",
+        "evidenceType": "candidate-reported"
+      }
+    ]
+  },
+  {
+    "id": "mssql-nth-distinct-salary",
+    "problemId": "sql-nth-distinct-salary",
+    "title": "Nth Distinct Salary per Department with Tie & Fewer-Than-N Handling",
+    "level": "beginner",
+    "category": "Window Functions & Ranking",
+    "description": "Return the 2nd highest distinct salary per department, returning NULL when a department has fewer than 2 distinct salaries.",
+    "brief": "Given employees(emp_id, dept, salary), return one row per department with its 2nd highest distinct salary (or NULL if fewer than 2 distinct salaries exist). Handle duplicate top salaries correctly.",
+    "schemaOrSignature": "employees(emp_id INT, dept VARCHAR(20), salary INT)",
+    "fixture": "(1,'Eng',150), (2,'Eng',150), (3,'Eng',130), (4,'Sales',110), (5,'Sales',110)",
+    "expectedOutput": "Eng   | 130\nSales | NULL",
+    "orderingRule": "Use DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC); preserve departments with < 2 distinct values.",
+    "hints": [
+      "ROW_NUMBER() returns 150 for Eng because two employees tie at 150.",
+      "LEFT JOIN or conditional MAX(CASE WHEN dr = 2 THEN salary END) keeps Sales in the output as NULL."
+    ],
+    "code": "WITH ranked AS (\n    SELECT\n        dept,\n        salary,\n        DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS dr\n    FROM employees\n)\nSELECT\n    dept,\n    MAX(CASE WHEN dr = 2 THEN salary END) AS second_highest_salary\nFROM ranked\nGROUP BY dept\nORDER BY dept;",
+    "wrongSolution": {
+      "title": "Using ROW_NUMBER() and filtering WHERE rn = 2",
+      "code": "SELECT dept, salary FROM (\n  SELECT dept, salary, ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC) AS rn\n  FROM employees\n) t WHERE rn = 2;",
+      "failingCase": "Returns 150 for Eng (duplicate top salary) and drops Sales entirely instead of returning NULL."
+    },
+    "complexityOrPhysicalWork": "Single partition-sort pass O(N log N) followed by stream aggregate per dept.",
+    "assertions": [
+      "Eng -> 130 (not 150)",
+      "Sales -> NULL (row preserved)"
+    ],
+    "verifiedEngine": "SQLite 3 / T-SQL ANSI",
+    "notes": [
+      "DENSE_RANK handles tied salaries without skipping rank 2; conditional MAX preserves departments with fewer than N distinct values."
+    ],
+    "use_case": "Classic SQL screening question testing DENSE_RANK vs ROW_NUMBER and NULL preservation.",
+    "sources": [
+      {
+        "title": "EY Data Engineering SQL & PySpark Interview Account",
+        "url": "https://surajskfgi.medium.com/ey-interview-questions-data-engineering-53d857b6e4aa",
+        "publisher": "Medium",
+        "evidenceType": "candidate-reported"
+      }
+    ]
+  },
+  {
     "id": "sql-b-01",
     "title": "SELECT, WHERE & ORDER BY Fundamentals",
     "level": "beginner",
