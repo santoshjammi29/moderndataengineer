@@ -48,7 +48,7 @@
     "@upstash/ratelimit": "^2.2.0",
     "@upstash/redis": "^1.41.1",
     "clsx": "^2.1.1",
-    "framer-motion": "^13.1.1",
+    "framer-motion": "^15.0.2",
     "idb": "^8.0.4",
     "lucide-react": "^1.79.0",
     "minisearch": "^7.2.0",
