@@ -54,10 +54,11 @@ import { pushUrlQuery, usePopstateSync } from "@/lib/url-tab-sync";
 
 
 const difficultyColors: Record<Difficulty, { bg: string; text: string; border: string }> = {
-  EASY: { bg: "bg-green-500/10", text: "text-green-400", border: "border-green-500/20" },
-  MEDIUM: { bg: "bg-blue-500/10", text: "text-blue-400", border: "border-blue-500/20" },
-  HARD: { bg: "bg-orange-500/10", text: "text-orange-400", border: "border-orange-500/20" },
-  ARCHITECT: { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/20" },
+  EASY: { bg: "bg-green-500/10", text: "text-green-700 dark:text-green-400", border: "border-green-500/20" },
+  MEDIUM: { bg: "bg-blue-500/10", text: "text-blue-700 dark:text-blue-400", border: "border-blue-500/20" },
+  HARD: { bg: "bg-orange-500/10", text: "text-orange-700 dark:text-orange-400", border: "border-orange-500/20" },
+  STAFF: { bg: "bg-rose-500/10", text: "text-rose-700 dark:text-rose-400", border: "border-rose-500/20" },
+  ARCHITECT: { bg: "bg-purple-500/10", text: "text-purple-700 dark:text-purple-400", border: "border-purple-500/20" },
 };
 
 interface QaPrepClientProps {
@@ -236,16 +237,15 @@ export function QaPrepClient({
   const copyTimerRef = useRef<NodeJS.Timeout | null>(null);
   const scrollTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Sync bookmarks from localStorage
+  // Sync bookmarks from unified store (MDE-24)
   useEffect(() => {
     if (typeof window === "undefined") return;
-    try {
-      const saved = localStorage.getItem("dataprep_bookmarks");
-      if (saved) setBookmarks(JSON.parse(saved));
-    } catch {}
+    import("@/lib/bookmarks")
+      .then(({ loadUnifiedBookmarks }) => setBookmarks(loadUnifiedBookmarks()))
+      .catch(() => {});
   }, []);
 
-  // Progressive background loading of remaining QA questions from R2 shards
+  // Progressive background loading of remaining QA questions from R2 shards with retry (MDE-05)
   useEffect(() => {
     let isCancelled = false;
 
@@ -260,6 +260,20 @@ export function QaPrepClient({
 
         const existingIds = new Set(initialQuestions.map((q) => q.id));
         const accumulated: UnifiedQuestion[] = [...initialQuestions];
+        const failedShards: typeof shards = [];
+
+        const appendItems = (items: any[]) => {
+          for (const item of items) {
+            if (item && item.id && !existingIds.has(item.id)) {
+              existingIds.add(item.id);
+              accumulated.push({
+                ...item,
+                sourceDb: item.sourceDb || "fabric_pbi",
+                sourceLabel: item.sourceLabel || "Fabric & PBI",
+              });
+            }
+          }
+        };
 
         for (let i = 0; i < shards.length; i += 4) {
           if (isCancelled) return;
@@ -269,28 +283,45 @@ export function QaPrepClient({
               try {
                 const cacheKey = `qa:${shardMeta.index}:${shardMeta.hash || shardMeta.key}`;
                 const items = await jsonFetcher<any[]>(getArtifactUrl(shardMeta.key), cacheKey);
-                return Array.isArray(items) ? items : [];
+                return { ok: Array.isArray(items), items: Array.isArray(items) ? items : [], shardMeta };
               } catch {
-                return [];
+                return { ok: false, items: [], shardMeta };
               }
             })
           );
 
-          for (const items of results) {
-            for (const item of items) {
-              if (item && item.id && !existingIds.has(item.id)) {
-                existingIds.add(item.id);
-                accumulated.push({
-                  ...item,
-                  sourceDb: item.sourceDb || "fabric_pbi",
-                  sourceLabel: item.sourceLabel || "Fabric & PBI",
-                });
-              }
-            }
+          for (const r of results) {
+            if (r.ok) appendItems(r.items);
+            else failedShards.push(r.shardMeta);
           }
 
           if (!isCancelled) {
             setQuestions([...accumulated]);
+          }
+        }
+
+        if (failedShards.length > 0 && !isCancelled) {
+          let stillFailed = 0;
+          const retries = await Promise.all(
+            failedShards.map(async (shardMeta) => {
+              try {
+                const cacheKey = `qa:${shardMeta.index}:${shardMeta.hash || shardMeta.key}`;
+                const items = await jsonFetcher<any[]>(getArtifactUrl(shardMeta.key), cacheKey);
+                return Array.isArray(items) ? items : null;
+              } catch {
+                return null;
+              }
+            })
+          );
+          for (const items of retries) {
+            if (items) appendItems(items);
+            else stillFailed++;
+          }
+          if (!isCancelled) {
+            setQuestions([...accumulated]);
+            if (stillFailed > 0) {
+              toast.error(`Loaded ${accumulated.length.toLocaleString()} questions (${stillFailed} shard(s) unavailable).`);
+            }
           }
         }
       } catch (err) {
@@ -316,16 +347,17 @@ export function QaPrepClient({
     return computeFilterCounts(questions, bookmarks);
   }, [questions, bookmarks]);
 
-  // Synchronize URL search parameters
+  // Synchronize URL search parameters ONLY when searchParams changes — never reset on background shard arrival (MDE-18)
+  const searchParamsKey = searchParams.toString();
   useEffect(() => {
-    const qParam = searchParams.get("q") || searchParams.get("search");
-    const domainParam = searchParams.get("domain") || searchParams.get("category");
-    const techParam = (searchParams.get("tech") || searchParams.get("ecosystem") || "").toUpperCase() as TechEcosystemId;
-    const archetypeParam = (searchParams.get("archetype") || searchParams.get("scenario") || "").toUpperCase() as ScenarioArchetypeId;
-    const diffParam = searchParams.get("difficulty");
-    const cardParam = searchParams.get("card") || searchParams.get("id");
-    const modeParam = searchParams.get("mode")?.toLowerCase();
-    const viewParam = searchParams.get("view")?.toLowerCase();
+    const params = new URLSearchParams(searchParamsKey);
+    const qParam = params.get("q") || params.get("search");
+    const domainParam = params.get("domain") || params.get("category");
+    const techParam = (params.get("tech") || params.get("ecosystem") || "").toUpperCase() as TechEcosystemId;
+    const archetypeParam = (params.get("archetype") || params.get("scenario") || "").toUpperCase() as ScenarioArchetypeId;
+    const diffParam = params.get("difficulty");
+    const modeParam = params.get("mode")?.toLowerCase();
+    const viewParam = params.get("view")?.toLowerCase();
 
     setSearchQuery(qParam ?? "");
     setSelectedDomain(domainParam || "ALL");
@@ -334,27 +366,13 @@ export function QaPrepClient({
       archetypeParam && SCENARIO_ARCHETYPES.some((a) => a.id === archetypeParam) ? archetypeParam : "ALL"
     );
     setSelectedDifficulty(
-      diffParam && ["EASY", "MEDIUM", "HARD", "ARCHITECT", "ALL"].includes(diffParam.toUpperCase())
+      diffParam && ["EASY", "MEDIUM", "HARD", "STAFF", "ARCHITECT", "ALL"].includes(diffParam.toUpperCase())
         ? diffParam.toUpperCase()
         : "ALL"
     );
     setIsMockMode(modeParam === "mock");
     setIsStudyMode(modeParam === "spaced" || viewParam === "study");
-
-    if (cardParam) {
-      const target = questions.find((item) => item.id === cardParam);
-      if (target) {
-        setExpandedIds((prev) => new Set([...prev, target.id]));
-        if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
-        scrollTimerRef.current = setTimeout(() => {
-          const el = document.getElementById(`question-${target.id}`) || document.getElementById(target.id);
-          if (el) {
-            el.scrollIntoView({ behavior: "smooth", block: "center" });
-          }
-        }, 250);
-      }
-    }
-  }, [searchParams, questions]);
+  }, [searchParamsKey]);
 
   const handleShuffle = useCallback(() => {
     setIsShuffled(true);
@@ -387,9 +405,11 @@ export function QaPrepClient({
       result = result.filter((item) => matchTechEcosystem(item, selectedTech));
     }
 
-    // 2. Difficulty Filter
+    // 2. Difficulty Filter (case-insensitive to include Staff - MDE-20)
     if (selectedDifficulty !== "ALL") {
-      result = result.filter((item) => item.difficulty === selectedDifficulty);
+      result = result.filter(
+        (item) => String(item.difficulty || "").toUpperCase() === selectedDifficulty
+      );
     }
 
     // 3. Scenario Archetype / Hotspot Filter (if passed via URL/bookmark)
@@ -457,14 +477,40 @@ export function QaPrepClient({
   const [visibleCount, setVisibleCount] = useState<number>(BATCH_SIZE);
   const loadMoreSentinelRef = useRef<HTMLDivElement | null>(null);
 
-  // Reset visibleCount when filters change
+  // Reset visibleCount when user filters change (NOT when background shards arrive - MDE-18)
   useEffect(() => {
     setVisibleCount(BATCH_SIZE);
-  }, [selectedDifficulty, selectedDomain, selectedTech, selectedArchetype, deferredSearch, isShuffled, shuffleSeed, questions.length]);
+  }, [selectedDifficulty, selectedDomain, selectedTech, selectedArchetype, deferredSearch, isShuffled, shuffleSeed]);
 
+  // Resolve deep-linked card BEFORE pagination so questions beyond initial batch render and scroll (MDE-10)
+  const deepLinkCardParam = searchParams.get("card") || searchParams.get("id");
+  const scrolledCardRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!deepLinkCardParam) return;
+    const idx = filteredQuestions.findIndex(
+      (item) => item.id === deepLinkCardParam || `qa-${item.id}` === deepLinkCardParam
+    );
+    if (idx !== -1) {
+      const target = filteredQuestions[idx];
+      if (idx >= visibleCount) {
+        setVisibleCount(Math.min(filteredQuestions.length, idx + 5));
+      }
+      setExpandedIds((prev) => (prev.has(target.id) ? prev : new Set([...prev, target.id])));
+      if (scrolledCardRef.current !== target.id) {
+        scrolledCardRef.current = target.id;
+        if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+        scrollTimerRef.current = setTimeout(() => {
+          const el = document.getElementById(`question-${target.id}`) || document.getElementById(target.id);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 180);
+      }
+    }
+  }, [deepLinkCardParam, filteredQuestions, visibleCount]);
+
+  // Keep a bounded window even in Read All mode to prevent mounting 7,000+ answer trees at once (MDE-06)
   const displayedQuestions = useMemo(() => {
-    if (isReadAllMode) return filteredQuestions;
-    return filteredQuestions.slice(0, visibleCount);
+    const bound = isReadAllMode ? Math.max(visibleCount, 60) : visibleCount;
+    return filteredQuestions.slice(0, bound);
   }, [filteredQuestions, visibleCount, isReadAllMode]);
 
   // IntersectionObserver to auto-load more questions smoothly as user scrolls
@@ -499,13 +545,17 @@ export function QaPrepClient({
     } catch {}
   };
 
-  const copyToClipboard = (text: string, id: string, e: React.MouseEvent) => {
+  const copyToClipboard = async (text: string, id: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    navigator.clipboard.writeText(text);
-    setCopiedId(id);
-    toast.success("Copied to clipboard");
-    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-    copyTimerRef.current = setTimeout(() => setCopiedId(null), 2000);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(id);
+      toast.success("Copied to clipboard");
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopiedId(null), 2000);
+    } catch {
+      toast.error("Clipboard access denied. Select the text manually to copy.");
+    }
   };
 
   const handleExpandAll = useCallback(() => {
@@ -547,18 +597,28 @@ export function QaPrepClient({
     }
   }, [isReadAllMode]);
 
-  // Global Keyboard Shortcut: Shift + E to toggle Read All Mode
+  // Global Keyboard Shortcuts: Shift+E (Read All), Space (Flip Study Card - MDE-36)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLButtonElement ||
+        e.target instanceof HTMLAnchorElement
+      ) {
+        return;
+      }
       if (e.key === "E" && e.shiftKey && !e.ctrlKey && !e.metaKey) {
         e.preventDefault();
         toggleReadAllMode();
+      } else if (isStudyMode && (e.key === " " || e.code === "Space")) {
+        e.preventDefault();
+        setIsCardFlipped((prev) => !prev);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [toggleReadAllMode]);
+  }, [toggleReadAllMode, isStudyMode]);
 
   const currentStudyCard = filteredQuestions[studyIndex];
 
@@ -735,6 +795,7 @@ export function QaPrepClient({
               { id: "EASY", label: "EASY" },
               { id: "MEDIUM", label: "MEDIUM" },
               { id: "HARD", label: "HARD" },
+              { id: "STAFF", label: "STAFF" },
               { id: "ARCHITECT", label: "ARCH" },
             ],
           },
@@ -826,8 +887,9 @@ export function QaPrepClient({
             )}
           </div>
 
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <button
+              type="button"
               onClick={() => {
                 setIsCardFlipped(false);
                 setStudyIndex((i) => (i === 0 ? filteredQuestions.length - 1 : i - 1));
@@ -837,6 +899,34 @@ export function QaPrepClient({
               <ChevronLeft size={14} /> Prev
             </button>
             <button
+              type="button"
+              onClick={() => {
+                // Record real review progress (MDE-29)
+                try {
+                  const raw = localStorage.getItem("dataprep_userdata");
+                  const parsed = raw ? JSON.parse(raw) : {};
+                  const today = new Date().toISOString().slice(0, 10);
+                  const lastDay = typeof parsed.lastActive === "string" ? parsed.lastActive.slice(0, 10) : "";
+                  const curStreak = typeof parsed.streak === "number" ? parsed.streak : 0;
+                  const nextData = {
+                    ...parsed,
+                    reviewedCount: (typeof parsed.reviewedCount === "number" ? parsed.reviewedCount : 0) + 1,
+                    xp: (typeof parsed.xp === "number" ? parsed.xp : 0) + 25,
+                    streak: curStreak === 0 ? 1 : lastDay === today ? curStreak : curStreak + 1,
+                    lastActive: new Date().toISOString(),
+                  };
+                  localStorage.setItem("dataprep_userdata", JSON.stringify(nextData));
+                } catch {}
+                toast.success("Card reviewed (+25 XP)");
+                setIsCardFlipped(false);
+                setStudyIndex((i) => (i + 1) % filteredQuestions.length);
+              }}
+              className="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition-colors cursor-pointer"
+            >
+              Mark Reviewed &amp; Next (+25 XP)
+            </button>
+            <button
+              type="button"
               onClick={() => {
                 setIsCardFlipped(false);
                 setStudyIndex((i) => (i + 1) % filteredQuestions.length);
@@ -901,12 +991,14 @@ export function QaPrepClient({
                       isExpanded ? "border-blue-500/40 shadow-xs" : "border-[var(--border)] hover:border-[var(--border-hover)]"
                     )}
                   >
-                    <div
-                      onClick={() => toggleExpand(q.id)}
-                      className="p-3 sm:p-3.5 cursor-pointer select-none space-y-1.5"
-                    >
+                    <div className="p-3 sm:p-3.5 select-none space-y-1.5">
                       <div className="flex items-start justify-between gap-2.5">
-                        <div className="space-y-0.5 min-w-0">
+                        <button
+                          type="button"
+                          onClick={() => toggleExpand(q.id)}
+                          aria-expanded={isExpanded}
+                          className="flex-1 min-w-0 text-left space-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
+                        >
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <span className="text-[10px] font-bold text-blue-600 dark:text-blue-400 tracking-wider uppercase">
                               {q.category || "Data Engineering"}
@@ -920,7 +1012,7 @@ export function QaPrepClient({
                               {q.difficulty}
                             </span>
                             {hasCode && (
-                              <span className="inline-flex items-center gap-0.5 text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                              <span className="inline-flex items-center gap-0.5 text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                                 <Code2 size={10} /> Code
                               </span>
                             )}
@@ -928,7 +1020,7 @@ export function QaPrepClient({
                           <h3 className="text-sm sm:text-[15px] font-bold text-[var(--foreground)] leading-snug break-words whitespace-normal">
                             {q.question}
                           </h3>
-                        </div>
+                        </button>
 
                         <div className="flex items-center gap-1 shrink-0">
                           <button
@@ -937,9 +1029,10 @@ export function QaPrepClient({
                             className={cn(
                               "p-1.5 rounded-lg border transition-colors cursor-pointer",
                               isBookmarked
-                                ? "bg-amber-500/10 text-amber-400 border-amber-500/30"
+                                ? "bg-amber-500/10 text-amber-500 dark:text-amber-400 border-amber-500/30"
                                 : "bg-[var(--surface-2)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
                             )}
+                            aria-label={isBookmarked ? "Remove bookmark" : "Save bookmark"}
                             title={isBookmarked ? "Bookmarked" : "Bookmark"}
                           >
                             {isBookmarked ? <BookmarkCheck size={13} /> : <Bookmark size={13} />}
@@ -948,13 +1041,20 @@ export function QaPrepClient({
                             type="button"
                             onClick={(e) => copyToClipboard(q.question, q.id, e)}
                             className="p-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
+                            aria-label="Copy question"
                             title="Copy Question"
                           >
-                            {copiedId === q.id ? <Check size={13} className="text-green-400" /> : <Copy size={13} />}
+                            {copiedId === q.id ? <Check size={13} className="text-green-500 dark:text-green-400" /> : <Copy size={13} />}
                           </button>
-                          <span className="p-1 text-[var(--muted-foreground)]">
+                          <button
+                            type="button"
+                            onClick={() => toggleExpand(q.id)}
+                            aria-expanded={isExpanded}
+                            aria-label={isExpanded ? "Collapse answer" : "Expand answer"}
+                            className="p-1 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
+                          >
                             <ChevronDown size={15} className={cn("transition-transform duration-200", isExpanded && "rotate-180")} />
-                          </span>
+                          </button>
                         </div>
                       </div>
                     </div>

@@ -11,13 +11,18 @@ const VALID_DIFFICULTIES = new Set<Difficulty | "ALL">([
   "EASY",
   "MEDIUM",
   "HARD",
+  "STAFF",
   "ARCHITECT",
 ]);
 
 const LEGACY_DIFFICULTY_ALIASES: Record<string, Difficulty> = {
   BEGINNER: "EASY",
+  FOUNDATIONAL: "EASY",
   INTERMEDIATE: "MEDIUM",
   ADVANCED: "HARD",
+  SENIOR: "HARD",
+  STAFF: "STAFF",
+  PRINCIPAL: "ARCHITECT",
   EXPERT: "ARCHITECT",
 };
 

@@ -1,9 +1,11 @@
 name: Security & Vulnerability Audits
 
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: "0 6 1 * *" # Monthly on the 1st at 06:00 UTC
+    - cron: "0 6 * * 1" # Weekly on Mondays at 06:00 UTC
 
 permissions:
   contents: read

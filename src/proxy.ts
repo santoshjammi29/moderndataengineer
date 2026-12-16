@@ -79,27 +79,17 @@ export async function addApplicationHeaders(request: NextRequest): Promise<NextR
     }
   }
 
-  const country = request.headers.get("cf-ipcountry") || "US";
-  const city = request.headers.get("cf-ipcity") || "Global";
-  const region = request.headers.get("cf-region") || request.headers.get("cf-region-code") || "Edge";
-
-  const cfRay = request.headers.get("cf-ray");
-  const edgeNode =
-    process.env.CF_REGION ||
-    (cfRay ? `cf-${cfRay.split("-").pop()?.toLowerCase() || "edge"}` : undefined) ||
-    `${country.toLowerCase()}-cloudflare-edge`;
-
   // NOTE: Static/ISR pages on OpenNext/Cloudflare cannot receive per-request
   // nonces, so inline scripts (theme-init, JSON-LD, speculationrules) still need
   // 'unsafe-inline'. 'unsafe-eval' is only allowed in development (HMR).
   const isDev = process.env.NODE_ENV !== "production";
   const cspPolicy = [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://challenges.cloudflare.com https://static.cloudflareinsights.com https://clerk.moderndataengineer.uk https://*.clerk.accounts.dev https://*.clerk.com`,
+    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://challenges.cloudflare.com https://static.cloudflareinsights.com https://clerk.moderndataengineer.uk https://*.clerk.accounts.dev`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "img-src 'self' data: blob: https://moderndataengineer.uk https://www.moderndataengineer.uk https://assets.moderndataengineer.uk https://raw.githubusercontent.com https://img.clerk.com https://challenges.cloudflare.com",
     "font-src 'self' data: https://fonts.gstatic.com",
-    "connect-src 'self' https://assets.moderndataengineer.uk https://challenges.cloudflare.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://clerk.moderndataengineer.uk https://*.clerk.accounts.dev https://*.clerk.com",
+    "connect-src 'self' https://assets.moderndataengineer.uk https://challenges.cloudflare.com https://cloudflareinsights.com https://*.cloudflareinsights.com https://clerk.moderndataengineer.uk https://*.clerk.accounts.dev",
     "worker-src 'self' blob:",
     "frame-src 'self' https://challenges.cloudflare.com https://clerk.moderndataengineer.uk https://*.clerk.accounts.dev https://*.clerk.com",
     "frame-ancestors 'none'",
@@ -108,16 +98,21 @@ export async function addApplicationHeaders(request: NextRequest): Promise<NextR
     "form-action 'self'",
   ].join("; ");
 
-  const response = NextResponse.next();
+  // Strict report-only CSP without 'unsafe-inline' in script-src for ongoing hardening telemetry (MDE-55)
+  const cspReportOnly = [
+    "default-src 'self'",
+    "script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://clerk.moderndataengineer.uk",
+    "object-src 'none'",
+    "base-uri 'self'",
+  ].join("; ");
 
-  response.headers.set("x-geo-country", country);
-  response.headers.set("x-geo-city", city);
-  response.headers.set("x-geo-region", region);
-  response.headers.set("x-edge-node", edgeNode);
+  const response = NextResponse.next();
 
   // Route-specific Cache-Control is set in individual route handlers / next.config.ts,
   // and security headers (HSTS, X-Frame-Options, COOP, CORP, ...) are set once in next.config.ts.
+  // Noisy per-request edge/geo diagnostic headers are intentionally omitted from public responses (MDE-61).
   response.headers.set("Content-Security-Policy", cspPolicy);
+  response.headers.set("Content-Security-Policy-Report-Only", cspReportOnly);
 
   return response;
 }

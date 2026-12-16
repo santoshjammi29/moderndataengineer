@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import {
   User,
@@ -17,9 +17,19 @@ import {
   Clock,
   FileText,
   Play,
+  AlertTriangle,
+  Cloud,
+  CloudOff,
 } from "lucide-react";
 import { toast } from "sonner";
 import { getLastTopic, getStoredExperienceTier, hasRealUserProgress } from "@/lib/user-progress";
+import {
+  loadUnifiedBookmarks,
+  saveUnifiedBookmarks,
+  removeUnifiedBookmark,
+  WORKSPACE_STORAGE_KEYS,
+} from "@/lib/bookmarks";
+import { useUserStore } from "@/store/useUserStore";
 
 interface StudioUserData {
   streak: number;
@@ -39,8 +49,64 @@ interface ReviewQueueItem {
 
 const NOTES_STORAGE_KEY = "mde_studio_notes_v1";
 const REVIEW_QUEUE_KEY = "mde_review_queue_v1";
+const WHITEBOARD_MASTERED_KEY = "mde_whiteboard_mastered_v1";
+const BOOKMARK_RESOLVE_CHUNK_SIZE = 50;
+
+async function resolveBookmarksInChunks(
+  ids: string[]
+): Promise<{
+  items: Array<{ id: string; title: string; type: string; href: string }>;
+  hadError: boolean;
+}> {
+  if (ids.length === 0) return { items: [], hadError: false };
+  const allResolved: Array<{ id: string; title: string; type: string; href: string }> = [];
+  let hadError = false;
+
+  for (let i = 0; i < ids.length; i += BOOKMARK_RESOLVE_CHUNK_SIZE) {
+    const chunk = ids.slice(i, i + BOOKMARK_RESOLVE_CHUNK_SIZE);
+    try {
+      const res = await fetch("/api/bookmarks/resolve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids: chunk }),
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      if (data?.success && Array.isArray(data.items)) {
+        allResolved.push(...data.items);
+      } else {
+        throw new Error("Invalid response");
+      }
+    } catch {
+      hadError = true;
+      allResolved.push(
+        ...chunk.map((id) => ({
+          id,
+          title: `Saved Item (${id})`,
+          type: "saved",
+          href: `/search-topics?q=${encodeURIComponent(id)}`,
+        }))
+      );
+    }
+  }
+
+  return { items: allResolved, hadError };
+}
 
 export function StudioClient() {
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const {
+    cloudSyncEnabled,
+    setCloudSyncEnabled,
+    lastSyncError,
+    setBookmarks: setStoreBookmarks,
+    recordReviewedCard,
+    deleteCloudProgress,
+    resetProgress: resetStoreProgress,
+  } = useUserStore();
+
   const [userData, setUserData] = useState<StudioUserData>({
     streak: 0,
     xp: 0,
@@ -51,6 +117,7 @@ export function StudioClient() {
   const [bookmarkedItems, setBookmarkedItems] = useState<
     Array<{ id: string; title: string; type: string; href: string }>
   >([]);
+  const [bookmarkResolveError, setBookmarkResolveError] = useState<string | null>(null);
   const [reviewQueue, setReviewQueue] = useState<ReviewQueueItem[]>([]);
   const [notes, setNotes] = useState<string>("");
   const [notesSavedAt, setNotesSavedAt] = useState<string | null>(null);
@@ -58,23 +125,22 @@ export function StudioClient() {
 
   useEffect(() => {
     setMounted(true);
+    let cancelled = false;
     try {
-      let bmList: string[] = [];
-      const savedBm = localStorage.getItem("dataprep_bookmarks");
-      if (savedBm) {
-        const parsed = JSON.parse(savedBm);
-        if (Array.isArray(parsed)) {
-          bmList = parsed.filter((x): x is string => typeof x === "string");
-        }
-      }
+      // Single canonical bookmark list merging all module keys (MDE-22, MDE-24)
+      const bmList = loadUnifiedBookmarks();
+      setStoreBookmarks(bmList);
 
       const savedData = localStorage.getItem("dataprep_userdata");
       if (savedData) {
         const parsedData = JSON.parse(savedData);
         if (parsedData && typeof parsedData === "object") {
           setUserData({
-            ...parsedData,
-            bookmarks: Array.isArray(parsedData.bookmarks) ? parsedData.bookmarks : bmList,
+            streak: typeof parsedData.streak === "number" ? parsedData.streak : 0,
+            xp: typeof parsedData.xp === "number" ? parsedData.xp : 0,
+            reviewedCount: typeof parsedData.reviewedCount === "number" ? parsedData.reviewedCount : 0,
+            lastActive: typeof parsedData.lastActive === "string" ? parsedData.lastActive : new Date().toISOString(),
+            bookmarks: bmList,
           });
         }
       } else {
@@ -91,32 +157,30 @@ export function StudioClient() {
       }
 
       if (bmList.length > 0) {
-        fetch("/api/bookmarks/resolve", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ids: bmList }),
-        })
-          .then((res) => res.json())
-          .then((data) => {
-            if (data.success && Array.isArray(data.items)) {
-              setBookmarkedItems(data.items);
-            }
-          })
-          .catch(() => {
-            setBookmarkedItems(
-              bmList.map((id) => ({
-                id,
-                title: `Saved Item (${id})`,
-                type: "saved",
-                href: "/studio",
-              }))
-            );
-          });
+        // Immediately show local IDs while server titles resolve in chunks of 50 (MDE-23)
+        setBookmarkedItems(
+          bmList.map((id) => ({
+            id,
+            title: `Saved Item (${id})`,
+            type: "saved",
+            href: `/search-topics?q=${encodeURIComponent(id)}`,
+          }))
+        );
+        resolveBookmarksInChunks(bmList).then(({ items, hadError }) => {
+          if (cancelled) return;
+          setBookmarkedItems(items);
+          setBookmarkResolveError(
+            hadError ? "Some bookmark titles could not be resolved right now. Your saved IDs remain intact." : null
+          );
+        });
       }
     } catch {
       // ignore local storage errors
     }
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [setStoreBookmarks]);
 
   const saveNotes = (value: string) => {
     setNotes(value);
@@ -128,35 +192,62 @@ export function StudioClient() {
     }
   };
 
+  // Atomically mark reviewed, credit reviewedCount + XP + streak, and persist (MDE-29, MDE-65)
   const dismissReviewItem = (id: string) => {
-    const next = reviewQueue.filter((item) => item.id !== id);
-    setReviewQueue(next);
+    const nextQueue = reviewQueue.filter((item) => item.id !== id);
+    const today = new Date().toISOString().slice(0, 10);
+    const lastDay = userData.lastActive ? userData.lastActive.slice(0, 10) : "";
+    const nextStreak = userData.streak === 0 ? 1 : lastDay === today ? userData.streak : userData.streak + 1;
+    const nextUserData: StudioUserData = {
+      ...userData,
+      reviewedCount: userData.reviewedCount + 1,
+      xp: userData.xp + 25,
+      streak: nextStreak,
+      lastActive: new Date().toISOString(),
+    };
+    setReviewQueue(nextQueue);
+    setUserData(nextUserData);
+    recordReviewedCard(25);
     try {
-      localStorage.setItem(REVIEW_QUEUE_KEY, JSON.stringify(next));
-      toast.success("Marked reviewed");
+      localStorage.setItem(REVIEW_QUEUE_KEY, JSON.stringify(nextQueue));
+      localStorage.setItem("dataprep_userdata", JSON.stringify(nextUserData));
+      toast.success("Marked reviewed (+25 XP)");
     } catch {}
   };
 
+  // Single canonical bookmark deletion so removing one never overwrites from a stale array (MDE-22)
   const removeBookmark = (id: string) => {
-    const nextBm = userData.bookmarks.filter((b) => b !== id);
+    const nextBm = removeUnifiedBookmark(id);
     const nextUserData = { ...userData, bookmarks: nextBm };
     setUserData(nextUserData);
+    setStoreBookmarks(nextBm);
     setBookmarkedItems((prev) => prev.filter((i) => i.id !== id));
     try {
-      localStorage.setItem("dataprep_bookmarks", JSON.stringify(nextBm));
       localStorage.setItem("dataprep_userdata", JSON.stringify(nextUserData));
       toast.info("Bookmark removed");
     } catch {}
   };
 
   const exportBackupJSON = () => {
+    const canonicalBookmarks = loadUnifiedBookmarks();
+    let whiteboardMastered: string[] = [];
+    try {
+      const rawWb = localStorage.getItem(WHITEBOARD_MASTERED_KEY) || localStorage.getItem("whiteboard_mastered");
+      if (rawWb) {
+        const parsed = JSON.parse(rawWb);
+        if (Array.isArray(parsed)) whiteboardMastered = parsed.filter((x): x is string => typeof x === "string");
+      }
+    } catch {}
+
     const backup = {
-      version: "2.1",
+      schemaVersion: 2,
+      version: "2.2",
       exportDate: new Date().toISOString(),
-      userData,
-      bookmarks: userData.bookmarks,
+      userData: { ...userData, bookmarks: canonicalBookmarks },
+      bookmarks: canonicalBookmarks,
       notes,
       reviewQueue,
+      whiteboardMastered,
     };
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -175,36 +266,72 @@ export function StudioClient() {
     reader.onload = (evt) => {
       try {
         const parsed = JSON.parse(evt.target?.result as string);
-        if (!parsed.bookmarks || !Array.isArray(parsed.bookmarks)) {
-          throw new Error("Invalid backup schema");
+        if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.bookmarks)) {
+          throw new Error("Invalid backup schema: missing bookmarks array");
         }
-        localStorage.setItem("dataprep_bookmarks", JSON.stringify(parsed.bookmarks));
-        if (parsed.userData) {
-          localStorage.setItem("dataprep_userdata", JSON.stringify(parsed.userData));
-          setUserData(parsed.userData);
+        const safeBookmarks = parsed.bookmarks
+          .filter((x: unknown): x is string => typeof x === "string" && x.trim().length > 0 && x.length <= 120)
+          .map((x: string) => x.trim());
+        const safeNotes = typeof parsed.notes === "string" ? parsed.notes : notes;
+        const safeQueue: ReviewQueueItem[] = Array.isArray(parsed.reviewQueue)
+          ? parsed.reviewQueue.filter(
+              (item: any): item is ReviewQueueItem =>
+                item && typeof item.id === "string" && typeof item.title === "string" && typeof item.href === "string"
+            )
+          : reviewQueue;
+        const safeUserData: StudioUserData = {
+          streak: typeof parsed.userData?.streak === "number" && parsed.userData.streak >= 0 ? parsed.userData.streak : 0,
+          xp: typeof parsed.userData?.xp === "number" && parsed.userData.xp >= 0 ? parsed.userData.xp : 0,
+          reviewedCount:
+            typeof parsed.userData?.reviewedCount === "number" && parsed.userData.reviewedCount >= 0
+              ? parsed.userData.reviewedCount
+              : 0,
+          lastActive:
+            typeof parsed.userData?.lastActive === "string" ? parsed.userData.lastActive : new Date().toISOString(),
+          bookmarks: safeBookmarks,
+        };
+
+        // Atomic write after validation passes (MDE-28)
+        const savedBm = saveUnifiedBookmarks(safeBookmarks);
+        localStorage.setItem("dataprep_userdata", JSON.stringify(safeUserData));
+        localStorage.setItem(NOTES_STORAGE_KEY, safeNotes);
+        localStorage.setItem(REVIEW_QUEUE_KEY, JSON.stringify(safeQueue));
+        if (Array.isArray(parsed.whiteboardMastered)) {
+          const safeWb = parsed.whiteboardMastered.filter((x: unknown): x is string => typeof x === "string");
+          localStorage.setItem(WHITEBOARD_MASTERED_KEY, JSON.stringify(safeWb));
         }
-        if (typeof parsed.notes === "string") {
-          localStorage.setItem(NOTES_STORAGE_KEY, parsed.notes);
-          setNotes(parsed.notes);
-        }
-        if (Array.isArray(parsed.reviewQueue)) {
-          localStorage.setItem(REVIEW_QUEUE_KEY, JSON.stringify(parsed.reviewQueue));
-          setReviewQueue(parsed.reviewQueue);
-        }
-        toast.success("Studio backup imported!");
+
+        setUserData(safeUserData);
+        setStoreBookmarks(savedBm);
+        setNotes(safeNotes);
+        setReviewQueue(safeQueue);
+        resolveBookmarksInChunks(savedBm).then(({ items, hadError }) => {
+          setBookmarkedItems(items);
+          setBookmarkResolveError(
+            hadError ? "Some imported bookmark titles could not be resolved right now." : null
+          );
+        });
+        toast.success(`Studio backup imported (${savedBm.length} bookmarks, ${safeQueue.length} queued)!`);
       } catch {
         toast.error("Failed to import backup: invalid JSON schema");
+      } finally {
+        if (fileInputRef.current) fileInputRef.current.value = "";
       }
     };
     reader.readAsText(file);
   };
 
-  const resetAllProgress = () => {
-    if (confirm("Are you sure you want to reset all bookmarks, notes, review queue, and progress?")) {
-      localStorage.removeItem("dataprep_bookmarks");
-      localStorage.removeItem("dataprep_userdata");
-      localStorage.removeItem(NOTES_STORAGE_KEY);
-      localStorage.removeItem(REVIEW_QUEUE_KEY);
+  const resetAllProgress = async () => {
+    if (confirm("Are you sure you want to reset all bookmarks, notes, review queue, whiteboard mastery, and progress?")) {
+      for (const key of WORKSPACE_STORAGE_KEYS) {
+        try {
+          localStorage.removeItem(key);
+        } catch {}
+      }
+      resetStoreProgress();
+      if (cloudSyncEnabled) {
+        await deleteCloudProgress();
+      }
       setUserData({
         streak: 0,
         xp: 0,
@@ -213,9 +340,10 @@ export function StudioClient() {
         lastActive: new Date().toISOString(),
       });
       setBookmarkedItems([]);
+      setBookmarkResolveError(null);
       setReviewQueue([]);
       setNotes("");
-      toast.info("All local Studio data reset.");
+      toast.info("All Studio workspace data reset to clean defaults.");
     }
   };
 
@@ -360,6 +488,13 @@ export function StudioClient() {
           </h2>
         </div>
 
+        {bookmarkResolveError && (
+          <div role="alert" className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs text-amber-800 dark:text-amber-200 flex items-center gap-2">
+            <AlertTriangle size={14} className="shrink-0" aria-hidden="true" />
+            <span>{bookmarkResolveError}</span>
+          </div>
+        )}
+
         {bookmarkedItems.length === 0 ? (
           <div className="py-6 text-center text-xs text-[var(--muted-foreground)] space-y-1">
             <p>No bookmarks saved yet.</p>
@@ -470,30 +605,65 @@ export function StudioClient() {
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="text-xs text-[var(--muted-foreground)] flex items-center gap-2">
-            <CheckCircle2 size={14} className="text-emerald-500 shrink-0" aria-hidden="true" />
-            <span>Offline-first local persistence. Export or import your Studio JSON anytime.</span>
-          </div>
+        <div className="p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="text-xs text-[var(--muted-foreground)] flex items-center gap-2">
+              <CheckCircle2 size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
+              <span>
+                {cloudSyncEnabled
+                  ? "Optional cloud sync is ON: bookmarks, XP, and last topic sync with a 30-day TTL using a pseudonymous ID."
+                  : "Local-only mode: all bookmarks, notes, and progress stay strictly on this device unless you enable cloud sync."}
+              </span>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <label className="cursor-pointer">
-              <input type="file" accept=".json" onChange={importBackupJSON} className="hidden" />
-              <span className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  const next = !cloudSyncEnabled;
+                  setCloudSyncEnabled(next);
+                  toast.info(next ? "Optional cloud sync enabled." : "Switched to local-only mode.");
+                }}
+                aria-pressed={cloudSyncEnabled}
+                className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
+              >
+                {cloudSyncEnabled ? <Cloud size={13} aria-hidden="true" /> : <CloudOff size={13} aria-hidden="true" />}
+                <span>{cloudSyncEnabled ? "Cloud Sync: On" : "Cloud Sync: Off"}</span>
+              </button>
+
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".json"
+                onChange={importBackupJSON}
+                aria-label="Import Studio backup JSON file"
+                className="sr-only"
+              />
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
+              >
                 <Upload size={13} aria-hidden="true" />
                 <span>Import Backup</span>
-              </span>
-            </label>
+              </button>
 
-            <button
-              type="button"
-              onClick={resetAllProgress}
-              className="py-1.5 px-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs font-semibold text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <RotateCcw size={13} aria-hidden="true" />
-              <span>Reset Local Data</span>
-            </button>
+              <button
+                type="button"
+                onClick={resetAllProgress}
+                className="py-1.5 px-3 rounded-xl bg-amber-700 hover:bg-amber-800 text-xs font-semibold text-white transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <RotateCcw size={13} aria-hidden="true" />
+                <span>Reset Local Data</span>
+              </button>
+            </div>
           </div>
+
+          {lastSyncError && (
+            <p role="alert" className="text-xs text-amber-700 dark:text-amber-300">
+              {lastSyncError}
+            </p>
+          )}
         </div>
       </section>
     </div>

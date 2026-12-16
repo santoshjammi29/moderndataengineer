@@ -101,9 +101,19 @@ export function MockInterviewPanel({ onExitToBank }: { onExitToBank?: () => void
       const existingRaw = localStorage.getItem(REVIEW_QUEUE_KEY);
       const existing: Array<{ id: string }> = existingRaw ? JSON.parse(existingRaw) : [];
       const seen = new Set(existing.map((e) => e.id));
-      const merged = [...existing, ...missed.filter((m) => !seen.has(m.id))];
+      const newlyAdded = missed.filter((m) => !seen.has(m.id));
+      const alreadyQueued = missed.length - newlyAdded.length;
+      if (newlyAdded.length === 0) {
+        toast.info(`All ${alreadyQueued} missed item(s) are already in My Studio Review Queue`);
+        return;
+      }
+      const merged = [...existing, ...newlyAdded];
       localStorage.setItem(REVIEW_QUEUE_KEY, JSON.stringify(merged));
-      toast.success(`Added ${missed.length} missed item(s) to My Studio Review Queue`);
+      toast.success(
+        alreadyQueued > 0
+          ? `Added ${newlyAdded.length} new item(s) to Review Queue (${alreadyQueued} already queued)`
+          : `Added ${newlyAdded.length} missed item(s) to My Studio Review Queue`
+      );
     } catch {
       toast.error("Could not save to local storage");
     }

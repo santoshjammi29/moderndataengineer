@@ -47,6 +47,20 @@ async function putObject(file: string, maxAttempts = 3): Promise<void> {
   }
 }
 
+function hashStableManifest(rawJson: string): string {
+  try {
+    const parsed = JSON.parse(rawJson) as Record<string, unknown>;
+    const stable = {
+      collections: parsed.collections ?? null,
+      searchIndexKey: parsed.searchIndexKey ?? null,
+      searchIndexHash: parsed.searchIndexHash ?? null,
+    };
+    return crypto.createHash("sha256").update(JSON.stringify(stable)).digest("hex");
+  } catch {
+    return crypto.createHash("sha256").update(rawJson).digest("hex");
+  }
+}
+
 async function uploadArtifacts() {
   const files = listFiles(artifactRoot);
   if (files.length === 0) {
@@ -59,10 +73,7 @@ async function uploadArtifacts() {
   }
 
   const manifestPath = manifestFiles[0];
-  const currentManifestHash = crypto
-    .createHash("sha256")
-    .update(readFileSync(manifestPath))
-    .digest("hex");
+  const currentManifestHash = hashStableManifest(readFileSync(manifestPath, "utf-8"));
 
   const isForce = process.argv.includes("--force");
   let existingRemoteShards = new Set<string>();
@@ -91,10 +102,7 @@ async function uploadArtifacts() {
       );
       if (existsSync(tempRemoteManifestPath)) {
         const remoteManifestRaw = readFileSync(tempRemoteManifestPath, "utf-8");
-        const remoteManifestHash = crypto
-          .createHash("sha256")
-          .update(remoteManifestRaw)
-          .digest("hex");
+        const remoteManifestHash = hashStableManifest(remoteManifestRaw);
 
         if (remoteManifestHash === currentManifestHash) {
           console.log(

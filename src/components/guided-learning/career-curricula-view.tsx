@@ -28,10 +28,11 @@ import { DecisionLedger } from "@/components/learning-paths/decision-ledger";
 import { TopicIcon } from "@/components/ui/topic-icon";
 
 const difficultyColors: Record<Difficulty, { bg: string; text: string; border: string }> = {
-  EASY: { bg: "bg-green-500/10", text: "text-green-400", border: "border-green-500/20" },
-  MEDIUM: { bg: "bg-blue-500/10", text: "text-blue-400", border: "border-blue-500/20" },
-  HARD: { bg: "bg-orange-500/10", text: "text-orange-400", border: "border-orange-500/20" },
-  ARCHITECT: { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/20" },
+  EASY: { bg: "bg-green-500/10", text: "text-green-700 dark:text-green-400", border: "border-green-500/20" },
+  MEDIUM: { bg: "bg-blue-500/10", text: "text-blue-700 dark:text-blue-400", border: "border-blue-500/20" },
+  HARD: { bg: "bg-orange-500/10", text: "text-orange-700 dark:text-orange-400", border: "border-orange-500/20" },
+  STAFF: { bg: "bg-rose-500/10", text: "text-rose-700 dark:text-rose-400", border: "border-rose-500/20" },
+  ARCHITECT: { bg: "bg-purple-500/10", text: "text-purple-700 dark:text-purple-400", border: "border-purple-500/20" },
 };
 
 export interface CurriculumTrack {

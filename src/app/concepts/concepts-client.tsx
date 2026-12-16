@@ -169,10 +169,11 @@ function getConceptMatchingDiagram(concept: Concept, diagrams: ArchitectureDiagr
 }
 
 const difficultyColors: Record<Difficulty, { bg: string; text: string; border: string }> = {
-  EASY: { bg: "bg-green-500/10", text: "text-green-400", border: "border-green-500/20" },
-  MEDIUM: { bg: "bg-blue-500/10", text: "text-blue-400", border: "border-blue-500/20" },
-  HARD: { bg: "bg-orange-500/10", text: "text-orange-400", border: "border-orange-500/20" },
-  ARCHITECT: { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/20" },
+  EASY: { bg: "bg-green-500/10", text: "text-green-700 dark:text-green-400", border: "border-green-500/20" },
+  MEDIUM: { bg: "bg-blue-500/10", text: "text-blue-700 dark:text-blue-400", border: "border-blue-500/20" },
+  HARD: { bg: "bg-orange-500/10", text: "text-orange-700 dark:text-orange-400", border: "border-orange-500/20" },
+  STAFF: { bg: "bg-rose-500/10", text: "text-rose-700 dark:text-rose-400", border: "border-rose-500/20" },
+  ARCHITECT: { bg: "bg-purple-500/10", text: "text-purple-700 dark:text-purple-400", border: "border-purple-500/20" },
 };
 
 interface ConceptsClientProps {
@@ -849,13 +850,15 @@ export function ConceptsClient({ initialConcepts, categories, diagrams = [] }: C
                             : "border-[var(--border)] hover:border-blue-500/30 hover:bg-[var(--surface-2)]/40"
                         )}
                       >
-                        {/* Compact Single-Row Summary */}
-                        <div
-                          onClick={() => toggleExpand(concept.id)}
-                          className="px-2.5 py-1 sm:px-3 sm:py-1.5 flex items-center justify-between gap-2 cursor-pointer select-none"
-                        >
-                          <div className="flex items-center gap-2 min-w-0 flex-1">
-                            <span className="text-[var(--muted-foreground)] shrink-0">
+                        {/* Compact Single-Row Summary (native disclosure button + min-w-0 wrap - MDE-32, MDE-36) */}
+                        <div className="px-2.5 py-1.5 sm:px-3 sm:py-2 flex items-start sm:items-center justify-between gap-2 select-none">
+                          <button
+                            type="button"
+                            onClick={() => toggleExpand(concept.id)}
+                            aria-expanded={isExpanded}
+                            className="flex items-start sm:items-center gap-2 min-w-0 flex-1 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-md"
+                          >
+                            <span className="text-[var(--muted-foreground)] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true">
                               <ChevronDown
                                 size={13}
                                 className={cn(
@@ -864,12 +867,12 @@ export function ConceptsClient({ initialConcepts, categories, diagrams = [] }: C
                                 )}
                               />
                             </span>
-                            <span className="text-[9px] font-bold text-blue-500 dark:text-blue-400 tracking-wider uppercase px-1.5 py-0.2 rounded bg-blue-500/10 border border-blue-500/20 shrink-0 hidden sm:inline">
+                            <span className="text-[9px] font-bold text-blue-700 dark:text-blue-400 tracking-wider uppercase px-1.5 py-0.5 rounded bg-blue-500/10 border border-blue-500/20 shrink-0 hidden sm:inline">
                               {concept.category}
                             </span>
                             <span
                               className={cn(
-                                "text-[9px] font-bold px-1.5 py-0.2 rounded border shrink-0",
+                                "text-[9px] font-bold px-1.5 py-0.5 rounded border shrink-0",
                                 diffStyle.bg,
                                 diffStyle.text,
                                 diffStyle.border
@@ -877,26 +880,27 @@ export function ConceptsClient({ initialConcepts, categories, diagrams = [] }: C
                             >
                               {concept.difficulty}
                             </span>
-                            <span className="text-xs sm:text-[13px] font-bold text-[var(--foreground)] shrink-0">
+                            <span className="text-xs sm:text-[13px] font-bold text-[var(--foreground)] min-w-0 flex-1 sm:flex-initial break-words [overflow-wrap:anywhere] leading-snug">
                               {concept.term}
                             </span>
                             {!isExpanded && (
-                              <span className="text-xs text-[var(--muted-foreground)] truncate hidden md:inline ml-2 border-l border-[var(--border)] pl-2">
+                              <span className="text-xs text-[var(--muted-foreground)] truncate hidden md:inline ml-2 border-l border-[var(--border)] pl-2 min-w-0 flex-1">
                                 {concept.definition}
                               </span>
                             )}
-                          </div>
+                          </button>
 
                           <div className="flex items-center gap-1 shrink-0">
                             <button
                               type="button"
                               onClick={(e) => toggleBookmark(concept.id, e)}
                               className={cn(
-                                "p-1 rounded border transition-colors cursor-pointer",
+                                "p-1.5 rounded border transition-colors cursor-pointer",
                                 isBookmarked
-                                  ? "bg-amber-500/10 text-amber-400 border-amber-500/30"
+                                  ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30"
                                   : "bg-[var(--surface-2)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
                               )}
+                              aria-label={isBookmarked ? `Remove bookmark for ${concept.term}` : `Bookmark ${concept.term}`}
                               title={isBookmarked ? "Bookmarked" : "Bookmark"}
                             >
                               {isBookmarked ? <BookmarkCheck size={12} /> : <Bookmark size={12} />}
@@ -904,10 +908,11 @@ export function ConceptsClient({ initialConcepts, categories, diagrams = [] }: C
                             <button
                               type="button"
                               onClick={(e) => copyToClipboard(concept.definition, concept.id, e)}
-                              className="p-1 rounded border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
+                              className="p-1.5 rounded border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
+                              aria-label={`Copy definition of ${concept.term}`}
                               title="Copy Definition"
                             >
-                              {copiedId === concept.id ? <Check size={12} className="text-green-400" /> : <Copy size={12} />}
+                              {copiedId === concept.id ? <Check size={12} className="text-green-600 dark:text-green-400" /> : <Copy size={12} />}
                             </button>
                           </div>
                         </div>

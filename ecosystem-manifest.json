@@ -49,7 +49,7 @@
     },
     "R05": {
       "slug": "dbt-handbook",
-      "github": "santoshjammi29/data-engineering-handbook/tree/main/sql/tree/main/dbt",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/sql/dbt",
       "name": "dbt Handbook",
       "role": "Production analytics engineering: dbt Mesh, Microbatch incremental, contracts, unit tests, Semantic Layer",
       "pillars": [
@@ -58,7 +58,7 @@
     },
     "R06": {
       "slug": "streaming-handbook",
-      "github": "santoshjammi29/data-engineering-handbook/tree/main/data-system-design/tree/main/streaming",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/data-system-design/streaming",
       "name": "Streaming Handbook",
       "role": "Distributed event streaming: Kafka 3.9 KRaft, Apache Flink stateful processing, RocksDB, CDC Debezium",
       "pillars": [
@@ -88,7 +88,7 @@
     },
     "R09": {
       "slug": "data-engineering-interview-handbook",
-      "github": "santoshjammi29/data-engineering-handbook/tree/main/data-system-design/tree/main/interview-preparation",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/data-system-design/interview-preparation",
       "name": "Interview Handbook",
       "role": "Architectural defense playbook: 20 Knowledge Pillars, 10 125-series playbooks, 595+ production questions",
       "pillars": [
@@ -97,7 +97,7 @@
     },
     "R10": {
       "slug": "azure-cheat-sheet",
-      "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks/tree/main/azure-reference",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks/azure-reference",
       "name": "Azure Cheat Sheet",
       "role": "Azure Lakehouse & Infrastructure: Microsoft Fabric OneLake, Synapse, Bicep IaC, vector cheat sheets",
       "pillars": [
@@ -108,7 +108,7 @@
     },
     "R11": {
       "slug": "azure-databricks-project-blueprints",
-      "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks/tree/main/projects/blueprints",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/blueprints",
       "name": "Databricks Project Blueprints",
       "role": "3 Full-scale production reference architectures: Retail Omnichannel Lakehouse, Real-time Fraud, Warehouse Cutover",
       "pillars": [
@@ -118,7 +118,7 @@
     },
     "R12": {
       "slug": "enterprise-banking-risk-alm-lakehouse",
-      "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks/tree/main/projects/banking-risk",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/banking-risk",
       "name": "Banking Risk Lakehouse",
       "role": "European banking compliance (DNB, ECB, BCBS 239), IFRS 9 ECL calculations, and IRRBB ALM Monte Carlo simulations",
       "pillars": [
@@ -128,7 +128,7 @@
     },
     "R13": {
       "slug": "spark-experiments",
-      "github": "santoshjammi29/data-engineering-handbook/tree/main/pyspark/tree/main/experiments",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/pyspark/experiments",
       "name": "Spark Experiments",
       "role": "Empirical laboratory: Reproducible data skew generation (1M+ rows), two-phase salting benchmarks, query plan analysis",
       "pillars": [
@@ -137,7 +137,7 @@
     },
     "R14": {
       "slug": "security-handbook",
-      "github": "santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/tree/main/security",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/security",
       "name": "Security Handbook",
       "role": "Enterprise security patterns: Cloud perimeter, DevSecOps, ETL/ELT governance, Databricks Unity Catalog, ADF, Python cryptography",
       "pillars": [
@@ -159,11 +159,11 @@
       "entry_count": 120
     },
     "dbt-handbook": {
-      "github": "santoshjammi29/data-engineering-handbook/tree/main/sql/tree/main/dbt",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/sql/dbt",
       "entry_count": 21
     },
     "streaming-handbook": {
-      "github": "santoshjammi29/data-engineering-handbook/tree/main/data-system-design/tree/main/streaming",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/data-system-design/streaming",
       "entry_count": 21
     },
     "dataops-cicd-handbook": {
@@ -175,27 +175,27 @@
       "entry_count": 21
     },
     "data-engineering-interview-handbook": {
-      "github": "santoshjammi29/data-engineering-handbook/tree/main/data-system-design/tree/main/interview-preparation",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/data-system-design/interview-preparation",
       "entry_count": 33
     },
     "azure-cheat-sheet": {
-      "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks/tree/main/azure-reference",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks/azure-reference",
       "entry_count": 17
     },
     "azure-databricks-project-blueprints": {
-      "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks/tree/main/projects/blueprints",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/blueprints",
       "entry_count": 10
     },
     "enterprise-banking-risk-alm-lakehouse": {
-      "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks/tree/main/projects/banking-risk",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/banking-risk",
       "entry_count": 9
     },
     "spark-experiments": {
-      "github": "santoshjammi29/data-engineering-handbook/tree/main/pyspark/tree/main/experiments",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/pyspark/experiments",
       "entry_count": 11
     },
     "security-handbook": {
-      "github": "santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/tree/main/security",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/security",
       "entry_count": 21
     }
   }

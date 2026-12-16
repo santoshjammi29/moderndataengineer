@@ -128,25 +128,25 @@ function RepositoryCard({ repository }: { repository: ProjectRepository }) {
         ))}
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-4">
+      <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-3">
         {repository.portalHref && (
           repository.portalHref.startsWith("http") ? (
             <a
               href={repository.portalHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-300 transition-colors hover:text-blue-200"
+              className="inline-flex min-h-[32px] items-center gap-1.5 py-1.5 text-xs font-semibold text-blue-700 dark:text-blue-300 transition-colors hover:text-blue-600 dark:hover:text-blue-200"
             >
               {repository.portalLabel ?? "Open project"}
-              <ExternalLink size={12} />
+              <ExternalLink size={12} aria-hidden="true" />
             </a>
           ) : (
             <Link prefetch={false}
               href={repository.portalHref}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-300 transition-colors hover:text-blue-200"
+              className="inline-flex min-h-[32px] items-center gap-1.5 py-1.5 text-xs font-semibold text-blue-700 dark:text-blue-300 transition-colors hover:text-blue-600 dark:hover:text-blue-200"
             >
               {repository.portalLabel ?? "Explore in portal"}
-              <ArrowRight size={12} />
+              <ArrowRight size={12} aria-hidden="true" />
             </Link>
           )
         )}
@@ -154,10 +154,10 @@ function RepositoryCard({ repository }: { repository: ProjectRepository }) {
           href={repository.githubUrl}
           target="_blank"
           rel="noreferrer"
-          className="ml-auto inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+          className="ml-auto inline-flex min-h-[32px] items-center gap-1.5 py-1.5 text-xs font-semibold text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
         >
           GitHub
-          <ArrowUpRight size={13} />
+          <ArrowUpRight size={13} aria-hidden="true" />
         </a>
       </div>
     </article>
@@ -362,8 +362,8 @@ export function RepositoryHub() {
               A practical sequence that connects the source repositories to the interactive lessons and labs already available in the portal.
             </p>
           </div>
-          <Link prefetch={false} href="/learning-paths" className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-300 hover:text-blue-200">
-            Full learning catalogue <ArrowUpRight size={13} />
+          <Link prefetch={false} href="/guided-learning?tab=curricula" className="inline-flex min-h-[32px] items-center gap-1.5 py-1.5 text-xs font-semibold text-blue-700 dark:text-blue-300 hover:text-blue-600 dark:hover:text-blue-200">
+            Full learning catalogue <ArrowUpRight size={13} aria-hidden="true" />
           </Link>
         </div>
 
@@ -371,22 +371,22 @@ export function RepositoryHub() {
           {LEARNING_PATHS.map((path) => (
             <article key={path.number} className="flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] p-4">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-bold text-violet-300">{path.number}</span>
+                <span className="font-mono text-xs font-bold text-violet-700 dark:text-violet-300">{path.number}</span>
                 <span className="h-px w-12 bg-gradient-to-r from-violet-400/60 to-transparent" />
               </div>
               <h3 className="mt-4 text-sm font-bold text-[var(--foreground)]">{path.title}</h3>
               <p className="mt-2 flex-1 text-xs leading-5 text-[var(--muted-foreground)]">{path.description}</p>
-              <p className="mt-3 text-[10px] font-semibold uppercase tracking-wide text-violet-300">{path.focus}</p>
-              <Link prefetch={false} href={path.href} className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-blue-300 hover:text-blue-200">
-                Start this stage <ArrowRight size={13} />
+              <p className="mt-3 text-[10px] font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-300">{path.focus}</p>
+              <Link prefetch={false} href={path.href} className="mt-3 inline-flex min-h-[32px] items-center gap-1.5 py-1.5 text-xs font-bold text-blue-700 dark:text-blue-300 hover:text-blue-600 dark:hover:text-blue-200">
+                Start this stage <ArrowRight size={13} aria-hidden="true" />
               </Link>
               <a
                 href={REPOSITORIES.find((repository) => repository.slug === path.repository)?.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-2 inline-flex items-center gap-1 font-mono text-[10px] text-[var(--muted-foreground)] transition-colors hover:text-blue-300"
+                className="mt-1 inline-flex min-h-[32px] items-center gap-1 py-1.5 font-mono text-[11px] text-[var(--muted-foreground)] transition-colors hover:text-blue-700 dark:hover:text-blue-300"
               >
-                Source: {path.repositoryLabel} <ExternalLink size={10} />
+                Source: {path.repositoryLabel} <ExternalLink size={10} aria-hidden="true" />
               </a>
             </article>
           ))}

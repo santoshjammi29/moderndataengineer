@@ -282,19 +282,22 @@ export function CodeBlock({
         className
       )}
     >
-      {/* Code Header Bar */}
-      <div className="code-block-header flex items-center justify-between px-3 py-1.5 bg-[var(--surface-1)] border-b border-[var(--border)] text-xs select-none">
+      {/* Code Header Bar — stacked on mobile so filenames stay fully readable (MDE-33) */}
+      <div className="code-block-header flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 px-3 py-1.5 bg-[var(--surface-1)] border-b border-[var(--border)] text-xs select-none">
         {/* Left: Window Controls + Filename + Badge */}
-        <div className="flex items-center gap-2.5 min-w-0">
+        <div className="flex items-center gap-2 min-w-0 w-full sm:w-auto">
           <div className="flex items-center gap-1 shrink-0" aria-hidden="true">
             <span className="w-2 h-2 rounded-full bg-slate-500/60 inline-block" />
             <span className="w-2 h-2 rounded-full bg-slate-500/60 inline-block" />
             <span className="w-2 h-2 rounded-full bg-slate-500/60 inline-block" />
           </div>
 
-          <div className="flex items-center gap-1.5 truncate">
-            <Terminal size={12} className="text-[var(--muted-foreground)] shrink-0" />
-            <span className="text-[var(--foreground)] font-mono text-[11px] font-semibold truncate">
+          <div className="flex items-center gap-1.5 min-w-0 flex-1">
+            <Terminal size={12} className="text-[var(--muted-foreground)] shrink-0" aria-hidden="true" />
+            <span
+              title={displayFilename}
+              className="text-[var(--foreground)] font-mono text-[11px] font-semibold break-all sm:truncate"
+            >
               {displayFilename}
             </span>
             <span
@@ -308,7 +311,7 @@ export function CodeBlock({
             </span>
 
             {hasModified && (
-              <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30 shrink-0">
                 Modified
               </span>
             )}
@@ -316,7 +319,7 @@ export function CodeBlock({
         </div>
 
         {/* Right: Code Editor Action Bar */}
-        <div className="flex items-center gap-1 shrink-0 ml-2">
+        <div className="flex items-center justify-end gap-1 shrink-0 sm:ml-2">
           {/* Edit / Scratchpad Mode Toggle */}
           {allowEdit && (
             <button
@@ -464,8 +467,11 @@ export function CodeBlock({
           </div>
         ) : (
           <pre
+            tabIndex={0}
+            role="region"
+            aria-label={`${displayFilename} ${langConfig.label} code`}
             className={cn(
-              "code-block m-0 p-2.5 sm:p-3 font-mono tracking-normal text-[var(--foreground)] bg-[var(--surface-0)] selection:bg-blue-500/30 selection:text-blue-100 scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-transparent",
+              "code-block m-0 p-2.5 sm:p-3 font-mono tracking-normal text-[var(--foreground)] bg-[var(--surface-0)] selection:bg-blue-500/30 selection:text-blue-100 scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
               fontSizeClasses,
               isWrap ? "whitespace-pre-wrap break-words overflow-x-hidden" : "whitespace-pre overflow-x-auto"
             )}

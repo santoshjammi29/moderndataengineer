@@ -1,7 +1,7 @@
 {
-  "searchDocuments": 12531,
-  "validatedAssets": 11555,
-  "qa": 7225,
+  "searchDocuments": 12468,
+  "validatedAssets": 11492,
+  "qa": 7162,
   "scenarios": 3383,
   "concepts": 947,
   "conceptsByCategory": {

@@ -8,6 +8,8 @@ import type { SearchCategory, SearchResultItem, TopicIdentification, Navigationa
 export interface SearchResponse {
   query: string;
   total: number;
+  offset?: number;
+  hasMore?: boolean;
   identifiedTopics: TopicIdentification[];
   pageCounts: Record<string, number>;
   items: SearchResultItem[];
@@ -477,13 +479,14 @@ export class InvertedSearchIndex {
     rawQuery: string,
     maxResults = 35,
     categoryFilter?: string,
-    identifiedTopics: TopicIdentification[] = []
-  ): SearchResultItem[] {
+    identifiedTopics: TopicIdentification[] = [],
+    offset = 0
+  ): { items: SearchResultItem[]; total: number; pageCounts: Record<string, number> } {
     const trimmed = rawQuery.trim();
-    if (!trimmed) return [];
+    if (!trimmed) return { items: [], total: 0, pageCounts: {} };
 
     const rawTokens = tokenizeQuery(trimmed);
-    if (rawTokens.length === 0) return [];
+    if (rawTokens.length === 0) return { items: [], total: 0, pageCounts: {} };
 
     const expandedTokens = expandQueryTokens(rawTokens);
     const fullQueryLower = trimmed.toLowerCase();
@@ -494,13 +497,26 @@ export class InvertedSearchIndex {
     const docs = this.docs;
     const categories = this.categories;
     const isFilter = Boolean(categoryFilter && categoryFilter !== "All");
-    const targetCatLower = categoryFilter ? categoryFilter.toLowerCase() : "";
+    const targetCatLower = categoryFilter ? categoryFilter.toLowerCase().trim() : "";
+
+    // Category alias map so both canonical indexed labels and legacy UI/URL labels match cleanly (MDE-63)
+    const CATEGORY_ALIASES: Record<string, Set<string>> = {
+      "code practice": new Set(["code practice", "coding problems", "compare code"]),
+      "coding problems": new Set(["coding problems", "code practice", "compare code"]),
+      "cheat sheets": new Set(["cheat sheets", "troubleshooting"]),
+      "troubleshooting": new Set(["troubleshooting", "cheat sheets"]),
+      "blueprints": new Set(["blueprints", "platform choices"]),
+      "platform choices": new Set(["platform choices", "blueprints"]),
+    };
+    const allowedCats = isFilter
+      ? CATEGORY_ALIASES[targetCatLower] || new Set([targetCatLower])
+      : null;
 
     for (let i = 0; i < docs.length; i++) {
       const d = docs[i];
       const cat = categories[d[3]];
 
-      if (isFilter && cat.toLowerCase() !== targetCatLower) {
+      if (allowedCats && !allowedCats.has(cat.toLowerCase())) {
         continue;
       }
 
@@ -615,9 +631,14 @@ export class InvertedSearchIndex {
 
     scoredCandidates.sort((a, b) => b.score - a.score);
 
-    // Cap Guided Track at maximum 1 in the top items list to prevent crowding
+    // Cap Guided Track at maximum 1 in the ranked list to prevent crowding,
+    // while computing true total match count & pageCounts before slicing (MDE-15)
     const filteredResults: SearchResultItem[] = [];
+    const pageCounts: Record<string, number> = {};
     let guidedTrackIncludedCount = 0;
+    let totalMatches = 0;
+    const safeOffset = Math.max(0, offset);
+    const sliceEnd = safeOffset + maxResults;
 
     for (let cIdx = 0; cIdx < scoredCandidates.length; cIdx++) {
       const { idx, score } = scoredCandidates[cIdx];
@@ -629,7 +650,16 @@ export class InvertedSearchIndex {
         guidedTrackIncludedCount++;
       }
 
-      // Dynamic KWIC snippet generation on top candidate items
+      const pageName = this.pages[d[4]];
+      pageCounts[pageName] = (pageCounts[pageName] || 0) + 1;
+      const matchPos = totalMatches;
+      totalMatches++;
+
+      if (matchPos < safeOffset || matchPos >= sliceEnd) {
+        continue;
+      }
+
+      // Dynamic KWIC snippet generation on returned page items
       let snippet = d[8];
       if (snippet && rawTokens.length > 0) {
         const snipLower = snippet.toLowerCase();
@@ -646,20 +676,16 @@ export class InvertedSearchIndex {
         id: d[0],
         title: d[1],
         category: cat,
-        page: this.pages[d[4]],
+        page: pageName,
         href: d[6],
         badge: d[7],
         snippet,
         score: Math.round(score * 10) / 10,
         iconType: this.icons[d[5]],
       });
-
-      if (filteredResults.length >= maxResults * 2) {
-        break;
-      }
     }
 
-    return filteredResults.slice(0, maxResults);
+    return { items: filteredResults, total: totalMatches, pageCounts };
   }
 }
 
@@ -673,13 +699,16 @@ const globalIndex = new InvertedSearchIndex();
 export function executePortalSearch(
   query: string,
   maxResults = 35,
-  categoryFilter?: string
+  categoryFilter?: string,
+  offset = 0
 ): SearchResponse {
   const trimmed = query.trim();
   if (!trimmed) {
     return {
       query: "",
       total: 0,
+      offset: 0,
+      hasMore: false,
       identifiedTopics: [],
       pageCounts: {},
       items: [],
@@ -693,16 +722,20 @@ export function executePortalSearch(
   const identifiedTopics = identifyTopicsFromTokens(tokens, trimmed);
   const navigationalJump = detectNavigationalIntent(trimmed);
 
-  const items = globalIndex.search(trimmed, maxResults, categoryFilter, identifiedTopics);
-
-  const pageCounts: Record<string, number> = {};
-  for (const item of items) {
-    pageCounts[item.page] = (pageCounts[item.page] || 0) + 1;
-  }
+  const safeOffset = Math.max(0, offset);
+  const { items, total, pageCounts } = globalIndex.search(
+    trimmed,
+    maxResults,
+    categoryFilter,
+    identifiedTopics,
+    safeOffset
+  );
 
   return {
     query: trimmed,
-    total: items.length,
+    total,
+    offset: safeOffset,
+    hasMore: safeOffset + items.length < total,
     identifiedTopics,
     pageCounts,
     items,

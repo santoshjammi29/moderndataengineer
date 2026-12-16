@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { resolveKnowledgeItem, resolveKnowledgeItemsBatch } from "@/lib/content-resolver";
+import { readBoundedJson } from "@/lib/request-body";
 
 export const runtime = "nodejs";
+const MAX_BATCH_BODY_BYTES = 16_384;
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -41,7 +43,19 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    const bodyResult = await readBoundedJson<{ ids?: unknown }>(
+      request,
+      MAX_BATCH_BODY_BYTES,
+      "Search batch body"
+    );
+    if (!bodyResult.ok) {
+      return NextResponse.json(
+        { error: bodyResult.error },
+        { status: bodyResult.status, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    const body = bodyResult.data;
     const ids: string[] = Array.isArray(body?.ids) ? body.ids : [];
 
     if (ids.length === 0) {
@@ -50,7 +64,7 @@ export async function POST(request: NextRequest) {
 
     const clampedIds = ids
       .slice(0, 50)
-      .filter((id) => typeof id === "string" && id.length > 0 && id.length <= 120);
+      .filter((id): id is string => typeof id === "string" && id.length > 0 && id.length <= 120);
     const items = await resolveKnowledgeItemsBatch(clampedIds);
 
     return NextResponse.json(

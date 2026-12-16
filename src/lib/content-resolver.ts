@@ -175,32 +175,60 @@ async function readLocalDataJson<T>(filename: string): Promise<T[]> {
   return [];
 }
 
+import idAliasesJson from "@/data/id-aliases.json";
+
+const QA_ID_ALIASES = idAliasesJson as Record<string, string>;
+
+export function resolveCanonicalQaId(rawId: string): string {
+  return QA_ID_ALIASES[rawId] || rawId;
+}
+
 async function loadShardedCollection<T>(
   collection: "qa" | "scenarios",
   localFallbackFiles: string[]
-): Promise<T[]> {
+): Promise<{ items: T[]; complete: boolean }> {
   const manifest = await getArtifactManifest();
   const shardEntries = manifest?.collections?.[collection]?.shards;
   const shardPaths = shardEntries?.map((entry) => entry.key).filter(Boolean);
   if (shardPaths && shardPaths.length > 0) {
     const results: T[] = [];
+    const failedPaths: string[] = [];
     // Load in bounded batches of 6 to avoid Worker memory spikes
     for (let i = 0; i < shardPaths.length; i += 6) {
+      const slice = shardPaths.slice(i, i + 6);
       const batch = await Promise.all(
-        shardPaths.slice(i, i + 6).map((p) => fetchRuntimeArtifactJson<T[]>(p))
+        slice.map((p) => fetchRuntimeArtifactJson<T[]>(p))
       );
-      for (const chunk of batch) {
+      batch.forEach((chunk, idx) => {
+        if (Array.isArray(chunk)) {
+          results.push(...chunk);
+        } else {
+          failedPaths.push(slice[idx]);
+        }
+      });
+    }
+    // Retry any missing shards once before accepting or marking incomplete (MDE-67)
+    let remainingFailed = 0;
+    if (failedPaths.length > 0) {
+      const retryBatch = await Promise.all(
+        failedPaths.map((p) => fetchRuntimeArtifactJson<T[]>(p))
+      );
+      for (const chunk of retryBatch) {
         if (Array.isArray(chunk)) results.push(...chunk);
+        else remainingFailed++;
       }
     }
-    if (results.length > 0) return results;
+    if (results.length > 0) {
+      return { items: results, complete: remainingFailed === 0 };
+    }
   }
 
   const localChunks = await Promise.all(localFallbackFiles.map((f) => readLocalDataJson<T>(f)));
-  return localChunks.flat();
+  const items = localChunks.flat();
+  return { items, complete: items.length > 0 };
 }
 
-// Memory caches for resolved datasets (never cache unsettled cross-request Promises in Workers)
+// Memory caches for resolved datasets (never cache unsettled cross-request Promises or incomplete loads in Workers)
 let questionsValue: UnifiedQuestion[] | null = null;
 let archValue: ArchitectureQuestion[] | null = null;
 let conceptsCache: Promise<Concept[]> | null = null;
@@ -212,23 +240,36 @@ let costPlaybooksCache: Promise<ModernCostPlaybook[]> | null = null;
 let codeMatrixCache: Promise<ModernCodeMatrix[]> | null = null;
 let pathsCache: Promise<LearningPath[]> | null = null;
 
-async function getQuestions(): Promise<UnifiedQuestion[]> {
+export async function getAllQuestions(): Promise<UnifiedQuestion[]> {
   if (!questionsValue) {
-    questionsValue = await loadShardedCollection<UnifiedQuestion>("qa", [
+    const { items, complete } = await loadShardedCollection<UnifiedQuestion>("qa", [
       "questions.json",
       "data_de.json",
+      "data_personalised.json",
     ]);
+    if (complete) questionsValue = items;
+    return items;
   }
   return questionsValue;
 }
 
-async function getArchitecture(): Promise<ArchitectureQuestion[]> {
+export async function getAllArchitectureScenarios(): Promise<ArchitectureQuestion[]> {
   if (!archValue) {
-    archValue = await loadShardedCollection<ArchitectureQuestion>("scenarios", [
+    const { items, complete } = await loadShardedCollection<ArchitectureQuestion>("scenarios", [
       "data_architecture.json",
     ]);
+    if (complete) archValue = items;
+    return items;
   }
   return archValue;
+}
+
+async function getQuestions(): Promise<UnifiedQuestion[]> {
+  return getAllQuestions();
+}
+
+async function getArchitecture(): Promise<ArchitectureQuestion[]> {
+  return getAllArchitectureScenarios();
 }
 
 async function getConcepts(): Promise<Concept[]> {
@@ -370,7 +411,7 @@ export async function resolveKnowledgeItem(
         title: found.title,
         category: "Blueprints",
         domain: found.category,
-        href: `/architecture#${found.id}`,
+        href: `/whiteboards?diagram=${encodeURIComponent(found.id)}`,
         badge: "Whiteboard Blueprint",
         summary: found.description,
         details: {
@@ -470,9 +511,10 @@ export async function resolveKnowledgeItem(
 
   // 5. Q&A PREP (qa-*)
   if (trimmedId.startsWith("qa-") || categoryHint === "Q&A Prep") {
-    const qId = trimmedId.replace(/^qa-/, "");
+    const rawQId = trimmedId.replace(/^qa-/, "");
+    const qId = resolveCanonicalQaId(rawQId);
     const questions = await getQuestions();
-    const found = questions.find((q) => q.id === qId || `qa-${q.id}` === trimmedId);
+    const found = questions.find((q) => q.id === qId || q.id === rawQId || `qa-${q.id}` === trimmedId);
     if (found) {
       return {
         id: found.id,
@@ -499,10 +541,11 @@ export async function resolveKnowledgeItem(
   }
 
   // 6. CODE PRACTICE (code-*, matrix-pattern-*)
-  if (trimmedId.startsWith("code-") || categoryHint === "Code Practice") {
+  if (trimmedId.startsWith("code-") || categoryHint === "Code Practice" || categoryHint === "Coding Problems") {
     const code = await getCodePractice();
     let foundItem: CodeSheetItem | undefined;
     let language = "Code Practice";
+    let matchedLangKey = "pyspark";
 
     for (const [lang, items] of Object.entries(code)) {
       foundItem = items.find(
@@ -513,19 +556,24 @@ export async function resolveKnowledgeItem(
       );
       if (foundItem) {
         language = lang.toUpperCase();
+        matchedLangKey = lang;
         break;
       }
     }
 
     if (foundItem) {
+      const codeHref =
+        matchedLangKey === "dbx100"
+          ? `/code-practice/databricks?id=${encodeURIComponent(foundItem.id)}`
+          : `/code-practice?db=${encodeURIComponent(matchedLangKey)}&id=${encodeURIComponent(foundItem.id)}&mode=practice`;
       return {
         id: foundItem.id,
         catalogId: trimmedId,
         title: foundItem.title,
-        category: "Code Practice",
+        category: "Coding Problems",
         difficulty: String(foundItem.level),
         domain: foundItem.category || language,
-        href: "/code-practice",
+        href: codeHref,
         badge: String(foundItem.level || language),
         summary: foundItem.description,
         details: {
@@ -567,7 +615,7 @@ export async function resolveKnowledgeItem(
   }
 
   // 7. CHEAT SHEETS (cheat-*, dbx-cheat-*)
-  if (trimmedId.startsWith("cheat-") || trimmedId.startsWith("dbx-cheat-") || categoryHint === "Cheat Sheets") {
+  if (trimmedId.startsWith("cheat-") || trimmedId.startsWith("dbx-cheat-") || categoryHint === "Cheat Sheets" || categoryHint === "Troubleshooting") {
     const { core, dbx } = await getCheatsheets();
     const cId = trimmedId.replace(/^cheat-/, "");
     const coreFound = core.find((c) => c.id === cId);
@@ -576,9 +624,9 @@ export async function resolveKnowledgeItem(
         id: coreFound.id,
         catalogId: trimmedId,
         title: coreFound.title,
-        category: "Cheat Sheets",
+        category: "Troubleshooting",
         domain: coreFound.category,
-        href: `/cheat-sheet?id=${coreFound.id}`,
+        href: `/cheat-sheet?id=${encodeURIComponent(coreFound.id)}`,
         badge: coreFound.impact || "PROD",
         summary: coreFound.problem,
         details: {
@@ -599,9 +647,9 @@ export async function resolveKnowledgeItem(
         id: dbxFound.id,
         catalogId: trimmedId,
         title: `${dbxFound.title} (Databricks Cheat Sheet)`,
-        category: "Cheat Sheets",
+        category: "Troubleshooting",
         domain: dbxFound.domainTitle || "Databricks",
-        href: "/cheat-sheet",
+        href: `/cheat-sheet?tab=databricks&id=${encodeURIComponent(dbxFound.id)}`,
         badge: dbxFound.tag || "Databricks",
         summary: dbxFound.description || dbxFound.title,
         details: {
@@ -650,7 +698,7 @@ export async function resolveKnowledgeItem(
         title: `${found.name} — GCC Tech Profile`,
         category: "Companies",
         domain: found.tier || "Enterprise GCC",
-        href: "/company-research",
+        href: `/company-research?id=${encodeURIComponent(found.id)}`,
         badge: found.tier || "GCC",
         summary: found.keyChallenges,
         details: {
@@ -679,7 +727,7 @@ export async function resolveKnowledgeItem(
         title: `${found.title} (${found.weeks} Weeks)`,
         category: "Learning Paths",
         domain: "Learning Paths",
-        href: `/learning-paths?id=${found.id}`,
+        href: `/guided-learning?tab=curricula&id=${encodeURIComponent(found.id)}`,
         badge: `${found.weeks}w Roadmap`,
         summary: found.description,
         details: {
@@ -687,6 +735,87 @@ export async function resolveKnowledgeItem(
           keyPoints: found.skills || [],
         },
       };
+    }
+  }
+
+  // 11. INTERACTIVE SIMULATORS (sim-*) (MDE-16)
+  if (trimmedId.startsWith("sim-") || categoryHint === "Simulators") {
+    const SIMULATOR_DETAILS: Record<string, ResolvedKnowledgeItem> = {
+      "sim-shuffle": {
+        id: "sim-shuffle",
+        catalogId: "sim-shuffle",
+        title: "Simulator: Spark Shuffle & Partition Estimator",
+        category: "Simulators",
+        domain: "Spark Performance",
+        href: "/modern-stack?tab=simulators#simulators",
+        badge: "Interactive Tool",
+        summary: "Interactive partition and memory calculation for large Apache Spark shuffle stages.",
+        details: {
+          description: "Estimate optimal shuffle partition counts, per-task spill thresholds, and target 128–256 MB partition sizing for wide transformations in Apache Spark.",
+          keyPoints: [
+            "Computes recommended spark.sql.shuffle.partitions from total shuffle volume and target partition size.",
+            "Highlights spill risk against executor memory fraction and off-heap overhead.",
+            "Compare static shuffle partitions against AQE dynamic coalescing.",
+          ],
+        },
+      },
+      "sim-delta": {
+        id: "sim-delta",
+        catalogId: "sim-delta",
+        title: "Simulator: Iceberg vs Delta Decision Tree",
+        category: "Simulators",
+        domain: "Lakehouse Table Formats",
+        href: "/modern-stack?tab=simulators#simulators",
+        badge: "Interactive Tool",
+        summary: "Decision engine for choosing between Apache Iceberg and Delta Lake table formats.",
+        details: {
+          description: "Interactive architecture decision tree evaluating Delta Lake (UniForm, Liquid Clustering, Deletion Vectors) vs Apache Iceberg (hidden partitioning, multi-engine catalogs).",
+          keyPoints: [
+            "Evaluates primary compute engines (Databricks, Snowflake, Trino, Fabric, Spark).",
+            "Weighs catalog lock-in, streaming CDC merge patterns, and governance needs.",
+            "Outputs concrete architectural trade-offs and migration guidance.",
+          ],
+        },
+      },
+      "sim-cost": {
+        id: "sim-cost",
+        catalogId: "sim-cost",
+        title: "Simulator: Serverless Cloud Cost Calculator",
+        category: "Simulators",
+        domain: "Lakehouse FinOps",
+        href: "/modern-stack?tab=simulators#simulators",
+        badge: "Interactive Tool",
+        summary: "Cloud compute and storage cost estimation across Azure, AWS, and GCP data workloads.",
+        details: {
+          description: "Model monthly FinOps spend across serverless SQL warehouses, Photon clusters, object storage tiers, and cross-AZ/egress transfer.",
+          keyPoints: [
+            "Estimates DBU/CU burn rate by workload concurrency and auto-stop windows.",
+            "Compares Spot vs On-Demand compute and hot vs cool object storage.",
+            "Identifies top cost levers for Lakehouse FinOps optimization.",
+          ],
+        },
+      },
+      "sim-spark-engine": {
+        id: "sim-spark-engine",
+        catalogId: "sim-spark-engine",
+        title: "Spark Engine & Execution Simulator",
+        category: "Simulators",
+        domain: "Spark Internals",
+        href: "/spark-engine",
+        badge: "Engine",
+        summary: "Visual runtime simulator for Catalyst optimizer, Tungsten off-heap memory, and AQE execution.",
+        details: {
+          description: "Step through logical-to-physical Catalyst planning, whole-stage codegen, Tungsten binary memory management, and Adaptive Query Execution runtime re-optimization.",
+          keyPoints: [
+            "Visualizes parsed, analyzed, optimized, and physical Spark execution plans.",
+            "Demonstrates broadcast hash join switching and skew join splitting under AQE.",
+            "Maps executor heap, execution/storage unified memory, and off-heap overhead.",
+          ],
+        },
+      },
+    };
+    if (SIMULATOR_DETAILS[trimmedId]) {
+      return SIMULATOR_DETAILS[trimmedId];
     }
   }
 

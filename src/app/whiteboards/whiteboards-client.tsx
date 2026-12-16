@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState, useMemo, useEffect, useCallback } from "react";
+import React, { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { resolveQueryParam, pushUrlQuery, usePopstateSync } from "@/lib/url-tab-sync";
+import { useFocusTrap } from "@/hooks/use-focus-trap";
 import {
   Cpu,
   Database,
@@ -194,13 +195,17 @@ export function WhiteboardsClient() {
     }
   };
 
-  const handleShareBlueprint = (id: string, title: string, e: React.MouseEvent) => {
+  const handleShareBlueprint = async (id: string, title: string, e: React.MouseEvent) => {
     e.stopPropagation();
     const url = `${window.location.origin}/whiteboards?diagram=${id}`;
-    navigator.clipboard.writeText(url);
-    setCopiedId(id);
-    toast.success(`Direct link to "${title}" copied to clipboard!`);
-    setTimeout(() => setCopiedId(null), 2000);
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedId(id);
+      toast.success(`Direct link to "${title}" copied to clipboard!`);
+      setTimeout(() => setCopiedId(null), 2000);
+    } catch {
+      toast.error(`Clipboard access denied. Copy this URL manually: ${url}`);
+    }
   };
 
   // Update URL params when category or tab changes
@@ -247,17 +252,19 @@ export function WhiteboardsClient() {
     });
   };
 
-  // Keyboard navigation for Lightbox (Esc to close, +/- zoom)
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setActiveDiagram(null);
-        setZoomLevel(1);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+  const modalRef = useRef<HTMLDivElement | null>(null);
+
+  const closeDiagram = useCallback(() => {
+    setActiveDiagram(null);
+    setZoomLevel(1);
+    pushUrlQuery((params) => {
+      params.delete("diagram");
+      params.delete("id");
+    });
   }, []);
+
+  // Trap focus inside lightbox modal & close cleanly on Escape (clearing URL params - MDE-34)
+  useFocusTrap(modalRef, Boolean(activeDiagram), closeDiagram);
 
   // Active Category Data
   const currentCategory = useMemo(() => {
@@ -1539,26 +1546,38 @@ export function WhiteboardsClient() {
       {/* ── HIGH-RESOLUTION BLUEPRINT LIGHTBOX MODAL ──────────────────────── */}
       {activeDiagram && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200 overscroll-contain"
-          onClick={() => setActiveDiagram(null)}
+          className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200 overscroll-contain"
+          onClick={closeDiagram}
           role="dialog"
           aria-modal="true"
-          aria-label={activeDiagram.title}
+          aria-labelledby="whiteboard-modal-title"
         >
           <div
+            ref={modalRef}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-5xl max-h-[92vh] flex flex-col rounded-2xl sm:rounded-3xl border border-[var(--border)] bg-[var(--surface-1)] shadow-2xl overflow-hidden overscroll-contain"
+            className="relative w-full max-w-5xl max-h-[94dvh] flex flex-col rounded-2xl sm:rounded-3xl border border-[var(--border)] bg-[var(--surface-1)] shadow-2xl overflow-hidden overscroll-contain"
           >
-            {/* Modal Header */}
-            <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-[var(--border)] bg-[var(--surface-2)] shrink-0">
-              <div className="space-y-0.5 min-w-0 pr-3">
-                <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-lg bg-purple-500/15 text-purple-400 border border-purple-500/30">
-                    {activeDiagram.category}
-                  </span>
-                  <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)] break-words">
-                    {activeDiagram.title}
-                  </h3>
+            {/* Modal Header — dedicated full-width title row on mobile + wrapping toolbar (MDE-30, MDE-41) */}
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-3 sm:px-6 py-2.5 sm:py-3 border-b border-[var(--border)] bg-[var(--surface-2)] shrink-0">
+              <div className="space-y-0.5 min-w-0 w-full sm:flex-1 sm:pr-3">
+                <div className="flex items-start sm:items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-lg bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30 shrink-0">
+                      {activeDiagram.category}
+                    </span>
+                    <h2 id="whiteboard-modal-title" className="text-sm sm:text-base font-bold text-[var(--foreground)] break-words [overflow-wrap:anywhere] leading-snug min-w-0">
+                      {activeDiagram.title}
+                    </h2>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={closeDiagram}
+                    className="sm:hidden p-1.5 rounded-lg text-[var(--foreground)] bg-[var(--surface-3)] hover:bg-[var(--surface-1)] transition-colors cursor-pointer shrink-0"
+                    aria-label="Close diagram viewer"
+                    title="Close (Esc)"
+                  >
+                    <X size={18} />
+                  </button>
                 </div>
                 <p className="text-[11px] text-[var(--muted-foreground)] break-words hidden sm:block">
                   {activeDiagram.subtitle}
@@ -1566,92 +1585,112 @@ export function WhiteboardsClient() {
               </div>
 
               {/* Controls: Bookmark + Share + Theme Toggle + Zoom + Close */}
-              <div className="flex items-center gap-1.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={(e) => toggleBookmark(activeDiagram.id, e)}
-                  className={cn(
-                    "p-1.5 rounded-lg transition-colors cursor-pointer",
-                    bookmarks.includes(activeDiagram.id)
-                      ? "text-amber-400 bg-amber-500/10 hover:bg-amber-500/20"
-                      : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]"
-                  )}
-                  title={bookmarks.includes(activeDiagram.id) ? "Remove Bookmark" : "Save Bookmark"}
-                  aria-label={bookmarks.includes(activeDiagram.id) ? "Remove Bookmark" : "Save Bookmark"}
-                >
-                  {bookmarks.includes(activeDiagram.id) ? (
-                    <BookmarkCheck size={16} className="text-amber-400" />
-                  ) : (
-                    <Bookmark size={16} />
-                  )}
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => handleShareBlueprint(activeDiagram.id, activeDiagram.title, e)}
-                  className="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
-                  title="Share blueprint link"
-                  aria-label="Share blueprint link"
-                >
-                  {copiedId === activeDiagram.id ? (
-                    <Check size={16} className="text-green-400" />
-                  ) : (
-                    <Share2 size={16} />
-                  )}
-                </button>
-
-                <div className="h-4 w-px bg-[var(--border)] mx-0.5" />
-
-                <div>
+              <div className="flex flex-wrap items-center justify-between sm:justify-end gap-1 sm:gap-1.5 shrink-0 w-full sm:w-auto">
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={(e) => toggleBookmark(activeDiagram.id, e)}
+                    className={cn(
+                      "p-1.5 rounded-lg transition-colors cursor-pointer",
+                      bookmarks.includes(activeDiagram.id)
+                        ? "text-amber-500 dark:text-amber-400 bg-amber-500/10 hover:bg-amber-500/20"
+                        : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]"
+                    )}
+                    title={bookmarks.includes(activeDiagram.id) ? "Remove Bookmark" : "Save Bookmark"}
+                    aria-label={bookmarks.includes(activeDiagram.id) ? "Remove Bookmark" : "Save Bookmark"}
+                  >
+                    {bookmarks.includes(activeDiagram.id) ? (
+                      <BookmarkCheck size={16} className="text-amber-500 dark:text-amber-400" />
+                    ) : (
+                      <Bookmark size={16} />
+                    )}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => handleShareBlueprint(activeDiagram.id, activeDiagram.title, e)}
+                    className="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
+                    title="Share blueprint link"
+                    aria-label="Share blueprint link"
+                  >
+                    {copiedId === activeDiagram.id ? (
+                      <Check size={16} className="text-green-500 dark:text-green-400" />
+                    ) : (
+                      <Share2 size={16} />
+                    )}
+                  </button>
                   <WhiteboardThemeToggle size="xs" showLabel={false} />
                 </div>
 
-                <button
-                  onClick={() => setZoomLevel((z) => Math.max(0.6, z - 0.2))}
-                  className="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
-                  title="Zoom Out"
-                >
-                  <ZoomOut size={16} />
-                </button>
-                <span className="text-[10px] font-mono font-semibold text-[var(--muted-foreground)] w-10 text-center">
-                  {Math.round(zoomLevel * 100)}%
-                </span>
-                <button
-                  onClick={() => setZoomLevel((z) => Math.min(2.5, z + 0.2))}
-                  className="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
-                  title="Zoom In"
-                >
-                  <ZoomIn size={16} />
-                </button>
-                <button
-                  onClick={() => setZoomLevel(1)}
-                  className="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
-                  title="Reset Zoom"
-                >
-                  <RotateCcw size={14} />
-                </button>
+                <div className="flex items-center gap-0.5 sm:gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setZoomLevel((z) => Math.max(0.6, Number((z - 0.2).toFixed(2))))}
+                    className="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
+                    aria-label="Zoom Out"
+                    title="Zoom Out"
+                  >
+                    <ZoomOut size={16} />
+                  </button>
+                  <span className="text-[11px] font-mono font-semibold text-[var(--foreground)] w-10 text-center">
+                    {Math.round(zoomLevel * 100)}%
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setZoomLevel((z) => Math.min(2.5, Number((z + 0.2).toFixed(2))))}
+                    className="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
+                    aria-label="Zoom In"
+                    title="Zoom In"
+                  >
+                    <ZoomIn size={16} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setZoomLevel(1)}
+                    className="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
+                    aria-label="Reset Zoom"
+                    title="Reset Zoom"
+                  >
+                    <RotateCcw size={14} />
+                  </button>
 
-                <div className="h-4 w-px bg-[var(--border)] mx-1" />
+                  <div className="hidden sm:block h-4 w-px bg-[var(--border)] mx-1" />
 
-                <button
-                  onClick={() => setActiveDiagram(null)}
-                  className="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
-                  title="Close (Esc)"
-                >
-                  <X size={18} />
-                </button>
+                  <button
+                    type="button"
+                    onClick={closeDiagram}
+                    className="hidden sm:inline-flex p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
+                    aria-label="Close diagram viewer"
+                    title="Close (Esc)"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
               </div>
             </div>
 
-            {/* Modal Canvas with Theme-Native WebP Support & Zoom */}
+            {/* Modal Canvas — sized inner canvas from top-left when zoomed so all 4 corners are scrollable (MDE-31) */}
             <div
+              tabIndex={0}
+              role="region"
+              aria-label={`${activeDiagram.title} interactive canvas`}
               className={cn(
-                "relative flex-1 min-h-[300px] sm:min-h-[460px] max-h-[60vh] overflow-auto p-4 sm:p-8 flex items-center justify-center select-none transition-colors duration-300 whiteboard-container-themed",
+                "relative flex-1 min-h-[240px] sm:min-h-[420px] max-h-[58dvh] overflow-auto p-3 sm:p-6 select-none transition-colors duration-300 whiteboard-container-themed",
+                zoomLevel > 1 ? "block" : "flex items-center justify-center",
                 isDark ? "whiteboard-container-dark" : "whiteboard-container-light"
               )}
             >
               <div
-                style={{ transform: `scale(${zoomLevel})`, transition: "transform 0.15s ease-out" }}
-                className="relative max-w-full max-h-full flex items-center justify-center"
+                style={
+                  zoomLevel > 1
+                    ? { width: `${Math.round(zoomLevel * 100)}%`, minWidth: `${Math.round(zoomLevel * 900)}px` }
+                    : zoomLevel < 1
+                    ? { width: `${Math.round(zoomLevel * 100)}%` }
+                    : undefined
+                }
+                className={cn(
+                  "relative transition-all duration-150",
+                  zoomLevel > 1 ? "origin-top-left" : "max-w-full flex items-center justify-center"
+                )}
               >
                 <ThemedWebpImage
                   src={activeDiagram.image}
@@ -1659,7 +1698,10 @@ export function WhiteboardsClient() {
                   theme={theme}
                   width={1400}
                   height={900}
-                  className="max-h-[56vh] w-auto h-auto rounded-xl"
+                  className={cn(
+                    "rounded-xl",
+                    zoomLevel > 1 ? "w-full h-auto" : "max-h-[52dvh] w-auto h-auto max-w-full"
+                  )}
                   priority
                 />
               </div>

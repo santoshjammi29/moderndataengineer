@@ -84,4 +84,12 @@ export function getEdgeCache(): Redis | FallbackEdgeStore {
   return new FallbackEdgeStore();
 }
 
+export function isEdgeCacheDurable(): boolean {
+  return Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN);
+}
+
+export function getEdgeCacheMode(): "redis" | "memory-fallback" {
+  return isEdgeCacheDurable() ? "redis" : "memory-fallback";
+}
+
 export const edgeCache = getEdgeCache();

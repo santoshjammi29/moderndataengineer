@@ -82,10 +82,11 @@ function resolveInitialArchTab(searchParams: Pick<URLSearchParams, "get">): Arch
 
 // Difficulty badges configuration
 const difficultyColors: Record<Difficulty, { bg: string; text: string; border: string }> = {
-  EASY: { bg: "bg-green-500/10", text: "text-green-400", border: "border-green-500/20" },
-  MEDIUM: { bg: "bg-blue-500/10", text: "text-blue-400", border: "border-blue-500/20" },
-  HARD: { bg: "bg-orange-500/10", text: "text-orange-400", border: "border-orange-500/20" },
-  ARCHITECT: { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/20" },
+  EASY: { bg: "bg-green-500/10", text: "text-green-700 dark:text-green-400", border: "border-green-500/20" },
+  MEDIUM: { bg: "bg-blue-500/10", text: "text-blue-700 dark:text-blue-400", border: "border-blue-500/20" },
+  HARD: { bg: "bg-orange-500/10", text: "text-orange-700 dark:text-orange-400", border: "border-orange-500/20" },
+  STAFF: { bg: "bg-rose-500/10", text: "text-rose-700 dark:text-rose-400", border: "border-rose-500/20" },
+  ARCHITECT: { bg: "bg-purple-500/10", text: "text-purple-700 dark:text-purple-400", border: "border-purple-500/20" },
 };
 
 // Python Level badges configuration
@@ -547,17 +548,18 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
   const scrollTimerRef = React.useRef<NodeJS.Timeout | null>(null);
   const copyTimerRef = React.useRef<NodeJS.Timeout | null>(null);
 
-  // Sync bookmarks from localStorage
+  // Sync bookmarks from unified localStorage store (MDE-24)
   useEffect(() => {
     try {
-      const savedArch = localStorage.getItem("fabric_arch_bookmarks_v1");
-      if (savedArch) setBookmarks(JSON.parse(savedArch));
-      const savedPy = localStorage.getItem("fabric_python_bookmarks_v1");
-      if (savedPy) setPyBookmarks(JSON.parse(savedPy));
+      import("@/lib/bookmarks").then(({ loadUnifiedBookmarks }) => {
+        const unified = loadUnifiedBookmarks();
+        setBookmarks(unified);
+        setPyBookmarks(unified);
+      });
     } catch {}
   }, []);
 
-  // Progressive background loading of remaining scenarios from R2 shards
+  // Progressive background loading of remaining scenarios from R2 shards with retry (MDE-05, MDE-62)
   useEffect(() => {
     let isCancelled = false;
 
@@ -572,6 +574,34 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
 
         const existingIds = new Set(initialArchitecture.map((a) => a.id));
         const accumulated: ArchitectureQuestion[] = [...initialArchitecture];
+        const failedShards: typeof shards = [];
+
+        const normalizeNiche = (val: unknown, fallback: string): string => {
+          if (typeof val === "string") return val;
+          if (val && typeof val === "object") {
+            return Object.values(val as Record<string, unknown>).filter(Boolean).join(" / ");
+          }
+          return fallback;
+        };
+
+        const appendItems = (items: any[]) => {
+          for (const item of items) {
+            if (item && item.id && !existingIds.has(item.id)) {
+              existingIds.add(item.id);
+              const cat = typeof item.category === "string" ? item.category : "General Architecture";
+              accumulated.push({
+                id: item.id,
+                source: typeof item.source === "string" ? item.source : "Architecture Hub",
+                category: cat,
+                niche: normalizeNiche(item.niche, cat),
+                difficulty: item.difficulty || "ARCHITECT",
+                question: String(item.question || item.title || item.problemStatement || ""),
+                answer: String(item.answer || item.architectureSolution || ""),
+                sources: Array.isArray(item.sources) ? item.sources : [],
+              });
+            }
+          }
+        };
 
         // Fetch in batches of 4 concurrent shards
         for (let i = 0; i < shards.length; i += 4) {
@@ -582,33 +612,46 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
               try {
                 const cacheKey = `scenarios:${shardMeta.index}:${shardMeta.hash || shardMeta.key}`;
                 const items = await jsonFetcher<any[]>(getArtifactUrl(shardMeta.key), cacheKey);
-                return Array.isArray(items) ? items : [];
+                return { ok: Array.isArray(items), items: Array.isArray(items) ? items : [], shardMeta };
               } catch {
-                return [];
+                return { ok: false, items: [], shardMeta };
               }
             })
           );
 
-          for (const items of results) {
-            for (const item of items) {
-              if (item && item.id && !existingIds.has(item.id)) {
-                existingIds.add(item.id);
-                accumulated.push({
-                  id: item.id,
-                  source: item.source || "Architecture Hub",
-                  category: item.category || "General Architecture",
-                  niche: item.niche || item.category || "",
-                  difficulty: item.difficulty || "ARCHITECT",
-                  question: item.question || item.title || item.problemStatement || "",
-                  answer: item.answer || item.architectureSolution || "",
-                  sources: Array.isArray(item.sources) ? item.sources : [],
-                });
-              }
-            }
+          for (const r of results) {
+            if (r.ok) appendItems(r.items);
+            else failedShards.push(r.shardMeta);
           }
 
           if (!isCancelled) {
             setArchitectureData([...accumulated]);
+          }
+        }
+
+        // Retry any failed shards once (MDE-05)
+        if (failedShards.length > 0 && !isCancelled) {
+          let stillFailed = 0;
+          const retries = await Promise.all(
+            failedShards.map(async (shardMeta) => {
+              try {
+                const cacheKey = `scenarios:${shardMeta.index}:${shardMeta.hash || shardMeta.key}`;
+                const items = await jsonFetcher<any[]>(getArtifactUrl(shardMeta.key), cacheKey);
+                return Array.isArray(items) ? items : null;
+              } catch {
+                return null;
+              }
+            })
+          );
+          for (const items of retries) {
+            if (items) appendItems(items);
+            else stillFailed++;
+          }
+          if (!isCancelled) {
+            setArchitectureData([...accumulated]);
+            if (stillFailed > 0) {
+              toast.error(`Loaded ${accumulated.length.toLocaleString()} scenarios (${stillFailed} shard(s) unavailable).`);
+            }
           }
         }
       } catch (err) {
@@ -666,11 +709,14 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
           }
         }, 350);
       } else {
-        const cleanId = cardParam.replace(/^arch-/, "");
-        setExpandedIds((prev) => new Set([...prev, cleanId]));
+        // Preserve real IDs that legitimately start with "arch-" while also matching stripped aliases (MDE-10)
+        const strippedId = cardParam.replace(/^arch-/, "");
+        setExpandedIds((prev) => new Set([...prev, cardParam, strippedId]));
         if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
         scrollTimerRef.current = setTimeout(() => {
-          const el = document.getElementById(`arch-${cleanId}`);
+          const el =
+            document.getElementById(`arch-${cardParam}`) ||
+            document.getElementById(`arch-${strippedId}`);
           if (el) {
             el.scrollIntoView({ behavior: "smooth", block: "nearest" });
           }
@@ -719,14 +765,14 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
     });
   }, []);
 
-  // Distinct categories for System Scenarios
+  // Distinct categories for System Scenarios (include architectureData so background shards update categories - MDE-09)
   const categories = useMemo(() => {
     const set = new Set<string>();
     architectureData.forEach((item) => {
       if (item.category) set.add(item.category);
     });
     return ["ALL", ...Array.from(set).sort()];
-  }, []);
+  }, [architectureData]);
 
   // Distinct domains for Python Runbooks
   const pyDomains = useMemo(() => {
@@ -735,25 +781,30 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
       if (item.category) set.add(item.category);
     });
     return ["all", ...Array.from(set).sort()];
-  }, []);
+  }, [pythonData]);
 
-  // Filtered System Scenarios
+  // Filtered System Scenarios (include architectureData & guard niche type - MDE-09, MDE-62)
   const filteredItems = useMemo(() => {
     return architectureData.filter((item) => {
+      const nicheStr = typeof item.niche === "string" ? item.niche : "";
+      const categoryStr = typeof item.category === "string" ? item.category : "";
+      const questionStr = typeof item.question === "string" ? item.question : "";
+      const answerStr = typeof item.answer === "string" ? item.answer : "";
+
       if (selectedDifficulty !== "ALL" && item.difficulty !== selectedDifficulty) {
         return false;
       }
-      if (selectedCategory !== "ALL" && item.category !== selectedCategory) {
+      if (selectedCategory !== "ALL" && categoryStr !== selectedCategory) {
         return false;
       }
       if (selectedKeyword !== "ALL") {
         const kwObj = ARCH_KEYWORDS.find((k) => k.id === selectedKeyword);
         if (kwObj) {
           const q = kwObj.query.toLowerCase();
-          const inQuestion = item.question.toLowerCase().includes(q);
-          const inAnswer = item.answer?.toLowerCase().includes(q) ?? false;
-          const inCategory = item.category?.toLowerCase().includes(q) ?? false;
-          const inNiche = item.niche?.toLowerCase().includes(q) ?? false;
+          const inQuestion = questionStr.toLowerCase().includes(q);
+          const inAnswer = answerStr.toLowerCase().includes(q);
+          const inCategory = categoryStr.toLowerCase().includes(q);
+          const inNiche = nicheStr.toLowerCase().includes(q);
           if (!inQuestion && !inAnswer && !inCategory && !inNiche) {
             return false;
           }
@@ -765,28 +816,51 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
           .split(/\s+/)
           .map((t) => t.replace(/[^\w-]/g, ""))
           .filter((t) => t.length > 2 && !["and", "the", "for", "with", "from", "into"].includes(t));
-        const inQuestion = item.question.toLowerCase().includes(q);
-        const inAnswer = item.answer?.toLowerCase().includes(q) ?? false;
-        const inCategory = item.category?.toLowerCase().includes(q) ?? false;
-        const inNiche = item.niche?.toLowerCase().includes(q) ?? false;
+        const inQuestion = questionStr.toLowerCase().includes(q);
+        const inAnswer = answerStr.toLowerCase().includes(q);
+        const inCategory = categoryStr.toLowerCase().includes(q);
+        const inNiche = nicheStr.toLowerCase().includes(q);
         if (inQuestion || inAnswer || inCategory || inNiche) return true;
-        const combined = `${item.question} ${item.answer || ""} ${item.category || ""} ${item.niche || ""}`.toLowerCase();
+        const combined = `${questionStr} ${answerStr} ${categoryStr} ${nicheStr}`.toLowerCase();
         if (tokens.length > 0 && tokens.every((t) => combined.includes(t))) return true;
         if (tokens.length >= 2 && tokens.filter((t) => combined.includes(t)).length >= Math.ceil(tokens.length * 0.6)) return true;
         return false;
       }
       return true;
     });
-  }, [deferredSearch, selectedDifficulty, selectedCategory, selectedKeyword]);
+  }, [architectureData, deferredSearch, selectedDifficulty, selectedCategory, selectedKeyword]);
 
   const displayedFilteredItems = useMemo(() => {
     if (!isShuffled || filteredItems.length <= 1) return filteredItems;
     return fisherYatesShuffle(filteredItems, createSeededRandom(shuffleSeed));
   }, [filteredItems, isShuffled, shuffleSeed]);
 
+  // Resolve deep-linked card BEFORE pagination so items beyond initial batch render and scroll (MDE-10)
+  const deepLinkCardParam = searchParams.get("card") || searchParams.get("id");
+  useEffect(() => {
+    if (!deepLinkCardParam || activeTab !== "scenarios") return;
+    const stripped = deepLinkCardParam.replace(/^arch-/, "");
+    const idx = displayedFilteredItems.findIndex(
+      (item) => item.id === deepLinkCardParam || item.id === stripped
+    );
+    if (idx !== -1) {
+      const targetId = displayedFilteredItems[idx].id;
+      if (idx >= visibleCount) {
+        setVisibleCount(Math.min(displayedFilteredItems.length, idx + 5));
+      }
+      setExpandedIds((prev) => (prev.has(targetId) ? prev : new Set([...prev, targetId])));
+      if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+      scrollTimerRef.current = setTimeout(() => {
+        const el = document.getElementById(`arch-${targetId}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 180);
+    }
+  }, [deepLinkCardParam, activeTab, displayedFilteredItems, visibleCount]);
+
+  // Keep a bounded window even in Read All mode to prevent mounting 3,300+ answer trees at once (MDE-06)
   const paginatedItems = useMemo(() => {
-    if (isReadAllMode) return displayedFilteredItems;
-    return displayedFilteredItems.slice(0, visibleCount);
+    const bound = isReadAllMode ? Math.max(visibleCount, 60) : visibleCount;
+    return displayedFilteredItems.slice(0, bound);
   }, [displayedFilteredItems, visibleCount, isReadAllMode]);
 
   // Filtered Python Runbooks
@@ -1449,15 +1523,17 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                         : "bg-[var(--surface-1)] border-[var(--border)] hover:border-[var(--border-hover)] hover:bg-[var(--surface-2)]"
                     )}
                   >
-                    <div
-                      onClick={() => toggleExpand(item.id)}
-                      className="p-3 sm:p-3.5 cursor-pointer select-none space-y-1"
-                    >
+                    <div className="p-3 sm:p-3.5 select-none space-y-1">
                       <div className="flex items-start justify-between gap-2.5">
-                        <div className="space-y-0.5 min-w-0">
+                        <button
+                          type="button"
+                          onClick={() => toggleExpand(item.id)}
+                          aria-expanded={isExpanded}
+                          className="flex-1 min-w-0 text-left space-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
+                        >
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <span className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 tracking-wide uppercase">
-                              {item.category} {item.niche ? `· ${item.niche}` : ""}
+                              {item.category} {typeof item.niche === "string" && item.niche ? `· ${item.niche}` : ""}
                             </span>
                             <span
                               className={cn(
@@ -1473,35 +1549,45 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                           <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)] tracking-tight leading-snug break-words">
                             {item.question}
                           </h3>
-                        </div>
+                        </button>
 
                         <div className="flex items-center gap-1 shrink-0">
                           <button
+                            type="button"
                             onClick={(e) => toggleBookmark(item.id, e)}
                             className={cn(
                               "p-1.5 rounded-lg transition-colors cursor-pointer",
                               isBookmarked
-                                ? "text-amber-400 bg-amber-400/10"
+                                ? "text-amber-500 dark:text-amber-400 bg-amber-400/10"
                                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]"
                             )}
+                            aria-label={isBookmarked ? "Remove Bookmark" : "Save Bookmark"}
                             title={isBookmarked ? "Remove Bookmark" : "Save Bookmark"}
                           >
                             {isBookmarked ? <BookmarkCheck size={14} /> : <Bookmark size={14} />}
                           </button>
 
                           <button
+                            type="button"
                             onClick={(e) => copyScenario(item, e)}
                             className="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
+                            aria-label="Copy Scenario"
                             title="Copy Scenario"
                           >
                             {copiedId === item.id ? (
-                              <Check size={14} className="text-green-400" />
+                              <Check size={14} className="text-green-500 dark:text-green-400" />
                             ) : (
                               <Copy size={14} />
                             )}
                           </button>
 
-                          <div className="p-1.5 text-[var(--muted-foreground)]">
+                          <button
+                            type="button"
+                            onClick={() => toggleExpand(item.id)}
+                            aria-expanded={isExpanded}
+                            aria-label={isExpanded ? "Collapse scenario solution" : "Expand scenario solution"}
+                            className="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
+                          >
                             <ChevronDown
                               size={15}
                               className={cn(
@@ -1509,7 +1595,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                                 isExpanded && "rotate-180 text-blue-500 dark:text-blue-400"
                               )}
                             />
-                          </div>
+                          </button>
                         </div>
                       </div>
                     </div>

@@ -60,7 +60,7 @@ function runValidation() {
     }
   }
 
-  // 2. Validate Scenarios
+  // 2. Validate Scenarios (including Extreme Architect blocks 1-5)
   const scenariosPath = fs.existsSync(path.join(CONTENT_DIR, 'scenarios'))
     ? path.join(CONTENT_DIR, 'scenarios')
     : path.join(DATA_JSON_DIR, 'data_architecture.json');
@@ -68,6 +68,32 @@ function runValidation() {
   const scenarios = fs.statSync(scenariosPath).isDirectory()
     ? fs.readdirSync(scenariosPath).flatMap((f) => loadJsonArray(path.join(scenariosPath, f)))
     : loadJsonArray(scenariosPath);
+
+  const baseScenarioIds = new Set<string>(scenarios.map((s) => s?.id).filter(Boolean));
+  for (let b = 1; b <= 5; b++) {
+    const blockPath = path.join(DATA_JSON_DIR, `extreme_architect_questions_block${b}.json`);
+    for (const ex of loadJsonArray(blockPath)) {
+      if (!ex?.id || baseScenarioIds.has(ex.id)) continue;
+      baseScenarioIds.add(ex.id);
+      const coordStr =
+        typeof ex.coordinate === 'string'
+          ? ex.coordinate
+          : ex.coordinate && typeof ex.coordinate === 'object'
+          ? Object.values(ex.coordinate).filter(Boolean).join(' / ')
+          : `Block ${b}`;
+      scenarios.push({
+        id: ex.id,
+        title: ex.title || ex.question || ex.id,
+        category: ex.domain || 'Extreme Architect Scenarios',
+        niche: coordStr,
+        difficulty: 'ARCHITECT',
+        question: ex.title ? `${ex.title}: ${ex.question}` : ex.question || ex.id,
+        answer: ex.answer || ex.expected_solution_path || ex.technical_depth_rationale || '',
+        constraints: Array.isArray(ex.negative_constraints) ? ex.negative_constraints : (ex.constraints || []),
+        sources: Array.isArray(ex.sources) ? ex.sources : undefined,
+      });
+    }
+  }
 
   const scenarioIds = new Set<string>();
   let scenarioErrors = 0;
@@ -79,6 +105,12 @@ function runValidation() {
       continue;
     }
     scenarioIds.add(s.id);
+
+    if (s.niche !== undefined && s.niche !== null && typeof s.niche !== 'string') {
+      console.error(`[Scenario Validation Failed] ID: ${s.id} has non-string niche:`, s.niche);
+      scenarioErrors++;
+      continue;
+    }
 
     const res = ScenarioItemSchema.safeParse({
       id: s.id,
@@ -102,8 +134,8 @@ function runValidation() {
     }
   }
 
-  // 3. Validate QA items
-  const qaFiles = ['questions_unified_cleaned.json', 'questions.json', 'data_de.json'];
+  // 3. Validate QA items (including data_personalised.json)
+  const qaFiles = ['questions.json', 'data_de.json', 'data_personalised.json', 'questions_unified_cleaned.json'];
   const qaIds = new Set<string>();
   let qaErrors = 0;
 
@@ -117,12 +149,12 @@ function runValidation() {
       const res = QaItemSchema.safeParse({
         id: q.id,
         domain: q.domain || q.category || 'General Data Engineering',
-        topic: q.category || q.niche || 'General',
+        topic: q.category || (typeof q.niche === 'string' ? q.niche : 'General'),
         difficulty: q.difficulty || 'Senior',
         question: q.question || '',
         answer: q.answer || '',
         rubricPoints: q.rubricPoints || [],
-        tags: Array.isArray(q.tags) ? q.tags : (q.niche ? [q.niche] : []),
+        tags: Array.isArray(q.tags) ? q.tags : (typeof q.niche === 'string' && q.niche ? [q.niche] : []),
         companyTargets: q.companyTargets || [],
         source: q.source,
         sources: q.sources,
@@ -143,8 +175,8 @@ function runValidation() {
   console.log(`- QA Items: ${qaIds.size} checked, ${qaErrors} errors`);
   console.log(`- Total Valid Assets: ${totalValidated}`);
 
-  if (conceptErrors > 10 || scenarioErrors > 10 || qaErrors > 10) {
-    console.error('Too many validation errors detected!');
+  if (conceptErrors > 0 || scenarioErrors > 0 || qaErrors > 0) {
+    console.error('Content validation failed with schema errors!');
     process.exit(1);
   }
 

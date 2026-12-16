@@ -249,7 +249,8 @@ export function getUnifiedQuestions(): UnifiedQuestion[] {
     EASY: 1,
     MEDIUM: 2,
     HARD: 3,
-    ARCHITECT: 4,
+    STAFF: 4,
+    ARCHITECT: 5,
   };
 
   const list: UnifiedQuestion[] = [];

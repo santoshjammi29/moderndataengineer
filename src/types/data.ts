@@ -7,12 +7,13 @@
 // 1. Difficulty & Level Enums / Types
 // ==========================================
 
-export type Difficulty = 'EASY' | 'MEDIUM' | 'HARD' | 'ARCHITECT';
+export type Difficulty = 'EASY' | 'MEDIUM' | 'HARD' | 'STAFF' | 'ARCHITECT';
 
 export const DifficultyEnum = {
   EASY: 'EASY',
   MEDIUM: 'MEDIUM',
   HARD: 'HARD',
+  STAFF: 'STAFF',
   ARCHITECT: 'ARCHITECT',
 } as const;
 

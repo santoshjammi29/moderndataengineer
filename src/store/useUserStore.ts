@@ -16,9 +16,12 @@ export interface UserStoreState {
   userData: UserData;
   decisionLedger: Record<string, string>; // decisionPointId -> optionId
   diagnosticScore: number | null;
+  cloudSyncEnabled: boolean;
+  lastSyncError: string | null;
 
   // Actions
   setExperienceTier: (tier: ExperienceTier) => void;
+  setCloudSyncEnabled: (enabled: boolean) => void;
   toggleBookmark: (id: string) => boolean;
   isBookmarked: (id: string) => boolean;
   setBookmarks: (bookmarks: string[]) => void;
@@ -26,6 +29,7 @@ export interface UserStoreState {
   recordReviewedCard: (xpGain?: number) => void;
   recordDecision: (decisionId: string, choiceId: string) => void;
   setDiagnosticScore: (score: number, recommendedTier?: ExperienceTier) => void;
+  deleteCloudProgress: () => Promise<boolean>;
   resetProgress: () => void;
 }
 
@@ -116,40 +120,49 @@ function generateSecureId(prefix: string): string {
   return `${prefix}_${timestamp}${perf}`;
 }
 
-// Debounced Edge Sync for global low-latency state persistence
+// Debounced Edge Sync — opt-in only so local-only privacy promise is honored (MDE-26, MDE-27)
 let edgeSyncTimeout: ReturnType<typeof setTimeout> | null = null;
-function queueEdgeProgressSync(state: UserStoreState) {
+function getOrCreateSyncCredentials(): { userId: string; userToken: string } | null {
+  if (typeof window === "undefined") return null;
+  try {
+    let userId = localStorage.getItem("dataprep_user_id");
+    if (!userId) {
+      userId = generateSecureId("usr");
+      localStorage.setItem("dataprep_user_id", userId);
+    }
+    // Persist token in localStorage alongside userId so closing a tab never causes 403 mismatch (MDE-26)
+    let userToken = localStorage.getItem("dataprep_user_token");
+    if (!userToken && typeof sessionStorage !== "undefined") {
+      try {
+        userToken = sessionStorage.getItem("dataprep_user_token");
+      } catch {}
+    }
+    if (!userToken) {
+      userToken = generateSecureId("tok");
+    }
+    localStorage.setItem("dataprep_user_token", userToken);
+    return { userId, userToken };
+  } catch {
+    return null;
+  }
+}
+
+function queueEdgeProgressSync(state: UserStoreState, onError?: (msg: string | null) => void) {
   if (typeof window === "undefined" || process.env.NODE_ENV === "test") return;
+  if (!state.cloudSyncEnabled) return;
   if (edgeSyncTimeout) clearTimeout(edgeSyncTimeout);
-  edgeSyncTimeout = setTimeout(() => {
+  edgeSyncTimeout = setTimeout(async () => {
     try {
-      let userId = localStorage.getItem("dataprep_user_id");
-      if (!userId) {
-        userId = generateSecureId("usr");
-        localStorage.setItem("dataprep_user_id", userId);
-      }
-      let userToken: string | null = null;
-      if (typeof sessionStorage !== "undefined") {
-        try {
-          userToken = sessionStorage.getItem("dataprep_user_token");
-        } catch {}
-      }
-      if (!userToken) {
-        userToken = generateSecureId("tok");
-        if (typeof sessionStorage !== "undefined") {
-          try {
-            sessionStorage.setItem("dataprep_user_token", userToken);
-          } catch {}
-        }
-      }
-      fetch("/api/progress", {
+      const creds = getOrCreateSyncCredentials();
+      if (!creds) return;
+      const res = await fetch("/api/progress", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${userToken}`,
+          "Authorization": `Bearer ${creds.userToken}`,
         },
         body: JSON.stringify({
-          userId,
+          userId: creds.userId,
           progress: {
             experienceTier: state.experienceTier,
             bookmarks: state.bookmarks,
@@ -159,8 +172,15 @@ function queueEdgeProgressSync(state: UserStoreState) {
             diagnosticScore: state.diagnosticScore,
           },
         }),
-      }).catch(() => {});
-    } catch {}
+      });
+      if (!res.ok) {
+        onError?.(`Cloud sync failed (HTTP ${res.status}). Local progress is still saved.`);
+      } else {
+        onError?.(null);
+      }
+    } catch {
+      onError?.("Cloud sync unavailable offline. Local progress is still saved.");
+    }
   }, 800);
 }
 
@@ -178,6 +198,31 @@ export const useUserStore = create<UserStoreState>()(
       },
       decisionLedger: {},
       diagnosticScore: null,
+      cloudSyncEnabled: false,
+      lastSyncError: null,
+
+      setCloudSyncEnabled: (enabled) => {
+        set({ cloudSyncEnabled: enabled, lastSyncError: null });
+        if (enabled) {
+          queueEdgeProgressSync(get(), (msg) => set({ lastSyncError: msg }));
+        }
+      },
+
+      deleteCloudProgress: async () => {
+        if (typeof window === "undefined") return false;
+        const userId = localStorage.getItem("dataprep_user_id");
+        const userToken = localStorage.getItem("dataprep_user_token");
+        if (!userId || !userToken) return true;
+        try {
+          const res = await fetch(`/api/progress?userId=${encodeURIComponent(userId)}`, {
+            method: "DELETE",
+            headers: { Authorization: `Bearer ${userToken}` },
+          });
+          return res.ok;
+        } catch {
+          return false;
+        }
+      },
 
       setExperienceTier: (tier) => {
         const starting = EXPERIENCE_TIERS[tier]?.startingPath;
@@ -304,13 +349,27 @@ export const useUserStore = create<UserStoreState>()(
           userData: { xp: 0, reviewedCount: 0, lastActive: new Date().toISOString() },
           decisionLedger: {},
           diagnosticScore: null,
+          cloudSyncEnabled: false,
+          lastSyncError: null,
         });
         if (typeof window !== "undefined") {
           try {
-            localStorage.removeItem("dataprep_bookmarks");
-            localStorage.removeItem("dataprep_userdata");
-            localStorage.removeItem("dataprep_last_topic");
-            localStorage.removeItem("dataprep_experience_tier");
+            const keysToClear = [
+              "dataprep_bookmarks",
+              "fabric_arch_bookmarks_v1",
+              "fabric_python_bookmarks_v1",
+              "code_practice_bookmarks",
+              "search_topics_bookmarks",
+              "dataprep_userdata",
+              "dataprep_last_topic",
+              "dataprep_experience_tier",
+              "dataprep_user_token",
+              "mde_studio_notes_v1",
+              "mde_review_queue_v1",
+              "mde_whiteboard_mastered_v1",
+              "whiteboard_mastered",
+            ];
+            for (const k of keysToClear) localStorage.removeItem(k);
             if (typeof sessionStorage !== "undefined") {
               sessionStorage.removeItem("dataprep_user_token");
             }

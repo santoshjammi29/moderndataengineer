@@ -52,11 +52,20 @@ export interface QuestionQueryParams {
 
 export const queryQuestionsDAL = cache(async (params: QuestionQueryParams = {}) => {
   const { query = "", difficulty = "ALL", domain = "ALL", page = 1, limit = 25 } = params;
-  const all = await serverlessDb.getUnifiedQuestions();
+  // Use the complete sharded collection when no external DB is configured (MDE-19)
+  let all: UnifiedQuestion[];
+  if (serverlessDb.getProviderName() === "in-memory") {
+    const { getAllQuestions } = await import("@/lib/content-resolver");
+    const full = await getAllQuestions();
+    all = full.length > 0 ? full : await serverlessDb.getUnifiedQuestions();
+  } else {
+    all = await serverlessDb.getUnifiedQuestions();
+  }
 
   const qLower = query.toLowerCase().trim();
+  const targetDiffUpper = difficulty.toUpperCase();
   const filtered = all.filter((item: UnifiedQuestion) => {
-    if (difficulty !== "ALL" && item.difficulty !== difficulty) {
+    if (difficulty !== "ALL" && String(item.difficulty || "").toUpperCase() !== targetDiffUpper) {
       return false;
     }
     if (domain !== "ALL") {

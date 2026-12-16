@@ -186,9 +186,6 @@ export default function RootLayout({
         <ThemeProvider>
           <TextSizeProvider>
           <LazyMotion features={domAnimation}>
-          {/* Top scroll progress indicator across all interfaces */}
-          <ScrollProgressBar />
-
           {/* Skip link for accessibility */}
           <a href="#main-content" className="skip-link">
             Skip to main content
@@ -217,6 +214,8 @@ export default function RootLayout({
                 className="flex-1 px-3 pt-4 pb-24 sm:px-6 lg:px-8 2xl:px-10 3xl:px-12 lg:pt-6 lg:pb-10"
                 tabIndex={-1}
               >
+                {/* Top scroll progress indicator inside main landmark (MDE-44) */}
+                <ScrollProgressBar />
                 <div className="mx-auto w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none">
                   <Breadcrumbs />
                   {children}

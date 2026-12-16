@@ -48,17 +48,28 @@ function readJsonFolder<T>(subpath: string): T[] {
   return results;
 }
 
-function loadQaItems(): any[] {
+function normalizeCoordinate(coord: unknown, blockNum: number): string {
+  if (typeof coord === 'string' && coord.trim()) return coord.trim();
+  if (coord && typeof coord === 'object') {
+    const parts = Object.values(coord as Record<string, unknown>)
+      .map((v) => String(v ?? '').trim())
+      .filter(Boolean);
+    if (parts.length > 0) return parts.join(' / ');
+  }
+  return `Block ${blockNum}`;
+}
+
+function loadQaItems(): { items: any[]; aliases: Record<string, string> } {
   const fromContent = readJsonFolder<any>('qa-bank');
-  if (fromContent.length > 0) return fromContent;
+  if (fromContent.length > 0) return { items: fromContent, aliases: {} };
 
   // Read data_de.json and questions.json BEFORE questions_unified_cleaned.json so
   // substantively upgraded or newly authored entries in active banks win over stale unified copies.
   const byId = new Map<string, any>();
 
   const candidateFiles = [
-    { file: 'data_de.json', defaultSourceDb: 'general', defaultSourceLabel: 'Data Engineering' },
     { file: 'questions.json', defaultSourceDb: 'fabric_pbi', defaultSourceLabel: 'Fabric & PBI' },
+    { file: 'data_de.json', defaultSourceDb: 'general', defaultSourceLabel: 'Data Engineering' },
     { file: 'data_personalised.json', defaultSourceDb: 'personalised', defaultSourceLabel: 'Behavioural & Defence' },
     { file: 'questions_unified_cleaned.json', defaultSourceDb: 'fabric_pbi', defaultSourceLabel: 'Unified Q&A' },
   ];
@@ -81,18 +92,18 @@ function loadQaItems(): any[] {
             difficulty: q.difficulty || 'HARD',
             category: q.category || q.topic || 'General',
             categoryLabel: q.categoryLabel || q.category || 'General',
-            niche: q.niche || q.topic || '',
+            niche: typeof q.niche === 'string' ? q.niche : (typeof q.topic === 'string' ? q.topic : ''),
             domain: q.domain || q.category || 'General Data Engineering',
-            subdomain: q.subdomain || q.niche || '',
+            subdomain: typeof q.subdomain === 'string' ? q.subdomain : (typeof q.niche === 'string' ? q.niche : ''),
             source: q.source || 'Core Architect',
             sourceDb: q.sourceDb || defaultSourceDb,
             sourceLabel: q.sourceLabel || defaultSourceLabel,
             code: q.code || '',
-            tags: Array.isArray(q.tags) ? q.tags : (q.niche ? [q.niche] : []),
+            tags: Array.isArray(q.tags) ? q.tags : (typeof q.niche === 'string' && q.niche ? [q.niche] : []),
             rubricPoints: q.rubricPoints || [],
             companyTargets: q.companyTargets || [],
             sources: Array.isArray(q.sources) ? q.sources : [],
-            topic: q.category || q.niche || 'General',
+            topic: q.category || (typeof q.niche === 'string' ? q.niche : '') || 'General',
             problemId: q.problemId,
             oralAnswer: q.oralAnswer,
             misconception: q.misconception,
@@ -105,7 +116,28 @@ function loadQaItems(): any[] {
     }
   }
 
-  return Array.from(byId.values());
+  // Deduplicate equivalent normalized prompts while recording canonical ID aliases for existing bookmarks/links (MDE-21)
+  const byPrompt = new Map<string, any>();
+  const aliases: Record<string, string> = {};
+  for (const item of byId.values()) {
+    const key = String(item.question || '').trim().toLowerCase();
+    if (!key) continue;
+    const existing = byPrompt.get(key);
+    if (!existing) {
+      byPrompt.set(key, item);
+      continue;
+    }
+    const existingScore = (existing.answer?.length || 0) + (existing.id.startsWith('scraped-') ? -50 : 0);
+    const currentScore = (item.answer?.length || 0) + (item.id.startsWith('scraped-') ? -50 : 0);
+    if (currentScore > existingScore) {
+      aliases[existing.id] = item.id;
+      byPrompt.set(key, item);
+    } else {
+      aliases[item.id] = existing.id;
+    }
+  }
+
+  return { items: Array.from(byPrompt.values()), aliases };
 }
 
 function loadScenarioItems(): any[] {
@@ -181,7 +213,7 @@ function loadScenarioItems(): any[] {
             id: ex.id,
             source: `Extreme Architect Block ${b}`,
             category: ex.domain || 'Extreme Architect Scenarios',
-            niche: ex.coordinate || `Block ${b}`,
+            niche: normalizeCoordinate(ex.coordinate, b),
             difficulty: 'ARCHITECT',
             question: ex.title ? `${ex.title}: ${ex.question}` : ex.question || ex.id,
             answer: combinedAnswer,
@@ -337,11 +369,15 @@ function run() {
   if (fs.existsSync(R2_OUT_DIR)) fs.rmSync(R2_OUT_DIR, { recursive: true, force: true });
   ensureDir(R2_OUT_DIR);
 
-  const qaItems = loadQaItems();
+  const { items: qaItems, aliases: qaAliases } = loadQaItems();
   const scenarioItems = loadScenarioItems();
   const conceptItems = loadConceptItems();
 
-  console.log(`Loaded items: ${qaItems.length} QA, ${scenarioItems.length} Scenarios, ${conceptItems.length} Concepts`);
+  fs.writeFileSync(
+    path.join(process.cwd(), 'src', 'data', 'id-aliases.json'),
+    JSON.stringify(qaAliases, null, 2)
+  );
+  console.log(`Loaded items: ${qaItems.length} QA (${Object.keys(qaAliases).length} deduplicated aliases), ${scenarioItems.length} Scenarios, ${conceptItems.length} Concepts`);
 
   const manifest = {
     version: process.env.GITHUB_SHA?.slice(0, 12) || process.env.ARTIFACT_VERSION || 'local',
@@ -444,7 +480,7 @@ function run() {
   const dbxCards = (databricksCheatsheetsJson as any)?.cards || [];
   dbxCards.forEach((item: any) => addDoc({
     id: `dbx-cheat-${item.id}`, type: 'cheat', title: `${item.title} (Databricks)`,
-    category: 'Troubleshooting', page: 'Troubleshooting', href: '/cheat-sheet?tab=databricks',
+    category: 'Troubleshooting', page: 'Troubleshooting', href: `/cheat-sheet?tab=databricks&id=${encodeURIComponent(item.id)}`,
     domain: item.domainTitle || 'Databricks', badge: item.tag || 'PROD',
     tags: [item.domain, item.tag, 'databricks'].filter(Boolean), body: `${item.title || ''} ${item.tag || ''}`,
     iconType: 'terminal',
@@ -487,7 +523,7 @@ function run() {
 
   architectureDiagrams.forEach((item: any) => addDoc({
     id: `diagram-${item.id}`, type: 'diagram', title: `${item.title} (Whiteboard)`,
-    category: 'Blueprints', page: 'Architecture', href: `/architecture#${item.id}`,
+    category: 'Blueprints', page: 'Whiteboards', href: `/whiteboards?diagram=${encodeURIComponent(item.id)}`,
     domain: item.category, badge: 'Whiteboard',
     tags: [...(item.tags || []), 'whiteboard', 'diagram', 'blueprint', 'architecture'],
     body: `${item.subtitle || ''} ${item.description || ''} ${(item.keyPoints || []).join(' ')}`,
@@ -514,7 +550,7 @@ function run() {
 
   (companyProfilesJson as any[]).forEach((item) => addDoc({
     id: `company-${item.id}`, type: 'company', title: `${item.name} — GCC Tech Profile`,
-    category: 'Companies', page: 'Company Research', href: '/company-research',
+    category: 'Companies', page: 'Company Research', href: `/company-research?id=${encodeURIComponent(item.id)}`,
     domain: item.tier || 'Enterprise GCC', badge: item.tier || 'GCC',
     tags: [...(item.stack || []), ...(item.interviewFocus || []), item.location || ''].filter(Boolean),
     body: `${item.keyChallenges || ''} ${item.location || ''}`, iconType: 'building',

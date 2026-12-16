@@ -430,6 +430,7 @@ export function CompanyResearchClient({ initialProfiles }: { initialProfiles: Co
           <div className="flex items-center gap-1.5 shrink-0">
             <div className="relative">
               <select
+                aria-label="Filter companies by location hub"
                 value={selectedHub}
                 onChange={(e) => {
                   setSelectedHub(e.target.value);

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { edgeCache } from "@/lib/redis";
+import { edgeCache, getEdgeCacheMode } from "@/lib/redis";
+import { readBoundedJson } from "@/lib/request-body";
 import { auth } from "@clerk/nextjs/server";
 import { z } from "zod";
 
@@ -175,26 +176,18 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const startTime = Date.now();
   try {
-    const contentLength = Number(request.headers.get("content-length"));
-    if (Number.isFinite(contentLength) && contentLength > MAX_PROGRESS_BODY_BYTES) {
+    const bodyResult = await readBoundedJson<unknown>(
+      request,
+      MAX_PROGRESS_BODY_BYTES,
+      "Progress payload"
+    );
+    if (!bodyResult.ok) {
       return progressJson(
-        { success: false, error: "Progress payload exceeds 64 KB limit." },
-        413
+        { success: false, error: bodyResult.error },
+        bodyResult.status
       );
     }
-    const rawText = await request.text();
-    if (new TextEncoder().encode(rawText).byteLength > MAX_PROGRESS_BODY_BYTES) {
-      return progressJson(
-        { success: false, error: "Progress payload exceeds 64 KB limit." },
-        413
-      );
-    }
-    let rawBody: unknown;
-    try {
-      rawBody = JSON.parse(rawText);
-    } catch {
-      return progressJson({ success: false, error: "Invalid JSON payload." }, 400);
-    }
+    const rawBody = bodyResult.data;
     const parseResult = progressSchema.safeParse(rawBody);
 
     if (!parseResult.success) {
@@ -258,7 +251,7 @@ export async function POST(request: Request) {
         success: true,
         syncedAt: recordToStore.updatedAt,
         userId: effectiveUserId,
-        edgeRegion: request.headers.get("cf-ray")?.split("-").pop() || process.env.CF_REGION || "edge",
+        storageMode: getEdgeCacheMode(),
       },
       200,
       { "X-Edge-Sync-Latency": `${Date.now() - startTime}ms` }
@@ -269,5 +262,47 @@ export async function POST(request: Request) {
       { success: false, error: "Internal server error" },
       500
     );
+  }
+}
+
+export async function DELETE(request: Request) {
+  try {
+    const { searchParams } = new URL(request.url);
+    const requestedUserId = searchParams.get("userId")?.trim() || "";
+    const clerkUserId = await getClerkUserId();
+    const bearerToken = extractBearerToken(request);
+    const effectiveUserId = clerkUserId || requestedUserId;
+
+    if (!effectiveUserId || (!clerkUserId && !bearerToken)) {
+      return progressJson(
+        { success: false, error: "Unauthorized: Missing authorization credentials." },
+        401
+      );
+    }
+
+    const cacheKey = `user_progress:${effectiveUserId}`;
+    const existingRaw = await edgeCache.get(cacheKey);
+    if (existingRaw && typeof existingRaw === "object") {
+      const existing = existingRaw as StoredProgressRecord;
+      if (existing.clerkUserId && existing.clerkUserId !== clerkUserId) {
+        return progressJson({ success: false, error: "Forbidden." }, 403);
+      }
+      if (existing.ownerTokenHash) {
+        const tokenHash = bearerToken ? await hashSecretToken(bearerToken) : undefined;
+        if (!tokenHash || existing.ownerTokenHash !== tokenHash) {
+          return progressJson({ success: false, error: "Forbidden." }, 403);
+        }
+      }
+    }
+
+    await edgeCache.del(cacheKey);
+    return progressJson({
+      success: true,
+      deleted: true,
+      storageMode: getEdgeCacheMode(),
+    });
+  } catch (error) {
+    console.error("[progress/DELETE] Internal error:", error);
+    return progressJson({ success: false, error: "Internal server error" }, 500);
   }
 }

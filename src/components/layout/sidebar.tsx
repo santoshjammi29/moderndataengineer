@@ -294,8 +294,7 @@ function SidebarInner() {
                   aria-haspopup="dialog"
                   aria-expanded={showWidthMenu}
                 >
-                  <Columns2 size={14} />
-                  <span className="text-[10px] font-mono hidden xl:inline">{width}px</span>
+                  <Columns2 size={14} aria-hidden="true" />
                 </button>
 
                 {showWidthMenu && (

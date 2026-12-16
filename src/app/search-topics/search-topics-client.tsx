@@ -127,41 +127,44 @@ export function SearchTopicsClient() {
 
   const inputRef = useRef<HTMLInputElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
+  const searchAbortRef = useRef<AbortController | null>(null);
+  const searchSeqRef = useRef(0);
+  const inFlightDetailsRef = useRef<Set<string>>(new Set());
+  const failedDetailsRef = useRef<Set<string>>(new Set());
+  const detailsCacheRef = useRef<Record<string, ResolvedKnowledgeItem>>({});
+  const [searchError, setSearchError] = useState<string | null>(null);
 
-  // Load saved bookmarks from localStorage
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("search_topics_bookmarks");
-      if (saved) {
-        setBookmarkedIds(new Set(JSON.parse(saved)));
-      }
-    } catch {}
+    detailsCacheRef.current = detailsCache;
+  }, [detailsCache]);
+
+  // Load saved bookmarks from unified store (MDE-24)
+  useEffect(() => {
+    import("@/lib/bookmarks")
+      .then(({ loadUnifiedBookmarks }) => setBookmarkedIds(new Set(loadUnifiedBookmarks())))
+      .catch(() => {});
   }, []);
 
   const toggleBookmark = (id: string, e?: React.MouseEvent) => {
     e?.stopPropagation();
-    setBookmarkedIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-        toast.info("Removed from saved items");
-      } else {
-        next.add(id);
-        toast.success("Saved to your local bookmarks");
-      }
-      try {
-        localStorage.setItem("search_topics_bookmarks", JSON.stringify(Array.from(next)));
-      } catch {}
-      return next;
+    import("@/lib/bookmarks").then(({ toggleUnifiedBookmark }) => {
+      const { bookmarks, added } = toggleUnifiedBookmark(id);
+      setBookmarkedIds(new Set(bookmarks));
+      if (added) toast.success("Saved to your local bookmarks");
+      else toast.info("Removed from saved items");
     });
   };
 
-  const handleCopy = (id: string, text: string, e?: React.MouseEvent) => {
+  const handleCopy = async (id: string, text: string, e?: React.MouseEvent) => {
     e?.stopPropagation();
-    navigator.clipboard.writeText(text);
-    setCopiedId(id);
-    toast.success("Copied to clipboard!");
-    setTimeout(() => setCopiedId(null), 2000);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(id);
+      toast.success("Copied to clipboard!");
+      setTimeout(() => setCopiedId(null), 2000);
+    } catch {
+      toast.error("Clipboard access denied. Copy the text manually.");
+    }
   };
 
   // Keyboard shortcut: '/' focuses search, 'Esc' clears
@@ -179,37 +182,60 @@ export function SearchTopicsClient() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Execute search via API or search engine
+  // Execute search via API with AbortController + sequence guard to prevent stale overwrites (MDE-13)
   const executeSearch = useCallback(
     async (q: string, category: string) => {
       const trimmed = q.trim();
+      searchAbortRef.current?.abort();
+      const seq = ++searchSeqRef.current;
+
       if (!trimmed) {
         setResults([]);
         setTotalCount(0);
         setIdentifiedTopics([]);
         setPageCounts({});
         setNavigationalJump(null);
+        setSearchError(null);
         setLoading(false);
         return;
       }
 
+      const controller = new AbortController();
+      searchAbortRef.current = controller;
       setLoading(true);
+      setSearchError(null);
+
       try {
         const catParam = category !== "All" ? `&category=${encodeURIComponent(category)}` : "";
-        const res = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}${catParam}&limit=100`);
-        if (res.ok) {
-          const data: SearchResponse = await res.json();
-          setResults(data.items || []);
-          setTotalCount(data.total || 0);
-          setPageCounts(data.pageCounts || {});
-          setIdentifiedTopics(data.identifiedTopics || []);
-          setNavigationalJump(data.navigationalJump || null);
-          setVisibleCount(30);
+        const res = await fetch(
+          `/api/search?q=${encodeURIComponent(trimmed)}${catParam}&limit=100`,
+          { signal: controller.signal }
+        );
+        if (seq !== searchSeqRef.current) return;
+        if (!res.ok) {
+          setResults([]);
+          setTotalCount(0);
+          setSearchError(`Search request failed (HTTP ${res.status}). Please retry.`);
+          return;
         }
-      } catch (err) {
+        const data: SearchResponse = await res.json();
+        if (seq !== searchSeqRef.current) return;
+        setResults(data.items || []);
+        setTotalCount(data.total || 0);
+        setPageCounts(data.pageCounts || {});
+        setIdentifiedTopics(data.identifiedTopics || []);
+        setNavigationalJump(data.navigationalJump || null);
+        setVisibleCount(30);
+      } catch (err: any) {
+        if (err?.name === "AbortError" || seq !== searchSeqRef.current) return;
         console.error("Search failed:", err);
+        setResults([]);
+        setTotalCount(0);
+        setSearchError("Search could not complete. Check your connection and try again.");
       } finally {
-        setLoading(false);
+        if (seq === searchSeqRef.current) {
+          setLoading(false);
+        }
       }
     },
     []
@@ -256,26 +282,33 @@ export function SearchTopicsClient() {
     return () => clearTimeout(timer);
   }, [query, selectedCategory, executeSearch]);
 
-  // Fetch full details when an item is expanded
+  // Fetch full details when an item is expanded — stable callback, no retry loop on failure (MDE-17)
   const fetchItemDetails = useCallback(
-    async (catalogId: string, category?: string) => {
-      if (detailsCache[catalogId] || loadingDetails[catalogId]) return;
+    async (catalogId: string, category?: string, forceRetry = false) => {
+      if (detailsCacheRef.current[catalogId] || inFlightDetailsRef.current.has(catalogId)) return;
+      if (!forceRetry && failedDetailsRef.current.has(catalogId)) return;
 
+      inFlightDetailsRef.current.add(catalogId);
       setLoadingDetails((prev) => ({ ...prev, [catalogId]: true }));
       try {
         const catQuery = category ? `&category=${encodeURIComponent(category)}` : "";
         const res = await fetch(`/api/search/item?id=${encodeURIComponent(catalogId)}${catQuery}`);
         if (res.ok) {
           const item: ResolvedKnowledgeItem = await res.json();
+          failedDetailsRef.current.delete(catalogId);
           setDetailsCache((prev) => ({ ...prev, [catalogId]: item }));
+        } else {
+          failedDetailsRef.current.add(catalogId);
         }
       } catch (err) {
+        failedDetailsRef.current.add(catalogId);
         console.warn("Failed to fetch details for item:", catalogId, err);
       } finally {
+        inFlightDetailsRef.current.delete(catalogId);
         setLoadingDetails((prev) => ({ ...prev, [catalogId]: false }));
       }
     },
-    [detailsCache, loadingDetails]
+    []
   );
 
   // Toggle single item accordion expansion
@@ -287,13 +320,13 @@ export function SearchTopicsClient() {
         next.delete(catalogId);
       } else {
         next.add(catalogId);
-        fetchItemDetails(catalogId, category);
+        fetchItemDetails(catalogId, category, true);
       }
       return next;
     });
   };
 
-  // Expand / Collapse all visible items
+  // Expand / Collapse all visible items — chunked in groups of 50 so >50 items succeed (MDE-14)
   const toggleExpandAll = async () => {
     const visibleItems = sortedResults.slice(0, visibleCount);
     const allExpanded = visibleItems.every((item) => expandedIds.has(item.id));
@@ -305,37 +338,45 @@ export function SearchTopicsClient() {
       const idsToFetch: string[] = [];
       visibleItems.forEach((item) => {
         newSet.add(item.id);
-        if (!detailsCache[item.id]) idsToFetch.push(item.id);
+        if (!detailsCacheRef.current[item.id]) idsToFetch.push(item.id);
       });
       setExpandedIds(newSet);
 
       if (idsToFetch.length > 0) {
-        try {
-          const res = await fetch("/api/search/item", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ ids: idsToFetch }),
-          });
-          if (res.ok) {
-            const data = await res.json();
-            if (data.items) {
-              setDetailsCache((prev) => ({ ...prev, ...data.items }));
+        const CHUNK_SIZE = 50;
+        const merged: Record<string, ResolvedKnowledgeItem> = {};
+        for (let i = 0; i < idsToFetch.length; i += CHUNK_SIZE) {
+          const chunk = idsToFetch.slice(i, i + CHUNK_SIZE);
+          try {
+            const res = await fetch("/api/search/item", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ ids: chunk }),
+            });
+            if (res.ok) {
+              const data = await res.json();
+              if (data.items) {
+                Object.assign(merged, data.items);
+              }
             }
+          } catch (err) {
+            console.warn("Batch fetch error:", err);
           }
-        } catch (err) {
-          console.warn("Batch fetch error:", err);
+        }
+        if (Object.keys(merged).length > 0) {
+          setDetailsCache((prev) => ({ ...prev, ...merged }));
         }
       }
     }
   };
 
   // Auto-fetch if card id is provided in URL
+  const urlCardId = searchParams.get("id");
   useEffect(() => {
-    const cardId = new URLSearchParams(searchKey).get("id");
-    if (cardId) {
-      fetchItemDetails(cardId);
+    if (urlCardId) {
+      fetchItemDetails(urlCardId);
     }
-  }, [searchKey, fetchItemDetails]);
+  }, [urlCardId, fetchItemDetails]);
 
   // Infinite scroll intersection observer
   useEffect(() => {
@@ -517,6 +558,20 @@ export function SearchTopicsClient() {
         </div>
       )}
 
+      {/* Search Error Alert (MDE-13) */}
+      {searchError && (
+        <div role="alert" className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-800 dark:text-amber-200 flex items-center justify-between gap-3">
+          <span>{searchError}</span>
+          <button
+            type="button"
+            onClick={() => executeSearch(query, selectedCategory)}
+            className="px-2.5 py-1 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-semibold shrink-0 cursor-pointer"
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
       {/* 5. Results Status & Action Bar */}
       {query.trim().length > 0 && (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-1 py-1 text-xs text-[var(--muted-foreground)] border-b border-[var(--border)] pb-2.5">
@@ -556,6 +611,7 @@ export function SearchTopicsClient() {
                 <SlidersHorizontal size={12} />
                 <span>Sort:</span>
                 <select
+                  aria-label="Sort search results"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
                   className="bg-[var(--surface-1)] border border-[var(--border)] rounded px-1.5 py-0.5 text-[11px] text-[var(--foreground)] focus:outline-none"

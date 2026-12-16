@@ -109,10 +109,10 @@ function MobileNavInner() {
               ? "text-blue-600 dark:text-blue-400 font-semibold"
               : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] active:scale-95"
           )}
-          aria-label="Open More menu (Design, Operate, and all sections)"
+          aria-label="More — Open More menu (Design, Operate, and all sections)"
         >
           <LayoutGrid size={20} strokeWidth={isMoreActive ? 2.5 : 1.8} aria-hidden="true" />
-          <span className="text-[10px] font-medium leading-none mt-1 whitespace-nowrap">
+          <span className="text-[11px] font-medium leading-none mt-1 whitespace-nowrap">
             More
           </span>
           {isMoreActive && (
@@ -153,10 +153,10 @@ function MobileNavInner() {
           type="button"
           onClick={openDrawer}
           className="flex flex-col items-center justify-center py-1.5 px-2 min-h-[48px] rounded-xl text-[var(--muted-foreground)] hover:text-[var(--foreground)] active:scale-95 transition-all shrink-0 cursor-pointer"
-          aria-label="Open More drawer menu"
+          aria-label="More — open all sections drawer"
         >
           <LayoutGrid size={19} strokeWidth={1.8} aria-hidden="true" />
-          <span className="text-[10px] font-medium leading-none mt-1 whitespace-nowrap">
+          <span className="text-[11px] font-medium leading-none mt-1 whitespace-nowrap">
             More
           </span>
         </button>
