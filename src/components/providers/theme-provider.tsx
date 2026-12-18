@@ -7,7 +7,7 @@ import { clearDiagramThemeOverride, getDiagramTheme, type SiteTheme } from "@/li
 const COLOR_SCHEME_BY_THEME: Record<string, { scheme: "light" | "dark"; bg: string }> = {
   dark: { scheme: "dark", bg: "#0A0A0B" },
   grey: { scheme: "dark", bg: "#18191c" },
-  light: { scheme: "light", bg: "#f8f8fc" },
+  light: { scheme: "light", bg: "#F0EEEB" },
   "e-ink": { scheme: "light", bg: "#f7f6f2" },
 };
 

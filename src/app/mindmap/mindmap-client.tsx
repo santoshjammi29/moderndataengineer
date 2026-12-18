@@ -23,7 +23,7 @@ export function MindmapClient({ concepts }: MindmapClientProps) {
               <GitBranch size={11} />
               <span>Multi-Level Architectural Stretch</span>
             </div>
-            <h1 className="text-base sm:text-lg font-bold text-[var(--foreground)] tracking-tight break-words">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[var(--foreground)] tracking-tight break-words">
               Enterprise Data Platform Concepts Mind Map
             </h1>
             <p className="text-xs text-[var(--muted-foreground)] max-w-3xl leading-relaxed break-words">

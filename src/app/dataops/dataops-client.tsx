@@ -155,7 +155,7 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
               <Workflow size={11} />
               <span>Enterprise DataOps &amp; Lifecycle Playbook · Big Data Architect Edition</span>
             </div>
-            <h1 className="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)] break-words">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] break-words">
               Tool Connectivity, CI/CD Alternatives &amp; E2E Lifecycle
             </h1>
             <p className="text-xs text-[var(--muted-foreground)] leading-relaxed break-words">

@@ -448,7 +448,7 @@ export function WhiteboardsClient() {
 
           {/* Main Title & Editorial Pitch */}
           <div className="max-w-3xl space-y-2">
-            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--foreground)]">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
               Architecture Whiteboards Mastery Hub
             </h1>
             <p className="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
@@ -1535,7 +1535,7 @@ export function WhiteboardsClient() {
             className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-purple-500/30 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition-all cursor-pointer shadow-md shadow-purple-600/20"
           >
             <div className="text-right">
-              <div className="text-[10px] text-purple-200 font-normal uppercase">Next Category</div>
+              <div className="text-[10px] text-white/90 font-normal uppercase">Next Category</div>
               <div className="text-xs font-bold text-white">{nextCategory.shortTitle}</div>
             </div>
             <ArrowRight size={14} />

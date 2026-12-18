@@ -78,8 +78,8 @@
   --color-chart-selected: var(--chart-selected);
   --color-chart-threshold: var(--chart-threshold);
 
-  --font-sans: var(--font-dm-sans), var(--font-inter), 'DM Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: var(--font-mono), 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: var(--font-inter), 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-heading: var(--font-sans);
 
   /* Editorial FlowCV-Inspired Semantic Tokens */
@@ -583,8 +583,8 @@ html.dark {
 }
 
 html.light {
-  background-color: #f8f8fc;
-  color: #1a1a2e;
+  background-color: #F0EEEB;
+  color: #200E32;
   color-scheme: light;
 }
 
@@ -602,9 +602,9 @@ html.e-ink {
 
 /* ═══ DYNAMIC TYPOGRAPHY & FONT SYSTEM ═══ */
 :root {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, Menlo, Monaco, Consolas, monospace;
-  --font-code: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-sans: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, Menlo, Monaco, Consolas, monospace;
+  --font-code: var(--font-jetbrains-mono), 'JetBrains Mono', 'Fira Code', monospace;
   --text-scale: 100%;
   --text-scale-num: 100;
   --font-scale-multiplier: 1;
@@ -612,14 +612,14 @@ html.e-ink {
 
 /* Font Family Themes */
 html.font-inter {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+  --font-sans: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
 }
 
 html.font-jetbrains {
-  --font-sans: 'JetBrains Mono', 'Fira Code', ui-monospace, Menlo, Monaco, Consolas, monospace;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --font-code: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: var(--font-jetbrains-mono), 'JetBrains Mono', 'Fira Code', ui-monospace, Menlo, Monaco, Consolas, monospace;
+  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace;
+  --font-code: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace;
 }
 
 html.font-fira {
@@ -1064,8 +1064,8 @@ dialog,
   left: 16px;
   z-index: 9999;
   padding: 8px 16px;
-  background: var(--accent);
-  color: white;
+  background: #1d4ed8;
+  color: #ffffff;
   border-radius: 0 0 8px 8px;
   font-weight: 600;
   text-decoration: none;
@@ -1361,10 +1361,12 @@ code:not(pre code) {
   color: #166534 !important; /* green-800: 6.08:1 on surfaceRaised */
 }
 
+.light .text-emerald-600,
 .light .text-emerald-500,
 .light .text-emerald-400,
 .light .text-emerald-300,
 .light .text-emerald-200,
+.e-ink .text-emerald-600,
 .e-ink .text-emerald-500,
 .e-ink .text-emerald-400,
 .e-ink .text-emerald-300,
@@ -1383,10 +1385,12 @@ code:not(pre code) {
   color: #9a3412 !important; /* orange-800: 6.23:1 on surfaceRaised */
 }
 
+.light .text-amber-600,
 .light .text-amber-500,
 .light .text-amber-400,
 .light .text-amber-300,
 .light .text-amber-200,
+.e-ink .text-amber-600,
 .e-ink .text-amber-500,
 .e-ink .text-amber-400,
 .e-ink .text-amber-300,
@@ -1461,56 +1465,67 @@ code:not(pre code) {
   color: #4338ca !important; /* indigo-700: 5.8:1 contrast on white */
 }
 
+.light .text-violet-500,
+.light .text-violet-400,
+.light .text-violet-300,
+.light .text-violet-200,
+.e-ink .text-violet-500,
+.e-ink .text-violet-400,
+.e-ink .text-violet-300,
+.e-ink .text-violet-200 {
+  color: #5b21b6 !important; /* violet-800: >7:1 contrast on light & e-ink */
+}
+
 /* Opacity-modified colored text classes in Light & E-Ink modes */
-.light [class*="text-purple-200\\/"],
-.light [class*="text-purple-300\\/"],
-.light [class*="text-purple-400\\/"],
-.e-ink [class*="text-purple-200\\/"],
-.e-ink [class*="text-purple-300\\/"],
-.e-ink [class*="text-purple-400\\/"] {
+.light [class*="text-purple-200/"],
+.light [class*="text-purple-300/"],
+.light [class*="text-purple-400/"],
+.e-ink [class*="text-purple-200/"],
+.e-ink [class*="text-purple-300/"],
+.e-ink [class*="text-purple-400/"] {
   color: #6b21a8 !important;
 }
 
-.light [class*="text-blue-500\\/"],
-.light [class*="text-blue-400\\/"],
-.e-ink [class*="text-blue-500\\/"],
-.e-ink [class*="text-blue-400\\/"] {
+.light [class*="text-blue-500/"],
+.light [class*="text-blue-400/"],
+.e-ink [class*="text-blue-500/"],
+.e-ink [class*="text-blue-400/"] {
   color: #1d4ed8 !important;
 }
 
-.light [class*="text-emerald-200\\/"],
-.light [class*="text-emerald-300\\/"],
-.e-ink [class*="text-emerald-200\\/"],
-.e-ink [class*="text-emerald-300\\/"] {
+.light [class*="text-emerald-200/"],
+.light [class*="text-emerald-300/"],
+.e-ink [class*="text-emerald-200/"],
+.e-ink [class*="text-emerald-300/"] {
   color: #047857 !important;
 }
 
-.light [class*="text-amber-300\\/"],
-.light [class*="text-amber-400\\/"],
-.e-ink [class*="text-amber-300\\/"],
-.e-ink [class*="text-amber-400\\/"] {
+.light [class*="text-amber-300/"],
+.light [class*="text-amber-400/"],
+.e-ink [class*="text-amber-300/"],
+.e-ink [class*="text-amber-400/"] {
   color: #92400e !important;
 }
 
-.light [class*="text-orange-200\\/"],
-.light [class*="text-orange-300\\/"],
-.e-ink [class*="text-orange-200\\/"],
-.e-ink [class*="text-orange-300\\/"] {
+.light [class*="text-orange-200/"],
+.light [class*="text-orange-300/"],
+.e-ink [class*="text-orange-200/"],
+.e-ink [class*="text-orange-300/"] {
   color: #c2410c !important;
 }
 
-.light [class*="text-green-300\\/"],
-.e-ink [class*="text-green-300\\/"] {
+.light [class*="text-green-300/"],
+.e-ink [class*="text-green-300/"] {
   color: #15803d !important;
 }
 
-.light [class*="text-pink-300\\/"],
-.e-ink [class*="text-pink-300\\/"] {
+.light [class*="text-pink-300/"],
+.e-ink [class*="text-pink-300/"] {
   color: #be185d !important;
 }
 
-.light [class*="text-slate-400\\/"],
-.e-ink [class*="text-slate-400\\/"] {
+.light [class*="text-slate-400/"],
+.e-ink [class*="text-slate-400/"] {
   color: #475569 !important;
 }
 
@@ -1521,7 +1536,7 @@ code:not(pre code) {
   color: #111111 !important; /* Deep carbon black ink */
 }
 
-/* E-Ink: Protect white text on buttons and dark containers */
+/* E-Ink: Protect white text on buttons, badges, and dark containers */
 .e-ink :where(
   button[class*="bg-"],
   a[class*="bg-"],
@@ -1530,12 +1545,27 @@ code:not(pre code) {
   [class*="bg-emerald-"],
   [class*="bg-cyan-"],
   [class*="bg-red-"],
-  [class*="bg-black"],
+  [class*="bg-amber-"],
+  [class*="bg-sky-"],
+  [class*="bg-indigo-"],
+  [class*="bg-green-"],
+  [class*="bg-orange-"],
+  [class*="bg-teal-"],
+  [class*="bg-pink-"],
+  [class*="bg-rose-"],
+  [class*="bg-violet-"],
+  [class*="bg-slate-700"],
+  [class*="bg-slate-800"],
   [class*="bg-slate-900"],
   [class*="bg-slate-950"],
+  [class*="bg-gray-900"],
+  [class*="bg-zinc-900"],
+  [class*="bg-black"],
   [class*="bg-[#0"],
   [class*="bg-[#1"],
-  [class*="bg-gradient-"]
+  [class*="bg-gradient-"],
+  .editorial-btn-primary,
+  .editorial-ink-tile
 ) :where(.text-white, span.text-white, svg.text-white, h1.text-white, h2.text-white, h3.text-white, h4.text-white, p.text-white, div.text-white),
 .e-ink :where(
   button[class*="bg-"],
@@ -1545,15 +1575,32 @@ code:not(pre code) {
   [class*="bg-emerald-"],
   [class*="bg-cyan-"],
   [class*="bg-red-"],
-  [class*="bg-black"],
+  [class*="bg-amber-"],
+  [class*="bg-sky-"],
+  [class*="bg-indigo-"],
+  [class*="bg-green-"],
+  [class*="bg-orange-"],
+  [class*="bg-teal-"],
+  [class*="bg-pink-"],
+  [class*="bg-rose-"],
+  [class*="bg-violet-"],
+  [class*="bg-slate-700"],
+  [class*="bg-slate-800"],
   [class*="bg-slate-900"],
   [class*="bg-slate-950"],
+  [class*="bg-gray-900"],
+  [class*="bg-zinc-900"],
+  [class*="bg-black"],
   [class*="bg-[#0"],
   [class*="bg-[#1"],
-  [class*="bg-gradient-"]
+  [class*="bg-gradient-"],
+  .editorial-btn-primary,
+  .editorial-ink-tile
 ).text-white {
   color: #ffffff !important;
 }
+
+
 
 /* Light & E-Ink: Solid text fallback for text-clip gradients */
 .light .text-transparent.bg-clip-text,
@@ -1590,6 +1637,98 @@ code:not(pre code) {
 .light .text-zinc-400,
 .e-ink .text-zinc-400 {
   color: #52525b !important; /* zinc-600 */
+}
+
+/* Light Mode: Preserve crisp light text inside explicitly dark surfaces (specificity 0,3,0 beats 0,2,0) */
+.light :is(
+  .editorial-footer,
+  .editorial-code-panel,
+  .editorial-btn-primary,
+  .editorial-ink-tile,
+  .bg-slate-900,
+  .bg-slate-950,
+  .bg-gray-900,
+  .bg-zinc-900,
+  .bg-black
+) :is(.text-slate-300, .text-slate-200, .text-slate-100, .text-gray-300, .text-zinc-300) {
+  color: #e2e8f0 !important;
+}
+.light :is(
+  .editorial-footer,
+  .editorial-code-panel,
+  .bg-slate-900,
+  .bg-slate-950,
+  .bg-gray-900,
+  .bg-zinc-900,
+  .bg-black
+) :is(.text-slate-400, .text-gray-400, .text-zinc-400) {
+  color: #cbd5e1 !important;
+}
+.light :is(
+  .editorial-footer,
+  .editorial-code-panel,
+  .bg-slate-900,
+  .bg-slate-950,
+  .bg-gray-900,
+  .bg-zinc-900,
+  .bg-black
+) :is(.text-slate-500, .text-gray-500, .text-zinc-500) {
+  color: #94a3b8 !important;
+}
+.light :is(
+  .editorial-footer,
+  .editorial-code-panel,
+  .bg-slate-900,
+  .bg-slate-950,
+  .bg-gray-900,
+  .bg-zinc-900,
+  .bg-black
+) :is(.text-purple-300, .text-purple-400) {
+  color: #d8b4fe !important;
+}
+.light :is(
+  .editorial-footer,
+  .editorial-code-panel,
+  .bg-slate-900,
+  .bg-slate-950,
+  .bg-gray-900,
+  .bg-zinc-900,
+  .bg-black
+) :is(.text-blue-300, .text-blue-400) {
+  color: #93c5fd !important;
+}
+.light :is(
+  .editorial-footer,
+  .editorial-code-panel,
+  .bg-slate-900,
+  .bg-slate-950,
+  .bg-gray-900,
+  .bg-zinc-900,
+  .bg-black
+) :is(.text-emerald-300, .text-emerald-400, .text-green-300, .text-green-400) {
+  color: #6ee7b7 !important;
+}
+.light :is(
+  .editorial-footer,
+  .editorial-code-panel,
+  .bg-slate-900,
+  .bg-slate-950,
+  .bg-gray-900,
+  .bg-zinc-900,
+  .bg-black
+) :is(.text-amber-300, .text-amber-400) {
+  color: #fcd34d !important;
+}
+.light :is(
+  .editorial-footer,
+  .editorial-code-panel,
+  .bg-slate-900,
+  .bg-slate-950,
+  .bg-gray-900,
+  .bg-zinc-900,
+  .bg-black
+) :is(.text-cyan-300, .text-cyan-400, .text-sky-300, .text-sky-400) {
+  color: #7dd3fc !important;
 }
 
 /* ── Light & E-Ink Pill & Badge Backgrounds ───────── */
@@ -1883,6 +2022,59 @@ code:not(pre code) {
   color: #ffffff !important;
 }
 
+/* Keep pills & action buttons inside dark Light-mode code headers dark translucent (not pastel white) */
+.light .code-block-header [class*="bg-blue-500/"],
+.light .code-block-header [class*="bg-sky-500/"] {
+  background-color: rgba(59, 130, 246, 0.22) !important;
+  border-color: rgba(96, 165, 250, 0.45) !important;
+  color: #dbeafe !important;
+}
+.light .code-block-header [class*="bg-purple-500/"],
+.light .code-block-header [class*="bg-violet-500/"] {
+  background-color: rgba(168, 85, 247, 0.22) !important;
+  border-color: rgba(192, 132, 252, 0.45) !important;
+  color: #f3e8ff !important;
+}
+.light .code-block-header [class*="bg-emerald-500/"],
+.light .code-block-header [class*="bg-green-500/"] {
+  background-color: rgba(16, 185, 129, 0.22) !important;
+  border-color: rgba(52, 211, 153, 0.45) !important;
+  color: #d1fae5 !important;
+}
+.light .code-block-header [class*="bg-amber-500/"],
+.light .code-block-header [class*="bg-orange-500/"] {
+  background-color: rgba(245, 158, 11, 0.22) !important;
+  border-color: rgba(251, 191, 36, 0.45) !important;
+  color: #fef3c7 !important;
+}
+.light .code-block-header [class*="bg-cyan-500/"],
+.light .code-block-header [class*="bg-teal-500/"] {
+  background-color: rgba(6, 182, 212, 0.22) !important;
+  border-color: rgba(34, 211, 238, 0.45) !important;
+  color: #cffafe !important;
+}
+.light .code-block-header [class*="bg-indigo-500/"] {
+  background-color: rgba(99, 102, 241, 0.22) !important;
+  border-color: rgba(129, 140, 248, 0.45) !important;
+  color: #e0e7ff !important;
+}
+.light .code-block-header [class*="bg-pink-500/"],
+.light .code-block-header [class*="bg-rose-500/"] {
+  background-color: rgba(236, 72, 153, 0.22) !important;
+  border-color: rgba(244, 114, 182, 0.45) !important;
+  color: #fce7f3 !important;
+}
+.light .code-block-header [class*="bg-red-500/"] {
+  background-color: rgba(239, 68, 68, 0.22) !important;
+  border-color: rgba(248, 113, 113, 0.45) !important;
+  color: #fee2e2 !important;
+}
+.light .code-block-header [class*="bg-yellow-500/"] {
+  background-color: rgba(234, 179, 8, 0.22) !important;
+  border-color: rgba(250, 204, 21, 0.45) !important;
+  color: #fef9c3 !important;
+}
+
 .light .code-block-linenumbers {
   background: #0b1120 !important;
   border-color: #1e293b !important;
@@ -1948,6 +2140,15 @@ code:not(pre code) {
 .light pre span.text-slate-100,
 .light pre span.text-slate-200 {
   color: #f1f5f9 !important;
+}
+.light pre span.text-slate-300,
+.light pre span.text-slate-400,
+.light pre span[class*="text-slate-400/"] {
+  color: #cbd5e1 !important;
+}
+.light pre span.text-slate-500,
+.light pre span[class*="text-[var(--muted-foreground)]"] {
+  color: #94a3b8 !important;
 }
 
 .grey .code-block-container {
@@ -2056,8 +2257,9 @@ code:not(pre code) {
   color: #2b2b2b !important;
 }
 
-.e-ink pre span.text-slate-400 {
-  color: #475569 !important;
+.e-ink pre span.text-slate-400,
+.e-ink pre span[class*="text-slate-400/"] {
+  color: #3f3f46 !important;
 }
 
 .e-ink pre span.text-slate-500 {

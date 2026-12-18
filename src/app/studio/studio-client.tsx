@@ -355,7 +355,7 @@ export function StudioClient() {
       {/* Compact Header & Ordered Local Anchor Tabs */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
             My Studio
           </h1>
           <p className="text-xs text-[var(--muted-foreground)] mt-0.5">

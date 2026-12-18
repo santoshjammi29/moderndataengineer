@@ -614,7 +614,7 @@ function GuidedLearningContent({ initialPaths, defaultTab = "topics" }: GuidedLe
       {/* Local Tabs: By Topic → By Role → Labs */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
             Learning Paths
           </h1>
           <p className="text-xs text-[var(--muted-foreground)] mt-0.5">

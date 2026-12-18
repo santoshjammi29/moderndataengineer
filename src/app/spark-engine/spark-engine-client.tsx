@@ -344,7 +344,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
               <Zap size={11} />
               <span>Step 3 · Distributed Engine Internals</span>
             </div>
-            <h1 className="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)] break-words">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] break-words">
               Apache Spark &amp; Tungsten Engine Hub
             </h1>
             <p className="text-xs text-[var(--muted-foreground)] leading-relaxed break-words">

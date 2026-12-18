@@ -20,7 +20,7 @@ export default function SecurityPage() {
             <ShieldCheck className="w-4 h-4" />
             Vulnerability Disclosure & Security Policy
           </div>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--foreground)]">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
             Security & Responsible Disclosure Policy
           </h1>
           <p className="mt-3 text-[var(--muted-foreground)] text-base sm:text-lg">

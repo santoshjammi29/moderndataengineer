@@ -480,7 +480,7 @@ export function CodePracticeClient({
       {/* Compact First-Viewport Header & Local Mode Tabs */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="space-y-0.5 min-w-0">
-          <h1 className="text-xl sm:text-2xl font-bold text-[var(--foreground)] tracking-tight break-words">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--foreground)] tracking-tight break-words">
             {activeMainTab === "matrix"
               ? "Compare Code"
               : activeMainTab === "runbooks"

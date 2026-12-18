@@ -508,7 +508,7 @@ export function ConceptsClient({ initialConcepts, categories, diagrams = [] }: C
       {/* Compact Title & Ordered View Switcher: Glossary → Concept Map → Flashcards */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="space-y-0.5 min-w-0">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)] break-words">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] break-words">
             {viewMode === "mindmap" ? "Concept Map" : viewMode === "study" ? "Concept Flashcards" : "Concepts"}
           </h1>
           <p className="text-xs text-[var(--muted-foreground)] break-words">

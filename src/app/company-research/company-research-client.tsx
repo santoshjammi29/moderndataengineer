@@ -357,7 +357,7 @@ export function CompanyResearchClient({ initialProfiles }: { initialProfiles: Co
                 USD &amp; INR Bands • System Archetypes • Real Loops
               </span>
             </div>
-            <h1 className="text-sm sm:text-base font-bold text-[var(--foreground)] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[var(--foreground)] tracking-tight">
               Target Company Intel &amp; Architectural Dossiers
             </h1>
           </div>

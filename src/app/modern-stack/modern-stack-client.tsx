@@ -806,7 +806,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
               <Table size={11} />
               <span>Cloud Platforms &amp; Engine Matrix · 2026 Reference Standards</span>
             </div>
-            <h1 className="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)] break-words">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] break-words">
               Cloud Platforms &amp; Engine Matrix
             </h1>
             <p className="text-xs text-[var(--muted-foreground)] leading-relaxed break-words">

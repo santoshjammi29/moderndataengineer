@@ -534,7 +534,7 @@ resources:
               <Layers size={13} />
               <span>Unified Architecture &amp; Delivery Stages Hub</span>
             </div>
-            <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[var(--foreground)] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[var(--foreground)] tracking-tight">
               Mastery Stages &amp; Systems Lifecycle
             </h1>
             <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">

@@ -88,7 +88,7 @@ export function LearningPathsClient({ initialPaths }: { initialPaths: LearningPa
               <Compass size={12} />
               <span>Structured Career Curricula</span>
             </div>
-            <h1 className="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)] break-words">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] break-words">
               Senior Data Engineering Learning Paths
             </h1>
             <p className="text-xs text-[var(--muted-foreground)] leading-relaxed break-words">

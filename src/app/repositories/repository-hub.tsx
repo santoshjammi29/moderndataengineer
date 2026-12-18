@@ -27,11 +27,11 @@ import {
 } from "@/data/repositories";
 
 const CATEGORY_STYLES: Record<string, string> = {
-  Platform: "border-cyan-400/25 bg-cyan-400/10 text-cyan-200",
-  Handbooks: "border-blue-400/25 bg-blue-400/10 text-blue-200",
-  "Azure & Blueprints": "border-violet-400/25 bg-violet-400/10 text-violet-200",
-  Experiments: "border-amber-400/25 bg-amber-400/10 text-amber-200",
-  Profile: "border-emerald-400/25 bg-emerald-400/10 text-emerald-200",
+  Platform: "border-cyan-500/30 bg-cyan-500/10 text-cyan-800 dark:text-cyan-200",
+  Handbooks: "border-blue-500/30 bg-blue-500/10 text-blue-800 dark:text-blue-200",
+  "Azure & Blueprints": "border-violet-500/30 bg-violet-500/10 text-violet-800 dark:text-violet-200",
+  Experiments: "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-200",
+  Profile: "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200",
 };
 
 const FEATURE_LINKS = [
@@ -214,7 +214,7 @@ export function RepositoryHub() {
             </div>
 
             <div className="space-y-3">
-              <h1 className="max-w-3xl text-3xl font-black tracking-tight text-white [text-wrap:balance] sm:text-4xl lg:text-5xl">
+              <h1 className="max-w-3xl text-2xl sm:text-3xl font-bold tracking-tight text-white [text-wrap:balance]">
                 One library. Every layer of modern data engineering.
               </h1>
               <p className="max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
@@ -354,7 +354,7 @@ export function RepositoryHub() {
       <section aria-labelledby="paths-heading" className="space-y-5">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-violet-300">Curated progression</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-violet-700 dark:text-violet-300">Curated progression</p>
             <h2 id="paths-heading" className="text-2xl font-extrabold tracking-tight text-[var(--foreground)]">
               Learning paths through the ecosystem
             </h2>
@@ -395,7 +395,7 @@ export function RepositoryHub() {
 
       <section aria-labelledby="toolkit-heading" className="space-y-5">
         <div className="space-y-1">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300">One connected workspace</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-300">One connected workspace</p>
           <h2 id="toolkit-heading" className="text-2xl font-extrabold tracking-tight text-[var(--foreground)]">
             Learn, practise, visualize, and track
           </h2>
@@ -419,7 +419,7 @@ export function RepositoryHub() {
                 </div>
                 <h3 className="mt-4 text-sm font-bold text-[var(--foreground)]">{feature.title}</h3>
                 <p className="mt-1.5 min-h-10 text-xs leading-5 text-[var(--muted-foreground)]">{feature.description}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-300">
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 dark:text-blue-300">
                   {feature.label} <ArrowRight size={12} />
                 </span>
               </Link>

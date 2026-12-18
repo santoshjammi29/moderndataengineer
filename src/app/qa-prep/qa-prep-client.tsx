@@ -654,7 +654,7 @@ export function QaPrepClient({
       {/* Compact First-Viewport Header & Mode Switcher */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="space-y-0.5 min-w-0">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)] break-words">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] break-words">
             {isMockMode ? "Mock Interviews" : isStudyMode ? "Interview Study Mode" : "Interview Questions"}
           </h1>
           <p className="text-xs text-[var(--muted-foreground)] break-words">

@@ -9,7 +9,7 @@ import { SITEMAP_SECTIONS, RESOURCE_FOOTER_ITEMS, UTILITY_NAV_ITEMS } from "@/da
 function AllPagesFooterInner() {
   return (
     <footer
-      className="editorial-footer mt-16 border-t border-white/10"
+      className="editorial-footer mt-16 border-t border-white/10 e-ink:border-[#111111]"
       role="contentinfo"
       aria-label="Platform Sitemap and Resource Footer"
     >
@@ -26,7 +26,7 @@ function AllPagesFooterInner() {
                   Modern Data Engineer
                 </span>
               </Link>
-              <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-white/10 border border-white/15">
+              <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-white/10 border border-white/15 e-ink:bg-[#eeebe3] e-ink:border-[#111111]/30 e-ink:text-[#111111]">
                 2026 Edition
               </span>
             </div>
@@ -72,7 +72,7 @@ function AllPagesFooterInner() {
         </div>
 
         {/* Bottom Utility + Copyright Row */}
-        <div className="pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs opacity-80">
+        <div className="pt-6 border-t border-white/15 e-ink:border-[#111111]/25 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs opacity-90">
           <div className="flex flex-wrap items-center gap-5">
             {UTILITY_NAV_ITEMS.map((u) => (
               <Link prefetch={false} key={u.id} href={u.href} className="hover:opacity-100 hover:underline underline-offset-2 font-medium">

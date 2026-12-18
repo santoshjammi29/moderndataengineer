@@ -1188,7 +1188,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                 Enterprise Systems Engineering
               </span>
             </div>
-            <h1 className="text-base sm:text-lg font-bold text-[var(--foreground)] tracking-tight break-words">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[var(--foreground)] tracking-tight break-words">
               Enterprise Architecture &amp; Systems Engineering Hub
             </h1>
             <p className="text-xs text-[var(--muted-foreground)] max-w-3xl leading-relaxed break-words">

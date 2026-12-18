@@ -902,7 +902,7 @@ export function SqlClient() {
                   4-Tier Drills
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
                 Modern SQL Query Execution, Window Functions & Engine Internals
               </h1>
               <p className="text-sm sm:text-base text-[var(--muted-foreground)] max-w-4xl text-pretty">
@@ -1019,7 +1019,7 @@ export function SqlClient() {
                   <button
                     disabled={currentStepIdx === 0}
                     onClick={() => setCurrentStepIdx((i) => Math.max(0, i - 1))}
-                    className="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold hover:bg-[var(--accent)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    className="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold hover:bg-[var(--surface-2)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                   >
                     Previous Step
                   </button>
@@ -1033,7 +1033,7 @@ export function SqlClient() {
                   <button
                     onClick={() => setCurrentStepIdx(0)}
                     title="Reset to Step 1"
-                    className="p-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--accent)] transition-colors"
+                    className="p-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)] transition-colors"
                   >
                     <RotateCcw className="w-4 h-4" />
                   </button>
@@ -1142,7 +1142,7 @@ export function SqlClient() {
                   {/* Responsive Table */}
                   <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
                     <table className="w-full text-left text-xs font-mono">
-                      <thead className="bg-[var(--accent)] border-b border-[var(--border)] text-[var(--foreground)]">
+                      <thead className="bg-[var(--surface-2)] border-b border-[var(--border)] text-[var(--foreground)]">
                         <tr>
                           {activeStep.columns.map((col, idx) => (
                             <th key={idx} className="px-3.5 py-2.5 font-semibold text-[11px] whitespace-nowrap">
@@ -1161,13 +1161,13 @@ export function SqlClient() {
                                 ? "bg-red-50/30 dark:bg-red-950/10 text-red-900/60 dark:text-red-400/50 line-through"
                                 : row.highlighted
                                 ? "bg-indigo-50/40 dark:bg-indigo-950/30 font-semibold"
-                                : "hover:bg-[var(--accent)]/50"
+                                : "hover:bg-[var(--surface-2)]/50"
                             )}
                           >
                             <td className="px-3.5 py-2 whitespace-nowrap">{row.id || idx + 1}</td>
                             <td className="px-3.5 py-2 whitespace-nowrap">{row.merchant}</td>
                             <td className="px-3.5 py-2 whitespace-nowrap">
-                              <span className="px-1.5 py-0.5 rounded text-[10px] font-sans font-medium bg-[var(--accent)] text-[var(--foreground)]">
+                              <span className="px-1.5 py-0.5 rounded text-[10px] font-sans font-medium bg-[var(--surface-2)] text-[var(--foreground)]">
                                 {row.category}
                               </span>
                             </td>
@@ -1209,7 +1209,7 @@ export function SqlClient() {
                   </div>
 
                   {/* Summary Tip Box */}
-                  <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[var(--accent)]/50 text-xs text-[var(--muted-foreground)]">
+                  <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[var(--surface-2)]/50 text-xs text-[var(--muted-foreground)]">
                     <Info className="w-4 h-4 text-indigo-700 dark:text-indigo-400 shrink-0 mt-0.5" />
                     <span>
                       Notice how the relational engine processes rows sequentially across relational operators in a plan tree. Understanding S-F-W-G-H-O allows data engineers to predict query bottlenecks before running <code className="px-1 py-0.5 rounded bg-[var(--card)] font-mono text-xs">EXPLAIN</code>.
@@ -1241,7 +1241,7 @@ export function SqlClient() {
 
                 {/* Partition Toggle Controls */}
                 <div className="flex flex-wrap items-center gap-2">
-                  <div className="flex items-center p-1 rounded-xl bg-[var(--accent)] border border-[var(--border)] text-xs font-semibold">
+                  <div className="flex items-center p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold">
                     <button
                       onClick={() => setPartitionByDept(true)}
                       className={cn(
@@ -1318,7 +1318,7 @@ FROM employees;`}
               {/* Data Table */}
               <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
                 <table className="w-full text-left text-xs font-mono">
-                  <thead className="bg-[var(--accent)] border-b border-[var(--border)] text-[var(--foreground)]">
+                  <thead className="bg-[var(--surface-2)] border-b border-[var(--border)] text-[var(--foreground)]">
                     <tr>
                       <th className="px-3.5 py-3 font-semibold text-[11px]">Employee</th>
                       <th className="px-3.5 py-3 font-semibold text-[11px]">Department</th>
@@ -1349,14 +1349,14 @@ FROM employees;`}
                             "cursor-pointer transition-colors",
                             isSelected
                               ? "bg-indigo-50/60 dark:bg-indigo-950/40 ring-1 ring-indigo-500/30"
-                              : "hover:bg-[var(--accent)]/50"
+                              : "hover:bg-[var(--surface-2)]/50"
                           )}
                         >
                           <td className="px-3.5 py-2.5 font-sans font-medium text-[var(--foreground)] whitespace-nowrap">
                             {row.employee}
                           </td>
                           <td className="px-3.5 py-2.5 font-sans whitespace-nowrap">
-                            <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-[var(--accent)] text-[var(--foreground)]">
+                            <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-[var(--surface-2)] text-[var(--foreground)]">
                               {row.department}
                             </span>
                           </td>
@@ -1459,7 +1459,7 @@ FROM employees;`}
                       "px-3 py-1 rounded-lg text-xs font-semibold transition-colors",
                       selectedCategory === cat
                         ? "bg-indigo-700 text-white shadow-xs"
-                        : "bg-[var(--accent)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                        : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                     )}
                   >
                     {cat}
@@ -1598,7 +1598,7 @@ FROM employees;`}
                         "px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors",
                         activeTier === tier
                           ? "bg-indigo-700 text-white shadow-xs"
-                          : "bg-[var(--accent)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                          : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                       )}
                     >
                       {tier}
@@ -1636,7 +1636,7 @@ FROM employees;`}
                         className={cn(
                           "px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 self-start sm:self-auto transition-colors",
                           isRevealed
-                            ? "bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)]"
+                            ? "bg-[var(--surface-2)] text-[var(--foreground)] border border-[var(--border)]"
                             : "bg-indigo-700 hover:bg-indigo-800 text-white shadow-xs"
                         )}
                       >
@@ -1654,7 +1654,7 @@ FROM employees;`}
                         <p className="text-sm font-medium mt-1 leading-relaxed text-pretty">{drill.prompt}</p>
                       </div>
 
-                      <div className="p-3 rounded-lg bg-[var(--accent)]/50 border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)]">
+                      <div className="p-3 rounded-lg bg-[var(--surface-2)]/50 border border-[var(--border)] font-mono text-xs text-[var(--muted-foreground)]">
                         <span className="font-bold text-[var(--foreground)]">Schema: </span>
                         {drill.schemaDetails}
                       </div>
@@ -1762,7 +1762,7 @@ FROM employees;`}
                   </div>
                   <Link prefetch={false}
                     href={`/whiteboards?id=${sqlServerDiagram.id}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold hover:bg-[var(--accent)] text-indigo-700 dark:text-indigo-400 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold hover:bg-[var(--surface-2)] text-indigo-700 dark:text-indigo-400 transition-colors"
                   >
                     Open in Whiteboard Hub
                     <ExternalLink className="w-3.5 h-3.5" />

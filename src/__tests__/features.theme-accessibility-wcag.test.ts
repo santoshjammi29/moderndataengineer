@@ -250,10 +250,10 @@ describe("Theme System & WCAG 2.2 AA Contrast Remediation", () => {
     });
 
     it("handles opacity-modified colored text classes with attribute selectors", () => {
-      expect(globalsCss).toContain('.light [class*="text-purple-200\\\\/"]');
-      expect(globalsCss).toContain('.light [class*="text-amber-300\\\\/"]');
-      expect(globalsCss).toContain('.light [class*="text-emerald-200\\\\/"]');
-      expect(globalsCss).toContain('.light [class*="text-blue-500\\\\/"]');
+      expect(globalsCss).toContain('.light [class*="text-purple-200/"]');
+      expect(globalsCss).toContain('.light [class*="text-amber-300/"]');
+      expect(globalsCss).toContain('.light [class*="text-emerald-200/"]');
+      expect(globalsCss).toContain('.light [class*="text-blue-500/"]');
     });
   });
 

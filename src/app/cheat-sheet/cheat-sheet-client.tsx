@@ -371,7 +371,7 @@ function CheatSheetContent({ initialData, databricksData }: CheatSheetContentPro
                     Production Incident Playbooks
                   </span>
                 </div>
-                <h1 className="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)] break-words">
+                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] break-words">
                   Data Engineering Production Incident Runbooks
                 </h1>
                 <p className="text-xs text-[var(--muted-foreground)] max-w-3xl leading-relaxed break-words">
