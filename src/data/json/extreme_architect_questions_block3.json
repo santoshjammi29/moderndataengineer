@@ -1,6 +1,6 @@
 [
   {
-    "id": "T2-S3-C3-DHW",
+    "id": "T2-S3-C3-DHW-02",
     "domain": "Exabyte Regulatory Governance & Storage Immutability",
     "coordinate": {
       "scale": "S3",
@@ -30,10 +30,11 @@
       "basic": "Addresses the core architecture path for Read-Time Columnar Default Value Synthesis via Vectorized Memory Projection and respects the stated constraints (Cannot rewrite historical files to physically include the new column: Rewriting 20 petabytes of Parquet files would cost over $1,200,000 in compute and take months of execution time.; Cannot fail queries on historical data: Historical data queries must seamlessly project the evolved schema as legally required for multi-year trend reporting.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T2-S3-C3-DHW"
   },
   {
-    "id": "T2-S2-C3-DRG",
+    "id": "T2-S2-C3-DRG-04",
     "domain": "Exabyte Regulatory Governance & Storage Immutability",
     "coordinate": {
       "scale": "S2",
@@ -63,7 +64,8 @@
       "basic": "Addresses the core architecture path for Nested Struct Schema Evolution without File Rewrites via Late Materialization Projection Trees and respects the stated constraints (Cannot flatten all nested structs into top-level columns: A flat schema with 1,500+ top-level columns violates metastore catalog limits and degrades table planning performance.; Cannot store nested data as raw JSON strings: Storing raw JSON strings destroys columnar compression and eliminates column projection pruning, increasing storage volume by 12x.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T2-S2-C3-DRG"
   },
   {
     "id": "T2-S3-C3-DFM",
@@ -264,7 +266,7 @@
     }
   },
   {
-    "id": "T4-S2-C3-DHW",
+    "id": "T4-S2-C3-DHW-02",
     "domain": "Event-Driven Topic Explosion & Broker Saturation",
     "coordinate": {
       "scale": "S2",
@@ -294,10 +296,11 @@
       "basic": "Addresses the core architecture path for Epoll Edge-Triggered Socket Starvation and Tail Latency Outliers under 100,000 Concurrent Keep-Alive Connections and respects the stated constraints (Cannot allocate one thread per connection (100,000 threads would exhaust kernel memory and destroy the OS scheduler with context-switching overhead).; Cannot drop or disconnect diagnostic payload streams (vital for fleet health monitoring).).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T4-S2-C3-DHW"
   },
   {
-    "id": "T4-S3-C3-DHW",
+    "id": "T4-S3-C3-DHW-02",
     "domain": "Event-Driven Topic Explosion & Broker Saturation",
     "coordinate": {
       "scale": "S3",
@@ -327,7 +330,8 @@
       "basic": "Addresses the core architecture path for Broker Native Memory Fragmentation: Jemalloc Dirty Page Purging vs Off-Heap Buffer Leaks under 80Gbps Ingress and respects the stated constraints (Cannot reboot brokers periodically on a cron schedule (violates high-availability SLAs and causes constant cluster partition rebalancing).; Cannot disable native direct memory buffers, as routing 80 Gbps through JVM on-heap arrays would trigger catastrophic garbage collection overhead and destroy zero-copy throughput.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T4-S3-C3-DHW"
   },
   {
     "id": "T4-S2-C3-DSE",
@@ -363,7 +367,7 @@
     }
   },
   {
-    "id": "T4-S2-C3-DFM",
+    "id": "T4-S2-C3-DFM-02",
     "domain": "Event-Driven Topic Explosion & Broker Saturation",
     "coordinate": {
       "scale": "S2",
@@ -393,7 +397,8 @@
       "basic": "Addresses the core architecture path for Tiered Storage Segment Upload Queue Backpressure and Local NVMe Storage Exhaustion during S3 Throttling and respects the stated constraints (Cannot bypass remote upload and delete local segments without offloading (would cause permanent, unrecoverable data loss).; Cannot dynamically attach additional physical NVMe drives to running cloud bare-metal broker nodes without full cluster termination.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T4-S2-C3-DFM"
   },
   {
     "id": "T4-S3-C3-DRG",
@@ -429,7 +434,7 @@
     }
   },
   {
-    "id": "T4-S2-C3-DFM",
+    "id": "T4-S2-C3-DFM-03",
     "domain": "Event-Driven Topic Explosion & Broker Saturation",
     "coordinate": {
       "scale": "S2",
@@ -459,7 +464,8 @@
       "basic": "Addresses the core architecture path for Log Compaction Cleaner In-Memory Deduplication Skew and Dirty-to-Clean Segment Ratio Thrashing and respects the stated constraints (Cannot convert the topic to delete retention (downstream applications rely on compaction for state recovery and crash replay).; Cannot arbitrarily increase JVM heap to expand cleaner memory without triggering destructive stop-the-world garbage collection pauses.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T4-S2-C3-DFM"
   },
   {
     "id": "T5-S3-C3-DHW",
@@ -528,7 +534,7 @@
     }
   },
   {
-    "id": "T5-S3-C3-DHW",
+    "id": "T5-S3-C3-DHW-02",
     "domain": "Columnar CPU Decoding, SIMD & Hardware-Level Acceleration",
     "coordinate": {
       "scale": "S3",
@@ -558,10 +564,11 @@
       "basic": "Addresses the core architecture path for 64-Byte Cache Line Alignment and Split-Line Memory Access Penalties in Apache Arrow Chunk Traversals and respects the stated constraints (Cannot modify the Apache Arrow open-source columnar specification or wire format.; Cannot introduce excessive memory padding that increases overall memory footprint by more than 5%.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T5-S3-C3-DHW"
   },
   {
-    "id": "T5-S2-C3-DHW",
+    "id": "T5-S2-C3-DHW-02",
     "domain": "Columnar CPU Decoding, SIMD & Hardware-Level Acceleration",
     "coordinate": {
       "scale": "S2",
@@ -591,10 +598,11 @@
       "basic": "Addresses the core architecture path for Hardware Stream Prefetcher Trashing in Non-Contiguous Columnar Dictionary Lookups and Strided Traversal and respects the stated constraints (Cannot expand physical L3 cache hardware.; Cannot decode dictionary strings back to raw uncompressed strings (would inflate memory footprint by 8x and overwhelm memory bandwidth).).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T5-S2-C3-DHW"
   },
   {
-    "id": "T5-S3-C3-DHW",
+    "id": "T5-S3-C3-DHW-03",
     "domain": "Columnar CPU Decoding, SIMD & Hardware-Level Acceleration",
     "coordinate": {
       "scale": "S3",
@@ -624,10 +632,11 @@
       "basic": "Addresses the core architecture path for CPU L3 Cache False Sharing in Multi-Threaded Columnar Aggregation Hash Tables and Padded Local Buckets and respects the stated constraints (Cannot use global mutex locks or atomic fetch-and-add operations (which incur even worse synchronization overhead).; Cannot limit query execution to single-threaded or low-core configurations.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T5-S3-C3-DHW"
   },
   {
-    "id": "T5-S2-C3-DHW",
+    "id": "T5-S2-C3-DHW-03",
     "domain": "Columnar CPU Decoding, SIMD & Hardware-Level Acceleration",
     "coordinate": {
       "scale": "S2",
@@ -657,7 +666,8 @@
       "basic": "Addresses the core architecture path for FastPFOR vs Bit-Packing Integer Decompression: Vectorized Decoding at 12 GBps per Core and Register Spill to L1 and respects the stated constraints (Cannot switch to uncompressed integers (storage and memory bandwidth footprint would quadruple).; Cannot modify the compiler backend or use closed-source proprietary toolchains.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T5-S2-C3-DHW"
   },
   {
     "id": "T5-S2-C3-DFM",
@@ -693,7 +703,7 @@
     }
   },
   {
-    "id": "T5-S3-C3-DHW",
+    "id": "T5-S3-C3-DHW-04",
     "domain": "Columnar CPU Decoding, SIMD & Hardware-Level Acceleration",
     "coordinate": {
       "scale": "S3",
@@ -723,10 +733,11 @@
       "basic": "Addresses the core architecture path for Gorilla and Chimp XOR Floating-Point Decompression on Modern Vector Pipelines and Branch Misprediction Stalls and respects the stated constraints (Cannot use lossy compression (strict financial regulatory pricing precision mandates bit-exact IEEE 754 restoration).; Cannot downcast 64-bit double-precision floats to 32-bit floats.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T5-S3-C3-DHW"
   },
   {
-    "id": "T5-S3-C3-DHW",
+    "id": "T5-S3-C3-DHW-05",
     "domain": "Columnar CPU Decoding, SIMD & Hardware-Level Acceleration",
     "coordinate": {
       "scale": "S3",
@@ -756,7 +767,8 @@
       "basic": "Addresses the core architecture path for BlueField-3 DPU Regex and JSON Predicate Pushdown: PCIe Gen5 x16 DMA Latency vs Host Core Offload Trade-Offs and respects the stated constraints (Cannot replace the JSON data format with binary formats due to third-party data producer contracts.; Cannot run host x86 CPUs at 100% saturation during peak hours.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T5-S3-C3-DHW"
   },
   {
     "id": "T5-S3-C3-DSE",
@@ -792,7 +804,7 @@
     }
   },
   {
-    "id": "T5-S3-C3-DHW",
+    "id": "T5-S3-C3-DHW-06",
     "domain": "Columnar CPU Decoding, SIMD & Hardware-Level Acceleration",
     "coordinate": {
       "scale": "S3",
@@ -822,6 +834,7 @@
       "basic": "Addresses the core architecture path for Instruction Cache Blowup and 32KB L1i Thrashing in Monolithic Whole-Stage Code-Generated Query Plans and respects the stated constraints (Cannot abandon code generation completely (needed to avoid virtual function call dispatch penalties).; Cannot modify the physical L1 Instruction Cache hardware on enterprise CPUs.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T5-S3-C3-DHW"
   }
 ]

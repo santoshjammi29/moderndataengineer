@@ -240,7 +240,7 @@ export function ExperienceLevelSwitcher() {
                     <ArrowRight size={14} />
                   </Link>
                   <Link prefetch={false}
-                    href="/learning-paths"
+                    href="/guided-learning?tab=curricula"
                     className="w-full text-center text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors py-1"
                   >
                     Browse all 12 learning tracks &rarr;

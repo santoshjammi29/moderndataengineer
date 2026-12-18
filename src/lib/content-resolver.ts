@@ -597,7 +597,7 @@ export async function resolveKnowledgeItem(
         title: `${found.topic} (Polyglot Code Matrix)`,
         category: "Code Practice",
         domain: "Polyglot Matrix",
-        href: "/modern-stack?tab=matrix",
+        href: "/code-practice?tab=matrix",
         badge: "Comparative Matrix",
         summary: `Comparative code pattern for ${found.topic} across PySpark, Python, DuckDB, Snowflake, and BigQuery.`,
         details: {

@@ -1,8 +1,8 @@
 {
-  "searchDocuments": 12468,
-  "validatedAssets": 11492,
+  "searchDocuments": 12542,
+  "validatedAssets": 11566,
   "qa": 7162,
-  "scenarios": 3383,
+  "scenarios": 3457,
   "concepts": 947,
   "conceptsByCategory": {
     "FABRIC": 39,

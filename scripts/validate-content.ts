@@ -70,10 +70,20 @@ function runValidation() {
     : loadJsonArray(scenariosPath);
 
   const baseScenarioIds = new Set<string>(scenarios.map((s) => s?.id).filter(Boolean));
+  let scenarioErrors = 0;
   for (let b = 1; b <= 5; b++) {
     const blockPath = path.join(DATA_JSON_DIR, `extreme_architect_questions_block${b}.json`);
     for (const ex of loadJsonArray(blockPath)) {
-      if (!ex?.id || baseScenarioIds.has(ex.id)) continue;
+      if (!ex?.id) {
+        console.error(`[Scenario Block ${b}] Missing ID`);
+        scenarioErrors++;
+        continue;
+      }
+      if (baseScenarioIds.has(ex.id)) {
+        console.error(`[Scenario Block ${b}] Duplicate ID: ${ex.id}`);
+        scenarioErrors++;
+        continue;
+      }
       baseScenarioIds.add(ex.id);
       const coordStr =
         typeof ex.coordinate === 'string'
@@ -96,7 +106,6 @@ function runValidation() {
   }
 
   const scenarioIds = new Set<string>();
-  let scenarioErrors = 0;
 
   for (const s of scenarios) {
     if (!s.id || scenarioIds.has(s.id)) {

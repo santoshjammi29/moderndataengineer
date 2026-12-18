@@ -448,7 +448,7 @@ export function LakehouseArchitectureGuide() {
             <div className="text-[11px] text-[var(--muted-foreground)]">{formatContentCount(CONTENT_COUNTS.qa)} Interview Questions</div>
           </Link>
           <Link prefetch={false}
-            href="/mindmap"
+            href="/concepts?view=mindmap"
             className="p-3 rounded-lg bg-[var(--surface-1)] hover:bg-[var(--surface-2)] border border-[var(--border)] text-xs space-y-1 block transition-all"
           >
             <div className="font-bold text-[var(--foreground)]">Architecture Mindmap</div>

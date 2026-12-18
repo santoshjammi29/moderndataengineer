@@ -340,7 +340,7 @@ export function QaPrepClient({
     return () => {
       isCancelled = true;
     };
-  }, [totalQuestionCount, initialQuestions]);
+  }, [totalQuestionCount, initialQuestions, questions.length]);
 
   // Pre-calculate filter counts for real-time badges
   const { techCounts, archetypeCounts } = useMemo(() => {

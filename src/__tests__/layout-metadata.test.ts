@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 
 vi.mock("next/font/google", () => ({
+  DM_Sans: () => ({ variable: "--font-dm-sans", className: "font-dm-sans" }),
   Inter: () => ({ variable: "--font-inter", className: "font-inter" }),
   JetBrains_Mono: () => ({ variable: "--font-mono", className: "font-mono" }),
 }));

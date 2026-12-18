@@ -131,7 +131,7 @@ const PHASES: PhaseSection[] = [
         subLinks: [
           { label: "Cloud Matrix", href: "/modern-stack?tab=compatibility" },
           { label: "FinOps Cost Playbooks", href: "/modern-stack?tab=cost" },
-          { label: "Polyglot Code Matrix", href: "/modern-stack?tab=matrix" },
+          { label: "Polyglot Code Matrix", href: "/code-practice?tab=matrix" },
         ],
       },
       {

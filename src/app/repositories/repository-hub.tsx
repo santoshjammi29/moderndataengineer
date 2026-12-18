@@ -235,7 +235,7 @@ export function RepositoryHub() {
                 </kbd>
               </button>
               <Link prefetch={false}
-                href="/learning-paths"
+                href="/guided-learning?tab=curricula"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-white/10"
               >
                 <GraduationCap size={14} />

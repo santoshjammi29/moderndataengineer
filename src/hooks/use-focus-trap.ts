@@ -10,7 +10,10 @@ export function useFocusTrap<T extends HTMLElement>(
 ) {
   const previousActiveElement = useRef<HTMLElement | null>(null);
   const onEscapeRef = useRef(onEscape);
-  onEscapeRef.current = onEscape;
+
+  useEffect(() => {
+    onEscapeRef.current = onEscape;
+  }, [onEscape]);
 
   useEffect(() => {
     if (!isActive) return;

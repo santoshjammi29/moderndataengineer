@@ -166,7 +166,7 @@
     }
   },
   {
-    "id": "T2-S2-C3-DRG",
+    "id": "T2-S2-C3-DRG-02",
     "domain": "Exabyte Regulatory Governance & Storage Immutability",
     "coordinate": {
       "scale": "S2",
@@ -196,7 +196,8 @@
       "basic": "Addresses the core architecture path for S3 Object Lock Compliance Mode Retention Collisions with Analytical Lakehouse Scans and respects the stated constraints (Cannot disable S3 Object Lock: Federal securities regulations mandate strict non-rewritable, non-erasable (WORM) storage; disabling it triggers instant regulatory censure and trading suspension.; Cannot use Governance Mode instead of Compliance Mode: Governance Mode permits privileged IAM users to bypass retention locks, which fails SEC 17a-4 third-party audit certification.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T2-S2-C3-DRG"
   },
   {
     "id": "T2-S3-C3-DHW",
@@ -298,7 +299,7 @@
     }
   },
   {
-    "id": "T3-S3-C3-DHW",
+    "id": "T3-S3-C3-DHW-02",
     "domain": "Billion-Scale Vector Retrieval & Out-Of-Core Indices",
     "coordinate": {
       "scale": "S3",
@@ -328,10 +329,11 @@
       "basic": "Addresses the core architecture path for GPU Warp Divergence and Shared Memory Bank Conflicts in Priority Queue Candidate Traversal and respects the stated constraints (Cannot move Top-K candidate list to GPU global memory (VRAM): Global memory access latency (~400 clock cycles) is 15x slower than shared memory (~25 clock cycles), which would devastate traversal speed.; Cannot reduce K below 128: Downstream generative AI models require at least 128 retrieved context vectors to achieve high-precision synthesis.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T3-S3-C3-DHW"
   },
   {
-    "id": "T3-S2-C3-DHW",
+    "id": "T3-S2-C3-DHW-02",
     "domain": "Billion-Scale Vector Retrieval & Out-Of-Core Indices",
     "coordinate": {
       "scale": "S2",
@@ -361,7 +363,8 @@
       "basic": "Addresses the core architecture path for DiskANN Vamana Graph SSD Block Traversal and io_uring Queue Depth Optimization and respects the stated constraints (Cannot cache the entire graph in RAM: The 1-billion node graph requires 4.1 TB of storage, while server RAM is hardware-constrained to 512GB.; Cannot reduce graph degree (number of neighbors) to fit smaller blocks: Reducing degree below 64 severely damages graph connectivity, causing routing dead-ends and collapsing search accuracy.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T3-S2-C3-DHW"
   },
   {
     "id": "T3-S2-C3-DFM",
@@ -496,7 +499,7 @@
     }
   },
   {
-    "id": "T3-S2-C3-DFM",
+    "id": "T3-S2-C3-DFM-02",
     "domain": "Billion-Scale Vector Retrieval & Out-Of-Core Indices",
     "coordinate": {
       "scale": "S2",
@@ -526,10 +529,11 @@
       "basic": "Addresses the core architecture path for Sparse-Dense Hybrid Retrieval Graph Trapping under High-Selectivity Metadata Filters and respects the stated constraints (Cannot create a separate HNSW graph for each tenant/filter combination: With millions of multi-tenant combinations, maintaining separate graphs would require petabytes of redundant memory and hours of re-indexing overhead.; Cannot fall back to unindexed brute-force scanning: Scanning 50,000 vectors across 1 billion un-clustered memory locations requires massive random I/O that exceeds the 10ms query SLA.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T3-S2-C3-DFM"
   },
   {
-    "id": "T3-S3-C2-DHW",
+    "id": "T3-S3-C2-DHW-02",
     "domain": "Billion-Scale Vector Retrieval & Out-Of-Core Indices",
     "coordinate": {
       "scale": "S3",
@@ -559,10 +563,11 @@
       "basic": "Addresses the core architecture path for Tensor Core FP8 GEMM vs FP32 Distance Math in Billion-Scale Vector Scans and respects the stated constraints (Cannot use FP16/BF16: FP16 doubles the memory footprint to 1TB, exceeding the 640GB aggregate HBM3 capacity of the 8-GPU node and requiring expensive out-of-core spilling.; Cannot reduce batch size: High-concurrency throughput requirements strictly mandate processing batch sizes of at least 256 queries simultaneously to saturate Tensor Core pipelines.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T3-S3-C2-DHW"
   },
   {
-    "id": "T3-S2-C3-DHW",
+    "id": "T3-S2-C3-DHW-03",
     "domain": "Billion-Scale Vector Retrieval & Out-Of-Core Indices",
     "coordinate": {
       "scale": "S2",
@@ -592,10 +597,11 @@
       "basic": "Addresses the core architecture path for Compressed IVF-PQ Posting List 4KB Sector Alignment on Enterprise NVMe SSDs and respects the stated constraints (Cannot pad every posting list to 4KB multiples naively: Padding 65,536 small posting lists (many <500 bytes) to 4KB creates 85% storage bloat, turning a 16GB metadata file into 260GB of wasted empty space.; Cannot cache all posting lists in RAM: RAM is reserved for the in-memory centroid index and active query execution queues; disk footprint must remain bounded.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T3-S2-C3-DHW"
   },
   {
-    "id": "T3-S2-C3-DHW",
+    "id": "T3-S2-C3-DHW-04",
     "domain": "Billion-Scale Vector Retrieval & Out-Of-Core Indices",
     "coordinate": {
       "scale": "S2",
@@ -625,10 +631,11 @@
       "basic": "Addresses the core architecture path for Linux 1GB HugePages Allocation and Translation Lookaside Buffer (TLB) Thrashing in Vector Pointer Walks and respects the stated constraints (Cannot use Transparent Huge Pages (THP) dynamically: Runtime memory compaction locks physical memory zones, causing unacceptable multi-hundred-millisecond Stop-The-World latency spikes.; Cannot reduce index size: Quantizing or pruning the graph below 850GB drops Recall@10 below statutory enterprise contractual thresholds.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T3-S2-C3-DHW"
   },
   {
-    "id": "T3-S2-C3-DFM",
+    "id": "T3-S2-C3-DFM-03",
     "domain": "Billion-Scale Vector Retrieval & Out-Of-Core Indices",
     "coordinate": {
       "scale": "S2",
@@ -658,10 +665,11 @@
       "basic": "Addresses the core architecture path for Real-Time Vector Ingestion: In-Memory Flat Buffer and Background LSM Graph Compaction Collisions and respects the stated constraints (Cannot throttle ingestion rate below 250k vectors/sec: Upstream network tap sensors discard packets when ingestion backpressure is asserted, causing permanent forensic data loss.; Cannot execute compaction once a day: Threat detection models mandate that new threat signatures become searchable across the entire historical vector graph within 90 seconds of arrival.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T3-S2-C3-DFM"
   },
   {
-    "id": "T3-S2-C3-DHW",
+    "id": "T3-S2-C3-DHW-05",
     "domain": "Billion-Scale Vector Retrieval & Out-Of-Core Indices",
     "coordinate": {
       "scale": "S2",
@@ -691,10 +699,11 @@
       "basic": "Addresses the core architecture path for Lock-Free HNSW Edge Insertion via Atomic CAS Primitives and Memory Reclamation and respects the stated constraints (Cannot use coarse-grained read-write locks (`pthread_rwlock`): Read-write locks cause cache-line bouncing on the lock's internal state, dropping read search throughput by 80%.; Cannot stop search queries during ingestion: Enterprise SLAs mandate sub-5ms search availability concurrently with 100,000 insertions/sec continuous ingestion.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T3-S2-C3-DHW"
   },
   {
-    "id": "T3-S2-C3-DHW",
+    "id": "T3-S2-C3-DHW-06",
     "domain": "Billion-Scale Vector Retrieval & Out-Of-Core Indices",
     "coordinate": {
       "scale": "S2",
@@ -724,10 +733,11 @@
       "basic": "Addresses the core architecture path for WAND Dynamic Threshold Pruning Invariants under Zipfian Term Frequency Skew and respects the stated constraints (Cannot drop high-frequency terms: High-frequency terms carry critical semantic context in boolean phrases and exact-match customer queries.; Cannot use uncompressed postings: Uncompressed document ID postings for 500 million documents would require over 12 TB of RAM, exceeding cluster memory limits.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T3-S2-C3-DHW"
   },
   {
-    "id": "T2-S2-C3-DHW",
+    "id": "T2-S2-C3-DHW-02",
     "domain": "Exabyte Regulatory Governance & Storage Immutability",
     "coordinate": {
       "scale": "S2",
@@ -757,10 +767,11 @@
       "basic": "Addresses the core architecture path for REST Catalog Distributed Atomic ETag Swaps under 15,000 Concurrent Streaming Append Commits and respects the stated constraints (Cannot use eventual consistency for table metadata: Lakehouse ACID transactions strictly mandate linearizable, atomic snapshot isolation; committing stale metadata corrupts table state.; Cannot increase streaming commit intervals to 5 minutes: Downstream regulatory compliance auditing mandates data freshness within 30 seconds.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T2-S2-C3-DHW"
   },
   {
-    "id": "T2-S2-C3-DRG",
+    "id": "T2-S2-C3-DRG-03",
     "domain": "Exabyte Regulatory Governance & Storage Immutability",
     "coordinate": {
       "scale": "S2",
@@ -790,10 +801,11 @@
       "basic": "Addresses the core architecture path for Time-Travel Garbage Collection vs S3 List Throttling in Petabyte Orphan File Purging and respects the stated constraints (Cannot disable orphan file cleanup: Failing to delete orphan files results in over 1.2 petabytes of ghost data accumulating monthly, inflating storage costs by $28,000/month.; Cannot pause streaming ingestion during maintenance: The lakehouse ingestion pipeline is a 24/7 mission-critical operational system that cannot tolerate downtime windows.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T2-S2-C3-DRG"
   },
   {
-    "id": "T2-S2-C3-DFM",
+    "id": "T2-S2-C3-DFM-02",
     "domain": "Exabyte Regulatory Governance & Storage Immutability",
     "coordinate": {
       "scale": "S2",
@@ -823,6 +835,7 @@
       "basic": "Addresses the core architecture path for Iceberg Puffin Metadata Index Bloom Filter Sizing and Driver Heap OOM Collisions and respects the stated constraints (Cannot increase Driver heap to 256GB: Over-allocating massive driver heaps wastes expensive cloud compute and exacerbates G1GC Stop-The-World pause durations to over 30 seconds.; Cannot remove Bloom filters: Disabling Bloom filters forces full Parquet footer reading across 500,000 files, increasing query scan times from 1.5 seconds to 45 minutes.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T2-S2-C3-DFM"
   }
 ]

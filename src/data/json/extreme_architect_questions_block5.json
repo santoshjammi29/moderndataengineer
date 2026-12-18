@@ -99,7 +99,7 @@
     }
   },
   {
-    "id": "T8-S3-C3-DHW",
+    "id": "T8-S3-C3-DHW-02",
     "domain": "Distributed Shuffle Bottlenecks & Network Fabric Topology",
     "coordinate": {
       "scale": "S3",
@@ -129,10 +129,11 @@
       "basic": "Addresses the core architecture path for TCP Incast Collapse during 5,000-Executor Synchronized Reducer Fetch Stages and respects the stated constraints (Cannot replace data center physical network switches with multi-gigabyte buffer hardware (cost-prohibitive).; Cannot execute reducers sequentially (would destroy query parallel execution latency).).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T8-S3-C3-DHW"
   },
   {
-    "id": "T8-S2-C3-DHW",
+    "id": "T8-S2-C3-DHW-02",
     "domain": "Distributed Shuffle Bottlenecks & Network Fabric Topology",
     "coordinate": {
       "scale": "S2",
@@ -162,10 +163,11 @@
       "basic": "Addresses the core architecture path for Explicit Congestion Notification and DCTCP Buffer Sizing in Shuffle Switching Fabrics and respects the stated constraints (Cannot replace standard TCP with proprietary non-routable fabrics.; Cannot tolerate packet drops during peak shuffle stages.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T8-S2-C3-DHW"
   },
   {
-    "id": "T8-S3-C3-DHW",
+    "id": "T8-S3-C3-DHW-03",
     "domain": "Distributed Shuffle Bottlenecks & Network Fabric Topology",
     "coordinate": {
       "scale": "S3",
@@ -195,10 +197,11 @@
       "basic": "Addresses the core architecture path for Top-of-Rack Switch Oversubscription and Bisection Bandwidth Saturation during All-to-All Shuffles and respects the stated constraints (Cannot replace the physical network architecture with a non-blocking 1:1 bisection bandwidth fabric (would require multi-million dollar switch upgrades).; Cannot restrict queries to only process data residing on a single rack.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T8-S3-C3-DHW"
   },
   {
-    "id": "T8-S3-C3-DHW",
+    "id": "T8-S3-C3-DHW-04",
     "domain": "Distributed Shuffle Bottlenecks & Network Fabric Topology",
     "coordinate": {
       "scale": "S3",
@@ -228,10 +231,11 @@
       "basic": "Addresses the core architecture path for RoCEv2 Priority Flow Control Deadlocks and Congestion Tree Propagation in RDMA Shuffles and respects the stated constraints (Cannot tolerate dropped packets in RDMA RC mode (packet loss triggers expensive InfiniBand hardware Go-Back-N retransmission cascades).; Cannot revert to standard TCP without giving up the 4x throughput and zero-CPU advantages of RDMA.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T8-S3-C3-DHW"
   },
   {
-    "id": "T8-S3-C3-DHW",
+    "id": "T8-S3-C3-DHW-05",
     "domain": "Distributed Shuffle Bottlenecks & Network Fabric Topology",
     "coordinate": {
       "scale": "S3",
@@ -261,10 +265,11 @@
       "basic": "Addresses the core architecture path for DPU and SmartNIC Hardware Offload for Shuffle Packet Sorting, Zero-Copy Ring Buffers, and Scatter-Gather DMA and respects the stated constraints (Cannot replace DPU hardware with more powerful host CPUs (hardware already procured and deployed in data center).; Cannot run sorting algorithms on the DPU that require heavy branch-intensive single-thread execution.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T8-S3-C3-DHW"
   },
   {
-    "id": "T8-S2-C3-DFM",
+    "id": "T8-S2-C3-DFM-02",
     "domain": "Distributed Shuffle Bottlenecks & Network Fabric Topology",
     "coordinate": {
       "scale": "S2",
@@ -294,7 +299,8 @@
       "basic": "Addresses the core architecture path for Runtime Adaptive Shuffle Partition Coalescing: Dynamic Target Size Heuristics under Skewed Upstream Output and respects the stated constraints (Cannot require end-users or data engineers to manually tune shuffle partition counts per query.; Cannot coalesce partitions too aggressively into a single reducer that could exceed executor memory limits if upstream estimates are wrong.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T8-S2-C3-DFM"
   },
   {
     "id": "T8-S3-C3-DSE",
@@ -330,7 +336,7 @@
     }
   },
   {
-    "id": "T8-S2-C3-DFM",
+    "id": "T8-S2-C3-DFM-03",
     "domain": "Distributed Shuffle Bottlenecks & Network Fabric Topology",
     "coordinate": {
       "scale": "S2",
@@ -360,10 +366,11 @@
       "basic": "Addresses the core architecture path for Dynamic Broadcast Hash Join Promotion at Runtime: Memory Threshold Breaches and OOM Executor Kills and respects the stated constraints (Cannot double container RAM allocations across all 1,000 nodes (would double cloud infrastructure costs).; Cannot permanently disable Broadcast Hash Joins (BHJ is critical for sub-second small-table lookup queries).).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T8-S2-C3-DFM"
   },
   {
-    "id": "T8-S3-C3-DSE",
+    "id": "T8-S3-C3-DSE-02",
     "domain": "Distributed Shuffle Bottlenecks & Network Fabric Topology",
     "coordinate": {
       "scale": "S3",
@@ -393,10 +400,11 @@
       "basic": "Addresses the core architecture path for Apache Celeborn and Uniffle Disaggregated Remote Shuffle Service Coordinator Failures and In-Flight Partition Recovery and respects the stated constraints (Cannot synchronously write every single partition block registration to a distributed disk log (would throttle map task ingestion throughput by 80%).; Cannot revert to local node shuffle storage (compute nodes run diskless on ephemeral spot instances).).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T8-S3-C3-DSE"
   },
   {
-    "id": "T8-S3-C3-DHW",
+    "id": "T8-S3-C3-DHW-06",
     "domain": "Distributed Shuffle Bottlenecks & Network Fabric Topology",
     "coordinate": {
       "scale": "S3",
@@ -426,7 +434,8 @@
       "basic": "Addresses the core architecture path for Resilient Shuffle Block Fetch Retries vs Full Stage Re-Computation: Isolating Corrupted Frames via CRC32C and respects the stated constraints (Cannot rely on Ethernet CRC32 alone (NIC hardware offload masks in-switch memory corruption).; Cannot accept corrupted data into analytical query results (strict data integrity mandate).).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T8-S3-C3-DHW"
   },
   {
     "id": "T9-S3-C3-DSE",
@@ -528,7 +537,7 @@
     }
   },
   {
-    "id": "T9-S3-C3-DSE",
+    "id": "T9-S3-C3-DSE-02",
     "domain": "Semantic Data Layering, Metric Engines & Agentic AI",
     "coordinate": {
       "scale": "S3",
@@ -558,10 +567,11 @@
       "basic": "Addresses the core architecture path for Graph-of-Thought Schema Pruning for 10,000-Column Enterprise Catalogs in LLM Context Windows and respects the stated constraints (Cannot dump the entire 450,000-token schema into the LLM prompt.; Cannot rely on naive lexical keyword matching to find semantically relevant financial columns.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T9-S3-C3-DSE"
   },
   {
-    "id": "T9-S2-C3-DSE",
+    "id": "T9-S2-C3-DSE-02",
     "domain": "Semantic Data Layering, Metric Engines & Agentic AI",
     "coordinate": {
       "scale": "S2",
@@ -591,7 +601,8 @@
       "basic": "Addresses the core architecture path for Few-Shot In-Context Retrieval with Vector Semantic Distance over Dynamic Multi-Dialect SQL Repositories and respects the stated constraints (Cannot train or fine-tune separate custom LLMs for every SQL dialect (prohibitive training and hosting costs).; Cannot allow non-executable dialect errors to be returned to end-users.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T9-S2-C3-DSE"
   },
   {
     "id": "T9-S3-C3-DRG",
@@ -660,7 +671,7 @@
     }
   },
   {
-    "id": "T9-S2-C3-DFM",
+    "id": "T9-S2-C3-DFM-02",
     "domain": "Semantic Data Layering, Metric Engines & Agentic AI",
     "coordinate": {
       "scale": "S2",
@@ -690,10 +701,11 @@
       "basic": "Addresses the core architecture path for Stateful Context Window Compaction via Semantic Summarization and Numerical Parameter Preservation and respects the stated constraints (Cannot allow the context window to exceed token limits or incur $10+ per-turn API costs.; Cannot tolerate any loss or rounding of numerical parameters, business logic assumptions, or user-defined constraints.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T9-S2-C3-DFM"
   },
   {
-    "id": "T9-S3-C3-DRG",
+    "id": "T9-S3-C3-DRG-02",
     "domain": "Semantic Data Layering, Metric Engines & Agentic AI",
     "coordinate": {
       "scale": "S3",
@@ -723,7 +735,8 @@
       "basic": "Addresses the core architecture path for Entitlement Token Propagation and Dynamic Vector Metadata Pre-Filtering for Multi-Tenant RAG and respects the stated constraints (Cannot deploy 5,000 isolated physical vector databases for every tenant (cost and operational nightmare).; Cannot leak unauthorized document existence through side-channel query timing or truncated results.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T9-S3-C3-DRG"
   },
   {
     "id": "T9-S2-C3-DRG",
@@ -759,7 +772,7 @@
     }
   },
   {
-    "id": "T9-S3-C3-DRG",
+    "id": "T9-S3-C3-DRG-03",
     "domain": "Semantic Data Layering, Metric Engines & Agentic AI",
     "coordinate": {
       "scale": "S3",
@@ -789,7 +802,8 @@
       "basic": "Addresses the core architecture path for Differential Privacy Laplace Noise Injection and Privacy Budget Accounting in Aggregate Metric Queries and respects the stated constraints (Cannot return completely un-noised raw aggregates (violates international health privacy regulations).; Cannot inject so much noise that population-level epidemiological research trends are rendered statistically useless.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T9-S3-C3-DRG"
   },
   {
     "id": "T9-S3-C3-DHW",

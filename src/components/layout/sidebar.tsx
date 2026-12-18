@@ -6,7 +6,7 @@ import { useState, useEffect, useRef, useMemo, Suspense } from "react";
 import { cn } from "@/lib/utils";
 import { ThemeSwitcher } from "@/components/ui/theme-switcher";
 import { TextSizeController } from "@/components/ui/text-size-controller";
-import { ChevronLeft, Columns2, ChevronDown, Search } from "lucide-react";
+import { ChevronLeft, Columns2, ChevronDown, Search, Sparkles, GitBranch } from "lucide-react";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import {
   NAV_GROUPS,
@@ -24,6 +24,15 @@ const pillVariants: Record<string, string> = {
   architect: "bg-purple-500/10 text-purple-400 border-purple-500/20",
   new: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
   info: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+};
+
+const iconColorClasses: Record<string, string> = {
+  blue: "text-blue-600 dark:text-blue-400",
+  emerald: "text-emerald-600 dark:text-emerald-400",
+  indigo: "text-indigo-600 dark:text-indigo-400",
+  cyan: "text-cyan-600 dark:text-cyan-400",
+  purple: "text-purple-600 dark:text-purple-400",
+  amber: "text-amber-600 dark:text-amber-400",
 };
 
 const DEFAULT_WIDTH = 285;
@@ -371,6 +380,27 @@ function SidebarInner() {
               </kbd>
             </button>
 
+            <div className="grid grid-cols-2 gap-1.5">
+              <Link
+                prefetch={false}
+                href="/whiteboards"
+                aria-label="Open Whiteboards gallery"
+                className="flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/25 text-[11px] font-semibold text-purple-700 dark:text-purple-300 transition-colors"
+              >
+                <Sparkles size={12} aria-hidden="true" />
+                <span>Boards</span>
+              </Link>
+              <Link
+                prefetch={false}
+                href="/concepts?view=mindmap"
+                aria-label="Open Concept Map"
+                className="flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 transition-colors"
+              >
+                <GitBranch size={12} aria-hidden="true" />
+                <span>Map</span>
+              </Link>
+            </div>
+
             <div className="flex items-center justify-between px-1 text-[10px] text-[var(--muted-foreground)]">
               <span className="font-bold uppercase tracking-wider text-[9px]">Study Navigation</span>
               <button
@@ -434,7 +464,9 @@ function SidebarInner() {
                             size={18}
                             className={cn(
                               "shrink-0 transition-colors mt-0.5",
-                              active ? "text-blue-600 dark:text-blue-400" : "text-blue-500 dark:text-blue-400",
+                              active
+                                ? "text-blue-600 dark:text-blue-400"
+                                : iconColorClasses[item.categoryColor || "blue"] || "text-blue-500 dark:text-blue-400",
                               collapsed && "mt-0"
                             )}
                             aria-hidden="true"
@@ -447,7 +479,7 @@ function SidebarInner() {
                               {item.pill && (
                                 <span
                                   className={cn(
-                                    "text-[10px] font-semibold px-2 py-0.5 rounded-full border shrink-0 leading-tight mt-0.5",
+                                    "text-[9px] font-medium px-1.5 py-0.5 rounded-full border shrink-0 leading-tight mt-0.5 opacity-65 group-hover:opacity-100 transition-opacity",
                                     pillVariants[item.pill.variant]
                                   )}
                                 >

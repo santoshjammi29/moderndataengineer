@@ -632,7 +632,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
         (c.details && c.details.toLowerCase().includes(q));
       return matchesSubdomain && matchesSearch;
     });
-  }, [conceptSearch, selectedSubdomain]);
+  }, [modernConceptsDb, conceptSearch, selectedSubdomain]);
 
   // ──────────────────────────────────────────────────────────
   // 3. SIMULATORS: STATE & LOGIC
@@ -668,7 +668,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
   const blueprintCategories = useMemo(() => {
     const cats = Array.from(new Set(modernBlueprintsDb.map((b) => b.category)));
     return ["all", ...cats];
-  }, []);
+  }, [modernBlueprintsDb]);
 
   const filteredBlueprints = useMemo(() => {
     return modernBlueprintsDb.filter((bp) => {
@@ -682,7 +682,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
         bp.tags.some((t: string) => t.toLowerCase().includes(q));
       return matchesCat && matchesQuery;
     });
-  }, [blueprintCategory, blueprintSearch]);
+  }, [modernBlueprintsDb, blueprintCategory, blueprintSearch]);
 
   // ──────────────────────────────────────────────────────────
   // 5. MATRIX: ENGINE SELECTOR & PATTERN SEARCH
@@ -781,7 +781,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
   const pythonCategories = useMemo(() => {
     const cats = Array.from(new Set(modernStackDb.map((q) => q.category)));
     return ["all", ...cats];
-  }, []);
+  }, [modernStackDb]);
 
   const filteredPythonQuestions = useMemo(() => {
     return modernStackDb.filter((q) => {
@@ -794,7 +794,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
         q.answer.toLowerCase().includes(search);
       return matchesCat && matchesSearch;
     });
-  }, [pythonCategory, pythonQSearch]);
+  }, [modernStackDb, pythonCategory, pythonQSearch]);
 
   return (
     <div className="space-y-4 pb-16 w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6">
@@ -1515,7 +1515,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                 <ArrowRight size={12} />
               </Link>
               <Link prefetch={false}
-                href="/mindmap"
+                href="/concepts?view=mindmap"
                 className="px-3 py-1.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--foreground)] border border-[var(--border)] font-medium text-[11px] transition-colors flex items-center gap-1.5"
               >
                 <span>Mind Map</span>

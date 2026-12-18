@@ -670,7 +670,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
     return () => {
       isCancelled = true;
     };
-  }, [serverTotalCount, initialArchitecture]);
+  }, [serverTotalCount, initialArchitecture, architectureData.length]);
 
   const syncFromParams = useCallback((params: URLSearchParams) => {
     const qTab = params.get("tab");
@@ -887,7 +887,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
       }
       return true;
     });
-  }, [deferredPySearch, selectedPyLevel, selectedPyDomain, selectedPyFramework, showPyBookmarksOnly, pyBookmarks]);
+  }, [pythonData, deferredPySearch, selectedPyLevel, selectedPyDomain, selectedPyFramework, showPyBookmarksOnly, pyBookmarks]);
 
   const displayedFilteredRunbooks = useMemo(() => {
     if (!isShuffled || filteredRunbooks.length <= 1) return filteredRunbooks;
@@ -903,7 +903,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
   // Distributed Python scenarios from modernStackDb
   const modernStackWithPy = useMemo(() => {
     return modernStackDb.filter((q) => Boolean(q.py_code));
-  }, []);
+  }, [modernStackDb]);
 
   // Handlers for System Scenarios & Read All Mode
   const handleExpandAllScenarios = useCallback(() => {
@@ -1072,14 +1072,6 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
     navigator.clipboard.writeText(url.toString());
     toast.success("Direct link to runbook copied!");
   };
-
-  const archCategoryCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
-    for (const item of architectureData) {
-      counts[item.category] = (counts[item.category] || 0) + 1;
-    }
-    return counts;
-  }, []);
 
   const hasActiveScenarioFilters =
     selectedCategory !== "ALL" ||

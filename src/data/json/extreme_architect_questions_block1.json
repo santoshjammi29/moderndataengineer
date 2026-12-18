@@ -133,7 +133,7 @@
     }
   },
   {
-    "id": "T1-S3-C2-DHW",
+    "id": "T1-S3-C2-DHW-02",
     "domain": "Geo-Distributed Consensus & Tail Latency Walls",
     "coordinate": {
       "scale": "S3",
@@ -163,7 +163,8 @@
       "basic": "Addresses the core architecture path for BBRv3 vs CUBIC Bufferbloat and Queue Collapse over 400Gbps Transatlantic Backbones and respects the stated constraints (Cannot increase optical buffer size on intermediate switches: Hardware switches are managed by dark-fiber telecom consortiums with immutable firmware configurations.; Cannot use UDP-based unverified streaming: Regulatory auditing demands byte-exact, in-order TCP delivery with cryptographic TLS 1.3 encapsulation.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T1-S3-C2-DHW"
   },
   {
     "id": "T1-S2-C3-DHW",
@@ -232,7 +233,7 @@
     }
   },
   {
-    "id": "T1-S2-C3-DSE",
+    "id": "T1-S2-C3-DSE-02",
     "domain": "Geo-Distributed Consensus & Tail Latency Walls",
     "coordinate": {
       "scale": "S2",
@@ -262,10 +263,11 @@
       "basic": "Addresses the core architecture path for Egalitarian Paxos (EPaxos) Dependency Graph Cycle Collapses at Scale and respects the stated constraints (Cannot fall back to single-leader Raft: A dedicated leader forces all writes from Asia and Europe to transit across the globe, imposing a permanent 180ms latency floor.; Cannot use coarse-grained table-level locking: Multi-tenant workloads require row-level atomicity across millions of independent accounts.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T1-S2-C3-DSE"
   },
   {
-    "id": "T1-S2-C3-DHW",
+    "id": "T1-S2-C3-DHW-02",
     "domain": "Geo-Distributed Consensus & Tail Latency Walls",
     "coordinate": {
       "scale": "S2",
@@ -295,10 +297,11 @@
       "basic": "Addresses the core architecture path for CPU NUMA Interconnect Bus Saturation in Multi-Socket Consensus Brokers and respects the stated constraints (Cannot disable one CPU socket: Disabling a socket cuts compute capacity and memory bandwidth by 50%, failing the cluster's aggregate throughput requirement.; Cannot use standard POSIX shared-memory mutexes across processes: Inter-process mutexes trigger inter-socket cache line invalidations on every lock acquisition.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T1-S2-C3-DHW"
   },
   {
-    "id": "T1-S2-C3-DFM",
+    "id": "T1-S2-C3-DFM-02",
     "domain": "Geo-Distributed Consensus & Tail Latency Walls",
     "coordinate": {
       "scale": "S2",
@@ -328,10 +331,11 @@
       "basic": "Addresses the core architecture path for Raft Log Compaction Snapshot Deadlocks during S3 Storage Spooling and respects the stated constraints (Cannot simply buy larger SSDs: Scale invariants at 500 nodes make physical disk expansion financially and operationally unviable for transient S3 degradation.; Cannot delete historical WAL entries before the snapshot confirms upload: Deleting WAL before S3 confirmation violates the recoverability invariant; a node crash during this window would leave the state machine unrecoverable.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T1-S2-C3-DFM"
   },
   {
-    "id": "T1-S3-C3-DHW",
+    "id": "T1-S3-C3-DHW-02",
     "domain": "Geo-Distributed Consensus & Tail Latency Walls",
     "coordinate": {
       "scale": "S3",
@@ -361,10 +365,11 @@
       "basic": "Addresses the core architecture path for Hardware Interrupt Coalescing and NAPI Starvation under Sub-Millisecond SLAs and respects the stated constraints (Cannot use full user-space kernel bypass (DPDK): Enterprise security and compliance mandates require host kernel network stack monitoring, audit logging, and iptables/eBPF firewall enforcement.; Cannot drop packet rate by batching at the producer: Upstream telemetry sources are hardware edge sensors that cannot buffer data without physical memory overflow.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T1-S3-C3-DHW"
   },
   {
-    "id": "T1-S2-C3-DSE",
+    "id": "T1-S2-C3-DSE-03",
     "domain": "Geo-Distributed Consensus & Tail Latency Walls",
     "coordinate": {
       "scale": "S2",
@@ -394,10 +399,11 @@
       "basic": "Addresses the core architecture path for Consensus Log Compaction Hole Punching and Linux File System Truncation Latency and respects the stated constraints (Cannot use a single massive pre-allocated file without compaction: Unbounded log growth will exhaust physical storage within 48 hours.; Cannot use memory-only storage: Strict zero-data-loss durability (RPO=0) mandates synchronous persistence to non-volatile physical storage before acknowledgment.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T1-S2-C3-DSE"
   },
   {
-    "id": "T1-S3-C3-DHW",
+    "id": "T1-S3-C3-DHW-03",
     "domain": "Geo-Distributed Consensus & Tail Latency Walls",
     "coordinate": {
       "scale": "S3",
@@ -427,10 +433,11 @@
       "basic": "Addresses the core architecture path for Hardware Memory Ordering, Store Buffers, and Lock-Free Ring Buffer Coherency and respects the stated constraints (Cannot use mutexes or spinlocks: Standard pthread locks introduce a minimum of 25ns latency per acquisition, capping maximum theoretical throughput at ~4M ops/sec per core.; Cannot use heavy sequential consistency barriers (`std::memory_order_seq_cst` or `MFENCE`) on every write: Full memory fences stall the CPU out-of-order execution engine, reducing throughput by 80%.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T1-S3-C3-DHW"
   },
   {
-    "id": "T1-S2-C3-DFM",
+    "id": "T1-S2-C3-DFM-03",
     "domain": "Geo-Distributed Consensus & Tail Latency Walls",
     "coordinate": {
       "scale": "S2",
@@ -460,10 +467,11 @@
       "basic": "Addresses the core architecture path for Z-Ordering Compaction Write Amplification Collapsing Real-Time Ingestion and respects the stated constraints (Cannot disable multi-dimensional clustering entirely: Disabling Z-ordering increases analytical query data scan volume by 40x, violating the 2-second dashboard SLA.; Cannot use traditional database B-Trees: B-Trees cannot be maintained over cloud object storage (S3/ADLS) due to lack of random in-place block mutation primitives.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T1-S2-C3-DFM"
   },
   {
-    "id": "T1-S3-C3-DHW",
+    "id": "T1-S3-C3-DHW-04",
     "domain": "Geo-Distributed Consensus & Tail Latency Walls",
     "coordinate": {
       "scale": "S3",
@@ -493,10 +501,11 @@
       "basic": "Addresses the core architecture path for FPGA-to-CPU PCIe Bus Saturation during Real-Time Columnar Decompression and respects the stated constraints (Cannot decompress on CPU: The host x86 CPU cores are already 85% utilized running vectorized aggregation algorithms; adding software decompression causes CPU saturation and drops query throughput by 75%.; Cannot convert variable-length strings to fixed-length strings: Converting variable strings to fixed-width byte arrays causes a 10x memory explosion, exceeding host RAM capacity.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T1-S3-C3-DHW"
   },
   {
-    "id": "T1-S2-C3-DFM",
+    "id": "T1-S2-C3-DFM-04",
     "domain": "Geo-Distributed Consensus & Tail Latency Walls",
     "coordinate": {
       "scale": "S2",
@@ -526,10 +535,11 @@
       "basic": "Addresses the core architecture path for Transactional Kafka Producer PID Rollover and Broker Failover Duplication and respects the stated constraints (Cannot use a distributed relational database for deduplication: Adding an external SQL/NoSQL lookup layer on every transaction degrades write throughput by 95%, failing the 1.5M msg/sec SLA.; Cannot restart producers on rollover: Restarting producer JVMs disrupts continuous streaming pipelines, causing up to 45 seconds of upstream sensor data loss.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T1-S2-C3-DFM"
   },
   {
-    "id": "T1-S3-C3-DHW",
+    "id": "T1-S3-C3-DHW-05",
     "domain": "Geo-Distributed Consensus & Tail Latency Walls",
     "coordinate": {
       "scale": "S3",
@@ -559,10 +569,11 @@
       "basic": "Addresses the core architecture path for Hardware Speed-of-Light Asymmetry and TrueTime Drift in Cross-Polar Satellite Links and respects the stated constraints (Cannot use GPS/GNSS at polar stations during polar blackout storms: Geomagnetic ionospheric scintillation frequently blocks L-band GPS signals for up to 6 consecutive hours.; Cannot halt operations during uncertainty: Edge satellite communications must operate continuously in active-active topology to avoid telemetry loss.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T1-S3-C3-DHW"
   },
   {
-    "id": "T1-S2-C3-DFM",
+    "id": "T1-S2-C3-DFM-05",
     "domain": "Geo-Distributed Consensus & Tail Latency Walls",
     "coordinate": {
       "scale": "S2",
@@ -592,10 +603,11 @@
       "basic": "Addresses the core architecture path for Last Stable Offset (LSO) Head-of-Line Blocking under Micro-Transaction Zombie Aborts and respects the stated constraints (Cannot reduce transaction.timeout.ms to 100ms: Reducing the timeout causes false-positive aborts on legitimate transactions experiencing transient WAN network jitter.; Cannot switch consumer isolation to `read_uncommitted`: Reading uncommitted messages exposes the financial pipeline to dirty reads of rolled-back transactions, violating regulatory audit compliance.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T1-S2-C3-DFM"
   },
   {
-    "id": "T1-S3-C3-DHW",
+    "id": "T1-S3-C3-DHW-06",
     "domain": "Geo-Distributed Consensus & Tail Latency Walls",
     "coordinate": {
       "scale": "S3",
@@ -625,10 +637,11 @@
       "basic": "Addresses the core architecture path for Kernel-Bypass io_uring vs DPDK Memory Ring Sizing under Micro-Burst Packet Drops and respects the stated constraints (Cannot scale by adding more servers: Multicast market feed distribution requires single-chassis atomic sequencing to maintain a single deterministic order book across all market participants.; Cannot increase physical water cooling capacity: Server hardware is deployed in colocation facilities with rigid per-rack power and thermal cooling contracts.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T1-S3-C3-DHW"
   },
   {
-    "id": "T1-S2-C3-DFM",
+    "id": "T1-S2-C3-DFM-06",
     "domain": "Geo-Distributed Consensus & Tail Latency Walls",
     "coordinate": {
       "scale": "S2",
@@ -658,10 +671,11 @@
       "basic": "Addresses the core architecture path for Two-Phase Commit (2PC) Indefinite Lock Blocking during WAN Coordinator Death and respects the stated constraints (Cannot use classic 3PC: Three-Phase Commit requires an extra synchronous communication round-trip across WAN, increasing base latency from 150ms to 300ms, and remains vulnerable to network partition inconsistencies.; Cannot unilaterally abort in-doubt transactions locally: If the coordinator managed to write `COMMIT` locally before dying, a local abort by a participant results in catastrophic partial execution (split-brain state divergence).).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T1-S2-C3-DFM"
   },
   {
-    "id": "T1-S3-C3-DHW",
+    "id": "T1-S3-C3-DHW-07",
     "domain": "Geo-Distributed Consensus & Tail Latency Walls",
     "coordinate": {
       "scale": "S3",
@@ -691,10 +705,11 @@
       "basic": "Addresses the core architecture path for CPU L3 Cache Bouncing and False Sharing in Multi-Core Event Ingestion Queues and respects the stated constraints (Cannot use thread-local variables that are aggregated via periodic mutex locks: Periodic mutex locking introduces OS context switches that disrupt deterministic real-time processing.; Cannot reduce metric collection frequency: Real-time telemetry monitoring requires strictly atomic, real-time per-event statistics collection for automated DDoS mitigation.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T1-S3-C3-DHW"
   },
   {
-    "id": "T1-S2-C3-DFM",
+    "id": "T1-S2-C3-DFM-07",
     "domain": "Geo-Distributed Consensus & Tail Latency Walls",
     "coordinate": {
       "scale": "S2",
@@ -724,10 +739,11 @@
       "basic": "Addresses the core architecture path for Kafka Consumer Group Rebalance Storms under Asymmetric GC Pauses and respects the stated constraints (Cannot increase `max.poll.interval.ms` to 10 minutes: Setting massive poll intervals causes legitimate node crashes to go undetected for 10 minutes, violating recovery time SLAs.; Cannot reduce consumer group size: 1,024 partitions processing 2M events/sec require high parallel concurrency to keep up with raw ingestion volume.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T1-S2-C3-DFM"
   },
   {
-    "id": "T1-S3-C3-DHW",
+    "id": "T1-S3-C3-DHW-08",
     "domain": "Geo-Distributed Consensus & Tail Latency Walls",
     "coordinate": {
       "scale": "S3",
@@ -757,10 +773,11 @@
       "basic": "Addresses the core architecture path for Direct Memory Access (DMA) Bus Contention and PCIe Extended Tag Exhaustion and respects the stated constraints (Cannot reduce throughput: The platform is legally contracted to process global financial market data at 350+ Gbps sustained line rates.; Cannot add more physical machines: Physical footprint is restricted to 4 RU in existing colocation data center racks.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T1-S3-C3-DHW"
   },
   {
-    "id": "T1-S2-C3-DFM",
+    "id": "T1-S2-C3-DFM-08",
     "domain": "Geo-Distributed Consensus & Tail Latency Walls",
     "coordinate": {
       "scale": "S2",
@@ -790,7 +807,8 @@
       "basic": "Addresses the core architecture path for Distributed Deadlock Cycles in Asynchronous Multi-Master Two-Phase Locking and respects the stated constraints (Cannot use optimistic concurrency control (OCC): OCC under high data contention results in 90%+ abort rates during the validation phase, wasting massive amounts of compute and network I/O.; Cannot use simple lock wait timeouts: Arbitrary lock timeouts either cause false-positive aborts on legitimate long-running batch transactions or leave real deadlocks unresolved for minutes.).",
       "strong": "Compares two viable designs with explicit failure boundaries, commit semantics, and worked capacity units.",
       "architect": "Adapts cleanly to the mid-interview constraint shock, quantifies reversal thresholds, and defines measurable reconciliation + rollback criteria."
-    }
+    },
+    "taxonomy_code": "T1-S2-C3-DFM"
   },
   {
     "id": "T1-S3-C3-DSE",
