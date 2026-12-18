@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Databricks PySpark Cheat Sheet</title>
+<script>
+(function(){
+  function applyTheme(t){
+    var c=document.documentElement.classList;
+    c.remove('dark','light','grey','e-ink');
+    if(t==='light'||t==='e-ink'||t==='grey'||t==='dark'){c.add(t);}
+    else{c.add('dark');t='dark';}
+    var isLight=(t==='light'||t==='e-ink');
+    document.documentElement.style.colorScheme=isLight?'light':'dark';
+  }
+  try{
+    var saved=localStorage.getItem('theme')||'dark';
+    applyTheme(saved);
+    window.addEventListener('DOMContentLoaded',function(){applyTheme(localStorage.getItem('theme')||'dark');});
+    window.addEventListener('storage',function(e){if(!e.key||e.key==='theme')applyTheme(localStorage.getItem('theme')||'dark');});
+  }catch(e){}
+})();
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080c15;
+  color: #e2e8f0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 7.2px;
+  line-height: 1.28;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  width: 210mm;
+  height: 297mm;
+  max-height: 297mm;
+  padding: 5mm 6.5mm 4.5mm 6.5mm;
+  background: #080c15;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  page-break-after: always;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Page Header */
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #e25a1c;
+  padding-bottom: 3.5px;
+  margin-bottom: 4px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.header-title-box h1 {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.header-title-box p {
+  font-size: 7.5px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.header-badges {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge {
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 6.8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.badge-primary { background: #e25a1c; color: #ffffff; }
+.badge-secondary { background: #1e293b; color: #38bdf8; border: 1px solid #334155; }
+.badge-dark { background: #0f172a; color: #a5b4fc; border: 1px solid #1e293b; }
+.badge-accent { background: #10b981; color: #042f2e; }
+
+/* Grid Layout: 3 Rows of 2 Cards */
+.content-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 5px;
+  margin-bottom: 3px;
+}
+
+.card {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 5px;
+  padding: 4.5px 6.5px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  height: 100%;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 2.5px;
+  margin-bottom: 1px;
+}
+
+.card-title {
+  font-size: 8.8px;
+  font-weight: 700;
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.card-tag {
+  font-size: 6.4px;
+  background: #1e293b;
+  color: #94a3b8;
+  padding: 1.5px 4px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+/* Code Blocks */
+pre.code {
+  background: #040711;
+  border: 1px solid #141e33;
+  border-radius: 3px;
+  padding: 3px 5px;
+  font-family: 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+  font-size: 6.6px;
+  line-height: 1.24;
+  color: #e2e8f0;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: break-word;
+  font-variant-ligatures: none;
+}
+
+/* Syntax Highlighting */
+.kw { color: #f43f5e; font-weight: 600; }    /* keywords */
+.fn { color: #38bdf8; font-weight: 600; }    /* functions */
+.str { color: #4ade80; }                     /* strings */
+.cm { color: #64748b; font-style: italic; }  /* comments */
+.num { color: #fb923c; }                     /* numbers */
+.cls { color: #fbbf24; font-weight: 600; }   /* classes/types */
+.var { color: #a78bfa; }                     /* variables */
+.typ { color: #facc15; }                     /* SQL types */
+
+/* Code Explanation Section (Below Every Code Block) */
+.code-explain {
+  background: rgba(4, 7, 17, 0.75);
+  border: 1px solid #1a253c;
+  border-left: 2px solid #e25a1c;
+  border-radius: 3px;
+  padding: 3px 5px;
+  font-size: 6.5px;
+  line-height: 1.25;
+  color: #cbd5e1;
+}
+
+.explain-head {
+  font-size: 6.2px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.explain-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8px;
+}
+
+.explain-list li {
+  position: relative;
+  padding-left: 7px;
+  font-size: 6.4px;
+  line-height: 1.24;
+  color: #cbd5e1;
+}
+
+.explain-list li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: #e25a1c;
+  font-weight: bold;
+  font-size: 7.5px;
+}
+
+.explain-list li b {
+  color: #f8fafc;
+}
+
+.explain-list li code {
+  font-family: 'JetBrains Mono', monospace;
+  color: #38bdf8;
+  font-size: 6.1px;
+  background: #141e33;
+  padding: 0.5px 2px;
+  border-radius: 2px;
+}
+
+/* Callout Alert Boxes */
+.alert {
+  padding: 2.5px 4.5px;
+  border-radius: 3px;
+  font-size: 6.5px;
+  display: block;
+  line-height: 1.28;
+}
+
+.alert-tip {
+  background: rgba(14, 165, 233, 0.08);
+  border-left: 2px solid #0ea5e9;
+  color: #bae6fd;
+}
+
+.alert-perf {
+  background: rgba(16, 185, 129, 0.08);
+  border-left: 2px solid #10b981;
+  color: #a7f3d0;
+}
+
+.alert-warn {
+  background: rgba(245, 158, 11, 0.08);
+  border-left: 2px solid #f59e0b;
+  color: #fde68a;
+}
+
+.alert-sec {
+  background: rgba(168, 85, 247, 0.08);
+  border-left: 2px solid #a855f7;
+  color: #e9d5ff;
+}
+
+/* Footer */
+.page-footer {
+  border-top: 1px solid #1e293b;
+  padding-top: 2.5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 6.8px;
+  color: #64748b;
+}
+
+.page-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-footer-right {
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+/* Adaptive Theme Support when viewed directly in browser */
+html.light body, html.light .page,
+html.e-ink body, html.e-ink .page { background: #f8fafc; color: #0f172a; }
+html.e-ink body, html.e-ink .page { background: #f7f6f2; color: #111111; }
+html.grey body, html.grey .page { background: #18191c; color: #e4e5eb; }
+html.light .header-title-box h1, html.e-ink .header-title-box h1 { color: #0f172a; }
+html.light .header-title-box p, html.e-ink .header-title-box p { color: #475569; }
+html.light .badge-secondary, html.e-ink .badge-secondary { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+html.light .badge-dark, html.e-ink .badge-dark { background: #f1f5f9; color: #3730a3; border-color: #cbd5e1; }
+html.light .badge-accent, html.e-ink .badge-accent { background: #047857; color: #ffffff; }
+html.light .card, html.e-ink .card { background: #ffffff; border-color: #cbd5e1; box-shadow: 0 1px 2px rgba(15,23,42,0.06); }
+html.grey .card { background: #202226; border-color: #32363e; }
+html.light .card-header, html.e-ink .card-header { border-bottom-color: #e2e8f0; }
+html.light .card-title, html.e-ink .card-title { color: #0369a1; }
+html.light .card-tag, html.e-ink .card-tag { background: #f1f5f9; color: #334155; }
+html.light pre.code, html.e-ink pre.code { background: #f1f5f9; border-color: #cbd5e1; color: #0f172a; }
+html.e-ink pre.code { background: #eeebe3; }
+html.light .kw, html.e-ink .kw { color: #be123c; }
+html.light .fn, html.e-ink .fn { color: #0369a1; }
+html.light .str, html.e-ink .str { color: #15803d; }
+html.light .cm, html.e-ink .cm { color: #475569; }
+html.light .num, html.e-ink .num { color: #c2410c; }
+html.light .cls, html.e-ink .cls { color: #92400e; }
+html.light .var, html.e-ink .var { color: #6d28d9; }
+html.light .typ, html.e-ink .typ { color: #854d0e; }
+html.light .code-explain, html.e-ink .code-explain { background: #f8fafc; border-color: #cbd5e1; color: #334155; }
+html.light .explain-head, html.e-ink .explain-head { color: #334155; }
+html.light .explain-list li, html.e-ink .explain-list li { color: #334155; }
+html.light .explain-list li b, html.e-ink .explain-list li b { color: #0f172a; }
+html.light .explain-list li code, html.e-ink .explain-list li code { background: #e2e8f0; color: #0369a1; }
+html.light .alert-tip, html.e-ink .alert-tip { background: #eff6ff; color: #0c4a6e; }
+html.light .alert-perf, html.e-ink .alert-perf { background: #ecfdf5; color: #064e3b; }
+html.light .alert-warn, html.e-ink .alert-warn { background: #fffbeb; color: #78350f; }
+html.light .alert-sec, html.e-ink .alert-sec { background: #f5f3ff; color: #4c1d95; }
+html.light .page-footer, html.e-ink .page-footer { border-top-color: #cbd5e1; color: #475569; }
+html.light .page-footer-right, html.e-ink .page-footer-right { color: #334155; }
+
+</style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="page">
+    <div class="header-bar">
+      <div class="header-left">
+        <div class="header-title-box">
+          <h1>⚡ DATABRICKS PYSPARK CHEAT SHEET</h1>
+          <p>Production Reference: DataFrame API, Strict Schemas, Joins, Windowing & Performance</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-primary">PySpark 3.5+ / 4.0</span>
+        <span class="badge badge-secondary">DBR 15.4+ LTS</span>
+        <span class="badge badge-dark">DataFrame API</span>
+        <span class="badge badge-accent">Delta Lake 3.2</span>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <!-- Card 1: SparkSession & Production Config -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🚀 SparkSession Initialization & DBR Sizing</span>
+          <span class="card-tag">Configuration</span>
+        </div>
+        <pre class="code"><span class="kw">from</span> pyspark.sql <span class="kw">import</span> SparkSession
+<span class="kw">import</span> pyspark.sql.functions <span class="kw">as</span> <span class="cls">F</span>
+<span class="kw">import</span> pyspark.sql.types <span class="kw">as</span> <span class="cls">T</span>
+<span class="kw">from</span> pyspark.sql.window <span class="kw">import</span> <span class="cls">Window</span> <span class="kw">as</span> <span class="cls">W</span>
+
+<span class="var">spark</span> = (<span class="cls">SparkSession</span>.builder
+    .appName(<span class="str">"Databricks-Production-Pipeline"</span>)
+    .config(<span class="str">"spark.sql.extensions"</span>, <span class="str">"io.delta.sql.DeltaSparkSessionExtension"</span>)
+    .config(<span class="str">"spark.sql.catalog.spark_catalog"</span>, <span class="str">"org.apache.spark.sql.delta.catalog.DeltaCatalog"</span>)
+    .config(<span class="str">"spark.sql.execution.arrow.pyspark.enabled"</span>, <span class="str">"true"</span>)
+    .config(<span class="str">"spark.sql.adaptive.enabled"</span>, <span class="str">"true"</span>)
+    .getOrCreate())</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>Delta Extensions:</b> <code>io.delta.sql.DeltaSparkSessionExtension</code> registers Delta ACID query parsing and catalog metadata handlers.</li>
+            <li><b>Catalog Delegation:</b> <code>DeltaCatalog</code> integrates local and Unity Catalog 3-level namespaces for ACID transactions.</li>
+            <li><b>PyArrow Optimization:</b> <code>arrow.pyspark.enabled</code> enables zero-copy vectorized serialization between JVM and Python worker processes.</li>
+            <li><b>AQE Enabled:</b> Activates Adaptive Query Execution for dynamic runtime join conversions and automatic partition coalescing.</li>
+          </ul>
+        </div>
+        <div class="alert alert-perf">
+          ⚡ <b>Serverless &amp; Spark Connect:</b> Serverless compute and Spark Connect (<code>sc://</code>) auto-tune sessions; avoid <code>.rdd</code> / <code>_jvm</code> and use <code>F.try_cast()</code> in ANSI mode.
+        </div>
+      </div>
+
+      <!-- Card 2: DataFrame Transformations -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🧱 DataFrame Projections, Transforms & Filters</span>
+          <span class="card-tag">DataFrame API</span>
+        </div>
+        <pre class="code"><span class="var">df_curated</span> = (<span class="var">df_raw</span>
+    <span class="cm"># Filter with pushdown predicate</span>
+    .filter((<span class="cls">F</span>.col(<span class="str">"status"</span>) == <span class="str">"ACTIVE"</span>) & (<span class="cls">F</span>.col(<span class="str">"amount"</span>) &gt; <span class="num">0</span>))
+    <span class="cm"># Multi-column projection and derivation</span>
+    .withColumn(<span class="str">"tax_amt"</span>, <span class="cls">F</span>.round(<span class="cls">F</span>.col(<span class="str">"amount"</span>) * <span class="num">0.18</span>, <span class="num">2</span>))
+    .withColumn(<span class="str">"customer_tier"</span>,
+        <span class="cls">F</span>.when(<span class="cls">F</span>.col(<span class="str">"amount"</span>) &gt;= <span class="num">10000</span>, <span class="str">"PLATINUM"</span>)
+         .when(<span class="cls">F</span>.col(<span class="str">"amount"</span>) &gt;= <span class="num">2500</span>, <span class="str">"GOLD"</span>)
+         .otherwise(<span class="str">"STANDARD"</span>))
+    <span class="cm"># High-performance projection replacing select() + withColumn()</span>
+    .selectExpr(<span class="str">"customer_id"</span>, <span class="str">"amount"</span>, <span class="str">"tax_amt"</span>, <span class="str">"customer_tier"</span>,
+                <span class="str">"current_timestamp() as ingested_at"</span>)
+)</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>Filter Pushdown:</b> <code>.filter(...)</code> generates a Catalyst Filter operator pushed down into Parquet footer metadata to skip non-matching row groups.</li>
+            <li><b>F.when().otherwise():</b> Compiles directly into native JVM conditional bytecode; avoids python UDF context switching.</li>
+            <li><b>selectExpr():</b> Evaluates mixed column projections and SQL expressions in a single projection pass without intermediate plans.</li>
+            <li><b>withColumns() in Spark 3.3+:</b> Pass a dictionary to add multiple derived columns simultaneously without rebuilding schema trees.</li>
+          </ul>
+        </div>
+        <div class="alert alert-tip">
+          💡 <b>Optimization:</b> Chain transformations lazily; Catalyst combines consecutive filter and project operators into a single pipelined stage.
+        </div>
+      </div>
+
+      <!-- Card 3: Strict Schema Definition -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📐 Strict Schema Definition (StructType & StructField)</span>
+          <span class="card-tag">Data Quality</span>
+        </div>
+        <pre class="code"><span class="cm"># Explicit schema avoids expensive inferSchema full-scans</span>
+<span class="var">txn_schema</span> = <span class="cls">T</span>.StructType([
+    <span class="cls">T</span>.StructField(<span class="str">"txn_id"</span>, <span class="cls">T</span>.LongType(), nullable=<span class="kw">False</span>),
+    <span class="cls">T</span>.StructField(<span class="str">"cat_id"</span>, <span class="cls">T</span>.StringType(), nullable=<span class="kw">False</span>),
+    <span class="cls">T</span>.StructField(<span class="str">"amount"</span>, <span class="cls">T</span>.DecimalType(<span class="num">18</span>, <span class="num">2</span>), nullable=<span class="kw">False</span>),
+    <span class="cls">T</span>.StructField(<span class="str">"attributes"</span>, <span class="cls">T</span>.MapType(<span class="cls">T</span>.StringType(), <span class="cls">T</span>.StringType())),
+    <span class="cls">T</span>.StructField(<span class="str">"items"</span>, <span class="cls">T</span>.ArrayType(<span class="cls">T</span>.StringType())),
+    <span class="cls">T</span>.StructField(<span class="str">"event_time"</span>, <span class="cls">T</span>.TimestampType())
+])
+
+<span class="cm"># Read with enforced schema and corrupt record safety</span>
+<span class="var">df</span> = (<span class="var">spark</span>.read
+      .schema(<span class="var">txn_schema</span>)
+      .option(<span class="str">"mode"</span>, <span class="str">"PERMISSIVE"</span>)
+      .option(<span class="str">"columnNameOfCorruptRecord"</span>, <span class="str">"_corrupt"</span>)
+      .json(<span class="str">"abfss://landing@adls.dfs.core.windows.net/txns/"</span>))</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>Explicit Schema:</b> Eliminates multi-pass storage scans required by <code>inferSchema=True</code>, reducing multi-terabyte ingestion time by 80%.</li>
+            <li><b>Nullable Guarantees:</b> Setting <code>nullable=False</code> enables Catalyst to optimize join plans and bypass redundant null-check branches.</li>
+            <li><b>PERMISSIVE Mode:</b> Captures malformed input JSON rows safely into a quarantine column without crashing distributed streaming tasks.</li>
+            <li><b>Nested Types:</b> <code>MapType</code> and <code>ArrayType</code> preserve schema structure while enabling downstream element-level indexing.</li>
+          </ul>
+        </div>
+        <div class="alert alert-perf">
+          ⚡ <b>FinOps Sizing:</b> Enforcing schemas on read eliminates full file body scans across cloud storage landing zones.
+        </div>
+      </div>
+
+      <!-- Card 4: Standard Functions Reference -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🧰 pyspark.sql.functions (F) Master Reference</span>
+          <span class="card-tag">Functions</span>
+        </div>
+        <pre class="code"><span class="var">df_transformed</span> = (<span class="var">df</span>
+    <span class="cm"># String transforms</span>
+    .withColumn(<span class="str">"full_key"</span>, <span class="cls">F</span>.concat_ws(<span class="str">"_"</span>, <span class="cls">F</span>.col(<span class="str">"region"</span>), <span class="cls">F</span>.col(<span class="str">"cat_id"</span>)))
+    <span class="cm"># Date formatting & truncation</span>
+    .withColumn(<span class="str">"month_start"</span>, <span class="cls">F</span>.date_trunc(<span class="str">"MM"</span>, <span class="cls">F</span>.col(<span class="str">"txn_date"</span>)))
+    <span class="cm"># Null coalescing</span>
+    .withColumn(<span class="str">"clean_phone"</span>, <span class="cls">F</span>.coalesce(<span class="cls">F</span>.col(<span class="str">"phone"</span>), <span class="cls">F</span>.lit(<span class="str">"UNKNOWN"</span>)))
+    <span class="cm"># In-memory array deduplication</span>
+    .withColumn(<span class="str">"unique_tags"</span>, <span class="cls">F</span>.array_distinct(<span class="cls">F</span>.col(<span class="str">"tags"</span>)))
+    <span class="cm"># JSON string extraction</span>
+    .withColumn(<span class="str">"device_id"</span>, <span class="cls">F</span>.get_json_object(<span class="cls">F</span>.col(<span class="str">"raw_meta"</span>), <span class="str">"$.device.id"</span>))
+)</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>JVM Native Execution:</b> Built-in <code>pyspark.sql.functions</code> map directly to Catalyst expressions executed in JVM/C++ Photon without Py4J bridge overhead.</li>
+            <li><b>concat_ws():</b> Joins strings using a delimiter and skips null arguments automatically, preventing unwanted null outputs.</li>
+            <li><b>date_trunc():</b> Truncates timestamps to the requested calendar boundary, accelerating time-series aggregations.</li>
+            <li><b>get_json_object():</b> Extracts scalar JSON path attributes using high-speed JSON path scanning without parsing entire payload schemas.</li>
+          </ul>
+        </div>
+        <div class="alert alert-perf">
+          ⚡ <b>Vectorization Rule:</b> Never implement custom Python UDFs when equivalent native <code>F.</code> functions exist.
+        </div>
+      </div>
+
+      <!-- Card 5: Joins, Broadcast & Skew Salting -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🔀 Joins, Broadcast Hints & Skew Salting</span>
+          <span class="card-tag">Optimization</span>
+        </div>
+        <pre class="code"><span class="cm"># Broadcast Join: Eliminates shuffle for lookup tables (&lt;100MB)</span>
+<span class="var">df_joined</span> = <span class="var">df_fact</span>.join(<span class="cls">F</span>.broadcast(<span class="var">df_dim</span>), on=<span class="str">"cat_id"</span>, how=<span class="str">"left"</span>)
+
+<span class="cm"># Semi & Anti Joins (Replaces expensive IN / NOT IN subqueries)</span>
+<span class="var">df_active</span> = <span class="var">df_users</span>.join(<span class="var">df_purchases</span>, on=<span class="str">"user_id"</span>, how=<span class="str">"left_semi"</span>)
+<span class="var">df_churned</span> = <span class="var">df_users</span>.join(<span class="var">df_purchases</span>, on=<span class="str">"user_id"</span>, how=<span class="str">"left_anti"</span>)
+
+<span class="cm"># Manual 2-Stage Skew Salting (When AQE cannot balance 100M+ key)</span>
+<span class="var">df_skewed</span> = <span class="var">df_fact</span>.withColumn(<span class="str">"salt"</span>, (<span class="cls">F</span>.rand() * <span class="num">10</span>).cast(<span class="str">"int"</span>))
+<span class="var">df_dim_exploded</span> = (<span class="var">df_dim</span>
+    .withColumn(<span class="str">"salt_arr"</span>, <span class="cls">F</span>.array([<span class="cls">F</span>.lit(i) <span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">10</span>)]))
+    .withColumn(<span class="str">"salt"</span>, <span class="cls">F</span>.explode(<span class="str">"salt_arr"</span>)))
+<span class="var">df_salted_join</span> = <span class="var">df_skewed</span>.join(<span class="var">df_dim_exploded</span>, on=[<span class="str">"key"</span>, <span class="str">"salt"</span>])</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>Broadcast Hash Join (BHJ):</b> Replicates the small dimension to all executors, eliminating the expensive SortMergeJoin shuffle exchange.</li>
+            <li><b>Left Semi Join:</b> Evaluates existence without duplicating parent rows when child records match multiple times.</li>
+            <li><b>Left Anti Join:</b> Returns records from the left dataset having zero matches on the right; highly optimized alternative to <code>NOT IN</code>.</li>
+            <li><b>Synthetic Salting:</b> Distributes skewed hot keys across 10 virtual partition buckets, eliminating straggler tasks holding up the stage.</li>
+          </ul>
+        </div>
+        <div class="alert alert-perf">
+          ⚡ <b>Threshold Knob:</b> Configure <code>spark.sql.autoBroadcastJoinThreshold = 104857600</code> (100MB) to tune auto-broadcast eligibility.
+        </div>
+      </div>
+
+      <!-- Card 6: Window Functions in PySpark -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🪟 Analytical Window Specifications (pyspark.sql.Window)</span>
+          <span class="card-tag">Analytics</span>
+        </div>
+        <pre class="code"><span class="cm"># Define Window Specifications</span>
+<span class="var">w_dept</span> = <span class="cls">W</span>.partitionBy(<span class="str">"dept_id"</span>).orderBy(<span class="cls">F</span>.col(<span class="str">"salary"</span>).desc())
+<span class="var">w_roll_7d</span> = (<span class="cls">W</span>.partitionBy(<span class="str">"account_id"</span>)
+             .orderBy(<span class="cls">F</span>.col(<span class="str">"txn_date"</span>).cast(<span class="str">"timestamp"</span>).cast(<span class="str">"long"</span>))
+             .rangeBetween(-<span class="num">7</span> * <span class="num">86400</span>, <span class="num">0</span>)) <span class="cm"># 7 days in seconds</span>
+
+<span class="var">df_analyzed</span> = (<span class="var">df</span>
+    .withColumn(<span class="str">"dense_rank"</span>, <span class="cls">F</span>.dense_rank().over(<span class="var">w_dept</span>))
+    .withColumn(<span class="str">"prev_salary"</span>, <span class="cls">F</span>.lag(<span class="str">"salary"</span>, <span class="num">1</span>, <span class="num">0</span>).over(<span class="var">w_dept</span>))
+    .withColumn(<span class="str">"salary_diff"</span>, <span class="cls">F</span>.col(<span class="str">"salary"</span>) - <span class="cls">F</span>.col(<span class="str">"prev_salary"</span>))
+    .withColumn(<span class="str">"rolling_7d_total"</span>, <span class="cls">F</span>.sum(<span class="str">"amount"</span>).over(<span class="var">w_roll_7d</span>))
+)</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>W.partitionBy().orderBy():</b> Directs Spark to sort rows within partitioned subsets without sorting the entire distributed dataset.</li>
+            <li><b>rangeBetween(offset, 0):</b> Computes rolling aggregate windows across epoch timestamps, properly accounting for days with missing records.</li>
+            <li><b>F.dense_rank():</b> Computes ranking without rank number gaps for tied values; ideal for identifying top-earners per department.</li>
+            <li><b>F.lag(col, offset, default):</b> Inspects prior record values in a single streaming pass across the partition window.</li>
+          </ul>
+        </div>
+        <div class="alert alert-tip">
+          💡 <b>Range vs Rows:</b> <code>rangeBetween</code> handles continuous value ranges; <code>rowsBetween</code> operates strictly on physical row indices.
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <div class="page-footer-left">
+        <span>Santosh Jammi | Principal Data Architect</span>
+        <span>•</span>
+        <span>Databricks Lakehouse Cheat Sheet Series</span>
+      </div>
+      <div class="page-footer-right">Page 1 of 2 — DataFrame API & Windows</div>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page">
+    <div class="header-bar">
+      <div class="header-left">
+        <div class="header-title-box">
+          <h1>⚡ DATABRICKS PYSPARK CHEAT SHEET</h1>
+          <p>Delta API, Auto Loader Streaming, Arrow UDFs, Partitioning, Storage & Microbatching</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-primary">Delta Lake API</span>
+        <span class="badge badge-secondary">Auto Loader</span>
+        <span class="badge badge-dark">Vectorized UDFs</span>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <!-- Card 7: DeltaTable Python API -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🔄 DeltaTable Python API & Upsert</span>
+          <span class="card-tag">Delta API</span>
+        </div>
+        <pre class="code"><span class="kw">from</span> delta.tables <span class="kw">import</span> DeltaTable
+
+<span class="var">delta_tbl</span> = <span class="cls">DeltaTable</span>.forName(<span class="var">spark</span>, <span class="str">"silver.customers"</span>)
+
+(<span class="var">delta_tbl</span>.alias(<span class="str">"t"</span>)
+ .merge(<span class="var">df_updates</span>.alias(<span class="str">"s"</span>), <span class="str">"t.cat_id = s.cat_id"</span>)
+ .whenMatchedUpdate(condition=<span class="str">"s.hash != t.hash"</span>, set={
+     <span class="str">"email"</span>: <span class="str">"s.email"</span>,
+     <span class="str">"status"</span>: <span class="str">"s.status"</span>,
+     <span class="str">"updated_at"</span>: <span class="str">"current_timestamp()"</span>
+ })
+ .whenNotMatchedInsert(values={
+     <span class="str">"cat_id"</span>: <span class="str">"s.cat_id"</span>, <span class="str">"email"</span>: <span class="str">"s.email"</span>,
+     <span class="str">"status"</span>: <span class="str">"s.status"</span>, <span class="str">"created_at"</span>: <span class="str">"current_timestamp()"</span>
+ })
+ .execute())</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>DeltaTable.forName():</b> Binds programmatic Python handles directly to Unity Catalog registered tables without raw path references.</li>
+            <li><b>Declarative Merge:</b> Supports conditional updates and inserts; compiles into an atomic ACID commit updating the Delta transaction log.</li>
+            <li><b>Hash Comparison:</b> Skips rewriting unchanged rows, minimizing write amplification on Delta Deletion Vectors and Parquet storage.</li>
+            <li><b>Schema Evolution:</b> Pass <code>.withSchemaEvolution()</code> to automatically append new columns arriving from source DataFrames.</li>
+          </ul>
+        </div>
+        <div class="alert alert-perf">
+          ⚡ <b>Deletion Vectors &amp; replaceWhere:</b> Enable Deletion Vectors for fast MoR updates, or use <code>.option("replaceWhere", "date &gt;= ...")</code> for atomic partition overwrites.
+        </div>
+      </div>
+
+      <!-- Card 8: Structured Streaming & Auto Loader -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">⚡ Structured Streaming with Auto Loader (cloudFiles)</span>
+          <span class="card-tag">Streaming Ingestion</span>
+        </div>
+        <pre class="code"><span class="var">df_stream</span> = (<span class="var">spark</span>.readStream
+    .format(<span class="str">"cloudFiles"</span>)
+    .option(<span class="str">"cloudFiles.format"</span>, <span class="str">"json"</span>)
+    .option(<span class="str">"cloudFiles.schemaLocation"</span>, <span class="str">"abfss://chk@adls.dfs.core.windows.net/schema"</span>)
+    .option(<span class="str">"cloudFiles.schemaEvolutionMode"</span>, <span class="str">"addNewColumns"</span>)
+    .option(<span class="str">"cloudFiles.inferColumnTypes"</span>, <span class="str">"true"</span>)
+    .load(<span class="str">"abfss://raw@adls.dfs.core.windows.net/landing/"</span>))
+
+<span class="var">query</span> = (<span class="var">df_stream</span>.writeStream
+    .format(<span class="str">"delta"</span>)
+    .outputMode(<span class="str">"append"</span>)
+    .option(<span class="str">"checkpointLocation"</span>, <span class="str">"abfss://chk@adls.dfs.core.windows.net/chk_stream"</span>)
+    .trigger(availableNow=<span class="kw">True</span>)
+    .toTable(<span class="str">"bronze.events_stream"</span>))</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>Auto Loader (cloudFiles):</b> Incrementally discovers and processes new cloud files without expensive file listing calls using cloud notifications.</li>
+            <li><b>Schema Evolution:</b> <code>addNewColumns</code> safely adapts to evolving JSON payloads without throwing runtime streaming validation errors.</li>
+            <li><b>Checkpoint Location:</b> Guarantees exactly-once processing state by persisting commit offsets and metadata in durable cloud storage.</li>
+            <li><b>trigger(availableNow=True):</b> Processes all pending backlogged data across microbatches, then automatically terminates compute for FinOps savings.</li>
+          </ul>
+        </div>
+        <div class="alert alert-perf">
+          ⚡ <b>FinOps Note:</b> <code>availableNow=True</code> achieves streaming exactly-once semantics with scheduled batch infrastructure costs.
+        </div>
+      </div>
+
+      <!-- Card 9: Vectorized Arrow UDFs -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🏹 Vectorized Apache Arrow UDFs (@pandas_udf)</span>
+          <span class="card-tag">Vectorization</span>
+        </div>
+        <pre class="code"><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">from</span> pyspark.sql.functions <span class="kw">import</span> pandas_udf
+
+<span class="kw">@pandas_udf</span>(<span class="cls">T</span>.DoubleType())
+<span class="kw">def</span> calculate_vat(amount: pd.Series, rate: pd.Series) -&gt; pd.Series:
+    <span class="cm"># SIMD Vectorized NumPy/Pandas calculation in Python worker</span>
+    <span class="kw">return</span> (amount * (rate / <span class="num">100.0</span>)).round(<span class="num">2</span>)
+
+<span class="var">df_with_tax</span> = <span class="var">df</span>.withColumn(<span class="str">"vat"</span>, calculate_vat(<span class="cls">F</span>.col(<span class="str">"amount"</span>), <span class="cls">F</span>.col(<span class="str">"tax_rate"</span>)))</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>Apache Arrow Zero-Copy:</b> Transmits column chunks between JVM and Python workers in Apache Arrow columnar format without row serialization.</li>
+            <li><b>Vectorized Execution:</b> Python calculations execute on whole Pandas Series using vectorized C/SIMD loops instead of slow row-by-row iteration.</li>
+            <li><b>Throughput Speed:</b> Executes up to <b>100x faster</b> than standard Python <code>@udf</code>, eliminating Py4J bottleneck latency.</li>
+            <li><b>Memory Batching:</b> Tune batch sizes via <code>spark.sql.execution.arrow.maxRecordsPerBatch</code> (e.g. 10,000) to balance RAM usage.</li>
+          </ul>
+        </div>
+        <div class="alert alert-tip">
+          💡 <b>Type Contract:</b> Python type hints <code>(pd.Series) -&gt; pd.Series</code> determine the vectorization execution model in PySpark 3.0+.
+        </div>
+      </div>
+
+      <!-- Card 10: Partitioning Strategy -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📦 Partitioning Strategy (repartition vs coalesce)</span>
+          <span class="card-tag">Partitioning</span>
+        </div>
+        <pre class="code"><span class="cm"># repartition(N): Full shuffle, balances partitions uniformly</span>
+<span class="var">df_shuffled</span> = <span class="var">df</span>.repartition(<span class="num">200</span>, <span class="str">"region"</span>)
+
+<span class="cm"># repartitionByRange: Sorts data across partitions for range queries</span>
+<span class="var">df_ranged</span> = <span class="var">df</span>.repartitionByRange(<span class="num">50</span>, <span class="cls">F</span>.col(<span class="str">"txn_date"</span>).desc())
+
+<span class="cm"># coalesce(N): Merges partitions locally WITHOUT full network shuffle!</span>
+<span class="var">df_collapsed</span> = <span class="var">df_shuffled</span>.coalesce(<span class="num">10</span>)
+
+<span class="cm"># Inspect partition distribution</span>
+<span class="fn">print</span>(<span class="str">"Partition Count:"</span>, <span class="var">df_collapsed</span>.rdd.getNumPartitions())</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>repartition():</b> Executes a full cluster network shuffle; essential when increasing partitions or redistributing skewed datasets.</li>
+            <li><b>repartitionByRange():</b> Uses sampling to determine partition split points, producing globally sorted outputs across partition boundaries.</li>
+            <li><b>coalesce():</b> Merges adjacent physical partitions within executors without network transfer; only use when decreasing partition count.</li>
+            <li><b>File Target Sizing:</b> Adjust partition counts prior to writing Delta tables to maintain 100MB-1GB target Parquet files.</li>
+          </ul>
+        </div>
+        <div class="alert alert-warn">
+          ⚠️ <b>Anti-Pattern:</b> Calling <code>coalesce(1)</code> on large datasets collapses upstream execution to a single executor, triggering Executor OOM!
+        </div>
+      </div>
+
+      <!-- Card 11: Storage Levels & Memory Persistence -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">💾 Storage Levels & Memory Persistence</span>
+          <span class="card-tag">Memory Management</span>
+        </div>
+        <pre class="code"><span class="kw">from</span> pyspark <span class="kw">import</span> StorageLevel
+
+<span class="cm"># Deserialized in RAM (Fastest CPU, Highest RAM)</span>
+<span class="var">df</span>.cache() <span class="cm"># Shorthand for persist(StorageLevel.MEMORY_AND_DISK_DESER)</span>
+
+<span class="cm"># Serialized in RAM with Disk Spill (Production Recommended for Large DFs)</span>
+<span class="var">df</span>.persist(<span class="cls">StorageLevel</span>.MEMORY_AND_DISK)
+
+<span class="cm"># Trigger materialization with an action</span>
+<span class="var">record_count</span> = <span class="var">df</span>.count()
+
+<span class="cm"># Crucial: Unpersist when downstream processing completes!</span>
+<span class="var">df</span>.unpersist(blocking=<span class="kw">True</span>)</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>cache() vs persist():</b> <code>cache()</code> defaults to deserialized objects in memory; <code>persist()</code> allows customizing serialization and disk spill.</li>
+            <li><b>MEMORY_AND_DISK:</b> Stores serialized byte arrays; reduces RAM consumption by ~3x and prevents out-of-memory errors via local disk spill.</li>
+            <li><b>Lazy Evaluation:</b> Persisting is registered lazily; data is only populated into cache blocks when the first action (e.g. <code>.count()</code>) is invoked.</li>
+            <li><b>unpersist(blocking=True):</b> Explicitly frees cluster memory immediately, preventing memory leaks across long-running pipelines.</li>
+          </ul>
+        </div>
+        <div class="alert alert-perf">
+          ⚡ <b>Off-Heap Option:</b> <code>StorageLevel.OFF_HEAP</code> stores data in Tungsten managed memory outside the JVM garbage collector, eliminating GC pauses!
+        </div>
+      </div>
+
+      <!-- Card 12: Streaming Microbatch Merges -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🌊 Streaming Microbatch Merges (foreachBatch)</span>
+          <span class="card-tag">Streaming Sink</span>
+        </div>
+        <pre class="code"><span class="kw">def</span> upsert_microbatch(microbatch_df, batch_id):
+    <span class="cm"># Idempotent write per microbatch</span>
+    (<span class="cls">DeltaTable</span>.forName(<span class="var">spark</span>, <span class="str">"silver.realtime_orders"</span>).alias(<span class="str">"t"</span>)
+     .merge(microbatch_df.alias(<span class="str">"s"</span>), <span class="str">"t.order_id = s.order_id"</span>)
+     .whenMatchedUpdateAll()
+     .whenNotMatchedInsertAll()
+     .execute())
+
+<span class="var">query</span> = (<span class="var">df_stream</span>.writeStream
+    .format(<span class="str">"delta"</span>)
+    .foreachBatch(upsert_microbatch)
+    .option(<span class="str">"checkpointLocation"</span>, <span class="str">"abfss://chk@adls.dfs.core.windows.net/orders_chk"</span>)
+    .start())</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>foreachBatch:</b> Bridges Structured Streaming and standard batch APIs, allowing arbitrary Delta MERGE logic per microbatch partition.</li>
+            <li><b>Idempotent Commits:</b> Using <code>batch_id</code> guarantees exactly-once processing even if a microbatch fails and replays from the checkpoint.</li>
+            <li><b>Multi-Table Fan-Out:</b> A single stream can write to multiple Delta tables or external databases simultaneously within the microbatch function.</li>
+            <li><b>whenMatchedUpdateAll():</b> Dynamically syncs all columns between source and target without requiring explicit column-by-column mapping.</li>
+          </ul>
+        </div>
+        <div class="alert alert-tip">
+          💡 <b>Streaming Rule:</b> Cache <code>microbatch_df</code> inside <code>foreachBatch</code> if reading it multiple times to prevent re-evaluating the streaming plan.
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <div class="page-footer-left">
+        <span>Santosh Jammi | Principal Data Architect</span>
+        <span>•</span>
+        <span>Databricks Lakehouse Cheat Sheet Series</span>
+      </div>
+      <div class="page-footer-right">Page 2 of 2 — Delta API, Auto Loader & Streaming</div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+/.vitest
+/test-results
+/playwright-report
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+/dist
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env*.example
+!.env.example
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# cloudflare & build artifacts
+.build-artifacts
+.open-next
+.wrangler
+public/_artifacts
+
+# AI assistant configs
+CLAUDE.md
+
+# local migration/export bundles and python bytecode (never commit)
+chatgpt-migration-bundle/
+chatgpt-migration-bundle.zip
+__pycache__/
+*.pyc
+
+# Rebuilt from the visual atlas catalog before development and production builds.
+/public/visual-atlas/
+
+# Archival SVG sources (canonical .webp whiteboards remain tracked)
+assets/whiteboards/sources/

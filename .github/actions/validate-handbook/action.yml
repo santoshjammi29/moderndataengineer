@@ -1,0 +1,32 @@
+name: "Validate Handbook"
+description: "Zero-dependency Python stdlib static validator for lightweight code-only handbook repositories"
+
+inputs:
+  max_file_kb:
+    description: "Maximum allowed file size in KiB"
+    required: false
+    default: "500"
+  require_manifest:
+    description: "Require TAXONOMY.md (root or docs/) and valid manifest.json with existing paths"
+    required: false
+    default: "true"
+  allow_notebooks:
+    description: "Allow .ipynb files (must have empty outputs and null execution_count)"
+    required: false
+    default: "false"
+  check_unused_spark:
+    description: "Flag unused SparkSession variable assignments"
+    required: false
+    default: "true"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run static handbook validator
+      shell: bash
+      env:
+        INPUT_MAX_FILE_KB: ${{ inputs.max_file_kb }}
+        INPUT_REQUIRE_MANIFEST: ${{ inputs.require_manifest }}
+        INPUT_ALLOW_NOTEBOOKS: ${{ inputs.allow_notebooks }}
+        INPUT_CHECK_UNUSED_SPARK: ${{ inputs.check_unused_spark }}
+      run: python3 "${{ github.action_path }}/validate.py"

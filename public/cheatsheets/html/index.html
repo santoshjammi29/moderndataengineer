@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Databricks Architecture & Coding Cheat Sheets Hub</title>
+<script>
+(function(){
+  function applyTheme(t){
+    var c=document.documentElement.classList;
+    c.remove('dark','light','grey','e-ink');
+    if(t==='light'||t==='e-ink'||t==='grey'||t==='dark'){c.add(t);}
+    else{c.add('dark');t='dark';}
+    var isLight=(t==='light'||t==='e-ink');
+    document.documentElement.style.colorScheme=isLight?'light':'dark';
+  }
+  try{
+    var saved=localStorage.getItem('theme')||'dark';
+    applyTheme(saved);
+    window.addEventListener('DOMContentLoaded',function(){applyTheme(localStorage.getItem('theme')||'dark');});
+    window.addEventListener('storage',function(e){if(!e.key||e.key==='theme')applyTheme(localStorage.getItem('theme')||'dark');});
+  }catch(e){}
+})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #090d16;
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+    padding: 30px 20px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #1e293b;
+    padding-bottom: 25px;
+  }
+  header h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 32px;
+    color: #fff;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  header p { color: #94a3b8; font-size: 14px; }
+  .badges { display: flex; justify-content: center; gap: 10px; margin-top: 15px; flex-wrap: wrap; }
+  .badge { background: #1e293b; color: #38bdf8; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid #334155; }
+  .badge-orange { background: rgba(255, 54, 33, 0.15); color: #ff3621; border-color: rgba(255, 54, 33, 0.3); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  .card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover { transform: translateY(-3px); border-color: #38bdf8; }
+  .card-img-wrap {
+    height: 180px;
+    overflow: hidden;
+    background: #040711;
+    border-bottom: 1px solid #1e293b;
+    position: relative;
+  }
+  .card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.3s;
+  }
+  .card:hover .card-img-wrap img { transform: scale(1.03); }
+  .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .card-title { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .card-desc { font-size: 12.5px; color: #94a3b8; line-height: 1.4; margin-bottom: 16px; }
+  .card-actions { display: flex; gap: 10px; }
+  .btn {
+    flex: 1;
+    text-align: center;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-primary { background: #b91c1c; color: #fff; }
+  .btn-primary:hover { background: #991b1b; }
+  .btn-secondary { background: #1e293b; color: #38bdf8; border: 1px solid #334155; }
+  .btn-secondary:hover { background: #334155; }
+
+  .master-banner {
+    background: linear-gradient(135deg, rgba(255, 54, 33, 0.1) 0%, rgba(56, 189, 248, 0.1) 100%);
+    border: 1px solid rgba(255, 54, 33, 0.3);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .master-info h2 { font-size: 20px; color: #fff; margin-bottom: 6px; }
+  .master-info p { color: #94a3b8; font-size: 13px; max-width: 650px; }
+  .master-btn { background: #b91c1c; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 14px; }
+  .master-btn:hover { background: #991b1b; }
+
+  footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 50px; border-top: 1px solid #1e293b; padding-top: 20px; }
+
+  html.grey body { background: #18191c; color: #e4e5eb; }
+  html.grey .card { background: #202226; border-color: #32363e; }
+  html.light body, html.e-ink body { background: #f8f8fc; color: #0f172a; }
+  html.e-ink body { background: #f7f6f2; color: #111111; }
+  html.light header, html.e-ink header { border-bottom-color: #cbd5e1; }
+  html.light header h1, html.e-ink header h1 { color: #0f172a; }
+  html.light header p, html.e-ink header p { color: #475569; }
+  html.light .badge, html.e-ink .badge { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  html.light .badge-orange, html.e-ink .badge-orange { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+  html.light .card, html.e-ink .card { background: #ffffff; border-color: #cbd5e1; }
+  html.light .card-img-wrap, html.e-ink .card-img-wrap { background: #f1f5f9; border-bottom-color: #e2e8f0; }
+  html.light .card-title, html.e-ink .card-title { color: #0f172a; }
+  html.light .card-desc, html.e-ink .card-desc { color: #334155; }
+  html.light .btn-secondary, html.e-ink .btn-secondary { background: #f1f5f9; color: #0369a1; border-color: #cbd5e1; }
+  html.light .master-banner, html.e-ink .master-banner { background: #ffffff; border-color: #cbd5e1; }
+  html.light .master-info h2, html.e-ink .master-info h2 { color: #0f172a; }
+  html.light .master-info p, html.e-ink .master-info p { color: #334155; }
+  html.light footer, html.e-ink footer { color: #475569; border-top-color: #cbd5e1; }
+  .themed-light { display: none; }
+  html.light .themed-dark, html.e-ink .themed-dark { display: none; }
+  html.light .themed-light, html.e-ink .themed-light { display: revert; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Databricks Architecture & Coding Cheat Sheets Hub</h1>
+    <p>High-Density Production Reference Manuals for Principal Data Architects & Senior Engineers</p>
+    <div class="badges">
+      <span class="badge badge-orange">Databricks 15.4 / 16.0 LTS</span>
+      <span class="badge">Unity Catalog 3-Level Namespace</span>
+      <span class="badge">Photon C++ Engine</span>
+      <span class="badge">Delta Lake 3.x ACID</span>
+    </div>
+  </header>
+
+  <div class="master-banner">
+    <div class="master-info">
+      <h2>📘 Databricks Unified Architecture & Coding Cheat Sheet Suite</h2>
+      <p>All four domains with high-density code blocks, detailed mechanics explanations, and performance tuning rules. Vector A4 PDFs are maintained in <code>docs/pdf/</code> in the repository.</p>
+    </div>
+    <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_sparksql_poster.webp" target="_blank" class="master-btn themed-dark">Explore Wall Posters (250 DPI)</a>
+    <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_sparksql_poster.webp" target="_blank" class="master-btn themed-light">Explore Wall Posters (250 DPI)</a>
+  </div>
+
+  <div class="grid">
+    <!-- Card 1: Spark SQL -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_sparksql_poster.webp" target="_blank" class="themed-dark"><div style="padding:2rem 1rem;text-align:center;font-weight:600;border-bottom:1px solid rgba(148,163,184,0.2)">📦 Spark SQL Cheat Sheet — View .webp on GitHub ↗</div></a>
+        <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_sparksql_poster.webp" target="_blank" class="themed-light"><div style="padding:2rem 1rem;text-align:center;font-weight:600;border-bottom:1px solid rgba(148,163,184,0.2)">📦 Spark SQL Cheat Sheet — View .webp on GitHub ↗</div></a>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-title">⚡ Spark SQL</div>
+          <div class="card-desc">12 Cards: DDL, Liquid Clustering, Delta MERGE INTO, QUALIFY Deduplication, Higher-Order Functions, Row Filters & Tuning.</div>
+        </div>
+        <div class="card-actions">
+          <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_sparksql_page_1.webp" target="_blank" class="btn btn-primary themed-dark">Page 1 WebP</a>
+          <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_sparksql_page_1.webp" target="_blank" class="btn btn-primary themed-light">Page 1 WebP</a>
+          <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_sparksql_poster.webp" target="_blank" class="btn btn-secondary themed-dark">Wall Poster</a>
+          <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_sparksql_poster.webp" target="_blank" class="btn btn-secondary themed-light">Wall Poster</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: PySpark -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_pyspark_poster.webp" target="_blank" class="themed-dark"><div style="padding:2rem 1rem;text-align:center;font-weight:600;border-bottom:1px solid rgba(148,163,184,0.2)">📦 PySpark Cheat Sheet — View .webp on GitHub ↗</div></a>
+        <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_pyspark_poster.webp" target="_blank" class="themed-light"><div style="padding:2rem 1rem;text-align:center;font-weight:600;border-bottom:1px solid rgba(148,163,184,0.2)">📦 PySpark Cheat Sheet — View .webp on GitHub ↗</div></a>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-title">⚡ PySpark DataFrame API</div>
+          <div class="card-desc">12 Cards: Strict Schemas, Standard Functions, Broadcast & Salting, Delta API, Auto Loader Streaming & Arrow UDFs.</div>
+        </div>
+        <div class="card-actions">
+          <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_pyspark_page_1.webp" target="_blank" class="btn btn-primary themed-dark">Page 1 WebP</a>
+          <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_pyspark_page_1.webp" target="_blank" class="btn btn-primary themed-light">Page 1 WebP</a>
+          <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_pyspark_poster.webp" target="_blank" class="btn btn-secondary themed-dark">Wall Poster</a>
+          <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_pyspark_poster.webp" target="_blank" class="btn btn-secondary themed-light">Wall Poster</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Spark Core -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_spark_core_poster.webp" target="_blank" class="themed-dark"><div style="padding:2rem 1rem;text-align:center;font-weight:600;border-bottom:1px solid rgba(148,163,184,0.2)">📦 Spark Core Cheat Sheet — View .webp on GitHub ↗</div></a>
+        <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_spark_core_poster.webp" target="_blank" class="themed-light"><div style="padding:2rem 1rem;text-align:center;font-weight:600;border-bottom:1px solid rgba(148,163,184,0.2)">📦 Spark Core Cheat Sheet — View .webp on GitHub ↗</div></a>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-title">⚙️ Spark Core & Architecture</div>
+          <div class="card-desc">12 Cards: Topography, JVM Unified Memory, Shuffle Spill, Catalyst Optimizer, Cluster Sizing Formula, Photon & AQE.</div>
+        </div>
+        <div class="card-actions">
+          <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_spark_core_page_1.webp" target="_blank" class="btn btn-primary themed-dark">Page 1 WebP</a>
+          <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_spark_core_page_1.webp" target="_blank" class="btn btn-primary themed-light">Page 1 WebP</a>
+          <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_spark_core_poster.webp" target="_blank" class="btn btn-secondary themed-dark">Wall Poster</a>
+          <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_spark_core_poster.webp" target="_blank" class="btn btn-secondary themed-light">Wall Poster</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4: Python in Databricks -->
+    <div class="card">
+      <div class="card-img-wrap">
+        <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_python_poster.webp" target="_blank" class="themed-dark"><div style="padding:2rem 1rem;text-align:center;font-weight:600;border-bottom:1px solid rgba(148,163,184,0.2)">📦 Python in Databricks Cheat Sheet — View .webp on GitHub ↗</div></a>
+        <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_python_poster.webp" target="_blank" class="themed-light"><div style="padding:2rem 1rem;text-align:center;font-weight:600;border-bottom:1px solid rgba(148,163,184,0.2)">📦 Python in Databricks Cheat Sheet — View .webp on GitHub ↗</div></a>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-title">🐍 Python in Databricks</div>
+          <div class="card-desc">12 Cards: DBUtils, Delta Live Tables (DLT), CDC apply_changes, Pandas on Spark, DABs CI/CD & Unit Testing.</div>
+        </div>
+        <div class="card-actions">
+          <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_python_page_1.webp" target="_blank" class="btn btn-primary themed-dark">Page 1 WebP</a>
+          <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_python_page_1.webp" target="_blank" class="btn btn-primary themed-light">Page 1 WebP</a>
+          <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_python_poster.webp" target="_blank" class="btn btn-secondary themed-dark">Wall Poster</a>
+          <a href="https://github.com/santoshjammi29/moderndataengineer/blob/main/assets/cheatsheets/databricks_python_poster.webp" target="_blank" class="btn btn-secondary themed-light">Wall Poster</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Generated by Santosh Jammi | Principal Data Architect • Databricks Production Series 2026</p>
+  </footer>
+</div>
+</body>
+</html>

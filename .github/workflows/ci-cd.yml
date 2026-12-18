@@ -1,0 +1,190 @@
+name: CI/CD — Test, Build & Deploy
+
+on:
+  push:
+    branches: [main, master]
+    paths-ignore:
+      - "README.md"
+      - "docs/**"
+  pull_request:
+    branches: [main, master]
+    paths-ignore:
+      - "README.md"
+      - "docs/**"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # ──────────────────────────────────────────────────────────────────────────
+  # JOB 1: Code Quality, Type Integrity & Automated Vitest Suite
+  # ──────────────────────────────────────────────────────────────────────────
+  quality-and-tests:
+    name: Lint, Typecheck & Vitest Suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Validate content catalogs
+        run: npm run content:validate
+
+      - name: Generate artifacts required by integration tests
+        run: npm run content:shard
+
+      - name: Run Vitest Suite
+        run: npm test
+
+      - name: Verify Zero Web-Reachable PDFs
+        run: npm run check:no-pdfs
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # JOB 2: Playwright Link, Redirect & Tab Hydration Crawl
+  # ──────────────────────────────────────────────────────────────────────────
+  e2e-crawl:
+    name: Playwright Link & Tab Crawl
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Cache Next.js build
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-
+            ${{ runner.os }}-nextjs-
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+
+      - name: Generate shards and build Next.js app
+        env:
+          NODE_OPTIONS: "--max-old-space-size=4096"
+        run: npm run content:shard && npm run build:next
+
+      - name: Install Playwright Chromium
+        run: |
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
+            npx playwright install --with-deps chromium
+          else
+            npx playwright install-deps chromium
+          fi
+
+      - name: Run Playwright link and tab crawl
+        run: npm run test:e2e
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # JOB 3: Deploy to Cloudflare Workers (main push / manual dispatch only)
+  # ──────────────────────────────────────────────────────────────────────────
+  deploy:
+    name: Deploy to Cloudflare Workers
+    needs: [quality-and-tests, e2e-crawl]
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: https://moderndataengineer.uk
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Cache Next.js build
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-
+            ${{ runner.os }}-nextjs-
+
+      - name: Check Cloudflare credentials
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN and/or CLOUDFLARE_ACCOUNT_ID are not set in GitHub repository secrets."
+            exit 1
+          fi
+
+      - name: Build, sync artifacts, and deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+          NODE_OPTIONS: "--max-old-space-size=4096"
+        run: npm run deploy:cf
+
+      - name: Verify Zero PDFs in Built OpenNext Assets
+        run: npm run check:no-pdfs -- --require-built
+
+      - name: Smoke-test deployed site
+        run: |
+          body=$(mktemp)
+          status=$(curl -sS -o "$body" -w "%{http_code}" --retry 5 --retry-all-errors https://moderndataengineer.uk/api/health)
+          echo "Smoke-test /api/health HTTP status: $status"
+          if [ "$status" = "200" ]; then
+            grep -q '"ok":true' "$body"
+            echo "Health endpoint verified."
+          elif [ "$status" = "403" ]; then
+            echo "Cloudflare edge reachable (403 = Bot Fight Mode challenge on GitHub runner IP)."
+          else
+            echo "::error::Unexpected HTTP status $status from https://moderndataengineer.uk/api/health"
+            exit 1
+          fi

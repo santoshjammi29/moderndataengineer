@@ -1,0 +1,1365 @@
+[
+  {
+    "id": "mssql-latest-order-ties",
+    "problemId": "cdc-latest-live-order",
+    "title": "Latest Live Status per Order (Ties, Deletes, Conflicts & Replay)",
+    "level": "intermediate",
+    "category": "Window Functions & CDC",
+    "description": "Compute the latest live order state from full-state CDC events with timestamp ties, out-of-order deletes, NULL keys, and conflicting payloads.",
+    "brief": "Produce the latest live status per order from full-state events for one UTC date (arrival order). Event time wins, then larger seq within a timestamp. Identical replays are harmless. A winning DELETE suppresses the order. Quarantine NULL keys. If the winning (order_id, utc, seq) has conflicting payloads, quarantine the conflict and hold the order.",
+    "schemaOrSignature": "order_events(order_id VARCHAR(32) NULL, utc CHAR(5), seq INT, op VARCHAR(10), status VARCHAR(20) NULL)",
+    "fixture": "order_id | utc   | seq | op     | status\nA        | 10:00 | 1   | UPSERT | NEW\nA        | 10:03 | 3   | UPSERT | PAID\nA        | 10:03 | 2   | UPSERT | HELD\nA        | 10:03 | 3   | UPSERT | PAID\nB        | 10:01 | 1   | UPSERT | NEW\nB        | 10:04 | 2   | DELETE | NULL\nB        | 10:02 | 1   | UPSERT | HELD\nNULL     | 10:05 | 1   | UPSERT | NEW",
+    "expectedOutput": "Live orders (1 row):\norder_id | utc   | seq | status\nA        | 10:03 | 3   | PAID\n\nQuarantine (1 invalid-key row):\nNULL     | 10:05 | 1   | UPSERT | NEW\n\nSuppressed (deleted): B stays deleted.\nReplay invariance: Reversing arrival order or replaying the batch leaves live output identical.",
+    "orderingRule": "Partition by order_id; rank by utc DESC, seq DESC using DENSE_RANK() after DISTINCT deduplication of exact replays.",
+    "hints": [
+      "Separate NULL order_id rows into quarantine first so they never merge into one NULL partition.",
+      "Do NOT filter WHERE op <> 'DELETE' before ranking, or Order B's older 10:02 HELD row will resurrect.",
+      "Use DENSE_RANK() = 1 over DISTINCT (order_id, utc, seq, op, status) so conflicting payloads at the winning key produce COUNT(*) > 1 and can be quarantined instead of falling back to seq 2."
+    ],
+    "code": "-- Exact live output + conflict hold (T-SQL / ANSI SQL)\nWITH dedup_exact AS (\n    SELECT DISTINCT order_id, utc, seq, op, status\n    FROM order_events\n    WHERE order_id IS NOT NULL\n),\nranked AS (\n    SELECT\n        order_id, utc, seq, op, status,\n        DENSE_RANK() OVER (\n            PARTITION BY order_id\n            ORDER BY utc DESC, seq DESC\n        ) AS dr\n    FROM dedup_exact\n),\nwinning_key_stats AS (\n    SELECT order_id, COUNT(*) AS payload_variants\n    FROM ranked\n    WHERE dr = 1\n    GROUP BY order_id\n)\nSELECT r.order_id, r.utc, r.seq, r.status\nFROM ranked r\nINNER JOIN winning_key_stats s ON r.order_id = s.order_id\nWHERE r.dr = 1\n  AND s.payload_variants = 1\n  AND r.op <> 'DELETE'\nORDER BY r.order_id;",
+    "wrongSolution": {
+      "title": "Pre-filtering deletes and ranking by timestamp only",
+      "code": "SELECT order_id, utc, seq, status\nFROM (\n    SELECT *, ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY utc DESC) AS rn\n    FROM order_events\n    WHERE order_id IS NOT NULL AND op <> 'DELETE'\n) t\nWHERE rn = 1;",
+      "failingCase": "Resurrects Order B at (10:02, seq 1, HELD) because the 10:04 DELETE was dropped before ranking, and can nondeterministically return HELD (seq 2) instead of PAID (seq 3) for Order A at 10:03."
+    },
+    "alternative": {
+      "title": "Separate conflict quarantine query",
+      "code": "-- Quarantine invalid keys and conflicting winning payloads\nSELECT order_id, utc, seq, op, status, 'NULL_KEY' AS reason\nFROM order_events WHERE order_id IS NULL\nUNION ALL\nSELECT r.order_id, r.utc, r.seq, r.op, r.status, 'CONFLICTING_PAYLOAD' AS reason\nFROM ranked r\nINNER JOIN winning_key_stats s ON r.order_id = s.order_id\nWHERE r.dr = 1 AND s.payload_variants > 1;",
+      "tradeoff": "Makes reconciliation explicit and prevents silent fallback to seq 2 when upstream emits conflicting payloads for the same (order_id, utc, seq)."
+    },
+    "complexityOrPhysicalWork": "One hash/sort distinct + one Window Spool / Segment sort partitioned by order_id (O(N log N)); an index on (order_id, utc DESC, seq DESC) eliminates the sort.",
+    "assertions": [
+      "Returns exactly [('A', '10:03', 3, 'PAID')] on the 8-row fixture.",
+      "Reversing arrival order and duplicating every row yields identical output.",
+      "Adding ('A','10:03',3,'UPSERT','CANCELLED') yields 0 live rows for A and 2 rows in conflict quarantine."
+    ],
+    "followUps": [
+      {
+        "level": "L1",
+        "prompt": "Why can ORDER BY utc DESC alone return HELD for Order A, and why does filtering op <> 'DELETE' before ranking resurrect Order B?",
+        "answer": "At 10:03 UTC, Order A has seq=3 (PAID) and seq=2 (HELD); without seq DESC as a tie-breaker, Spark/SQL may pick seq=2 depending on shuffle order. Filtering DELETE before ranking removes B's 10:04 DELETE so B's older 10:02 HELD becomes rank 1."
+      },
+      {
+        "level": "L2",
+        "prompt": "A conflicting row arrives: (A, 10:03, 3, UPSERT, CANCELLED). What is the safe contract?",
+        "answer": "Never fall back silently to seq=2 (HELD) and never pick arbitrarily between PAID and CANCELLED. Count distinct (op, status) payloads at the winning (order_id, utc, seq) key using DENSE_RANK() = 1; when count > 1, route both rows to conflict_quarantine and hold Order A for reconciliation."
+      },
+      {
+        "level": "L3",
+        "prompt": "Split the input across two batches so B's older 10:02 UPSERT arrives in Batch 2 after B's 10:04 DELETE was already committed in Batch 1. How do you prevent resurrection?",
+        "answer": "Persist durable ordering metadata: either keep soft-delete tombstones (is_deleted=true, last_utc, last_seq) in Silver, or maintain a compact last_applied_version table keyed by order_id. MERGE updates only when incoming (utc, seq) > committed (last_utc, last_seq). Tombstones expire safely only after the maximum replay + late-event horizon (e.g. > 48h + operational buffer)."
+      },
+      {
+        "level": "L4",
+        "prompt": "Scale to 50,000 events/s at 800 B/event sustained for 24h, with 5x peaks and a 2-minute freshness SLA plus 48h replay alongside live traffic.",
+        "answer": "Decimal math: 50,000 * 800 B = 40 MB/s sustained; 40 MB/s * 86,400 s = 3.456 TB/day raw; 5x peak = 200 MB/s; 48h replay = 6.912 TB raw. Size partitions from measured single-partition consumer throughput (never guess a fixed partition count), key by order_id to break merchant hot spots, pre-dedup per micro-batch before MERGE, and isolate the 48h replay onto a separate compute lane writing a reconciliation staging table so live freshness never stalls."
+      }
+    ],
+    "rubric": {
+      "basic": "Produces live row (A, 10:03, 3, PAID), filters NULL order_id, and suppresses B without resurrecting it.",
+      "strong": "Breaks timestamp ties deterministically by seq DESC, explains why pre-filtering DELETE fails, proves replay invariance, and holds conflicting (order_id, utc, seq) payloads for reconciliation.",
+      "architect": "Persists durable delete ordering across batches (tombstones vs version store), derives 40 MB/s avg / 3.456 TB/day / 200 MB/s 5x peak in decimal units, isolates hot keys, and reconciles 48h replay alongside live 2-minute freshness."
+    },
+    "verifiedEngine": "SQLite 3 (executed) + T-SQL ANSI",
+    "notes": [
+      "Always rank all operations (UPSERT + DELETE) together before suppressing deletes.",
+      "Retain soft-delete tombstones or a last_applied_version table across batches so late updates cannot resurrect deleted orders."
+    ],
+    "use_case": "Core CDC Silver-layer deduplication interview problem spanning SQL, PySpark, Python, and distributed systems.",
+    "relatedLinks": {
+      "conceptId": "sql-row-number-vs-rank-vs-dense-rank",
+      "architectureId": "arch-cdc-50k-order-state",
+      "runbookId": "inc-cdc-delete-resurrection"
+    },
+    "sources": [
+      {
+        "title": "Why does df.limit keep changing in PySpark? (Unstable ordering)",
+        "url": "https://stackoverflow.com/questions/37147032/why-does-df-limit-keep-changing-in-pyspark",
+        "publisher": "Stack Overflow",
+        "evidenceType": "community-issue"
+      },
+      {
+        "title": "row_number ranking window function",
+        "url": "https://docs.databricks.com/gcp/en/sql/language-manual/functions/row_number",
+        "publisher": "Databricks Documentation",
+        "evidenceType": "documented-production-case"
+      },
+      {
+        "title": "Upsert into a Delta Lake table using merge",
+        "url": "https://docs.databricks.com/aws/en/delta/merge",
+        "publisher": "Databricks Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "mssql-order-grain-fanout",
+    "problemId": "order-lines-payments-refunds-grain",
+    "title": "Fix Order Lines × Payments × Refunds Fan-Out (Chasm Trap)",
+    "level": "intermediate",
+    "category": "Joins & Grain Modeling",
+    "description": "Diagnose why joining order_lines directly to payments doubles gross revenue, fix the grain, and reconcile net collected revenue.",
+    "brief": "Order 101 has two order lines ($60 and $40), two payments ($70 and $30), and one partial refund ($25). Compute the inflated naive join total, then write the grain-safe query returning exact gross_lines ($100), gross_paid ($100), total_refund ($25), and net_collected ($75).",
+    "schemaOrSignature": "order_lines(order_id, line_id, line_amt) | payments(order_id, payment_id, paid_amt) | refunds(order_id, refund_id, refund_amt)",
+    "fixture": "order_lines: (101, 1, 60), (101, 2, 40)\npayments:    (101, 1, 70), (101, 2, 30)\nrefunds:     (101, 1, 25)",
+    "expectedOutput": "Naive join (WRONG): gross_lines = 200, gross_paid = 200 (2x2 Cartesian fan-out)\nGrain-safe output:  order_id=101 | gross_lines=100 | gross_paid=100 | total_refund=25 | net_collected=75",
+    "orderingRule": "Aggregate each fact table independently to order_id grain BEFORE joining.",
+    "hints": [
+      "Joining 2 order lines to 2 payments on order_id creates 2 × 2 = 4 rows before SUM runs.",
+      "Pre-aggregate each table in its own CTE keyed strictly by unique order_id, then LEFT JOIN from the canonical order backbone."
+    ],
+    "code": "WITH lines_by_order AS (\n    SELECT order_id, SUM(line_amt) AS gross_lines\n    FROM order_lines\n    GROUP BY order_id\n),\npayments_by_order AS (\n    SELECT order_id, SUM(paid_amt) AS gross_paid\n    FROM payments\n    GROUP BY order_id\n),\nrefunds_by_order AS (\n    SELECT order_id, SUM(refund_amt) AS total_refund\n    FROM refunds\n    GROUP BY order_id\n)\nSELECT\n    l.order_id,\n    l.gross_lines,\n    COALESCE(p.gross_paid, 0) AS gross_paid,\n    COALESCE(r.total_refund, 0) AS total_refund,\n    COALESCE(p.gross_paid, 0) - COALESCE(r.total_refund, 0) AS net_collected\nFROM lines_by_order l\nLEFT JOIN payments_by_order p ON l.order_id = p.order_id\nLEFT JOIN refunds_by_order r ON l.order_id = r.order_id\nORDER BY l.order_id;",
+    "wrongSolution": {
+      "title": "Direct multi-fact join with SELECT DISTINCT",
+      "code": "SELECT l.order_id, SUM(DISTINCT l.line_amt) AS gross_lines, SUM(DISTINCT p.paid_amt) AS gross_paid\nFROM order_lines l\nJOIN payments p ON l.order_id = p.order_id\nGROUP BY l.order_id;",
+      "failingCase": "SUM(DISTINCT ...) corrupts revenue whenever an order has two lines with the same price (e.g. two $50 items sum to $50 instead of $100)."
+    },
+    "complexityOrPhysicalWork": "Three independent hash/stream aggregations reducing cardinality to 1 row per order_id, followed by 1:1 merge/hash joins with zero fan-out.",
+    "assertions": [
+      "Naive join produces 4 rows and (200, 200).",
+      "Fixed query produces (101, 100, 100, 25, 75).",
+      "Order with two identical $50 lines still sums to $100."
+    ],
+    "followUps": [
+      {
+        "level": "L3",
+        "prompt": "What if a payment or refund exists for an order_id missing from order_lines (orphan settlement)?",
+        "answer": "Anchor the final query on a canonical orders header table (or FULL OUTER JOIN / UNION of keys) so orphan payments and refunds surface in reconciliation rather than disappearing silently."
+      },
+      {
+        "level": "L4",
+        "prompt": "In Power BI / DAX, why can a Distinct Customer Count total row legitimately be less than the sum of visible channel rows?",
+        "answer": "Because DISTINCTCOUNT is non-additive: if 40 customers bought Online and 35 in Store with 15 buying in both, the Total row evaluates DISTINCTCOUNT over the unfiltered union (60), not 40 + 35 = 75."
+      }
+    ],
+    "rubric": {
+      "basic": "Identifies M×N fan-out and pre-aggregates lines, payments, and refunds to order_id grain.",
+      "strong": "Rejects SUM(DISTINCT) with a duplicate-price counterexample and handles orders with zero refunds via COALESCE.",
+      "architect": "Designs separate fact tables sharing conformed dim_order + explains non-additive distinct totals in BI semantic models."
+    },
+    "verifiedEngine": "SQLite 3 (executed) + T-SQL ANSI",
+    "notes": [
+      "Never join two fact tables at different grains directly; reconcile at a shared conformed grain."
+    ],
+    "use_case": "Fixing 'join doubled revenue' incidents in e-commerce, payments, and executive BI semantic layers.",
+    "relatedLinks": {
+      "conceptId": "spark-join-fanout-grain-verification",
+      "runbookId": "inc-join-fanout-doubled-revenue"
+    },
+    "sources": [
+      {
+        "title": "Understand star schema and the importance for Power BI",
+        "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
+        "publisher": "Microsoft Learn",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "mssql-reconciliation-diff-query",
+    "problemId": "migration-reconciliation-diff",
+    "title": "Warehouse Cutover Reconciliation Query (Row Count, Sum & Missing Keys)",
+    "level": "intermediate",
+    "category": "Data Quality & Reconciliation",
+    "description": "Write a single cutover verification query separating missing keys, extra keys, and value mismatches between legacy and target tables.",
+    "brief": "Compare legacy_orders and new_orders on order_id and net_amount. Report exact counts of MATCHED, MISSING_IN_NEW, EXTRA_IN_NEW, and AMOUNT_MISMATCH.",
+    "schemaOrSignature": "legacy_orders(order_id, net_amount) | new_orders(order_id, net_amount)",
+    "fixture": "legacy: (1,100),(2,50),(3,75) | new: (1,100),(2,55),(4,20)",
+    "expectedOutput": "MATCHED=1 | AMOUNT_MISMATCH=1 (id 2) | MISSING_IN_NEW=1 (id 3) | EXTRA_IN_NEW=1 (id 4)",
+    "code": "SELECT\n    CASE\n        WHEN l.order_id IS NULL THEN 'EXTRA_IN_NEW'\n        WHEN n.order_id IS NULL THEN 'MISSING_IN_NEW'\n        WHEN l.net_amount <> n.net_amount THEN 'AMOUNT_MISMATCH'\n        ELSE 'MATCHED'\n    END AS diff_status,\n    COUNT(*) AS row_count,\n    SUM(COALESCE(n.net_amount, 0) - COALESCE(l.net_amount, 0)) AS net_delta\nFROM legacy_orders l\nFULL OUTER JOIN new_orders n ON l.order_id = n.order_id\nGROUP BY\n    CASE\n        WHEN l.order_id IS NULL THEN 'EXTRA_IN_NEW'\n        WHEN n.order_id IS NULL THEN 'MISSING_IN_NEW'\n        WHEN l.net_amount <> n.net_amount THEN 'AMOUNT_MISMATCH'\n        ELSE 'MATCHED'\n    END;",
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Row counts and grand totals alone can mask offsetting bugs (+$50 on one row, -$50 on another). Always reconcile at key grain."
+    ],
+    "use_case": "Shadow-run validation and warehouse migration cutover gates."
+  },
+  {
+    "id": "mssql-equal-high-watermark-trap",
+    "problemId": "adf-equal-high-watermark",
+    "title": "Incremental Copy Equal High-Water Mark Trap (Boundary Missing Rows)",
+    "level": "intermediate",
+    "category": "Pipelines & Ingestion",
+    "description": "Prevent silently dropping rows that share the exact timestamp of the previous high-water mark in ADF/SQL incremental copies.",
+    "brief": "At 10:00:00.123, 5 rows commit, but 2 arrive in the source snapshot after the first extract captured max updated_at = 10:00:00.123. Strictly greater `>` misses those 2 rows forever. Fix the extraction predicate.",
+    "schemaOrSignature": "src_orders(order_id BIGINT, updated_at DATETIME2)",
+    "fixture": "Run 1 captures max updated_at = 10:00:00.123 (order 100); late commit inserts order 101 with updated_at = 10:00:00.123.",
+    "expectedOutput": "Inclusive overlap `updated_at >= @last_hwm` (or composite `(updated_at, order_id) > (@last_ts, @last_id)`) paired with idempotent MERGE downstream.",
+    "code": "-- Safe composite cursor OR inclusive overlap + downstream MERGE\nSELECT order_id, updated_at, amount\nFROM dbo.src_orders\nWHERE (updated_at > @last_hwm_ts)\n   OR (updated_at = @last_hwm_ts AND order_id > @last_hwm_id)\nORDER BY updated_at, order_id;",
+    "wrongSolution": {
+      "title": "Strict updated_at > @last_hwm_ts",
+      "code": "SELECT * FROM dbo.src_orders WHERE updated_at > @last_hwm_ts;",
+      "failingCase": "Silently drops any row committed with the same timestamp as @last_hwm_ts (or in-flight transactions with earlier timestamps)."
+    },
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "For long-running OLTP transactions, add a safety lookback window (e.g. >= DATEADD(MINUTE, -5, @last_hwm_ts)) + downstream idempotent MERGE, or use SQL Server Change Tracking / CDC."
+    ],
+    "use_case": "ADF Copy Activity and Fabric incremental ingestion pipelines."
+  },
+  {
+    "id": "mssql-transaction-cursor-atomic",
+    "problemId": "pipeline-cursor-crash-recovery",
+    "title": "Atomic Data Write + Watermark Cursor Commit in One SQL Transaction",
+    "level": "intermediate",
+    "category": "T-SQL Transactions & Concurrency",
+    "description": "Eliminate duplicate writes after crash-before-cursor-update by committing target MERGE and cursor advance atomically.",
+    "brief": "A SQL ETL job appends rows and updates ops.job_cursors in a separate connection. When the second call times out, retries double the target table. Make the load + cursor update atomic and idempotent.",
+    "schemaOrSignature": "gold_payments(payment_id PRIMARY KEY, amount) | ops_cursors(job_name PRIMARY KEY, high_water_ts)",
+    "fixture": "Crash between gold_payments write and ops_cursors update.",
+    "expectedOutput": "Single BEGIN TRAN ... COMMIT TRAN containing idempotent MERGE + monotonic cursor advance; rollback leaves zero partial state.",
+    "code": "SET XACT_ABORT ON;\nBEGIN TRAN;\n    MERGE dbo.gold_payments WITH (HOLDLOCK) AS tgt\n    USING dbo.stg_payments AS src ON tgt.payment_id = src.payment_id\n    WHEN MATCHED THEN UPDATE SET tgt.amount = src.amount\n    WHEN NOT MATCHED THEN INSERT (payment_id, amount) VALUES (src.payment_id, src.amount);\n\n    UPDATE dbo.ops_cursors\n    SET high_water_ts = CASE\n        WHEN @batch_max_ts > high_water_ts THEN @batch_max_ts\n        ELSE high_water_ts\n    END\n    WHERE job_name = 'daily_payments';\nCOMMIT TRAN;",
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Even if the scheduler retries or a backfill overlaps, MERGE prevents duplicates and the CASE guard prevents a backfill from regressing high_water_ts."
+    ],
+    "use_case": "Fixing 'job succeeded twice' incidents in warehouse SQL pipelines.",
+    "relatedLinks": {
+      "runbookId": "inc-cursor-crash-duplicate-write"
+    }
+  },
+  {
+    "id": "mssql-refund-net-revenue-restatement",
+    "problemId": "modeling-refund-restatement",
+    "title": "Split Shipments & Partial Refund Attribution (Event vs Accounting Date)",
+    "level": "hard",
+    "category": "Analytics SQL",
+    "description": "Contrast gross-vs-net revenue reported by original order date (restated cohort) versus refund accounting date (immutable ledger).",
+    "brief": "Order 101 ($100) shipped in Jan ($60 + $40) and had a $25 partial refund in Feb. Produce both monthly ledger net revenue (Jan $100, Feb -$25) and order-date restated net revenue (Jan $75).",
+    "schemaOrSignature": "shipments(order_id, ship_month, amt) | refunds(order_id, order_month, refund_month, refund_amt)",
+    "fixture": "shipments: (101,'2026-01',60),(101,'2026-01',40) | refunds: (101,'2026-01','2026-02',25)",
+    "expectedOutput": "Accounting ledger view: Jan=$100, Feb=-$25 (total $75) | Restated cohort view: Jan=$75.",
+    "code": "-- Immutable Accounting Ledger View (never mutates closed January books)\nWITH ledger_events AS (\n    SELECT ship_month AS acct_month, amt AS signed_amt FROM shipments\n    UNION ALL\n    SELECT refund_month AS acct_month, -refund_amt AS signed_amt FROM refunds\n)\nSELECT acct_month, SUM(signed_amt) AS ledger_net_revenue\nFROM ledger_events\nGROUP BY acct_month\nORDER BY acct_month;",
+    "verifiedEngine": "SQLite 3 / T-SQL",
+    "notes": [
+      "Finance closes monthly books and requires immutable accounting-date entries; Marketing wants restated order-date cohort LTV. Expose both explicitly."
+    ],
+    "use_case": "Preventing Finance vs Growth dashboard disagreements."
+  },
+  {
+    "id": "mssql-merge-atomic-upsert",
+    "problemId": "tsql-merge-concurrency",
+    "title": "Safe T-SQL MERGE with HOLDLOCK Preventing Duplicate Key Violations",
+    "level": "hard",
+    "category": "T-SQL Transactions & Concurrency",
+    "description": "Prevent race-condition primary key violations under concurrent T-SQL MERGE executions.",
+    "brief": "Two concurrent batch workers upsert overlapping order_ids into silver_orders using MERGE. Without serialization hints, both see 'NOT MATCHED' and throw Error 2627. Fix the MERGE locking contract.",
+    "schemaOrSignature": "silver_orders(order_id VARCHAR(32) PRIMARY KEY, utc CHAR(5), seq INT, status VARCHAR(20))",
+    "fixture": "Concurrent MERGE for new order_id='C' from two parallel workers.",
+    "expectedOutput": "Single atomic upsert with WITH (HOLDLOCK) + monotonic (utc, seq) guard preventing older updates from overwriting newer state.",
+    "code": "MERGE dbo.silver_orders WITH (HOLDLOCK) AS tgt\nUSING dbo.stg_orders_dedup AS src\n   ON tgt.order_id = src.order_id\nWHEN MATCHED AND (\n    src.utc > tgt.utc OR (src.utc = tgt.utc AND src.seq > tgt.seq)\n) THEN\n    UPDATE SET tgt.utc = src.utc, tgt.seq = src.seq, tgt.status = src.status\nWHEN NOT MATCHED BY TARGET THEN\n    INSERT (order_id, utc, seq, status)\n    VALUES (src.order_id, src.utc, src.seq, src.status);",
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "In SQL Server, MERGE is NOT immune to concurrent insert races unless the target uses WITH (HOLDLOCK) (serializable range lock)."
+    ],
+    "use_case": "Concurrent warehouse upserts in SQL Server and Fabric Warehouse."
+  },
+  {
+    "id": "mssql-asof-scd2-join",
+    "problemId": "modeling-asof-scd2-join",
+    "title": "Point-in-Time (As-Of) Fact-to-SCD2 Dimension Join & Late Arrivals",
+    "level": "hard",
+    "category": "Joins & Grain Modeling",
+    "description": "Join transactions to the exact SCD Type 2 customer tier active at event_ts without duplicating boundary rows.",
+    "brief": "Join orders(order_id, cust_id, event_ts, amount) to dim_customer_scd2(cust_sk, cust_id, tier, valid_from, valid_to) using half-open [valid_from, valid_to) intervals so an event landing exactly on valid_from matches once.",
+    "schemaOrSignature": "orders(order_id, cust_id, event_ts, amount) | dim_customer_scd2(cust_sk, cust_id, tier, valid_from, valid_to)",
+    "fixture": "dim: (10, 'C1', 'Silver', '2026-01-01', '2026-02-01'), (11, 'C1', 'Gold', '2026-02-01', '9999-12-31') | order: (500, 'C1', '2026-02-01', 100)",
+    "expectedOutput": "Exactly 1 row: order 500 -> cust_sk 11 ('Gold'). BETWEEN would match BOTH rows!",
+    "code": "SELECT\n    o.order_id,\n    COALESCE(d.cust_sk, -1) AS cust_sk,\n    COALESCE(d.tier, 'UNKNOWN_LATE_DIM') AS tier,\n    o.amount\nFROM orders o\nLEFT JOIN dim_customer_scd2 d\n  ON o.cust_id = d.cust_id\n AND o.event_ts >= d.valid_from\n AND o.event_ts <  d.valid_to\nORDER BY o.order_id;",
+    "wrongSolution": {
+      "title": "Using BETWEEN valid_from AND valid_to",
+      "code": "ON o.cust_id = d.cust_id AND o.event_ts BETWEEN d.valid_from AND d.valid_to",
+      "failingCase": "Order at exact boundary '2026-02-01' matches BOTH Silver (valid_to='2026-02-01') and Gold (valid_from='2026-02-01'), doubling revenue."
+    },
+    "verifiedEngine": "SQLite 3 / T-SQL",
+    "notes": [
+      "Half-open [valid_from, valid_to) intervals prevent boundary double-counting; COALESCE(-1) flags late-arriving dimensions for backfill."
+    ],
+    "use_case": "Historical financial reporting and slowly changing pricing/tier attribution."
+  },
+  {
+    "id": "mssql-dst-revenue-boundary",
+    "problemId": "analytics-dst-boundary",
+    "title": "Daylight Saving Time (DST) Boundary Hourly & Daily Revenue",
+    "level": "hard",
+    "category": "Analytics SQL",
+    "description": "Prevent 23-hour / 25-hour local-day distortion by storing UTC instants and converting explicitly via AT TIME ZONE.",
+    "brief": "Aggregate hourly revenue for Europe/London on spring-forward / fall-back DST transition days without collapsing the repeated 01:00 local hour.",
+    "schemaOrSignature": "orders(order_id BIGINT, created_utc DATETIMEOFFSET, amount DECIMAL(12,2))",
+    "fixture": "Fall-back day 2026-10-25: 00:30 UTC (01:30 BST +01:00) and 01:30 UTC (01:30 GMT +00:00).",
+    "expectedOutput": "Two distinct offset-aware local hours (01:00+01:00 and 01:00+00:00) instead of one merged 01:00 bucket.",
+    "code": "SELECT\n    CAST(created_utc AT TIME ZONE 'GMT Standard Time' AS DATE) AS local_date,\n    DATEPART(HOUR, created_utc AT TIME ZONE 'GMT Standard Time') AS local_hour,\n    DATEPART(TZOFFSET, created_utc AT TIME ZONE 'GMT Standard Time') AS tz_offset_mins,\n    SUM(amount) AS hourly_revenue\nFROM orders\nGROUP BY\n    CAST(created_utc AT TIME ZONE 'GMT Standard Time' AS DATE),\n    DATEPART(HOUR, created_utc AT TIME ZONE 'GMT Standard Time'),\n    DATEPART(TZOFFSET, created_utc AT TIME ZONE 'GMT Standard Time')\nORDER BY local_date, tz_offset_mins DESC, local_hour;",
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Never strip timezone offsets before grouping hourly metrics across DST transitions."
+    ],
+    "use_case": "UK/EU retail and energy metering pipelines."
+  },
+  {
+    "id": "mssql-top-n-ties-cutoff",
+    "problemId": "sql-top-n-per-group-ties",
+    "title": "Top 2 Products per Category: Exact Ties at the Cutoff",
+    "level": "beginner",
+    "category": "Window Functions & Ranking",
+    "description": "Compare strict Top-2 (ROW_NUMBER) vs inclusive cutoff ties (RANK / DENSE_RANK) when two products tie for 2nd place.",
+    "brief": "Given sales(category, product, rev), return Top 2 products per category including ties at rank 2, ordered deterministically by rev DESC, product ASC.",
+    "schemaOrSignature": "sales(category VARCHAR(20), product VARCHAR(20), rev INT)",
+    "fixture": "('Tech','A',500), ('Tech','B',400), ('Tech','C',400), ('Tech','D',300)",
+    "expectedOutput": "Inclusive ties (RANK <= 2): A(500), B(400), C(400). Strict 2 rows: A(500), B(400) via ROW_NUMBER() ORDER BY rev DESC, product ASC.",
+    "code": "WITH ranked AS (\n    SELECT\n        category, product, rev,\n        RANK() OVER (PARTITION BY category ORDER BY rev DESC) AS rnk\n    FROM sales\n)\nSELECT category, product, rev, rnk\nFROM ranked\nWHERE rnk <= 2\nORDER BY category, rnk, product;",
+    "verifiedEngine": "SQLite 3 / T-SQL",
+    "notes": [
+      "Ask whether 'Top N' means at most N rows (ROW_NUMBER with tie-breaker) or all rows tied within top N ranks (RANK/DENSE_RANK)."
+    ],
+    "use_case": "Merchandising leaderboards and SLA exception lists."
+  },
+  {
+    "id": "mssql-deadlock-lock-ordering",
+    "problemId": "tsql-deadlock-prevention",
+    "title": "Resolve T-SQL Deadlock via Consistent Lock Ordering & RCSI",
+    "level": "hard",
+    "category": "T-SQL Transactions & Concurrency",
+    "description": "Break a cyclic AB/BA deadlock between account transfer transactions and prevent reader/writer blocking.",
+    "brief": "Session 1 transfers $50 from Account 10 -> 20 while Session 2 transfers $30 from Account 20 -> 10. Both update the source row first, causing Error 1205 deadlock victims. Fix the lock acquisition order and transaction boundary.",
+    "schemaOrSignature": "accounts(account_id INT PRIMARY KEY, balance DECIMAL(18,2))",
+    "fixture": "Concurrent calls: transfer(10, 20, 50) and transfer(20, 10, 30).",
+    "expectedOutput": "Zero deadlocks: both sessions acquire UPDLOCK in ascending account_id order (10 then 20) inside a single XACT_ABORT ON transaction.",
+    "code": "CREATE OR ALTER PROCEDURE dbo.usp_transfer_funds\n    @from_id INT,\n    @to_id   INT,\n    @amount  DECIMAL(18,2)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SET XACT_ABORT ON;\n\n    DECLARE @first_id  INT = CASE WHEN @from_id < @to_id THEN @from_id ELSE @to_id END;\n    DECLARE @second_id INT = CASE WHEN @from_id < @to_id THEN @to_id ELSE @from_id END;\n\n    BEGIN TRAN;\n        -- Deterministic lock order prevents AB/BA cycle\n        SELECT account_id FROM dbo.accounts WITH (UPDLOCK, ROWLOCK)\n        WHERE account_id IN (@first_id, @second_id)\n        ORDER BY account_id;\n\n        UPDATE dbo.accounts SET balance = balance - @amount WHERE account_id = @from_id;\n        UPDATE dbo.accounts SET balance = balance + @amount WHERE account_id = @to_id;\n    COMMIT TRAN;\nEND;",
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Enabling READ_COMMITTED_SNAPSHOT (RCSI) at the DB level also eliminates reader-vs-writer deadlocks on reporting queries."
+    ],
+    "use_case": "High-concurrency ledger updates and operational ETL upserts."
+  },
+  {
+    "id": "mssql-parameter-sniffing-plan",
+    "problemId": "tsql-parameter-sniffing",
+    "title": "Diagnose & Mitigate Parameter-Sensitive Execution Plans in T-SQL",
+    "level": "hard",
+    "category": "T-SQL Indexing & Plans",
+    "description": "Handle extreme tenant skew in stored procedures where a cached Nested Loops plan stalls for giant tenants.",
+    "brief": "Stored procedure usp_get_tenant_orders(@tenant_id INT) runs in 20 ms for Tenant 9 (50 rows) but times out after 45 seconds for Tenant 1 (4.5M rows) when compiled first for Tenant 9. Inspect why and apply a safe mitigation.",
+    "schemaOrSignature": "usp_get_tenant_orders(@tenant_id INT) on orders(tenant_id, order_date, amount)",
+    "fixture": "Tenant 9: 50 rows (Nested Loops + Key Lookup optimal) | Tenant 1: 4.5M rows (Clustered Scan / Hash Match optimal)",
+    "expectedOutput": "Plan handles both small and giant tenants predictably via SQL Server 2022 Parameter Sensitive Plan (PSP) optimization, covering index, or targeted OPTION (RECOMPILE) for low-frequency analytical procs.",
+    "code": "CREATE OR ALTER PROCEDURE dbo.usp_get_tenant_orders\n    @tenant_id INT,\n    @since_date DATE\nAS\nBEGIN\n    SET NOCOUNT ON;\n    -- For low-QPS analytical/reporting procs with heavy tenant skew,\n    -- OPTION (RECOMPILE) generates an exact histogram-driven plan per call.\n    -- For high-QPS OLTP procs, create a covering index or rely on SQL 2022 PSP.\n    SELECT order_id, order_date, amount\n    FROM dbo.orders\n    WHERE tenant_id = @tenant_id\n      AND order_date >= @since_date\n    OPTION (RECOMPILE);\nEND;",
+    "wrongSolution": {
+      "title": "Blindly applying OPTIMIZE FOR UNKNOWN",
+      "code": "SELECT order_id, order_date, amount FROM dbo.orders WHERE tenant_id = @tenant_id OPTION (OPTIMIZE FOR UNKNOWN);",
+      "failingCase": "Uses average density across all tenants, which can pick a mediocre plan that is suboptimal for BOTH tiny and giant tenants."
+    },
+    "verifiedEngine": "T-SQL (SQL Server 2022)",
+    "notes": [
+      "Check sys.dm_exec_query_stats / Query Store plan regression before adding RECOMPILE on high-frequency procedures (watch CPU compile overhead)."
+    ],
+    "use_case": "Multi-tenant SaaS warehouses and operational SQL Server databases."
+  },
+  {
+    "id": "mssql-sargable-index-seek",
+    "problemId": "tsql-sargability-seek",
+    "title": "Rewrite Non-SARGable Predicate to Restore Clustered Index Seek",
+    "level": "beginner",
+    "category": "T-SQL Indexing & Plans",
+    "description": "Eliminate function-wrapped date and implicit-conversion predicates that force full clustered index scans in SQL Server.",
+    "brief": "Rewrite WHERE YEAR(created_at) = 2026 AND MONTH(created_at) = 3 AND account_code = 1042 (where account_code is VARCHAR(20)) so SQL Server executes an Index Seek.",
+    "schemaOrSignature": "orders(order_id BIGINT, account_code VARCHAR(20), created_at DATETIME2) — IX(account_code, created_at)",
+    "fixture": "12M row orders table with composite index IX(account_code, created_at).",
+    "expectedOutput": "Half-open date range [2026-03-01, 2026-04-01) and VARCHAR literal '1042' producing an Index Seek with zero CONVERT_IMPLICIT warning.",
+    "code": "SELECT order_id, account_code, created_at\nFROM orders\nWHERE account_code = '1042'\n  AND created_at >= '2026-03-01T00:00:00'\n  AND created_at <  '2026-04-01T00:00:00';",
+    "wrongSolution": {
+      "title": "Function wrapping + integer-to-varchar implicit conversion",
+      "code": "SELECT order_id FROM orders WHERE account_code = 1042 AND YEAR(created_at) = 2026 AND MONTH(created_at) = 3;",
+      "failingCase": "Integer literal has higher type precedence than VARCHAR in SQL Server, forcing CONVERT_IMPLICIT(int, account_code) on every row and turning an Index Seek into a full scan."
+    },
+    "complexityOrPhysicalWork": "Index Seek reads ~O(log N + K) pages instead of scanning all 12M rows.",
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Half-open intervals (>= start AND < next_month_start) also avoid DATETIME2 precision gaps like 23:59:59.9999999."
+    ],
+    "use_case": "Fixing sudden latency spikes and CPU saturation on OLTP and operational reporting SQL Server tables."
+  },
+  {
+    "id": "mssql-cohort-retention-changing-denom",
+    "problemId": "analytics-cohort-retention",
+    "title": "Monthly Cohort Retention with Refunded-Signup Denominator Control",
+    "level": "hard",
+    "category": "Analytics SQL",
+    "description": "Compute month-0..month-N retention rates keeping cohort denominators fixed while excluding fully cancelled/refunded signups consistently.",
+    "brief": "Compute cohort_month, month_offset, active_users, cohort_size, and retention_pct. Users whose initial signup order was refunded are excluded from both numerator and denominator.",
+    "schemaOrSignature": "signups(user_id INT, signup_date DATE, is_refunded BIT) | activity(user_id INT, active_date DATE)",
+    "fixture": "signups: (1,'2026-01-05',0), (2,'2026-01-10',0), (3,'2026-01-12',1)\nactivity: (1,'2026-01-05'), (1,'2026-02-02'), (2,'2026-01-10'), (3,'2026-02-01')",
+    "expectedOutput": "2026-01 | m0: 2/2 (100%) | m1: 1/2 (50%) — refunded user 3 excluded from both",
+    "code": "WITH valid_cohorts AS (\n    SELECT\n        user_id,\n        DATEFROMPARTS(YEAR(signup_date), MONTH(signup_date), 1) AS cohort_month\n    FROM signups\n    WHERE is_refunded = 0\n),\ncohort_sizes AS (\n    SELECT cohort_month, COUNT(*) AS cohort_size\n    FROM valid_cohorts\n    GROUP BY cohort_month\n),\nuser_months AS (\n    SELECT DISTINCT\n        c.cohort_month,\n        DATEDIFF(MONTH, c.cohort_month, DATEFROMPARTS(YEAR(a.active_date), MONTH(a.active_date), 1)) AS month_offset,\n        c.user_id\n    FROM valid_cohorts c\n    INNER JOIN activity a\n      ON a.user_id = c.user_id\n     AND a.active_date >= c.cohort_month\n)\nSELECT\n    u.cohort_month,\n    u.month_offset,\n    COUNT(*) AS active_users,\n    s.cohort_size,\n    CAST(100.0 * COUNT(*) / s.cohort_size AS DECIMAL(5,2)) AS retention_pct\nFROM user_months u\nINNER JOIN cohort_sizes s ON u.cohort_month = s.cohort_month\nGROUP BY u.cohort_month, u.month_offset, s.cohort_size\nORDER BY u.cohort_month, u.month_offset;",
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Joining activity against valid_cohorts guarantees the numerator is always a strict subset of the fixed cohort denominator."
+    ],
+    "use_case": "SaaS subscription retention and growth analytics."
+  },
+  {
+    "id": "mssql-rolling-7d-active-calendar-vs-row",
+    "problemId": "analytics-rolling-active-users",
+    "title": "Rolling 7-Day Active Users: Calendar Spine vs Row-Count Trap",
+    "level": "intermediate",
+    "category": "Analytics SQL",
+    "description": "Compute 7-day rolling active users over a calendar spine so sparse days with zero logins do not stretch the window across weeks.",
+    "brief": "Given daily_logins(login_date, user_id), return rolling 7-day distinct active users for every calendar day from 2026-01-01 to 2026-01-07, including dates with zero logins.",
+    "schemaOrSignature": "daily_logins(login_date DATE, user_id INT)",
+    "fixture": "('2026-01-01',1), ('2026-01-01',2), ('2026-01-04',2), ('2026-01-04',3)",
+    "expectedOutput": "Jan 1: 2 | Jan 2: 2 | Jan 3: 2 | Jan 4: 3 | Jan 5: 3 | Jan 6: 3 | Jan 7: 3",
+    "code": "WITH calendar AS (\n    SELECT CAST('2026-01-01' AS DATE) AS dt\n    UNION ALL\n    SELECT DATEADD(DAY, 1, dt) FROM calendar WHERE dt < '2026-01-07'\n)\nSELECT\n    c.dt,\n    COUNT(DISTINCT d.user_id) AS wau_7d\nFROM calendar c\nLEFT JOIN daily_logins d\n  ON d.login_date BETWEEN DATEADD(DAY, -6, c.dt) AND c.dt\nGROUP BY c.dt\nORDER BY c.dt;",
+    "wrongSolution": {
+      "title": "ROWS BETWEEN 6 PRECEDING AND CURRENT ROW on aggregated daily counts",
+      "code": "SELECT login_date, SUM(dau) OVER (ORDER BY login_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) FROM daily_counts;",
+      "failingCase": "Two bugs: (1) double-counts user 2 across Jan 1 and Jan 4, and (2) ROWS 6 PRECEDING spans > 7 calendar days whenever days are missing."
+    },
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Never sum daily distinct counts to compute WAU/MAU, and always anchor rolling calendar windows on a date dimension spine."
+    ],
+    "use_case": "DAU/WAU/MAU product metrics."
+  },
+  {
+    "id": "mssql-funnel-out-of-order",
+    "problemId": "analytics-funnel-conversion",
+    "title": "Strict Ordered Funnel Conversion with Out-of-Order Steps",
+    "level": "intermediate",
+    "category": "Analytics SQL",
+    "description": "Compute View → Cart → Purchase conversion where a user must complete each step strictly after the previous step within 24 hours.",
+    "brief": "Given events(user_id, step, event_ts), count distinct users reaching View, then Cart AFTER View, then Purchase AFTER Cart (all within 24h of View). A user who purchases before viewing must not count as converted.",
+    "schemaOrSignature": "events(user_id INT, step VARCHAR(20), event_ts DATETIME2)",
+    "fixture": "(1,'view','10:00'),(1,'cart','10:10'),(1,'purchase','10:20')\n(2,'purchase','09:00'),(2,'view','10:00'),(2,'cart','10:05')",
+    "expectedOutput": "views=2 | carts_after_view=2 | purchases_after_cart=1 (user 2 purchased before viewing)",
+    "code": "WITH first_view AS (\n    SELECT user_id, MIN(event_ts) AS view_ts\n    FROM events WHERE step = 'view' GROUP BY user_id\n),\nfirst_cart AS (\n    SELECT v.user_id, v.view_ts, MIN(e.event_ts) AS cart_ts\n    FROM first_view v\n    LEFT JOIN events e\n      ON e.user_id = v.user_id AND e.step = 'cart'\n     AND e.event_ts >= v.view_ts\n     AND e.event_ts <= DATEADD(HOUR, 24, v.view_ts)\n    GROUP BY v.user_id, v.view_ts\n),\nfirst_purchase AS (\n    SELECT c.user_id, c.view_ts, c.cart_ts, MIN(e.event_ts) AS purchase_ts\n    FROM first_cart c\n    LEFT JOIN events e\n      ON e.user_id = c.user_id AND e.step = 'purchase'\n     AND c.cart_ts IS NOT NULL\n     AND e.event_ts >= c.cart_ts\n     AND e.event_ts <= DATEADD(HOUR, 24, c.view_ts)\n    GROUP BY c.user_id, c.view_ts, c.cart_ts\n)\nSELECT\n    COUNT(*) AS viewed_users,\n    COUNT(cart_ts) AS carted_users,\n    COUNT(purchase_ts) AS purchased_users\nFROM first_purchase;",
+    "wrongSolution": {
+      "title": "Independent MAX(CASE WHEN step=...) flags without timestamp ordering",
+      "code": "SELECT COUNT(DISTINCT CASE WHEN step='purchase' THEN user_id END) FROM events;",
+      "failingCase": "Counts user 2 as a funnel conversion even though their purchase happened an hour before their view."
+    },
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Always constrain step N+1 timestamp >= step N timestamp and within the conversion window."
+    ],
+    "use_case": "Product conversion funnels where deep links or async telemetry arrive out of step order."
+  },
+  {
+    "id": "mssql-repeated-payments-anchored-vs-sliding",
+    "problemId": "analytics-repeated-payments",
+    "title": "Repeated Payments Within 10 Minutes: Anchored vs Sliding Window Ambiguity",
+    "level": "hard",
+    "category": "Analytics SQL",
+    "description": "Count repeated identical merchant/card payments within 10 minutes and explicitly resolve whether chained payments slide or stay anchored to the first charge.",
+    "brief": "Detect duplicate payments with the same (merchant_id, credit_card_id, amount) within <= 10 minutes (600 seconds) of a prior transaction. Show why events at 10:00, 10:08, and 10:15 produce 2 duplicates under sliding rules vs 1 under first-charge anchoring.",
+    "schemaOrSignature": "transactions(tx_id INT, merchant_id INT, card_id INT, amount DECIMAL(10,2), tx_ts DATETIME2)",
+    "fixture": "(1,10,99,50,'10:00:00'), (2,10,99,50,'10:08:00'), (3,10,99,50,'10:15:00')",
+    "expectedOutput": "Sliding rule (gap from prior <= 10m): tx 2 and tx 3 flagged (count = 2).\nAnchored rule (gap from original non-duplicate <= 10m): tx 2 flagged (8m), tx 3 is 15m from tx 1 -> starts new anchor (count = 1).",
+    "hints": [
+      "Always ask the interviewer whether the 10-minute boundary slides after every repeated click or stays anchored to the first legitimate transaction."
+    ],
+    "code": "-- Standard sliding-gap rule (LAG <= 600s)\nWITH lagged AS (\n    SELECT\n        tx_id, merchant_id, card_id, amount, tx_ts,\n        LAG(tx_ts) OVER (\n            PARTITION BY merchant_id, card_id, amount\n            ORDER BY tx_ts, tx_id\n        ) AS prev_ts\n    FROM transactions\n)\nSELECT COUNT(*) AS repeated_payment_count\nFROM lagged\nWHERE prev_ts IS NOT NULL\n  AND DATEDIFF(SECOND, prev_ts, tx_ts) <= 600;",
+    "alternative": {
+      "title": "First-event anchored window (Recursive CTE)",
+      "code": "WITH ordered AS (\n    SELECT tx_id, merchant_id, card_id, amount, tx_ts,\n           ROW_NUMBER() OVER (PARTITION BY merchant_id, card_id, amount ORDER BY tx_ts, tx_id) AS rn\n    FROM transactions\n),\nanchored AS (\n    SELECT merchant_id, card_id, amount, tx_ts, rn, tx_ts AS anchor_ts, 0 AS is_dup\n    FROM ordered WHERE rn = 1\n    UNION ALL\n    SELECT o.merchant_id, o.card_id, o.amount, o.tx_ts, o.rn,\n           CASE WHEN DATEDIFF(SECOND, a.anchor_ts, o.tx_ts) <= 600 THEN a.anchor_ts ELSE o.tx_ts END,\n           CASE WHEN DATEDIFF(SECOND, a.anchor_ts, o.tx_ts) <= 600 THEN 1 ELSE 0 END\n    FROM ordered o\n    JOIN anchored a\n      ON o.merchant_id = a.merchant_id AND o.card_id = a.card_id\n     AND o.amount = a.amount AND o.rn = a.rn + 1\n)\nSELECT SUM(is_dup) AS anchored_duplicate_count FROM anchored;",
+      "tradeoff": "Sliding LAG is O(N log N) set-based; first-charge anchoring requires recursive/procedural state per key and yields a different business count on chained retries."
+    },
+    "complexityOrPhysicalWork": "Sliding LAG runs in one partition-sort pass; recursive anchoring scales with max chain length per (merchant, card, amount).",
+    "assertions": [
+      "10:00, 10:08, 10:15 -> 2 (sliding) vs 1 (anchored)."
+    ],
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Explicitly clarify boundary semantics before coding in interviews."
+    ],
+    "use_case": "Payment gateway double-charge detection and fraud alerting.",
+    "sources": [
+      {
+        "title": "Repeated Payments",
+        "url": "https://datalemur.com/questions/repeated-payments",
+        "publisher": "DataLemur",
+        "evidenceType": "practice-platform"
+      }
+    ]
+  },
+  {
+    "id": "mssql-sessionize-clicks-30m",
+    "problemId": "analytics-sessionize-clicks",
+    "title": "Sessionize Clickstream Events (Exact 30-Min Boundary & Chained Events)",
+    "level": "intermediate",
+    "category": "Analytics SQL",
+    "description": "Assign session IDs where a gap strictly greater than 30 minutes starts a new session while chained events <= 30 min extend the current session.",
+    "brief": "Given clicks(user_id, event_ts), assign session_num per user. A new session starts ONLY when the gap from the previous click is strictly > 30 minutes (exactly 30 minutes stays in the same session).",
+    "schemaOrSignature": "clicks(user_id INT, event_ts DATETIME2)",
+    "fixture": "(1,'10:00'), (1,'10:30'), (1,'10:55'), (1,'11:26')",
+    "expectedOutput": "10:00->S1, 10:30->S1 (exactly 30m), 10:55->S1 (chained +25m), 11:26->S2 (+31m > 30m)",
+    "hints": [
+      "Check DATEDIFF(SECOND, prev_ts, event_ts) > 1800 rather than DATEDIFF(MINUTE, ...) > 30, because DATEDIFF(MINUTE) truncates seconds!"
+    ],
+    "code": "WITH lagged AS (\n    SELECT\n        user_id,\n        event_ts,\n        LAG(event_ts) OVER (PARTITION BY user_id ORDER BY event_ts) AS prev_ts\n    FROM clicks\n),\nflags AS (\n    SELECT\n        user_id,\n        event_ts,\n        CASE\n            WHEN prev_ts IS NULL OR DATEDIFF(SECOND, prev_ts, event_ts) > 1800 THEN 1\n            ELSE 0\n        END AS is_new_session\n    FROM lagged\n)\nSELECT\n    user_id,\n    event_ts,\n    SUM(is_new_session) OVER (\n        PARTITION BY user_id\n        ORDER BY event_ts\n        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) AS session_num\nFROM flags\nORDER BY user_id, event_ts;",
+    "wrongSolution": {
+      "title": "Using DATEDIFF(MINUTE, prev_ts, event_ts) > 30",
+      "code": "CASE WHEN DATEDIFF(MINUTE, prev_ts, event_ts) > 30 THEN 1 ELSE 0 END",
+      "failingCase": "In T-SQL, DATEDIFF(MINUTE, '10:00:59', '10:31:00') returns 31 minutes even though elapsed time is only 30m 01s (or returns 30 for 30m 59s)."
+    },
+    "complexityOrPhysicalWork": "One sort on (user_id, event_ts) shared by LAG and running SUM.",
+    "assertions": [
+      "10:00 to 10:30 stays S1; 10:55 to 11:26 starts S2."
+    ],
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "Inactivity-based sessions chain indefinitely while gaps stay <= 30m; if product requires a hard max session cap, ask about anchored windows."
+    ],
+    "use_case": "Web/mobile engagement attribution and product analytics."
+  },
+  {
+    "id": "mssql-overlapping-intervals-merge",
+    "problemId": "sql-overlapping-intervals",
+    "title": "Merge Overlapping Subscription Intervals & Detect Gaps",
+    "level": "hard",
+    "category": "Analytics SQL",
+    "description": "Coalesce overlapping and touching [start_date, end_date] intervals per customer into minimal disjoint ranges.",
+    "brief": "Given subscriptions(cust_id, start_dt, end_dt), merge any intervals where start_dt <= running MAX(end_dt) of prior rows for the same customer (including enclosed intervals!).",
+    "schemaOrSignature": "subscriptions(cust_id INT, start_dt DATE, end_dt DATE)",
+    "fixture": "(1,'2026-01-01','2026-01-10'), (1,'2026-01-03','2026-01-05'), (1,'2026-01-08','2026-01-12'), (1,'2026-01-15','2026-01-20')",
+    "expectedOutput": "(1,'2026-01-01','2026-01-12'), (1,'2026-01-15','2026-01-20')",
+    "hints": [
+      "LAG(end_dt) FAILS on enclosed intervals like [Jan 3, Jan 5] inside [Jan 1, Jan 10]! Use running MAX(end_dt) OVER (... ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING)."
+    ],
+    "code": "WITH prev_max AS (\n    SELECT\n        cust_id,\n        start_dt,\n        end_dt,\n        MAX(end_dt) OVER (\n            PARTITION BY cust_id\n            ORDER BY start_dt, end_dt\n            ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING\n        ) AS max_prev_end\n    FROM subscriptions\n),\nflagged AS (\n    SELECT\n        cust_id,\n        start_dt,\n        end_dt,\n        SUM(CASE WHEN max_prev_end IS NULL OR start_dt > max_prev_end THEN 1 ELSE 0 END)\n            OVER (PARTITION BY cust_id ORDER BY start_dt, end_dt ROWS UNBOUNDED PRECEDING) AS grp\n    FROM prev_max\n)\nSELECT cust_id, MIN(start_dt) AS merged_start, MAX(end_dt) AS merged_end\nFROM flagged\nGROUP BY cust_id, grp\nORDER BY cust_id, merged_start;",
+    "wrongSolution": {
+      "title": "Comparing start_dt against LAG(end_dt) only",
+      "code": "SELECT *, CASE WHEN start_dt > LAG(end_dt) OVER (PARTITION BY cust_id ORDER BY start_dt) THEN 1 ELSE 0 END FROM subscriptions;",
+      "failingCase": "On [Jan 1..10], [Jan 3..5], [Jan 8..12], LAG(end_dt) for [Jan 8..12] is Jan 5, falsely starting a new island even though Jan 8 is inside [Jan 1..10]."
+    },
+    "complexityOrPhysicalWork": "Two linear window scans over a single (cust_id, start_dt, end_dt) sort order.",
+    "assertions": [
+      "Enclosed [Jan 3..5] does not split [Jan 1..12]."
+    ],
+    "verifiedEngine": "SQLite 3 / T-SQL",
+    "notes": [
+      "Classic senior SQL gotcha: always use running MAX(end_dt) up to 1 PRECEDING instead of LAG(end_dt)."
+    ],
+    "use_case": "Active subscription billing windows, clinical coverage periods, and SCD Type 2 timeline coalescing."
+  },
+  {
+    "id": "mssql-gaps-and-islands-missing-dates",
+    "problemId": "sql-gaps-islands-dates",
+    "title": "Gaps & Islands: Consecutive Active Day Streaks with Duplicate Logins",
+    "level": "intermediate",
+    "category": "Analytics SQL",
+    "description": "Group consecutive active dates per user into start/end islands after deduplicating multiple same-day logins.",
+    "brief": "Given user_logins(user_id, login_date), output each user's contiguous active date ranges (start_date, end_date, streak_days). Users may log in multiple times on the same date.",
+    "schemaOrSignature": "user_logins(user_id INT, login_date DATE)",
+    "fixture": "(1,'2026-01-01'), (1,'2026-01-01'), (1,'2026-01-02'), (1,'2026-01-03'), (1,'2026-01-05')",
+    "expectedOutput": "(1, '2026-01-01', '2026-01-03', 3), (1, '2026-01-05', '2026-01-05', 1)",
+    "hints": [
+      "Deduplicate (user_id, login_date) first, then subtract ROW_NUMBER() days from login_date to produce a constant island key."
+    ],
+    "code": "WITH distinct_days AS (\n    SELECT DISTINCT user_id, login_date\n    FROM user_logins\n),\nislands AS (\n    SELECT\n        user_id,\n        login_date,\n        DATEADD(DAY, -ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date), login_date) AS island_key\n    FROM distinct_days\n)\nSELECT\n    user_id,\n    MIN(login_date) AS start_date,\n    MAX(login_date) AS end_date,\n    COUNT(*) AS streak_days\nFROM islands\nGROUP BY user_id, island_key\nORDER BY user_id, start_date;",
+    "wrongSolution": {
+      "title": "Skipping DISTINCT before ROW_NUMBER()",
+      "code": "SELECT user_id, DATEADD(DAY, -ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date), login_date) AS grp FROM user_logins;",
+      "failingCase": "Two logins on 2026-01-01 advance ROW_NUMBER by 2 while the date advances by 0, splitting a single 3-day island into broken groups."
+    },
+    "complexityOrPhysicalWork": "Deduplicate + one sorted window pass + hash/stream aggregate.",
+    "assertions": [
+      "Duplicate 2026-01-01 rows do not break the 3-day streak."
+    ],
+    "verifiedEngine": "T-SQL",
+    "notes": [
+      "In ANSI/Spark SQL replace DATEADD(DAY, -rn, login_date) with login_date - INTERVAL 1 DAY * rn."
+    ],
+    "use_case": "Subscription tenure, SLA uptime windows, and user retention streak reporting."
+  },
+  {
+    "id": "mssql-running-balance-rows-vs-range",
+    "problemId": "sql-rows-vs-range-balance",
+    "title": "Running Account Balance: ROWS vs RANGE on Tied Dates",
+    "level": "intermediate",
+    "category": "Window Functions & Framing",
+    "description": "Demonstrate why default RANGE framing merges same-day ledger entries and write an exact row-by-row running balance.",
+    "brief": "Calculate a deterministic running balance per account_id ordered by tx_date, tx_id. Two transactions occur on 2026-01-02.",
+    "schemaOrSignature": "ledger(account_id INT, tx_date DATE, tx_id INT, amount DECIMAL(12,2))",
+    "fixture": "(1,'2026-01-01',1,100), (1,'2026-01-02',2,-30), (1,'2026-01-02',3,-20)",
+    "expectedOutput": "tx_id 1 -> 100 | tx_id 2 -> 70 | tx_id 3 -> 50 (default RANGE on tx_date alone gives 50 for BOTH tx_id 2 and 3!)",
+    "hints": [
+      "When ORDER BY omits a unique tie-breaker, SQL defaults to RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW, grouping peer rows."
+    ],
+    "code": "SELECT\n    account_id,\n    tx_date,\n    tx_id,\n    amount,\n    SUM(amount) OVER (\n        PARTITION BY account_id\n        ORDER BY tx_date, tx_id\n        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) AS running_balance\nFROM ledger\nORDER BY account_id, tx_date, tx_id;",
+    "wrongSolution": {
+      "title": "Omitting ROWS frame and tie-breaker",
+      "code": "SELECT account_id, tx_date, tx_id, SUM(amount) OVER (PARTITION BY account_id ORDER BY tx_date) FROM ledger;",
+      "failingCase": "Outputs 50 for tx_id 2 instead of 70 because RANGE includes all peer rows with tx_date = '2026-01-02'."
+    },
+    "complexityOrPhysicalWork": "ROWS frame uses an in-memory fast-track Window Spool in SQL Server instead of an on-disk TempDB spool required by RANGE.",
+    "assertions": [
+      "tx_id 2 running_balance == 70",
+      "tx_id 3 running_balance == 50"
+    ],
+    "verifiedEngine": "SQLite 3 / T-SQL",
+    "notes": [
+      "In SQL Server, explicit ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW is both semantically exact and dramatically faster than RANGE (avoids TempDB worktable)."
+    ],
+    "use_case": "Banking ledgers, inventory running stocks, and avoiding TempDB spills in T-SQL window queries.",
+    "sources": [
+      {
+        "title": "SELECT - OVER Clause (Transact-SQL)",
+        "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql",
+        "publisher": "Microsoft Learn",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "mssql-customers-no-orders-null-trap",
+    "problemId": "sql-null-in-not-in",
+    "title": "Customers With No Orders & the NULL-in-NOT-IN Trap",
+    "level": "beginner",
+    "category": "SQL Semantics & Anti-Joins",
+    "description": "Find customers who never placed a completed order without falling into three-valued SQL NULL logic traps.",
+    "brief": "Return customer_ids from customers that have no matching row in orders. The orders table contains a corrupt row with customer_id = NULL.",
+    "schemaOrSignature": "customers(customer_id INT) | orders(order_id INT, customer_id INT NULL)",
+    "fixture": "customers: (1), (2), (3)\norders: (10, 1), (11, NULL)",
+    "expectedOutput": "customer_id: 2, 3",
+    "hints": [
+      "In SQL three-valued logic, `2 NOT IN (1, NULL)` evaluates to UNKNOWN, returning 0 rows!"
+    ],
+    "code": "SELECT c.customer_id\nFROM customers c\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM orders o\n    WHERE o.customer_id = c.customer_id\n)\nORDER BY c.customer_id;",
+    "wrongSolution": {
+      "title": "NOT IN against a nullable column",
+      "code": "SELECT customer_id FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM orders);",
+      "failingCase": "Returns 0 rows whenever ANY single row in orders has customer_id IS NULL."
+    },
+    "complexityOrPhysicalWork": "SQL Server compiles NOT EXISTS into a Left Anti Semi Join (Hash or Merge Anti Join) with short-circuiting.",
+    "assertions": [
+      "Returns [2, 3] even when orders contains (11, NULL)."
+    ],
+    "verifiedEngine": "SQLite 3 / T-SQL ANSI",
+    "notes": [
+      "Prefer NOT EXISTS over NOT IN on nullable foreign keys; LEFT JOIN ... WHERE o.customer_id IS NULL is also NULL-safe."
+    ],
+    "use_case": "Preventing silent zero-row anti-join bugs in production reconciliation and customer churn queries.",
+    "sources": [
+      {
+        "title": "Amazon Data Engineer Interview Experience",
+        "url": "https://leetcode.com/discuss/post/8401103/amazon-data-engineer-interview-experienc-ubdx/",
+        "publisher": "LeetCode Discuss",
+        "evidenceType": "candidate-reported"
+      }
+    ]
+  },
+  {
+    "id": "mssql-nth-distinct-salary",
+    "problemId": "sql-nth-distinct-salary",
+    "title": "Nth Distinct Salary per Department with Tie & Fewer-Than-N Handling",
+    "level": "beginner",
+    "category": "Window Functions & Ranking",
+    "description": "Return the 2nd highest distinct salary per department, returning NULL when a department has fewer than 2 distinct salaries.",
+    "brief": "Given employees(emp_id, dept, salary), return one row per department with its 2nd highest distinct salary (or NULL if fewer than 2 distinct salaries exist). Handle duplicate top salaries correctly.",
+    "schemaOrSignature": "employees(emp_id INT, dept VARCHAR(20), salary INT)",
+    "fixture": "(1,'Eng',150), (2,'Eng',150), (3,'Eng',130), (4,'Sales',110), (5,'Sales',110)",
+    "expectedOutput": "Eng   | 130\nSales | NULL",
+    "orderingRule": "Use DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC); preserve departments with < 2 distinct values.",
+    "hints": [
+      "ROW_NUMBER() returns 150 for Eng because two employees tie at 150.",
+      "LEFT JOIN or conditional MAX(CASE WHEN dr = 2 THEN salary END) keeps Sales in the output as NULL."
+    ],
+    "code": "WITH ranked AS (\n    SELECT\n        dept,\n        salary,\n        DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS dr\n    FROM employees\n)\nSELECT\n    dept,\n    MAX(CASE WHEN dr = 2 THEN salary END) AS second_highest_salary\nFROM ranked\nGROUP BY dept\nORDER BY dept;",
+    "wrongSolution": {
+      "title": "Using ROW_NUMBER() and filtering WHERE rn = 2",
+      "code": "SELECT dept, salary FROM (\n  SELECT dept, salary, ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC) AS rn\n  FROM employees\n) t WHERE rn = 2;",
+      "failingCase": "Returns 150 for Eng (duplicate top salary) and drops Sales entirely instead of returning NULL."
+    },
+    "complexityOrPhysicalWork": "Single partition-sort pass O(N log N) followed by stream aggregate per dept.",
+    "assertions": [
+      "Eng -> 130 (not 150)",
+      "Sales -> NULL (row preserved)"
+    ],
+    "verifiedEngine": "SQLite 3 / T-SQL ANSI",
+    "notes": [
+      "DENSE_RANK handles tied salaries without skipping rank 2; conditional MAX preserves departments with fewer than N distinct values."
+    ],
+    "use_case": "Classic SQL screening question testing DENSE_RANK vs ROW_NUMBER and NULL preservation.",
+    "sources": [
+      {
+        "title": "EY Data Engineering SQL & PySpark Interview Account",
+        "url": "https://surajskfgi.medium.com/ey-interview-questions-data-engineering-53d857b6e4aa",
+        "publisher": "Medium",
+        "evidenceType": "candidate-reported"
+      }
+    ]
+  },
+  {
+    "id": "sql-b-01",
+    "title": "SELECT, WHERE & ORDER BY Fundamentals",
+    "level": "beginner",
+    "category": "Query Basics",
+    "description": "The foundation of T-SQL — retrieving, filtering, and ordering data. Even expert engineers return to these fundamentals for readability-first query design, especially in Medallion Silver-layer validation queries.",
+    "code": "-- EU BFSI: Query transaction data from Silver layer\n-- Always use schema prefix (dbo.) — avoids ambiguity in multi-schema databases\n\nSELECT TOP 100\n    t.transaction_id,\n    t.amount_eur,\n    t.currency,\n    t.status,\n    t.transaction_date,\n    c.customer_name,\n    c.country_code\nFROM dbo.fact_transactions t\nINNER JOIN dbo.dim_customers c ON t.customer_id = c.customer_id\nWHERE\n    t.transaction_date >= DATEADD(DAY, -30, GETUTCDATE())  -- last 30 days\n    AND t.status IN ('SETTLED', 'REVERSED')\n    AND t.amount_eur > 0\n    AND t.is_flagged = 0\nORDER BY\n    t.transaction_date DESC,\n    t.amount_eur DESC;\n\n-- Count by status with percentage\nSELECT\n    status,\n    COUNT(*) AS txn_count,\n    SUM(amount_eur) AS total_eur,\n    ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS pct_of_total\nFROM dbo.fact_transactions\nWHERE transaction_date >= '2024-01-01'\nGROUP BY status\nORDER BY txn_count DESC;",
+    "notes": [
+      "Always use schema prefix (dbo.tablename) — prevents unintended resolution to temp tables",
+      "TOP 100 for exploration — never run SELECT * on production tables without WHERE + TOP",
+      "GETUTCDATE() not GETDATE() for EU compliance — all timestamps should be stored in UTC",
+      "Column aliasing (AS) improves report readability — match column names to Power BI field names"
+    ],
+    "use_case": "Exploratory queries on the Azure SQL Silver layer transaction table for EU BFSI daily reconciliation reporting, used as basis for Power BI Direct Query semantic model views."
+  },
+  {
+    "id": "sql-b-02",
+    "title": "Aggregate Functions & GROUP BY",
+    "level": "beginner",
+    "category": "Aggregation",
+    "description": "GROUP BY with aggregate functions (SUM, COUNT, AVG, MIN, MAX) is the workhorse for financial KPI calculation — daily volumes, currency exposure, and transaction counts for BFSI reporting.",
+    "code": "-- Daily transaction volume by currency — Gold layer metric\nSELECT\n    CAST(transaction_date AS DATE) AS report_date,\n    currency,\n    COUNT(*) AS txn_count,\n    SUM(amount_eur) AS total_volume_eur,\n    AVG(amount_eur) AS avg_txn_eur,\n    MIN(amount_eur) AS min_txn_eur,\n    MAX(amount_eur) AS max_txn_eur,\n    SUM(CASE WHEN is_high_value = 1 THEN 1 ELSE 0 END) AS high_value_count,\n    SUM(CASE WHEN status = 'REJECTED' THEN 1 ELSE 0 END) AS rejected_count\nFROM dbo.fact_transactions\nWHERE transaction_date BETWEEN '2024-01-01' AND '2024-01-31'\nGROUP BY\n    CAST(transaction_date AS DATE),\n    currency\nHAVING\n    COUNT(*) > 10          -- exclude low-volume currency/date combos\n    AND SUM(amount_eur) > 0\nORDER BY report_date, total_volume_eur DESC;\n\n-- Cross-tab: settled vs rejected count per country\nSELECT\n    c.country_code,\n    COUNT(*) AS total_txns,\n    SUM(CASE WHEN t.status = 'SETTLED'  THEN 1 ELSE 0 END) AS settled,\n    SUM(CASE WHEN t.status = 'REJECTED' THEN 1 ELSE 0 END) AS rejected,\n    ROUND(\n        SUM(CASE WHEN t.status = 'REJECTED' THEN 1.0 ELSE 0 END) / COUNT(*) * 100, 2\n    ) AS rejection_rate_pct\nFROM dbo.fact_transactions t\nJOIN dbo.dim_customers c ON t.customer_id = c.customer_id\nGROUP BY c.country_code\nORDER BY rejection_rate_pct DESC;",
+    "notes": [
+      "HAVING filters AFTER aggregation — use WHERE for row-level filters, HAVING for group-level filters",
+      "CASE WHEN inside SUM() is the T-SQL equivalent of COUNT(IF) — compute conditional counts efficiently",
+      "GROUP BY all non-aggregated SELECT columns — SQL Server raises error if any column is omitted",
+      "Store amounts in EUR at landing time — avoids FX rate dependency in reporting queries"
+    ],
+    "use_case": "Computing daily EU BFSI transaction KPIs for Azure Synapse SQL dedicated pool, feeding Power BI Direct Query reports with pre-aggregated Gold layer metrics."
+  },
+  {
+    "id": "sql-b-03",
+    "title": "JOINs: INNER, LEFT, RIGHT, FULL",
+    "level": "beginner",
+    "category": "Joins",
+    "description": "Understanding join types and their behavior on NULLs and unmatched rows is fundamental for correct financial data enrichment. A wrong join type can silently drop transactions or inflate row counts.",
+    "code": "-- INNER JOIN: only matching records (used for enriched reporting)\nSELECT\n    t.transaction_id,\n    t.amount_eur,\n    c.customer_name,\n    cp.counterparty_name\nFROM dbo.fact_transactions t\nINNER JOIN dbo.dim_customers c     ON t.customer_id = c.customer_id\nINNER JOIN dbo.dim_counterparties cp ON t.counterparty_id = cp.counterparty_id\nWHERE t.transaction_date = '2024-01-15';\n\n-- LEFT JOIN: all transactions, customer info where available\n-- NULL customer_name → orphaned transactions (data quality issue)\nSELECT\n    t.transaction_id,\n    t.amount_eur,\n    c.customer_name,\n    CASE WHEN c.customer_id IS NULL THEN 'ORPHANED' ELSE 'MATCHED' END AS match_status\nFROM dbo.fact_transactions t\nLEFT JOIN dbo.dim_customers c ON t.customer_id = c.customer_id\nWHERE t.transaction_date = '2024-01-15';\n\n-- FULL OUTER JOIN: find mismatches in both directions (reconciliation)\nSELECT\n    COALESCE(s.transaction_id, t.transaction_id) AS txn_id,\n    s.amount AS source_amount,\n    t.amount_eur AS target_amount,\n    CASE\n        WHEN s.transaction_id IS NULL THEN 'TARGET_ONLY'\n        WHEN t.transaction_id IS NULL THEN 'SOURCE_ONLY'\n        ELSE 'MATCHED'\n    END AS reconciliation_status\nFROM dbo.source_transactions s\nFULL OUTER JOIN dbo.fact_transactions t\n    ON s.transaction_id = t.transaction_id\n    AND s.transaction_date = t.transaction_date\nWHERE s.transaction_id IS NULL OR t.transaction_id IS NULL;  -- show mismatches only",
+    "notes": [
+      "INNER JOIN drops rows with no match — use LEFT JOIN for transactions, INNER for lookups you know are complete",
+      "FULL OUTER JOIN is the reconciliation pattern — identifies records in source not in target and vice versa",
+      "Always check for NULL in LEFT JOIN results — IS NULL on right table columns = unmatched rows",
+      "COALESCE(a.col, b.col) in FULL OUTER JOIN provides unified key from either side"
+    ],
+    "use_case": "Daily reconciliation between EU payment gateway source system and the Azure SQL Silver table, using FULL OUTER JOIN to identify missing or extra records before close-of-business."
+  },
+  {
+    "id": "sql-b-04",
+    "title": "CASE Expressions & NULL Handling",
+    "level": "beginner",
+    "category": "Expressions",
+    "description": "CASE expressions implement conditional logic directly in SQL, replacing complex application-layer branching. Proper NULL handling with ISNULL/COALESCE/NULLIF is critical for financial calculations where NULL ≠ 0.",
+    "code": "-- CASE WHEN: classify transactions by risk tier\nSELECT\n    transaction_id,\n    amount_eur,\n    currency,\n    -- Simple CASE\n    CASE status\n        WHEN 'SETTLED'  THEN 'Complete'\n        WHEN 'REJECTED' THEN 'Failed'\n        WHEN 'PENDING'  THEN 'In Progress'\n        ELSE 'Unknown'\n    END AS status_label,\n\n    -- Searched CASE: range-based classification\n    CASE\n        WHEN amount_eur >= 100000 THEN 'TIER_1_LARGE'\n        WHEN amount_eur >= 10000  THEN 'TIER_2_MEDIUM'\n        WHEN amount_eur >= 1000   THEN 'TIER_3_SMALL'\n        ELSE                           'TIER_4_MICRO'\n    END AS transaction_tier,\n\n    -- AML flag: combined conditions\n    CASE\n        WHEN amount_eur > 10000 AND is_cross_border = 1 THEN 1\n        WHEN amount_eur > 50000 THEN 1\n        ELSE 0\n    END AS aml_review_flag\n\nFROM dbo.fact_transactions;\n\n-- NULL handling — critical for financial accuracy\nSELECT\n    transaction_id,\n    ISNULL(amount_eur, 0) AS amount_eur_safe,      -- replace NULL with 0\n    COALESCE(fx_rate, 1.0) AS fx_rate_safe,        -- first non-NULL from list\n    NULLIF(quantity, 0) AS qty_safe,                -- return NULL if 0 (avoids divide-by-zero)\n    amount_eur / NULLIF(quantity, 0) AS unit_price, -- safe division\n    ISNULL(customer_name, 'UNKNOWN') AS customer_display\nFROM dbo.fact_transactions;",
+    "notes": [
+      "NULLIF(x, 0) returns NULL when x=0 — the standard pattern for safe division (amount / NULLIF(qty,0))",
+      "COALESCE evaluates left-to-right and returns first non-NULL — more flexible than ISNULL (2-arg only)",
+      "Nested CASE expressions are valid but reduce readability — prefer IIF() for simple binary conditions",
+      "Searched CASE (WHEN condition THEN) is evaluated top-to-bottom — most restrictive condition first"
+    ],
+    "use_case": "Classifying EU BFSI transactions by risk tier and AML flags in the Silver layer view, used as input to the compliance reporting stored procedure for the regulatory reporting dashboard."
+  },
+  {
+    "id": "sql-b-05",
+    "title": "INSERT, UPDATE, DELETE & Transactions",
+    "level": "beginner",
+    "category": "DML",
+    "description": "Proper DML with explicit transaction control and error handling is foundational for data integrity. In financial systems, every write operation must be wrapped in a transaction to prevent partial updates.",
+    "code": "-- Explicit transaction: all-or-nothing batch insert\nBEGIN TRANSACTION;\nBEGIN TRY\n\n    -- Insert new transactions to Silver\n    INSERT INTO dbo.fact_transactions (\n        transaction_id, amount_eur, currency, status, transaction_date,\n        customer_id, is_high_value, _load_ts\n    )\n    SELECT\n        src.transaction_id,\n        src.amount * ISNULL(fx.rate, 1.0) AS amount_eur,\n        src.currency,\n        src.status,\n        src.transaction_date,\n        src.customer_id,\n        CASE WHEN src.amount * ISNULL(fx.rate, 1.0) > 10000 THEN 1 ELSE 0 END,\n        GETUTCDATE()\n    FROM dbo.stage_transactions src\n    LEFT JOIN dbo.dim_fx_rates fx\n        ON fx.currency = src.currency AND fx.rate_date = src.transaction_date\n    WHERE NOT EXISTS (\n        SELECT 1 FROM dbo.fact_transactions t\n        WHERE t.transaction_id = src.transaction_id  -- dedup check\n    );\n\n    DECLARE @inserted INT = @@ROWCOUNT;\n\n    -- Update status for reversed transactions\n    UPDATE t\n    SET t.status = 'REVERSED',\n        t.reversed_ts = GETUTCDATE(),\n        t.reversal_reason = s.reason\n    FROM dbo.fact_transactions t\n    INNER JOIN dbo.stage_reversals s ON t.transaction_id = s.original_txn_id;\n\n    DECLARE @updated INT = @@ROWCOUNT;\n\n    COMMIT TRANSACTION;\n    PRINT FORMATMESSAGE('Success: %d inserted, %d updated', @inserted, @updated);\n\nEND TRY\nBEGIN CATCH\n    ROLLBACK TRANSACTION;\n    THROW;  -- re-raise to calling ADF pipeline activity\nEND CATCH;",
+    "notes": [
+      "Always use BEGIN TRANSACTION + COMMIT/ROLLBACK for multi-statement DML — guarantees atomicity",
+      "NOT EXISTS dedup check prevents duplicate inserts on pipeline retry — essential for idempotency",
+      "@@ROWCOUNT must be captured immediately after the statement — next statement resets it",
+      "THROW re-raises the original error with full context — ADF pipeline receives the error for retry logic"
+    ],
+    "use_case": "Loading daily transaction batch from staging table to Silver fact table in Azure SQL, with duplicate detection and transaction rollback on any failure, ensuring 100% data consistency for EU BFSI compliance."
+  },
+  {
+    "id": "sql-b-06",
+    "title": "CREATE TABLE, ALTER TABLE & Indexes",
+    "level": "beginner",
+    "category": "DDL",
+    "description": "Proper table design with correct data types, constraints, and indexes is foundational for Azure SQL performance. Financial data tables require specific design choices for GDPR compliance, audit trails, and query performance.",
+    "code": "-- Create Silver transactions table with proper constraints\nCREATE TABLE dbo.fact_transactions (\n    -- Surrogate key (auto-increment for internal joins)\n    txn_sk           BIGINT IDENTITY(1,1) NOT NULL,\n\n    -- Business key (natural key from source system)\n    transaction_id   NVARCHAR(50)   NOT NULL,\n\n    -- Financial fields — use DECIMAL not FLOAT for money\n    amount           DECIMAL(18, 4) NOT NULL,\n    amount_eur       DECIMAL(18, 2) NOT NULL,\n    fx_rate          DECIMAL(10, 6) NULL,\n    currency         CHAR(3)        NOT NULL,\n\n    -- Categorization\n    status           NVARCHAR(20)   NOT NULL,\n    transaction_type NVARCHAR(50)   NULL,\n\n    -- Date/time — store as DATE/DATETIME2, not DATETIME (more precise, smaller)\n    transaction_date DATE           NOT NULL,\n    transaction_ts   DATETIME2(7)   NULL,\n\n    -- Foreign keys\n    customer_id      NVARCHAR(50)   NULL,\n    counterparty_id  NVARCHAR(50)   NULL,\n\n    -- Flags\n    is_high_value    BIT            NOT NULL DEFAULT 0,\n    is_flagged       BIT            NOT NULL DEFAULT 0,\n\n    -- Audit columns (GDPR requirement)\n    _source          NVARCHAR(100)  NOT NULL,\n    _load_ts         DATETIME2      NOT NULL DEFAULT GETUTCDATE(),\n    _modified_ts     DATETIME2      NOT NULL DEFAULT GETUTCDATE(),\n\n    -- Constraints\n    CONSTRAINT PK_fact_transactions PRIMARY KEY CLUSTERED (txn_sk),\n    CONSTRAINT UQ_transaction_id UNIQUE (transaction_id),\n    CONSTRAINT CK_amount_positive CHECK (amount > 0),\n    CONSTRAINT CK_currency_format CHECK (currency LIKE '[A-Z][A-Z][A-Z]')\n);\n\n-- Indexes — covering index for most common query pattern\nCREATE NONCLUSTERED INDEX IX_fact_transactions_date_currency\nON dbo.fact_transactions (transaction_date, currency)\nINCLUDE (amount_eur, status, customer_id)  -- covering columns\nWHERE is_flagged = 0;  -- filtered index — smaller, faster for non-flagged queries\n\n-- Add a column (zero-downtime on Azure SQL with online rebuild)\nALTER TABLE dbo.fact_transactions\nADD counterparty_country CHAR(2) NULL;",
+    "notes": [
+      "Use DECIMAL(18,2) not FLOAT/MONEY for financial amounts — avoids floating-point rounding errors",
+      "DATETIME2(7) has 100ns precision vs DATETIME's 3ms — required for high-frequency trading audit logs",
+      "Filtered indexes (WHERE is_flagged=0) are dramatically smaller than full indexes — query optimizer prefers them",
+      "INCLUDE columns in non-clustered indexes avoid key lookups — critical for covering common SELECT patterns"
+    ],
+    "use_case": "Designing the Azure SQL Silver layer fact_transactions table for TCS EU BFSI, with proper decimal types for GDPR-compliant financial records and covering indexes that reduce query latency for Power BI reports by 70%."
+  },
+  {
+    "id": "sql-b-07",
+    "title": "Stored Procedures & User-Defined Functions",
+    "level": "beginner",
+    "category": "Programmability",
+    "description": "Stored procedures encapsulate business logic, enable parameterized execution from ADF, and reduce network overhead. Scalar and table-valued functions enable reusable logic in complex reporting queries.",
+    "code": "-- Stored procedure: parameterized Silver load (called from ADF pipeline)\nCREATE OR ALTER PROCEDURE dbo.usp_load_silver_transactions\n    @batch_date    DATE,\n    @source_system NVARCHAR(100),\n    @debug         BIT = 0\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SET XACT_ABORT ON;  -- auto-rollback on error\n\n    DECLARE @rows_inserted INT = 0;\n    DECLARE @rows_updated  INT = 0;\n\n    BEGIN TRANSACTION;\n\n    -- Upsert pattern using MERGE\n    MERGE dbo.fact_transactions AS tgt\n    USING (\n        SELECT transaction_id, amount_eur, currency, status, transaction_date, customer_id \n        FROM dbo.stage_transactions\n        WHERE batch_date = @batch_date AND source_system = @source_system\n    ) AS src\n    ON tgt.transaction_id = src.transaction_id\n    WHEN MATCHED AND (tgt.status <> src.status OR tgt.amount_eur <> src.amount_eur) THEN\n        UPDATE SET\n            tgt.status = src.status,\n            tgt.amount_eur = src.amount_eur,\n            tgt._modified_ts = GETUTCDATE()\n    WHEN NOT MATCHED BY TARGET THEN\n        INSERT (transaction_id, amount_eur, currency, status, transaction_date,\n                customer_id, _source, _load_ts)\n        VALUES (src.transaction_id, src.amount_eur, src.currency, src.status,\n                src.transaction_date, src.customer_id, @source_system, GETUTCDATE());\n\n    SET @rows_inserted = @@ROWCOUNT;\n\n    COMMIT TRANSACTION;\n\n    IF @debug = 1\n        SELECT @rows_inserted AS rows_affected;\n\n    RETURN 0;\nEND;\n\n-- Scalar UDF: risk tier classification (use inline TVF for performance)\nCREATE OR ALTER FUNCTION dbo.fn_get_risk_tier(@amount_eur DECIMAL(18,2))\nRETURNS NVARCHAR(20)\nAS\nBEGIN\n    RETURN CASE\n        WHEN @amount_eur >= 100000 THEN 'TIER_1'\n        WHEN @amount_eur >= 10000  THEN 'TIER_2'\n        WHEN @amount_eur >= 1000   THEN 'TIER_3'\n        ELSE 'TIER_4'\n    END;\nEND;\n\n-- Execute from ADF: Stored Procedure activity\nEXEC dbo.usp_load_silver_transactions @batch_date = '2024-01-15', @source_system = 'EU_GATEWAY';",
+    "notes": [
+      "SET XACT_ABORT ON auto-rolls back on any error — removes need for TRY/CATCH in simple procedures",
+      "MERGE is the T-SQL upsert — handles INSERT, UPDATE, DELETE in one atomic statement",
+      "Scalar UDFs prevent parallelism in execution plans — prefer inline table-valued functions (ITVF) for computed columns",
+      "ADF Stored Procedure activity passes parameters by name — match @param names exactly to ADF parameter names"
+    ],
+    "use_case": "ADF pipeline calls usp_load_silver_transactions as a Stored Procedure activity, passing batch_date and source_system as pipeline parameters, enabling zero-code daily batch loading with built-in upsert logic."
+  },
+  {
+    "id": "sql-b-08",
+    "title": "Views & Schema Design Patterns",
+    "level": "beginner",
+    "category": "DDL",
+    "description": "Views provide a layer of abstraction over complex table structures, enabling GDPR data masking, simplified Power BI connections, and schema evolution without breaking downstream consumers.",
+    "code": "-- Gold view: pre-joined, pre-aggregated for Power BI Direct Query\nCREATE OR ALTER VIEW dbo.vw_gold_transactions\nWITH SCHEMABINDING  -- prevents underlying table changes without dropping view\nAS\nSELECT\n    t.transaction_id,\n    t.amount_eur,\n    t.currency,\n    t.status,\n    t.transaction_date,\n    t.is_high_value,\n    -- GDPR: mask PAN/account numbers in view (show last 4 only)\n    c.customer_name,\n    REPLICATE('*', LEN(c.account_number) - 4) +\n        RIGHT(c.account_number, 4) AS account_number_masked,\n    c.country_code,\n    cp.counterparty_name,\n    cp.is_sanctioned,\n    -- Derived columns for reporting\n    DATENAME(MONTH, t.transaction_date) AS month_name,\n    DATEPART(YEAR,  t.transaction_date) AS report_year,\n    DATEPART(MONTH, t.transaction_date) AS report_month,\n    DATEPART(WEEK,  t.transaction_date) AS report_week,\n    t.is_high_value * t.amount_eur AS high_value_volume\nFROM dbo.fact_transactions t\nINNER JOIN dbo.dim_customers c      ON t.customer_id      = c.customer_id\nINNER JOIN dbo.dim_counterparties cp ON t.counterparty_id = cp.counterparty_id\nWHERE t.is_active = 1;\nGO\n\n-- Indexed view for pre-computed aggregations (materialized in Azure SQL)\nCREATE OR ALTER VIEW dbo.vw_daily_volume_by_currency\nWITH SCHEMABINDING\nAS\nSELECT\n    transaction_date,\n    currency,\n    COUNT_BIG(*) AS txn_count,\n    SUM(amount_eur) AS total_volume_eur\nFROM dbo.fact_transactions\nGROUP BY transaction_date, currency;\nGO\n\n-- Create unique clustered index to materialize the view\nCREATE UNIQUE CLUSTERED INDEX IX_daily_volume\nON dbo.vw_daily_volume_by_currency (transaction_date, currency);",
+    "notes": [
+      "WITH SCHEMABINDING prevents dropping underlying tables without first dropping the view — safety guard",
+      "Indexed views (materialized views) store aggregation results physically — Power BI queries are instant",
+      "GDPR masking in view layer: account numbers masked by default, DBA grants access to unmasked table separately",
+      "Power BI Direct Query to views avoids importing data — always reflects current Silver layer state"
+    ],
+    "use_case": "Creating GDPR-compliant Gold views on Azure SQL with built-in data masking for Power BI Direct Query connections, enabling real-time C-level dashboards without exposing raw financial data."
+  },
+  {
+    "id": "sql-i-01",
+    "title": "CTEs & Complex Query Composition",
+    "level": "intermediate",
+    "category": "Query Patterns",
+    "description": "Common Table Expressions (CTEs) enable breaking complex financial queries into readable, named steps. Recursive CTEs are essential for hierarchical data like organizational structures and account hierarchies.",
+    "code": "-- Multi-step CTE: monthly cohort analysis\nWITH\n-- Step 1: First transaction per customer (cohort assignment)\ncustomer_first_txn AS (\n    SELECT\n        customer_id,\n        MIN(transaction_date) AS cohort_date,\n        DATEFROMPARTS(YEAR(MIN(transaction_date)), MONTH(MIN(transaction_date)), 1) AS cohort_month\n    FROM dbo.fact_transactions\n    WHERE status = 'SETTLED'\n    GROUP BY customer_id\n),\n\n-- Step 2: All subsequent transactions with cohort label\ntxn_with_cohort AS (\n    SELECT\n        t.customer_id,\n        t.transaction_date,\n        t.amount_eur,\n        c.cohort_month,\n        DATEDIFF(MONTH, c.cohort_month, DATEFROMPARTS(YEAR(t.transaction_date), MONTH(t.transaction_date), 1)) AS months_since_cohort\n    FROM dbo.fact_transactions t\n    INNER JOIN customer_first_txn c ON t.customer_id = c.customer_id\n    WHERE t.status = 'SETTLED'\n),\n\n-- Step 3: Cohort retention matrix\nretention AS (\n    SELECT\n        cohort_month,\n        months_since_cohort,\n        COUNT(DISTINCT customer_id) AS active_customers,\n        SUM(amount_eur) AS cohort_volume\n    FROM txn_with_cohort\n    GROUP BY cohort_month, months_since_cohort\n)\n\n-- Final: Retention rates vs month-0 baseline\nSELECT\n    r.cohort_month,\n    r.months_since_cohort,\n    r.active_customers,\n    base.active_customers AS cohort_size,\n    ROUND(r.active_customers * 100.0 / base.active_customers, 2) AS retention_pct,\n    r.cohort_volume\nFROM retention r\nINNER JOIN retention base\n    ON base.cohort_month = r.cohort_month\n    AND base.months_since_cohort = 0\nORDER BY r.cohort_month, r.months_since_cohort;",
+    "notes": [
+      "CTEs improve readability by naming intermediate result sets — critical for complex regulatory reports",
+      "Each CTE reference causes re-evaluation (not caching) — use temp tables for expensive CTEs referenced multiple times",
+      "Recursive CTEs require MAXRECURSION hint for deep hierarchies — default limit is 100 levels",
+      "Name CTE steps descriptively (customer_first_txn, not cte1) — enables 6-month maintainability"
+    ],
+    "use_case": "Building customer cohort retention analysis for EU BFSI commercial banking, tracking how monthly customer cohorts evolve over time — key input to churn prediction models in the Azure ML pipeline."
+  },
+  {
+    "id": "sql-i-02",
+    "title": "Window Functions: ROW_NUMBER, RANK, LAG, LEAD",
+    "level": "intermediate",
+    "category": "Analytical Functions",
+    "description": "Window functions perform calculations across a set of rows related to the current row, without collapsing the result set. They are the cornerstone of financial time-series analysis, trend detection, and ranking.",
+    "code": "-- Window functions for BFSI transaction analytics\nSELECT\n    customer_id,\n    transaction_date,\n    amount_eur,\n    currency,\n    status,\n\n    -- Ranking within customer — find most recent transaction\n    ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY transaction_date DESC) AS txn_recency_rank,\n\n    -- Dense rank by volume within currency (no gaps)\n    DENSE_RANK() OVER (PARTITION BY currency ORDER BY amount_eur DESC) AS volume_rank,\n\n    -- NTILE: assign customers to quartiles by transaction count\n    NTILE(4) OVER (PARTITION BY currency ORDER BY amount_eur) AS amount_quartile,\n\n    -- LAG/LEAD: compare to previous/next transaction\n    LAG(amount_eur, 1, 0)  OVER (PARTITION BY customer_id ORDER BY transaction_date) AS prev_txn_amount,\n    LEAD(amount_eur, 1, 0) OVER (PARTITION BY customer_id ORDER BY transaction_date) AS next_txn_amount,\n\n    -- Running total per customer (cumulative cash flow)\n    SUM(amount_eur) OVER (\n        PARTITION BY customer_id\n        ORDER BY transaction_date\n        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) AS cumulative_spend,\n\n    -- 7-day moving average per currency\n    AVG(amount_eur) OVER (\n        PARTITION BY currency\n        ORDER BY transaction_date\n        ROWS BETWEEN 6 PRECEDING AND CURRENT ROW\n    ) AS rolling_7d_avg_eur,\n\n    -- % change vs previous day\n    ROUND(\n        (amount_eur - LAG(amount_eur) OVER (PARTITION BY customer_id ORDER BY transaction_date))\n        / NULLIF(LAG(amount_eur) OVER (PARTITION BY customer_id ORDER BY transaction_date), 0) * 100,\n        2\n    ) AS pct_change_vs_prev\n\nFROM dbo.fact_transactions\nWHERE status = 'SETTLED'\n    AND transaction_date BETWEEN '2024-01-01' AND '2024-01-31';",
+    "notes": [
+      "ROW_NUMBER() + WHERE rank=1 is the standard 'latest record per group' pattern — deduplication essential in ETL",
+      "ROWS BETWEEN vs RANGE BETWEEN: use ROWS for predictable window bounds; RANGE can include ties",
+      "LAG/LEAD with default value (LAG(col, 1, 0)) avoids NULL in first row — cleaner for percentage calculations",
+      "Window functions compute AFTER WHERE but BEFORE HAVING — can't filter on window result in same query level"
+    ],
+    "use_case": "Computing 7-day rolling transaction volumes, customer spend trends, and anomaly detection (sudden spike vs previous day) in Azure Synapse Dedicated Pool for EU BFSI real-time fraud monitoring."
+  },
+  {
+    "id": "sql-i-03",
+    "title": "PIVOT & UNPIVOT for Report Formatting",
+    "level": "intermediate",
+    "category": "Data Shaping",
+    "description": "PIVOT transforms rows to columns, enabling cross-tabulation reports (currencies as columns, dates as rows). UNPIVOT does the reverse — critical for normalizing wide-format source data before ELT loading.",
+    "code": "-- PIVOT: currencies as columns, date as rows (executive dashboard format)\nSELECT report_date, [EUR], [GBP], [USD], [CHF], [SEK], [NOK]\nFROM (\n    SELECT\n        CAST(transaction_date AS DATE) AS report_date,\n        currency,\n        amount_eur\n    FROM dbo.fact_transactions\n    WHERE transaction_date BETWEEN '2024-01-01' AND '2024-01-31'\n      AND status = 'SETTLED'\n) AS source_data\nPIVOT (\n    SUM(amount_eur)\n    FOR currency IN ([EUR], [GBP], [USD], [CHF], [SEK], [NOK])\n) AS pivot_result\nORDER BY report_date;\n\n-- Dynamic PIVOT: currencies not hardcoded (handles new currencies automatically)\nDECLARE @currencies NVARCHAR(MAX);\nDECLARE @sql NVARCHAR(MAX);\n\nSELECT @currencies = STRING_AGG(QUOTENAME(currency), ',')\nFROM (SELECT DISTINCT currency FROM dbo.fact_transactions WHERE status = 'SETTLED') c;\n\nSET @sql = N'\n    SELECT report_date, * -- Note: SELECT * used dynamically to auto-bind dynamic column list\n    FROM (\n        SELECT CAST(transaction_date AS DATE) AS report_date, currency, amount_eur\n        FROM dbo.fact_transactions WHERE status = ''SETTLED''\n    ) src\n    PIVOT (SUM(amount_eur) FOR currency IN (' + @currencies + ')) pvt\n    ORDER BY report_date;';\n\nEXEC sp_executesql @sql;\n\n-- UNPIVOT: normalize wide staging table to tall format for Delta Lake load\nSELECT customer_id, metric_name, metric_value\nFROM dbo.stage_customer_metrics_wide\nUNPIVOT (\n    metric_value\n    FOR metric_name IN (\n        total_txns, total_volume_eur, avg_txn_eur, high_value_count, risk_score\n    )\n) AS unpvt;",
+    "notes": [
+      "Dynamic PIVOT with STRING_AGG + QUOTENAME handles new currency codes without code changes",
+      "QUOTENAME() wraps column names in brackets — prevents SQL injection in dynamic PIVOT column list",
+      "Static PIVOT requires hardcoded column list — use only when column values are finite and stable",
+      "UNPIVOT is the ELT normalization pattern — converts source flat files with metric-per-column to tall format"
+    ],
+    "use_case": "Generating the executive currency exposure dashboard for EU BFSI C-level reporting in Azure Synapse, with dynamic PIVOT handling new trading currencies without pipeline code changes."
+  },
+  {
+    "id": "sql-i-04",
+    "title": "TRY_CATCH Error Handling & Transactions",
+    "level": "intermediate",
+    "category": "Error Handling",
+    "description": "Robust error handling in T-SQL is critical for production financial systems. TRY_CATCH with transaction management, error logging, and re-throwing enables graceful failure recovery and audit trail maintenance.",
+    "code": "-- Production error handling pattern with audit log\nCREATE OR ALTER PROCEDURE dbo.usp_process_daily_transactions\n    @batch_date DATE,\n    @source     NVARCHAR(100)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SET XACT_ABORT OFF;  -- Manual transaction control\n\n    DECLARE @proc_name   NVARCHAR(200) = OBJECT_NAME(@@PROCID);\n    DECLARE @start_ts    DATETIME2    = GETUTCDATE();\n    DECLARE @rows_loaded INT          = 0;\n    DECLARE @error_msg   NVARCHAR(MAX);\n\n    -- Log pipeline start to audit table\n    INSERT INTO dbo.pipeline_audit_log (proc_name, batch_date, source, start_ts, status)\n    VALUES (@proc_name, @batch_date, @source, @start_ts, 'RUNNING');\n\n    DECLARE @audit_id BIGINT = SCOPE_IDENTITY();\n\n    BEGIN TRY\n        BEGIN TRANSACTION;\n\n        -- Main business logic\n        INSERT INTO dbo.fact_transactions (transaction_id, amount_eur, currency, status, transaction_date, _load_ts)\n        SELECT transaction_id, amount_eur, currency, status, transaction_date, GETUTCDATE()\n        FROM dbo.stage_transactions\n        WHERE batch_date = @batch_date AND source_system = @source\n          AND transaction_id NOT IN (SELECT transaction_id FROM dbo.fact_transactions);\n\n        SET @rows_loaded = @@ROWCOUNT;\n\n        -- Validate: reject if 0 rows (potential upstream issue)\n        IF @rows_loaded = 0\n            THROW 50001, 'Zero rows loaded — possible upstream data issue', 1;\n\n        COMMIT TRANSACTION;\n\n        -- Log success\n        UPDATE dbo.pipeline_audit_log\n        SET status = 'SUCCESS', rows_loaded = @rows_loaded, end_ts = GETUTCDATE()\n        WHERE audit_id = @audit_id;\n\n    END TRY\n    BEGIN CATCH\n        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;\n\n        SET @error_msg = ERROR_MESSAGE();\n\n        -- Log failure with full error context\n        UPDATE dbo.pipeline_audit_log\n        SET status = 'FAILED',\n            error_message = @error_msg,\n            error_number = ERROR_NUMBER(),\n            error_line = ERROR_LINE(),\n            end_ts = GETUTCDATE()\n        WHERE audit_id = @audit_id;\n\n        -- Re-raise for ADF to capture and trigger alert\n        THROW;\n    END CATCH;\nEND;",
+    "notes": [
+      "SET XACT_ABORT OFF with manual ROLLBACK gives more control than SET XACT_ABORT ON in complex procedures",
+      "SCOPE_IDENTITY() returns the last identity from the current scope — safer than @@IDENTITY (cross-trigger safe)",
+      "THROW (no args) re-raises the original error with original error number — preserves ADF error context",
+      "Audit log pattern (pipeline_audit_log) provides full run history for GDPR pipeline lineage documentation"
+    ],
+    "use_case": "Production-grade stored procedure called from ADF pipeline, with full audit trail for EU BFSI regulatory compliance, auto-rollback on any failure, and structured error logging for Azure Monitor alerts."
+  },
+  {
+    "id": "sql-i-05",
+    "title": "JSON & XML in Azure SQL",
+    "level": "intermediate",
+    "category": "Semi-Structured Data",
+    "description": "Azure SQL's JSON functions enable querying semi-structured Event Hub payloads and REST API responses without moving data to a separate document store, enabling the JSON-in-SQL hybrid pattern.",
+    "code": "-- Parse JSON transaction payload from Event Hubs landing table\nSELECT\n    e.event_id,\n    e.received_ts,\n    JSON_VALUE(e.payload, '$.transactionId')           AS transaction_id,\n    JSON_VALUE(e.payload, '$.amount.value')            AS amount,\n    JSON_VALUE(e.payload, '$.amount.currency')         AS currency,\n    JSON_VALUE(e.payload, '$.metadata.sourceSystem')   AS source_system,\n    JSON_VALUE(e.payload, '$.customer.id')             AS customer_id,\n    JSON_VALUE(e.payload, '$.customer.tier')           AS customer_tier\nFROM dbo.bronze_event_hub e\nWHERE JSON_VALUE(e.payload, '$.status') = 'SETTLED'\n  AND ISJSON(e.payload) = 1;  -- validate JSON before parsing\n\n-- OPENJSON: parse JSON array into rows\nDECLARE @json_array NVARCHAR(MAX) = '[\n    {\"id\":\"T001\",\"amount\":4250.75,\"currency\":\"EUR\"},\n    {\"id\":\"T002\",\"amount\":180.00,\"currency\":\"GBP\"}\n]';\n\nSELECT id, CAST(amount AS DECIMAL(18,2)) AS amount, currency\nFROM OPENJSON(@json_array)\nWITH (\n    id       NVARCHAR(50)   '$.id',\n    amount   DECIMAL(18,2)  '$.amount',\n    currency NVARCHAR(3)    '$.currency'\n);\n\n-- Generate JSON output for REST API response / ADF lookup activity\nSELECT\n    transaction_id AS transactionId,\n    amount_eur AS amountEur,\n    currency,\n    status,\n    transaction_date AS transactionDate\nFROM dbo.fact_transactions\nWHERE transaction_date = '2024-01-15' AND status = 'SETTLED'\nFOR JSON PATH, ROOT('transactions'), INCLUDE_NULL_VALUES;\n\n-- Create computed column with JSON index for fast parsing\nALTER TABLE dbo.bronze_event_hub\nADD transaction_id AS JSON_VALUE(payload, '$.transactionId');\n\nCREATE INDEX IX_bronze_event_hub_txn_id ON dbo.bronze_event_hub (transaction_id);",
+    "notes": [
+      "ISJSON() guard is essential before JSON_VALUE — malformed JSON throws an error without it",
+      "JSON_VALUE returns scalar; JSON_QUERY returns JSON fragment (object/array) — choose correctly",
+      "OPENJSON WITH schema is 5x faster than JSON_VALUE column-by-column for wide JSON objects",
+      "Computed columns on JSON_VALUE + index enables fast lookup on JSON fields without full parse"
+    ],
+    "use_case": "Parsing Azure Event Hubs payment event payloads (JSON format) directly in Azure SQL without ETL into structured tables, enabling real-time querying of raw Bronze layer data from Power BI."
+  },
+  {
+    "id": "sql-i-06",
+    "title": "Temporal Tables: System-Versioned History",
+    "level": "intermediate",
+    "category": "Advanced DDL",
+    "description": "Temporal tables (system-versioned) automatically maintain full row history, enabling point-in-time queries essential for GDPR audit trails, regulatory retrospective reporting, and SCD Type 2 compliance in Azure SQL.",
+    "code": "-- Create temporal table: customer dimension with automatic history\nCREATE TABLE dbo.dim_customers (\n    customer_sk     INT IDENTITY(1,1) NOT NULL,\n    customer_id     NVARCHAR(50) NOT NULL,\n    customer_name   NVARCHAR(200) NULL,\n    tier            NVARCHAR(20)  NULL,\n    country_code    CHAR(2)       NULL,\n    risk_rating     NVARCHAR(10)  NULL,\n    account_number  NVARCHAR(50)  NULL,\n    is_active       BIT NOT NULL DEFAULT 1,\n\n    -- System columns: auto-managed by SQL Server\n    SysStartTime DATETIME2 GENERATED ALWAYS AS ROW START NOT NULL,\n    SysEndTime   DATETIME2 GENERATED ALWAYS AS ROW END   NOT NULL,\n\n    CONSTRAINT PK_dim_customers PRIMARY KEY (customer_sk),\n    CONSTRAINT UQ_customer_id UNIQUE (customer_id),\n    PERIOD FOR SYSTEM_TIME (SysStartTime, SysEndTime)\n)\nWITH (SYSTEM_VERSIONING = ON (HISTORY_TABLE = dbo.dim_customers_history));\n\n-- Normal UPDATE — SQL Server automatically saves old row to history table\nUPDATE dbo.dim_customers\nSET risk_rating = 'HIGH', tier = 'PREMIUM'\nWHERE customer_id = 'CUST-001';\n\n-- Query historical state: what was CUST-001's tier on Jan 1, 2024?\nSELECT customer_id, customer_name, tier, risk_rating\nFROM dbo.dim_customers\nFOR SYSTEM_TIME AS OF '2024-01-01T00:00:00';  -- point-in-time query\n\n-- Query: full change history for audit (GDPR right of access)\nSELECT\n    customer_id, customer_name, tier, risk_rating,\n    SysStartTime AS valid_from,\n    SysEndTime   AS valid_to\nFROM dbo.dim_customers\nFOR SYSTEM_TIME ALL\nWHERE customer_id = 'CUST-001'\nORDER BY SysStartTime;\n\n-- BETWEEN: changes in January 2024\nSELECT customer_id, customer_name, tier, risk_rating\nFROM dbo.dim_customers\nFOR SYSTEM_TIME BETWEEN '2024-01-01' AND '2024-02-01'\nWHERE customer_id = 'CUST-001';",
+    "notes": [
+      "Temporal tables provide automatic SCD Type 2 — no custom MERGE logic needed for dimension history",
+      "FOR SYSTEM_TIME AS OF enables point-in-time queries — critical for 'state at transaction time' regulatory reports",
+      "History table is append-only — SQL Server manages it automatically, no manual inserts",
+      "Retention policy can be set (ALTER TABLE ... SET HISTORY_RETENTION_PERIOD = 7 YEARS) for GDPR compliance"
+    ],
+    "use_case": "Maintaining a full audit trail of customer risk rating changes in Azure SQL for EU BFSI regulatory reporting — enabling retrospective queries like 'what was this customer's risk tier at the time of the suspicious transaction?'"
+  },
+  {
+    "id": "sql-i-07",
+    "title": "Dynamic SQL & Parameterized Queries",
+    "level": "intermediate",
+    "category": "Advanced T-SQL",
+    "description": "Dynamic SQL enables building query strings at runtime for flexible reporting, schema-agnostic operations, and bulk metadata operations. sp_executesql with parameterization prevents SQL injection while maintaining plan reuse.",
+    "code": "-- Safe dynamic SQL with sp_executesql — plan cache friendly\nCREATE OR ALTER PROCEDURE dbo.usp_get_transactions_flexible\n    @start_date   DATE,\n    @end_date     DATE,\n    @currency     NVARCHAR(3)    = NULL,   -- optional filter\n    @status       NVARCHAR(20)   = NULL,   -- optional filter\n    @min_amount   DECIMAL(18,2)  = NULL,\n    @order_col    NVARCHAR(50)   = 'transaction_date',\n    @order_dir    NVARCHAR(4)    = 'DESC'\nAS\nBEGIN\n    SET NOCOUNT ON;\n\n    -- Whitelist allowed ORDER BY columns (SQL injection prevention)\n    DECLARE @safe_order NVARCHAR(50) = CASE @order_col\n        WHEN 'transaction_date' THEN 'transaction_date'\n        WHEN 'amount_eur' THEN 'amount_eur'\n        WHEN 'customer_id' THEN 'customer_id'\n        ELSE 'transaction_date'  -- default to safe column\n    END;\n\n    DECLARE @safe_dir NVARCHAR(4) = CASE UPPER(@order_dir) WHEN 'ASC' THEN 'ASC' ELSE 'DESC' END;\n\n    DECLARE @sql NVARCHAR(MAX) = N'\n        SELECT TOP 10000\n            transaction_id, amount_eur, currency, status, transaction_date, customer_id\n        FROM dbo.fact_transactions\n        WHERE transaction_date BETWEEN @p_start AND @p_end\n    ';\n\n    -- Dynamically add optional filters\n    IF @currency IS NOT NULL  SET @sql += N' AND currency = @p_currency';\n    IF @status   IS NOT NULL  SET @sql += N' AND status = @p_status';\n    IF @min_amount IS NOT NULL SET @sql += N' AND amount_eur >= @p_min';\n\n    SET @sql += N' ORDER BY ' + @safe_order + ' ' + @safe_dir;\n\n    EXEC sp_executesql @sql,\n        N'@p_start DATE, @p_end DATE, @p_currency NVARCHAR(3), @p_status NVARCHAR(20), @p_min DECIMAL(18,2)',\n        @p_start    = @start_date,\n        @p_end      = @end_date,\n        @p_currency = @currency,\n        @p_status   = @status,\n        @p_min      = @min_amount;\nEND;\n\n-- Call from ADF Lookup activity or Power BI\nEXEC dbo.usp_get_transactions_flexible\n    @start_date = '2024-01-01',\n    @end_date   = '2024-01-31',\n    @currency   = 'EUR',\n    @min_amount = 10000;",
+    "notes": [
+      "sp_executesql with parameters reuses query plan — avoids plan cache pollution from concatenated SQL strings",
+      "Whitelist ORDER BY column names against allowed values — dynamic ORDER BY is a common SQL injection vector",
+      "Never concatenate user input directly into SQL string — always use @p_ parameterized variables",
+      "IF @param IS NOT NULL pattern enables optional filters without performance degradation from OR conditions"
+    ],
+    "use_case": "Flexible self-service query API for EU BFSI reporting team — Power BI parameterized data sources call this stored procedure with dynamic filters, avoiding the need to build separate queries for each report variant."
+  },
+  {
+    "id": "sql-i-08",
+    "title": "MERGE Statement: Upsert Pattern",
+    "level": "intermediate",
+    "category": "DML Patterns",
+    "description": "The MERGE statement combines INSERT, UPDATE, and DELETE in a single atomic operation. It's the standard T-SQL pattern for SCD loading, idempotent ETL, and applying change data from source systems.",
+    "code": "-- MERGE: idempotent Silver layer upsert — safe to re-run\nMERGE dbo.fact_transactions AS tgt\nUSING (\n    -- Source: incoming batch from staging\n    SELECT\n        s.transaction_id,\n        s.amount * ISNULL(fx.rate, 1.0) AS amount_eur,\n        s.currency,\n        s.status,\n        s.transaction_date,\n        s.customer_id,\n        s.counterparty_id\n    FROM dbo.stage_transactions s\n    LEFT JOIN dbo.dim_fx_rates fx\n        ON fx.currency = s.currency\n        AND fx.rate_date = s.transaction_date\n    WHERE s.batch_date = '2024-01-15'\n) AS src\nON tgt.transaction_id = src.transaction_id\n\n-- Update existing records where amount or status changed\nWHEN MATCHED AND (\n    tgt.status    <> src.status    OR\n    ABS(tgt.amount_eur - src.amount_eur) > 0.01  -- tolerance for float comparison\n) THEN\n    UPDATE SET\n        tgt.status        = src.status,\n        tgt.amount_eur    = src.amount_eur,\n        tgt._modified_ts  = GETUTCDATE()\n\n-- Insert new records\nWHEN NOT MATCHED BY TARGET THEN\n    INSERT (transaction_id, amount_eur, currency, status,\n            transaction_date, customer_id, counterparty_id, _load_ts)\n    VALUES (src.transaction_id, src.amount_eur, src.currency, src.status,\n            src.transaction_date, src.customer_id, src.counterparty_id, GETUTCDATE())\n\n-- Log matched records that don't change (for audit completeness)\n-- WHEN MATCHED AND ... THEN ... (can have multiple WHEN MATCHED)\n\n-- Soft-delete: mark target records not in source as inactive\nWHEN NOT MATCHED BY SOURCE\n    AND tgt.transaction_date = '2024-01-15'  -- scope to current batch only!\nTHEN\n    UPDATE SET tgt.is_active = 0\n\nOUTPUT $action AS merge_action,\n       inserted.transaction_id,\n       deleted.amount_eur AS old_amount,\n       inserted.amount_eur AS new_amount\nINTO dbo.merge_audit_log (action, transaction_id, old_amount, new_amount);",
+    "notes": [
+      "Scope NOT MATCHED BY SOURCE with date filter — otherwise soft-deletes ALL historical records not in today's batch",
+      "OUTPUT clause captures MERGE results for audit logging — $action returns 'INSERT', 'UPDATE', or 'DELETE'",
+      "Multiple WHEN MATCHED clauses allowed — evaluate conditions top-to-bottom, first match wins",
+      "ABS() tolerance on float comparison prevents spurious updates from floating-point rounding"
+    ],
+    "use_case": "Idempotent Silver layer upsert in the TCS EU BFSI daily batch pipeline — MERGE guarantees that re-running the same batch date produces identical results without duplicates or data corruption."
+  },
+  {
+    "id": "sql-a-01",
+    "title": "Columnstore Indexes for Analytics",
+    "level": "advanced",
+    "category": "Performance",
+    "description": "Columnstore indexes store data column-by-column, enabling 10-100x faster analytical aggregations through compression and batch mode execution. Essential for Azure SQL Silver/Gold layer analytical queries at scale.",
+    "code": "-- Create clustered columnstore index on fact table\n-- Ideal for: aggregation-heavy queries, full table scans, DW workloads\nCREATE CLUSTERED COLUMNSTORE INDEX CCI_fact_transactions\nON dbo.fact_transactions;\n-- Note: CCI replaces clustered B-tree index — all data stored in columnstore format\n\n-- Nonclustered columnstore: keep row-based index for OLTP, add columnstore for analytics\n-- Best for: hybrid HTAP workloads (Azure SQL General Purpose)\nCREATE NONCLUSTERED COLUMNSTORE INDEX NCCI_fact_transactions_analytics\nON dbo.fact_transactions (transaction_date, currency, amount_eur, status, customer_id)\nWHERE transaction_date >= '2023-01-01';  -- filtered to recent data\n\n-- Query benefits from batch mode execution (check execution plan: Batch Mode on Row Store)\nSELECT\n    currency,\n    YEAR(transaction_date) AS year,\n    MONTH(transaction_date) AS month,\n    COUNT(*) AS txn_count,\n    SUM(amount_eur) AS total_volume,\n    AVG(amount_eur) AS avg_amount,\n    PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY amount_eur) OVER (PARTITION BY currency) AS p95\nFROM dbo.fact_transactions\nWHERE transaction_date BETWEEN '2023-01-01' AND '2024-12-31'\nGROUP BY currency, YEAR(transaction_date), MONTH(transaction_date);\n\n-- Columnstore maintenance: reorganize compressed rowgroups\nALTER INDEX CCI_fact_transactions ON dbo.fact_transactions REORGANIZE;\n\n-- Check rowgroup quality (health indicator for columnstore performance)\nSELECT\n    object_name(object_id) AS table_name,\n    row_group_id,\n    state_description,\n    total_rows,\n    size_in_bytes / 1024 AS size_kb,\n    delta_store_hobt_id\nFROM sys.column_store_row_groups\nWHERE object_id = OBJECT_ID('dbo.fact_transactions')\nORDER BY row_group_id;",
+    "notes": [
+      "Columnstore indexes achieve 5-10x compression vs B-tree — dramatically reduces I/O for full table scans",
+      "Batch mode execution processes 900 rows at a time vs row mode (1 row) — 10x CPU efficiency on aggregations",
+      "DELTA store accumulates small inserts before compressing — avoid tiny batch inserts for best columnstore performance",
+      "For Azure SQL, use NCCI on OLTP tables (preserves row-based updates) and CCI on pure analytics tables"
+    ],
+    "use_case": "Adding a nonclustered columnstore index to the Silver fact_transactions table in Azure SQL to support Power BI Direct Query aggregation queries, reducing report load time from 45 seconds to under 2 seconds."
+  },
+  {
+    "id": "sql-a-02",
+    "title": "Row-Level Security (RLS) for GDPR",
+    "level": "advanced",
+    "category": "Security & Governance",
+    "description": "Row-Level Security transparently filters query results based on the executing user's context, enabling multi-tenant data isolation and GDPR-compliant data access controls without modifying application queries.",
+    "code": "-- Create security schema and predicate function\nCREATE SCHEMA Security;\nGO\n\n-- Security predicate: filter rows based on calling user's country_code claim\nCREATE FUNCTION Security.fn_transaction_security_predicate(\n    @customer_country_code CHAR(2)\n)\nRETURNS TABLE\nWITH SCHEMABINDING\nAS RETURN\n    SELECT 1 AS fn_result\n    WHERE\n        -- Internal analysts see all records\n        IS_MEMBER('db_role_analyst_global') = 1\n        OR\n        -- Country-specific users see only their country's data (GDPR data sovereignty)\n        @customer_country_code = (\n            SELECT country_code\n            FROM dbo.dim_user_country_mapping\n            WHERE db_user = USER_NAME()\n        )\n        OR\n        -- AML team sees high-value cross-border transactions globally\n        (IS_MEMBER('db_role_aml') = 1 AND @customer_country_code IS NOT NULL);\nGO\n\n-- Apply RLS security policy to transactions view\nCREATE SECURITY POLICY dbo.TransactionRLSPolicy\nADD FILTER PREDICATE Security.fn_transaction_security_predicate(customer_country_code)\nON dbo.fact_transactions,\n\n-- Block predicate: also prevents INSERT of rows user can't see\nADD BLOCK PREDICATE Security.fn_transaction_security_predicate(customer_country_code)\nON dbo.fact_transactions AFTER INSERT\nWITH (STATE = ON);\n\n-- Test RLS (execute as different user)\nEXECUTE AS USER = 'analyst_uk@company.com';\nSELECT COUNT(*), customer_country_code FROM dbo.fact_transactions GROUP BY customer_country_code;\n-- Returns only UK rows transparently\nREVERT;\n\n-- Check RLS policies\nSELECT\n    p.name AS policy_name,\n    p.is_enabled,\n    pred.predicate_definition,\n    pred.predicate_type_desc\nFROM sys.security_policies p\nJOIN sys.security_predicates pred ON p.object_id = pred.object_id;",
+    "notes": [
+      "RLS is enforced at the engine level — even DBA tools like SSMS show filtered results for RLS users",
+      "WITH SCHEMABINDING on the predicate function prevents dropping referenced tables accidentally",
+      "BLOCK predicates prevent users from inserting rows they wouldn't be able to read — critical for multi-tenant isolation",
+      "Use SESSION_CONTEXT() for application-passed claims (JWT roles) in connection pool scenarios"
+    ],
+    "use_case": "Implementing GDPR-compliant data sovereignty controls in Azure SQL — EU banking analysts in Germany see only German customer transactions, while the global AML team sees all high-value cross-border transactions."
+  },
+  {
+    "id": "sql-a-03",
+    "title": "Change Data Capture (CDC)",
+    "level": "advanced",
+    "category": "Data Integration",
+    "description": "CDC tracks row-level changes (INSERT, UPDATE, DELETE) at the SQL Server engine level, providing a reliable change feed for incremental ETL, Delta Lake streaming ingestion, and audit compliance without triggers.",
+    "code": "-- Enable CDC on database (requires sysadmin)\nEXEC sys.sp_cdc_enable_db;\n\n-- Enable CDC on transactions table\nEXEC sys.sp_cdc_enable_table\n    @source_schema = N'dbo',\n    @source_name   = N'fact_transactions',\n    @role_name     = N'cdc_reader',  -- database role that can read CDC tables\n    @supports_net_changes = 1,       -- capture net change per row (not every intermediate state)\n    @captured_column_list = N'transaction_id,amount_eur,currency,status,transaction_date,customer_id';\n\n-- Query CDC changes for incremental ETL (ADF or Python)\nDECLARE @from_lsn BINARY(10) = sys.fn_cdc_get_min_lsn('dbo_fact_transactions');\nDECLARE @to_lsn   BINARY(10) = sys.fn_cdc_get_max_lsn();\n\n-- All changes: $__$operation: 1=Delete, 2=Insert, 3=Before Update, 4=After Update\nSELECT\n    sys.fn_cdc_map_lsn_to_time(__$start_lsn) AS change_time,\n    CASE __$operation\n        WHEN 1 THEN 'DELETE'\n        WHEN 2 THEN 'INSERT'\n        WHEN 4 THEN 'UPDATE'\n    END AS operation,\n    transaction_id,\n    amount_eur,\n    currency,\n    status,\n    __$start_lsn AS change_lsn\nFROM cdc.fn_cdc_get_all_changes_dbo_fact_transactions(@from_lsn, @to_lsn, 'all')\nWHERE __$operation IN (2, 4)  -- only INSERT and after-UPDATE\nORDER BY __$start_lsn;\n\n-- Net changes only: most recent change per transaction_id\nSELECT transaction_id, amount_eur, currency, status, __$operation -- Note: Specify explicit columns in production\nFROM cdc.fn_cdc_get_net_changes_dbo_fact_transactions(@from_lsn, @to_lsn, 'all');\n\n-- Monitor CDC latency (alert if > 5 minutes behind)\nSELECT\n    capture_instance,\n    [object_id],\n    create_date,\n    start_lsn,\n    stop_lsn\nFROM cdc.change_tables;",
+    "notes": [
+      "CDC reads transaction log — zero overhead on source table, unlike triggers which add per-row overhead",
+      "net_changes function returns only final state per row — eliminates intermediate UPDATE noise",
+      "Store the last processed LSN in a control table — enables resumable, incremental CDC pipelines",
+      "ADF has native CDC source connector for Azure SQL — no custom SP needed for standard incremental loads"
+    ],
+    "use_case": "Implementing real-time incremental loading from Azure SQL Silver to Delta Lake Bronze table using CDC, capturing only changed rows since last ADF run rather than full table scans — reducing pipeline runtime from 2 hours to 5 minutes."
+  },
+  {
+    "id": "sql-a-04",
+    "title": "Query Store & Performance Monitoring",
+    "level": "advanced",
+    "category": "Performance",
+    "description": "Query Store captures query plans and runtime statistics, enabling identification of plan regressions, parameter sniffing issues, and the most resource-intensive queries. Essential for FinOps Azure SQL cost optimization.",
+    "code": "-- Enable Query Store (Azure SQL has it on by default)\nALTER DATABASE [bfsi_dw]\nSET QUERY_STORE = ON\n(\n    OPERATION_MODE = READ_WRITE,\n    CLEANUP_POLICY = (STALE_QUERY_THRESHOLD_DAYS = 30),\n    DATA_FLUSH_INTERVAL_SECONDS = 3000,\n    INTERVAL_LENGTH_MINUTES = 15,\n    MAX_STORAGE_SIZE_MB = 1000,\n    QUERY_CAPTURE_MODE = AUTO,  -- only captures queries with significant impact\n    SIZE_BASED_CLEANUP_MODE = AUTO\n);\n\n-- Top 10 most expensive queries by CPU (FinOps: identify cost drivers)\nSELECT TOP 10\n    q.query_id,\n    qt.query_sql_text,\n    SUM(rs.avg_cpu_time) AS total_cpu_ms,\n    SUM(rs.avg_duration) AS total_duration_ms,\n    SUM(rs.avg_logical_io_reads) AS total_logical_reads,\n    SUM(rs.count_executions) AS execution_count,\n    SUM(rs.avg_cpu_time) / NULLIF(SUM(rs.count_executions), 0) AS avg_cpu_per_exec_ms\nFROM sys.query_store_query q\nJOIN sys.query_store_query_text qt ON q.query_text_id = qt.query_text_id\nJOIN sys.query_store_plan p ON q.query_id = p.query_id\nJOIN sys.query_store_runtime_stats rs ON p.plan_id = rs.plan_id\nJOIN sys.query_store_runtime_stats_interval rsi ON rs.runtime_stats_interval_id = rsi.runtime_stats_interval_id\nWHERE rsi.start_time >= DATEADD(HOUR, -24, GETUTCDATE())\nGROUP BY q.query_id, qt.query_sql_text\nORDER BY total_cpu_ms DESC;\n\n-- Force a specific (known-good) plan for a problematic query\n-- Use Query Store UI in SSMS or Azure Portal → Query Performance Insight\nEXEC sp_query_store_force_plan @query_id = 123, @plan_id = 456;\n\n-- Detect plan regressions (same query, new worse plan)\nSELECT\n    q.query_id,\n    p.plan_id,\n    rs.avg_duration,\n    rs.avg_cpu_time,\n    p.is_forced_plan,\n    p.is_parallel_plan\nFROM sys.query_store_plan p\nJOIN sys.query_store_query q ON p.query_id = q.query_id\nJOIN sys.query_store_runtime_stats rs ON p.plan_id = rs.plan_id\nWHERE q.query_id IN (\n    SELECT query_id FROM sys.query_store_plan GROUP BY query_id HAVING COUNT(DISTINCT plan_id) > 1\n)\nORDER BY q.query_id, rs.avg_duration DESC;",
+    "notes": [
+      "Query Store is the Azure SQL equivalent of AWR in Oracle — captures 30 days of query history by default",
+      "Plan forcing (sp_query_store_force_plan) stabilizes performance during schema changes or statistics updates",
+      "QUERY_CAPTURE_MODE=AUTO ignores ad-hoc queries and focuses on recurring, impactful queries",
+      "Azure Portal's Query Performance Insight provides visual version of Query Store — share with stakeholders"
+    ],
+    "use_case": "Using Query Store to identify the top 10 most expensive Power BI Direct Query queries on the Azure SQL Gold layer, forcing known-good plans to prevent regressions after index rebuilds during maintenance windows."
+  },
+  {
+    "id": "sql-a-05",
+    "title": "Partitioning & Data Archival",
+    "level": "advanced",
+    "category": "Data Engineering",
+    "description": "Table partitioning on date columns enables partition elimination (query reads only relevant partitions), efficient archival via partition switching, and load isolation for large financial transaction tables.",
+    "code": "-- Partition function: monthly ranges for transaction history\nCREATE PARTITION FUNCTION pf_monthly_transactions (DATE)\nAS RANGE RIGHT FOR VALUES (\n    '2023-01-01', '2023-02-01', '2023-03-01', '2023-04-01',\n    '2023-05-01', '2023-06-01', '2023-07-01', '2023-08-01',\n    '2023-09-01', '2023-10-01', '2023-11-01', '2023-12-01',\n    '2024-01-01', '2024-02-01', '2024-03-01'\n);\n\n-- Partition scheme: map partitions to filegroups\nCREATE PARTITION SCHEME ps_monthly_transactions\nAS PARTITION pf_monthly_transactions\nALL TO ([PRIMARY]);  -- in production: map to separate filegroups for tiered storage\n\n-- Create partitioned fact table\nCREATE TABLE dbo.fact_transactions_partitioned (\n    transaction_id   NVARCHAR(50) NOT NULL,\n    amount_eur       DECIMAL(18,2) NOT NULL,\n    currency         CHAR(3) NOT NULL,\n    status           NVARCHAR(20) NOT NULL,\n    transaction_date DATE NOT NULL,\n    customer_id      NVARCHAR(50) NULL,\n    _load_ts         DATETIME2 NOT NULL DEFAULT GETUTCDATE()\n) ON ps_monthly_transactions(transaction_date);  -- partition by date column\n\n-- Add clustered columnstore (partition-aligned)\nCREATE CLUSTERED COLUMNSTORE INDEX CCI_fact_transactions_partitioned\nON dbo.fact_transactions_partitioned\nON ps_monthly_transactions(transaction_date);\n\n-- Partition elimination — query reads only January 2024 partition\nSELECT COUNT(*), SUM(amount_eur)\nFROM dbo.fact_transactions_partitioned\nWHERE transaction_date BETWEEN '2024-01-01' AND '2024-01-31';\n-- SQL Server reads ONLY the January 2024 partition — not all 15 partitions\n\n-- Add new month partition (maintenance window)\nALTER PARTITION FUNCTION pf_monthly_transactions() SPLIT RANGE ('2024-04-01');\n\n-- Partition switch: instant archival (no data movement)\nALTER TABLE dbo.fact_transactions_partitioned\nSWITCH PARTITION 1 TO dbo.fact_transactions_archive PARTITION 1;",
+    "notes": [
+      "Partition elimination reduces I/O by 90%+ on date-filtered queries — SQL Server reads only matching partitions",
+      "SPLIT RANGE adds a new partition — takes seconds; no data movement required",
+      "Partition SWITCH is instantaneous metadata operation — archive 1 month of data in milliseconds",
+      "Always partition on the same column as the most common WHERE filter — usually transaction_date in BFSI"
+    ],
+    "use_case": "Implementing monthly partitioning on the Azure SQL Silver fact_transactions table at TCS EU BFSI — reducing daily reporting query I/O by 96% through partition elimination and enabling instant monthly archival via partition switching."
+  },
+  {
+    "id": "sql-a-06",
+    "title": "In-Memory OLTP for High-Throughput Staging",
+    "level": "advanced",
+    "category": "Performance",
+    "description": "In-Memory OLTP (Hekaton) stores tables in CPU-optimized memory structures, enabling 10-30x faster INSERT throughput for high-volume staging tables and lock-free concurrent writes — critical for real-time payment event ingestion.",
+    "code": "-- Create memory-optimized filegroup (required for In-Memory OLTP)\nALTER DATABASE [bfsi_dw]\nADD FILEGROUP fg_inmemory CONTAINS MEMORY_OPTIMIZED_DATA;\nGO\nALTER DATABASE [bfsi_dw]\nADD FILE (NAME='bfsi_inmemory', FILENAME='C:\\Data\\bfsi_inmemory')\nTO FILEGROUP fg_inmemory;\nGO\n\n-- Create memory-optimized staging table (lock-free, latch-free)\nCREATE TABLE dbo.stage_transactions_inmem (\n    stage_id        BIGINT IDENTITY(1,1)  NOT NULL,\n    transaction_id  NVARCHAR(50)          NOT NULL,\n    amount          DECIMAL(18,4)         NOT NULL,\n    currency        CHAR(3)               NOT NULL,\n    status          NVARCHAR(20)          NOT NULL,\n    received_ts     DATETIME2             NOT NULL DEFAULT SYSUTCDATETIME(),\n    payload_json    NVARCHAR(MAX)         NULL,\n\n    INDEX ix_txn_id_hash HASH (transaction_id) WITH (BUCKET_COUNT = 1000000),\n    INDEX ix_received_ts NONCLUSTERED (received_ts)\n)\nWITH (\n    MEMORY_OPTIMIZED = ON,\n    DURABILITY = SCHEMA_AND_DATA  -- survives restart; SCHEMA_ONLY for pure cache\n);\n\n-- Natively compiled stored procedure: maximum throughput insert\nCREATE PROCEDURE dbo.usp_insert_staged_transaction\n    @transaction_id NVARCHAR(50),\n    @amount DECIMAL(18,4),\n    @currency CHAR(3),\n    @status NVARCHAR(20)\nWITH NATIVE_COMPILATION, SCHEMABINDING, EXECUTE AS OWNER\nAS\nBEGIN ATOMIC WITH (TRANSACTION ISOLATION LEVEL = SNAPSHOT, LANGUAGE = N'english')\n    INSERT INTO dbo.stage_transactions_inmem\n        (transaction_id, amount, currency, status)\n    VALUES\n        (@transaction_id, @amount, @currency, @status);\nEND;\n\n-- Bulk drain from In-Memory staging to disk-based Silver table\nINSERT INTO dbo.fact_transactions (transaction_id, amount, currency, status, _load_ts)\nSELECT transaction_id, amount, currency, status, GETUTCDATE()\nFROM dbo.stage_transactions_inmem\nWHERE received_ts < DATEADD(MINUTE, -5, SYSUTCDATETIME());  -- drain older than 5 min\n\nDELETE FROM dbo.stage_transactions_inmem\nWHERE received_ts < DATEADD(MINUTE, -5, SYSUTCDATETIME());",
+    "notes": [
+      "In-Memory OLTP inserts are lock-free — 10-30x faster than disk-based tables for high-concurrency staging",
+      "HASH indexes are O(1) lookup by exact equality — ideal for transaction_id dedup checks",
+      "Natively compiled SPs are compiled to machine code — max throughput for the critical hot path",
+      "SCHEMA_AND_DATA durability survives restart; SCHEMA_ONLY (faster) loses data — use for pure staging cache"
+    ],
+    "use_case": "Using In-Memory OLTP staging table to buffer high-frequency payment events from Azure Event Hubs before draining to Silver Delta Lake via ADF, handling 50,000+ transactions/second without lock contention."
+  },
+  {
+    "id": "sql-a-07",
+    "title": "Always Encrypted for GDPR Sensitive Columns",
+    "level": "advanced",
+    "category": "Security & Governance",
+    "description": "Always Encrypted ensures sensitive financial data (account numbers, SSNs) is encrypted on the client side before reaching Azure SQL. The server never sees plaintext — enabling secure processing of GDPR personal data.",
+    "code": "-- Always Encrypted column encryption (done via SSMS wizard or PowerShell)\n-- Step 1: Create Column Master Key (stored in Azure Key Vault)\nCREATE COLUMN MASTER KEY CMK_EU_BFSI\nWITH (\n    KEY_STORE_PROVIDER_NAME = 'AZURE_KEY_VAULT',\n    KEY_PATH = 'https://eu-keyvault.vault.azure.net/keys/cmk-bfsi/abc123'\n);\n\n-- Step 2: Create Column Encryption Key (encrypted with CMK)\nCREATE COLUMN ENCRYPTION KEY CEK_PII_Data\nWITH VALUES (\n    COLUMN_MASTER_KEY = CMK_EU_BFSI,\n    ALGORITHM = 'RSA_OAEP',\n    ENCRYPTED_VALUE = 0x01670000... -- encrypted CEK value\n);\n\n-- Step 3: Table with Always Encrypted columns\nCREATE TABLE dbo.dim_customers_secure (\n    customer_sk     INT IDENTITY(1,1) NOT NULL,\n    customer_id     NVARCHAR(50) NOT NULL,\n    customer_name   NVARCHAR(200) NOT NULL,\n    country_code    CHAR(2) NOT NULL,\n    tier            NVARCHAR(20) NULL,\n\n    -- Deterministic: allows equality filter (WHERE account_no = ?)\n    account_number  NVARCHAR(50)\n        ENCRYPTED WITH (\n            ENCRYPTION_TYPE = DETERMINISTIC,\n            ALGORITHM = 'AEAD_AES_256_CBC_HMAC_SHA_256',\n            COLUMN_ENCRYPTION_KEY = CEK_PII_Data\n        ),\n\n    -- Randomized: more secure, no equality filter (for SSN, DOB)\n    national_id     NVARCHAR(20)\n        ENCRYPTED WITH (\n            ENCRYPTION_TYPE = RANDOMIZED,\n            ALGORITHM = 'AEAD_AES_256_CBC_HMAC_SHA_256',\n            COLUMN_ENCRYPTION_KEY = CEK_PII_Data\n        ),\n\n    CONSTRAINT PK_customers_secure PRIMARY KEY (customer_sk)\n);\n\n-- Python client with Always Encrypted (decryption happens client-side)\n-- import pyodbc; conn_str += \";Column Encryption Setting=enabled;\"\n-- query returns decrypted values transparently to authorized client\n\n-- Check encryption status\nSELECT\n    c.name AS column_name,\n    cek.name AS encryption_key_name,\n    c.encryption_type_desc,\n    c.encryption_algorithm_name\nFROM sys.columns c\nJOIN sys.column_encryption_keys cek ON c.column_encryption_key_id = cek.column_encryption_key_id\nWHERE OBJECT_NAME(c.object_id) = 'dim_customers_secure';",
+    "notes": [
+      "Always Encrypted encrypts data BEFORE it leaves the client app — Azure SQL server never sees plaintext",
+      "Deterministic encryption allows equality filtering (WHERE) — use for account numbers you need to query",
+      "Randomized encryption is more secure — use for fields that never need filtering (national ID, DOB)",
+      "Column Master Key in Azure Key Vault — only authorized applications with Key Vault access can decrypt"
+    ],
+    "use_case": "Encrypting EU customer account numbers and national IDs in Azure SQL at the column level using Always Encrypted, ensuring GDPR compliance even if the database server is compromised — required for TCS EU BFSI client contracts."
+  },
+  {
+    "id": "sql-a-08",
+    "title": "Query Plan Analysis & Index Tuning",
+    "level": "advanced",
+    "category": "Performance",
+    "description": "Reading and interpreting execution plans identifies performance bottlenecks — key lookups, nested loops, sort spills, and missing indexes. Systematic index tuning reduces query cost for Power BI and analytical workloads.",
+    "code": "-- Capture actual execution plan + runtime stats\nSET STATISTICS IO ON;\nSET STATISTICS TIME ON;\n\n-- Query to analyze\nSELECT\n    c.country_code,\n    t.currency,\n    SUM(t.amount_eur) AS total_volume,\n    COUNT(*) AS txn_count\nFROM dbo.fact_transactions t\nJOIN dbo.dim_customers c ON t.customer_id = c.customer_id\nWHERE t.transaction_date BETWEEN '2024-01-01' AND '2024-01-31'\n  AND t.status = 'SETTLED'\nGROUP BY c.country_code, t.currency;\n\nSET STATISTICS IO OFF;\nSET STATISTICS TIME OFF;\n\n-- Check missing index recommendations (from DMV)\nSELECT TOP 20\n    ROUND(migs.avg_total_user_cost * migs.avg_user_impact * (migs.user_seeks + migs.user_scans), 0) AS improvement_measure,\n    'CREATE INDEX IX_' + OBJECT_NAME(mid.object_id) + '_' +\n        REPLACE(REPLACE(REPLACE(mid.equality_columns + ISNULL('_' + mid.inequality_columns, ''), '[', ''), ']', ''), ', ', '_')\n    AS suggested_index_ddl,\n    mid.equality_columns,\n    mid.inequality_columns,\n    mid.included_columns,\n    migs.avg_user_impact AS estimated_impact_pct,\n    migs.user_seeks,\n    OBJECT_NAME(mid.object_id) AS table_name\nFROM sys.dm_db_missing_index_details mid\nJOIN sys.dm_db_missing_index_groups mig ON mid.index_handle = mig.index_handle\nJOIN sys.dm_db_missing_index_group_stats migs ON mig.index_group_handle = migs.group_handle\nORDER BY improvement_measure DESC;\n\n-- Check index fragmentation (determine REBUILD vs REORGANIZE threshold)\nSELECT\n    i.name AS index_name,\n    ROUND(ips.avg_fragmentation_in_percent, 2) AS fragmentation_pct,\n    ips.page_count,\n    CASE\n        WHEN ips.avg_fragmentation_in_percent > 30 THEN 'REBUILD'\n        WHEN ips.avg_fragmentation_in_percent > 10 THEN 'REORGANIZE'\n        ELSE 'OK'\n    END AS action_needed\nFROM sys.dm_db_index_physical_stats(DB_ID(), OBJECT_ID('dbo.fact_transactions'), NULL, NULL, 'SAMPLED') ips\nJOIN sys.indexes i ON ips.object_id = i.object_id AND ips.index_id = i.index_id\nORDER BY fragmentation_pct DESC;",
+    "notes": [
+      "Key Lookup in execution plan = the index doesn't include all needed columns — add INCLUDE columns",
+      "Nested Loops on large tables = missing index on join column — causes row-by-row lookups",
+      "improvement_measure in missing index DMV combines seek frequency and impact — sort descending",
+      "Fragmentation > 30%: REBUILD ONLINE; 10-30%: REORGANIZE; < 10%: leave alone (I/O cost not worth it)"
+    ],
+    "use_case": "Systematic index tuning exercise on Azure SQL Gold layer at TCS — using missing index DMVs to identify and create 8 covering indexes that reduced Power BI report load time from 45s to 3s for C-level dashboards."
+  },
+  {
+    "id": "sql-arch-01",
+    "title": "SCD Type 2 with MERGE: Full Implementation",
+    "level": "architect",
+    "category": "Data Patterns",
+    "description": "Complete SCD Type 2 implementation using T-SQL MERGE with hash diff change detection, effective dating, and current flag management. The production-grade pattern for dimension management in Azure SQL data warehouses.",
+    "code": "-- SCD Type 2: Complete implementation with MERGE + hash diff\n-- Handles: inserts, changes (expire old + insert new), no-change (skip)\n\nCREATE OR ALTER PROCEDURE dbo.usp_apply_scd2_customers\n    @batch_date DATE = NULL\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SET XACT_ABORT ON;\n\n    SET @batch_date = ISNULL(@batch_date, CAST(GETUTCDATE() AS DATE));\n\n    DECLARE @high_date DATE = '9999-12-31';\n    DECLARE @changes_applied INT = 0;\n\n    BEGIN TRANSACTION;\n\n    -- Step 1: Compute hash diff on tracked attributes\n    -- Only compare active (current) dimension records\n    ;WITH incoming AS (\n        SELECT\n            s.customer_id,\n            s.customer_name,\n            s.tier,\n            s.country_code,\n            s.risk_rating,\n            CONVERT(NVARCHAR(MAX),\n                HASHBYTES('SHA2_256',\n                    ISNULL(UPPER(s.customer_name), '') + '|' +\n                    ISNULL(UPPER(s.tier), '') + '|' +\n                    ISNULL(UPPER(s.country_code), '') + '|' +\n                    ISNULL(UPPER(s.risk_rating), '')\n                ), 2) AS hash_diff\n        FROM dbo.stage_customer_snapshot s\n        WHERE s.batch_date = @batch_date\n    ),\n    active_dim AS (\n        SELECT\n            customer_id, customer_name, tier, country_code, risk_rating, hash_diff, customer_sk\n        FROM dbo.dim_customers\n        WHERE is_current = 1\n    )\n\n    -- Step 2: Expire changed records (set valid_to = today, is_current = 0)\n    UPDATE dim\n    SET\n        dim.valid_to   = DATEADD(DAY, -1, @batch_date),\n        dim.is_current = 0,\n        dim._modified_ts = GETUTCDATE()\n    FROM dbo.dim_customers dim\n    INNER JOIN active_dim ad ON ad.customer_sk = dim.customer_sk\n    INNER JOIN incoming inc ON inc.customer_id = ad.customer_id\n    WHERE inc.hash_diff <> ad.hash_diff  -- only changed records\n      AND dim.is_current = 1;\n\n    SET @changes_applied += @@ROWCOUNT;\n\n    -- Step 3: Insert new records (both net-new and changed versions)\n    INSERT INTO dbo.dim_customers (\n        customer_id, customer_name, tier, country_code, risk_rating,\n        valid_from, valid_to, is_current, hash_diff, _source, _load_ts\n    )\n    SELECT\n        inc.customer_id,\n        inc.customer_name,\n        inc.tier,\n        inc.country_code,\n        inc.risk_rating,\n        @batch_date AS valid_from,\n        @high_date  AS valid_to,\n        1           AS is_current,\n        inc.hash_diff,\n        'SNAPSHOT_LOAD',\n        GETUTCDATE()\n    FROM incoming inc\n    WHERE\n        -- Net-new: no existing active record\n        NOT EXISTS (SELECT 1 FROM active_dim ad WHERE ad.customer_id = inc.customer_id)\n        OR\n        -- Changed: existing active record with different hash\n        EXISTS (SELECT 1 FROM active_dim ad\n                WHERE ad.customer_id = inc.customer_id\n                  AND ad.hash_diff <> inc.hash_diff);\n\n    SET @changes_applied += @@ROWCOUNT;\n\n    COMMIT TRANSACTION;\n\n    -- Log result\n    INSERT INTO dbo.pipeline_audit_log (proc_name, batch_date, rows_affected, status, _load_ts)\n    VALUES ('usp_apply_scd2_customers', @batch_date, @changes_applied, 'SUCCESS', GETUTCDATE());\n\n    SELECT @changes_applied AS rows_changed;\nEND;\n\nEXEC dbo.usp_apply_scd2_customers @batch_date = '2024-01-15';",
+    "notes": [
+      "Hash diff (SHA2_256) detects changes without column-by-column comparison — faster and schema-agnostic",
+      "Expire first, then insert — ensures no window where both old and new records are marked is_current=1",
+      "valid_to = batch_date - 1 day is standard SCD2 convention — query 'as of date X' uses BETWEEN valid_from AND valid_to",
+      "Always use SET XACT_ABORT ON in SCD2 procedures — prevents partial updates leaving dimension in inconsistent state"
+    ],
+    "use_case": "Maintaining full historical customer dimension in Azure SQL DW for TCS EU BFSI regulatory reporting, enabling point-in-time queries like 'what was the customer's risk rating at the time of this 2023 suspicious transaction?'"
+  },
+  {
+    "id": "sql-arch-02",
+    "title": "Data Vault 2.0: Hub-Link-Satellite in T-SQL",
+    "level": "architect",
+    "category": "Data Modeling",
+    "description": "Data Vault 2.0 SQL implementation provides audit-ready, scalable warehouse design. Hubs store business keys, Links store relationships, and Satellites store descriptive attributes — all append-only for full lineage.",
+    "code": "-- ── DATA VAULT 2.0: HUB, LINK, SATELLITE DDL ─────────────────\n\n-- HUB: unique business keys for Customer entity\nCREATE TABLE dv.hub_customer (\n    hub_customer_hk  BINARY(32)     NOT NULL,  -- SHA-256 hash key\n    load_date        DATETIME2      NOT NULL DEFAULT GETUTCDATE(),\n    record_source    NVARCHAR(100)  NOT NULL,\n    customer_bk      NVARCHAR(50)   NOT NULL,  -- business key (natural key)\n    CONSTRAINT PK_hub_customer PRIMARY KEY NONCLUSTERED (hub_customer_hk),\n    CONSTRAINT UQ_hub_customer_bk UNIQUE (customer_bk)\n);\nCREATE CLUSTERED COLUMNSTORE INDEX CCI_hub_customer ON dv.hub_customer;\n\n-- SATELLITE: descriptive attributes for Customer (with hash diff)\nCREATE TABLE dv.sat_customer_profile (\n    hub_customer_hk  BINARY(32)     NOT NULL,\n    load_date        DATETIME2      NOT NULL DEFAULT GETUTCDATE(),\n    load_end_date    DATETIME2      NULL,        -- NULL = current record\n    record_source    NVARCHAR(100)  NOT NULL,\n    hash_diff        BINARY(32)     NOT NULL,    -- detects attribute changes\n    customer_name    NVARCHAR(200)  NULL,\n    tier             NVARCHAR(20)   NULL,\n    country_code     CHAR(2)        NULL,\n    risk_rating      NVARCHAR(10)   NULL,\n    CONSTRAINT PK_sat_customer PRIMARY KEY (hub_customer_hk, load_date),\n    CONSTRAINT FK_sat_customer_hub FOREIGN KEY (hub_customer_hk)\n        REFERENCES dv.hub_customer (hub_customer_hk)\n);\n\n-- LINK: Customer-Transaction relationship\nCREATE TABLE dv.lnk_customer_transaction (\n    lnk_cust_txn_hk  BINARY(32) NOT NULL,  -- hash of all link components\n    load_date        DATETIME2  NOT NULL DEFAULT GETUTCDATE(),\n    record_source    NVARCHAR(100) NOT NULL,\n    hub_customer_hk  BINARY(32) NOT NULL,\n    hub_transaction_hk BINARY(32) NOT NULL,\n    CONSTRAINT PK_lnk_cust_txn PRIMARY KEY NONCLUSTERED (lnk_cust_txn_hk)\n);\n\n-- ── LOAD PROCEDURES ───────────────────────────────────────────────\n\n-- Load Hub: idempotent — only insert new business keys\nCREATE OR ALTER PROCEDURE dv.usp_load_hub_customer @batch_date DATE\nAS BEGIN\n    INSERT INTO dv.hub_customer (hub_customer_hk, load_date, record_source, customer_bk)\n    SELECT\n        HASHBYTES('SHA2_256', UPPER(TRIM(s.customer_id))),  -- deterministic hash key\n        GETUTCDATE(), 'EU_PAYMENT_GATEWAY', UPPER(TRIM(s.customer_id))\n    FROM dbo.stage_transactions s\n    WHERE s.batch_date = @batch_date\n      AND NOT EXISTS (\n          SELECT 1 FROM dv.hub_customer h\n          WHERE h.customer_bk = UPPER(TRIM(s.customer_id))\n      )\n    GROUP BY s.customer_id;  -- dedup from staging\nEND;\n\n-- Load Satellite: insert only when attributes change (hash diff comparison)\nCREATE OR ALTER PROCEDURE dv.usp_load_sat_customer_profile @batch_date DATE\nAS BEGIN\n    -- Close previous satellite record where hash diff changed\n    UPDATE sat\n    SET sat.load_end_date = GETUTCDATE()\n    FROM dv.sat_customer_profile sat\n    INNER JOIN (\n        SELECT hub_customer_hk,\n               HASHBYTES('SHA2_256', UPPER(ISNULL(customer_name,'')) + '|' +\n                         UPPER(ISNULL(tier,'')) + '|' + UPPER(ISNULL(country_code,''))) AS new_hash\n        FROM dbo.stage_customer_snapshot WHERE batch_date = @batch_date\n    ) src ON src.hub_customer_hk = sat.hub_customer_hk\n    WHERE sat.load_end_date IS NULL\n      AND sat.hash_diff <> src.new_hash;\n\n    -- Insert new/changed satellite records\n    INSERT INTO dv.sat_customer_profile\n        (hub_customer_hk, load_date, record_source, hash_diff, customer_name, tier, country_code)\n    SELECT\n        HASHBYTES('SHA2_256', UPPER(TRIM(s.customer_id))),\n        GETUTCDATE(), 'EU_GATEWAY',\n        HASHBYTES('SHA2_256', UPPER(ISNULL(s.customer_name,'')) + '|' +\n                  UPPER(ISNULL(s.tier,'')) + '|' + UPPER(ISNULL(s.country_code,''))),\n        s.customer_name, s.tier, s.country_code\n    FROM dbo.stage_customer_snapshot s\n    WHERE s.batch_date = @batch_date\n      AND NOT EXISTS (\n          SELECT 1 FROM dv.sat_customer_profile sat\n          WHERE sat.hub_customer_hk = HASHBYTES('SHA2_256', UPPER(TRIM(s.customer_id)))\n            AND sat.load_end_date IS NULL\n            AND sat.hash_diff = HASHBYTES('SHA2_256', UPPER(ISNULL(s.customer_name,'')) + '|' +\n                                UPPER(ISNULL(s.tier,'')) + '|' + UPPER(ISNULL(s.country_code,'')))\n      );\nEND;",
+    "notes": [
+      "HASHBYTES('SHA2_256') produces deterministic 32-byte keys — same input always produces same hash key",
+      "Satellites are append-only — close (load_end_date) the current record and insert new rather than UPDATE",
+      "Hub loading is always idempotent — NOT EXISTS check prevents duplicates from any number of reruns",
+      "Data Vault is the preferred GDPR architecture — full lineage, no data destruction, audit-friendly"
+    ],
+    "use_case": "Implementing Data Vault 2.0 in Azure SQL for TCS EU BFSI Gold layer — providing full source-to-report lineage for regulatory audits, with hash-based change detection that scales to 100M+ customer records."
+  },
+  {
+    "id": "sql-arch-03",
+    "title": "Azure SQL: FinOps & Cost Optimization",
+    "level": "architect",
+    "category": "FinOps",
+    "description": "Systematic Azure SQL cost optimization involves DTU/vCore right-sizing, Elastic Pool configuration, Query Store-based optimization, and automated maintenance scheduling to minimize compute costs while meeting SLA.",
+    "code": "-- FinOps: Resource consumption analysis for Azure SQL cost optimization\n-- Identify top resource consumers across DTU/CPU/IO dimensions\n\n-- DTU consumption by query (last 24 hours)\nSELECT TOP 20\n    SUBSTRING(qt.query_sql_text, 1, 200) AS query_snippet,\n    SUM(rs.avg_cpu_time) AS total_cpu_ms,\n    SUM(rs.avg_logical_io_reads) AS total_logical_reads,\n    SUM(rs.avg_physical_io_reads) AS total_physical_reads,\n    SUM(rs.avg_query_max_used_memory) / 128 AS max_memory_mb,\n    SUM(rs.count_executions) AS executions,\n    -- DTU estimate: CPU + I/O normalized\n    ROUND((SUM(rs.avg_cpu_time) * 0.0001 + SUM(rs.avg_logical_io_reads) * 0.000001) *\n          SUM(rs.count_executions), 2) AS estimated_dtu_units\nFROM sys.query_store_query q\nJOIN sys.query_store_query_text qt ON q.query_text_id = qt.query_text_id\nJOIN sys.query_store_plan p ON q.query_id = p.query_id\nJOIN sys.query_store_runtime_stats rs ON p.plan_id = rs.plan_id\nJOIN sys.query_store_runtime_stats_interval rsi ON rs.runtime_stats_interval_id = rsi.runtime_stats_interval_id\nWHERE rsi.start_time >= DATEADD(HOUR, -24, GETUTCDATE())\nGROUP BY qt.query_sql_text\nORDER BY estimated_dtu_units DESC;\n\n-- Elastic Pool sizing: workload analysis per database\nSELECT\n    database_name,\n    AVG(avg_cpu_percent) AS avg_cpu_pct,\n    MAX(avg_cpu_percent) AS peak_cpu_pct,\n    AVG(avg_data_io_percent) AS avg_io_pct,\n    MAX(avg_data_io_percent) AS peak_io_pct,\n    AVG(avg_memory_usage_percent) AS avg_mem_pct\nFROM sys.elastic_pool_resource_stats\nWHERE start_time >= DATEADD(DAY, -30, GETUTCDATE())\nGROUP BY database_name\nORDER BY peak_cpu_pct DESC;\n\n-- Auto-shrink & maintenance scheduling (off-peak: 2-4 AM UTC)\n-- Rebuild fragmented indexes (> 30% fragmentation)\nDECLARE @sql NVARCHAR(MAX) = '';\nSELECT @sql += 'ALTER INDEX ' + QUOTENAME(i.name) +\n               ' ON ' + QUOTENAME(SCHEMA_NAME(o.schema_id)) + '.' + QUOTENAME(o.name) +\n               ' REBUILD WITH (ONLINE = ON, FILLFACTOR = 85);' + CHAR(13)\nFROM sys.dm_db_index_physical_stats(DB_ID(), NULL, NULL, NULL, 'SAMPLED') ips\nJOIN sys.indexes i ON ips.object_id = i.object_id AND ips.index_id = i.index_id\nJOIN sys.objects o ON ips.object_id = o.object_id\nWHERE ips.avg_fragmentation_in_percent > 30\n  AND ips.page_count > 1000  -- only substantial indexes\n  AND i.name IS NOT NULL;\n\nEXEC sp_executesql @sql;\n\n-- Update statistics (critical for Query Optimizer post-large-load)\nEXEC sp_updatestats;",
+    "notes": [
+      "Azure SQL Elastic Pools share DTU across databases — right-size pool based on peak (not average) utilization",
+      "Query Store DTU analysis identifies 20% of queries consuming 80% of cost — Pareto principle applies",
+      "REBUILD WITH (ONLINE = ON) avoids table lock during business hours — critical for 99.9% availability SLA",
+      "sp_updatestats after large batch loads prevents stale statistics from causing poor query plans"
+    ],
+    "use_case": "Monthly FinOps review of Azure SQL costs at TCS EU BFSI — using Query Store analysis to identify over-consuming queries, right-sizing the Elastic Pool from P3 to P2 (40% cost reduction) while maintaining SLA."
+  },
+  {
+    "id": "sql-arch-04",
+    "title": "Zero-Downtime Schema Evolution",
+    "level": "architect",
+    "category": "DevOps & Governance",
+    "description": "Schema changes on production BFSI databases require careful migration strategies that maintain 99.9% availability. This pattern implements backward-compatible migrations using online operations and blue-green column transitions.",
+    "code": "-- Zero-downtime schema evolution pattern\n-- Problem: add NOT NULL column to 100M row table without locking\n\n-- ── PHASE 1: Add column as NULL (instant, no lock) ────────────────\nALTER TABLE dbo.fact_transactions\nADD risk_score DECIMAL(5,2) NULL;   -- nullable first — no table scan\n\n-- ── PHASE 2: Backfill in small batches (off-peak, no locks) ──────\nDECLARE @batch_size INT = 10000;\nDECLARE @rows_updated INT = 1;\nDECLARE @last_sk BIGINT = 0;\n\nWHILE @rows_updated > 0\nBEGIN\n    UPDATE TOP (@batch_size) t\n    SET t.risk_score = CASE\n        WHEN t.amount_eur > 100000 THEN 9.5\n        WHEN t.amount_eur > 10000  THEN 6.0\n        WHEN t.amount_eur > 1000   THEN 3.0\n        ELSE 1.0\n    END\n    FROM dbo.fact_transactions t\n    WHERE t.risk_score IS NULL;\n\n    SET @rows_updated = @@ROWCOUNT;\n    WAITFOR DELAY '00:00:01';  -- 1 second pause to throttle I/O\nEND;\n\n-- ── PHASE 3: Add NOT NULL constraint with default (online) ────────\n-- Only after all rows backfilled\nALTER TABLE dbo.fact_transactions\nADD CONSTRAINT DF_risk_score DEFAULT 1.0 FOR risk_score;\nALTER TABLE dbo.fact_transactions\nALTER COLUMN risk_score DECIMAL(5,2) NOT NULL;  -- column scan at this point\n\n-- ── RENAME pattern: zero-downtime column rename ───────────────────\n-- Cannot rename column without app downtime → use alias view pattern\n\n-- Step 1: Add new column with new name\nALTER TABLE dbo.fact_transactions ADD amount_base_currency DECIMAL(18,2) NULL;\n\n-- Step 2: Keep both in sync via trigger (transition period)\nCREATE OR ALTER TRIGGER trg_sync_amount_columns\nON dbo.fact_transactions\nAFTER INSERT, UPDATE\nAS\nBEGIN\n    UPDATE t SET t.amount_base_currency = i.amount_eur\n    FROM dbo.fact_transactions t\n    INNER JOIN inserted i ON t.txn_sk = i.txn_sk\n    WHERE i.amount_base_currency IS NULL;\nEND;\n\n-- Step 3: After app migration complete, backfill remaining, drop old column\n-- ALTER TABLE dbo.fact_transactions DROP COLUMN amount_eur;\n\n-- Track schema versions (DbUp / Flyway pattern)\nCREATE TABLE dbo.schema_versions (\n    version NVARCHAR(20) NOT NULL PRIMARY KEY,\n    applied_at DATETIME2 NOT NULL DEFAULT GETUTCDATE(),\n    description NVARCHAR(500) NOT NULL\n);\nINSERT INTO dbo.schema_versions VALUES ('1.5.0', DEFAULT, 'Add risk_score column with zero-downtime migration');",
+    "notes": [
+      "Always add NOT NULL columns in two phases: NULL first (instant), backfill, then ALTER to NOT NULL",
+      "Batch backfill with WAITFOR DELAY throttles I/O — prevents overwhelming Azure SQL during business hours",
+      "Use view as abstraction layer during column renames — old name in view, new name in table",
+      "Schema version table (DbUp/Flyway pattern) tracks migrations — integrate with ADF CI/CD YAML pipeline"
+    ],
+    "use_case": "Adding risk_score column to the 100M-row fact_transactions table on Azure SQL at TCS EU BFSI with zero downtime — maintaining 99.9% SLA while migrating the schema across 5 concurrent engineering squads."
+  },
+  {
+    "id": "sql-iceberg-cs-01",
+    "title": "Keyset Pagination (Seek Method) over Massive Datasets",
+    "level": "expert",
+    "category": "Advanced T-SQL",
+    "description": "High-performance keyset pagination pattern replacing OFFSET-FETCH with B-Tree composite index seeks, delivering O(log N) latency regardless of page depth.",
+    "code": "-- Keyset Pagination (Seek Method)\n-- Eliminates linear O(N) OFFSET scanning penalties\n-- Supporting Index: CREATE INDEX idx_orders_seek ON dbo.orders (order_date DESC, order_id DESC) INCLUDE (total_amount, customer_id);\n\nDECLARE @last_seen_date DATETIME2 = '2026-10-10 08:30:00';\nDECLARE @last_seen_id BIGINT = 9845210;\nDECLARE @page_size INT = 25;\n\n-- Direct B-Tree Seek Query\nSELECT TOP (@page_size)\n    o.order_id,\n    o.customer_id,\n    o.order_date,\n    o.total_amount\nFROM dbo.orders o\nWHERE \n    (o.order_date < @last_seen_date)\n    OR (o.order_date = @last_seen_date AND o.order_id < @last_seen_id)\nORDER BY \n    o.order_date DESC, \n    o.order_id DESC;\n\n-- Note: Bypasses scanning preceding 500,000 rows, executing in <2ms!",
+    "notes": [
+      "Replaces OFFSET N with index seeks based on the previous page's tie-breaker key",
+      "Maintains constant O(log N + K) latency regardless of whether querying page 1 or page 50,000",
+      "Completely immune to page drift caused by concurrent insertions"
+    ],
+    "use_case": "Deep API pagination, infinite scrolling feeds, and high-throughput real-time mobile order history retrieval."
+  },
+  {
+    "id": "sql-iceberg-cs-02",
+    "title": "Top-N Per Group via CROSS APPLY / LATERAL Iterator",
+    "level": "advanced",
+    "category": "Analytical Functions",
+    "description": "Correlated inline iterator pattern utilizing CROSS APPLY to fetch the Top-N records per category with targeted index seeks instead of full-table window scans.",
+    "code": "-- Top-3 Recent Transactions per Customer\n-- Supporting Index: CREATE INDEX idx_cust_txn ON dbo.transactions (customer_id, transaction_date DESC) INCLUDE (amount, status);\n\nSELECT \n    c.customer_id,\n    c.customer_name,\n    t.transaction_id,\n    t.transaction_date,\n    t.amount,\n    t.status\nFROM dbo.dim_customers c\nCROSS APPLY (\n    -- Evaluated iteratively per customer using targeted B-Tree seeks\n    SELECT TOP 3\n        tx.transaction_id,\n        tx.transaction_date,\n        tx.amount,\n        tx.status\n    FROM dbo.transactions tx\n    WHERE tx.customer_id = c.customer_id\n    ORDER BY tx.transaction_date DESC\n) t;\n\n-- Use OUTER APPLY to preserve customers who have 0 transactions!",
+    "notes": [
+      "Reads exactly 3 leaf rows per customer instead of scanning millions of rows",
+      "Bypasses full-table Sort/Segment operators required by ROW_NUMBER() window functions",
+      "OUTER APPLY functions identically to LEFT JOIN LATERAL in PostgreSQL"
+    ],
+    "use_case": "Customer 360 profiling, recent order previews in e-commerce portals, and top fraud alerts per merchant."
+  },
+  {
+    "id": "sql-iceberg-cs-03",
+    "title": "High-Throughput Queue Processing via READPAST & UPDLOCK",
+    "level": "expert",
+    "category": "Advanced T-SQL",
+    "description": "Lock-free concurrent worker queue polling in T-SQL using UPDLOCK and READPAST (the SQL Server equivalent of SELECT FOR UPDATE SKIP LOCKED).",
+    "code": "-- High-Throughput Concurrent Queue Consumer (50+ Workers)\n-- Supporting Index: CREATE INDEX idx_jobs_pending ON dbo.task_queue (priority DESC, job_id ASC) WHERE status = 'PENDING';\n\nBEGIN TRANSACTION;\n\nWITH NextJob AS (\n    SELECT TOP (1)\n        job_id,\n        payload,\n        status\n    FROM dbo.task_queue WITH (UPDLOCK, READPAST) -- Equivalent to SKIP LOCKED!\n    WHERE status = 'PENDING'\n    ORDER BY priority DESC, job_id ASC\n)\nUPDATE NextJob\nSET \n    status = 'PROCESSING',\n    locked_by = HOST_NAME(),\n    locked_at = SYSUTCDATETIME()\nOUTPUT \n    inserted.job_id,\n    inserted.payload;\n\nCOMMIT TRANSACTION;",
+    "notes": [
+      "UPDLOCK acquires update locks during the read phase to prevent race conditions",
+      "READPAST instructs the engine to silently skip rows locked by other concurrent sessions",
+      "Enables horizontal scaling across hundreds of worker nodes without lock contention or deadlocks"
+    ],
+    "use_case": "Transactional background task processing, event dispatchers, and reliable message queuing inside SQL Server."
+  },
+  {
+    "id": "sql-iceberg-cs-04",
+    "title": "Multidimensional Aggregation with GROUPING SETS & ROLLUP",
+    "level": "advanced",
+    "category": "Aggregation",
+    "description": "Computing multi-level hierarchical sub-totals and cross-tabulations in a single physical data scan using GROUPING SETS and ROLLUP.",
+    "code": "-- Single-Pass Financial Revenue Rollup\n-- Hierarchy: Year -> Quarter -> Region -> Channel -> Total\n\nSELECT\n    CASE \n        WHEN GROUPING(r.region_name) = 1 THEN 'All Regions' \n        ELSE r.region_name \n    END AS region,\n    CASE \n        WHEN GROUPING(d.fiscal_year) = 1 THEN 'All Years' \n        ELSE CAST(d.fiscal_year AS VARCHAR(10)) \n    END AS fiscal_year,\n    CASE \n        WHEN GROUPING(c.channel_name) = 1 THEN 'All Channels' \n        ELSE c.channel_name \n    END AS sales_channel,\n    SUM(f.gross_revenue) AS total_gross_revenue,\n    SUM(f.net_revenue) AS total_net_revenue,\n    GROUPING_ID(r.region_name, d.fiscal_year, c.channel_name) AS aggregation_level_bitmap\nFROM dbo.fact_sales f\nINNER JOIN dbo.dim_date d ON f.date_key = d.date_key\nINNER JOIN dbo.dim_regions r ON f.region_key = r.region_key\nINNER JOIN dbo.dim_channels c ON f.channel_key = c.channel_key\nGROUP BY ROLLUP (\n    r.region_name,\n    d.fiscal_year,\n    c.channel_name\n)\nORDER BY \n    r.region_name, \n    d.fiscal_year, \n    c.channel_name;",
+    "notes": [
+      "ROLLUP generates hierarchical sub-totals in a single physical pass over source fact tables",
+      "GROUPING() detects whether a column is collapsed into a sub-total or represents a detail row",
+      "GROUPING_ID() emits an integer bitmask identifying the exact dimensional grouping level"
+    ],
+    "use_case": "Executive financial reporting, matrix balance sheets, and fast pre-aggregation for OLAP cubes."
+  },
+  {
+    "id": "sql-adv-copyinto-parquet",
+    "title": "Synapse Dedicated SQL Pool COPY INTO with Parquet & Error Logging",
+    "level": "advanced",
+    "category": "Bulk Ingestion",
+    "description": "Production-grade T-SQL pattern for high-throughput parallel bulk loading from ADLS Gen2 Parquet files into an MPP Clustered Columnstore table, featuring Managed Identity, column ordinal mapping, and quarantine error logging.",
+    "code": "-- =====================================================================\n-- Production COPY INTO Pipeline: ADLS Gen2 Parquet to Synapse Dedicated\n-- Scenario: EU BFSI Daily Transaction Settlement Ingestion (50M rows)\n-- =====================================================================\n\n-- 1. Ensure target table is optimized with Hash Distribution and Columnstore\nCREATE TABLE dbo.FactTransactions_Staging (\n    transaction_id      VARCHAR(64)     NOT NULL,\n    account_id          BIGINT          NOT NULL,\n    customer_id         BIGINT          NOT NULL,\n    transaction_amount  DECIMAL(18, 2)  NOT NULL,\n    currency_code       CHAR(3)         NOT NULL,\n    transaction_ts      DATETIME2(3)    NOT NULL,\n    ingest_batch_id     INT             DEFAULT 20240315\n)\nWITH (\n    DISTRIBUTION = HASH(account_id),\n    CLUSTERED COLUMNSTORE INDEX\n);\n\n-- 2. Execute parallel high-throughput COPY INTO\n-- Uses Azure Managed Identity (zero secrets embedded in code)\nCOPY INTO dbo.FactTransactions_Staging (\n    transaction_id      1,\n    account_id          2,\n    customer_id         3,\n    transaction_amount  4,\n    currency_code       5,\n    transaction_ts      6\n)\nFROM 'https://eubfsidatalakeprod.dfs.core.windows.net/curated/transactions/year=2024/month=03/*.parquet'\nWITH (\n    FILE_TYPE       = 'PARQUET',\n    CREDENTIAL      = (IDENTITY = 'Managed Identity'),\n    COMPRESSION     = 'snappy',\n    MAXERRORS       = 100,               -- Allow up to 100 corrupted records before rollback\n    ERRORFILE       = '/quarantine/errors_fact_txns_20240315/', -- Output directory in ADLS\n    AUTO_CREATE_TABLE = 'OFF'\n);\n\n-- 3. Validate row counts and verify zero memory spill across distributions\nSELECT \n    COUNT(*) AS total_loaded_rows,\n    MIN(transaction_ts) AS earliest_txn,\n    MAX(transaction_ts) AS latest_txn\nFROM dbo.FactTransactions_Staging;\n\n-- Check Columnstore row group health (aiming for ~1M rows per active rowgroup)\nSELECT \n    state_desc, \n    COUNT(*) AS row_group_count,\n    SUM(total_rows) AS total_rows,\n    SUM(size_in_bytes) / 1024 / 1024 AS total_size_mb\nFROM sys.pdw_nodes_column_store_row_groups\nWHERE object_id = OBJECT_ID('dbo.FactTransactions_Staging')\nGROUP BY state_desc;",
+    "notes": [
+      "Always map column ordinals explicitly (col 1, col 2) when source Parquet schema order might drift",
+      "Managed Identity eliminates Key Vault credential rotation overhead and secures network communication",
+      "MAXERRORS quarantines malformed records in the ERRORFILE storage path for automated DLQ inspection",
+      "Target table should be pre-created with HASH distribution to prevent expensive shuffle data movement post-load"
+    ],
+    "use_case": "Daily high-throughput bulk ingestion of 50M settled financial transactions from curated ADLS Gen2 Parquet files into Azure Synapse Dedicated SQL Pools for EU banking regulatory reporting."
+  },
+  {
+    "id": "sql-adv-openrowset-serverless",
+    "title": "Synapse Serverless T-SQL OPENROWSET with Parquet Pushdown",
+    "level": "advanced",
+    "category": "Data Lake Virtualization",
+    "description": "Querying raw and curated Parquet files directly in ADLS Gen2 using Synapse Serverless SQL OPENROWSET. Demonstrates column projection pushdown, filepath() partition pruning, and CETAS materialization.",
+    "code": "-- =====================================================================\n-- Synapse Serverless SQL: Querying Parquet Directly with Zero Infrastructure\n-- Scenario: Fraud Detection Analytics across multi-terabyte ADLS Lake\n-- =====================================================================\n\n-- 1. Direct query with column projection and partition pruning via filepath()\nSELECT\n    r.filepath(1) AS txn_year,\n    r.filepath(2) AS txn_month,\n    r.account_id,\n    COUNT(*) AS high_risk_count,\n    SUM(r.transaction_amount) AS total_flagged_eur\nFROM OPENROWSET(\n    BULK 'https://eubfsidatalakeprod.dfs.core.windows.net/curated/transactions/year=*/month=*/*.parquet',\n    FORMAT = 'PARQUET'\n) WITH (\n    account_id          BIGINT,\n    transaction_amount  DECIMAL(18, 2),\n    risk_score          TINYINT,\n    is_flagged          BIT\n) AS [r]\nWHERE\n    r.filepath(1) = '2024'               -- Partition pruning: only scans 2024 directories\n    AND r.filepath(2) IN ('01', '02', '03') -- Pruning Q1 months\n    AND r.is_flagged = 1\n    AND r.risk_score >= 8\nGROUP BY\n    r.filepath(1),\n    r.filepath(2),\n    r.account_id\nHAVING\n    SUM(r.transaction_amount) > 50000\nORDER BY\n    total_flagged_eur DESC;\n\n-- 2. CETAS: Materialize aggregated results directly back into curated Parquet\nCREATE EXTERNAL TABLE gold.Q1HighRiskSummary\nWITH (\n    LOCATION = 'gold/fraud_summaries/q1_2024/',\n    DATA_SOURCE = ADLSGen2_Curated_Source,\n    FILE_FORMAT = ParquetFormatSnappy\n)\nAS\nSELECT\n    account_id,\n    COUNT(*) AS total_txns,\n    SUM(transaction_amount) AS total_volume_eur\nFROM OPENROWSET(\n    BULK 'curated/transactions/year=2024/month=03/*.parquet',\n    DATA_SOURCE = 'ADLSGen2_Curated_Source',\n    FORMAT = 'PARQUET'\n) WITH (\n    account_id BIGINT,\n    transaction_amount DECIMAL(18,2)\n) AS [txns]\nGROUP BY account_id;",
+    "notes": [
+      "filepath(1), filepath(2) dynamically extract directory partition values without reading file contents",
+      "WITH clause enforces strict schema casting and tells serverless engine which exact column chunks to fetch",
+      "Serverless billing ($5/TB) is directly reduced by Parquet column projection and partition pruning",
+      "CETAS writes results in parallel as clean Snappy-compressed Parquet files ready for Power BI or downstream tools"
+    ],
+    "use_case": "Ad-hoc compliance investigation on 100TB of historical banking records in ADLS Gen2, achieving sub-10 second query execution without provisioning dedicated warehouse compute."
+  },
+  {
+    "id": "sql-adv-polybase-parquet",
+    "title": "PolyBase External Data Source, File Format & External Table Setup",
+    "level": "advanced",
+    "category": "Data Lake Virtualization",
+    "description": "Complete end-to-end DDL blueprint for configuring PolyBase to query and ingest Parquet files in Azure Synapse or SQL Server 2022, including master key, scoped credential, and CTAS ingestion.",
+    "code": "-- =====================================================================\n-- PolyBase Configuration Blueprint for Enterprise Parquet Ingestion\n-- =====================================================================\n\n-- 1. Create Database Master Key if not already present\nIF NOT EXISTS (SELECT * FROM sys.symmetric_keys WHERE name LIKE '%DatabaseMasterKey%')\n    CREATE MASTER KEY ENCRYPTION BY PASSWORD = 'SecureComplexMasterKey#2024!';\n\n-- 2. Create Database Scoped Credential using Managed Identity\nCREATE DATABASE SCOPED CREDENTIAL PolyBase_MSI_Cred\nWITH IDENTITY = 'Managed Identity';\n\n-- 3. Define External Data Source pointing to ADLS Gen2 container\nCREATE EXTERNAL DATA SOURCE ADLS_Curated_Lake\nWITH (\n    TYPE = HADOOP,\n    LOCATION = 'abfss://curated@eubfsidatalakeprod.dfs.core.windows.net',\n    CREDENTIAL = PolyBase_MSI_Cred\n);\n\n-- 4. Define External File Format for Snappy-compressed Parquet\nCREATE EXTERNAL FILE FORMAT Parquet_Snappy_Format\nWITH (\n    FORMAT_TYPE = PARQUET,\n    DATA_COMPRESSION = 'org.apache.hadoop.io.compress.SnappyCodec'\n);\n\n-- 5. Create External Table over ADLS Gen2 Parquet dataset\nCREATE EXTERNAL TABLE ext.FactTransactions (\n    transaction_id      VARCHAR(64)     NOT NULL,\n    account_id          BIGINT          NOT NULL,\n    transaction_amount  DECIMAL(18, 2)  NOT NULL,\n    currency_code       CHAR(3)         NOT NULL,\n    transaction_date    DATE            NOT NULL\n)\nWITH (\n    LOCATION = '/transactions/active/',\n    DATA_SOURCE = ADLS_Curated_Lake,\n    FILE_FORMAT = Parquet_Snappy_Format\n);\n\n-- 6. Ingest into internal Clustered Columnstore fact table via CTAS\nCREATE TABLE dbo.FactTransactions_Internal\nWITH (\n    DISTRIBUTION = HASH(account_id),\n    CLUSTERED COLUMNSTORE INDEX\n)\nAS\nSELECT * FROM ext.FactTransactions;",
+    "notes": [
+      "PolyBase requires all 3 foundation objects: Credential, Data Source, and File Format",
+      "FORMAT_TYPE = PARQUET automatically utilizes Snappy decompression natively",
+      "CTAS distributes the read across all 60 MPP compute nodes, transforming external files into native columnstore",
+      "For SQL Server 2022 on-premises, PolyBase connects to S3-compatible storage using S3 credentials"
+    ],
+    "use_case": "Enterprise hybrid data lake virtualization architecture allowing on-premises SQL Server 2022 and Synapse Dedicated Pools to ingest Azure Data Lake Parquet files directly via T-SQL."
+  },
+  {
+    "id": "sql-a-09",
+    "title": "Safe Chunked Batch Deletion Pattern",
+    "level": "advanced",
+    "category": "Production Operations & Maintenance",
+    "description": "Purges millions of historical records from high-throughput tables in iterative small chunks to prevent transaction log full errors and avoid table lock escalation.",
+    "code": "SET NOCOUNT ON;\nDECLARE @BatchSize INT = 5000;\nDECLARE @RowsDeleted INT = 1;\nDECLARE @TotalDeleted INT = 0;\n\nWHILE @RowsDeleted > 0\nBEGIN\n    BEGIN TRANSACTION;\n    \n    DELETE TOP (@BatchSize)\n    FROM dbo.fact_audit_log WITH (ROWLOCK)\n    WHERE log_date < DATEADD(month, -6, GETUTCDATE());\n    \n    SET @RowsDeleted = @@ROWCOUNT;\n    SET @TotalDeleted = @TotalDeleted + @RowsDeleted;\n    \n    COMMIT TRANSACTION;\n    \n    -- Optional: checkpoint log breath and reduce CPU throttling\n    WAITFOR DELAY '00:00:01';\nEND;\n\nPRINT CONCAT('Successfully deleted total records: ', @TotalDeleted);",
+    "notes": [
+      "Keeps transaction size strictly under 5,000 rows to prevent lock escalation from ROWLOCK to TABLOCK",
+      "Short transactions allow the database checkpoint engine to truncate the transaction log (.ldf)",
+      "WAITFOR DELAY yields CPU cycles back to concurrent OLTP workloads"
+    ],
+    "use_case": "Archiving historical telemetry, GDPR data deletion, and high-throughput production table maintenance without downtime."
+  },
+  {
+    "id": "sql-i-11",
+    "title": "7-Day Moving Average & Running Total Analytical Query",
+    "level": "intermediate",
+    "category": "Window Functions",
+    "description": "Calculates running cumulative revenue and a rolling 7-day moving average using explicit ROWS BETWEEN window frame specifications.",
+    "code": "SELECT \n    sale_date,\n    daily_revenue_eur,\n    -- Running Total: Cumulative sum from start to current row\n    SUM(daily_revenue_eur) OVER (\n        ORDER BY sale_date \n        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) AS running_total_revenue_eur,\n    -- 7-Day Moving Average: Current row plus previous 6 rows\n    AVG(daily_revenue_eur) OVER (\n        ORDER BY sale_date \n        ROWS BETWEEN 6 PRECEDING AND CURRENT ROW\n    ) AS moving_avg_7d_eur,\n    -- Moving 7-Day Total Transaction Count\n    COUNT(*) OVER (\n        ORDER BY sale_date \n        ROWS BETWEEN 6 PRECEDING AND CURRENT ROW\n    ) AS moving_window_count\nFROM dbo.fact_daily_sales_summary\nORDER BY sale_date;",
+    "notes": [
+      "Always specify ROWS BETWEEN rather than RANGE BETWEEN to guarantee predictable performance and avoid tie clumping",
+      "Notice that for the first 6 days of the dataset, AVG() smoothly averages available preceding rows (1 to 6 days)",
+      "Explicit frame prevents expensive tempdb spooling incurred by the default RANGE specification"
+    ],
+    "use_case": "Financial analytics, SaaS revenue run-rates, and smoothing noisy daily telemetry on the Azure SQL Silver reporting layer."
+  },
+  {
+    "id": "sql-i-12",
+    "title": "Engine-Agnostic Matrix Pivoting via Conditional Aggregation",
+    "level": "intermediate",
+    "category": "Aggregation & Grouping",
+    "description": "Transposes quarterly rows into structured columns without relying on vendor-specific PIVOT keywords, compatible across all relational and cloud platforms.",
+    "code": "SELECT \n    department_id,\n    fiscal_year,\n    SUM(CASE WHEN quarter = 'Q1' THEN revenue_eur ELSE 0 END) AS q1_revenue_eur,\n    SUM(CASE WHEN quarter = 'Q2' THEN revenue_eur ELSE 0 END) AS q2_revenue_eur,\n    SUM(CASE WHEN quarter = 'Q3' THEN revenue_eur ELSE 0 END) AS q3_revenue_eur,\n    SUM(CASE WHEN quarter = 'Q4' THEN revenue_eur ELSE 0 END) AS q4_revenue_eur,\n    SUM(revenue_eur) AS total_annual_revenue_eur\nFROM dbo.fact_department_financials\nGROUP BY department_id, fiscal_year\nORDER BY fiscal_year DESC, department_id ASC;",
+    "notes": [
+      "Works identically across SQL Server, PostgreSQL, MySQL, Oracle, Snowflake, BigQuery, and Spark SQL",
+      "Using SUM(CASE ...) is cleaner, faster, and more flexible than proprietary PIVOT syntax when combining multiple aggregations",
+      "Easily extended with FILTER (WHERE ...) clause in modern PostgreSQL / DuckDB"
+    ],
+    "use_case": "Financial quarterly rollups, cohort analysis, and transposing EAV (Entity-Attribute-Value) models for Power BI matrix visual consumption."
+  },
+  {
+    "id": "sql-a-10",
+    "title": "Azure Synapse Maximum Throughput Staging Ingestion Pattern",
+    "level": "architect",
+    "category": "Cloud MPP & Synapse",
+    "description": "Configures a dedicated staging table with Round-Robin distribution and Heap storage to achieve maximum ingestion throughput during ELT pipelines.",
+    "code": "-- Step 1: Create Staging Table with Round-Robin and Heap\nCREATE TABLE stg.orders_raw_ingest\nWITH (\n    DISTRIBUTION = ROUND_ROBIN,\n    HEAP\n)\nAS\nSELECT * FROM dbo.fact_orders WHERE 1 = 0;\n\n-- Step 2: High-speed ingestion via COPY INTO\nCOPY INTO stg.orders_raw_ingest\nFROM 'https://mystorageaccount.dfs.core.windows.net/landing/orders/*.parquet'\nWITH (\n    FILE_TYPE = 'PARQUET',\n    CREDENTIAL = (IDENTITY = 'Managed Identity')\n);\n\n-- Step 3: Insert into Production Clustered Columnstore Fact Table\nINSERT INTO prod.fact_orders (order_id, customer_id, order_date, total_amount_eur)\nSELECT order_id, customer_id, order_date, total_amount_eur\nFROM stg.orders_raw_ingest;\n\n-- Step 4: Fast truncate staging table\nTRUNCATE TABLE stg.orders_raw_ingest;",
+    "notes": [
+      "Round-Robin spreads data uniformly across all 60 distributions with zero hash calculation overhead",
+      "Heap storage avoids index maintenance and rowgroup compression overhead during bulk ingest",
+      "Bulk loading into staging before inserting into production Fact ensures clean transaction boundaries and simple retry logic"
+    ],
+    "use_case": "High-volume data warehouse ingestion pipelines handling gigabytes to terabytes per hour in Azure Synapse Analytics."
+  },
+  {
+    "id": "sql-a-11",
+    "title": "Mitigating Parameter Sniffing via OPTIMIZE FOR and RECOMPILE",
+    "level": "advanced",
+    "category": "Performance Tuning",
+    "description": "Hardens stored procedures against cached execution plan regressions caused by parameter sniffing across heavily skewed datasets.",
+    "code": "CREATE OR ALTER PROCEDURE dbo.usp_get_orders_by_status\n    @order_status VARCHAR(20)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    \n    -- Strategy 1: Standard query with OPTIMIZE FOR UNKNOWN\n    -- Generates a stable plan based on average statistical distribution\n    SELECT \n        order_id,\n        customer_id,\n        order_date,\n        total_amount_eur\n    FROM dbo.fact_orders\n    WHERE order_status = @order_status\n    OPTION (OPTIMIZE FOR (@order_status UNKNOWN));\n    \n    -- Strategy 2: For extreme cardinality differences, force statement-level recompile\n    -- SELECT * FROM dbo.fact_orders WHERE order_status = @order_status OPTION (RECOMPILE);\nEND;",
+    "notes": [
+      "OPTIMIZE FOR UNKNOWN instructs the query optimizer to use the density vector rather than sniffing the runtime value",
+      "OPTION (RECOMPILE) produces an optimal plan per call at the cost of a few milliseconds of CPU compilation time",
+      "Prevents production latency spikes where a 50ms procedure intermittently stalls for 60 seconds"
+    ],
+    "use_case": "Production OLTP APIs and ETL stored procedures filtering on volatile status or flag columns."
+  },
+  {
+    "id": "sql-a-12",
+    "title": "Deduplication with Earliest Record Preservation using CTE",
+    "level": "intermediate",
+    "category": "Data Quality & Cleansing",
+    "description": "Eliminates duplicate entities across business keys while preserving the earliest original record using ROW_NUMBER() and a Common Table Expression.",
+    "code": "WITH ranked_duplicates AS (\n    SELECT \n        customer_sk,\n        customer_id,\n        email,\n        created_at,\n        ROW_NUMBER() OVER (\n            PARTITION BY email \n            ORDER BY created_at ASC, customer_sk ASC\n        ) AS duplicate_rank\n    FROM dbo.dim_customers\n)\nDELETE FROM ranked_duplicates\nWHERE duplicate_rank > 1;\n\n-- Verify zero duplicates remain\nSELECT email, COUNT(*)\nFROM dbo.dim_customers\nGROUP BY email\nHAVING COUNT(*) > 1;",
+    "notes": [
+      "T-SQL and PostgreSQL allow direct DELETE operations through Common Table Expressions",
+      "ORDER BY created_at ASC preserves the first seen record; DESC would preserve the most recent record",
+      "For tables > 500,000 rows, combine with chunked deletion to prevent lock escalation"
+    ],
+    "use_case": "Silver-layer customer Master Data Management (MDM) deduplication and CRM reconciliation pipelines."
+  },
+  {
+    "id": "mssql-sargable-date-range",
+    "title": "SARGable Date Range Filtering vs Date Functions",
+    "level": "intermediate",
+    "category": "Query Optimization",
+    "description": "Demonstrates writing Search Argument Able (SARGable) date boundary queries that utilize B-tree index seeks rather than forcing full clustered index scans.",
+    "code": "-- ❌ Non-SARGable Antipattern (forces full clustered index scan)\nSELECT OrderID, CustomerID, OrderDate, TotalAmount\nFROM dbo.Orders\nWHERE YEAR(OrderDate) = 2024 AND MONTH(OrderDate) = 6;\n\n-- ✅ SARGable Production Pattern (enables logarithmic index seek)\nSELECT OrderID, CustomerID, OrderDate, TotalAmount\nFROM dbo.Orders\nWHERE OrderDate >= '2024-06-01' \n  AND OrderDate < '2024-07-01';",
+    "notes": [
+      "Wrapping OrderDate in YEAR() and MONTH() requires the engine to evaluate the scalar function for every row in the table.",
+      "Half-open interval (>= start AND < next_month) correctly handles datetime2 and datetime fractional second precision.",
+      "Saves 90%+ CPU time and disk I/O on tables exceeding 1 million rows."
+    ],
+    "use_case": "Production report and ETL queries filtering time-series or transactional records by month/year."
+  },
+  {
+    "id": "mssql-try-catch-transaction-template",
+    "title": "Production Stored Procedure Template with TRY...CATCH & RCSI",
+    "level": "advanced",
+    "category": "Stored Procedures & Concurrency",
+    "description": "Standard enterprise stored procedure template incorporating atomic transaction management, error throwing, and deadlock resilience.",
+    "code": "CREATE OR ALTER PROCEDURE dbo.TransferFunds\n    @SourceAccountID      INT,\n    @DestinationAccountID INT,\n    @Amount               DECIMAL(18, 2)\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SET XACT_ABORT ON; -- Automatically rolls back transaction if run-time error occurs\n\n    BEGIN TRY\n        BEGIN TRANSACTION;\n\n        -- Enforce uniform object access order (lock lower ID first to prevent deadlocks):\n        IF @SourceAccountID > @DestinationAccountID\n        BEGIN\n            -- Swap to guarantee uniform lock sequence:\n            DECLARE @TempID INT = @SourceAccountID;\n            SET @SourceAccountID = @DestinationAccountID;\n            SET @DestinationAccountID = @TempID;\n        END\n\n        UPDATE dbo.Accounts SET Balance = Balance - @Amount WHERE AccountID = @SourceAccountID;\n        UPDATE dbo.Accounts SET Balance = Balance + @Amount WHERE AccountID = @DestinationAccountID;\n\n        COMMIT TRANSACTION;\n    END TRY\n    BEGIN CATCH\n        IF @@TRANCOUNT > 0\n            ROLLBACK TRANSACTION;\n\n        -- Re-throw the original error with line number and state:\n        THROW;\n    END CATCH\nEND;",
+    "notes": [
+      "SET XACT_ABORT ON ensures orphaned locks are released if connection aborts.",
+      "Locking accounts in uniform numerical order mathematically prevents cyclic deadlock chains.",
+      "Structured THROW preserves original error number, severity, and call stack."
+    ],
+    "use_case": "High-throughput financial and transactional processing procedures."
+  },
+  {
+    "id": "mssql-gaps-and-islands-streaks",
+    "title": "Gaps & Islands Consecutive Sequence Analysis",
+    "level": "advanced",
+    "category": "Analytical Window Functions",
+    "description": "Identifies contiguous active streaks (e.g. users logging in >= 3 consecutive days) using the Date - ROW_NUMBER() island grouping invariant.",
+    "code": "WITH DailyLogins AS (\n    SELECT DISTINCT UserID, CAST(LoginTime AS DATE) AS LoginDate\n    FROM dbo.UserActivity\n),\nIslandGrouped AS (\n    SELECT \n        UserID,\n        LoginDate,\n        -- The invariant: Date - RowNumber produces a static anchor for consecutive days:\n        DATEADD(day, -ROW_NUMBER() OVER (PARTITION BY UserID ORDER BY LoginDate), LoginDate) AS IslandAnchor\n    FROM DailyLogins\n)\nSELECT \n    UserID,\n    MIN(LoginDate) AS StreakStart,\n    MAX(LoginDate) AS StreakEnd,\n    COUNT(*)       AS ConsecutiveDays\nFROM IslandGrouped\nGROUP BY UserID, IslandAnchor\nHAVING COUNT(*) >= 3\nORDER BY UserID, StreakStart;",
+    "notes": [
+      "DISTINCT in CTE ensures duplicate logins on the same calendar day do not corrupt the sequence.",
+      "DATEADD(day, -rn, date) evaluates in a single pass without expensive self-joins.",
+      "Applicable to sensor telemetry uptime, recurring billing streaks, and gaming engagement."
+    ],
+    "use_case": "Product engagement tracking, customer loyalty gamification, and machine sensor SLA monitoring."
+  },
+  {
+    "id": "mssql-cardinality-estimator-feedback",
+    "title": "Configuring Legacy Cardinality Estimation & Hints",
+    "level": "architect",
+    "category": "Query Engine Internals",
+    "description": "Techniques to resolve query plan regressions caused by the post-2014 Cardinality Estimator at database, session, and query levels.",
+    "code": "-- 1. Database Scoped Configuration (Fixes regressions across entire database):\nALTER DATABASE SCOPED CONFIGURATION \nSET LEGACY_CARDINALITY_ESTIMATION = ON;\n\n-- 2. Single-Query Targeted Hint (Preserves modern CE for other queries):\nSELECT \n    c.CustomerName,\n    o.OrderID,\n    o.TotalAmount\nFROM dbo.Customers c\nINNER JOIN dbo.Orders o ON c.CustomerID = o.CustomerID\nWHERE c.City = 'Seattle' AND c.PostalCode = '98101'\nOPTION (USE HINT('FORCE_LEGACY_CARDINALITY_ESTIMATION'));\n\n-- 3. Verify Query Store Plan Forcing:\nSELECT q.query_id, p.plan_id, p.is_forced_plan\nFROM sys.query_store_query q\nJOIN sys.query_store_plan p ON q.query_id = p.query_id\nWHERE p.is_forced_plan = 1;",
+    "notes": [
+      "Modern CE assumes predicate independence, underestimating row counts for correlated columns.",
+      "Underestimation prompts the optimizer to select Nested Loops with row lookups over Hash Joins.",
+      "Database-scoped configuration isolates the setting without requiring server-wide trace flag 9481."
+    ],
+    "use_case": "Migrating mission-critical databases from SQL Server 2008/2012 to 2019/2022 without query timeouts."
+  },
+  {
+    "id": "mssql-rcsi-snapshot-isolation",
+    "title": "Enabling Read Committed Snapshot Isolation (RCSI)",
+    "level": "architect",
+    "category": "Concurrency & Locking",
+    "description": "Enables statement-level optimistic concurrency in SQL Server to completely eliminate reader-writer blocking.",
+    "code": "-- Step 1: Terminate active connections and activate RCSI:\nALTER DATABASE CoreBanking\nSET READ_COMMITTED_SNAPSHOT ON\nWITH ROLLBACK IMMEDIATE;\n\n-- Step 2: Verify database isolation state:\nSELECT \n    name,\n    is_read_committed_snapshot_on,\n    snapshot_isolation_state_desc\nFROM sys.databases\nWHERE name = 'CoreBanking';\n\n-- Step 3: Monitor Persistent Version Store (PVS) memory:\nSELECT \n    db_name(database_id) AS DatabaseName,\n    pvs_in_row_version_store_size_kb,\n    pvs_off_row_version_store_size_kb\nFROM sys.dm_tran_persistent_version_store_stats\nWHERE database_id = DB_ID('CoreBanking');",
+    "notes": [
+      "Readers do not acquire Shared (S) locks, so they never block concurrent exclusive (X) update locks.",
+      "Does not require modifying query syntax (unlike manual SNAPSHOT isolation or NOLOCK).",
+      "SQL Server 2019+ utilizes Persistent Version Store (PVS) inside the user database, reducing TempDB overhead."
+    ],
+    "use_case": "High-throughput mixed OLTP and operational reporting databases suffering from blocking."
+  }
+]

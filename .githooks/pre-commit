@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Managed by scripts/install-hooks.sh
+set -u
+export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.local/bin:$PATH"
+if command -v gitleaks >/dev/null 2>&1; then
+  if gitleaks git --help >/dev/null 2>&1; then
+    gitleaks git --pre-commit --staged --redact -v || {
+      echo "gitleaks blocked this commit (use a reviewed allowlist entry for false positives)"; exit 1; }
+  else
+    gitleaks protect --staged --redact -v || {
+      echo "gitleaks blocked this commit (use a reviewed allowlist entry for false positives)"; exit 1; }
+  fi
+else
+  echo "[hook] gitleaks not installed; install it (brew install gitleaks) - CI will still scan"
+fi
+max=$((2500*1024))
+while IFS= read -r -d '' f; do
+  size="$(git cat-file -s ":$f" 2>/dev/null || echo 0)"
+  if [ "$size" -gt "$max" ]; then
+    echo "[hook] $f ($size bytes) exceeds 2500kb; use release assets or LFS"
+    exit 1
+  fi
+done < <(git diff --cached --name-only -z --diff-filter=A)
+exit 0

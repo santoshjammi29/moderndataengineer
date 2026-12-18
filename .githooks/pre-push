@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "▶ [pre-push] Running moderndataengineer local CI gate..."
+
+npm run lint
+npm run typecheck
+npm run content:validate
+npm test
+npm run check:no-pdfs
+
+# Detect if navigation, redirects, or E2E specs changed in outgoing commits
+CHANGED_FILES=$(git diff --name-only origin/main...HEAD 2>/dev/null || git diff --name-only HEAD~1..HEAD 2>/dev/null || true)
+if echo "$CHANGED_FILES" | grep -qE '^(next\.config\.ts|e2e/|src/components/Navbar|src/components/Shell|src/app/layout\.tsx)'; then
+  echo "▶ [pre-push] Navigation / redirect / E2E files changed — running Next.js build & Playwright E2E..."
+  NODE_OPTIONS="--max-old-space-size=4096" npm run content:shard
+  NODE_OPTIONS="--max-old-space-size=4096" npm run build:next
+  npm run test:e2e
+fi
+
+echo "✓ [pre-push] All moderndataengineer local CI gates passed!"

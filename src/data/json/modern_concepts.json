@@ -1,0 +1,516 @@
+[
+  {
+    "id": "mc-01",
+    "title": "CAP & PACELC Theorem in Modern Data Stores",
+    "subdomain": "dist-sys",
+    "difficulty": "HARD",
+    "summary": "In a network partition (P), trade off Availability (A) vs Consistency (C). PACELC extends this: Else (E), trade off Latency (L) vs Consistency (C).",
+    "details": "CAP applies during network partitions. PACELC handles normal operation: if no partition, choose between Latency and Consistency. Distributed warehouses like Snowflake prioritize strong consistency (C) while streaming engines like Kafka tune replica acks (acks=all vs acks=1) for latency vs safety.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by CAP & PACELC Theorem in Modern Data Stores (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-02",
+    "title": "Parquet Vectorized Decoding & Predicate Pushdown",
+    "subdomain": "storage-formats",
+    "difficulty": "MEDIUM",
+    "summary": "SIMD-accelerated column decoding combined with metadata-driven row group skipping via min/max stats.",
+    "details": "Parquet files store min/max statistics per row group and column chunk. Engines like Photon or DuckDB read row group metadata to skip non-matching chunks before loading data, and use SIMD vector instructions to decode dictionary-encoded values directly into CPU registers.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Parquet Vectorized Decoding & Predicate Pushdown (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-03",
+    "title": "Apache Iceberg Hidden Partitioning & Manifest List Architecture",
+    "subdomain": "storage-formats",
+    "difficulty": "HARD",
+    "summary": "Decouples table partitioning from physical directory structures, avoiding hive-style column path rewrites.",
+    "details": "Iceberg uses a tree of metadata files: snapshot -> manifest list -> manifest files -> data files. Partition transforms (hours, days, bucket, truncate) are tracked in metadata, allowing queries to prune partitions without requiring users to supply explicit partition columns in WHERE clauses.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Apache Iceberg Hidden Partitioning & Manifest List Architecture (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-04",
+    "title": "Spark 4.0 AQE Dynamic Shuffle Coalescing & Skew Join Mitigation",
+    "subdomain": "compute-engines",
+    "difficulty": "HARD",
+    "summary": "Runtime query plan adjustments based on actual shuffle statistics collected during stage execution.",
+    "details": "Adaptive Query Execution (AQE) dynamically merges small post-shuffle partitions into optimal 64MB–128MB tasks, converts sort-merge joins to broadcast hash joins when build-side stats drop below threshold, and splits skewed partitions into sub-partitions to prevent single-straggler tasks.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Spark 4.0 AQE Dynamic Shuffle Coalescing & Skew Join Mitigation (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-05",
+    "title": "Databricks Serverless Compute & Photon Vectorized C++ Engine",
+    "subdomain": "serverless-arch",
+    "difficulty": "ARCHITECT",
+    "summary": "Instant-on, fully managed C++ query engine separating cluster provisioning from SQL execution.",
+    "details": "Databricks Serverless SQL delegates cluster lifecycle management to a warm pool. Photon, a native C++ engine, bypasses JVM GC overhead by executing vectorized operations over columnar memory layouts (Arrow/UnsafeRow) using hardware-level SIMD instructions.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Databricks Serverless Compute & Photon Vectorized C++ Engine (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-06",
+    "title": "Structured Streaming Watermarking & Allowed Lateness",
+    "subdomain": "streaming-cdc",
+    "difficulty": "HARD",
+    "summary": "Threshold specifying how far event-time can lag behind maximum observed event-time before data is dropped.",
+    "details": "Watermarks track maximum event time seen minus delay threshold. State for windows older than (max_event_time - watermark) is safely garbage collected from state stores (HDFS/RocksDB), enforcing state bounds in continuous aggregations.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Structured Streaming Watermarking & Allowed Lateness (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-07",
+    "title": "Delta Lake Deletion Vectors (DV) vs Copy-on-Write (CoW)",
+    "subdomain": "lakehouse-formats",
+    "difficulty": "HARD",
+    "summary": "Bitmaps indicating soft-deleted rows without rewriting 500MB Parquet files on every UPDATE/DELETE statement.",
+    "details": "CoW rewrites the entire Parquet file when a single row changes. Deletion Vectors write small standalone inline or sidecar bitmap files marking row positions as deleted, deferring physical file compaction until OPTIMIZE / VACUUM runs.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Delta Lake Deletion Vectors (DV) vs Copy-on-Write (CoW) (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-08",
+    "title": "Data Mesh Federated Governance & Data Product Contracts (ODCS)",
+    "subdomain": "data-mesh",
+    "difficulty": "ARCHITECT",
+    "summary": "Domain-owned data products bound by machine-readable contracts defining schemas, SLAs, and semantics.",
+    "details": "Data contracts (using Open Data Contract Standard - ODCS) define input/output schemas, freshness SLAs, quality expectations, and access roles. CI/CD pipelines run automated contract validation tests before merging domain code.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Data Mesh Federated Governance & Data Product Contracts (ODCS) (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-09",
+    "title": "Unity Catalog 3-Level Namespace & Attribute-Based Access Control (ABAC)",
+    "subdomain": "security-gov",
+    "difficulty": "ARCHITECT",
+    "summary": "Centralized catalog.schema.table hierarchy enforcing uniform row/column-level security across multi-cloud clusters.",
+    "details": "Unity Catalog replaces legacy Hive metastores with a catalog.schema.table namespace. Tag-based ABAC policies automatically mask sensitive columns (e.g. PII, SSN) across Spark, Databricks SQL, and Python without duplicating grant statements.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Unity Catalog 3-Level Namespace & Attribute-Based Access Control (ABAC) (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-10",
+    "title": "Apache Airflow 3.0 Asset-Driven Scheduling & Deferrable Operators",
+    "subdomain": "orchestration",
+    "difficulty": "MEDIUM",
+    "summary": "Event-driven DAG execution based on data dataset updates alongside non-blocking async task execution.",
+    "details": "Airflow 3.0 replaces traditional cron execution with Asset triggers (e.g. Asset(\"s3://bucket/raw/\")). Deferrable operators release worker slots to Triggerer processes while waiting for external jobs (EMR, Databricks, Snowflake) to complete.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Apache Airflow 3.0 Asset-Driven Scheduling & Deferrable Operators (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-11",
+    "title": "FinOps DBU/Credit Allocation & Query Result Cache Reuse",
+    "subdomain": "finops",
+    "difficulty": "ARCHITECT",
+    "summary": "Granular cloud data warehouse cost tracking paired with deterministic query result caching.",
+    "details": "FinOps attributes cloud compute meters (Databricks DBUs, Snowflake Credits, BigQuery Slots) to cost centers using workload tags. Query result caching reuses pre-computed outputs when underlying data files have not changed.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by FinOps DBU/Credit Allocation & Query Result Cache Reuse (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-12",
+    "title": "Databricks Asset Bundles (DABs) & Declarative DataOps Pipelines",
+    "subdomain": "devops-dataops",
+    "difficulty": "HARD",
+    "summary": "Infrastructure-as-Code for data pipelines defining jobs, DLT pipelines, and permissions in YAML.",
+    "details": "DABs allow engineers to version control data infrastructure in Git. Running `databricks bundle deploy -e prod` compiles resources into Terraform or REST API payloads to provision environments reproducibly.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Databricks Asset Bundles (DABs) & Declarative DataOps Pipelines (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-13",
+    "title": "Model Context Protocol (MCP) & Lakehouse RAG Vector Search",
+    "subdomain": "ai-llm-native",
+    "difficulty": "ARCHITECT",
+    "summary": "Open protocol connecting LLMs directly to enterprise vector indexes and real-time SQL tools.",
+    "details": "MCP provides a standardized JSON-RPC interface allowing AI agents (like Claude or Gemini) to query Delta Vector Search indexes, invoke Spark jobs, and read Unity Catalog lineage securely without custom API wrappers.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Model Context Protocol (MCP) & Lakehouse RAG Vector Search (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-14",
+    "title": "OpenLineage & Spark UI DAG Task Skew Diagnostics",
+    "subdomain": "observability",
+    "difficulty": "MEDIUM",
+    "summary": "Automated extraction of end-to-end data lineage coupled with Spark History task distribution analysis.",
+    "details": "OpenLineage emits real-time execution events (input datasets, output schemas, job durations) to platforms like Marquez or Atlan. Spark UI task metrics identify data skew when 99th percentile task duration severely exceeds median duration.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by OpenLineage & Spark UI DAG Task Skew Diagnostics (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-15",
+    "title": "Power BI Direct Lake Mode: In-Memory VertiPaq Paging",
+    "subdomain": "lakehouse-formats",
+    "difficulty": "ARCHITECT",
+    "summary": "Semantic model connectivity where VertiPaq directly reads Delta Parquet columnar files from OneLake into RAM on demand with zero refresh lag.",
+    "details": "Direct Lake solves the classic trade-off between Import mode (fast, but 24hr stale cache lag and memory ceilings) and DirectQuery mode (real-time, but slow SQL query translation). Direct Lake delivers in-memory query performance on multi-billion row tables while reflecting data modifications instantly when upstream Spark or Warehouse jobs commit.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Power BI Direct Lake Mode: In-Memory VertiPaq Paging (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-16",
+    "title": "Fabric Capacity Smoothing & Bursting 24-Hour Windows",
+    "subdomain": "serverless-arch",
+    "difficulty": "ARCHITECT",
+    "summary": "Capacity allocation algorithm averaging background compute consumption over a 24-hour moving window to prevent job throttling during heavy batch spikes.",
+    "details": "Fabric smooths heavy batch tasks (Spark notebooks, Data Factory pipelines) across 24 hours, so a 15-minute high-CPU pipeline does not exhaust capacity or cause interactive Power BI dashboards to freeze. Capacity bursting allows jobs to temporarily draw additional Capacity Units (CUs) if the overall tenant is under-utilized.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Fabric Capacity Smoothing & Bursting 24-Hour Windows (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-17",
+    "title": "Cosmos DB Request Units (RU/s) & Analytical Store (HTAP)",
+    "subdomain": "dist-sys",
+    "difficulty": "ARCHITECT",
+    "summary": "Compute currency of Cosmos DB and its zero-RU analytical store enabling real-time analytics without impacting transactional throughput.",
+    "details": "In Cosmos DB, 1 point read costs 1 RU, while writes cost 5-10 RUs due to 4-replica quorum consensus and automatic index inversion. Enabling Cosmos DB Analytical Store performs lock-free background sync to a columnar Parquet format in <2 minutes, allowing Synapse Serverless or Fabric to query operational data with zero transactional RU impact.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Cosmos DB Request Units (RU/s) & Analytical Store (HTAP) (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-18",
+    "title": "ScyllaDB C++ Seastar Asynchronous Engine vs JVM Cassandra",
+    "subdomain": "compute-engines",
+    "difficulty": "ARCHITECT",
+    "summary": "Why C++ thread-per-core architecture eliminates JVM Garbage Collection pauses, delivering sub-millisecond p99 latencies at 100K+ writes/sec.",
+    "details": "Apache Cassandra written in Java suffers from JVM stop-the-world GC pauses under heavy write loads. ScyllaDB rewrote the Cassandra engine in C++ using the Seastar asynchronous framework, utilizing a shared-nothing thread-per-core design that bypasses OS context switches and locks, maintaining consistent sub-millisecond tail latencies.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by ScyllaDB C++ Seastar Asynchronous Engine vs JVM Cassandra (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-19",
+    "title": "Vector Indexing Architecture: HNSW vs IVF in Enterprise RAG",
+    "subdomain": "ai-llm-native",
+    "difficulty": "ARCHITECT",
+    "summary": "The algorithmic trade-off between search recall accuracy, query latency, and RAM memory consumption for GenAI RAG applications.",
+    "details": "HNSW (Hierarchical Navigable Small World) constructs a multi-layered geometric graph, enabling sub-5ms search latencies and 98%+ recall by navigating skip-list style connections; however, the graph must reside entirely in RAM. IVF (Inverted File Index) partitions vector space into Voronoi cells via k-means clustering, requiring significantly less memory but suffering lower recall.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Vector Indexing Architecture: HNSW vs IVF in Enterprise RAG (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-20",
+    "title": "In-Process Analytics Revolution: DuckDB + Polars via Apache Arrow Zero-Copy",
+    "subdomain": "compute-engines",
+    "difficulty": "ARCHITECT",
+    "summary": "Replacing distributed Spark clusters with single-node vectorized engines for sub-500GB datasets, exchanging memory via Apache Arrow zero-copy.",
+    "details": "For workloads under 500GB, distributed clusters spend more time on network serialization, task scheduling, and node coordination than actual data processing. Polars uses multi-threaded Rust execution to saturate all machine cores, while DuckDB provides an embedded SQL OLAP engine. Interoperability via the Apache Arrow C Data Interface allows zero-copy DataFrame sharing, cutting costs by 90%.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by In-Process Analytics Revolution: DuckDB + Polars via Apache Arrow Zero-Copy (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-21",
+    "title": "Delta Lake Universal Format (UniForm) & Multi-Catalog Federation",
+    "subdomain": "lakehouse-formats",
+    "difficulty": "ARCHITECT",
+    "summary": "Generate Apache Iceberg and Hudi metadata asynchronously on Delta tables, enabling Snowflake, Trino, and BigQuery to read Delta tables natively with zero data copying.",
+    "details": "UniForm writes Delta Parquet data files once, and generates Iceberg metadata (metadata.json, manifest lists, manifest files) asynchronously in the background. Engines without native Delta support (e.g. Snowflake Iceberg tables, AWS Athena, Google BigQuery BigLake) read the table as if it were pure Iceberg, eliminating dual-ingestion pipelines and petabyte storage duplication.",
+    "keyMechanisms": [
+      "Zero-Copy Multi-Format Metadata Generation (Delta + Iceberg metadata tree)",
+      "Uniform Iceberg REST Catalog sync via Unity Catalog or Snowflake External Catalogs",
+      "Asynchronous metadata conversion without blocking primary Delta writer transactions",
+      "Automatic column mapping and schema evolution synchronization across formats"
+    ],
+    "failureModes": [
+      "Metadata generation lag causing external Iceberg readers to see slightly older snapshots",
+      "Unsupported advanced Delta features (e.g. complex nested liquid clustering or proprietary codecs) causing Iceberg read failures"
+    ],
+    "tradeoffs": "Zero storage duplication and cross-engine portability at the cost of slight metadata sync latency (typically 1-5 seconds) for external Iceberg readers.",
+    "codeSnippet": "ALTER TABLE silver.customer_360 SET TBLPROPERTIES (\n  'delta.universalFormat.enabledFormats' = 'iceberg'\n);",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Delta Lake Universal Format (UniForm) & Multi-Catalog Federation (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-22",
+    "title": "Apache Iceberg v2/v3 Delete Files & Puffin Statistical Indexing",
+    "subdomain": "storage-formats",
+    "difficulty": "HARD",
+    "summary": "Row-level mutations via Position Deletes vs Equality Deletes, indexed with Puffin format for hyper-efficient file skipping and Bloom filters.",
+    "details": "Iceberg v2 introduced row-level deletes without copying unaffected rows. Position deletes store file path and row offset, optimal for batch upserts; equality deletes store deleted column values, ideal for real-time streaming CDC. Puffin files store Theta sketches for distinct counts and Bloom filters for high-selectivity point lookups directly within metadata manifests.",
+    "keyMechanisms": [
+      "Position Delete Files: (file_path, pos) pairs evaluated at scan time",
+      "Equality Delete Files: predicate-based matching during vectorized scan",
+      "Puffin File Format: binary container for Theta Sketches & Bloom filters",
+      "Compaction rewrite actions (rewrite_data_files) to reconcile deletes into clean Parquet"
+    ],
+    "failureModes": [
+      "Read-amplification explosion when thousands of uncompacted delete files accumulate",
+      "Memory pressure on query engines evaluating deep equality delete sets during joins"
+    ],
+    "tradeoffs": "Blazing-fast write throughput for streaming ingestion vs increased scan overhead until maintenance compaction executes.",
+    "codeSnippet": "-- Trigger Iceberg maintenance rewrite to merge delete files\nCALL iceberg_catalog.system.rewrite_data_files(\n  table => 'gold.orders',\n  strategy => 'binpack',\n  options => map('delete-file-threshold', '5')\n);",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Apache Iceberg v2/v3 Delete Files & Puffin Statistical Indexing (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-23",
+    "title": "Apache Paimon Streaming Lakehouse Real-Time Primary Key Engine",
+    "subdomain": "streaming-cdc",
+    "difficulty": "ARCHITECT",
+    "summary": "Log-Structured Merge-tree (LSM) architecture implemented on top of object storage, delivering sub-second real-time streaming updates and CDC ingestion for Flink and Spark.",
+    "details": "Traditional lakehouse formats (Delta, Iceberg) struggle with million-event/sec CDC upserts due to file rewrite amplification. Apache Paimon applies LSM-tree principles to cloud object storage: writes append to MemTable/Changelog, flush to Level-0 files, and merge hierarchically in background compaction, allowing Apache Flink to execute streaming MERGEs with ultra-low latency.",
+    "keyMechanisms": [
+      "LSM-Tree storage hierarchy on S3/ADLS/GCS",
+      "Changelog Producer generating (INSERT, UPDATE_BEFORE, UPDATE_AFTER, DELETE) streams",
+      "Vectorized Parquet / ORC columnar file storage with min/max zone maps",
+      "Partial-update and aggregation merge engines for real-time dimensional consolidation"
+    ],
+    "failureModes": [
+      "LSM write stalls when background compaction falls behind high streaming ingest rates",
+      "High S3 LIST/PUT API costs if small file compaction is misconfigured"
+    ],
+    "tradeoffs": "Sub-minute real-time upsert throughput on object storage vs required understanding of LSM level compaction dynamics.",
+    "codeSnippet": "CREATE TABLE paimon_catalog.cdc_db.orders (\n  order_id BIGINT PRIMARY KEY NOT ENFORCED,\n  amount DECIMAL(10,2),\n  order_time TIMESTAMP(3)\n) WITH (\n  'bucket' = '4',\n  'changelog-producer' = 'lookup'\n);",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Apache Paimon Streaming Lakehouse Real-Time Primary Key Engine (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-24",
+    "title": "LanceDB & Multimodal Vector Storage Format",
+    "subdomain": "ai-llm-native",
+    "difficulty": "ARCHITECT",
+    "summary": "Serverless, zero-infrastructure columnar vector format designed for AI and LLMs, leveraging Inverted File Disk-ANN indexing for billion-scale embeddings.",
+    "details": "Unlike traditional vector databases that require heavy constantly-running server clusters, Lance is an open-source columnar data format optimized for ML and multimodal data. LanceDB uses Lance format to store high-dimensional vectors (e.g. 1536-dim OpenAI, 3072-dim Gemini) directly on cloud storage with sub-millisecond random access and disk-backed IVF-PQ indexing.",
+    "keyMechanisms": [
+      "Zero-Copy Disk-backed Vector Retrieval without loading full index into RAM",
+      "IVF-PQ (Inverted File Product Quantization) vector compression",
+      "Full ACID compliance with append, update, delete, and time-travel snapshots",
+      "Native zero-copy interoperability with Apache Arrow and Polars"
+    ],
+    "failureModes": [
+      "Recall degradation if Product Quantization sub-vectors are over-compressed",
+      "Cold-start latency on remote object storage without local NVMe disk caching"
+    ],
+    "tradeoffs": "Massive infrastructure cost savings (serverless on S3/ADLS) vs slightly higher p99 search latency compared to pure in-RAM indices (Milvus/Pinecone).",
+    "codeSnippet": "import lancedb\ndb = lancedb.connect('s3://my-lakehouse-bucket/vectors')\ntbl = db.create_table('doc_embeddings', data=df, mode='overwrite')\ntbl.create_index(metric='cosine', num_partitions=256, num_sub_vectors=96)",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by LanceDB & Multimodal Vector Storage Format (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-25",
+    "title": "Apache Arrow C Data Interface & Zero-Copy Polyglot Transfers",
+    "subdomain": "compute-engines",
+    "difficulty": "HARD",
+    "summary": "C-ABI standard enabling runtime memory buffer sharing between Python, Rust, C++, Java, and DuckDB with 0% serialization overhead.",
+    "details": "Historically, passing data between PySpark, DuckDB, Polars, and Pandas required serializing into CSV/Parquet or socket buffers. The Apache Arrow C Data Interface exposes standard C structs (ArrowSchema and ArrowArray) that allow one library to pass pointer references to columnar memory directly to another library without copying a single byte.",
+    "keyMechanisms": [
+      "Standardized C ABI structs: struct ArrowArray and struct ArrowSchema",
+      "PyCapsule interface for clean runtime ownership transfer and garbage collection",
+      "Unified Columnar Memory layout across CPUs, GPUs, and SIMD registers",
+      "Sub-millisecond bridge between Python data science and Rust/C++ high-performance runtimes"
+    ],
+    "failureModes": [
+      "Segmentation faults if memory buffers are deallocated by producer while consumer is reading",
+      "Schema type mismatch during unvalidated pointer casting across foreign function interfaces"
+    ],
+    "tradeoffs": "Instantaneous zero-overhead memory exchange vs strict enforcement of standard Arrow memory layout constraints.",
+    "codeSnippet": "# Zero-copy conversion between Polars and DuckDB via Arrow C Interface\nimport polars as pl\nimport duckdb\n\ndf_polars = pl.read_parquet('orders.parquet')\n# DuckDB queries polars DataFrame in-place via zero-copy Arrow scan\nresult = duckdb.query('SELECT order_id, SUM(amount) FROM df_polars GROUP BY 1').pl()",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Apache Arrow C Data Interface & Zero-Copy Polyglot Transfers (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-26",
+    "title": "Serverless SQL Warm Pools, Spot Arbitrage & Instant Auto-Suspension FinOps",
+    "subdomain": "finops",
+    "difficulty": "ARCHITECT",
+    "summary": "FinOps architecture leveraging warm pre-warmed container pools, cloud spot instance arbitrage, and 60-second auto-suspend timers to slash idle warehouse bills.",
+    "details": "Traditional cloud data warehouses run compute clusters continuously, charging thousands of dollars per month even during idle night hours. Modern serverless architectures (Databricks Serverless SQL, Snowflake Virtual Warehouses, Fabric On-Demand) maintain encrypted warm worker pools that instantiate in <2 seconds, execute query tasks, and automatically suspend after 60-120 seconds of inactivity.",
+    "keyMechanisms": [
+      "Warm container pools eliminating 5-minute VM provisioning delays",
+      "Spot instance node arbitrage for fault-tolerant batch transformations",
+      "Aggressive auto-suspend timeouts (60 seconds) for ad-hoc business analyst warehouses",
+      "Query result caching preventing redundant compute spending on repeated dashboard refreshes"
+    ],
+    "failureModes": [
+      "Thrashing: warehouse repeatedly suspending and resuming every 2 minutes due to scattered single queries",
+      "Cold-start latency impact on real-time interactive user-facing dashboards"
+    ],
+    "tradeoffs": "Up to 80% reduction in cloud compute spend vs potential 2-second warm-up latency on first morning queries.",
+    "codeSnippet": "-- Snowflake auto-suspend after 60 seconds of idle time\nALTER WAREHOUSE analytics_wh SET \n  AUTO_SUSPEND = 60 \n  AUTO_RESUME = TRUE \n  MIN_CLUSTER_COUNT = 1 \n  MAX_CLUSTER_COUNT = 5;",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Serverless SQL Warm Pools, Spot Arbitrage & Instant Auto-Suspension FinOps (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-27",
+    "title": "Multi-Engine Optimistic Concurrency Control (OCC) & Conflict Resolution",
+    "subdomain": "dist-sys",
+    "difficulty": "ARCHITECT",
+    "summary": "How Delta Lake, Iceberg, and modern catalogs handle simultaneous write operations from Spark, Flink, and SQL engines without locking tables.",
+    "details": "OCC assumes that concurrent transactions rarely modify the exact same files or partitions. Each writer checks out the current table snapshot, prepares modified data files in parallel, and attempts to commit atomic commit records. If a collision is detected (e.g. two writers updating partition date='2026-11-01'), the catalog checks whether changes are disjoint; if conflicting, the second writer retries automatically.",
+    "keyMechanisms": [
+      "Atomic Commit Protocol: Object storage conditional PUT (e.g. PutObject with if-none-match)",
+      "Conflict Detection Matrix: Append vs Overwrite vs Delete vs Metadata updates",
+      "Automated Exponential Backoff and Snapshot Rebase Retries",
+      "Catalog-level locking mechanisms (DynamoDB lock, Hive Lock, or REST Catalog atomicity)"
+    ],
+    "failureModes": [
+      "Commit collision storms under thousands of concurrent unbatched streaming writes",
+      "Silent data duplication if storage backend does not guarantee mutual exclusion on file creation"
+    ],
+    "tradeoffs": "High concurrency write throughput without lock contention vs retry latency overhead under heavy row-level write contention.",
+    "codeSnippet": "-- Delta conflict mitigation: batch streaming writes into micro-batches\ndf.writeStream \\\n  .format('delta') \\\n  .option('checkpointLocation', '/checkpoints/events') \\\n  .trigger(processingTime='10 seconds') \\\n  .start('/lakehouse/silver/events')",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Multi-Engine Optimistic Concurrency Control (OCC) & Conflict Resolution (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-28",
+    "title": "Cross-Cloud OneLake Shortcuts & Remote Distributed Cache Acceleration",
+    "subdomain": "lakehouse-formats",
+    "difficulty": "ARCHITECT",
+    "summary": "Unified virtualization pointers connecting AWS S3, Google Cloud Storage, and Azure ADLS Gen2 directly into Microsoft Fabric OneLake without data movement.",
+    "details": "OneLake Shortcuts act as symbolic links across cloud providers. Instead of building ETL extract jobs that copy petabytes from AWS S3 or Snowflake into Azure, engineers create a shortcut pointing to s3://company-prod-bucket. The Fabric analytical engine reads the remote data files through an intelligent regional distributed cache layer, minimizing cross-cloud egress costs.",
+    "keyMechanisms": [
+      "OneLake Symbolic Link virtualization across AWS, GCP, and ADLS Gen2",
+      "Dynamic Local Caching: frequently queried remote Parquet chunks cached on SSD",
+      "Direct Lake VertiPaq compatibility on external Delta/Iceberg shortcuts",
+      "Cross-cloud OAuth role delegation with AWS IAM and Azure Managed Identity"
+    ],
+    "failureModes": [
+      "Unexpected cloud provider egress charges on heavy analytical table scans over remote S3 buckets",
+      "Network latency bottlenecks if query engine and remote storage reside in different geographical regions"
+    ],
+    "tradeoffs": "Zero ETL pipeline development time and immediate unified access vs potential cloud network egress charges for cross-cloud reads.",
+    "codeSnippet": "-- Azure CLI shortcut creation for AWS S3 bucket in Fabric OneLake\naz fabric lakehouse shortcut create \\\n  --workspace-id $WS_ID \\\n  --lakehouse-id $LH_ID \\\n  --path 'Tables/aws_transactions' \\\n  --target-url 's3://production-finance-s3/delta/txns/'",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Cross-Cloud OneLake Shortcuts & Remote Distributed Cache Acceleration (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-29",
+    "title": "Liquid Clustering with Space-Filling Curves vs Legacy Hive Partitioning",
+    "subdomain": "lakehouse-formats",
+    "difficulty": "HARD",
+    "summary": "Dynamic Hilbert space-filling curve data organization that completely eliminates partition skew, high cardinality errors, and costly full-table rewrites.",
+    "details": "Hive-style partitioning physically organizes files into rigid directory structures (`/date=2026/country=US/`). If cardinality is too high, it creates millions of tiny 10KB files; if too low, it creates multi-gigabyte skewed files. Liquid clustering decouples physical directory layout from clustering keys, using Hilbert space-filling curves to group related multi-dimensional data into balanced 512MB-1GB Parquet files.",
+    "keyMechanisms": [
+      "Dynamic Hilbert Space-Filling Curve file mapping",
+      "Predictive I/O skipping across up to 4 arbitrary clustering columns",
+      "Dynamic key redefinition without rewriting existing historical data",
+      "Incremental non-blocking optimization during routine background writes"
+    ],
+    "failureModes": [
+      "Legacy compute engines without Delta 3.0+ support failing to read liquid-clustered tables",
+      "Running manual OPTIMIZE with incompatible Z-Order syntax on liquid-clustered tables"
+    ],
+    "tradeoffs": "Eliminates partition skew, maintenance overhead, and file fragmentation vs requires Delta 3.0+ or compatible query engines.",
+    "codeSnippet": "-- Create table with modern Liquid Clustering\nCREATE TABLE silver.events (\n  event_id STRING,\n  user_id STRING,\n  event_type STRING,\n  event_timestamp TIMESTAMP\n) USING DELTA CLUSTER BY (event_timestamp, event_type, user_id);",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Liquid Clustering with Space-Filling Curves vs Legacy Hive Partitioning (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-30",
+    "title": "Change Data Capture (CDC) via Debezium & Streaming Lakehouse Merge",
+    "subdomain": "streaming-cdc",
+    "difficulty": "HARD",
+    "summary": "Log-based transaction capture from OLTP engines (Postgres/MySQL) streamed into Kafka and merged idempotently into Lakehouse silver tables.",
+    "details": "Log-based CDC reads binary transaction logs (PostgreSQL WAL, MySQL binlog) without issuing SELECT queries to the production operational database. Debezium translates transactions into Kafka messages containing change metadata (`op: c, u, d, r`, `before`, `after`, `ts_ms`). Spark Structured Streaming or Flink ingests the stream and executes idempotent MERGE statements to maintain an exact replica.",
+    "keyMechanisms": [
+      "Non-intrusive database WAL / Binlog transaction parsing",
+      "Kafka partition distribution based on primary key for strict in-order delivery",
+      "Delta Lake / Iceberg ACID MERGE INTO with deduplication on sequence ID",
+      "Handling out-of-order events using row commit timestamps and version tracking"
+    ],
+    "failureModes": [
+      "WAL log retention expiration on OLTP database causing CDC replication slot crash",
+      "Out-of-order network arrival resulting in older record overwriting newer record without timestamp guards"
+    ],
+    "tradeoffs": "Sub-minute replication of OLTP databases with zero production database query load vs required Kafka infrastructure and schema evolution management.",
+    "codeSnippet": "-- Spark Structured Streaming CDC MERGE pattern\nMERGE INTO silver.accounts AS target\nUSING (\n  SELECT * FROM (\n    SELECT *, ROW_NUMBER() OVER (PARTITION BY id ORDER BY ts_ms DESC) as rn\n    FROM cdc_batch_df\n  ) WHERE rn = 1\n) AS source\nON target.id = source.id\nWHEN MATCHED AND source.op = 'd' THEN DELETE\nWHEN MATCHED AND source.ts_ms >= target.ts_ms THEN UPDATE SET *\nWHEN NOT MATCHED AND source.op != 'd' THEN INSERT *;",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Change Data Capture (CDC) via Debezium & Streaming Lakehouse Merge (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-31",
+    "title": "Semantic Layer MetricFlow & Direct Lake VertiPaq In-Memory Paging",
+    "subdomain": "lakehouse-formats",
+    "difficulty": "ARCHITECT",
+    "summary": "Decoupling metric definitions from BI dashboards using code-based semantic layers, queried at sub-second speeds via VertiPaq columnar memory paging.",
+    "details": "A code-first semantic layer (e.g. dbt Semantic Layer / MetricFlow, Cube.dev, Power BI Semantic Models) defines business metrics ('Monthly Active Users', 'Net Revenue', 'Churn Rate') centrally in YAML/code. Rather than embedding DAX or SQL calculations across hundreds of separate dashboards, all tools query the unified semantic API, which pages columnar Delta Parquet chunks into RAM.",
+    "keyMechanisms": [
+      "Declarative YAML metric definitions versioned in Git",
+      "On-demand column chunk paging into memory (VertiPaq / DuckDB cache)",
+      "Zero duplicated metric logic across Power BI, Tableau, and Excel",
+      "Automatic aggregate navigation and materialized view substitution"
+    ],
+    "failureModes": [
+      "Semantic model drift when underlying lakehouse table columns are renamed without updating model metadata",
+      "Fallback to slow DirectQuery mode if memory capacity limits are exceeded during massive uncompressed string scans"
+    ],
+    "tradeoffs": "Guaranteed company-wide metric consistency and sub-second BI dashboards vs initial engineering effort to build and govern the semantic layer.",
+    "codeSnippet": "# dbt MetricFlow YAML metric definition\nsemantic_models:\n  - name: revenue_model\n    model: ref('fct_orders')\n    measures:\n      - name: total_revenue\n        agg: sum\n        expr: order_amount\nmetrics:\n  - name: monthly_recurring_revenue\n    type: simple\n    type_params:\n      measure: total_revenue",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Semantic Layer MetricFlow & Direct Lake VertiPaq In-Memory Paging (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-32",
+    "title": "Data Contracts (ODCS Standard) & Shift-Left Producer-Enforced Governance",
+    "subdomain": "security-gov",
+    "difficulty": "ARCHITECT",
+    "summary": "Machine-readable contracts between software engineering producers and downstream data consumers, enforcing schema and SLA validations in CI/CD before breaking changes land.",
+    "details": "Data pipelines historically broke because software engineers altered upstream database schemas (e.g. dropping a column or changing a timestamp format) without notifying data teams. Data Contracts (Open Data Contract Standard - ODCS) treat analytical datasets as official APIs. Upstream producer CI/CD pipelines run automated schema compatibility tests; any breaking change fails the pull request automatically.",
+    "keyMechanisms": [
+      "Open Data Contract Standard (ODCS) YAML specifications",
+      "CI/CD Git pull-request schema linting and breaking-change detection",
+      "Data Quality assertion gates (freshness, completeness, uniqueness) evaluated pre-merge",
+      "Producer ownership accountability with explicit Service Level Objectives (SLOs)"
+    ],
+    "failureModes": [
+      "Producers bypassing CI/CD validation by modifying production databases directly",
+      "Overly rigid contract rules slowing down rapid software feature development"
+    ],
+    "tradeoffs": "Complete elimination of unexpected upstream pipeline breakages vs required cultural shift and producer collaboration.",
+    "codeSnippet": "# Open Data Contract Standard (ODCS) Spec\nversion: 2.1.0\nkind: DataContract\nname: CheckoutCompletedEvent\nowner: checkout-squad@company.com\nschema:\n  type: object\n  properties:\n    order_id: { type: string, format: uuid }\n    amount: { type: number, minimum: 0 }\n    currency: { type: string, enum: ['USD', 'EUR', 'GBP'] }\nserviceLevelAgreement:\n  freshness: 15m\n  availability: 99.9%",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Data Contracts (ODCS Standard) & Shift-Left Producer-Enforced Governance (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-synapse-mpp-distribution",
+    "title": "Azure Synapse 60-Distribution MPP Storage Architecture",
+    "subdomain": "compute-engines",
+    "difficulty": "ARCHITECT",
+    "summary": "Azure Synapse distributes queries across 60 fixed storage buckets via Control Node orchestration and compute nodes, requiring deliberate Hash, Round-Robin, and Replicated data placement.",
+    "details": "Massively Parallel Processing (MPP) achieves high throughput by breaking data across 60 distributions. Hash Distributed tables partition Fact data (>2GB) across nodes on high-cardinality join keys to enable co-located joins without network shuffle. Round-Robin tables spread staging data evenly for maximum write throughput. Replicated tables cache small Dimension data (<2GB) on every compute node, completely eliminating Data Movement Service (DMS) broadcast latency.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Azure Synapse 60-Distribution MPP Storage Architecture (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-snowflake-qualify-filtering",
+    "title": "Snowflake & BigQuery QUALIFY Clause Execution Pipeline",
+    "subdomain": "compute-engines",
+    "difficulty": "HARD",
+    "summary": "The QUALIFY clause extends the SQL execution pipeline to filter window function results directly, eliminating boilerplate CTEs and nested subqueries.",
+    "details": "Because window functions evaluate during the SELECT stage, standard SQL prevents window filtering in WHERE or HAVING clauses. Engines like Snowflake, BigQuery, and Databricks introduce QUALIFY as a post-window filter stage immediately preceding final ORDER BY. This provides dramatic syntax simplification for top-N ranking, sessionization, and deduplication queries.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Snowflake & BigQuery QUALIFY Clause Execution Pipeline (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-spark-skew-salting",
+    "title": "Apache Spark Distributed Join Skew Mitigation via Key Salting",
+    "subdomain": "compute-engines",
+    "difficulty": "ARCHITECT",
+    "summary": "Salting mitigates data skew stragglers during distributed joins by appending random keys to heavy partitions and exploding matching dimension records.",
+    "details": "In distributed shuffle joins, extreme key skew (e.g., 90% of rows sharing key='UNKNOWN') forces a single executor to process gigabytes while peer nodes idle, leading to container killed / OOM errors. Salting appends random(0, K-1) to the skewed key and cross-replicates the dimension table K times. Spark 3.0+ Adaptive Query Execution (AQE) can dynamically split skewed partitions at runtime.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Apache Spark Distributed Join Skew Mitigation via Key Salting (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-delta-liquid-clustering",
+    "title": "Delta Lake Liquid Clustering vs. Static Partitioning",
+    "subdomain": "lakehouse-formats",
+    "difficulty": "HARD",
+    "summary": "Liquid clustering replaces legacy directory-based Hive partitioning and manual Z-ordering with flexible Hilbert curve multidimensional data organization.",
+    "details": "Legacy partitioning (/year=2024/month=11/) causes small file fragmentation, partition skew, and costly full-table rewrites when query patterns change. Delta Lake Liquid Clustering decouples clustering keys from physical directory paths, allowing clustering columns to be added or modified dynamically without table rewrites, and automatically coalescing files during writes.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Delta Lake Liquid Clustering vs. Static Partitioning (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-mosaic-ai-platform",
+    "title": "Databricks Mosaic AI: Vector Search, AI Gateway, Model Serving & Agent Evaluation",
+    "subdomain": "ai-llm-native",
+    "difficulty": "ARCHITECT",
+    "summary": "End-to-end Lakehouse AI platform integrating vector indexing, governed model serving, and LLM-as-a-judge evaluation.",
+    "details": "Mosaic AI delivers native Delta Sync Vector Search (auto-updating via CDF), AI Gateway with PII guardrails and token rate limiting, scale-to-zero Model Serving, and MLflow 3.x Agent Evaluation with automated LLM-as-a-judge quality scoring.",
+    "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Databricks Mosaic AI: Vector Search, AI Gateway, Model Serving & Agent Evaluation (measured via query plans or billing telemetry).",
+    "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  }
+]

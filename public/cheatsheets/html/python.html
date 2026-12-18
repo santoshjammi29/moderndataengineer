@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python in Databricks Cheat Sheet</title>
+<script>
+(function(){
+  function applyTheme(t){
+    var c=document.documentElement.classList;
+    c.remove('dark','light','grey','e-ink');
+    if(t==='light'||t==='e-ink'||t==='grey'||t==='dark'){c.add(t);}
+    else{c.add('dark');t='dark';}
+    var isLight=(t==='light'||t==='e-ink');
+    document.documentElement.style.colorScheme=isLight?'light':'dark';
+  }
+  try{
+    var saved=localStorage.getItem('theme')||'dark';
+    applyTheme(saved);
+    window.addEventListener('DOMContentLoaded',function(){applyTheme(localStorage.getItem('theme')||'dark');});
+    window.addEventListener('storage',function(e){if(!e.key||e.key==='theme')applyTheme(localStorage.getItem('theme')||'dark');});
+  }catch(e){}
+})();
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080c15;
+  color: #e2e8f0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 7.2px;
+  line-height: 1.28;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  width: 210mm;
+  height: 297mm;
+  max-height: 297mm;
+  padding: 5mm 6.5mm 4.5mm 6.5mm;
+  background: #080c15;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  page-break-after: always;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Page Header */
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #3776ab;
+  padding-bottom: 3.5px;
+  margin-bottom: 4px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.header-title-box h1 {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.header-title-box p {
+  font-size: 7.5px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.header-badges {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge {
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 6.8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.badge-primary { background: #3776ab; color: #ffffff; }
+.badge-secondary { background: #1e293b; color: #38bdf8; border: 1px solid #334155; }
+.badge-dark { background: #0f172a; color: #a5b4fc; border: 1px solid #1e293b; }
+.badge-accent { background: #10b981; color: #042f2e; }
+
+/* Grid Layout: 3 Rows of 2 Cards */
+.content-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 5px;
+  margin-bottom: 3px;
+}
+
+.card {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 5px;
+  padding: 4.5px 6.5px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  height: 100%;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 2.5px;
+  margin-bottom: 1px;
+}
+
+.card-title {
+  font-size: 8.8px;
+  font-weight: 700;
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.card-tag {
+  font-size: 6.4px;
+  background: #1e293b;
+  color: #94a3b8;
+  padding: 1.5px 4px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+/* Code Blocks */
+pre.code {
+  background: #040711;
+  border: 1px solid #141e33;
+  border-radius: 3px;
+  padding: 3px 5px;
+  font-family: 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+  font-size: 6.6px;
+  line-height: 1.24;
+  color: #e2e8f0;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: break-word;
+  font-variant-ligatures: none;
+}
+
+/* Syntax Highlighting */
+.kw { color: #f43f5e; font-weight: 600; }    /* keywords */
+.fn { color: #38bdf8; font-weight: 600; }    /* functions */
+.str { color: #4ade80; }                     /* strings */
+.cm { color: #64748b; font-style: italic; }  /* comments */
+.num { color: #fb923c; }                     /* numbers */
+.cls { color: #fbbf24; font-weight: 600; }   /* classes/types */
+.var { color: #a78bfa; }                     /* variables */
+.typ { color: #facc15; }                     /* SQL types */
+
+/* Code Explanation Section (Below Every Code Block) */
+.code-explain {
+  background: rgba(4, 7, 17, 0.75);
+  border: 1px solid #1a253c;
+  border-left: 2px solid #3776ab;
+  border-radius: 3px;
+  padding: 3px 5px;
+  font-size: 6.5px;
+  line-height: 1.25;
+  color: #cbd5e1;
+}
+
+.explain-head {
+  font-size: 6.2px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.explain-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8px;
+}
+
+.explain-list li {
+  position: relative;
+  padding-left: 7px;
+  font-size: 6.4px;
+  line-height: 1.24;
+  color: #cbd5e1;
+}
+
+.explain-list li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: #3776ab;
+  font-weight: bold;
+  font-size: 7.5px;
+}
+
+.explain-list li b {
+  color: #f8fafc;
+}
+
+.explain-list li code {
+  font-family: 'JetBrains Mono', monospace;
+  color: #38bdf8;
+  font-size: 6.1px;
+  background: #141e33;
+  padding: 0.5px 2px;
+  border-radius: 2px;
+}
+
+/* Callout Alert Boxes */
+.alert {
+  padding: 2.5px 4.5px;
+  border-radius: 3px;
+  font-size: 6.5px;
+  display: block;
+  line-height: 1.28;
+}
+
+.alert-tip {
+  background: rgba(14, 165, 233, 0.08);
+  border-left: 2px solid #0ea5e9;
+  color: #bae6fd;
+}
+
+.alert-perf {
+  background: rgba(16, 185, 129, 0.08);
+  border-left: 2px solid #10b981;
+  color: #a7f3d0;
+}
+
+.alert-warn {
+  background: rgba(245, 158, 11, 0.08);
+  border-left: 2px solid #f59e0b;
+  color: #fde68a;
+}
+
+.alert-sec {
+  background: rgba(168, 85, 247, 0.08);
+  border-left: 2px solid #a855f7;
+  color: #e9d5ff;
+}
+
+/* Footer */
+.page-footer {
+  border-top: 1px solid #1e293b;
+  padding-top: 2.5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 6.8px;
+  color: #64748b;
+}
+
+.page-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-footer-right {
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+/* Adaptive Theme Support when viewed directly in browser */
+html.light body, html.light .page,
+html.e-ink body, html.e-ink .page { background: #f8fafc; color: #0f172a; }
+html.e-ink body, html.e-ink .page { background: #f7f6f2; color: #111111; }
+html.grey body, html.grey .page { background: #18191c; color: #e4e5eb; }
+html.light .header-title-box h1, html.e-ink .header-title-box h1 { color: #0f172a; }
+html.light .header-title-box p, html.e-ink .header-title-box p { color: #475569; }
+html.light .badge-secondary, html.e-ink .badge-secondary { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+html.light .badge-dark, html.e-ink .badge-dark { background: #f1f5f9; color: #3730a3; border-color: #cbd5e1; }
+html.light .badge-accent, html.e-ink .badge-accent { background: #047857; color: #ffffff; }
+html.light .card, html.e-ink .card { background: #ffffff; border-color: #cbd5e1; box-shadow: 0 1px 2px rgba(15,23,42,0.06); }
+html.grey .card { background: #202226; border-color: #32363e; }
+html.light .card-header, html.e-ink .card-header { border-bottom-color: #e2e8f0; }
+html.light .card-title, html.e-ink .card-title { color: #0369a1; }
+html.light .card-tag, html.e-ink .card-tag { background: #f1f5f9; color: #334155; }
+html.light pre.code, html.e-ink pre.code { background: #f1f5f9; border-color: #cbd5e1; color: #0f172a; }
+html.e-ink pre.code { background: #eeebe3; }
+html.light .kw, html.e-ink .kw { color: #be123c; }
+html.light .fn, html.e-ink .fn { color: #0369a1; }
+html.light .str, html.e-ink .str { color: #15803d; }
+html.light .cm, html.e-ink .cm { color: #475569; }
+html.light .num, html.e-ink .num { color: #c2410c; }
+html.light .cls, html.e-ink .cls { color: #92400e; }
+html.light .var, html.e-ink .var { color: #6d28d9; }
+html.light .typ, html.e-ink .typ { color: #854d0e; }
+html.light .code-explain, html.e-ink .code-explain { background: #f8fafc; border-color: #cbd5e1; color: #334155; }
+html.light .explain-head, html.e-ink .explain-head { color: #334155; }
+html.light .explain-list li, html.e-ink .explain-list li { color: #334155; }
+html.light .explain-list li b, html.e-ink .explain-list li b { color: #0f172a; }
+html.light .explain-list li code, html.e-ink .explain-list li code { background: #e2e8f0; color: #0369a1; }
+html.light .alert-tip, html.e-ink .alert-tip { background: #eff6ff; color: #0c4a6e; }
+html.light .alert-perf, html.e-ink .alert-perf { background: #ecfdf5; color: #064e3b; }
+html.light .alert-warn, html.e-ink .alert-warn { background: #fffbeb; color: #78350f; }
+html.light .alert-sec, html.e-ink .alert-sec { background: #f5f3ff; color: #4c1d95; }
+html.light .page-footer, html.e-ink .page-footer { border-top-color: #cbd5e1; color: #475569; }
+html.light .page-footer-right, html.e-ink .page-footer-right { color: #334155; }
+
+</style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="page">
+    <div class="header-bar">
+      <div class="header-left">
+        <div class="header-title-box">
+          <h1>🐍 PYTHON IN DATABRICKS CHEAT SHEET</h1>
+          <p>Production Reference: DBUtils, Delta Live Tables (DLT), pandas on Spark, SDK & Magic Commands</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-primary">Python 3.10+</span>
+        <span class="badge badge-secondary">DBUtils</span>
+        <span class="badge badge-dark">Delta Live Tables</span>
+        <span class="badge badge-accent">Databricks SDK</span>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <!-- Card 1: dbutils Reference -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🧰 dbutils Master Reference (fs, secrets, notebook)</span>
+          <span class="card-tag">Databricks Utilities</span>
+        </div>
+        <pre class="code"><span class="cm"># 1. File System Operations (Cloud Storage Navigation)</span>
+<span class="var">files</span> = <span class="var">dbutils</span>.fs.ls(<span class="str">"/Volumes/prod_catalog/raw_landing/"</span>)
+<span class="var">dbutils</span>.fs.mv(<span class="str">"/tmp/source.csv"</span>, <span class="str">"/Volumes/prod_cat/landing/raw/destination.csv"</span>)
+
+<span class="cm"># 2. Secret Management (Azure Key Vault / AWS Secrets Manager)</span>
+<span class="var">api_token</span> = <span class="var">dbutils</span>.secrets.get(scope=<span class="str">"kv_fin_prod"</span>, key=<span class="str">"payment_gateway_key"</span>)
+
+<span class="cm"># 3. Parameterized Widgets (Pass arguments to notebooks)</span>
+<span class="var">dbutils</span>.widgets.text(<span class="str">"env"</span>, <span class="str">"prod"</span>, <span class="str">"Environment"</span>)
+<span class="var">current_env</span> = <span class="var">dbutils</span>.widgets.get(<span class="str">"env"</span>)
+
+<span class="cm"># 4. Notebook Workflow Orchestration & Parameter Passing</span>
+<span class="var">result</span> = <span class="var">dbutils</span>.notebook.run(<span class="str">"sub_etl"</span>, timeout_seconds=<span class="num">1800</span>, arguments={<span class="str">"batch_id"</span>: <span class="str">"102"</span>})
+<span class="var">dbutils</span>.notebook.exit(<span class="str">'{"status": "SUCCESS", "records": 45000}'</span>)</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>dbutils.fs:</b> Interacts directly with ADLS/S3 storage drivers, abstracting distributed cloud credentials and API calls.</li>
+            <li><b>dbutils.secrets.get():</b> Redacts sensitive API keys and database credentials automatically from notebook outputs and cluster logs.</li>
+            <li><b>dbutils.widgets:</b> Injects runtime parameters into notebook cells from Airflow, Azure Data Factory, or Databricks Workflows.</li>
+            <li><b>dbutils.notebook.exit():</b> Serializes structured JSON return payloads back to parent workflow orchestrators.</li>
+          </ul>
+        </div>
+        <div class="alert alert-sec">
+          🔒 <b>Security Hardening:</b> Never hardcode secrets in notebooks; always configure Databricks Secret Scopes (Key Vault-backed) with Key Vault backing.
+        </div>
+      </div>
+
+      <!-- Card 2: Delta Live Tables (DLT) -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🧱 Delta Live Tables (DLT) Declarative Pipelines</span>
+          <span class="card-tag">Declarative ETL</span>
+        </div>
+        <pre class="code"><span class="kw">import</span> dlt
+<span class="kw">from</span> pyspark.sql.functions <span class="kw">import</span> col, expr
+
+<span class="kw">@dlt.table</span>(
+    name=<span class="str">"bronze_raw_txns"</span>,
+    comment=<span class="str">"Raw incremental streaming transactions"</span>
+)
+<span class="kw">def</span> bronze_txns():
+    <span class="kw">return</span> (<span class="var">spark</span>.readStream.format(<span class="str">"cloudFiles"</span>)
+            .option(<span class="str">"cloudFiles.format"</span>, <span class="str">"json"</span>)
+            .load(<span class="str">"/Volumes/prod/raw/txns"</span>))
+
+<span class="kw">@dlt.table</span>(name=<span class="str">"silver_clean_txns"</span>)
+<span class="kw">@dlt.expect_or_drop</span>(<span class="str">"valid_amount"</span>, <span class="str">"amount &gt; 0"</span>)
+<span class="kw">@dlt.expect_or_fail</span>(<span class="str">"valid_id"</span>, <span class="str">"txn_id IS NOT NULL"</span>)
+<span class="kw">def</span> silver_txns():
+    <span class="kw">return</span> <span class="var">dlt</span>.read_stream(<span class="str">"bronze_raw_txns"</span>).filter(col(<span class="str">"status"</span>) == <span class="str">"SETTLED"</span>)</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>@dlt.table:</b> Declares a managed Delta table; DLT constructs the global DAG dependency graph and manages cluster provisioning.</li>
+            <li><b>dlt.read_stream():</b> Binds streaming table dependencies, propagating schema changes and updates through the Medallion architecture.</li>
+            <li><b>@dlt.expect_or_drop:</b> Enforces data quality rules; drops invalid rows while recording violation metrics in the pipeline event log.</li>
+            <li><b>@dlt.expect_or_fail:</b> Halts pipeline execution immediately if critical schema or business invariants are breached.</li>
+          </ul>
+        </div>
+        <div class="alert alert-perf">
+          ⚡ <b>Serverless DLT:</b> Serverless DLT pipelines eliminate cluster spin-up time and dynamically allocate compute as streaming queues fluctuate.
+        </div>
+      </div>
+
+      <!-- Card 3: Streaming CDC with dlt.apply_changes() -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🔄 Streaming CDC with dlt.apply_changes() (SCD 1 & 2)</span>
+          <span class="card-tag">Change Data Capture</span>
+        </div>
+        <pre class="code"><span class="kw">import</span> dlt
+
+<span class="cm"># Declare destination streaming table</span>
+<span class="var">dlt</span>.create_streaming_table(<span class="str">"silver_dim_customers"</span>)
+
+<span class="cm"># Turnkey Slowly Changing Dimension (SCD Type 2)</span>
+<span class="var">dlt</span>.apply_changes(
+    target=<span class="str">"silver_dim_customers"</span>,
+    source=<span class="str">"bronze_cdc_customers"</span>,
+    keys=[<span class="str">"customer_id"</span>],
+    sequence_by=<span class="str">"operation_timestamp"</span>,
+    apply_as_deletes=col(<span class="str">"op_type"</span>) == <span class="str">"D"</span>,
+    except_column_list=[<span class="str">"op_type"</span>, <span class="str">"ingested_at"</span>],
+    stored_as_scd_type=<span class="num">2</span> <span class="cm"># 1 = In-Place Overwrite; 2 = Historical Tracking</span>
+)</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>dlt.apply_changes():</b> Native declarative CDC engine supporting out-of-order Debezium / Fivetran / Oracle GoldenGate events.</li>
+            <li><b>sequence_by:</b> Monotonic sequence key or timestamp ensuring out-of-order CDC packets are resolved deterministically.</li>
+            <li><b>stored_as_scd_type=2:</b> Automatically maintains validity tracking columns: <code>__START_AT</code>, <code>__END_AT</code>, (__START_AT / __END_AT).</li>
+            <li><b>apply_as_deletes:</b> Evaluates soft or hard delete operations, setting <code>__END_AT</code> without physically corrupting history.</li>
+          </ul>
+        </div>
+        <div class="alert alert-tip">
+          💡 <b>SCD Type 1 vs 2:</b> Use SCD 1 for current-state lookup dimensions; use SCD 2 for point-in-time compliance and financial audits.
+        </div>
+      </div>
+
+      <!-- Card 4: Pandas API on Spark -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🐼 Pandas API on Spark (pyspark.pandas as ps)</span>
+          <span class="card-tag">Distributed Pandas</span>
+        </div>
+        <pre class="code"><span class="kw">import</span> pyspark.pandas <span class="kw">as</span> ps
+
+<span class="cm"># 100% Pandas Syntax executed across distributed Spark Cluster!</span>
+<span class="var">psdf</span> = <span class="var">ps</span>.read_parquet(<span class="str">"abfss://silver@adls.dfs.core.windows.net/orders"</span>)
+
+<span class="cm"># High-level analytical calculations with no PySpark boilerplate</span>
+<span class="var">psdf</span>[<span class="str">"tax"</span>] = <span class="var">psdf</span>[<span class="str">"amount"</span>] * <span class="num">0.18</span>
+<span class="var">summary</span> = <span class="var">psdf</span>.groupby(<span class="str">"region"</span>)[<span class="str">"amount"</span>].agg([<span class="str">"mean"</span>, <span class="str">"sum"</span>, <span class="str">"std"</span>])
+
+<span class="cm"># Seamless Two-Way Conversion</span>
+<span class="var">spark_df</span> = <span class="var">psdf</span>.to_spark()
+<span class="var">ps_df_again</span> = <span class="var">spark_df</span>.to_pandas_on_spark()</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>Distributed Pandas:</b> Translates standard Pandas method invocations directly into distributed Spark Catalyst query execution plans.</li>
+            <li><b>No Driver Memory Limit:</b> Unlike native Pandas, data remains distributed across worker executor memory; processes 100GB+ seamlessly.</li>
+            <li><b>to_spark() / to_pandas_on_spark():</b> Zero-copy conversion between PySpark DataFrames and Pandas-on-Spark representations.</li>
+            <li><b>Index Management:</b> Uses default distributed indexing; avoid setting sequential range indexes on huge datasets to prevent sorting shuffles.</li>
+          </ul>
+        </div>
+        <div class="alert alert-warn">
+          ⚠️ <b>Anti-Pattern:</b> Avoid calling <code>.to_pandas()</code> or <code>.iloc</code> on large DataFrames as it pulls all distributed data into driver RAM, risking OOM!
+        </div>
+      </div>
+
+      <!-- Card 5: Databricks Connect v2 & Databricks SDK -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🔌 Databricks Connect v2 & Databricks Python SDK</span>
+          <span class="card-tag">Developer Tooling</span>
+        </div>
+        <pre class="code"><span class="cm"># Databricks Connect v2 (Local IDE to Remote Cluster over gRPC)</span>
+<span class="kw">from</span> databricks.connect <span class="kw">import</span> <span class="cls">DatabricksSession</span>
+<span class="var">spark</span> = <span class="cls">DatabricksSession</span>.builder.getOrCreate()
+<span class="var">df</span> = <span class="var">spark</span>.read.table(<span class="str">"prod_catalog.silver.transactions"</span>)
+<span class="var">df</span>.filter(<span class="str">"amount &gt; 1000"</span>).show()
+
+<span class="cm"># Databricks Python SDK (Workspace Automation)</span>
+<span class="kw">from</span> databricks.sdk <span class="kw">import</span> <span class="cls">WorkspaceClient</span>
+<span class="var">w</span> = <span class="cls">WorkspaceClient</span>()
+<span class="var">run</span> = <span class="var">w</span>.jobs.run_now(job_id=<span class="num">892145</span>)
+<span class="var">clusters</span> = <span class="var">w</span>.clusters.list()</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>Databricks Connect v2:</b> Built on the open-source Spark Connect protocol; local Python code runs thin clients over secure gRPC to remote clusters.</li>
+            <li><b>Local IDE Debugging:</b> Set breakpoints in VS Code or PyCharm, step through code interactively, and execute against production cluster data.</li>
+            <li><b>WorkspaceClient:</b> Official SDK managing all Databricks REST API endpoints: Jobs, Clusters, Unity Catalog, Warehouses, and Secrets.</li>
+            <li><b>Unified Authentication:</b> Automatically resolves credentials from environment variables (<code>DATABRICKS_HOST</code>, <code>DATABRICKS_TOKEN</code>) or Azure CLI.</li>
+          </ul>
+        </div>
+        <div class="alert alert-tip">
+          💡 <b>Thin Client:</b> Databricks Connect v2 sends unresolved DataFrame plans via gRPC; execution runs entirely on the remote Databricks cluster.
+        </div>
+      </div>
+
+      <!-- Card 6: Magic Commands & Notebook Scoping -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🪄 Databricks Magic Commands & Scoping</span>
+          <span class="card-tag">Notebook Magic</span>
+        </div>
+        <pre class="code"><span class="cm"># 1. SQL Magic & Accessing Results in Python</span>
+<span class="kw">%sql</span>
+<span class="kw">SELECT</span> customer_id, <span class="fn">SUM</span>(amount) <span class="kw">AS</span> total <span class="kw">FROM</span> silver.orders <span class="kw">GROUP BY</span> customer_id
+
+<span class="cm"># Access SQL query output in next Python cell:</span>
+<span class="var">sql_df</span> = <span class="var">_sqldf</span>.filter(<span class="str">"total &gt; 5000"</span>)
+
+<span class="cm"># 2. Ephemeral Environment Setup</span>
+<span class="kw">%pip install</span> pydantic==<span class="num">2.8.2</span> tenacity==<span class="num">8.4.1</span>
+
+<span class="cm"># 3. Modular File Execution</span>
+<span class="kw">%run</span> ./common_utilities_notebook</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>%sql & _sqldf:</b> Running a <code>%sql</code> cell automatically binds the output DataFrame to the <code>_sqldf</code> variable in downstream Python cells.</li>
+            <li><b>%pip:</b> Installs isolated dependencies onto the cluster driver and worker environments for the duration of the notebook session only.</li>
+            <li><b>%run:</b> Executes external shared notebooks in-line, inheriting functions, imports, and variables directly into the current notebook session.</li>
+            <li><b>%sh & %fs:</b> Executes bash commands inside the driver container and navigates storage volumes via command-line utilities.</li>
+          </ul>
+        </div>
+        <div class="alert alert-sec">
+          🔒 <b>%run vs dbutils.notebook.run:</b> <code>%run</code> shares memory & variables in the same session; <code>dbutils.notebook.run</code> executes in an isolated ephemeral job context.
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <div class="page-footer-left">
+        <span>Santosh Jammi | Principal Data Architect</span>
+        <span>•</span>
+        <span>Databricks Lakehouse Cheat Sheet Series</span>
+      </div>
+      <div class="page-footer-right">Page 1 of 2 — DBUtils, DLT, SDK & Magic</div>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page">
+    <div class="header-bar">
+      <div class="header-left">
+        <div class="header-title-box">
+          <h1>🐍 PYTHON IN DATABRICKS CHEAT SHEET</h1>
+          <p>Wheels, Databricks Asset Bundles (DABs), Observability, Resilience, Types & Unit Testing</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-primary">DABs / CI/CD</span>
+        <span class="badge badge-secondary">Production Wheels</span>
+        <span class="badge badge-dark">Observability</span>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <!-- Card 7: Packaging, Python Wheels & Volumes -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📦 Wheels & Unity Catalog Volumes</span>
+          <span class="card-tag">Packaging</span>
+        </div>
+        <pre class="code"><span class="cm"># In-Notebook ephemeral dependency install</span>
+<span class="kw">%pip install</span> pydantic==<span class="num">2.8.2</span> tenacity==<span class="num">8.4.1</span>
+
+<span class="cm"># Production Wheel Distribution via Unity Catalog Volumes</span>
+<span class="cm"># Store built wheel in governed volume:</span>
+<span class="cm"># /Volumes/prod_catalog/core_libs/my_etl-1.2.0-py3-none-any.whl</span>
+<span class="kw">%pip install</span> /Volumes/prod_catalog/core_libs/my_etl-<span class="num">1.2.0</span>-py3-none-any.whl
+
+<span class="cm"># Import modular reusable package in notebook</span>
+<span class="kw">from</span> my_etl.transformers <span class="kw">import</span> BankingNormalizer
+<span class="var">normalizer</span> = BankingNormalizer(currency=<span class="str">"EUR"</span>)</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>Unity Catalog Volumes:</b> Governed storage locations in cloud storage supporting file-level RBAC, audit logging, and binary package versioning.</li>
+            <li><b>Custom Wheels (.whl):</b> Package enterprise business logic into modular Python wheels to enforce automated CI/CD unit testing and release tagging.</li>
+            <li><b>Cluster Libraries:</b> Attach volume paths to cluster configurations or Job task dependencies to pre-install packages across worker nodes.</li>
+            <li><b>Zero DBFS Root:</b> Completely replaces insecure legacy DBFS root paths with enterprise-governed Unity Catalog storage locations.</li>
+          </ul>
+        </div>
+        <div class="alert alert-tip">
+          💡 <b>Volumes for Libraries:</b> Replacing legacy DBFS root with Unity Catalog Volumes ensures strict access control and auditing for third-party binary artifacts.
+        </div>
+      </div>
+
+      <!-- Card 8: Databricks Asset Bundles (DABs) -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🚀 Databricks Asset Bundles (DABs) CI/CD</span>
+          <span class="card-tag">DevOps</span>
+        </div>
+        <pre class="code"><span class="cm"># databricks.yml definition snippet</span>
+bundle:
+  name: bfsi_settlement_pipeline
+
+targets:
+  dev:
+    workspace:
+      host: https://adb-dev.azuredatabricks.net
+  prod:
+    workspace:
+      host: https://adb-prod.azuredatabricks.net
+
+resources:
+  jobs:
+    nightly_settlement:
+      name: <span class="str">"[${bundle.target}] Nightly Settlement Job"</span>
+      tasks:
+        - task_key: run_dlt
+          pipeline_task:
+            pipeline_id: 489a-bc12-dlt-id</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>Infrastructure-as-Code (IaC):</b> Declaratively defines Databricks workflows, notebooks, DLT pipelines, and permissions in source-controlled YAML.</li>
+            <li><b>Multi-Environment:</b> <code>targets: dev / prod</code> abstracts workspace host URLs and cluster settings, enabling clean promotion across stages.</li>
+            <li><b>CLI Commands:</b> <code>databricks bundle validate</code> (linting), <code>bundle deploy -t prod</code> (deployment), and <code>bundle run</code> (execution).</li>
+            <li><b>GitHub Actions / Azure DevOps:</b> Integrates directly into CI/CD runners using service principals without manual workspace UI clicking.</li>
+          </ul>
+        </div>
+        <div class="alert alert-perf">
+          ⚡ <b>Modern DevOps:</b> Databricks Asset Bundles (DABs) with GitHub Actions OIDC Workload Identity &amp; <code>run_as</code> service principals eliminate static PAT secrets.
+        </div>
+      </div>
+
+      <!-- Card 9: Structured Logging & Observability -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📊 Structured Logging & Observability</span>
+          <span class="card-tag">Observability</span>
+        </div>
+        <pre class="code"><span class="kw">import</span> json, logging
+<span class="kw">from</span> datetime <span class="kw">import</span> datetime
+
+<span class="kw">class</span> <span class="cls">StructuredPipelineLogger</span>:
+    <span class="kw">def</span> __init__(<span class="var">self</span>, pipeline_name: str):
+        <span class="var">self</span>.name = pipeline_name
+
+    <span class="kw">def</span> log_event(<span class="var">self</span>, event_name: str, records: int, duration_sec: float):
+        payload = {
+            <span class="str">"timestamp"</span>: datetime.now(timezone.utc).isoformat(),
+            <span class="str">"pipeline"</span>: <span class="var">self</span>.name,
+            <span class="str">"event"</span>: event_name,
+            <span class="str">"records_processed"</span>: records,
+            <span class="str">"duration_sec"</span>: duration_sec
+        }
+        <span class="fn">print</span>(json.dumps(payload)) <span class="cm"># Ingested into Azure Log Analytics</span>
+
+<span class="var">audit</span> = StructuredPipelineLogger(<span class="str">"SEPA_Payment_Processor"</span>)
+<span class="var">audit</span>.log_event(<span class="str">"STAGE_COMPLETED"</span>, records=<span class="num">845000</span>, duration_sec=<span class="num">14.2</span>)</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>Single-Line JSON:</b> Emitting serialized JSON to standard stdout ensures cloud observability scrapers (Datadog, Splunk, Azure Log Analytics) parse attributes automatically.</li>
+            <li><b>Metrics Tracking:</b> Records throughput metrics, processing duration, and stage identifiers for SLI/SLA compliance monitoring.</li>
+            <li><b>Distributed Driver Scoping:</b> Instantiated on the driver node to capture macro-level stage completions and pipeline milestones.</li>
+            <li><b>Alerting Triggers:</b> Enables automated incident triggers when duration spikes above historical 95th percentile thresholds.</li>
+          </ul>
+        </div>
+        <div class="alert alert-sec">
+          🔒 <b>Enterprise Standard:</b> Standardized JSON logging links cluster run IDs and pipeline commits directly into enterprise monitoring dashboards.
+        </div>
+      </div>
+
+      <!-- Card 10: Concurrency, API Ingestion & Retries -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🔄 Concurrent Extraction & Exponential Retries</span>
+          <span class="card-tag">Resilience</span>
+        </div>
+        <pre class="code"><span class="kw">from</span> concurrent.futures <span class="kw">import</span> ThreadPoolExecutor
+<span class="kw">from</span> tenacity <span class="kw">import</span> retry, stop_after_attempt, wait_exponential
+
+<span class="kw">@retry</span>(stop=stop_after_attempt(<span class="num">3</span>), wait=wait_exponential(multiplier=<span class="num">1</span>, min=<span class="num">2</span>, max=<span class="num">10</span>))
+<span class="kw">def</span> fetch_api_page(page_id: int) -&gt; dict:
+    <span class="cm"># Resilient REST API caller with exponential backoff</span>
+    <span class="kw">return</span> {<span class="str">"page"</span>: page_id, <span class="str">"data"</span>: [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]}
+
+<span class="cm"># Parallelize lightweight I/O on Driver before Spark processing</span>
+<span class="kw">with</span> ThreadPoolExecutor(max_workers=<span class="num">8</span>) <span class="kw">as</span> executor:
+    <span class="var">results</span> = list(executor.map(fetch_api_page, range(<span class="num">1</span>, <span class="num">50</span>)))
+
+<span class="var">df_api</span> = <span class="var">spark</span>.createDataFrame(<span class="var">results</span>)</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>Driver Multithreading:</b> Uses Python <code>ThreadPoolExecutor</code> on the driver node to parallelize I/O-bound REST API web requests efficiently.</li>
+            <li><b>tenacity @retry:</b> Catches transient HTTP 429 rate-limiting and 503 gateway timeout exceptions, backing off exponentially before retrying.</li>
+            <li><b>createDataFrame():</b> Converts accumulated JSON page dictionaries into a distributed PySpark DataFrame across worker executors.</li>
+            <li><b>Separation of Concerns:</b> Use Python threads for I/O fetching; use Spark distributed partitions for data transformations and writes.</li>
+          </ul>
+        </div>
+        <div class="alert alert-perf">
+          ⚡ <b>Thread Concurrency:</b> Use Python <code>ThreadPoolExecutor</code> on the driver for I/O-bound REST calls, then parallelize the dataset with <code>spark.createDataFrame()</code>.
+        </div>
+      </div>
+
+      <!-- Card 11: Type Annotations & Pre-Flight Schema Contracts -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🛡️ Type Annotations & Schema Contracts</span>
+          <span class="card-tag">Data Quality</span>
+        </div>
+        <pre class="code"><span class="kw">from</span> pyspark.sql <span class="kw">import</span> DataFrame, Column
+<span class="kw">from</span> typing <span class="kw">import</span> Callable
+
+<span class="kw">def</span> apply_curation(
+    df: DataFrame,
+    primary_key: str,
+    business_rule: Callable[[Column], Column]
+) -&gt; DataFrame:
+    <span class="cm"># Pre-flight contract validation</span>
+    <span class="kw">assert</span> primary_key <span class="kw">in</span> df.columns, f<span class="str">"Missing required key: {primary_key}"</span>
+    <span class="kw">return</span> df.filter(business_rule(df[primary_key]))</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>PEP 484 Typing:</b> Explicitly annotates PySpark DataFrames, Columns, and function callables to enable static type analysis with <code>mypy</code>.</li>
+            <li><b>Pre-Flight Assertions:</b> Validates input schemas before submitting heavy distributed compute jobs, failing in 10ms instead of 2 hours later.</li>
+            <li><b>Higher-Order Parameterization:</b> Accepts Column lambda functions (<code>Callable[[Column], Column]</code>) for modular rule composition.</li>
+            <li><b>Documentation Integrity:</b> Serves as self-documenting code contracts across enterprise data engineering squads.</li>
+          </ul>
+        </div>
+        <div class="alert alert-tip">
+          💡 <b>Fail Fast:</b> Pre-flight contract validation prevents pipelines from burning expensive compute hours on downstream schema errors.
+        </div>
+      </div>
+
+      <!-- Card 12: Unit Testing PySpark Pipelines in CI/CD -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🧪 Unit Testing PySpark Pipelines in CI/CD</span>
+          <span class="card-tag">Testing</span>
+        </div>
+        <pre class="code"><span class="kw">import</span> pytest
+<span class="kw">from</span> pyspark.testing.utils <span class="kw">import</span> assertDataFrameEqual
+
+<span class="kw">def</span> test_filter_active(spark):
+    input_data = [(<span class="num">1</span>, <span class="str">"ACTIVE"</span>), (<span class="num">2</span>, <span class="str">"CANCELLED"</span>)]
+    input_df = spark.createDataFrame(input_data, [<span class="str">"id"</span>, <span class="str">"status"</span>])
+
+    expected_data = [(<span class="num">1</span>, <span class="str">"ACTIVE"</span>)]
+    expected_df = spark.createDataFrame(expected_data, [<span class="str">"id"</span>, <span class="str">"status"</span>])
+
+    result_df = input_df.filter(<span class="str">"status = 'ACTIVE'"</span>)
+    <span class="cm"># Spark 3.5+ built-in test assertion</span>
+    assertDataFrameEqual(result_df, expected_df)</pre>
+        <div class="code-explain">
+          <div class="explain-head">🔍 Code Breakdown & Engine Mechanics:</div>
+          <ul class="explain-list">
+            <li><b>assertDataFrameEqual:</b> Built into PySpark 3.5+; compares distributed DataFrames, ignoring row ordering and providing detailed schema diffs.</li>
+            <li><b>Tolerance Support:</b> Supports <code>atol</code> and <code>rtol</code> arguments to accommodate floating-point precision differences across environments.</li>
+            <li><b>Zero External Dependencies:</b> Eliminates third-party test libraries (e.g. <code>chispa</code>), simplifying GitHub Actions / Azure DevOps CI runners.</li>
+            <li><b>Pytest Fixtures:</b> Pass a shared session-scoped <code>spark</code> fixture to run unit test suites locally in under 5 seconds.</li>
+          </ul>
+        </div>
+        <div class="alert alert-perf">
+          ⚡ <b>CI/CD Speed:</b> Run PySpark unit tests using local mode (<code>local[2]</code>) in CI runners to validate logic prior to deploying Asset Bundles.
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <div class="page-footer-left">
+        <span>Santosh Jammi | Principal Data Architect</span>
+        <span>•</span>
+        <span>Databricks Lakehouse Cheat Sheet Series</span>
+      </div>
+      <div class="page-footer-right">Page 2 of 2 — Wheels, DABs, Observability, Types & Testing</div>
+    </div>
+  </div>
+
+</body>
+</html>
