@@ -480,7 +480,7 @@ export function SparkCatalystClient({ initialPyspark }: SparkCatalystClientProps
               <Zap size={12} />
               <span>Spark 4.0 &amp; Databricks Compute Intelligence</span>
             </div>
-            <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-[var(--foreground)] break-words">
+            <h2 className="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)] break-words">
               Spark Catalyst Optimizer &amp; Execution Visualizer
             </h2>
             <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed break-words">

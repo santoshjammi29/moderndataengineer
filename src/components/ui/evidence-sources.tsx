@@ -21,7 +21,7 @@ export function EvidenceSources({
               href={source.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs text-blue-600 dark:text-blue-400 underline underline-offset-2 hover:text-blue-500 break-words"
+              className="text-xs text-blue-700 dark:text-blue-400 underline underline-offset-2 hover:text-blue-600 dark:hover:text-blue-300 break-words"
             >
               {source.title}
               <span className="sr-only"> (opens in a new tab)</span>

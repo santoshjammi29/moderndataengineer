@@ -29,7 +29,7 @@ interface ParsedPhase {
 const markdownComponents = {
   h3({ children }: { children?: React.ReactNode }) {
     return (
-      <h3 className="text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400 mt-2.5 mb-1 flex items-center gap-1.5">
+      <h3 className="text-xs sm:text-sm font-bold text-blue-700 dark:text-blue-400 mt-2.5 mb-1 flex items-center gap-1.5">
         {children}
       </h3>
     );
@@ -208,7 +208,7 @@ function PhaseSection({
         return {
           icon: <Layers size={13} className="text-blue-500 dark:text-blue-400 shrink-0" />,
           badge: "PHASE 1 · CORE ARCHITECTURE & DESIGN",
-          badgeColor: "text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/25",
+          badgeColor: "text-blue-700 dark:text-blue-400 bg-blue-500/10 border-blue-500/25",
         };
       case 2:
         return {

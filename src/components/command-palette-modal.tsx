@@ -722,7 +722,7 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
               <kbd className="px-1.5 py-0.5 rounded bg-[var(--surface-3)] font-mono">ESC</kbd> close
             </span>
           </div>
-          <span className="font-semibold text-purple-400/80">Universal Lakehouse Search Engine</span>
+          <span className="font-semibold text-purple-700 dark:text-purple-300">Universal Lakehouse Search Engine</span>
         </div>
       </div>
     </div>

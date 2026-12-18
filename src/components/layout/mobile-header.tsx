@@ -281,7 +281,7 @@ function MobileHeaderInner() {
                   type="button"
                   onClick={toggleAllSubpages}
                   aria-expanded={areAllExpanded}
-                  className="text-blue-500 hover:text-blue-400 font-semibold transition-colors cursor-pointer"
+                  className="text-blue-700 dark:text-blue-400 hover:text-blue-600 dark:hover:text-blue-300 font-semibold transition-colors cursor-pointer"
                 >
                   {areAllExpanded ? "Collapse subpages" : "Expand all subpages"}
                 </button>
@@ -396,7 +396,7 @@ function MobileHeaderInner() {
                                           className={cn(
                                             "text-[9px] font-mono px-1.5 py-0.2 rounded shrink-0",
                                             isSubActive
-                                              ? "bg-blue-500/20 text-blue-400 font-bold"
+                                              ? "bg-blue-500/20 text-blue-700 dark:text-blue-300 font-bold"
                                               : "bg-[var(--surface-3)] text-[var(--muted-foreground)]"
                                           )}
                                         >
@@ -423,7 +423,7 @@ function MobileHeaderInner() {
               <Link prefetch={false}
                 href="/studio"
                 onClick={() => setDrawerOpen(false)}
-                className="text-blue-500 font-semibold hover:underline"
+                className="text-blue-700 dark:text-blue-400 font-semibold hover:underline"
               >
                 Open My Studio →
               </Link>

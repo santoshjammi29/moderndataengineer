@@ -615,7 +615,7 @@ export function WhiteboardsClient() {
                 </span>
               </div>
 
-              <h2 className="text-xl sm:text-3xl font-extrabold text-[var(--foreground)]">
+              <h2 className="text-lg sm:text-xl font-bold text-[var(--foreground)]">
                 {currentCategory.title}
               </h2>
 

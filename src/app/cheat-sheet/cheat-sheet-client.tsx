@@ -286,13 +286,20 @@ function CheatSheetContent({ initialData, databricksData }: CheatSheetContentPro
           className={cn(
             "flex items-center gap-1.5 px-4 sm:px-5 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap",
             activeTab === "runbooks"
-              ? "bg-blue-600 text-white shadow-xs"
+              ? "bg-blue-700 text-white shadow-xs"
               : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
           )}
         >
           <Zap size={13} className={activeTab === "runbooks" ? "text-white" : "text-blue-400"} />
           <span>Incident Runbooks</span>
-          <span className="text-[10px] px-1.5 py-0.2 rounded-full font-mono bg-blue-500/20 text-blue-200">
+          <span
+            className={cn(
+              "text-[10px] px-1.5 py-0.2 rounded-full font-mono",
+              activeTab === "runbooks"
+                ? "bg-white/20 text-white"
+                : "bg-[var(--surface-3)] text-[var(--muted-foreground)]"
+            )}
+          >
             {cheatsheetData.length}
           </span>
         </button>

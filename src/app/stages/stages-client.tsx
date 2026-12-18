@@ -527,10 +527,10 @@ resources:
   return (
     <div className="space-y-6 sm:space-y-8 pb-16 w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6">
       {/* ─── Hero Header ─── */}
-      <div className="p-4 sm:p-6 rounded-2xl bg-gradient-to-r from-purple-950/40 via-blue-950/30 to-[var(--surface-1)] border border-purple-500/20 shadow-xs relative overflow-hidden">
+      <div className="p-4 sm:p-6 rounded-2xl bg-[var(--surface-1)] dark:bg-gradient-to-r dark:from-purple-950/40 dark:via-blue-950/30 dark:to-[var(--surface-1)] border border-purple-500/20 shadow-xs relative overflow-hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5 max-w-3xl 2xl:max-w-5xl 3xl:max-w-6xl">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs font-semibold text-purple-400">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs font-semibold text-purple-700 dark:text-purple-400">
               <Layers size={13} />
               <span>Unified Architecture &amp; Delivery Stages Hub</span>
             </div>

@@ -782,9 +782,10 @@ html.text-size-5xl {
 }
 
 /* Dynamic proportional scaling for arbitrary fixed-pixel classes across cards and badges */
-.text-\[8px\], [class*="text-\[8px\]"] { font-size: calc(8px * var(--font-scale-multiplier, 1)) !important; }
-.text-\[9px\], [class*="text-\[9px\]"] { font-size: calc(9px * var(--font-scale-multiplier, 1)) !important; }
-.text-\[10px\], [class*="text-\[10px\]"] { font-size: calc(10px * var(--font-scale-multiplier, 1)) !important; }
+/* Enforce a readable 11px floor for sub-11px micro-labels across all subpages */
+.text-\[8px\], [class*="text-\[8px\]"] { font-size: calc(11px * var(--font-scale-multiplier, 1)) !important; }
+.text-\[9px\], [class*="text-\[9px\]"] { font-size: calc(11px * var(--font-scale-multiplier, 1)) !important; }
+.text-\[10px\], [class*="text-\[10px\]"] { font-size: calc(11px * var(--font-scale-multiplier, 1)) !important; }
 .text-\[11px\], [class*="text-\[11px\]"] { font-size: calc(11px * var(--font-scale-multiplier, 1)) !important; }
 .text-\[12px\], [class*="text-\[12px\]"] { font-size: calc(12px * var(--font-scale-multiplier, 1)) !important; }
 .text-\[13px\], [class*="text-\[13px\]"] { font-size: calc(13px * var(--font-scale-multiplier, 1)) !important; }
@@ -1258,7 +1259,7 @@ code, kbd, samp, pre {
 
 code:not(pre code) {
   font-family: var(--font-mono, 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace);
-  font-size: 0.86em;
+  font-size: max(calc(11px * var(--font-scale-multiplier, 1)), 0.86em);
   padding: 0.15em 0.4em;
   border-radius: 6px;
   background-color: rgba(255, 255, 255, 0.06);
@@ -1566,7 +1567,7 @@ code:not(pre code) {
   [class*="bg-gradient-"],
   .editorial-btn-primary,
   .editorial-ink-tile
-) :where(.text-white, span.text-white, svg.text-white, h1.text-white, h2.text-white, h3.text-white, h4.text-white, p.text-white, div.text-white),
+) .text-white,
 .e-ink :where(
   button[class*="bg-"],
   a[class*="bg-"],

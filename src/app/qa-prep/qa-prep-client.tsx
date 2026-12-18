@@ -1064,7 +1064,7 @@ export function QaPrepClient({
                       <div className="px-3.5 pb-3.5 sm:px-4 sm:pb-4 pt-2 border-t border-[var(--border)]/60 bg-[var(--surface-2)]/30 space-y-3">
                         {q.oralAnswer && (
                           <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs space-y-1">
-                            <div className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
                               30–60s Spoken Answer
                             </div>
                             <p className="text-[var(--foreground)] leading-relaxed">{q.oralAnswer}</p>

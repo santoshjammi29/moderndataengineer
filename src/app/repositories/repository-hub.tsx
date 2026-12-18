@@ -202,22 +202,22 @@ export function RepositoryHub() {
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-10 pb-16">
-      <section className="relative overflow-hidden rounded-3xl border border-blue-400/20 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.18),transparent_42%),linear-gradient(135deg,#0b1220_0%,#101a2c_55%,#111827_100%)] p-6 shadow-2xl sm:p-8 lg:p-10">
+      <section className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface-1)] p-6 shadow-sm sm:p-8 lg:p-10 dark:border-blue-400/20 dark:bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.18),transparent_42%),linear-gradient(135deg,#0b1220_0%,#101a2c_55%,#111827_100%)] dark:shadow-2xl">
         <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 left-1/3 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl" />
 
         <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(260px,0.7fr)] lg:items-end">
           <div className="space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-200">
+            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-700/25 bg-cyan-500/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-800 dark:border-cyan-300/20 dark:bg-cyan-300/10 dark:text-cyan-200">
               <Sparkles size={13} />
               Open engineering ecosystem
             </div>
 
             <div className="space-y-3">
-              <h1 className="max-w-3xl text-2xl sm:text-3xl font-bold tracking-tight text-white [text-wrap:balance]">
+              <h1 className="max-w-3xl text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] [text-wrap:balance]">
                 One library. Every layer of modern data engineering.
               </h1>
-              <p className="max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
+              <p className="max-w-2xl text-sm leading-7 text-[var(--muted-foreground)] sm:text-base dark:text-slate-300">
                 Explore the connected handbooks, architecture blueprints, experiments, and interactive learning tools behind the Modern Data Engineer platform.
               </p>
             </div>
@@ -226,17 +226,17 @@ export function RepositoryHub() {
               <button
                 type="button"
                 onClick={openGlobalSearch}
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-500 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-blue-950/40 transition-all hover:bg-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
               >
                 <Search size={14} />
                 Search the knowledge base
-                <kbd className="rounded-md border border-white/20 bg-white/10 px-1.5 py-0.5 font-mono text-[10px]">
+                <kbd className="rounded-md border border-white/25 bg-white/15 px-1.5 py-0.5 font-mono text-[10px]">
                   ⌘K
                 </kbd>
               </button>
               <Link prefetch={false}
                 href="/guided-learning?tab=curricula"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-4 py-2.5 text-xs font-bold text-[var(--foreground)] transition-colors hover:bg-[var(--surface-3)] dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
               >
                 <GraduationCap size={14} />
                 Explore learning paths
@@ -245,20 +245,20 @@ export function RepositoryHub() {
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-white/10 bg-slate-950/55 p-4 backdrop-blur">
-              <p className="text-3xl font-black tabular-nums text-white">{REPOSITORIES.length}</p>
-              <p className="mt-1 text-[11px] font-medium text-slate-400">Learning resources</p>
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 dark:border-white/10 dark:bg-slate-950/55 dark:backdrop-blur">
+              <p className="text-3xl font-black tabular-nums text-[var(--foreground)]">{REPOSITORIES.length}</p>
+              <p className="mt-1 text-[11px] font-medium text-[var(--muted-foreground)] dark:text-slate-400">Learning resources</p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-slate-950/55 p-4 backdrop-blur">
-              <p className="text-3xl font-black tabular-nums text-white">{handbookCount}</p>
-              <p className="mt-1 text-[11px] font-medium text-slate-400">Focused handbooks</p>
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 dark:border-white/10 dark:bg-slate-950/55 dark:backdrop-blur">
+              <p className="text-3xl font-black tabular-nums text-[var(--foreground)]">{handbookCount}</p>
+              <p className="mt-1 text-[11px] font-medium text-[var(--muted-foreground)] dark:text-slate-400">Focused handbooks</p>
             </div>
-            <div className="col-span-2 rounded-2xl border border-cyan-300/15 bg-cyan-300/[0.06] p-4">
-              <div className="flex items-center gap-2 text-cyan-200">
+            <div className="col-span-2 rounded-2xl border border-cyan-700/20 bg-cyan-500/[0.06] p-4 dark:border-cyan-300/15 dark:bg-cyan-300/[0.06]">
+              <div className="flex items-center gap-2 text-cyan-800 dark:text-cyan-200">
                 <FolderGit2 size={15} />
                 <span className="text-xs font-bold">GitHub remains the source of truth</span>
               </div>
-              <p className="mt-1.5 text-xs leading-5 text-slate-400">
+              <p className="mt-1.5 text-xs leading-5 text-[var(--muted-foreground)] dark:text-slate-400">
                 Each card links to its source repository or track. GitHub access is required to open private sources.
               </p>
             </div>
@@ -269,8 +269,8 @@ export function RepositoryHub() {
       <section aria-labelledby="repositories-heading" className="space-y-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-1">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-300">Project directory</p>
-            <h2 id="repositories-heading" className="text-2xl font-extrabold tracking-tight text-[var(--foreground)]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-700 dark:text-blue-300">Project directory</p>
+            <h2 id="repositories-heading" className="text-xl font-bold tracking-tight text-[var(--foreground)]">
               Explore the learning tracks and projects
             </h2>
             <p className="text-sm text-[var(--muted-foreground)]">
@@ -313,7 +313,7 @@ export function RepositoryHub() {
                 className={[
                   "rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors",
                   selected
-                    ? "border-blue-400/40 bg-blue-400/15 text-blue-200"
+                    ? "border-blue-600/40 bg-blue-500/15 text-blue-700 dark:border-blue-400/40 dark:bg-blue-400/15 dark:text-blue-200"
                     : "border-[var(--border)] bg-[var(--surface-1)] text-[var(--muted-foreground)] hover:border-[var(--border-hover)] hover:text-[var(--foreground)]",
                 ].join(" ")}
               >
@@ -343,7 +343,7 @@ export function RepositoryHub() {
                 setQuery("");
                 setActiveFilter("All");
               }}
-              className="mt-4 text-xs font-semibold text-blue-300 hover:text-blue-200"
+              className="mt-4 text-xs font-semibold text-blue-700 hover:text-blue-600 dark:text-blue-300 dark:hover:text-blue-200"
             >
               Reset filters
             </button>
@@ -355,7 +355,7 @@ export function RepositoryHub() {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-violet-700 dark:text-violet-300">Curated progression</p>
-            <h2 id="paths-heading" className="text-2xl font-extrabold tracking-tight text-[var(--foreground)]">
+            <h2 id="paths-heading" className="text-xl font-bold tracking-tight text-[var(--foreground)]">
               Learning paths through the ecosystem
             </h2>
             <p className="mt-1 max-w-2xl text-sm leading-6 text-[var(--muted-foreground)]">
@@ -396,7 +396,7 @@ export function RepositoryHub() {
       <section aria-labelledby="toolkit-heading" className="space-y-5">
         <div className="space-y-1">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-300">One connected workspace</p>
-          <h2 id="toolkit-heading" className="text-2xl font-extrabold tracking-tight text-[var(--foreground)]">
+          <h2 id="toolkit-heading" className="text-xl font-bold tracking-tight text-[var(--foreground)]">
             Learn, practise, visualize, and track
           </h2>
           <p className="text-sm text-[var(--muted-foreground)]">
@@ -431,17 +431,17 @@ export function RepositoryHub() {
       <section className="overflow-hidden rounded-2xl border border-emerald-400/20 bg-[linear-gradient(115deg,rgba(16,185,129,0.08),rgba(59,130,246,0.07))] p-5 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-2.5 text-emerald-300">
+            <div className="rounded-xl border border-emerald-700/20 bg-emerald-500/10 p-2.5 text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300">
               <ShieldCheck size={20} />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-[var(--foreground)]">Your learning progress stays in your workspace</h2>
+              <h2 className="text-base font-bold text-[var(--foreground)]">Your learning progress stays in your workspace</h2>
               <p className="mt-1 max-w-2xl text-xs leading-5 text-[var(--muted-foreground)]">
                 Use My Studio to return to saved topics and review your progress. The catalogue is available here. Private source links require GitHub access.
               </p>
             </div>
           </div>
-          <Link prefetch={false} href="/studio" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-emerald-300/25 bg-emerald-300/10 px-4 py-2.5 text-xs font-bold text-emerald-200 transition-colors hover:bg-emerald-300/15">
+          <Link prefetch={false} href="/studio" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-emerald-700/30 bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-emerald-800">
             Open My Studio <ArrowUpRight size={13} />
           </Link>
         </div>

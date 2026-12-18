@@ -526,7 +526,7 @@ export function DatabricksCodingClient({
       {/* ────────────────────────────────────────────────────────── */}
       {/* 1. TOP HEADER & HUB BANNER */}
       {/* ────────────────────────────────────────────────────────── */}
-      <div className="relative rounded-2xl bg-gradient-to-br from-amber-950/20 via-[var(--surface-1)] to-[var(--surface-1)] border border-amber-500/20 p-4 sm:p-5 shadow-xs overflow-hidden">
+      <div className="relative rounded-2xl bg-[var(--surface-1)] dark:bg-gradient-to-br dark:from-amber-950/20 dark:via-[var(--surface-1)] dark:to-[var(--surface-1)] border border-amber-500/20 p-4 sm:p-5 shadow-xs overflow-hidden">
         {/* Subtle background glow */}
         <div className="absolute -top-12 -right-12 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -698,7 +698,7 @@ export function DatabricksCodingClient({
         <div className="space-y-3 pt-2">
           {viewMode === "all" && (
             <div className="flex items-center justify-between pb-1">
-              <h2 className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
+              <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
                 <BookOpen size={16} className="text-amber-400" />
                 <span>Databricks Platform Technical Manual (Level 1–4)</span>
               </h2>
@@ -720,7 +720,7 @@ export function DatabricksCodingClient({
       {(viewMode === "all" || viewMode === "bottlenecks") && (
         <div id="triage" className="space-y-3 scroll-mt-20">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
+            <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
               <Bug size={16} className="text-amber-400" />
               <span>Production Issues &amp; Memory Bottlenecks Triage ({filteredBottlenecks.length})</span>
             </h2>
@@ -794,7 +794,7 @@ export function DatabricksCodingClient({
       {(viewMode === "all" || viewMode === "dbfs") && (
         <div className="space-y-3 pt-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
+            <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
               <FolderTree size={16} className="text-emerald-400" />
               <span>DBFS &amp; Unity Catalog Volumes Operations ({DBFS_OPERATIONS_PLAYBOOK.length})</span>
             </h2>
@@ -831,7 +831,7 @@ export function DatabricksCodingClient({
       {(viewMode === "all" || viewMode === "cheatsheets") && (
         <div className="space-y-3 pt-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
+            <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
               <FileCode2 size={16} className="text-sky-400" />
               <span>Databricks Production Cheatsheet Cards ({filteredCards.length})</span>
             </h2>
@@ -852,7 +852,7 @@ export function DatabricksCodingClient({
       {(viewMode === "all" || viewMode === "d100") && (
         <div id="day100" className="space-y-3 pt-3 scroll-mt-20">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
+            <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
               <Cpu size={16} className="text-amber-400" />
               <span>Databricks 100 Deep-Dive Architecture Operations ({filteredOperations.length})</span>
             </h2>

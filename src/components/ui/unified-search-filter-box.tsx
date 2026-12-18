@@ -490,7 +490,7 @@ export function UnifiedSearchFilterBox({
                       className={cn(
                         "px-3 sm:px-3.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center justify-center gap-1.5 shrink-0",
                         isSelected
-                          ? "bg-blue-600 text-white shadow-xs font-bold"
+                          ? "bg-blue-700 text-white shadow-xs font-bold"
                           : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]/60 font-medium"
                       )}
                     >

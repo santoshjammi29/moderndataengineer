@@ -262,7 +262,7 @@ export function KeywordFilterBar({
               className={cn(
                 "px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5",
                 isActive
-                  ? "bg-purple-600 text-white shadow-xs"
+                  ? "bg-purple-700 text-white shadow-xs"
                   : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]"
               )}
             >

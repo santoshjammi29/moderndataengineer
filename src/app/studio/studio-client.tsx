@@ -386,7 +386,7 @@ export function StudioClient() {
       <section id="resume" aria-labelledby="studio-resume-heading" className="rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="space-y-1 min-w-0">
-            <h2 id="studio-resume-heading" className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
+            <h2 id="studio-resume-heading" className="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
               <Play size={14} className="text-blue-500" aria-hidden="true" />
               <span>1. Resume</span>
             </h2>
@@ -422,7 +422,7 @@ export function StudioClient() {
       {/* 2. REVIEW QUEUE */}
       <section id="review" aria-labelledby="studio-review-heading" className="rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h2 id="studio-review-heading" className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
+          <h2 id="studio-review-heading" className="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
             <Clock size={14} className="text-amber-500" aria-hidden="true" />
             <span>2. Review Queue ({reviewQueue.length})</span>
           </h2>
@@ -482,7 +482,7 @@ export function StudioClient() {
       {/* 3. BOOKMARKS */}
       <section id="bookmarks" aria-labelledby="studio-bookmarks-heading" className="rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
         <div className="flex items-center justify-between">
-          <h2 id="studio-bookmarks-heading" className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
+          <h2 id="studio-bookmarks-heading" className="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
             <Bookmark size={14} className="text-amber-500" aria-hidden="true" />
             <span>3. Bookmarks ({bookmarkedItems.length})</span>
           </h2>
@@ -536,7 +536,7 @@ export function StudioClient() {
       {/* 4. NOTES */}
       <section id="notes" aria-labelledby="studio-notes-heading" className="rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-4 sm:p-5 space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <h2 id="studio-notes-heading" className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
+          <h2 id="studio-notes-heading" className="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
             <FileText size={14} className="text-cyan-500" aria-hidden="true" />
             <span>4. Notes</span>
           </h2>
@@ -557,7 +557,7 @@ export function StudioClient() {
       {/* 5. PROGRESS & BACKUP */}
       <section id="progress" aria-labelledby="studio-progress-heading" className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h2 id="studio-progress-heading" className="text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
+          <h2 id="studio-progress-heading" className="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
             <User size={14} className="text-indigo-500" aria-hidden="true" />
             <span>5. Progress &amp; Local Backup</span>
           </h2>

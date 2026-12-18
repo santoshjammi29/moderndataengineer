@@ -42,7 +42,7 @@ export function LakehouseArchitectureGuide() {
           <span className="uppercase tracking-wider">Enterprise Architecture Whitepaper &amp; Blueprint</span>
         </div>
 
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[var(--foreground)] leading-tight">
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)] leading-tight">
           What is a Lakehouse? Modern Lakehouse Architecture Explained
         </h2>
 
@@ -93,7 +93,7 @@ export function LakehouseArchitectureGuide() {
           {/* ── 2. THE 5 CORE LAYERS OF LAKEHOUSE ARCHITECTURE ───────────── */}
           <section className="space-y-6" id="lakehouse-layers">
         <div className="space-y-1">
-          <div className="text-xs font-bold text-blue-500 uppercase tracking-wider">System Decomposition</div>
+          <div className="text-xs font-bold text-blue-700 dark:text-blue-400 uppercase tracking-wider">System Decomposition</div>
           <h3 className="text-xl sm:text-2xl font-bold text-[var(--foreground)] tracking-tight">
             The 5 Core Layers of Modern Lakehouse Architecture
           </h3>
@@ -196,7 +196,7 @@ export function LakehouseArchitectureGuide() {
           {/* Bonus Hub Link */}
           <div className="p-4 rounded-xl bg-gradient-to-br from-blue-600/10 via-indigo-600/5 to-transparent border border-blue-500/30 flex flex-col justify-between space-y-3">
             <div className="space-y-1">
-              <span className="text-xs font-mono font-bold text-blue-500 uppercase tracking-wider">Deep Practice</span>
+              <span className="text-xs font-mono font-bold text-blue-700 dark:text-blue-400 uppercase tracking-wider">Deep Practice</span>
               <h4 className="text-sm font-bold text-[var(--foreground)]">Test Lakehouse System Design</h4>
               <p className="text-xs text-[var(--muted-foreground)]">
                 Dive into {formatContentCount(CONTENT_COUNTS.scenarios)} production scenarios, whiteboard blueprints, and failure-mode analysis.

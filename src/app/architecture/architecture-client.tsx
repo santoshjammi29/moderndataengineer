@@ -348,7 +348,7 @@ function PolyglotCard({
               className={cn(
                 "px-3.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer",
                 activeEngine === tab.id
-                  ? "bg-blue-600 text-white shadow-xs"
+                  ? "bg-blue-700 text-white shadow-xs"
                   : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
@@ -1492,7 +1492,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                   setSelectedCategory("ALL");
                   setSelectedDifficulty("ALL");
                 }}
-                className="mt-4 px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-semibold hover:bg-purple-500 transition-colors"
+                className="mt-4 px-4 py-2 rounded-xl bg-purple-700 text-white text-xs font-semibold hover:bg-purple-800 transition-colors"
               >
                 Reset Filters
               </button>
@@ -1593,7 +1593,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                     </div>
 
                     <SmoothAccordion isOpen={isExpanded} innerClassName="px-3.5 py-2.5 sm:px-4 sm:py-3 space-y-1.5 text-xs sm:text-sm bg-[var(--surface-2)]/30">
-                      <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 pb-0.5">
+                      <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400 pb-0.5">
                         <Sparkles size={12} className="shrink-0" />
                         <span>Principal Architect Blueprint</span>
                       </div>
@@ -1610,7 +1610,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                 <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <button
                     onClick={() => setVisibleCount((prev) => prev * 2)}
-                    className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition-all shadow-xs flex items-center gap-2 cursor-pointer"
+                    className="px-5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold transition-all shadow-xs flex items-center gap-2 cursor-pointer"
                   >
                     <span>⚡ Load More (+{Math.min(paginatedItems.length, filteredItems.length - paginatedItems.length).toLocaleString()})</span>
                     <span className="opacity-75 font-normal">· {(filteredItems.length - paginatedItems.length).toLocaleString()} remaining</span>
@@ -1650,7 +1650,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
             </div>
             <Link prefetch={false}
               href="/code-practice?tab=runbooks"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold whitespace-nowrap transition-colors shrink-0 shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold whitespace-nowrap transition-colors shrink-0 shadow-xs"
             >
               <span>Open in Code Practice</span>
               <ArrowRight size={13} />
@@ -1793,7 +1793,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
             </div>
             <Link prefetch={false}
               href="/code-practice?tab=matrix"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold whitespace-nowrap transition-colors shrink-0 shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold whitespace-nowrap transition-colors shrink-0 shadow-xs"
             >
               <span>Open in Code Practice</span>
               <ArrowRight size={13} />
