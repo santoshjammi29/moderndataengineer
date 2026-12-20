@@ -22,12 +22,12 @@ test.describe("Home Page Visual Hub & 1-Click Directory", () => {
     expect(nested, `Found nested interactive elements inside <button>: ${JSON.stringify(nested)}`).toEqual([]);
   });
 
-  test("whiteboard deck filters, resets cleanly back to 8, expands to 75, and uses distinct badge labels", async ({
+  test("whiteboard deck filters, resets cleanly back to 8, expands to 85, and uses distinct badge labels", async ({
     page,
   }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
     const deck = page.locator("#whiteboards-deck");
-    await deck.waitFor({ state: "visible" });
+    await expect(deck).toBeVisible({ timeout: 20000 });
 
     // Initial state: 8 cards
     const cards = deck.locator("button[aria-label^='Preview ']");
@@ -39,19 +39,19 @@ test.describe("Home Page Visual Hub & 1-Click Directory", () => {
     const pipelineBadges = await deck.locator(".group span.rounded").allTextContents();
     expect(pipelineBadges.every((t) => t.trim() === "Pipelines")).toBe(true);
 
-    // Filter to Modeling & Design -> 5 cards, badges say "Modeling"
+    // Filter to Modeling & Design -> 7 cards, badges say "Modeling"
     await deck.getByRole("tab", { name: /Modeling & Design/i }).click();
-    await expect(cards).toHaveCount(5);
+    await expect(cards).toHaveCount(7);
     const modelingBadges = await deck.locator(".group span.rounded").allTextContents();
     expect(modelingBadges.every((t) => t.trim() === "Modeling")).toBe(true);
 
-    // Switching back to All 75 cleanly returns to the collapsed 8 cards (no stale showAll=true mutation)
-    await deck.getByRole("tab", { name: /^All\s*75/i }).click();
+    // Switching back to All 85 cleanly returns to the collapsed 8 cards (no stale showAll=true mutation)
+    await deck.getByRole("tab", { name: /^All\s*85/i }).click();
     await expect(cards).toHaveCount(8);
 
-    // Explicit Show All 75 -> 75 cards, then Collapse to 8 -> 8 cards
-    await deck.getByRole("button", { name: /Show All 75 Here/i }).click();
-    await expect(cards).toHaveCount(75);
+    // Explicit Show All 85 -> 85 cards, then Collapse to 8 -> 8 cards
+    await deck.getByRole("button", { name: /Show All 85 Here/i }).click();
+    await expect(cards).toHaveCount(85);
     await deck.getByRole("button", { name: /Collapse to 8/i }).click();
     await expect(cards).toHaveCount(8);
 
@@ -60,7 +60,7 @@ test.describe("Home Page Visual Hub & 1-Click Directory", () => {
     await searchInput.fill("delta lake");
     const matched = await cards.count();
     expect(matched).toBeGreaterThan(0);
-    expect(matched).toBeLessThan(75);
+    expect(matched).toBeLessThan(85);
     await deck.getByRole("button", { name: /Clear diagram filter/i }).click();
     await expect(cards).toHaveCount(8);
   });
@@ -113,7 +113,7 @@ test.describe("Home Page Visual Hub & 1-Click Directory", () => {
   }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
     const dir = page.locator("#all-pages-directory");
-    await dir.waitFor({ state: "visible" });
+    await expect(dir).toBeVisible({ timeout: 20000 });
 
     // Balanced 6-card layout at desktop width (5 curriculum + 1 utilities & resources)
     await expect(dir.locator("h3")).toHaveCount(6);
