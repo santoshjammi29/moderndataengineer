@@ -65985,5 +65985,325 @@
     "difficulty": "ARCHITECT",
     "question": "Design an enterprise Data Platform SEV-1 Incident Command framework covering KQL observability, `[READ-ONLY]` vs `[MUTATING]` guardrails, automated circuit breakers, and blameless RCA governance.",
     "answer": "### 1. Detection & Circuit Breakers\n- Automated KQL alerts on SLA breach, row-count anomaly (>15% variance), and `_rescued_data` spikes trip circuit breakers to pause downstream Gold/BI refreshes before bad data spreads.\n\n### 2. Structured 12-Step Triage\n- Incident Commander assigns a Scribe and Technical Lead; all initial commands are strictly `[READ-ONLY]` (KQL, Spark UI, `DESCRIBE HISTORY`).\n- Recovery actions (`RESTORE TABLE`, DABs rollback, DACPAC publish) require dual-operator verification and are logged in the incident timeline.\n\n### 3. Blameless RCA\n- Every SEV-1 produces a 5-Whys RCA within 48 hours with at least one permanent automated gate (CI test, WAP expectation, or Checkov rule)."
+  },
+  {
+    "id": "asql-arch-181-cap-theorem",
+    "source": "Azure SQL 200 System Design",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Distributed Database Architecture and System Design",
+    "difficulty": "ARCHITECT",
+    "question": "Architecture Deep Dive: CAP Theorem",
+    "answer": "CAP Theorem states that during a **Network Partition (`P`)** in a distributed data store, a system must choose between **Consistency (`C`)** (every read sees the latest write or fails) and **Availability (`A`)** (every non-failing node answers, possibly with stale data).\n\nPartitions (`P`) are inevitable in real networks—so the real choice isn't 'pick 2 of 3', it is **CP vs AP during a partition**. Single-region Azure SQL Business Critical is **CP** (quorum halts writes rather than risking split-brain). Multi-region async Geo-Replication reads are **AP** (keep serving slightly stale reads even if the primary region disconnects).\n\n**Architecture Checklist:**\n- During a partition, you cannot simultaneously guarantee linearizable Consistency and 100% Availability.\n- CP examples: Banking ledgers, inventory deduction, Azure SQL BC quorum (`RPO=0`).\n- AP examples: Shopping cart caches, social feeds, async geo-read replicas (`RPO > 0`).\n- Note: CAP applies *only* during partitions—use PACELC for normal-operation latency trade-offs.",
+    "sources": [
+      {
+        "title": "CAP theorem and consistency",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels",
+        "publisher": "Microsoft Learn"
+      }
+    ]
+  },
+  {
+    "id": "asql-arch-182-pacelc-theorem",
+    "source": "Azure SQL 200 System Design",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Distributed Database Architecture and System Design",
+    "difficulty": "HARD",
+    "question": "Architecture Deep Dive: PACELC Theorem",
+    "answer": "PACELC extends CAP to normal operation: *If there is a **P**artition, trade off **A**vailability vs **C**onsistency; **E**lse (normal operation), trade off **L**atency vs **C**onsistency*.\n\nIn practice, networks are healthy 99.9%+ of the time—making the **EL/EC** half of PACELC the trade-off engineers feel on every single request! Strong globally replicated writes (`PC/EC`, like Spanner/CockroachDB) pay speed-of-light RTT latency on every write; async geo-replicated reads (`PA/EL` or `PC/EL`) stay blazingly fast locally at the cost of replica lag.\n\n**Architecture Checklist:**\n- `PC/EC`: Azure SQL BC (single-region quorum), Google Spanner, CockroachDB (strict consistency, higher RTT).\n- `PA/EL`: DynamoDB (default eventual), Cassandra, Cosmos DB eventual reads (lowest latency).\n- `PC/EL`: Primary writes strong + async read-replica offloading (popular hybrid SaaS pattern).\n- US-to-EU speed of light floor is ~70–100 ms RTT—no database can break physics.",
+    "sources": [
+      {
+        "title": "PACELC & tunable consistency",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels",
+        "publisher": "Microsoft Learn"
+      }
+    ]
+  },
+  {
+    "id": "asql-arch-183-strong-eventual-session-and-read-after-write-con",
+    "source": "Azure SQL 200 System Design",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Distributed Database Architecture and System Design",
+    "difficulty": "ARCHITECT",
+    "question": "Architecture Deep Dive: Strong, Eventual, Session and Read-After-Write Consistency",
+    "answer": "Consistency models define what values readers can observe after a write: **Strong** (always latest committed write), **Read-After-Write / Session** (a user always sees their own writes immediately), and **Eventual** (replicas converge asynchronously given no new writes).\n\nMost user-facing products do NOT need expensive global Strong consistency everywhere! **Session / Read-After-Write** consistency solves the classic UX bug ('I updated my profile, refreshed, and saw my old name') cheaply by routing a user's reads to the primary for a short window after a write (or pinning session tokens) while serving everyone else from fast local read replicas.\n\n**Architecture Checklist:**\n- Strong: required for banking balances, inventory locks, and double-spend protection.\n- Read-After-Write (Session): best UX/cost balance for social profiles, orders, and dashboards.\n- Eventual: ideal for view counters, product catalogs, analytics, and recommendation feeds.\n- Azure Cosmos DB exposes 5 formal levels: Strong, Bounded Staleness, Session, Consistent Prefix, Eventual.",
+    "sources": [
+      {
+        "title": "Consistency levels explained",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels",
+        "publisher": "Microsoft Learn"
+      }
+    ]
+  },
+  {
+    "id": "asql-arch-184-distributed-consensus-leader-election-and-quorum",
+    "source": "Azure SQL 200 System Design",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Distributed Database Architecture and System Design",
+    "difficulty": "HARD",
+    "question": "Architecture Deep Dive: Distributed Consensus, Leader Election and Quorum",
+    "answer": "Distributed consensus protocols (Raft, Paxos, Zab) allow a cluster of nodes to agree safely on a single ordered log of state transitions and elect a unique leader even when minority nodes crash or networks split.\n\nMajority **quorum** (`floor(N/2) + 1`) guarantees any two quorums overlap by at least one node—preventing split-brain dual leaders! That is why production clusters always use **odd node counts** (3 nodes tolerate 1 failure; 5 nodes tolerate 2 failures). A 4-node cluster still tolerates only 1 failure, wasting a node unless paired with a witness.\n\n**Architecture Checklist:**\n- Quorum formula: `W + R > N` ensures read quorum intersects write quorum (strong consistency).\n- Use odd replica counts (3 or 5) or add a lightweight witness node (Azure Cloud Witness / Arbiter).\n- Leader leases/epochs (fencing tokens) prevent stale zombie leaders from corrupting state after GC pauses.\n- Underpins Kafka KRaft, CockroachDB, Spanner, etcd, and Azure SQL Business Critical AGs.",
+    "sources": [
+      {
+        "title": "Leader election and consensus",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/leader-election",
+        "publisher": "Microsoft Learn"
+      }
+    ]
+  },
+  {
+    "id": "asql-arch-185-distributed-transactions-and-two-phase-commit-2p",
+    "source": "Azure SQL 200 System Design",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Distributed Database Architecture and System Design",
+    "difficulty": "HARD",
+    "question": "Architecture Deep Dive: Distributed Transactions and Two-Phase Commit (2PC)",
+    "answer": "Two-Phase Commit (2PC) coordinates an atomic transaction across multiple independent databases/shards: Phase 1 (**Prepare**—all participants lock resources and vote YES/NO) and Phase 2 (**Commit/Abort**—coordinator broadcasts final decision).\n\n2PC is notoriously fragile at cloud scale: it holds locks across **multiple network round-trips** (killing throughput), blocks indefinitely if the coordinator crashes mid-protocol, and creates cross-region latency amplification. Avoid classic MSDTC/XA 2PC in microservices and Azure SQL—favor local ACID + **Transactional Outbox** + **Saga** patterns instead.\n\n**Architecture Checklist:**\n- Phase 1 (Prepare): locks rows + writes prepare log across every shard.\n- Phase 2 (Commit): coordinator commits decision; if coordinator dies, participants remain stuck holding locks.\n- Latency multiplies with RTT × slowest participant; availability degrades multiplicatively.\n- Modern alternative: Saga + Outbox for cross-service workflows; keep true 2PC only inside tightly coupled distributed SQL engines.",
+    "sources": [
+      {
+        "title": "Why avoid 2PC in distributed apps",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
+        "publisher": "Microsoft Learn"
+      }
+    ]
+  },
+  {
+    "id": "asql-arch-186-saga-pattern-orchestration-vs-choreography",
+    "source": "Azure SQL 200 System Design",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Distributed Database Architecture and System Design",
+    "difficulty": "ARCHITECT",
+    "question": "Architecture Deep Dive: Saga Pattern — Orchestration vs Choreography",
+    "answer": "A Saga breaks a distributed business transaction across multiple microservices into a sequence of **local ACID transactions**, paired with explicit **compensating transactions** (undo actions) to reverse completed steps if a downstream step fails.\n\n**Choreography** connects services via domain events (loose coupling, but hard to trace and debug cycles beyond 3–4 steps). **Orchestration** introduces a central state machine / coordinator (e.g., Temporal, Durable Functions, Step Functions) that explicitly invokes steps and compensations—much easier to monitor, retry, and evolve for banking/checkout workflows.\n\n**Architecture Checklist:**\n- Sagas provide *eventual atomicity* (NO global isolation—handle dirty/in-flight reads via semantic locks/statuses like `PENDING`).\n- Every forward step needs an **idempotent compensating undo step** (e.g., `ReserveFunds` ↔ `ReleaseFunds`).\n- Choreography: decentralized pub/sub events; great for simple 2–3 step flows.\n- Orchestration: central workflow engine; far clearer visibility, timeouts, and error handling for complex processes.",
+    "sources": [
+      {
+        "title": "Saga distributed transactions pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
+        "publisher": "Microsoft Learn"
+      }
+    ]
+  },
+  {
+    "id": "asql-arch-187-transactional-outbox-pattern",
+    "source": "Azure SQL 200 System Design",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Distributed Database Architecture and System Design",
+    "difficulty": "ARCHITECT",
+    "question": "Architecture Deep Dive: Transactional Outbox Pattern",
+    "answer": "The Transactional Outbox pattern solves the dual-write bug (writing to SQL AND publishing to Kafka/Service Bus without 2PC) by inserting the outbound event into an `Outbox` table inside the **same local ACID transaction** as the business mutation, then relaying it reliably via a background worker or CDC.\n\nNever write `db.commit(); kafka.send(event)`—if the process crashes or network drops between those two lines, the database and downstream consumers drift silently forever! Outbox guarantees **at-least-once delivery**; pair with idempotent consumers (dedupe by `EventId`) to achieve effectively **exactly-once** business processing.\n\n**Architecture Checklist:**\n- Eliminates dual-write inconsistency without fragile 2PC distributed transactions.\n- Relay options: polling worker (`WITH (UPDLOCK, READPAST)` on `Published = 0` filtered index) or Debezium CDC.\n- Consumers MUST deduplicate by `EventId` because relays can re-send after a crash before marking sent.\n- Purge published outbox rows via batched delete or partition switching to keep the table tiny.",
+    "sources": [
+      {
+        "title": "Reliable messaging & Outbox pattern",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/data-partitioning-strategies",
+        "publisher": "Microsoft Learn"
+      }
+    ]
+  },
+  {
+    "id": "asql-arch-188-command-query-responsibility-segregation-cqrs-an",
+    "source": "Azure SQL 200 System Design",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Distributed Database Architecture and System Design",
+    "difficulty": "HARD",
+    "question": "Architecture Deep Dive: Command Query Responsibility Segregation (CQRS) and Event Sourcing",
+    "answer": "CQRS separates write models (optimized for transactional validation and invariants) from read models (denormalized projections optimized for fast queries). Event Sourcing persists **every immutable state-changing event** as the source of truth rather than overwriting current row state in place.\n\nCQRS alone is broadly useful (e.g., Azure SQL OLTP writes + read-replica/Elasticsearch/Delta Lake read projections) without requiring full Event Sourcing. Reserve Event Sourcing for domains where full audit history, temporal replay, and retroactive recalculation are core business requirements—such as double-entry banking ledgers, insurance claims, or compliance engines.\n\n**Architecture Checklist:**\n- CQRS lets writes and reads scale, model, and index completely independently.\n- Event Sourcing gives perfect immutable audit trails and point-in-time replay at the cost of schema evolution complexity.\n- Snapshot materialized state periodically so rebuilding aggregates doesn't replay millions of events.\n- Design UI flows explicitly for eventual consistency lag between write ACK and read projection refresh.",
+    "sources": [
+      {
+        "title": "CQRS and Event Sourcing",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs",
+        "publisher": "Microsoft Learn"
+      }
+    ]
+  },
+  {
+    "id": "asql-arch-189-exactly-once-business-processing-and-deduplicati",
+    "source": "Azure SQL 200 System Design",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Distributed Database Architecture and System Design",
+    "difficulty": "HARD",
+    "question": "Architecture Deep Dive: Exactly-Once Business Processing and Deduplication",
+    "answer": "Because distributed networks guarantee only **at-least-once** or **at-most-once** transport delivery, 'exactly-once' business processing is achieved by combining **at-least-once delivery + idempotent database writes + atomic deduplication keys** inside a single ACID transaction.\n\nNever rely purely on transport claims of 'exactly-once' across external DB sinks! Store processed `MessageId`/`IdempotencyKey` inside a `ProcessedEvents` table (with a `UNIQUE` index) updated in the exact same SQL transaction that mutates the ledger/order balance. If a duplicate arrives, SQL raises PK violation and the consumer safely ACKs and skips.\n\n**Architecture Checklist:**\n- Formula: Exactly-Once Effect = At-Least-Once Transport + Idempotent Atomic Dedupe Sink.\n- Check & record `MessageId` inside the **same** SQL transaction as the business mutation.\n- Use `OUTPUT`/PK checks to return deterministic results on retried payment requests.\n- Partition-switch or TTL-purge dedupe tables periodically so unique indexes remain fast.",
+    "sources": [
+      {
+        "title": "Idempotent consumers & exactly-once",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/idempotency",
+        "publisher": "Microsoft Learn"
+      }
+    ]
+  },
+  {
+    "id": "asql-arch-190-distributed-caching-replica-lag-and-consistency",
+    "source": "Azure SQL 200 System Design",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Distributed Database Architecture and System Design",
+    "difficulty": "ARCHITECT",
+    "question": "Architecture Deep Dive: Distributed Caching, Replica Lag and Consistency Management",
+    "answer": "Combining distributed caches (Redis) and async read replicas scales read traffic 10x–100x, but introduces **replica lag** and **cache staleness** where a user's immediate read misses the value they just wrote.\n\nManage consistency pragmatically per endpoint: route critical post-write confirmations and balance checks strictly to Primary; pin short 'read-your-own-writes' session cookies after mutations; use Pub/Sub invalidation or CDC cache-refresh pipelines; and always alert when `sys.dm_geo_replication_link_stats.replication_lag_sec` or replica queue delays climb.\n\n**Architecture Checklist:**\n- Route financial mutations and immediate post-checkout confirmations to Primary (never stale replicas).\n- Use LSN/version tokens or short read-from-primary windows (e.g., 5s after write) for session consistency.\n- Monitor replica lag continuously (`replication_lag_sec` / `redo_queue_size`) with fallback to Primary if lag spikes.\n- Gracefully degrade when Redis restarts—cap fallback DB concurrency with circuit breakers/rate limits.",
+    "sources": [
+      {
+        "title": "Managing replica lag & read scale",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/read-scale-out",
+        "publisher": "Microsoft Learn"
+      }
+    ]
+  },
+  {
+    "id": "asql-arch-191-design-a-payment-processing-system-handling-5000",
+    "source": "Azure SQL 200 System Design",
+    "category": "MAANG & Banking Database System Design",
+    "niche": "MAANG, Banking, Startup and Product-Based System Design",
+    "difficulty": "ARCHITECT",
+    "question": "Design a Payment Processing System Handling 50,000 Transactions Per Second",
+    "answer": "A 50k TPS payment platform requires horizontally sharded ACID storage (e.g., sharded Azure SQL / Spanner / CockroachDB by `AccountId`/`MerchantId`), strict client idempotency keys, a Transactional Outbox publishing to Kafka, double-entry immutable ledgers, and async fraud/settlement pipelines outside the critical payment path.\n\nA single primary database hits CPU/WAL write ceilings well before 50k concurrent multi-row ACID commits. Shard writes across 16–32 independent partitions with zero cross-shard joins on the hot path, enforce unique `(MerchantId, IdempotencyKey)` inside the same transaction, use deterministic ordered locking on transfers (`MIN(AcctId)` before `MAX(AcctId)`) to prevent deadlocks, and isolate BI/reconciliation onto CDC-fed read replicas/lakehouse.\n\n**Architecture Checklist:**\n- Scale writes: shard by `MerchantId` or `AccountBucket` with zero cross-shard 2PC on the hot path.\n- Correctness: mandatory `IdempotencyKey` unique index + deterministic debit/credit account lock ordering.\n- Decouple: Transactional Outbox → Kafka for notifications, receipts, fraud ML, and lakehouse settlement.\n- HA/DR: Zone-Redundant sync quorum inside region (`RPO=0`) + async DR + automated reconciliation control totals.",
+    "sources": [
+      {
+        "title": "High-throughput payment system architecture",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
+        "publisher": "Microsoft Learn"
+      }
+    ]
+  },
+  {
+    "id": "asql-arch-192-design-an-e-commerce-inventory-system-handling-m",
+    "source": "Azure SQL 200 System Design",
+    "category": "MAANG & Banking Database System Design",
+    "niche": "MAANG, Banking, Startup and Product-Based System Design",
+    "difficulty": "ARCHITECT",
+    "question": "Design an E-Commerce Inventory System Handling Millions of Concurrent Users",
+    "answer": "High-concurrency inventory (flash sales, concert tickets) separates massive read browsing (CDN + Redis read cache) from serialized atomic stock reservations—using conditional atomic SQL decrements (`UPDATE ... SET Qty = Qty - @n WHERE SkuId = @id AND Qty >= @n`), hot-SKU sharding/bucketing, or Redis Lua reservations drained asynchronously into SQL.\n\nClassic trap: checking `IF (SELECT Qty) > 0` in app code and then running `UPDATE` under `READ COMMITTED`—causing catastrophic overselling under concurrency! For normal SKUs, single atomic conditional `UPDATE` prevents overselling cleanly. For a single extreme flash-sale SKU (100k concurrent hits), split stock across 32–64 virtual buckets (`(SkuId, BucketId)`) or gate via an in-memory Redis Lua queue with reservation TTLs returning abandoned carts to stock.\n\n**Architecture Checklist:**\n- Never read-then-write in app code without atomic conditional UPDATE (`WHERE Qty >= @Req`)!\n- Offload 99% of browse traffic (`GET /product`) to CDN + Redis cache with brief eventual TTL.\n- Prevent hot-row contention on viral flash sales by sharding stock across N inventory buckets or Redis Lua.\n- Model expiring cart reservations (`ExpiresAt`) reclaimed by an idempotent background sweeper.",
+    "sources": [
+      {
+        "title": "High-concurrency inventory design",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+        "publisher": "Microsoft Learn"
+      }
+    ]
+  },
+  {
+    "id": "asql-arch-193-design-a-global-multi-tenant-saas-database-suppo",
+    "source": "Azure SQL 200 System Design",
+    "category": "MAANG & Banking Database System Design",
+    "niche": "MAANG, Banking, Startup and Product-Based System Design",
+    "difficulty": "ARCHITECT",
+    "question": "Design a Global Multi-Tenant SaaS Database Supporting 100,000 Tenants",
+    "answer": "A 100k-tenant global SaaS platform uses a **tiered hybrid tenancy model**: small/free tenants share pooled multi-tenant databases guarded by strict RLS and `TenantId`-leading indexes, mid-tier tenants sit in Elastic Pools (or shard maps), and regulated enterprise tenants receive dedicated single databases pinned to their required regional residency (EU/US/UK).\n\nPutting 100k empty databases in one subscription hits ARM/admin/connection-pool ceilings; putting all 100k in one giant single database creates massive noisy-neighbor, maintenance, and GDPR residency risks. A **Shard Map Directory** routes every request by `TenantId` to the right region and cell, letting ops migrate noisy tenants online from pool → dedicated DB with zero downtime.\n\n**Architecture Checklist:**\n- Hybrid tiering: Shared pool (small tenants) + Elastic Pool silos (mid-tier) + Dedicated DB (VIP/regulated).\n- Zero cross-tenant leak: mandatory RLS + `SESSION_CONTEXT` + `TenantId` leading composite indexes.\n- Pin tenant data to home region to comply with GDPR/UK residency while routing via global edge.\n- Automate rolling schema migrations across hundreds of shards via parallel CI/CD orchestration.",
+    "sources": [
+      {
+        "title": "Multi-tenant SaaS database design",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/saas-tenancy-app-design-patterns",
+        "publisher": "Microsoft Learn"
+      }
+    ]
+  },
+  {
+    "id": "asql-arch-194-design-a-double-entry-banking-ledger-with-immuta",
+    "source": "Azure SQL 200 System Design",
+    "category": "MAANG & Banking Database System Design",
+    "niche": "MAANG, Banking, Startup and Product-Based System Design",
+    "difficulty": "ARCHITECT",
+    "question": "Design a Double-Entry Banking Ledger with Immutable Transaction History",
+    "answer": "A double-entry banking ledger treats **immutable append-only journal entries** (debits and credits summing to strictly zero per `TransactionId`) as the sole source of truth—using exact fixed-point `DECIMAL(19,4)` (never `FLOAT`!), database-enforced invariants, temporal audit trails, and separate materialized balance snapshots updated atomically.\n\nNever mutate historical balance rows in place without an auditable ledger journal! Corrections happen strictly via **reversing compensating entries**. Store `TransactionId`, `AccountId`, `Direction (DR/CR)`, `Amount DECIMAL(19,4)`, `Currency`, and `IdempotencyKey` with a `UNIQUE` index, revoke `UPDATE`/`DELETE` permissions completely from application roles, and reconcile daily balance snapshots against the sum of journal entries.\n\n**Architecture Checklist:**\n- Double-entry invariant: `SUM(Debits) == SUM(Credits)` per transaction and currency—always!\n- Strictly exact `DECIMAL`/`NUMERIC` (never binary `FLOAT`/`REAL`, which introduces rounding drift).\n- Append-only immutability: revoke `UPDATE`/`DELETE` from app roles; reverse mistakes with new entries.\n- Lock ordering (`MIN(AccountId)` → `MAX(AccountId)`) eliminates deadlocks on concurrent P2P transfers.",
+    "sources": [
+      {
+        "title": "Immutable double-entry ledger design",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/dimensional-modeling",
+        "publisher": "Microsoft Learn"
+      }
+    ]
+  },
+  {
+    "id": "asql-arch-195-design-a-real-time-fraud-detection-and-transacti",
+    "source": "Azure SQL 200 System Design",
+    "category": "MAANG & Banking Database System Design",
+    "niche": "MAANG, Banking, Startup and Product-Based System Design",
+    "difficulty": "ARCHITECT",
+    "question": "Design a Real-Time Fraud Detection and Transaction Monitoring Platform",
+    "answer": "A real-time fraud platform evaluates incoming transactions under <50–100 ms SLA using an event-driven architecture: transactional writes emit outbox events to Kafka/Event Hubs, a stateful streaming engine (Flink / Spark Structured Streaming) computes rolling velocity features (last 5m/1h/24h per card/device), ML inference scores risk inline, and flagged alerts write back to Azure SQL for analyst review and immutable compliance logs.\n\nNever run heavy multi-day rolling `COUNT(*)` / `SUM(*)` fraud queries directly against the live OLTP payment database! Separate the **hot inline scoring path** (precomputed Redis/RocksDB sliding-window counters + low-latency ML model) from the **warm/cold analytics path** (Delta Lake / Databricks for model retraining, graph fraud-ring detection, and SAR regulatory reporting).\n\n**Architecture Checklist:**\n- Keep inline fraud scoring <50 ms using pre-aggregated Redis/Flink stateful window counters.\n- Combine deterministic rules (velocity, geo-impossible travel) with real-time ML scoring + HITL analyst queue.\n- Use circuit breaker fallback policy (allow-under-limit vs decline) if scoring engine times out.\n- Stream every decision + feature vector to immutable Delta Lake for auditability and retraining.",
+    "sources": [
+      {
+        "title": "Real-time fraud detection architecture",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/ai/fraud-detection",
+        "publisher": "Microsoft Learn"
+      }
+    ]
+  },
+  {
+    "id": "asql-arch-196-design-an-enterprise-analytics-platform-processi",
+    "source": "Azure SQL 200 System Design",
+    "category": "MAANG & Banking Database System Design",
+    "niche": "MAANG, Banking, Startup and Product-Based System Design",
+    "difficulty": "ARCHITECT",
+    "question": "Design an Enterprise Analytics Platform Processing 10 TB of Data Per Day",
+    "answer": "A 10 TB/day analytics platform decouples ingestion, transformation, storage, and serving on a Lakehouse architecture: CDC + streaming + ADF/Auto Loader land raw immutable data into Bronze (ADLS Gen2 / OneLake Parquet/Delta), Databricks/Spark incrementally transforms & deduplicates into Silver with Liquid Clustering + Data Quality WAP gates, and curated Gold star schemas serve Power BI Direct Lake / Fabric DW / Azure SQL serving marts.\n\nDo not force 10 TB/day raw ETL through a single SMP SQL Server instance! Leverage elastic Spark/Photon compute for heavy shuffles and schema evolution, partition/cluster Delta tables to prevent small-file storms, keep historical cold partitions cheaply on object storage, and reserve Azure SQL strictly for low-latency operational API serving marts synced from Gold.\n\n**Architecture Checklist:**\n- Medallion flow: Bronze (raw append-only) → Silver (deduped, typed, quality-gated) → Gold (star schemas).\n- Incremental processing via CDC/Auto Loader + Delta Liquid Clustering avoids expensive full rewrites.\n- Data Quality WAP (Write-Audit-Publish) quarantines bad records before Gold dashboards refresh.\n- FinOps: right-size Photon/serverless compute, auto-optimize compaction, and expire old snapshots via VACUUM.",
+    "sources": [
+      {
+        "title": "10 TB/day enterprise lakehouse architecture",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview",
+        "publisher": "Microsoft Learn"
+      }
+    ]
+  },
+  {
+    "id": "asql-arch-197-diagnose-a-production-query-regression-from-100",
+    "source": "Azure SQL 200 System Design",
+    "category": "MAANG & Banking Database System Design",
+    "niche": "MAANG, Banking, Startup and Product-Based System Design",
+    "difficulty": "ARCHITECT",
+    "question": "Diagnose a Production Query Regression from 100 Milliseconds to 30 Seconds",
+    "answer": "Follow a disciplined 6-step triage loop: (1) check blocking/deadlocks/resource waits (`sp_WhoIsActive`, `sys.dm_db_wait_stats`), (2) compare **Before vs After** plans in Query Store, (3) check Estimated vs Actual rows (parameter sniffing, stale stats, ascending keys), (4) inspect operator changes (Seek+Lookup → Scan, Loops → Hash spill, `CONVERT_IMPLICIT`), (5) mitigate fast (Query Store Force Plan / stats refresh), and (6) fix root cause permanently.\n\nResist guessing or blindly restarting SQL Server (which wipes DMVs and plan cache evidence!). Nine times out of ten, an abrupt 100 ms → 30 s jump is caused by a **plan regression** (parameter sniffing, stale stats crossing a tipping point, or a new incompatible deployment), **blocking chain**, or **TempDB/log throttling**—all instantly proven via Query Store + Actual Execution Plan.\n\n**Architecture Checklist:**\n- Never restart SQL Server before capturing DMVs/Query Store evidence!\n- Query Store instantly proves whether the *plan hash changed* or the *same plan slowed down* (blocking/I/O/data growth).\n- Fastest safe mitigation for plan flips: force the known-good plan in Query Store while fixing root cause.\n- Permanent fixes: covering indexes, PSP optimization, SARGable predicates, stats maintenance, or updated compatibility config.",
+    "sources": [
+      {
+        "title": "Systematic query regression triage",
+        "url": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/monitoring-performance-by-using-the-query-store",
+        "publisher": "Microsoft Learn"
+      }
+    ]
+  },
+  {
+    "id": "asql-arch-198-migrate-a-50-tb-production-database-with-minimal",
+    "source": "Azure SQL 200 System Design",
+    "category": "MAANG & Banking Database System Design",
+    "niche": "MAANG, Banking, Startup and Product-Based System Design",
+    "difficulty": "ARCHITECT",
+    "question": "Migrate a 50 TB Production Database with Minimal Downtime",
+    "answer": "Migrating 50 TB requires eliminating size-dependent downtime windows: assess compatibility blockers upfront, land into **Azure SQL Hyperscale** (up to 100 TB, instant backups) or Managed Instance, seed via parallel compressed backup/snapshot over ExpressRoute/Data Box, stream continuous delta changes via CDC/Log Shipping/DMS, run automated row-count & SHA-256 reconciliation per partition, and perform a rehearsed low-downtime DNS cutover.\n\nNever attempt a naive `.bacpac` export/import on 50 TB (takes weeks and fails!). Split migration into phased waves if possible, archive cold historical partitions straight to ADLS Gen2 Parquet *before* migrating (shrinking active 50 TB down to 10 TB hot!), test target query performance under replayed prod load using Query Store, and keep a tested reverse-sync rollback window.\n\n**Architecture Checklist:**\n- Pre-step: purge/archive cold immutable history to ADLS Gen2 Parquet—don't pay NVMe rates for dead data!\n- Target: Azure SQL Hyperscale handles 50–100 TB natively with instant size-independent snapshot backups.\n- Sync: initial parallel snapshot/backup + continuous log shipping or CDC/DMS until lag is <seconds.\n- Verify: partition-by-partition control sums & SHA-256 hashes + synthetic load test prior to final cutover.",
+    "sources": [
+      {
+        "title": "50 TB online migration architecture",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tiers-hyperscale",
+        "publisher": "Microsoft Learn"
+      }
+    ]
+  },
+  {
+    "id": "asql-arch-199-design-a-cost-efficient-startup-database-scaling",
+    "source": "Azure SQL 200 System Design",
+    "category": "MAANG & Banking Database System Design",
+    "niche": "MAANG, Banking, Startup and Product-Based System Design",
+    "difficulty": "ARCHITECT",
+    "question": "Design a Cost-Efficient Startup Database Scaling from 1,000 to 100 Million Users",
+    "answer": "Scale architecture in deliberate stages—never over-engineer microservices and sharding on day one! Stage 1 (1k–50k users): single Serverless/GP Azure SQL DB + clean normalized schema. Stage 2 (50k–2M): vertical scale-up + proper indexes + Redis cache + read replica. Stage 3 (2M–20M): partition hot tables + archive cold logs + queue async jobs. Stage 4 (20M–100M+): regional read replicas, Elastic/Shard Map horizontal sharding, and Lakehouse analytics offload.\n\nPremature sharding and multi-DB distributed transactions destroy startup velocity and balloon cloud bills. Prioritize clean domain boundaries, strict `IdempotencyKey` and `TenantId` column discipline early (making future sharding cheap!), automate query tuning via Query Store, and apply Reserved Capacity / Hybrid Benefit once traffic stabilizes.\n\n**Architecture Checklist:**\n- Stage 1 (MVP): single Azure SQL Serverless/GP database; monolith schema with clean domain boundaries.\n- Stage 2 (Growth): add covering indexes, Redis cache-aside, and `ApplicationIntent=ReadOnly` replica.\n- Stage 3 (Scale): partition time-series logs, offload heavy analytics via CDC to Lakehouse, adopt Pg/Pool caps.\n- Stage 4 (Hyper-scale): shard cleanly by `TenantId`/`UserId` (seeded early in schema!), go multi-region for latency.",
+    "sources": [
+      {
+        "title": "Evolutionary startup database scaling",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/serverless-tier-overview",
+        "publisher": "Microsoft Learn"
+      }
+    ]
+  },
+  {
+    "id": "asql-arch-200-design-a-globally-distributed-highly-available-a",
+    "source": "Azure SQL 200 System Design",
+    "category": "MAANG & Banking Database System Design",
+    "niche": "MAANG, Banking, Startup and Product-Based System Design",
+    "difficulty": "ARCHITECT",
+    "question": "Design a Globally Distributed, Highly Available and Disaster-Resilient Database Platform",
+    "answer": "A global resilient platform layers defense-in-depth across four concentric rings: (1) **Node/AZ HA** (Zone-Redundant Business Critical/Hyperscale, sync quorum, RPO=0, RTO<30s), (2) **Regional DR** (Auto-Failover Groups / Active Geo-Replication, async cross-region, RPO<5s), (3) **Global Data Residency & Latency** (cell-based regional sharding pinning EU/US/APAC writes locally), and (4) **Operational Resilience** (Private Link, Entra Managed Identities, immutable WORM LTR backups, chaos/DR drills, automated reconciliation).\n\nSpeed-of-light physics forbids both zero latency and strong global multi-region synchronous writes simultaneously (PACELC). Solve this using **regional write cells** (users write to their home region with local sync AZ quorum), async read replicas worldwide for low-latency global reads, explicit RPO/RTO contracts per workload tier, and regular automated failover drills proving RTO works under real traffic.\n\n**Architecture Checklist:**\n- Ring 1 (AZ HA): Zone-Redundant sync quorum (`RPO=0`, `RTO<30s`) inside each home region.\n- Ring 2 (Regional DR): Failover Groups (`-rw`/`-ro` DNS listeners) across paired regions (`RPO<5s`).\n- Ring 3 (Global Scale): Cell-based regional write pinning (GDPR/residency + <20 ms local writes).\n- Ring 4 (Resilience): Zero-Trust Private Link, CMK/TDE, immutable WORM LTR backups, and semi-annual game-day drills.",
+    "sources": [
+      {
+        "title": "Globally resilient Azure SQL platform",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/business-continuity-overview",
+        "publisher": "Microsoft Learn"
+      }
+    ]
   }
 ]

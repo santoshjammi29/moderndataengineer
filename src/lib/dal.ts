@@ -11,6 +11,7 @@ import {
   DatabricksSuiteData,
   Databricks100Concept,
   CodeSheetItem,
+  AzureSqlDataset,
 } from "@/types/data";
 
 /**
@@ -160,4 +161,10 @@ export const getCompanyProfilesDAL = cache(async () => {
 // --- 8. DATAOPS, CONNECTIVITY & CI/CD LIFECYCLE ---
 export const getDataOpsDataDAL = cache(async (): Promise<DataOpsDataset> => {
   return await serverlessDb.getDataOpsData();
+});
+
+// --- 9. AZURE SQL & DATABASE ARCHITECTURE 200 ---
+export const getAzureSql200DAL = cache(async (): Promise<AzureSqlDataset> => {
+  const mod = await import("@/data/json/azure_sql_200.json");
+  return (mod.default ?? mod) as AzureSqlDataset;
 });

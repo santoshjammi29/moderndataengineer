@@ -237,6 +237,21 @@ export const CURRICULUM_SECTIONS: NavGroup[] = [
         ],
       },
       {
+        id: "azure-sql-200",
+        label: "Azure SQL 200",
+        shortLabel: "Azure SQL 200",
+        href: "/azure-sql",
+        icon: Cloud,
+        matches: ["/azure-sql"],
+        pill: { text: "200", variant: "new" },
+        categoryColor: "sky",
+        subItems: [
+          { id: "azure-sql-tracks", label: "20 Tracks", href: "/azure-sql?view=tracks", isDefault: true, icon: Layers },
+          { id: "azure-sql-all", label: "All 200 Concepts", href: "/azure-sql?view=all", icon: Database },
+          { id: "azure-sql-whiteboards", label: "Whiteboards", href: "/azure-sql?view=whiteboards", icon: Network },
+        ],
+      },
+      {
         id: "learning-stages",
         label: "Learning Stages",
         shortLabel: "Learning Stages",
@@ -642,6 +657,7 @@ export function isSubHrefActive(
     if (pathname === "/qa-prep" && currentMode !== "mock") return true;
     if (pathname === "/studio") return !currentHash || currentHash === "#resume";
     if (pathname === "/sql" && (!currentTab || currentTab === "stepper")) return true;
+    if (pathname === "/azure-sql" && (!currentView || currentView === "tracks")) return true;
 
     return false;
   }
@@ -667,6 +683,7 @@ export function isSubHrefActive(
       if (pathname === "/concepts" && key === "view" && targetVal === "glossary" && searchParams?.get("tab")?.toLowerCase() !== "mindmap") return true;
       if (pathname === "/guided-learning" && key === "tab" && targetVal === "topics") return true;
       if (pathname === "/sql" && key === "tab" && targetVal === "stepper") return true;
+      if (pathname === "/azure-sql" && key === "view" && targetVal === "tracks") return true;
       return false;
     }
 

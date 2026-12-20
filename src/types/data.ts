@@ -628,3 +628,43 @@ export interface DataOpsDataset {
   cicdAlternatives: CicdAlternativeItem[];
   lifecycleStages: ProjectLifecycleStage[];
 }
+
+// ==========================================
+// Azure SQL & Database Architecture 200
+// ==========================================
+
+export interface AzureSqlSection {
+  sectionNum: string;
+  title: string;
+  slug: string;
+  conceptCategory: string;
+  defaultWhiteboards: string[];
+  summary: string;
+}
+
+export interface AzureSqlTopic {
+  num: number;
+  id: string;
+  sectionNum: string;
+  sectionTitle: string;
+  title: string;
+  category: string;
+  difficulty: Difficulty;
+  definition: string;
+  explanation: string;
+  keyPoints: string[];
+  whiteboardIds: string[];
+  linkedConceptId: string;
+  linkedQuestionId: string;
+  linkedScenarioId: string | null;
+  sources: EvidenceSource[];
+}
+
+export interface AzureSqlDataset {
+  title: string;
+  subtitle: string;
+  totalSections: number;
+  totalTopics: number;
+  sections: AzureSqlSection[];
+  topics: AzureSqlTopic[];
+}
