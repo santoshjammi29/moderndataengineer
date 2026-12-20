@@ -78,11 +78,11 @@ describe("Whiteboard Learning Data & Architecture", () => {
     const compute = getCategoryById("compute-optimization");
     expect(compute).toBeDefined();
     expect(compute?.title).toBe("Compute & Optimization");
-    expect(compute?.diagrams.length).toBe(20);
+    expect(compute?.diagrams.length).toBe(23);
 
     const storage = getCategoryById("storage-engine");
     expect(storage).toBeDefined();
-    expect(storage?.diagrams.length).toBe(11);
+    expect(storage?.diagrams.length).toBe(13);
 
     const fabric = getCategoryById("fabric-powerbi");
     expect(fabric).toBeDefined();

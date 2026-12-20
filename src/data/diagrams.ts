@@ -4028,5 +4028,447 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
       "Full change-management audit trail linking every production job run to a reviewed Git commit SHA"
     ],
     "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd"
+  },
+  {
+    "id": "azure-sql-service-tiers-architecture",
+    "title": "Azure SQL Deployment Models & Service Tiers Architecture",
+    "subtitle": "Single DB vs Elastic Pool vs Managed Instance · DTU vs vCore · GP vs BC vs Hyperscale",
+    "category": "Platform Landscape",
+    "image": "/diagrams/azure_sql_service_tiers_architecture.webp",
+    "tags": [
+      "Azure SQL",
+      "Managed Instance",
+      "Elastic Pool",
+      "Hyperscale",
+      "Business Critical",
+      "vCore",
+      "Serverless"
+    ],
+    "description": "Architect decision tree for selecting between Azure SQL Single Database, Elastic Pool, and Managed Instance, plus a side-by-side comparison of vCore service tiers (General Purpose, Business Critical, and Hyperscale).",
+    "architectNotes": "Default to vCore over legacy DTU for Azure Hybrid Benefit, Serverless auto-pause, and transparent hardware ratios. Use Hyperscale for >4 TB databases or rapid backup/restore requirements.",
+    "keyPoints": [
+      "Managed Instance provides near-100% SQL Server engine compatibility (SQL Agent, cross-DB queries, CLR) with VNet-injected private IP.",
+      "Elastic Pools share eDTU/vCore capacity across multi-tenant or bursty databases with per-DB min/max caps to curb noisy neighbors.",
+      "General Purpose stores data remotely on Azure Blob/Page storage with 99.99% SLA; Business Critical uses local NVMe SSD + 4-replica Always On AG (99.995% Zone-Redundant).",
+      "Hyperscale separates compute, log service, and page servers to scale up to 100 TB with instant size-independent snapshot backups."
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/azure/azure-sql/database/service-tiers-vcore",
+    "personaBreakdown": {
+      "architect": "Selects Single DB, Elastic Pool, or Managed Instance based on isolation, SQL Agent, VNet injection, and multi-tenant density.",
+      "seniorDe": "Sizes vCore compute, Hyperscale Named Replicas, and Serverless auto-pause windows to balance tail latency against FinOps.",
+      "dataEngineer": "Configures connection resiliency, retry policies for Serverless wake-up, and read-intent routing to secondary replicas.",
+      "steward": "Documents tier SLA guarantees (99.99% GP vs 99.995% Zone-Redundant BC), backup retention, and data residency boundaries.",
+      "businessAnalyst": "Benefits from fast read-only offloading via Business Critical Read Scale-Out or Hyperscale Named Replicas."
+    },
+    "technicalMechanisms": [
+      "General Purpose decoupled compute with remote Azure Page Blob storage and local SSD TempDB",
+      "Business Critical 4-replica Always On Availability Group with local NVMe storage",
+      "Hyperscale multi-tier architecture separating Compute, Log Service, and Page Servers"
+    ],
+    "failureModesAndTriage": [
+      "Serverless Cold-Wake Timeout (15-60s): Add exponential backoff retry logic or switch latency-sensitive OLTP to Provisioned.",
+      "Elastic Pool Noisy Neighbor: Set per-database max eDTU/vCore caps and isolate consistently hot tenants to dedicated databases."
+    ],
+    "governanceAndCompliance": [
+      "Use vCore licensing with Azure Hybrid Benefit and standardized Terraform/Bicep SKU guardrails.",
+      "Enforce Zone-Redundant HA and immutable Long-Term Retention (LTR) backups for regulated workloads."
+    ]
+  },
+  {
+    "id": "azure-sql-hadr-geo-replication-cap",
+    "title": "Azure SQL HA/DR, Auto-Failover Groups & CAP Trade-Offs",
+    "subtitle": "Intra-Region Sync HA (CP · RPO=0) vs Cross-Region Async Geo-Replication (AP · RPO<5s)",
+    "category": "Platform Landscape",
+    "image": "/diagrams/azure_sql_hadr_geo_replication_cap.webp",
+    "tags": [
+      "Azure SQL",
+      "HA/DR",
+      "Auto-Failover Groups",
+      "Geo-Replication",
+      "CAP Theorem",
+      "RPO",
+      "RTO"
+    ],
+    "description": "Dual-region perimeter blueprint contrasting intra-region Zone-Redundant synchronous HA (CP, RPO=0) against cross-region asynchronous Active Geo-Replication and Auto-Failover Groups (AP, RPO<5s).",
+    "architectNotes": "Auto-Failover Groups provide fixed read/write DNS listener endpoints (app-rw / app-ro) with zero connection-string changes during failover. Tune the grace period carefully to prevent split-brain or unintended data loss on transient network blips.",
+    "keyPoints": [
+      "Zone-Redundant Business Critical replicates synchronously across AZs with RPO=0 and <30s RTO (CAP: CP).",
+      "Active Geo-Replication and Auto-Failover Groups replicate asynchronously across regions (<5s RPO) to avoid cross-region RTT write latency.",
+      "Forced failover during a regional outage can lose up to ~5s of unshipped WAL transactions; use manual failover when RPO=0 audit guarantees apply."
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/azure/azure-sql/database/failover-group-sql-db",
+    "personaBreakdown": {
+      "architect": "Defines regional RPO/RTO contracts and maps CP intra-region sync quorum vs AP cross-region async geo-replication.",
+      "seniorDe": "Configures Auto-Failover Group read/write listeners, tunes grace periods, and validates application failover drills.",
+      "dataEngineer": "Routes read-only BI queries to the -ro listener endpoint and monitors geo-replication lag DMVs.",
+      "steward": "Tracks regional failover pairs, data sovereignty boundaries, and RPO=0 vs <5s audit exceptions.",
+      "businessAnalyst": "Reads fresh operational data from local geo-secondaries without impacting primary OLTP write latency."
+    },
+    "technicalMechanisms": [
+      "Intra-region synchronous quorum commit across Availability Zones for RPO=0 durability",
+      "Asynchronous cross-region log shipping to warm geo-secondary replicas (<5s RPO)",
+      "Auto-Failover Group DNS listener endpoints (app-rw / app-ro) for transparent failover"
+    ],
+    "failureModesAndTriage": [
+      "Unshipped WAL Data Loss on Forced Failover: Prefer manual planned failover when zero data loss is mandatory.",
+      "Geo-Replication Lag Spike: Monitor sys.dm_geo_replication_link_status and scale secondary SKU to match primary write rate."
+    ],
+    "governanceAndCompliance": [
+      "Schedule quarterly game-day failover drills and record actual measured RTO/RPO.",
+      "Verify paired recovery regions comply with GDPR, UK-GDPR, or financial residency rules."
+    ]
+  },
+  {
+    "id": "cap-pacelc-sql-distributed-tradeoffs",
+    "title": "CAP & PACELC Theorem: SQL Performance vs. Consistency",
+    "subtitle": "Designing Around Network Partitions, Latency Physics & Real-World Database Trade-Offs",
+    "category": "Data Modeling & Architecture",
+    "image": "/diagrams/cap_pacelc_sql_distributed_tradeoffs.webp",
+    "tags": [
+      "CAP Theorem",
+      "PACELC",
+      "Distributed Systems",
+      "Azure SQL",
+      "Cosmos DB",
+      "Spanner",
+      "System Design"
+    ],
+    "description": "System design interview blueprint mapping CAP and PACELC trade-offs across Azure SQL BC (PC/EC), geo-replica reads (PA/EL), Cosmos DB tunable consistency levels, and Spanner/CockroachDB, grounded in US-to-EU speed-of-light latency physics.",
+    "architectNotes": "Strong globally replicated writes cannot achieve 0ms latency because US-to-EU RTT alone is ~70-100ms minimum. Solve this architecturally with write-local regions + async replication or home-region data residency sharding.",
+    "keyPoints": [
+      "CAP governs partition behavior (A vs C); PACELC extends it to normal operation (Latency vs Consistency).",
+      "Azure SQL single-region Business Critical is PC/EC; async geo-replica reads are PA/EL.",
+      "Every strong cross-region write must pay at least 1 RTT quorum cost across the distance between replicas."
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels",
+    "personaBreakdown": {
+      "architect": "Applies CAP and PACELC framing in design reviews to justify consistency, availability, and latency budgets.",
+      "seniorDe": "Measures cross-region RTT and selects appropriate isolation or session consistency levels per bounded context.",
+      "dataEngineer": "Implements idempotent writes, conflict-handling logic, and home-region routing for globally distributed datasets.",
+      "steward": "Documents explicit staleness SLAs for eventual-consistency read replicas consumed by downstream reporting.",
+      "businessAnalyst": "Understands why global executive dashboards accept seconds of replication lag in exchange for low latency."
+    },
+    "technicalMechanisms": [
+      "CAP partition decision boundary separating CP (reject/block) vs AP (serve potentially stale reads)",
+      "PACELC normal-operation trade-off balancing Latency (L) vs Consistency (C)",
+      "Speed-of-light RTT physics (~70-100ms US-EU minimum) governing synchronous quorum write latency"
+    ],
+    "failureModesAndTriage": [
+      "Expecting 0ms Strong Global Writes: Refactor to write-local async replication or shard users by home region.",
+      "Stale Read Anomalies After Write: Use Read-Your-Own-Writes routing or session consistency tokens."
+    ],
+    "governanceAndCompliance": [
+      "Publish explicit consistency and RPO SLAs per data product and API contract.",
+      "Ensure cross-region replication aligns with data residency and regulatory isolation mandates."
+    ]
+  },
+  {
+    "id": "tsql-isolation-levels-mvcc-locking",
+    "title": "T-SQL Isolation Levels, Locking Hierarchy & MVCC (RCSI vs Snapshot)",
+    "subtitle": "Blocking vs Row-Versioning · Anomaly Prevention · Lock Escalation & TempDB/PVS Impact",
+    "category": "Storage Engine",
+    "image": "/diagrams/tsql_isolation_levels_mvcc_locking.webp",
+    "tags": [
+      "T-SQL",
+      "Isolation Levels",
+      "RCSI",
+      "Snapshot Isolation",
+      "MVCC",
+      "Lock Escalation",
+      "ADR"
+    ],
+    "description": "Complete concurrency anomaly matrix across all six SQL Server/Azure SQL isolation levels alongside the pessimistic lock escalation ladder and optimistic MVCC row-versioning architecture.",
+    "architectNotes": "RCSI is the default in Azure SQL Database and eliminates reader-writer blocking without code changes. Snapshot Isolation adds transaction-level consistency and requires application retry logic for Error 3960 write conflicts.",
+    "keyPoints": [
+      "NOLOCK (Read Uncommitted) risks dirty reads, skipped rows, and double-counted moved rows during page splits.",
+      "Pessimistic lock escalation promotes ~5,000 row/page locks to a table lock, stalling concurrent writers.",
+      "Azure SQL stores MVCC versions inside the ADR Persistent Version Store (PVS) in the user DB rather than classic TempDB."
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql",
+    "personaBreakdown": {
+      "architect": "Establishes RCSI vs Snapshot Isolation defaults to eliminate blocking without sacrificing correctness.",
+      "seniorDe": "Diagnoses lock escalation thresholds, Error 3960 write conflicts, and ADR Persistent Version Store growth.",
+      "dataEngineer": "Removes unsafe NOLOCK hints from ETL queries and adds retry wrappers around Snapshot transactions.",
+      "steward": "Ensures financial and regulatory reporting queries never run under dirty-read or skipped-row semantics.",
+      "businessAnalyst": "Gets consistent point-in-time query snapshots without blocking live customer-facing transactions."
+    },
+    "technicalMechanisms": [
+      "Pessimistic lock hierarchy (RID/Key -> Page -> Partition -> Table) with ~5,000-lock escalation",
+      "Optimistic MVCC row-version chains serving statement-level (RCSI) or transaction-level (SI) snapshots",
+      "Accelerated Database Recovery (ADR) Persistent Version Store (PVS) inside the user database"
+    ],
+    "failureModesAndTriage": [
+      "Snapshot Msg 3960 Update Conflict: Wrap critical writes in retry logic with exponential backoff and jitter.",
+      "Unexpected Lock Escalation: Batch large UPDATE/DELETE operations into 5,000-row chunks or inspect lock DMVs."
+    ],
+    "governanceAndCompliance": [
+      "Ban READ UNCOMMITTED / NOLOCK in production financial reconciliation pipelines.",
+      "Monitor PVS cleanup and TempDB version store sizing during long-running analytical jobs."
+    ]
+  },
+  {
+    "id": "tsql-deadlocks-blocking-triage-map",
+    "title": "T-SQL Blocking Chains, Deadlock Graphs & Production Triage",
+    "subtitle": "Head Blockers · AB/BA & Key-Lookup Deadlocks · Victim Selection & Extended Events",
+    "category": "Compute & Optimization",
+    "image": "/diagrams/tsql_deadlocks_blocking_triage_map.webp",
+    "tags": [
+      "T-SQL",
+      "Deadlocks",
+      "Blocking",
+      "Msg 1205",
+      "Extended Events",
+      "DMVs",
+      "Troubleshooting"
+    ],
+    "description": "Visual triage map illustrating cyclic AB/BA and Key-Lookup deadlocks, head-blocker SPID chains, victim selection rules, six root-cause fixes, and the core DMV/Extended Events diagnostic toolbox.",
+    "architectNotes": "Always isolate and remediate the head blocker in a blocking chain rather than killing downstream waiting victims. Enforce consistent table access ordering across stored procedures and eliminate Key-Lookup deadlocks with covering INCLUDE indexes.",
+    "keyPoints": [
+      "SQL Server's adaptive deadlock monitor checks roughly every 5s and kills the session with lowest DEADLOCK_PRIORITY or cheapest rollback.",
+      "Keep transactions short by moving HTTP, queue, and email I/O outside BEGIN TRAN blocks.",
+      "Capture xml_deadlock_report in Extended Events and inspect blocking_session_id via sys.dm_exec_requests or sp_WhoIsActive."
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-deadlocks-guide",
+    "personaBreakdown": {
+      "architect": "Enforces short-transaction boundaries and canonical lock ordering standards across domain microservices.",
+      "seniorDe": "Analyzes Extended Events xml_deadlock_report graphs to eliminate AB/BA and Key-Lookup deadlocks.",
+      "dataEngineer": "Chunks bulk ETL deletes/updates into 5,000-row batches and implements Msg 1205 retry logic.",
+      "steward": "Audits high-impact production blocking incidents and tracks SLA breach root causes.",
+      "businessAnalyst": "Avoids stalled dashboard refreshes by targeting read-committed snapshot or read-only replicas."
+    },
+    "technicalMechanisms": [
+      "Adaptive deadlock monitor cycle detection (~5s default) with rollback-cost victim selection",
+      "Key-Lookup deadlock inversion between SELECT (NC->CI) and UPDATE (CI->NC) access paths",
+      "Head-blocker SPID tree traversal via sys.dm_exec_requests and sys.dm_os_waiting_tasks"
+    ],
+    "failureModesAndTriage": [
+      "Cascading Blocking Chain: Kill or fix only the root head blocker SPID, never downstream waiting victims.",
+      "Recurring Msg 1205 Deadlocks: Enforce consistent table lock order, add covering INCLUDE indexes, and enable RCSI."
+    ],
+    "governanceAndCompliance": [
+      "Keep Extended Events system_health / deadlock ring buffers enabled for post-incident forensics.",
+      "Prohibit external HTTP, queue, or email calls inside open SQL BEGIN TRAN blocks."
+    ]
+  },
+  {
+    "id": "tsql-indexing-internals-sargability",
+    "title": "T-SQL Indexing Internals: B-Tree, Columnstore & SARGability",
+    "subtitle": "Clustered vs Covering INCLUDE · Key Lookup Tipping Point · CCI Segments & SARGable Predicates",
+    "category": "Storage Engine",
+    "image": "/diagrams/tsql_indexing_internals_sargability.webp",
+    "tags": [
+      "T-SQL",
+      "Indexes",
+      "B-Tree",
+      "Columnstore",
+      "SARGability",
+      "Covering Index",
+      "Key Lookup"
+    ],
+    "description": "Cutaway anatomy comparing rowstore B-Tree clustered/non-clustered covering indexes against Clustered Columnstore rowgroups, Delta Store, and Tuple Mover mechanics, paired with a SARGability predicate rewrite table.",
+    "architectNotes": "Choose narrow, unique, static, ever-increasing clustered index keys (INT/BIGINT/SEQUENCE) to avoid 50% page splits from random GUIDs. Reserve Clustered Columnstore for analytical fact tables over 1M rows.",
+    "keyPoints": [
+      "Non-clustered INCLUDE columns live only at leaf pages to eliminate expensive Key Lookups past the ~1-3% tipping point.",
+      "Columnstore compresses ~1M-row rowgroups into column segments enabling 10x compression, segment elimination, and Batch Mode.",
+      "Avoid wrapping indexed columns in YEAR(), ISNULL(), CAST(), or leading-wildcard LIKE patterns that force Index Scans."
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/sql/relational-databases/indexes/columnstore-indexes-overview",
+    "personaBreakdown": {
+      "architect": "Defines rowstore vs Clustered Columnstore boundaries and clustered key design standards across OLTP and HTAP.",
+      "seniorDe": "Eliminates Key Lookups using covering INCLUDE indexes and tunes CCI rowgroup compression and tuple mover health.",
+      "dataEngineer": "Rewrites non-SARGable WHERE predicates to preserve Index Seeks and prevent implicit type conversions.",
+      "steward": "Reviews index maintenance windows, fragmentation policies, and storage cost trade-offs.",
+      "businessAnalyst": "Experiences 10x-100x faster analytical aggregations via Columnstore segment elimination and Batch Mode."
+    },
+    "technicalMechanisms": [
+      "B-Tree clustered and non-clustered covering index seek paths with leaf-only INCLUDE payload",
+      "Clustered Columnstore 1M-row compressed segments, Delta Store B-Tree, Tuple Mover, and Delete Bitmap",
+      "SARGable range predicates enabling B-Tree seeks and avoiding implicit CAST/CONVERT scans"
+    ],
+    "failureModesAndTriage": [
+      "Random GUID Clustered Key Fragmentation: Switch to sequential INT/BIGINT/SEQUENCE or NEWSEQUENTIALID().",
+      "Non-SARGable Index Scan: Rewrite YEAR(col), ISNULL(col), and leading-wildcard LIKE predicates."
+    ],
+    "governanceAndCompliance": [
+      "Enforce code-review checks for data-type parity between columns and query parameters.",
+      "Audit unused or duplicate indexes quarterly to reduce write amplification and backup size."
+    ]
+  },
+  {
+    "id": "tsql-parameter-sniffing-plan-cache-iqp",
+    "title": "T-SQL Parameter Sniffing, Plan Cache & Azure SQL IQP",
+    "subtitle": "Data Skew Compilation Cliff · Query Store Detection · Parameter Sensitive Plan (PSP) Optimization",
+    "category": "Compute & Optimization",
+    "image": "/diagrams/tsql_parameter_sniffing_plan_cache_iqp.webp",
+    "tags": [
+      "T-SQL",
+      "Parameter Sniffing",
+      "Query Store",
+      "Plan Cache",
+      "PSP",
+      "IQP",
+      "SQL 2022"
+    ],
+    "description": "Diagnostic pipeline showing how skewed first-compile parameters poison cached execution plans, how to detect plan variance in Query Store, and the 5-step remediation ladder starting with SQL 2022/Azure SQL PSP Optimization.",
+    "architectNotes": "Under compatibility level 160, Parameter Sensitive Plan (PSP) Optimization automatically caches multiple plan variants per cardinality bucket. Use Query Store plan forcing for rapid production stabilization while addressing stats or skew root causes.",
+    "keyPoints": [
+      "Classic symptom: fast in SSMS (new sniffed plan) yet slow in the app (reused skewed cached plan).",
+      "Detect regressions by spotting a single query_id with multiple plan_ids and wide Logical Read/CPU variance in Query Store.",
+      "Avoid OPTION (RECOMPILE) on ultra-high QPS OLTP endpoints where constant compilation burns CPU."
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/parameter-sensitive-plan-optimization",
+    "personaBreakdown": {
+      "architect": "Standardizes compatibility level 160+ adoption to leverage PSP Optimization and IQP feedback loops.",
+      "seniorDe": "Diagnoses skewed parameter plan regressions in Query Store and chooses the right remediation tier.",
+      "dataEngineer": "Monitors query_id plan variance, updates stale histograms, and splits extreme tenant patterns when needed.",
+      "steward": "Maintains Query Store retention settings and approves emergency plan-forcing changes.",
+      "businessAnalyst": "Sees predictable report execution times regardless of tenant size or date-range skew."
+    },
+    "technicalMechanisms": [
+      "Parameter Sensitive Plan (PSP) Optimization dispatcher caching multiple plans per cardinality bucket",
+      "Query Store persistent plan/runtime statistics enabling one-click plan forcing during regressions",
+      "IQP Cardinality Estimator (CE) Feedback and Memory Grant Feedback auto-tuning"
+    ],
+    "failureModesAndTriage": [
+      "Fast in SSMS / Slow in App: Compare SET options and inspect cached plan sniffed values in Query Store.",
+      "CPU Spike from OPTION (RECOMPILE): Replace with PSP Optimization, branching procs, or selective plan forcing."
+    ],
+    "governanceAndCompliance": [
+      "Keep Query Store enabled in READ_WRITE mode on all production Azure SQL databases.",
+      "Document every forced plan with a follow-up ticket to resolve the underlying skew or stats defect."
+    ]
+  },
+  {
+    "id": "tsql-query-tuning-joins-tempdb-spills",
+    "title": "T-SQL Physical Joins, Memory Grants & TempDB Spills",
+    "subtitle": "Nested Loops vs Merge vs Hash Match · Grant Sizing · PFS/GAM/SGAM Contention Fixes",
+    "category": "Compute & Optimization",
+    "image": "/diagrams/tsql_query_tuning_joins_tempdb_spills.webp",
+    "tags": [
+      "T-SQL",
+      "Execution Plans",
+      "Nested Loops",
+      "Merge Join",
+      "Hash Match",
+      "TempDB",
+      "Memory Grants"
+    ],
+    "description": "Side-by-side comparison of physical join operators paired with a Memory Grant Spill Meter covering RESOURCE_SEMAPHORE waits, Hash/Sort spills to TempDB, and PFS/GAM/SGAM latch contention fixes.",
+    "architectNotes": "Over-granted queries starve concurrent workloads (RESOURCE_SEMAPHORE waits) while under-granted queries spill Grace/Recursive hash partitions to TempDB. Fix statistics accuracy, eliminate implicit conversions, and leverage Memory Grant Feedback.",
+    "keyPoints": [
+      "Nested Loops excels with small outer input (<1K rows) + indexed inner Seek; Merge Join requires pre-sorted inputs with minimal memory.",
+      "Hash Match handles large unsorted inputs but blocks during Build phase and spills if row estimates under-allocate RAM.",
+      "Size TempDB with equal-size files (1 per core up to 8) and enable Memory-Optimized TempDB Metadata on SQL 2019+/Azure SQL."
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/sql/relational-databases/performance/joins",
+    "personaBreakdown": {
+      "architect": "Establishes TempDB sizing, I/O layout, and memory-grant concurrency guardrails for analytical workloads.",
+      "seniorDe": "Reads actual execution plans to resolve Hash/Sort warnings, RESOURCE_SEMAPHORE waits, and bad join choices.",
+      "dataEngineer": "Fixes missing join indexes, updates statistics, and eliminates implicit conversions driving row misestimates.",
+      "steward": "Tracks TempDB utilization alerts and query-timeout SLO compliance across shared database tiers.",
+      "businessAnalyst": "Avoids stalled self-service BI queries caused by runaway memory grants and TempDB spills."
+    },
+    "technicalMechanisms": [
+      "Physical join operator selection: Nested Loops (seek), Merge Join (pre-sorted), and Hash Match (blocking build)",
+      "Memory grant reservation sizing preventing both under-grant spills and over-grant RESOURCE_SEMAPHORE queues",
+      "TempDB allocation contention mitigation via equal-size files and Memory-Optimized TempDB Metadata"
+    ],
+    "failureModesAndTriage": [
+      "Yellow Hash/Sort Spill Warning: Update stale stats, fix skewed predicates, or enable Batch Mode on Rowstore.",
+      "TempDB PFS/GAM/SGAM Latch Contention: Configure 1 equal-size data file per core (up to 8) with uniform autogrowth."
+    ],
+    "governanceAndCompliance": [
+      "Enforce Resource Governor / query timeout guardrails on ad-hoc analytical logins.",
+      "Monitor wait-stat baselines (RESOURCE_SEMAPHORE, PAGELATCH_UP) in centralized Azure Monitor dashboards."
+    ]
+  },
+  {
+    "id": "azure-sql-security-zero-trust-governance",
+    "title": "Azure SQL Zero-Trust Security & Defense-in-Depth",
+    "subtitle": "Private Endpoint · Entra ID · Always Encrypted w/ Secure Enclaves · RLS, DDM & Ledger Tables",
+    "category": "Governance & Security",
+    "image": "/diagrams/azure_sql_security_zero_trust_governance.webp",
+    "tags": [
+      "Azure SQL",
+      "Zero Trust",
+      "Always Encrypted",
+      "RLS",
+      "DDM",
+      "SQL Ledger",
+      "Entra ID",
+      "TDE"
+    ],
+    "description": "Four-layer concentric defense-in-depth architecture for Azure SQL combining Private Endpoints, Entra-only auth, TDE+CMK, Always Encrypted with Secure Enclaves, RLS/DDM, tamper-evident SQL Ledger tables, and Defender for SQL.",
+    "architectNotes": "Always Encrypted with Secure Enclaves protects sensitive data in use from DBAs and cloud administrators via client-held keys while still permitting rich computations inside the enclave. Pair with SQL Ledger digests stored in immutable Blob storage for SOX/BFSI audits.",
+    "keyPoints": [
+      "Layer 1-2 enforce Private Endpoint isolation, disabled public network access, and Microsoft Entra-only passwordless auth.",
+      "Layer 3 encrypts data in transit (TLS 1.3), at rest (TDE + AKV CMK), and in use (Always Encrypted + Secure Enclaves).",
+      "Layer 4 restricts row/column visibility via RLS predicates, DDM masking for non-prod, and granular GRANT/DENY."
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/azure/azure-sql/database/security-overview",
+    "personaBreakdown": {
+      "architect": "Designs the 4-layer defense-in-depth blueprint spanning network, identity, encryption, and row/column controls.",
+      "seniorDe": "Implements Always Encrypted with Secure Enclaves, TDE CMK rotation, and SQL Ledger digest verification.",
+      "dataEngineer": "Configures Private Endpoints, Managed Identity connection strings, and RLS predicate security policies.",
+      "steward": "Manages Purview sensitivity labels, DDM masking rules, and cryptographic audit evidence for regulators.",
+      "businessAnalyst": "Queries only authorized, masked rows via Entra ID SSO without touching SQL passwords or raw PII."
+    },
+    "technicalMechanisms": [
+      "Azure Private Endpoint with disabled public network access and Microsoft Entra-only passwordless auth",
+      "Always Encrypted with Secure Enclaves keeping plaintext hidden even from DBAs and cloud operators",
+      "Tamper-evident SQL Ledger SHA-256 hash chaining verified via external immutable digests"
+    ],
+    "failureModesAndTriage": [
+      "Private DNS Resolution Failure: Validate privatelink.database.windows.net DNS zone link to the client VNet.",
+      "Ledger Verification Mismatch: Escalate immediately as a P1 security incident and preserve immutable audit digests."
+    ],
+    "governanceAndCompliance": [
+      "Mandate TLS 1.3, Entra-only auth, and zero SQL authentication secrets in production.",
+      "Enable Microsoft Defender for SQL vulnerability assessments and automated threat alerts."
+    ]
+  },
+  {
+    "id": "tsql-architect-interview-patterns-cheatsheet",
+    "title": "Tough T-SQL & Azure SQL Architect Design Interview Patterns",
+    "subtitle": "6 High-Signal Production Scenarios · Winning Trade-Offs & Anti-Patterns to Avoid",
+    "category": "Data Modeling & Architecture",
+    "image": "/diagrams/tsql_architect_interview_patterns_cheatsheet.webp",
+    "tags": [
+      "T-SQL",
+      "Azure SQL",
+      "System Design",
+      "Interview Prep",
+      "Outbox Pattern",
+      "CQRS",
+      "Multi-Tenant"
+    ],
+    "description": "Six-card architect interview playbook covering flash-sale inventory contention, transactional outbox idempotency, multi-tenant SaaS isolation, zero-downtime 10B-row migrations, CQRS read/write separation, and partition SWITCH OUT purges.",
+    "architectNotes": "Strong design interview answers quantify the failure mode first (hot-row lock storm, dual-write loss, Sch-M lock outage, transaction log explosion) and explicitly state the consistency, latency, and operational trade-off.",
+    "keyPoints": [
+      "Use atomic UPDATE ... OUTPUT inserted.* WHERE qty > 0 (or Redis/queue reservation) instead of check-then-update for flash sales.",
+      "Solve dual-write DB+Kafka inconsistencies with a Transactional Outbox in the same ACID commit plus idempotent consumers.",
+      "Purge historical time-series data via monthly partition ALTER TABLE SWITCH OUT + TRUNCATE instead of massive logged DELETEs."
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/sql",
+    "personaBreakdown": {
+      "architect": "Uses these six canonical patterns to evaluate and articulate trade-offs in principal-level system design interviews.",
+      "seniorDe": "Applies atomic OUTPUT updates, Transactional Outbox + CDC, and expand/contract migrations safely in prod.",
+      "dataEngineer": "Implements monthly partition SWITCH OUT purges and idempotency keys across high-throughput pipelines.",
+      "steward": "Validates GDPR tenant-isolation boundaries and lag SLAs for CQRS read-replica analytics.",
+      "businessAnalyst": "Queries isolated read replicas or Direct Lake layers without degrading transactional OLTP performance."
+    },
+    "technicalMechanisms": [
+      "Atomic conditional UPDATE ... OUTPUT inserted.* eliminating read-modify-write race conditions",
+      "Transactional Outbox table committed inside the same ACID transaction as domain state changes",
+      "Zero-downtime Expand/Contract schema migration and metadata-only partition SWITCH OUT archival"
+    ],
+    "failureModesAndTriage": [
+      "Sch-M Lock Outage from Direct ALTER TABLE: Stop immediately and switch to Expand/Contract with batched backfill.",
+      "Dual-Write Lost Events: Replace parallel DB+Kafka writes with Transactional Outbox + Debezium/CDC relay."
+    ],
+    "governanceAndCompliance": [
+      "Enforce idempotency_key uniqueness constraints on financial ledger and payment ingestion endpoints.",
+      "Document explicit multi-tenant isolation tier (RLS vs Elastic Pool vs Dedicated DB) per compliance profile."
+    ]
   }
 ];

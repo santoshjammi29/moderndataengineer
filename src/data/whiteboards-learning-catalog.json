@@ -35,7 +35,10 @@
       "spark-03-jobs-stages-tasks-skew",
       "spark-04-joins-caching-persist",
       "spark-05-aqe-file-formats-pruning",
-      "python-concurrency-gil-asyncio-execution"
+      "python-concurrency-gil-asyncio-execution",
+      "tsql-deadlocks-blocking-triage-map",
+      "tsql-parameter-sniffing-plan-cache-iqp",
+      "tsql-query-tuning-joins-tempdb-spills"
     ],
     "stats": {
       "diagramsCount": 11,
@@ -853,7 +856,9 @@
       "lakehouse-acid-concurrency",
       "table-maintenance-compaction-vacuum",
       "delta-merge-write-amplification-dv",
-      "delta-liquid-clustering-vs-zorder"
+      "delta-liquid-clustering-vs-zorder",
+      "tsql-isolation-levels-mvcc-locking",
+      "tsql-indexing-internals-sargability"
     ],
     "stats": {
       "diagramsCount": 9,
@@ -2446,7 +2451,9 @@
       "governed-agentic-rag-pipeline",
       "banking-risk-alm-bcbs239-architecture",
       "databricks-compute-cost-photon-matrix",
-      "python-fullstack-flagship-architecture"
+      "python-fullstack-flagship-architecture",
+      "azure-sql-service-tiers-architecture",
+      "azure-sql-hadr-geo-replication-cap"
     ],
     "stats": {
       "diagramsCount": 8,
@@ -4075,7 +4082,9 @@
       "data-vault-enterprise-architecture",
       "data-mesh-enterprise-architecture",
       "scd-types-lakehouse",
-      "fastapi-idempotent-double-entry-ledger"
+      "fastapi-idempotent-double-entry-ledger",
+      "cap-pacelc-sql-distributed-tradeoffs",
+      "tsql-architect-interview-patterns-cheatsheet"
     ],
     "stats": {
       "diagramsCount": 4,
@@ -4856,7 +4865,8 @@
       "zero-trust-lakehouse-security-architecture",
       "enterprise-devsecops-scanner-pipeline",
       "secret-scanning-defense-in-depth",
-      "governed-banking-ai-hitl-architecture"
+      "governed-banking-ai-hitl-architecture",
+      "azure-sql-security-zero-trust-governance"
     ],
     "stats": {
       "diagramsCount": 4,
