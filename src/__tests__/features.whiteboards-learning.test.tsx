@@ -86,7 +86,7 @@ describe("Whiteboard Learning Data & Architecture", () => {
 
     const fabric = getCategoryById("fabric-powerbi");
     expect(fabric).toBeDefined();
-    expect(fabric?.diagrams.length).toBe(4);
+    expect(fabric?.diagrams.length).toBe(6);
   });
 
   it("getAdjacentCategories cycles circularly through categories", () => {

@@ -1649,7 +1649,8 @@
       "flink-stateful-streaming-architecture",
       "databricks-autoloader-checkpoints-schema",
       "ansible-data-platform-automation-architecture",
-      "beginner-to-prod-dataops-lifecycle"
+      "beginner-to-prod-dataops-lifecycle",
+      "airflow-deferrable-operators-architecture"
     ],
     "stats": {
       "diagramsCount": 12,
@@ -2453,7 +2454,8 @@
       "databricks-compute-cost-photon-matrix",
       "python-fullstack-flagship-architecture",
       "azure-sql-service-tiers-architecture",
-      "azure-sql-hadr-geo-replication-cap"
+      "azure-sql-hadr-geo-replication-cap",
+      "bcdr-active-passive-rpo-rto-tiers"
     ],
     "stats": {
       "diagramsCount": 8,
@@ -3302,7 +3304,9 @@
       "fabric-onelake-architecture",
       "powerbi-direct-lake-vertipaq",
       "powerbi-dax-engine-context",
-      "fabric-onelake-direct-lake-architecture"
+      "fabric-onelake-direct-lake-architecture",
+      "powerbi-direct-lake-vertipaq-architecture",
+      "fabric-onelake-cu-smoothing-architecture"
     ],
     "stats": {
       "diagramsCount": 4,
@@ -4870,7 +4874,9 @@
       "azure-sql-security-zero-trust-governance",
       "git-internals-bisect-workflow",
       "git-worktrees-branching-strategy",
-      "data-contracts-schema-evolution"
+      "data-contracts-schema-evolution",
+      "terraform-bicep-lakehouse-zero-trust",
+      "unity-catalog-rls-cls-lineage"
     ],
     "stats": {
       "diagramsCount": 4,

@@ -4610,5 +4610,262 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
       "Versioned producer-consumer ownership, SLAs, and immutable audit trail.",
       "Automated schema-drift alerts routed to contract stewards before Gold publish."
     ]
+  },
+  {
+    "id": "airflow-deferrable-operators-architecture",
+    "title": "Apache Airflow: Deferrable Operators & Triggerer Loop",
+    "subtitle": "Scheduler \u00b7 Released Worker Slot \u00b7 Asyncio Triggerer \u00b7 TriggerEvent Resume",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/airflow_deferrable_operators_architecture.webp",
+    "tags": [
+      "Airflow",
+      "Deferrable Operators",
+      "Triggerer",
+      "Asyncio",
+      "Orchestration"
+    ],
+    "description": "Execution flow comparing blocking classic sensors against non-blocking Airflow deferrable operators using the asyncio Triggerer loop to release worker slots immediately during external polling waits.",
+    "architectNotes": "Classic sensors hold an entire worker slot while polling APIs or warehouses. Calling self.defer(trigger=...) serializes state to the metadata DB and frees the worker slot immediately so a single Triggerer manages thousands of concurrent waits.",
+    "keyPoints": [
+      "Worker executes self.defer(trigger=...) and immediately frees its execution slot for productive tasks.",
+      "A single lightweight asyncio Triggerer polls external APIs, Databricks, or Snowflake asynchronously.",
+      "Upon TriggerEvent, the Scheduler wakes the TaskInstance and runs execute_complete()."
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design",
+    "personaBreakdown": {
+      "architect": "Sets executor concurrency budgets and HA Triggerer scaling targets.",
+      "seniorDe": "Migrates high-wait classic sensors to deferrable operators to cut worker spend.",
+      "dataEngineer": "Implements async Triggers with explicit timeouts and idempotent resume logic.",
+      "steward": "Monitors SLA miss alerts and sensor timeout failure queues.",
+      "businessAnalyst": "Benefits from faster downstream DAG starts without worker-pool starvation."
+    },
+    "technicalMechanisms": [
+      "State serialization into Airflow metadata database during task deferral",
+      "Single-threaded asyncio event loop polling thousands of concurrent external waits",
+      "Event-driven Scheduler wakeup invoking execute_complete() cleanly"
+    ],
+    "failureModesAndTriage": [
+      "Triggerer process down stalls deferred tasks: Run redundant Triggerer replicas and alert on heartbeat lag.",
+      "Unbounded wait hangs DAG SLA: Always specify explicit trigger timeout and retry policy."
+    ],
+    "governanceAndCompliance": [
+      "Short-lived credential refresh inside async Trigger hooks (no long-lived static tokens).",
+      "Full audit trail of deferral, trigger fire, and completion timestamps in TaskInstance logs."
+    ]
+  },
+  {
+    "id": "powerbi-direct-lake-vertipaq-architecture",
+    "title": "Power BI Direct Lake vs VertiPaq & DirectQuery",
+    "subtitle": "Import RAM Copy \u00b7 OneLake Zero-Copy Direct Lake \u00b7 Live DirectQuery Pushdown",
+    "category": "Fabric & Power BI",
+    "image": "/diagrams/powerbi_direct_lake_vertipaq_architecture.webp",
+    "tags": [
+      "Power BI",
+      "Direct Lake",
+      "VertiPaq",
+      "DirectQuery",
+      "DAX",
+      "OneLake"
+    ],
+    "description": "Side-by-side storage mode comparison covering Import/VertiPaq dictionary encoding, Direct Lake zero-copy Delta Parquet loading from OneLake with fallback risks, and live SQL DirectQuery pushdown.",
+    "architectNotes": "Direct Lake combines VertiPaq-speed DAX with OneLake freshness by paging Delta Parquet columns straight into RAM\u2014provided tables avoid fallback triggers such as unsupported SQL views, legacy RLS expressions, or memory guardrail breaches.",
+    "keyPoints": [
+      "Import/VertiPaq offers fastest DAX and full feature parity at the cost of duplicated RAM and scheduled refresh.",
+      "Direct Lake reads OneLake Delta Parquet zero-copy with near real-time freshness; monitor DirectQuery fallback.",
+      "DirectQuery delivers live data with zero RAM copy but pushes full concurrency load onto the source database."
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/azure-reference/docs/fabric_powerbi_cicd_and_rls_guide.md",
+    "personaBreakdown": {
+      "architect": "Selects storage mode per SLA, RAM budget, and fallback tolerance.",
+      "seniorDe": "Optimizes Delta V-Order, Parquet row-group sizing, and framing refreshes.",
+      "dataEngineer": "Maintains clean star-schema Gold tables avoiding high-cardinality string keys.",
+      "steward": "Governs dynamic RLS roles and verifies zero-fallback performance guarantees.",
+      "businessAnalyst": "Consumes fast executive dashboards using explicit DIVIDE() DAX measures."
+    },
+    "technicalMechanisms": [
+      "Dictionary and bit-packed columnar encoding in the VertiPaq engine",
+      "On-demand V-Ordered Delta Parquet paging into RAM in Direct Lake mode",
+      "Automatic fallback guardrails shifting queries to DirectQuery on SQL views or memory pressure"
+    ],
+    "failureModesAndTriage": [
+      "Silent fallback slows dashboards: Inspect VertiPaq Analyzer / Performance Analyzer for DirectQuery events.",
+      "RAM bloat from GUID string columns: Replace surrogate strings with integer keys and disable auto-datetime."
+    ],
+    "governanceAndCompliance": [
+      "Dynamic Row-Level Security (RLS) enforced consistently across semantic model roles.",
+      "PBIP/TMDL text format enables Git pull request review and automated DAX linting."
+    ]
+  },
+  {
+    "id": "fabric-onelake-cu-smoothing-architecture",
+    "title": "Microsoft Fabric: OneLake & CU Bursting / Smoothing",
+    "subtitle": "Zero-Copy Shortcuts \u00b7 Universal Delta Storage \u00b7 24h Smoothing & Throttling Cliff",
+    "category": "Fabric & Power BI",
+    "image": "/diagrams/fabric_onelake_cu_smoothing_architecture.webp",
+    "tags": [
+      "Microsoft Fabric",
+      "OneLake",
+      "FinOps",
+      "Capacity Units",
+      "Shortcuts"
+    ],
+    "description": "End-to-end Microsoft Fabric architecture pairing OneLake zero-copy Shortcuts (ADLS Gen2, S3, GCS) and multi-engine access with the Capacity Unit (CU) bursting, 24-hour background smoothing, and throttling lifecycle.",
+    "architectNotes": "Fabric smooths background compute over 24 hours so short bursting spikes do not immediately fail users\u2014but sustained debt exceeding 100% F-SKU capacity triggers interactive delay and eventual rejection.",
+    "keyPoints": [
+      "OneLake exposes a single Delta-Parquet copy via zero-copy Shortcuts to ADLS Gen2, S3, and GCS.",
+      "Spark, SQL DW, Direct Lake, and Eventhouse share compute against a unified F-SKU Capacity Unit pool.",
+      "Background jobs amortize CU debt over 24h; persistent overages push capacity into throttling."
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/azure-reference/docs/fabric_powerbi_cicd_and_rls_guide.md",
+    "personaBreakdown": {
+      "architect": "Right-sizes F-SKU tiers separating Dev/Test from SLA-bound Prod capacities.",
+      "seniorDe": "Schedules heavy compaction and refreshes off-peak using Capacity Metrics App telemetry.",
+      "dataEngineer": "Builds zero-copy OneLake shortcuts instead of duplicating raw storage copies.",
+      "steward": "Tracks workspace-level chargeback and enforces Entra ID shortcut permissions.",
+      "businessAnalyst": "Experiences consistent interactive BI latency free of background throttling."
+    },
+    "technicalMechanisms": [
+      "Zero-copy OneLake Shortcut virtualization over ADLS Gen2, Amazon S3, and GCS",
+      "24-hour background CU smoothing and interactive burst allowance accounting",
+      "Capacity Metrics App monitoring of carryforward debt and throttling states"
+    ],
+    "failureModesAndTriage": [
+      "Interactive queries delayed or rejected: Check Capacity Metrics App for carryforward debt > 100% and shift Spark compaction off-peak.",
+      "Uncontrolled dev/test spend: Enable automated pause schedules on non-production F-SKUs."
+    ],
+    "governanceAndCompliance": [
+      "Centralized Entra ID / Managed Identity authentication across OneLake shortcuts.",
+      "Clear Dev/Test/Prod capacity isolation preventing noisy-neighbor SLA breaches."
+    ]
+  },
+  {
+    "id": "terraform-bicep-lakehouse-zero-trust",
+    "title": "Lakehouse Zero Trust IaC: Terraform, Bicep & OIDC",
+    "subtitle": "Git PR \u00b7 Keyless OIDC \u00b7 tflint/checkov/Gitleaks \u00b7 Encrypted State \u00b7 Private Landing Zone",
+    "category": "Governance & Security",
+    "image": "/diagrams/terraform_bicep_lakehouse_zero_trust.webp",
+    "tags": [
+      "Terraform",
+      "Bicep",
+      "IaC",
+      "Zero Trust",
+      "OIDC",
+      "ADLS Gen2",
+      "Key Vault"
+    ],
+    "description": "Defense-in-depth infrastructure-as-code pipeline deploying Azure ADLS Gen2, Key Vault, and Databricks Workspace via keyless GitHub Actions OIDC, static policy gates, and encrypted remote state locking.",
+    "architectNotes": "Zero Trust starts in CI/CD: eliminate static service principal secrets via OIDC federated tokens, block insecure TLS or public network flags before apply with tflint/checkov, and enforce Private Endpoints across storage and Key Vault.",
+    "keyPoints": [
+      "GitHub Actions exchanges short-lived OIDC tokens \u2014 zero static secrets stored in repo or CI variables.",
+      "Policy gates (tflint, checkov, Gitleaks) reject public endpoints, TLS < 1.2, or leaked keys on every PR.",
+      "Encrypted remote state locking prevents concurrent drift across ADLS Gen2, Key Vault, and Databricks."
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/exercises/terraform_lakehouse_starter",
+    "personaBreakdown": {
+      "architect": "Defines landing-zone network isolation, private DNS, and OIDC trust boundaries.",
+      "seniorDe": "Authors reusable Terraform/Bicep modules with strict variable validations.",
+      "dataEngineer": "Submits environment PRs reviewed against automated checkov/tflint gates.",
+      "steward": "Audits RBAC-only Key Vault access, purge protection, and 90-day soft delete.",
+      "businessAnalyst": "Operates on compliant, isolated lakehouse storage without managing keys."
+    },
+    "technicalMechanisms": [
+      "Keyless OIDC workload identity federation between GitHub Actions and Azure Entra ID",
+      "Static policy-as-code enforcement via tflint, checkov, and Gitleaks secret scanning",
+      "ADLS Gen2 HNS + TLS 1.2 + Private Endpoint and Key Vault RBAC + purge protection"
+    ],
+    "failureModesAndTriage": [
+      "State lock conflict in CI: Verify no active apply is running before force-unlocking stale lock ID.",
+      "Private Endpoint DNS resolution failure: Check private DNS zone links for blob/dfs/vaultcore."
+    ],
+    "governanceAndCompliance": [
+      "Zero static cloud credentials in source control or pipeline secrets.",
+      "Mandatory HTTPS-only, TLS 1.2+, RBAC authorization, and 90-day Key Vault soft delete."
+    ]
+  },
+  {
+    "id": "bcdr-active-passive-rpo-rto-tiers",
+    "title": "Cloud BCDR Resilience: Tier 0 to Tier 3 RPO / RTO Matrix",
+    "subtitle": "Active-Active \u00b7 Warm Standby \u00b7 Pilot Light \u00b7 Backup & Restore Cost/SLA Ladder",
+    "category": "Platform Landscape",
+    "image": "/diagrams/bcdr_active_passive_rpo_rto_tiers.webp",
+    "tags": [
+      "BCDR",
+      "RPO",
+      "RTO",
+      "Disaster Recovery",
+      "Resilience",
+      "Cloud Architecture"
+    ],
+    "description": "Four-tier Business Continuity and Disaster Recovery (BCDR) decision ladder mapping RPO, RTO, topology, and relative cost from Tier 0 Active-Active (near-zero RPO) down to Tier 3 Backup & Restore.",
+    "architectNotes": "Never over-engineer every table to Tier 0 or leave core ledgers on Tier 3. Pair immutable GRS/RA-GRS backups and Key Vault purge protection with scheduled quarterly failover game-days so RTO is proven, not assumed.",
+    "keyPoints": [
+      "Tier 0 Active-Active (~0s RPO, <1m RTO) serves mission-critical payment/ledger paths at highest cost.",
+      "Tier 1 Warm Standby (<5m RPO, <30m RTO) and Tier 2 Pilot Light (<1h RPO, <4h RTO) balance cost vs SLA.",
+      "Tier 3 Backup & Restore (<24h RPO/RTO) covers reproducible analytics marts economically."
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design",
+    "personaBreakdown": {
+      "architect": "Maps each data domain to an explicit Tier 0\u20133 SLA aligned with business impact.",
+      "seniorDe": "Automates cross-region replication, IaC DR provisioning, and failover runbooks.",
+      "dataEngineer": "Validates immutable backup integrity and Delta/Iceberg snapshot restorability.",
+      "steward": "Documents regulatory recovery evidence from quarterly DR game-day exercises.",
+      "businessAnalyst": "Understands exact data freshness and downtime expectations per report."
+    },
+    "technicalMechanisms": [
+      "Geo-redundant immutable storage (GRS/RA-GRS) with soft-delete and object lock",
+      "Automated Terraform/Bicep standby environment promotion for Pilot Light and Warm Standby",
+      "Quarterly DR failover game-days measuring real recovery time vs target RTO"
+    ],
+    "failureModesAndTriage": [
+      "Untested runbook exceeds RTO during outage: Run scheduled quarterly DR game-days in isolated subscriptions.",
+      "Ransomware deletes backups: Enable immutable WORM policies and Key Vault purge protection."
+    ],
+    "governanceAndCompliance": [
+      "Meets financial-regulator operational resilience and DORA/BCBS recovery-testing evidence.",
+      "Protects encryption keys with cross-region replication and strict purge protection."
+    ]
+  },
+  {
+    "id": "unity-catalog-rls-cls-lineage",
+    "title": "Unity Catalog: RBAC, Row/Column Masking & Lineage",
+    "subtitle": "3-Level Namespace \u00b7 ABAC Grants \u00b7 Dynamic Row Filters & Column Masks \u00b7 System Tables",
+    "category": "Governance & Security",
+    "image": "/diagrams/unity_catalog_rls_cls_lineage.webp",
+    "tags": [
+      "Unity Catalog",
+      "Governance",
+      "RBAC",
+      "RLS",
+      "Column Masking",
+      "Lineage"
+    ],
+    "description": "Centralized governance architecture across Databricks Unity Catalog's 3-level namespace (Catalog.Schema.Object), principal grants and ABAC tags, query-time row filters and column masks, and automated lineage/audit system tables.",
+    "architectNotes": "Centralizing RBAC, row filters, and column masks inside Unity Catalog eliminates per-notebook duplication. Note on system table naming: query `system.access.audit` and `system.access.column_lineage` (exact FQN) for compliance reporting.",
+    "keyPoints": [
+      "3-level namespace governs Tables, Volumes, and ML Models uniformly across workspaces.",
+      "Dynamic Row Filters (`region = 'EU'`) and Column Masks (`mask(email)`) evaluate safely at query time.",
+      "Automated column-level lineage and audit logs land in `system.access.audit` and `system.access.column_lineage`."
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks",
+    "personaBreakdown": {
+      "architect": "Designs catalog topology, metastore isolation, and ABAC tagging taxonomy.",
+      "seniorDe": "Implements reusable SQL UDF row filters and column masking policies.",
+      "dataEngineer": "Registers managed/external tables and validates zero direct-storage bypasses.",
+      "steward": "Certifies PII classification tags and audits `system.access.audit` logs.",
+      "businessAnalyst": "Queries governed Gold assets seamlessly with role-scoped visibility."
+    },
+    "technicalMechanisms": [
+      "Three-level namespace (`catalog.schema.object`) with fine-grained GRANT/REVOKE privileges",
+      "Query-time SQL UDF row filters and dynamic PII masking functions",
+      "Immutable audit & lineage capture in `system.access.audit` and `system.access.column_lineage`"
+    ],
+    "failureModesAndTriage": [
+      "Over-masked rows break downstream joins: Verify caller group membership (`is_account_group_member`) and policy scope.",
+      "Missing lineage edges: Confirm all writers use Unity Catalog-registered tables rather than raw cloud paths."
+    ],
+    "governanceAndCompliance": [
+      "GDPR/PII least-privilege access enforced centrally across SQL, Python, and BI clients.",
+      "Complete column-level auditability supporting BCBS 239 and SOC 2 compliance."
+    ]
   }
 ];
