@@ -1,14 +1,14 @@
 {
   "version": "3.0.0",
-  "generated": "2026-11-26T09:30:31.619109Z",
+  "generated": "2026-12-22T17:05:47.552341Z",
   "hub": {
     "name": "Modern Data Engineer & Lakehouse Architect Platform",
     "url": "https://moderndataengineer.uk",
     "repo": "santoshjammi29/moderndataengineer"
   },
-  "total_repositories": 6,
-  "total_tracks": 14,
-  "total_satellite_entries": 551,
+  "total_repositories": 3,
+  "total_tracks": 18,
+  "total_satellite_entries": 322,
   "repositories": {
     "R01": {
       "slug": "moderndataengineer",
@@ -143,60 +143,113 @@
       "pillars": [
         "Security, Governance & Compliance"
       ]
+    },
+    "R15": {
+      "slug": "python-fullstack-engineering",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/python-fullstack-engineering",
+      "name": "Python Full-Stack Engineering",
+      "role": "10-level Python curriculum (46 modules), 20 projects, FastAPI + Pydantic v2 + Polars + DuckDB flagship banking platform, 32 banking controls",
+      "pillars": [
+        "Python for Data Engineering",
+        "Modern Lakehouse Architectures"
+      ]
+    },
+    "R16": {
+      "slug": "curriculum-1200",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/curriculum-1200",
+      "name": "1,200 Concepts Curriculum",
+      "role": "6 tracks, 120 modules, 240 drills, 120 cases, 12 projects, and 12 verified labs covering modern data engineering & platform architecture",
+      "pillars": [
+        "All 14 Pillars"
+      ]
+    },
+    "R17": {
+      "slug": "production-chronicles",
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/production-chronicles",
+      "name": "Production Chronicles",
+      "role": "7 full-lifecycle FinScale production stories (ADF, SSMS/T-SQL, Databricks, Azure DevOps YAML, Power BI, Fabric, Synapse)",
+      "pillars": [
+        "All 14 Pillars"
+      ]
+    },
+    "R18": {
+      "slug": "SantoshJammiProfile",
+      "github": "santoshjammi29/SantoshJammiProfile",
+      "name": "Personal Portfolio & Profile",
+      "role": "Interactive GitHub Pages portfolio, 9 role-tailored 2-page executive PDF r\u00e9sum\u00e9s, 8 verified synthetic case studies, 15 Spark trials, 30 incident scenarios",
+      "pillars": [
+        "All 14 Pillars"
+      ]
     }
   },
   "manifests": {
     "databricks-handbook": {
       "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks",
-      "entry_count": 116
+      "entry_count": 110
     },
     "pyspark-handbook": {
       "github": "santoshjammi29/data-engineering-handbook/tree/main/pyspark",
-      "entry_count": 130
+      "entry_count": 3
     },
     "sql-handbook": {
       "github": "santoshjammi29/data-engineering-handbook/tree/main/sql",
-      "entry_count": 120
+      "entry_count": 3
     },
     "dbt-handbook": {
       "github": "santoshjammi29/data-engineering-handbook/tree/main/sql/dbt",
-      "entry_count": 21
+      "entry_count": 22
     },
     "streaming-handbook": {
       "github": "santoshjammi29/data-engineering-handbook/tree/main/data-system-design/streaming",
-      "entry_count": 21
+      "entry_count": 22
     },
     "dataops-cicd-handbook": {
       "github": "santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd",
-      "entry_count": 21
+      "entry_count": 24
     },
     "data-system-design-handbook": {
       "github": "santoshjammi29/data-engineering-handbook/tree/main/data-system-design",
-      "entry_count": 21
+      "entry_count": 12
     },
     "data-engineering-interview-handbook": {
       "github": "santoshjammi29/data-engineering-handbook/tree/main/data-system-design/interview-preparation",
-      "entry_count": 33
+      "entry_count": 34
     },
     "azure-cheat-sheet": {
       "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks/azure-reference",
-      "entry_count": 17
+      "entry_count": 18
     },
     "azure-databricks-project-blueprints": {
       "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/blueprints",
-      "entry_count": 10
+      "entry_count": 11
     },
     "enterprise-banking-risk-alm-lakehouse": {
       "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks/projects/banking-risk",
-      "entry_count": 9
+      "entry_count": 10
     },
     "spark-experiments": {
       "github": "santoshjammi29/data-engineering-handbook/tree/main/pyspark/experiments",
-      "entry_count": 11
+      "entry_count": 12
     },
     "security-handbook": {
       "github": "santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/security",
-      "entry_count": 21
+      "entry_count": 22
+    },
+    "python-fullstack-engineering": {
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/python-fullstack-engineering",
+      "entry_count": 9
+    },
+    "curriculum-1200": {
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/curriculum-1200",
+      "entry_count": 0
+    },
+    "production-chronicles": {
+      "github": "santoshjammi29/data-engineering-handbook/tree/main/production-chronicles",
+      "entry_count": 0
+    },
+    "SantoshJammiProfile": {
+      "github": "santoshjammi29/SantoshJammiProfile",
+      "entry_count": 10
     }
   }
 }

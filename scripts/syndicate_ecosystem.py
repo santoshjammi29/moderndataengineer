@@ -120,6 +120,34 @@ REPOSITORIES = {
         "role": "Enterprise security patterns: Cloud perimeter, DevSecOps, ETL/ELT governance, Databricks Unity Catalog, ADF, Python cryptography",
         "pillars": ["Security, Governance & Compliance"],
     },
+    "R15": {
+        "slug": "python-fullstack-engineering",
+        "github": "santoshjammi29/data-engineering-handbook/tree/main/python-fullstack-engineering",
+        "name": "Python Full-Stack Engineering",
+        "role": "10-level Python curriculum (46 modules), 20 projects, FastAPI + Pydantic v2 + Polars + DuckDB flagship banking platform, 32 banking controls",
+        "pillars": ["Python for Data Engineering", "Modern Lakehouse Architectures"],
+    },
+    "R16": {
+        "slug": "curriculum-1200",
+        "github": "santoshjammi29/data-engineering-handbook/tree/main/curriculum-1200",
+        "name": "1,200 Concepts Curriculum",
+        "role": "6 tracks, 120 modules, 240 drills, 120 cases, 12 projects, and 12 verified labs covering modern data engineering & platform architecture",
+        "pillars": ["All 14 Pillars"],
+    },
+    "R17": {
+        "slug": "production-chronicles",
+        "github": "santoshjammi29/data-engineering-handbook/tree/main/production-chronicles",
+        "name": "Production Chronicles",
+        "role": "7 full-lifecycle FinScale production stories (ADF, SSMS/T-SQL, Databricks, Azure DevOps YAML, Power BI, Fabric, Synapse)",
+        "pillars": ["All 14 Pillars"],
+    },
+    "R18": {
+        "slug": "SantoshJammiProfile",
+        "github": "santoshjammi29/SantoshJammiProfile",
+        "name": "Personal Portfolio & Profile",
+        "role": "Interactive GitHub Pages portfolio, 9 role-tailored 2-page executive PDF résumés, 8 verified synthetic case studies, 15 Spark trials, 30 incident scenarios",
+        "pillars": ["All 14 Pillars"],
+    },
 }
 
 def generate_handbook_manifest(repo_key: str, repo_info: dict[str, Any]) -> dict[str, Any]:

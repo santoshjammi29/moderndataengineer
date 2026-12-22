@@ -1,0 +1,57 @@
+import { Suspense } from "react";
+import dataConceptsJson from "@/data/json/data_concepts.json";
+import { TopicHubClient, type TopicConcept } from "@/components/topic-hub-client";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata = buildPageMetadata({
+  title: "Microsoft Fabric, OneLake & Direct Lake Hub",
+  description:
+    "DP-600 aligned Microsoft Fabric architecture covering OneLake, Direct Lake mode, VertiPaq tuning, shortcuts, and CU FinOps.",
+  path: "/fabric",
+  ogImage: "/icon-512.png",
+});
+
+const PAT = /\b(fabric|onelake|direct lake|mirrored|shortcut|capacity unit|data activator|vertipaq|power bi)\b/i;
+
+export default function FabricPage() {
+  const items = (dataConceptsJson as unknown as TopicConcept[]).filter((c) =>
+    PAT.test([c.term, c.category, c.definition, c.explanation].filter(Boolean).join(" "))
+  );
+  return (
+    <Suspense fallback={<div className="p-8 text-sm">Loading Microsoft Fabric Hub...</div>}>
+      <TopicHubClient
+        badgeLabel="Microsoft Fabric · DP-600"
+        badgeClass="bg-emerald-700 text-white"
+        stackLabel="OneLake · Direct Lake · Shortcuts · VertiPaq · CU FinOps"
+        title="Microsoft Fabric & OneLake"
+        subtitle="Unified SaaS analytics over open Delta Parquet in OneLake, Direct Lake semantic models, cross-cloud shortcuts, and capacity cost tuning."
+        githubUrl="https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/azure-reference"
+        githubLabel="Open Azure/Fabric Track"
+        secondaryHref="/azure-sql"
+        secondaryLabel="Azure SQL Hub"
+        kpis={[
+          { label: "Fabric/BI Concepts", value: String(items.length) },
+          { label: "Whiteboards", value: "3" },
+          { label: "Chronicles", value: "#05 & #06" },
+          { label: "Certifications", value: "DP-600 · PL-300" },
+        ]}
+        pillarsHeading="Core Fabric Pillars"
+        pillars={[
+          { title: "1. OneLake Single Copy", detail: "Store Delta Parquet once and expose it across Spark, Warehouse, SQL endpoint, and Power BI." },
+          { title: "2. Direct Lake Mode", detail: "Load Delta columns directly into VertiPaq memory with zero scheduled import refreshes." },
+          { title: "3. Zero-Copy Shortcuts", detail: "Federate ADLS Gen2, S3, and Databricks tables without duplicating petabytes." },
+          { title: "4. Semantic Grain Discipline", detail: "Prevent double-counting by aggregating each measure at its true business grain." },
+          { title: "5. V-Order & Compaction", detail: "Optimize Parquet layout for fast Direct Lake cold-start and DAX scan performance." },
+          { title: "6. Capacity Unit (CU) FinOps", detail: "Monitor smoothing, bursting, and throttling to right-size F-SKUs." },
+        ]}
+        whiteboards={[
+          { id: "fabric_onelake_architecture", title: "Microsoft Fabric OneLake", note: "Unified storage, shortcuts, and compute engines." },
+          { id: "fabric_onelake_direct_lake_architecture", title: "OneLake Direct Lake Mode", note: "Delta Parquet directly into VertiPaq memory." },
+          { id: "powerbi_direct_lake_vertipaq", title: "Power BI Direct Lake & VertiPaq", note: "Fallback guards, framing, and DAX context." },
+        ]}
+        conceptsHeading="Fabric & BI Concepts"
+        items={items}
+      />
+    </Suspense>
+  );
+}
