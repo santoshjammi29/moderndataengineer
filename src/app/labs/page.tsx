@@ -5,7 +5,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "Interactive Data Engineering Calculators & Simulators Lab",
   description:
-    "9 client-side calculators and simulators: Photon break-even FinOps, Spark wave sizing, SQL sargability, streaming queue drain, RPO/RTO BCDR, Fabric CUs, VertiPaq RAM, dbt Slim CI, and Git recovery.",
+    "11 client-side calculators and simulators: Photon break-even FinOps, Spark wave sizing, SQL sargability, streaming queue drain, CDC replay dedupe, schema contracts, RPO/RTO BCDR, Fabric CUs, VertiPaq RAM, dbt Slim CI, and Git recovery.",
   path: "/labs",
   ogImage: "/icon-512.png",
 });

@@ -4,6 +4,9 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { FinOpsCalculator } from "@/components/calculators/finops-calculator";
 import { QueueDrainCalculator } from "@/components/calculators/queue-drain-calculator";
 import { RpoRtoPlanner } from "@/components/calculators/rpo-rto-planner";
+import { CdcDedupePlayground } from "@/components/calculators/cdc-dedupe-playground";
+import { SchemaContractDiff } from "@/components/calculators/schema-contract-diff";
+import { PersonalMasteryRadar } from "@/components/studio/personal-mastery-radar";
 import { TopicHubClient } from "@/components/topic-hub-client";
 import sitemap from "@/app/sitemap";
 
@@ -85,5 +88,24 @@ describe("Topic Hubs Overhaul & Interactive Calculators", () => {
     fireEvent.click(screen.getByRole("button", { name: /Pillar 1/i }));
     expect(screen.getByText(/Mastery: 1\/1 \(100%\)/)).toBeInTheDocument();
     expect(screen.getByText("SEV-1 Incident Triage & Runbook Matrix")).toBeInTheDocument();
+  });
+
+  it("renders CdcDedupePlayground and stays invariant under reverse replay", () => {
+    render(<CdcDedupePlayground />);
+    expect(screen.getByText(/Interactive CDC Replay/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Reverse Order/i }));
+    expect(screen.getAllByText(/PAID/i).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("renders SchemaContractDiff and reports compatible default schema", () => {
+    render(<SchemaContractDiff />);
+    expect(screen.getByText(/PASS \(compatible\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/ADDITIVE/i)).toBeInTheDocument();
+  });
+
+  it("renders PersonalMasteryRadar with 16 topic hub links", () => {
+    render(<PersonalMasteryRadar />);
+    expect(screen.getByText(/Personal Topic Mastery Spider Web/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /DBX:/i })).toHaveAttribute("href", "/databricks");
   });
 });

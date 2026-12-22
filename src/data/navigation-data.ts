@@ -143,7 +143,7 @@ export const RESOURCE_FOOTER_ITEMS: NavItem[] = [
     shortLabel: "Labs",
     href: "/labs",
     icon: Wrench,
-    pill: { text: "9", variant: "new" },
+    pill: { text: "11", variant: "new" },
     categoryColor: "emerald",
   },
   {

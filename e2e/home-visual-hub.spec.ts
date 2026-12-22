@@ -1,4 +1,13 @@
 import { test, expect } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
+
+const WB_DIR = path.join(process.cwd(), "assets", "whiteboards");
+const CATALOG_PATH = path.join(process.cwd(), "src", "data", "whiteboards-learning-catalog.json");
+const TOTAL_WB = fs.readdirSync(WB_DIR).filter((f) => f.endsWith(".webp")).length;
+const CATALOG = JSON.parse(fs.readFileSync(CATALOG_PATH, "utf-8")) as Array<{ id: string; diagramIds: string[] }>;
+const PIPELINES_COUNT = CATALOG.find((c) => c.id === "pipelines-ingestion")?.diagramIds.length ?? 0;
+const MODELING_COUNT = CATALOG.find((c) => c.id === "data-modeling")?.diagramIds.length ?? 0;
 
 test.describe("Home Page Visual Hub & 1-Click Directory", () => {
   test("has zero nested interactive elements inside buttons on /", async ({ page }) => {
@@ -22,7 +31,7 @@ test.describe("Home Page Visual Hub & 1-Click Directory", () => {
     expect(nested, `Found nested interactive elements inside <button>: ${JSON.stringify(nested)}`).toEqual([]);
   });
 
-  test("whiteboard deck filters, resets cleanly back to 8, expands to 89, and uses distinct badge labels", async ({
+  test(`whiteboard deck filters, resets cleanly back to 8, expands to ${TOTAL_WB}, and uses distinct badge labels`, async ({
     page,
   }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
@@ -33,25 +42,25 @@ test.describe("Home Page Visual Hub & 1-Click Directory", () => {
     const cards = deck.locator("button[aria-label^='Preview ']");
     await expect(cards).toHaveCount(8);
 
-    // Filter to Pipelines & Ingestion -> 16 cards, badges say "Pipelines" not ambiguous "Data"
+    // Filter to Pipelines & Ingestion -> dynamic count, badges say "Pipelines" not ambiguous "Data"
     await deck.getByRole("tab", { name: /Pipelines & Ingestion/i }).click();
-    await expect(cards).toHaveCount(16);
+    await expect(cards).toHaveCount(PIPELINES_COUNT);
     const pipelineBadges = await deck.locator(".group span.rounded").allTextContents();
     expect(pipelineBadges.every((t) => t.trim() === "Pipelines")).toBe(true);
 
-    // Filter to Modeling & Design -> 8 cards, badges say "Modeling"
+    // Filter to Modeling & Design -> dynamic count, badges say "Modeling"
     await deck.getByRole("tab", { name: /Modeling & Design/i }).click();
-    await expect(cards).toHaveCount(8);
+    await expect(cards).toHaveCount(MODELING_COUNT);
     const modelingBadges = await deck.locator(".group span.rounded").allTextContents();
     expect(modelingBadges.every((t) => t.trim() === "Modeling")).toBe(true);
 
-    // Switching back to All 89 cleanly returns to the collapsed 8 cards (no stale showAll=true mutation)
-    await deck.getByRole("tab", { name: /^All\s*89/i }).click();
+    // Switching back to All TOTAL_WB cleanly returns to the collapsed 8 cards (no stale showAll=true mutation)
+    await deck.getByRole("tab", { name: new RegExp(`^All\\s*${TOTAL_WB}`, "i") }).click();
     await expect(cards).toHaveCount(8);
 
-    // Explicit Show All 89 -> 89 cards, then Collapse to 8 -> 8 cards
-    await deck.getByRole("button", { name: /Show All 89 Here/i }).click();
-    await expect(cards).toHaveCount(89);
+    // Explicit Show All TOTAL_WB -> TOTAL_WB cards, then Collapse to 8 -> 8 cards
+    await deck.getByRole("button", { name: new RegExp(`Show All ${TOTAL_WB} Here`, "i") }).click();
+    await expect(cards).toHaveCount(TOTAL_WB);
     await deck.getByRole("button", { name: /Collapse to 8/i }).click();
     await expect(cards).toHaveCount(8);
 
@@ -60,7 +69,7 @@ test.describe("Home Page Visual Hub & 1-Click Directory", () => {
     await searchInput.fill("delta lake");
     const matched = await cards.count();
     expect(matched).toBeGreaterThan(0);
-    expect(matched).toBeLessThan(89);
+    expect(matched).toBeLessThan(TOTAL_WB);
     await deck.getByRole("button", { name: /Clear diagram filter/i }).click();
     await expect(cards).toHaveCount(8);
   });

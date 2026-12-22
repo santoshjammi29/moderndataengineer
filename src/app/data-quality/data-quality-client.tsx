@@ -12,6 +12,7 @@ import {
   Search,
   ShieldCheck,
 } from "lucide-react";
+import { SchemaContractDiff } from "@/components/calculators/schema-contract-diff";
 
 export interface QualityConcept {
   id: string;
@@ -238,6 +239,11 @@ export function DataQualityClient({ items }: { items: QualityConcept[] }) {
               </Link>
             ))}
           </div>
+        </section>
+
+        {/* Interactive Schema Contract Gate */}
+        <section aria-label="Interactive schema contract compatibility gate">
+          <SchemaContractDiff />
         </section>
 
         {/* Searchable Concepts */}

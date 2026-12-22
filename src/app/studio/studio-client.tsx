@@ -30,6 +30,7 @@ import {
   WORKSPACE_STORAGE_KEYS,
 } from "@/lib/bookmarks";
 import { useUserStore } from "@/store/useUserStore";
+import { PersonalMasteryRadar } from "@/components/studio/personal-mastery-radar";
 
 interface StudioUserData {
   streak: number;
@@ -417,6 +418,11 @@ export function StudioClient() {
             </Link>
           </div>
         </div>
+      </section>
+
+      {/* Personal Topic Mastery Radar (live from localStorage checklists across 16 hubs) */}
+      <section aria-label="Personal topic mastery radar">
+        <PersonalMasteryRadar />
       </section>
 
       {/* 2. REVIEW QUEUE */}
