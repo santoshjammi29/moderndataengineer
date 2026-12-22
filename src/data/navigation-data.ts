@@ -252,6 +252,21 @@ export const CURRICULUM_SECTIONS: NavGroup[] = [
         ],
       },
       {
+        id: "curriculum-1200",
+        label: "DE 1200 Hub",
+        shortLabel: "DE 1200",
+        href: "/curriculum-1200",
+        icon: Layers,
+        matches: ["/curriculum-1200"],
+        pill: { text: "1200", variant: "new" },
+        categoryColor: "emerald",
+        subItems: [
+          { id: "c1200-tracks", label: "6 Tracks (1,200)", href: "/curriculum-1200?view=tracks", isDefault: true, icon: Layers },
+          { id: "c1200-projects", label: "12 Projects", href: "/curriculum-1200?view=projects", icon: Database },
+          { id: "c1200-labs", label: "12 Verified Labs", href: "/curriculum-1200?view=labs", icon: Sparkles },
+        ],
+      },
+      {
         id: "learning-stages",
         label: "Learning Stages",
         shortLabel: "Learning Stages",
@@ -658,6 +673,7 @@ export function isSubHrefActive(
     if (pathname === "/studio") return !currentHash || currentHash === "#resume";
     if (pathname === "/sql" && (!currentTab || currentTab === "stepper")) return true;
     if (pathname === "/azure-sql" && (!currentView || currentView === "tracks")) return true;
+    if (pathname === "/curriculum-1200" && (!currentView || currentView === "tracks")) return true;
 
     return false;
   }
@@ -684,6 +700,7 @@ export function isSubHrefActive(
       if (pathname === "/guided-learning" && key === "tab" && targetVal === "topics") return true;
       if (pathname === "/sql" && key === "tab" && targetVal === "stepper") return true;
       if (pathname === "/azure-sql" && key === "view" && targetVal === "tracks") return true;
+      if (pathname === "/curriculum-1200" && key === "view" && targetVal === "tracks") return true;
       return false;
     }
 

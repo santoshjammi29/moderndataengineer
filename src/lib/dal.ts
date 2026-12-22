@@ -168,3 +168,11 @@ export const getAzureSql200DAL = cache(async (): Promise<AzureSqlDataset> => {
   const mod = await import("@/data/json/azure_sql_200.json");
   return (mod.default ?? mod) as AzureSqlDataset;
 });
+
+// --- 10. DATA ENGINEERING & PLATFORM ARCHITECTURE 1200 ---
+export const getCurriculum1200DAL = cache(
+  async (): Promise<import("@/types/data").Curriculum1200Dataset> => {
+    const mod = await import("@/data/json/data_engineering_1200.json");
+    return (mod.default ?? mod) as import("@/types/data").Curriculum1200Dataset;
+  }
+);

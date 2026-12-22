@@ -668,3 +668,97 @@ export interface AzureSqlDataset {
   sections: AzureSqlSection[];
   topics: AzureSqlTopic[];
 }
+
+// ==========================================
+// Data Engineering & Platform Architecture 1200
+// ==========================================
+
+export interface CurriculumConcept {
+  id: string;
+  number: number;
+  title: string;
+  definition: string;
+  example: {
+    language: string;
+    code: string;
+  };
+  source_page: number;
+  interpretation?: string;
+}
+
+export interface CurriculumInterviewDrill {
+  id: string;
+  source_page: number;
+  question: string;
+  answer: string;
+}
+
+export interface CurriculumAdvancedCase {
+  topic: string;
+  symptom: string;
+  diagnostic_check: string;
+  decision_and_tradeoff: string;
+  acceptance_test: string;
+}
+
+export interface CurriculumModule {
+  id: string;
+  title: string;
+  concepts: CurriculumConcept[];
+  interview_drills: CurriculumInterviewDrill[];
+  advanced_case: CurriculumAdvancedCase | null;
+  project_ids: string[];
+  lab_ids: string[];
+}
+
+export interface CurriculumTrack {
+  id: string;
+  title: string;
+  source_pdf: string;
+  modules: CurriculumModule[];
+}
+
+export interface CurriculumProject {
+  id: string;
+  title: string;
+  module_ids: string[];
+  scenario: string;
+  deliverable: string;
+  acceptance_test: string;
+}
+
+export interface CurriculumVerificationLab {
+  id: string;
+  module_id: string;
+  title: string;
+  task: string;
+  language: string;
+  code: string;
+  expected_result: unknown;
+  explanation: string;
+}
+
+export interface Curriculum1200Dataset {
+  title: string;
+  version: string;
+  date: string;
+  language: string;
+  counts: {
+    tracks: number;
+    modules: number;
+    concepts: number;
+    interview_drills: number;
+    advanced_cases: number;
+    projects: number;
+    verified_labs: number;
+  };
+  usage: {
+    structure: string;
+    study: string;
+    scope: string;
+    execution: string;
+  };
+  tracks: CurriculumTrack[];
+  projects: CurriculumProject[];
+  verification_labs: CurriculumVerificationLab[];
+}
