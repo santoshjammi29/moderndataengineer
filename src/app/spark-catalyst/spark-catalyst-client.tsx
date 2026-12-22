@@ -8,21 +8,13 @@ import {
   Cpu,
   Layers,
   Activity,
-  Flame,
   ArrowRight,
-  ChevronDown,
   RotateCcw,
-  Download,
-  BookOpen,
   ShieldCheck,
-  CheckCircle2,
   Code2,
-  GitMerge,
   Play,
   Terminal,
-  FileCode2,
   Sparkles,
-  Search,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";

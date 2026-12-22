@@ -6,9 +6,7 @@ import React, { useState, useMemo, useEffect, useCallback, useDeferredValue, use
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
-  Search,
   BookOpen,
-  CheckCircle2,
   Bookmark,
   BookmarkCheck,
   Copy,
@@ -17,11 +15,8 @@ import {
   Sparkles,
   Filter,
   Layers,
-  FileCode2,
   MessageSquare,
-  Compass,
   Zap,
-  Shuffle,
   ChevronLeft,
   ChevronRight,
   ArrowRight,

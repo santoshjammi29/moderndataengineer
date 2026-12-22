@@ -21,7 +21,6 @@ interface EnterpriseStackFlowProps {
 }
 
 export function EnterpriseStackFlow({
-  onSelectTier,
   className,
 }: EnterpriseStackFlowProps) {
   const stages: FlowStage[] = [

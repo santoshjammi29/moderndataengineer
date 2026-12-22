@@ -21,7 +21,6 @@ interface MasteryRoadmapFlowProps {
 }
 
 export function MasteryRoadmapFlow({
-  onSelectTrack,
   className,
 }: MasteryRoadmapFlowProps) {
   const stages: FlowStage[] = [

@@ -8,7 +8,6 @@ import {
   BookOpen,
   Layers,
   Cpu,
-  FileCode2,
   Code2,
   Sparkles,
   MessageSquare,
@@ -17,7 +16,6 @@ import {
   Building2,
   Zap,
   ArrowRight,
-  CheckCircle2,
   Flame,
   FileText,
 } from "lucide-react";

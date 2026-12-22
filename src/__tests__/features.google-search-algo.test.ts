@@ -1,7 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
   executePortalSearch,
-  tokenizeQuery,
   levenshteinDistance,
   stemToken,
   expandQueryTokens,

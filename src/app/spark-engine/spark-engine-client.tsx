@@ -22,8 +22,6 @@ import {
   RotateCcw,
   Download,
   Flame,
-  Workflow,
-  Table,
   ArrowRight,
 } from "lucide-react";
 import { toast } from "sonner";

@@ -8,7 +8,6 @@ import { useRouter } from "next/navigation";
 import {
   Compass,
   BookOpen,
-  Layers,
   MessageSquare,
   Sparkles,
   ArrowRight,

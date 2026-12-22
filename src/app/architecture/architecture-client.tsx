@@ -5,33 +5,20 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
   Layers,
-  Search,
   Bookmark,
   BookmarkCheck,
   Copy,
   Check,
   ChevronDown,
   Sparkles,
-  Filter,
   BookOpen,
-  FileCode2,
-  MessageSquare,
   Code2,
   Terminal,
   Share2,
-  SlidersHorizontal,
-  RotateCcw,
   CheckCircle2,
   ArrowRight,
-  ExternalLink,
-  Shuffle,
   Target,
   Database,
-  Cpu,
-  Workflow,
-  Zap,
-  Network,
-  GitBranch,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";

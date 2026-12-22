@@ -3,8 +3,6 @@
 import React from "react";
 import {
   Search,
-  Filter,
-  ShieldAlert,
   Zap,
   AlertTriangle,
   Flame,

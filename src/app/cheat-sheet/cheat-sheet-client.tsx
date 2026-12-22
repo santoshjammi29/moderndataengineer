@@ -8,15 +8,9 @@ import {
   Zap,
   Flame,
   Search,
-  BookOpen,
-  Filter,
   Layers,
   ArrowRight,
-  ShieldCheck,
-  CheckCircle2,
   RefreshCw,
-  ShieldAlert,
-  FileCode2,
 } from "lucide-react";
 import type { CheatCode, CheatCodeCategory, DatabricksSuiteData } from "@/types/data";
 import { CheatCard } from "@/components/cheatsheet/cheat-card";

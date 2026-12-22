@@ -2,13 +2,9 @@
 
 import React, { useState, useMemo } from "react";
 import {
-  BookOpen,
   Cpu,
-  Layers,
   ShieldCheck,
   Activity,
-  Copy,
-  Check,
   Search,
   ChevronDown,
   ChevronUp,
@@ -16,13 +12,9 @@ import {
   Database,
   AlertTriangle,
   Workflow,
-  Sparkles,
   CheckCircle2,
   Sliders,
   DollarSign,
-  Bot,
-  Flame,
-  ArrowRight,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";

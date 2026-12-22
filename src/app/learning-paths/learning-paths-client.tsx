@@ -8,7 +8,6 @@ import {
   Calendar,
   CheckCircle2,
   GitBranch,
-  BookMarked,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LearningPath, Difficulty } from "@/types/data";

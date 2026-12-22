@@ -9,24 +9,13 @@ import {
   FileCode2,
   ChevronRight,
   ChevronDown,
-  Layers,
-  Sparkles,
-  BookOpen,
-  Workflow,
-  ShieldCheck,
-  CheckCircle2,
-  Cpu,
-  Database,
   ArrowRight,
-  FileText,
-  Filter,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CONTENT_COUNTS } from "@/data/content-counts";
 import {
   PRODUCTION_DEEP_DIVES,
   ProductionDomain,
-  ProductionTopic,
 } from "@/data/production-deep-dives-data";
 import {
   COMPLETE_LEARNING_TREE,

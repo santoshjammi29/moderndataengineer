@@ -9,8 +9,6 @@ import {
   questionHasCode,
   computeFilterCounts,
   getQuestionSearchCorpus,
-  TechEcosystemId,
-  ScenarioArchetypeId,
 } from "@/lib/qa-filters";
 import { UnifiedQuestion } from "@/types/data";
 

@@ -31,7 +31,6 @@ import {
   Check,
   Share2,
   CheckCheck,
-  BookMarked,
   Route,
 } from "lucide-react";
 import { toast } from "sonner";

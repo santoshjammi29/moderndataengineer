@@ -4,8 +4,6 @@ import React, { useState, useMemo, useEffect, useCallback, useDeferredValue, use
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
-  Search,
-  MessageSquare,
   Bookmark,
   BookmarkCheck,
   ChevronDown,
@@ -17,15 +15,8 @@ import {
   Copy,
   ChevronLeft,
   ChevronRight,
-  Shuffle,
-  BookOpen,
-  Building2,
   ArrowRight,
-  Filter,
   Code2,
-  X,
-  SlidersHorizontal,
-  Target,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";

@@ -9,12 +9,9 @@ import {
   Layers,
   Cpu,
   MessageSquare,
-  FileCode2,
   ArrowRight,
   CheckCircle2,
   Clock,
-  ShieldCheck,
-  Zap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CONTENT_COUNTS, formatContentCount } from "@/data/content-counts";

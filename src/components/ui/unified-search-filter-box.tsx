@@ -5,16 +5,11 @@ import {
   Search,
   X,
   SlidersHorizontal,
-  ChevronDown,
   ChevronUp,
   RotateCcw,
-  Sparkles,
   BookOpen,
   Zap,
   Shuffle,
-  Filter,
-  Layers,
-  Check,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 

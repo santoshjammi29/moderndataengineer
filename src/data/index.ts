@@ -25,7 +25,6 @@ import type {
   CheatCode,
   CompanyProfile,
   DatabricksSuiteData,
-  DatabricksCheatCard,
 } from '@/types/data';
 
 import questionsJson from './json/questions.json';

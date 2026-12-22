@@ -11,8 +11,6 @@ import {
   FileCode2,
   Workflow,
   MessageSquare,
-  Globe,
-  User,
   ArrowRight,
   Sparkles,
 } from "lucide-react";

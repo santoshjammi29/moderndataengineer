@@ -14,18 +14,7 @@ import {
   AlertTriangle,
   ArrowRight,
   Code2,
-  Copy,
-  Check,
-  Zap,
-  Activity,
   GitBranch,
-  ShieldCheck,
-  ChevronDown,
-  Terminal,
-  FileCode2,
-  Flame,
-  MessageSquare,
-  BookOpen,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";

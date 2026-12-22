@@ -3,23 +3,12 @@
 import React, { useState, useMemo, useCallback } from "react";
 import Link from "next/link";
 import {
-  Compass,
   Calendar,
-  CheckCircle2,
-  GitBranch,
-  BookMarked,
   Award,
   ChevronDown,
-  ArrowRight,
-  Sparkles,
   Share2,
-  RotateCcw,
-  BookOpen,
-  HelpCircle,
   ExternalLink,
   Code2,
-  Layers,
-  Check,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";

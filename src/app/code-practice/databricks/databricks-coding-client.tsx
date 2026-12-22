@@ -11,33 +11,18 @@ import {
   Cpu,
   Code2,
   Search,
-  Copy,
-  Check,
-  Download,
-  ExternalLink,
   ChevronDown,
-  Layers,
   Sparkles,
-  Zap,
-  AlertTriangle,
-  ShieldAlert,
   ArrowRight,
-  Database,
-  RotateCcw,
   CheckCircle2,
   FolderTree,
-  Sliders,
-  Filter,
   Bug,
-  HelpCircle,
   BookOpen,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import type {
   DatabricksSuiteData,
-  DatabricksCheatCard,
-  DatabricksDomainId,
   Databricks100Concept,
 } from "@/types/data";
 import { DatabricksCard } from "@/components/cheatsheet/databricks-card";

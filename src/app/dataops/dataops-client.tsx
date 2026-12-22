@@ -5,9 +5,6 @@ import { useSearchParams } from "next/navigation";
 import { resolveQueryParam, pushUrlQuery, usePopstateSync } from "@/lib/url-tab-sync";
 import {
   DataOpsDataset,
-  DataOpsConnectivityItem,
-  CicdAlternativeItem,
-  ProjectLifecycleStage,
 } from "@/types/data";
 import { SdlcLifecycleHub } from "@/components/dataops/sdlc-lifecycle-hub";
 import { cn } from "@/lib/utils";
@@ -24,19 +21,13 @@ import {
   AlertTriangle,
   Lightbulb,
   FileCode2,
-  ExternalLink,
-  Zap,
   Clock,
   DollarSign,
   ArrowRight,
-  Database,
   KeyRound,
-  Server,
   Terminal,
-  Activity,
   CheckCircle2,
   XCircle,
-  HelpCircle,
 } from "lucide-react";
 
 interface DataOpsClientProps {

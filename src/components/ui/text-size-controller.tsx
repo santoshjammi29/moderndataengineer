@@ -7,12 +7,10 @@ import {
   Plus,
   Check,
   ChevronUp,
-  Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   useTextSize,
-  FontFamilyKey,
 } from "@/components/providers/text-size-provider";
 
 interface TextSizeControllerProps {

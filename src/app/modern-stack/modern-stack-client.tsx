@@ -8,7 +8,6 @@ import {
   Sparkles,
   Flame,
   Calculator,
-  Cpu,
   Table,
   Terminal,
   Bot,
@@ -21,20 +20,11 @@ import {
   XCircle,
   Search,
   ChevronDown,
-  Database,
-  ShieldCheck,
   RotateCcw,
-  Sliders,
   ExternalLink,
   Code2,
-  Copy,
-  Check,
-  Compass,
-  Building2,
-  Share2,
   Workflow,
   Info,
-  GitBranch,
 } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";

@@ -14,7 +14,6 @@ import {
   Layers,
   ShieldCheck,
   CheckCircle2,
-  Circle,
   Sparkles,
   ArrowRight,
   ArrowLeft,
@@ -31,15 +30,11 @@ import {
   BookOpen,
   MessageSquare,
   Compass,
-  Code2,
   Check,
   Share2,
   Bookmark,
   BookmarkCheck,
-  Eye,
-  SlidersHorizontal,
   ChevronRight,
-  FolderGit2,
   LayoutGrid,
   List,
   AlertTriangle,
@@ -52,7 +47,6 @@ import { cn } from "@/lib/utils";
 import {
   WHITEBOARD_CATEGORIES,
   TOTAL_WHITEBOARDS_COUNT,
-  type WhiteboardCategoryData,
 } from "@/data/whiteboards-learning-data";
 import { type ArchitectureDiagramItem } from "@/data/diagrams";
 import { useDiagramTheme } from "@/lib/diagram-theme";
