@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import dataConceptsJson from "@/data/json/data_concepts.json";
 import { TopicHubClient, type TopicConcept } from "@/components/topic-hub-client";
+import { RpoRtoPlanner } from "@/components/calculators/rpo-rto-planner";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -71,6 +72,7 @@ export default function ResiliencePage() {
         ]}
         conceptsHeading="Resilience Concepts"
         items={items}
+        interactiveSlot={<RpoRtoPlanner />}
       />
     </Suspense>
   );

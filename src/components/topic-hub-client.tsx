@@ -1,18 +1,22 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  AlertTriangle,
   ArrowRight,
   BookOpen,
   Check,
+  CheckSquare,
   ChevronDown,
   ChevronUp,
   Code2,
   Copy,
   ExternalLink,
   Layers,
+  Printer,
   Search,
+  Square,
 } from "lucide-react";
 
 export interface TopicConcept {
@@ -38,7 +42,14 @@ export interface TopicResource {
   kind?: string;
 }
 
+export interface TopicRunbook {
+  symptom: string;
+  check: string;
+  fix: string;
+}
+
 export interface TopicHubProps {
+  slug?: string;
   badgeLabel: string;
   badgeClass: string;
   stackLabel: string;
@@ -53,21 +64,26 @@ export interface TopicHubProps {
   pillars: Array<{ title: string; detail: string }>;
   whiteboards: Array<{ id: string; title: string; note: string }>;
   snippets?: TopicSnippet[];
+  runbooks?: TopicRunbook[];
   resources?: TopicResource[];
   conceptsHeading: string;
   items: TopicConcept[];
+  interactiveSlot?: React.ReactNode;
 }
 
 const HUB_NAV: Array<{ label: string; href: string }> = [
+  { label: "Databricks", href: "/databricks" },
+  { label: "PySpark", href: "/spark-engine" },
   { label: "SQL", href: "/sql" },
   { label: "Python", href: "/python" },
-  { label: "Spark", href: "/spark-engine" },
   { label: "Table Formats", href: "/table-formats" },
   { label: "Data Modeling", href: "/data-modeling" },
-  { label: "dbt", href: "/dbt" },
-  { label: "Streaming", href: "/streaming" },
+  { label: "System Design", href: "/system-design" },
+  { label: "Azure", href: "/azure" },
   { label: "Fabric", href: "/fabric" },
   { label: "Power BI", href: "/powerbi" },
+  { label: "dbt", href: "/dbt" },
+  { label: "Streaming", href: "/streaming" },
   { label: "Airflow", href: "/airflow" },
   { label: "DataOps", href: "/dataops" },
   { label: "IaC", href: "/iac" },
@@ -79,6 +95,25 @@ const HUB_NAV: Array<{ label: string; href: string }> = [
   { label: "FinOps", href: "/finops" },
   { label: "Resilience", href: "/resilience" },
   { label: "AI & RAG", href: "/ai-rag" },
+  { label: "Interview", href: "/interview" },
+];
+
+const DEFAULT_RUNBOOKS: TopicRunbook[] = [
+  {
+    symptom: "Pipeline / job fails unexpectedly after deployment",
+    check: "Compare immutable artifact digest, config env vars, and schema diff against last green release.",
+    fix: "Roll back if backward-compatible; otherwise apply forward-repair migration and quarantine affected batch.",
+  },
+  {
+    symptom: "Latency spikes 3×–10× with unchanged row volume",
+    check: "Inspect execution plan, skew ratio (max vs median task), lock waits, or downstream sink saturation.",
+    fix: "Eliminate skewed keys/spills, restore sargable filters, or scale the actual bottleneck layer.",
+  },
+  {
+    symptom: "Downstream KPI or row count disagrees with source",
+    check: "Reconcile independent primary IDs and monetary sums (Decimal), not just total row counts.",
+    fix: "Detect missing vs duplicate IDs, enforce tombstone-safe CDC ordering, and hold publish until green.",
+  },
 ];
 
 function difficultyBadge(diff?: string): string {
@@ -98,6 +133,7 @@ function difficultyBadge(diff?: string): string {
 }
 
 export function TopicHubClient({
+  slug,
   badgeLabel,
   badgeClass,
   stackLabel,
@@ -112,14 +148,43 @@ export function TopicHubClient({
   pillars,
   whiteboards,
   snippets = [],
+  runbooks,
   resources = [],
   conceptsHeading,
   items,
+  interactiveSlot,
 }: TopicHubProps) {
+  const storageKey = `mde-mastery:${slug || title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [expandedId, setExpandedId] = useState<string | null>(items[0]?.id ?? null);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
+  const [checkedPillars, setCheckedPillars] = useState<Record<number, boolean>>({});
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(storageKey);
+      if (saved) setCheckedPillars(JSON.parse(saved) as Record<number, boolean>);
+    } catch {
+      // ignore storage errors
+    }
+  }, [storageKey]);
+
+  const togglePillar = (idx: number) => {
+    setCheckedPillars((prev) => {
+      const next = { ...prev, [idx]: !prev[idx] };
+      try {
+        window.localStorage.setItem(storageKey, JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  const masteredCount = pillars.filter((_, i) => checkedPillars[i]).length;
+  const masteryPct = pillars.length > 0 ? Math.round((masteredCount / pillars.length) * 100) : 0;
+  const activeRunbooks = runbooks && runbooks.length > 0 ? runbooks : DEFAULT_RUNBOOKS;
 
   const categories = useMemo(() => {
     const uniq = Array.from(
@@ -157,7 +222,7 @@ export function TopicHubClient({
         {/* Cross-Topic Navigation Strip */}
         <nav
           aria-label="Topic Hubs"
-          className="flex items-center gap-1.5 overflow-x-auto pb-2 border-b border-[var(--border)]"
+          className="flex items-center gap-1.5 overflow-x-auto pb-2 border-b border-[var(--border)] print:hidden"
         >
           {HUB_NAV.map((nav) => (
             <Link
@@ -192,7 +257,15 @@ export function TopicHubClient({
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-2 shrink-0">
+            <div className="flex flex-wrap gap-2 shrink-0 print:hidden">
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:border-[var(--primary)] transition"
+              >
+                <Printer className="w-3.5 h-3.5" aria-hidden="true" />
+                Print Sheet
+              </button>
               <Link
                 href={secondaryHref}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:border-[var(--primary)] transition"
@@ -225,25 +298,60 @@ export function TopicHubClient({
           </div>
         </header>
 
+        {/* Optional Interactive Calculator / Tool Slot */}
+        {interactiveSlot && <section className="space-y-3">{interactiveSlot}</section>}
+
+        {/* Interactive Mastery Pillars */}
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
-            {pillarsHeading}
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {pillars.map((p) => (
-              <div
-                key={p.title}
-                className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1.5 min-w-0"
-              >
-                <h3 className="text-sm font-semibold text-balance">{p.title}</h3>
-                <p className="text-xs text-[var(--muted-foreground)] leading-relaxed text-pretty">
-                  {p.detail}
-                </p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+              {pillarsHeading}
+            </h2>
+            <div className="flex items-center gap-2 text-xs">
+              <span className="font-mono text-[var(--muted-foreground)]">
+                Mastery: {masteredCount}/{pillars.length} ({masteryPct}%)
+              </span>
+              <div className="w-24 h-2 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+                <div
+                  className="h-full bg-emerald-600 transition-all"
+                  style={{ width: `${masteryPct}%` }}
+                />
               </div>
-            ))}
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {pillars.map((p, i) => {
+              const done = !!checkedPillars[i];
+              return (
+                <button
+                  key={p.title}
+                  type="button"
+                  onClick={() => togglePillar(i)}
+                  aria-pressed={done}
+                  className={`text-left rounded-xl border p-4 space-y-1.5 min-w-0 transition ${
+                    done
+                      ? "border-emerald-700 bg-emerald-700/10"
+                      : "border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="text-sm font-semibold text-balance">{p.title}</h3>
+                    {done ? (
+                      <CheckSquare className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                    ) : (
+                      <Square className="w-4 h-4 text-[var(--muted-foreground)] shrink-0 mt-0.5" aria-hidden="true" />
+                    )}
+                  </div>
+                  <p className="text-xs text-[var(--muted-foreground)] leading-relaxed text-pretty">
+                    {p.detail}
+                  </p>
+                </button>
+              );
+            })}
           </div>
         </section>
 
+        {/* Production Snippets */}
         {snippets.length > 0 && (
           <section className="space-y-3">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--muted-foreground)] flex items-center gap-1.5">
@@ -268,7 +376,7 @@ export function TopicHubClient({
                     <button
                       type="button"
                       onClick={() => copySnippet(idx, s.code)}
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[11px] font-medium hover:border-[var(--primary)] transition shrink-0"
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[11px] font-medium hover:border-[var(--primary)] transition shrink-0 print:hidden"
                     >
                       {copiedIdx === idx ? (
                         <>
@@ -290,6 +398,33 @@ export function TopicHubClient({
           </section>
         )}
 
+        {/* SEV-1 Incident Triage & Runbooks */}
+        <section className="space-y-3">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--muted-foreground)] flex items-center gap-1.5">
+            <AlertTriangle className="w-4 h-4 text-amber-600" aria-hidden="true" />
+            SEV-1 Incident Triage &amp; Runbook Matrix
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {activeRunbooks.map((rb, idx) => (
+              <div
+                key={idx}
+                className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2 text-xs min-w-0"
+              >
+                <div className="font-semibold text-sm leading-snug text-balance">
+                  {rb.symptom}
+                </div>
+                <p className="text-[var(--muted-foreground)] leading-relaxed text-pretty">
+                  <strong className="text-[var(--foreground)]">Check:</strong> {rb.check}
+                </p>
+                <p className="text-[var(--muted-foreground)] leading-relaxed text-pretty">
+                  <strong className="text-emerald-700 dark:text-emerald-400">Fix:</strong> {rb.fix}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Whiteboards */}
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
@@ -322,6 +457,7 @@ export function TopicHubClient({
           </div>
         </section>
 
+        {/* Resources */}
         {resources.length > 0 && (
           <section className="space-y-3">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
@@ -353,6 +489,7 @@ export function TopicHubClient({
           </section>
         )}
 
+        {/* Concepts Accordion */}
         <section className="space-y-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="space-y-0.5">
@@ -364,7 +501,7 @@ export function TopicHubClient({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 print:hidden">
               <div className="relative">
                 <Search
                   className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]"

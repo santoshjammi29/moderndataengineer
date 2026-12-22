@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import dataConceptsJson from "@/data/json/data_concepts.json";
 import { TopicHubClient, type TopicConcept } from "@/components/topic-hub-client";
+import { QueueDrainCalculator } from "@/components/calculators/queue-drain-calculator";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -51,6 +52,7 @@ export default function StreamingPage() {
         ]}
         conceptsHeading="Streaming Concepts"
         items={items}
+        interactiveSlot={<QueueDrainCalculator />}
       />
     </Suspense>
   );
