@@ -67,11 +67,11 @@ function main() {
     }
   }
 
-  // 4. Verify all 11 repo-only PDFs exist in docs/pdf/
+  // 4. Verify all 18 repo-only PDFs exist in docs/pdf/
   const docsPdfDir = path.join(ROOT, "docs", "pdf");
   const repoPdfs = findFilesByExt(docsPdfDir, ".pdf");
-  if (repoPdfs.length !== 11) {
-    errors.push(`Expected 11 repo-only PDFs in docs/pdf/, found ${repoPdfs.length}.`);
+  if (repoPdfs.length !== 18) {
+    errors.push(`Expected 18 repo-only PDFs in docs/pdf/, found ${repoPdfs.length}.`);
   }
 
   // 5. Verify repo-only visual assets exist in assets/whiteboards/ and assets/cheatsheets/ (and no public/visual-atlas)

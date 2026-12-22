@@ -44,6 +44,6 @@ describe("Repository-Only PDF Invariants", () => {
 
   it("keeps all 11 vector A4 PDFs exclusively in docs/pdf/", () => {
     const docsPdfs = collectPdfFiles(path.join(ROOT, "docs", "pdf"));
-    expect(docsPdfs.length).toBe(11);
+    expect(docsPdfs.length).toBe(18);
   });
 });
