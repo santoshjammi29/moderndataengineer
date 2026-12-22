@@ -16,15 +16,12 @@ import {
   Terminal,
   Sparkles,
 } from "lucide-react";
-import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { architectureDiagrams, ArchitectureDiagramItem } from "@/data/diagrams";
+import { architectureDiagrams } from "@/data/diagrams";
 import { CodeSheetItem } from "@/types/data";
 import { WhiteboardCard } from "@/components/architecture/whiteboard-card";
 import { WhiteboardThemeToggle } from "@/components/architecture/whiteboard-theme-toggle";
 import { CodeBlock } from "@/components/ui/code-block";
-import { SmoothAccordion } from "@/components/ui/smooth-accordion";
-import { PrerequisiteBanner } from "@/components/ui/prerequisite-banner";
 import { OptimizationFlow } from "@/components/cheatsheet/optimization-flow";
 import { resolveQueryParam, pushUrlQuery, usePopstateSync } from "@/lib/url-tab-sync";
 

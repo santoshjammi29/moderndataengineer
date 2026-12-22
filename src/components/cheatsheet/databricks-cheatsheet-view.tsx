@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo, useEffect, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
-import { resolveQueryParam, pushUrlQuery, usePopstateSync } from "@/lib/url-tab-sync";
+import { pushUrlQuery, usePopstateSync } from "@/lib/url-tab-sync";
 import {
   Flame,
   Search,

@@ -32,6 +32,7 @@ import {
   WhiteboardLightboxModal,
 } from "@/components/dashboard/home-whiteboard-deck";
 import { HomeDirectoryMatrix } from "@/components/dashboard/home-directory-matrix";
+import { TopicHubsGrid } from "@/components/dashboard/topic-hubs-grid";
 
 interface PipelineStage {
   id: string;
@@ -555,6 +556,9 @@ export function DashboardClient() {
           })}
         </div>
       </section>
+
+      {/* 4b. Compact 24-Topic Engineering Hub Grid */}
+      <TopicHubsGrid />
 
       {/* 5. Complete 1-Click Directory of Every Page & Subpage */}
       <HomeDirectoryMatrix />

@@ -1,6 +1,6 @@
 "use client";
 
-import { CONTENT_COUNTS, formatContentCount } from "@/data/content-counts";
+import { CONTENT_COUNTS } from "@/data/content-counts";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";

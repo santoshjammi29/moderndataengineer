@@ -1,6 +1,6 @@
 import { CONTENT_COUNTS, formatContentCount } from "@/data/content-counts";
 import Link from "next/link";
-import { ArrowLeft, Compass, Cpu, FileCode2, Layers, Search, Sparkles } from "lucide-react";
+import { ArrowLeft, Compass, Cpu, FileCode2, Layers, Sparkles } from "lucide-react";
 
 export default function NotFound() {
   return (

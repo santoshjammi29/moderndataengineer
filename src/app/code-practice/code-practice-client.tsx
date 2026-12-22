@@ -4,7 +4,6 @@ import React, { useState, useMemo, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { pushUrlQuery, usePopstateSync } from "@/lib/url-tab-sync";
-import { m, AnimatePresence } from "framer-motion";
 import {
   Search,
   Bookmark,
@@ -32,9 +31,7 @@ import { EvidenceSources } from "@/components/ui/evidence-sources";
 import { LessonNextAction } from "@/components/layout/lesson-next-action";
 import { fisherYatesShuffle, createSeededRandom } from "@/lib/shuffle";
 import { ShuffleControl } from "@/components/ui/shuffle-control";
-import { recordLastTopic } from "@/lib/user-progress";
 import { TopicIcon } from "@/components/ui/topic-icon";
-import { UnifiedSearchFilterBox } from "@/components/ui/unified-search-filter-box";
 import { DatabricksCodingClient } from "@/app/code-practice/databricks/databricks-coding-client";
 import databricksCheatsheetsJson from "@/data/json/databricks_cheatsheets.json";
 import databricks100Json from "@/data/json/databricks_100.json";

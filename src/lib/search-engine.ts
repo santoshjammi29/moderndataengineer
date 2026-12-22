@@ -1,6 +1,6 @@
 import { CONTENT_COUNTS, formatContentCount } from "@/data/content-counts";
 import searchCatalogJson from "@/data/json/search_catalog.json";
-import { GUIDED_TOPICS, GuidedTopic } from "@/data/guided-learning-topics";
+import { GUIDED_TOPICS } from "@/data/guided-learning-topics";
 
 export * from "./search-types";
 import type { SearchCategory, SearchResultItem, TopicIdentification, NavigationalJump } from "./search-types";

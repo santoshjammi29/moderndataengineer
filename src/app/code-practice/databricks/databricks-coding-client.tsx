@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useEffect, useCallback, useRef } from "react";
+import React, { useState, useMemo, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { resolveQueryParam, pushUrlQuery, usePopstateSync } from "@/lib/url-tab-sync";
@@ -19,7 +19,6 @@ import {
   Bug,
   BookOpen,
 } from "lucide-react";
-import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import type {
   DatabricksSuiteData,

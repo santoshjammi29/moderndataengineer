@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { architectureDiagrams, ArchitectureDiagramItem } from "@/data/diagrams";
+import { architectureDiagrams } from "@/data/diagrams";
 import { WhiteboardCard } from "@/components/architecture/whiteboard-card";
 import { CodeBlock } from "@/components/ui/code-block";
 import { PrerequisiteBanner } from "@/components/ui/prerequisite-banner";

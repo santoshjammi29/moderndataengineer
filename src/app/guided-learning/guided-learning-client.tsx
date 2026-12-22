@@ -53,7 +53,7 @@ import {
   getPlatformOverviewStats,
   LearningItem,
 } from "@/lib/guided-learning";
-import { GUIDED_TOPICS, GUIDED_DOMAINS, GUIDED_TIERS } from "@/data/guided-learning-topics";
+import { GUIDED_TOPICS, GUIDED_DOMAINS } from "@/data/guided-learning-topics";
 import type { ArchitectureDiagramItem } from "@/data/diagrams";
 import { TopicIcon } from "@/components/ui/topic-icon";
 import { AnswerRenderer } from "@/components/ui/answer-renderer";

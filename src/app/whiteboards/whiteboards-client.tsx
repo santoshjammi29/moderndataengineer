@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useMemo, useEffect, useCallback, useRef } from "react";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { resolveQueryParam, pushUrlQuery, usePopstateSync } from "@/lib/url-tab-sync";
 import { useFocusTrap } from "@/hooks/use-focus-trap";

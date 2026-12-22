@@ -4,8 +4,6 @@ import { Sidebar } from '@/components/layout/sidebar';
 import { CommandPalette } from '@/components/command-palette';
 import { conceptsDb } from '@/data';
 import { CONTENT_COUNTS, formatContentCount } from '@/data/content-counts';
-import fs from 'fs';
-import path from 'path';
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/',

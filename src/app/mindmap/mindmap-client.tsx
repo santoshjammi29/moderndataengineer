@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { BookOpen, GitBranch, HelpCircle, ArrowRight, Network } from "lucide-react";
+import { BookOpen, GitBranch, HelpCircle, ArrowRight } from "lucide-react";
 import { Concept } from "@/types/data";
 import { ConceptsMindmapView } from "@/components/concepts/concepts-mindmap-view";
 import { LakehouseMedallionFlow } from "@/components/concepts/lakehouse-medallion-flow";

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { KeywordFilterBar, ARCH_KEYWORDS, KEYWORD_GROUPS } from "@/components/architecture/keyword-filter-bar";
+import { KeywordFilterBar, ARCH_KEYWORDS } from "@/components/architecture/keyword-filter-bar";
 
 describe("Architecture Scenario Keyword Filters (36 Curated Focus Areas)", () => {
   it("has at least 30 verified architectural keywords across 6 domain groups", () => {

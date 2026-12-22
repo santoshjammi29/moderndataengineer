@@ -1,4 +1,4 @@
-import { UnifiedQuestion, STANDARDIZED_DOMAINS, StandardizedDomain } from "@/types/data";
+import { UnifiedQuestion } from "@/types/data";
 
 export type TechEcosystemId =
   | "ALL"

@@ -22,7 +22,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { UnifiedSearchFilterBox } from "@/components/ui/unified-search-filter-box";
 import { EvidenceSources } from "@/components/ui/evidence-sources";
-import { UnifiedQuestion, Difficulty, STANDARDIZED_DOMAINS } from "@/types/data";
+import { UnifiedQuestion, Difficulty } from "@/types/data";
 import { ArchitectureDiagramItem } from "@/data/diagrams";
 import { InterviewDefenseFlow } from "@/components/qa-prep/interview-defense-flow";
 import { MockInterviewPanel } from "@/components/qa-prep/mock-interview-panel";
@@ -41,7 +41,7 @@ import {
   computeFilterCounts,
   getQuestionSearchCorpus,
 } from "@/lib/qa-filters";
-import { pushUrlQuery, usePopstateSync } from "@/lib/url-tab-sync";
+import { pushUrlQuery } from "@/lib/url-tab-sync";
 
 
 const difficultyColors: Record<Difficulty, { bg: string; text: string; border: string }> = {

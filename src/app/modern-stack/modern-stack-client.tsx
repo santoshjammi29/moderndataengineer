@@ -2,7 +2,7 @@
 
 import { CONTENT_COUNTS, formatContentCount } from "@/data/content-counts";
 
-import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import {
   Layers,
   Sparkles,
@@ -28,7 +28,6 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { TopicIcon } from "@/components/ui/topic-icon";
 import { CodeBlock } from "@/components/ui/code-block";

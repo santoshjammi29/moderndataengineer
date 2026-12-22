@@ -7,7 +7,7 @@ import { CONTENT_COUNTS, formatContentCount } from "@/data/content-counts";
  * standardized domains, and UI presets to streamline future enhancements.
  */
 
-import { StandardizedDomain, Difficulty } from "@/types";
+import { Difficulty } from "@/types";
 
 export const PLATFORM_CONFIG = {
   // Brand & Metadata

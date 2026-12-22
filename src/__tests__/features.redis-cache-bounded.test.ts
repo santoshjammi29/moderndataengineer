@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect } from "vitest";
 import { edgeCache } from "@/lib/redis";
 
 describe("FallbackEdgeStore Bounded Cache & LRU Eviction (BUG-27)", () => {
