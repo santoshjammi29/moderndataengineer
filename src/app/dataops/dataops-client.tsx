@@ -70,8 +70,8 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
 
   // Search & Filter state
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedToolFilter, setSelectedToolFilter] = useState<string>("ALL");
-  const [selectedCicdCategory, setSelectedCicdCategory] = useState<string>("ALL");
+  const [selectedToolFilter, _setSelectedToolFilter] = useState<string>("ALL");
+  const [selectedCicdCategory, _setSelectedCicdCategory] = useState<string>("ALL");
   const [activeStageNumber, setActiveStageNumber] = useState<number>(1);
   const [lifecycleViewMode, setLifecycleViewMode] = useState<"sdlc152" | "classic">("classic");
   const [copiedId, setCopiedId] = useState<string | null>(null);

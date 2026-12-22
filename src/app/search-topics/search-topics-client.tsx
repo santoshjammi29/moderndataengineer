@@ -105,7 +105,7 @@ export function SearchTopicsClient() {
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<SearchResultItem[]>([]);
   const [totalCount, setTotalCount] = useState(0);
-  const [pageCounts, setPageCounts] = useState<Record<string, number>>({});
+  const [_pageCounts, setPageCounts] = useState<Record<string, number>>({});
   const [identifiedTopics, setIdentifiedTopics] = useState<TopicIdentification[]>([]);
   const [navigationalJump, setNavigationalJump] = useState<NavigationalJump | null>(null);
 

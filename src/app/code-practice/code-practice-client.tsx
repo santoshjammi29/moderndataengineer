@@ -139,7 +139,7 @@ export function CodePracticeClient({
     const idParam = searchParams.get("id");
     return idParam ? new Set([idParam]) : new Set();
   });
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [_copiedId, setCopiedId] = useState<string | null>(null);
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [isShuffled, setIsShuffled] = useState(false);
   const [shuffleSeed, setShuffleSeed] = useState(0);

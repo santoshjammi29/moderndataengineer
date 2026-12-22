@@ -79,7 +79,7 @@ export function DatabricksManualView() {
     "mod-7": true,
     "mod-8": true,
   });
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [_copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const toggleSection = (id: string) => {
     setExpandedSections((prev) => ({

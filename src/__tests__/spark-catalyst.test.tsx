@@ -14,7 +14,7 @@ vi.mock("next/navigation", () => ({
 
 describe("SparkCatalystClient", () => {
   it("renders without crashing", () => {
-    const { container } = render(<SparkCatalystClient />);
+    render(<SparkCatalystClient />);
     expect(screen.getByText(/Spark Catalyst Optimizer/i)).toBeDefined();
     expect(screen.getByText(/Interactive Cluster Simulator/i)).toBeDefined();
   });

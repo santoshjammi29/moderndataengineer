@@ -334,7 +334,7 @@ export function QaPrepClient({
   }, [totalQuestionCount, initialQuestions, questions.length]);
 
   // Pre-calculate filter counts for real-time badges
-  const { techCounts, archetypeCounts } = useMemo(() => {
+  const { techCounts, archetypeCounts: _archetypeCounts } = useMemo(() => {
     return computeFilterCounts(questions, bookmarks);
   }, [questions, bookmarks]);
 

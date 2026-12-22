@@ -76,7 +76,7 @@ describe("Cheat Sheet Components", () => {
       { category: "Spark Optimization" as const, count: 11 },
     ];
 
-    const { rerender } = render(
+    render(
       <QuickJumpTOC
         categories={mockCategories}
         activeCategory="ALL"

@@ -239,7 +239,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
 
   // Lexicon Search State
   const [lexiconQuery, setLexiconQuery] = useState("");
-  const [selectedLexiconCat, setSelectedLexiconCat] = useState<string>("all");
+  const [selectedLexiconCat, _setSelectedLexiconCat] = useState<string>("all");
 
   // Curriculum State
   const [selectedPhase, setSelectedPhase] = useState<number | "all">("all");

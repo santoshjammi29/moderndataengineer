@@ -388,7 +388,7 @@ export function DatabricksCodingClient({
   );
 
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedDifficulty, setSelectedDifficulty] = useState<string>("ALL");
+  const [selectedDifficulty, _setSelectedDifficulty] = useState<string>("ALL");
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [openCardId, setOpenCardId] = useState<string | null>(null);
 

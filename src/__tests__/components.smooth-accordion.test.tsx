@@ -5,7 +5,7 @@ import { SmoothAccordion } from '@/components/ui/smooth-accordion'
 
 describe('SmoothAccordion component', () => {
   it('does not render content when isOpen is false', () => {
-    const { container } = render(
+    render(
       <SmoothAccordion isOpen={false}>
         <div>Accordion Secret Content</div>
       </SmoothAccordion>

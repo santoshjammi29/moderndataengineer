@@ -330,7 +330,7 @@ while (streamReader.hasMoreSlices(startBlock, endBlock)) {
   },
 ];
 
-export function SparkCatalystClient({ initialPyspark }: SparkCatalystClientProps) {
+export function SparkCatalystClient({ initialPyspark: _initialPyspark }: SparkCatalystClientProps) {
   const searchParams = useSearchParams();
   const searchKey = searchParams.toString();
   const [activeTab, setActiveTab] = useState<CatalystSubtab>(() =>

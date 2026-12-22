@@ -386,7 +386,7 @@ export function ModernStackClient(props: ModernStackClientProps) {
     costPlaybooks: modernCostPlaybooks,
     stack: modernStackDb,
     concepts: modernConceptsDb,
-    subdomains: modernSubdomains,
+    subdomains: _modernSubdomains,
   } = props.initialModernStack;
   const pythonData = props.initialPython;
   const searchParams = useSearchParams();

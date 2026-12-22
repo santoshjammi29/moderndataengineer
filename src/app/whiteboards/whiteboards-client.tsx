@@ -510,7 +510,7 @@ export function WhiteboardsClient() {
         <div className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           {/* Scrollable Categories List */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
-            {WHITEBOARD_CATEGORIES.map((cat, idx) => {
+            {WHITEBOARD_CATEGORIES.map((cat, _idx) => {
               const Icon = ICON_MAP[cat.icon] || Cpu;
               const isSelected = cat.id === selectedCatId;
               const isMastered = masteredCategories.includes(cat.id);
