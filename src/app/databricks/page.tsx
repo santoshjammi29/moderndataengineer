@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import dataConceptsJson from "@/data/json/data_concepts.json";
 import { TopicHubClient, type TopicConcept } from "@/components/topic-hub-client";
+import { SparkWavesCalculator } from "@/components/calculators/spark-waves-calculator";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -72,6 +73,7 @@ export default function DatabricksPage() {
         ]}
         conceptsHeading="Databricks Concepts"
         items={items}
+        interactiveSlot={<SparkWavesCalculator />}
       />
     </Suspense>
   );

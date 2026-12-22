@@ -4470,5 +4470,145 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
       "Enforce idempotency_key uniqueness constraints on financial ledger and payment ingestion endpoints.",
       "Document explicit multi-tenant isolation tier (RLS vs Elastic Pool vs Dedicated DB) per compliance profile."
     ]
+  },
+  {
+    "id": "git-internals-bisect-workflow",
+    "title": "Git Internals & Automated Bisect Workflow",
+    "subtitle": "Blob → Tree → Commit → HEAD/Reflog · Binary-Search Regression Hunting O(log N)",
+    "category": "Governance & Security",
+    "image": "/diagrams/git_internals_bisect_workflow.webp",
+    "tags": ["Git", "Bisect", "Reflog", "DevOps", "Debugging"],
+    "description": "Hand-drawn blueprint of the Git content-addressed object model (Blob, Tree, Commit, HEAD, Reflog) paired with automated binary-search git bisect finding a regression across 1,024 commits in ~10 steps.",
+    "architectNotes": "Automated git bisect run pytest -q turns vague multi-day regressions into deterministic 2-minute root-cause identification.",
+    "keyPoints": [
+      "Every commit points to a tree snapshot and parent SHA, enabling fast integrity verification and recovery via reflog.",
+      "Binary search narrows 1,024 commits to the exact breaking SHA in at most 10 test runs."
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/banking-core-infrastructure/coding",
+    "personaBreakdown": {
+      "architect": "Enforces reproducible commit history and automated regression gates.",
+      "seniorDe": "Runs automated git bisect during SEV-1 triage to isolate breaking merges quickly.",
+      "dataEngineer": "Uses reflog safely to recover detached or reset feature commits.",
+      "steward": "Audits signed commit history and change traceability.",
+      "businessAnalyst": "Benefits from faster mean-time-to-recovery on data defects."
+    },
+    "technicalMechanisms": [
+      "Content-addressed SHA objects (blob, tree, commit, tag)",
+      "Binary-search commit bisection with automated exit-code runner",
+      "Reflog HEAD-movement journal preserving unreachable commits"
+    ],
+    "failureModesAndTriage": [
+      "Accidental git reset --hard: Recover previous SHA via git reflog immediately.",
+      "Ambiguous bisect skip loop: Narrow test command to deterministic unit check without network flakiness."
+    ],
+    "governanceAndCompliance": [
+      "Preserve immutable commit history on shared main branches.",
+      "Tag every production deployment with a signed, auditable commit SHA."
+    ]
+  },
+  {
+    "id": "git-worktrees-branching-strategy",
+    "title": "Git Worktrees & Safe Branching Strategy",
+    "subtitle": "Shared .git Store · Parallel Main / Feature / Hotfix Folders · Safe Force-With-Lease",
+    "category": "Governance & Security",
+    "image": "/diagrams/git_worktrees_branching_strategy.webp",
+    "tags": ["Git", "Worktrees", "Branching", "CI/CD", "Gitleaks"],
+    "description": "Architecture of parallel git worktrees sharing one .git object store across main, feature, and hotfix working directories without stashing, paired with safe history-rewrite rules.",
+    "architectNotes": "Worktrees eliminate stash conflicts during urgent SEV-1 hotfixes and PR reviews while protecting shared main via PR + CI + gitleaks.",
+    "keyPoints": [
+      "Run feature WIP and urgent hotfix branches side by side in separate directories backed by one .git store.",
+      "Allow --force-with-lease strictly on private feature branches; never force-push shared main."
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd/banking-core-infrastructure/coding",
+    "personaBreakdown": {
+      "architect": "Defines branch-protection, PR review, and secret-scanning policy.",
+      "seniorDe": "Handles concurrent hotfixes and reviews cleanly via worktrees.",
+      "dataEngineer": "Avoids lost WIP during urgent context switches.",
+      "steward": "Reviews PR audit trails and gitleaks pre-push enforcement.",
+      "businessAnalyst": "Receives uninterrupted SLA fixes without delaying feature tracks."
+    },
+    "technicalMechanisms": [
+      "Shared .git object store powering multiple linked working trees",
+      "Pre-push gitleaks, lint, typecheck, and unit test gates",
+      "Lease-protected feature branch history updates (--force-with-lease)"
+    ],
+    "failureModesAndTriage": [
+      "Destructive force-push on shared branch: Enforce branch protection and use --force-with-lease only on private branches.",
+      "Stale linked worktree directory: Run git worktree prune after removing temporary folders."
+    ],
+    "governanceAndCompliance": [
+      "Mandatory PR checks and secret scanning on every push to main.",
+      "Enforce peer review separation of duties for regulated production merges."
+    ]
+  },
+  {
+    "id": "dbt-mesh-microbatch-contracts",
+    "title": "dbt Mesh, Microbatch & Data Contracts",
+    "subtitle": "Producer Enforced Contracts · Public v1/v2 Interfaces · Bounded Day-by-Day Incrementals",
+    "category": "Data Modeling & Architecture",
+    "image": "/diagrams/dbt_mesh_microbatch_contracts.webp",
+    "tags": ["dbt", "dbt Mesh", "Microbatch", "Data Contracts", "Slim CI"],
+    "description": "Three-layer dbt Mesh architecture connecting contracted producer projects, versioned v1/v2 public model boundaries, and downstream consumer BI/Semantic layers with bounded microbatch incrementals.",
+    "architectNotes": "Enforcing contracts and native unit tests inside Slim CI (state:modified+) stops breaking schema changes before downstream consumers ever see them.",
+    "keyPoints": [
+      "Versioned public model interfaces decouple producer refactors from consumer BI dashboards.",
+      "Microbatch incremental models reprocess bounded daily partitions with safe lookback replay."
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/sql/dbt",
+    "personaBreakdown": {
+      "architect": "Designs cross-domain dbt Mesh boundaries and versioning SLAs.",
+      "seniorDe": "Configures microbatch incrementals, contracts, and Slim CI state deferral.",
+      "dataEngineer": "Writes layered staging/marts SQL with deterministic unit tests.",
+      "steward": "Governs public model ownership and grain definitions.",
+      "businessAnalyst": "Queries stable contracted Semantic Layer metrics."
+    },
+    "technicalMechanisms": [
+      "contract: enforced schema shields and versioned ref() interfaces",
+      "Slim CI state:modified+ deferral and bounded microbatch partitions",
+      "Native dbt unit tests mocking upstream inputs inside pull-request CI"
+    ],
+    "failureModesAndTriage": [
+      "Incremental drift vs full refresh: Widen lookback window or rerun bounded microbatch range.",
+      "Downstream model broken by upstream rename: Serve v1 and v2 concurrently during deprecation window."
+    ],
+    "governanceAndCompliance": [
+      "Explicit column types, nullability, and grain contracts on public marts.",
+      "Documented model owners and SLA freshness alerts across mesh domains."
+    ]
+  },
+  {
+    "id": "data-contracts-schema-evolution",
+    "title": "Data Contracts & Safe Schema Evolution",
+    "subtitle": "YAML Contract Spec · CI Compatibility Gate · WAP Audit · Gold vs Quarantine/DLQ",
+    "category": "Governance & Security",
+    "image": "/diagrams/data_contracts_schema_evolution.webp",
+    "tags": ["Data Contracts", "Schema Evolution", "WAP", "Data Quality", "Quarantine"],
+    "description": "End-to-end gatekeeper flow routing producer YAML contract specs through a CI compatibility check (pass additive nullable vs block breaking changes) and Write-Audit-Publish checks before publishing to Gold or Quarantine/DLQ.",
+    "architectNotes": "Treat schemas as versioned APIs: additive nullable fields pass automatically; breaking drops/renames require a v2 contract and expand-contract rollout.",
+    "keyPoints": [
+      "Block breaking column drops, renames, or incompatible type changes in CI before deployment.",
+      "Isolate bad rows in Quarantine/DLQ tables with reason codes instead of halting downstream SLAs."
+    ],
+    "docLink": "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/dataops-cicd",
+    "personaBreakdown": {
+      "architect": "Establishes contract versioning and expand-contract governance.",
+      "seniorDe": "Builds automated CI compatibility gates and WAP promotion checks.",
+      "dataEngineer": "Maintains YAML contract specs and quarantine replay pipelines.",
+      "steward": "Monitors schema compliance, SLA adherence, and defect ownership.",
+      "businessAnalyst": "Trusts Gold tables free of silent schema or grain breaks."
+    },
+    "technicalMechanisms": [
+      "YAML schema compatibility checks separating additive vs breaking changes",
+      "Write-Audit-Publish staging assertions with Quarantine/DLQ routing",
+      "Independent primary-ID and checksum reconciliation before atomic publish"
+    ],
+    "failureModesAndTriage": [
+      "Breaking upstream rename breaks pipelines: Quarantine batch, publish v2 contract, backfill via expand-contract.",
+      "Silent row omission offset by duplicate: Compare distinct source IDs instead of total row counts."
+    ],
+    "governanceAndCompliance": [
+      "Versioned producer-consumer ownership, SLAs, and immutable audit trail.",
+      "Automated schema-drift alerts routed to contract stewards before Gold publish."
+    ]
   }
 ];

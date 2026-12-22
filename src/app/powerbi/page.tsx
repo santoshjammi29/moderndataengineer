@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import dataConceptsJson from "@/data/json/data_concepts.json";
 import { TopicHubClient, type TopicConcept } from "@/components/topic-hub-client";
+import { PowerBiCardinalityEstimator } from "@/components/calculators/powerbi-cardinality-estimator";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -71,6 +72,7 @@ export default function PowerBiPage() {
         ]}
         conceptsHeading="Power BI & DAX Concepts"
         items={items}
+        interactiveSlot={<PowerBiCardinalityEstimator />}
       />
     </Suspense>
   );
