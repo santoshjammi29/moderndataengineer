@@ -50,6 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/azure", changeFrequency: "weekly", priority: 0.85 },
     { path: "/system-design", changeFrequency: "weekly", priority: 0.9 },
     { path: "/interview", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/labs", changeFrequency: "weekly", priority: 0.95 },
     { path: "/curriculum-1200", changeFrequency: "weekly", priority: 0.9 },
     { path: "/code-practice", changeFrequency: "weekly", priority: 0.85 },
     { path: "/code-practice/databricks", changeFrequency: "weekly", priority: 0.85 },

@@ -138,13 +138,22 @@ export const UTILITY_NAV_ITEMS: NavItem[] = [
 
 export const RESOURCE_FOOTER_ITEMS: NavItem[] = [
   {
+    id: "labs",
+    label: "Interactive Labs",
+    shortLabel: "Labs",
+    href: "/labs",
+    icon: Wrench,
+    pill: { text: "9", variant: "new" },
+    categoryColor: "emerald",
+  },
+  {
     id: "repositories",
     label: "Repositories",
     shortLabel: "Repositories",
     href: "/repositories",
     icon: FolderGit2,
     matches: ["/repositories", "/repos"],
-    pill: { text: "14", variant: "info" },
+    pill: { text: "18", variant: "info" },
     categoryColor: "blue",
   },
   {
