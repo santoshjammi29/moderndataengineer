@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import dataConceptsJson from "@/data/json/data_concepts.json";
 import { TopicHubClient, type TopicConcept } from "@/components/topic-hub-client";
+import { DbtSlimCiSimulator } from "@/components/calculators/dbt-slim-ci-simulator";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -51,6 +52,7 @@ export default function DbtPage() {
         ]}
         conceptsHeading="dbt Concepts"
         items={items}
+        interactiveSlot={<DbtSlimCiSimulator />}
       />
     </Suspense>
   );

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import dataConceptsJson from "@/data/json/data_concepts.json";
 import { TopicHubClient, type TopicConcept } from "@/components/topic-hub-client";
+import { FabricCuEstimator } from "@/components/calculators/fabric-cu-estimator";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -51,6 +52,7 @@ export default function FabricPage() {
         ]}
         conceptsHeading="Fabric & BI Concepts"
         items={items}
+        interactiveSlot={<FabricCuEstimator />}
       />
     </Suspense>
   );

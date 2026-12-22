@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import dataConceptsJson from "@/data/json/data_concepts.json";
 import { TopicHubClient, type TopicConcept } from "@/components/topic-hub-client";
+import { GitRecoverySimulator } from "@/components/calculators/git-recovery-simulator";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -71,6 +72,7 @@ export default function GitDevopsPage() {
         ]}
         conceptsHeading="Git & DevOps Concepts"
         items={items}
+        interactiveSlot={<GitRecoverySimulator />}
       />
     </Suspense>
   );
