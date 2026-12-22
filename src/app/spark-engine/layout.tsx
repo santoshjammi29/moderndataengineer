@@ -16,6 +16,9 @@ export const metadata: Metadata = buildPageMetadata({
     "AQE Adaptive Query Execution",
     "Spark Memory Management",
     "Delta Lake Spark",
+    "PySpark Security Zero Trust",
+    "Databricks Asset Bundles GitOps",
+    "Spark FinOps Photon Break-Even",
   ],
 });
 

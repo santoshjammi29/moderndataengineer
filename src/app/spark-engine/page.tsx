@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { Suspense } from "react";
 import { getPysparkCodePracticeDAL } from "@/lib/dal";
 import { SparkEngineClient } from "./spark-engine-client";
+import { SparkProductionReadiness } from "@/components/spark/spark-production-readiness";
 import { generatePageMetadata, generateCourseSchema } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,6 +40,7 @@ export default async function SparkEnginePage() {
       >
         <SparkEngineClient initialPyspark={pysparkData} />
       </Suspense>
+      <SparkProductionReadiness />
     </>
   );
 }
