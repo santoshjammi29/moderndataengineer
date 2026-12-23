@@ -218,7 +218,7 @@ export function DataQualityClient({ items }: { items: QualityConcept[] }) {
               href="/whiteboards"
               className="inline-flex items-center gap-1 text-xs font-medium text-[var(--primary)] hover:underline"
             >
-              All 85 whiteboards <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              All 95 whiteboards <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">

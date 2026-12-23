@@ -64,6 +64,8 @@ export default function AirflowPage() {
           { id: "data_ingestion_strategy_matrix_architecture", title: "Ingestion Strategy Matrix", note: "Batch vs micro-batch vs streaming orchestration choices." },
         ]}
         resources={[
+          { kind: "Handbook Pillar", label: "Apache Airflow Interview Pillar (05_apache_airflow.md)", href: "https://github.com/santoshjammi29/data-engineering-handbook/blob/main/data-system-design/interview-preparation/pillars/05_apache_airflow.md" },
+          { kind: "Handbook Module", label: "Kafka, Debezium, Airflow, Dagster & dlt", href: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/python-fullstack-engineering/curriculum/07_cloud_platform_engineering/03_kafka_debezium_airflow_dagster_dlt" },
           { kind: "Official Docs", label: "Apache Airflow Documentation", href: "https://airflow.apache.org/docs/" },
           { kind: "Best Practice", label: "Airflow DAG Best Practices", href: "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html" },
           { kind: "Official Docs", label: "Deferrable Operators & Triggers", href: "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/deferring.html" },

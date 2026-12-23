@@ -66968,5 +66968,73 @@
         "evidenceType": "original-extension"
       }
     ]
+  },
+  {
+    "id": "mde-fabric-cu-debt-math-01",
+    "source": "Production Fabric Operations Bank",
+    "category": "FABRIC",
+    "niche": "Capacity Unit (CU) Smoothing & Throttling Math",
+    "difficulty": "ARCHITECT",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Fabric CU Smoothing & Bursting",
+    "question": "How do you calculate 24-hour background CU carryforward debt and throttling thresholds on a Microsoft Fabric F64 capacity?",
+    "answer": "Fabric smooths background compute bursts (Spark notebooks, Dataflows, semantic model refreshes) evenly across a 24-hour (86,400-second) window. Carryforward debt in future SKU minutes is computed from excess CU-seconds divided by the capacity rate (64 CUs/sec on F64). Throttling triggers in four bands: < 10 minutes carryforward debt is NORMAL; >= 10 minutes triggers INTERACTIVE_DELAY (10-second+ interactive query throttling); >= 60 minutes triggers INTERACTIVE_REJECTION; and >= 1,440 minutes (24h) triggers BACKGROUND_REJECTION.",
+    "sources": [
+      {
+        "title": "Microsoft Learn: Fabric Capacity Throttling & Smoothing",
+        "url": "https://learn.microsoft.com/en-us/fabric/enterprise/throttling"
+      }
+    ]
+  },
+  {
+    "id": "mde-fabric-directlake-fallback-02",
+    "source": "Production Fabric Operations Bank",
+    "category": "FABRIC",
+    "niche": "Direct Lake Guardrails & Fallback Prevention",
+    "difficulty": "HARD",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Direct Lake & F-SKU Limits",
+    "question": "Why can a Fabric Direct Lake semantic model silently fall back to DirectQuery even when data lives in OneLake Delta Parquet, and how do you enforce fail-fast guardrails?",
+    "answer": "Direct Lake falls back to DirectQuery when queries reference SQL endpoint views instead of base Delta tables, when tables exceed SKU memory/row-group limits (e.g., 12,000 uncompacted files exceeding F64's 5,000 file and 5,000 row-group ceiling or F16's 1,000 ceiling), or when unsupported DAX calculated columns are added. Fix by running OPTIMIZE ... VORDER to compact files (e.g., 12,000 -> 45 files), querying base Delta tables directly, and setting DirectLakeBehavior = DirectLakeOnly so breaches fail loudly instead of silently degrading dashboards.",
+    "sources": [
+      {
+        "title": "Microsoft Learn: Direct Lake Guardrails",
+        "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview"
+      }
+    ]
+  },
+  {
+    "id": "mde-pbi-guid-cardinality-ram-01",
+    "source": "Production Power BI Operations Bank",
+    "category": "POWER BI",
+    "niche": "VertiPaq Cardinality Reduction & Compression",
+    "difficulty": "MEDIUM",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "VertiPaq Memory Modeling",
+    "question": "Why does retaining a TransactionGUID column and an unsplit DateTime column dramatically inflate Power BI VertiPaq RAM, and how do you fix both?",
+    "answer": "VertiPaq compresses columns using Dictionary encoding + Run-Length Encoding (RLE) + Bit-Packing. A unique TransactionGUID string column forces millions of distinct dictionary entries (often >100 MB per 10M rows) and destroys RLE run compression, while an unsplit DateTime column creates millions of unique second-level timestamps. Drop unused GUIDs from the semantic model (or push detail drill-through to DirectQuery) and split DateTime into low-cardinality integer DateKey and TimeMinuteKey columns to shrink model RAM by 5-10x.",
+    "sources": [
+      {
+        "title": "Microsoft Learn: Data Reduction Techniques for Import Modeling",
+        "url": "https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction"
+      }
+    ]
+  },
+  {
+    "id": "mde-bcdr-rpo-rto-tier-selection-01",
+    "source": "Azure Infra & BCDR Runbooks",
+    "category": "SYSTEM DESIGN",
+    "niche": "BCDR RPO/RTO Tiers & Failover Runbooks",
+    "difficulty": "HARD",
+    "domain": "Data Engineering Foundations",
+    "subdomain": "Cloud Networking & BCDR",
+    "question": "How do you coordinate Azure SQL Failover Groups, GZRS storage failover, Delta DEEP CLONE, and IAM write-fencing to meet Tier-1 Lakehouse BCDR targets (RPO < 15 min, RTO < 1 hr)?",
+    "answer": "Tier-1 recovery pairs Azure SQL Auto-Failover Groups (RPO < 5s–5m) with GZRS storage and scheduled incremental Delta DEEP CLONE pipelines to a paired DR region. Before executing az sql failover-group set-primary or az storage account failover, verify geo-replication lag meets RPO, revoke writer RBAC/SAS permissions in the degraded primary (IAM write-fencing to prevent split-brain dual writes), switch Private DNS / Front Door endpoints to the secondary region, and validate post-failover reconciliation counts.",
+    "sources": [
+      {
+        "title": "Microsoft Learn: Azure Business Continuity & Disaster Recovery",
+        "url": "https://learn.microsoft.com/en-us/azure/well-architected/reliability/"
+      }
+    ]
   }
 ]

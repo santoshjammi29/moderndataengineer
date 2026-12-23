@@ -68209,5 +68209,35 @@
         "evidenceType": "original-extension"
       }
     ]
+  },
+  {
+    "id": "mde-arch-fabric-databricks-shortcut-directlake",
+    "source": "Azure & Fabric Reference Architecture",
+    "category": "Azure Data Platform Architecture",
+    "niche": "Fabric OneLake Shortcuts, DirectLakeOnly & F64 CU Smoothing",
+    "difficulty": "ARCHITECT",
+    "question": "Design a zero-copy Azure Databricks to Microsoft Fabric OneLake analytics architecture using Trusted Workspace Access, V-Order compaction, and DirectLakeOnly guardrails under an F64 CU budget.",
+    "answer": "1. Storage & Security: Persist Gold Delta tables from Azure Databricks Unity Catalog into firewall-restricted ADLS Gen2; mount them in Fabric OneLake via Shortcuts using Trusted Workspace Access (resource-instance RBAC, zero static SAS keys, shortcut depth <= 2 hops). 2. Direct Lake Guardrails: Maintain active Parquet files/row-groups well below F64 ceilings (5,000 files, 5,000 row-groups, 1.5B rows) via scheduled OPTIMIZE ... VORDER; query base Delta tables directly (never SQL views) and enforce DirectLakeBehavior = DirectLakeOnly so regressions fail fast instead of falling back to DirectQuery. 3. Semantic Modeling: Drop unused TransactionGUIDs, split DateTime into DateKey + TimeMinuteKey, and aggregate header fees at exact grain (SUMX(VALUES(OrderID), CALCULATE(MAX(Fee)))). 4. FinOps: Track 24-hour background CU smoothing carryforward debt, alerting before >= 10 min interactive delay and >= 60 min interactive rejection thresholds.",
+    "sources": [
+      {
+        "title": "Microsoft Learn: OneLake Shortcuts & Direct Lake Overview",
+        "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview"
+      }
+    ]
+  },
+  {
+    "id": "mde-arch-bcdr-private-dns-failover",
+    "source": "Azure Infra & BCDR Architecture",
+    "category": "Azure Data Platform Architecture",
+    "niche": "Active-Passive BCDR, Private Link DNS & Split-Brain Fencing",
+    "difficulty": "ARCHITECT",
+    "question": "Architect a cross-region Active-Passive BCDR failover and Private Link networking topology for a regulated Azure Lakehouse and Azure SQL platform with RPO < 15 min and RTO < 1 hr.",
+    "answer": "1. Network Isolation: Deploy Hub-and-Spoke VNets with Azure Firewall UDRs and centralized Private DNS Zone virtual network links (privatelink.dfs.core.windows.net, privatelink.database.windows.net) attached to every spoke VNet so Private Endpoints resolve to 10.x private IPs despite non-transitive peering. 2. Replication: Pair Azure SQL Auto-Failover Groups with GZRS ADLS Gen2 and incremental Delta DEEP CLONE jobs into the paired DR region. 3. Failover Protocol: Verify LastSyncTime / geo-replication lag meets RPO < 15 min, apply IAM write-fencing to revoke primary writer service principals (preventing split-brain dual writes), execute az sql failover-group set-primary / storage failover, and swing Private DNS / Front Door routes within RTO < 1 hr. 4. Verification: Run scheduled failback game days and automated checksum/row-count reconciliation.",
+    "sources": [
+      {
+        "title": "Microsoft Learn: Azure Private Link DNS & BCDR",
+        "url": "https://learn.microsoft.com/en-us/azure/well-architected/reliability/"
+      }
+    ]
   }
 ]

@@ -41521,5 +41521,119 @@
         "evidenceType": "original-extension"
       }
     ]
+  },
+  {
+    "id": "mde-fabric-trusted-workspace-access",
+    "term": "Fabric OneLake Trusted Workspace Access",
+    "category": "FABRIC",
+    "difficulty": "HARD",
+    "definition": "A security pattern allowing Microsoft Fabric workspaces to access firewall-restricted ADLS Gen2 accounts over the Microsoft backbone without static SAS tokens or public network exposure.",
+    "explanation": "Trusted Workspace Access uses resource-instance-based RBAC on the target storage account rather than long-lived SAS keys. In production OneLake architectures, keep shortcut chaining depth <= 2 hops to avoid lease and metadata-resolution latency degradation, and pair shortcuts with Unity Catalog or Lakehouse RBAC governance.",
+    "keyPoints": [
+      "Eliminates static SAS/account keys in ADLS Gen2 shortcuts",
+      "Enforces resource-instance RBAC across firewall-restricted storage",
+      "Keep shortcut chaining depth <= 2 hops to prevent resolution failures"
+    ],
+    "sources": [
+      {
+        "title": "Microsoft Learn: Trusted Workspace Access in Fabric",
+        "url": "https://learn.microsoft.com/en-us/fabric/security/security-trusted-workspace-access"
+      }
+    ]
+  },
+  {
+    "id": "mde-fabric-directlake-only-guardrail",
+    "term": "DirectLakeOnly Mode & F-SKU Framing Guardrails",
+    "category": "FABRIC",
+    "difficulty": "ARCHITECT",
+    "definition": "A semantic model setting that forces Direct Lake queries to fail fast instead of silently falling back to DirectQuery when Delta row-group, file, or SQL view guardrails are exceeded.",
+    "explanation": "Direct Lake pages Delta Parquet columns directly into VertiPaq memory up to SKU limits (e.g., 1,000 files/row-groups on F16; 5,000 files/row-groups and 1.5B rows on F64). Referencing SQL endpoint views or leaving uncompacted small files (e.g., 12,000 files) triggers DirectQuery fallback unless DirectLakeOnly is enforced and OPTIMIZE VORDER compacts files down.",
+    "keyPoints": [
+      "F16 allows ~1,000 files/row-groups; F64 allows ~5,000 files/row-groups and 1.5B rows",
+      "SQL views over Lakehouse endpoints force DirectQuery fallback",
+      "Run OPTIMIZE VORDER and set DirectLakeBehavior=DirectLakeOnly to guard SLAs"
+    ],
+    "sources": [
+      {
+        "title": "Microsoft Learn: Direct Lake Guardrails & Fallback",
+        "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview#fallback"
+      }
+    ]
+  },
+  {
+    "id": "mde-pbi-vertipaq-dict-rle",
+    "term": "VertiPaq Dictionary, Bit-Packing & RLE Encoding",
+    "category": "POWER BI",
+    "difficulty": "HARD",
+    "definition": "The three-stage columnar compression pipeline inside Power BI's VertiPaq engine where values are dictionary-encoded, sorted into run-length runs, and bit-packed into minimal integer widths.",
+    "explanation": "High-cardinality string columns like TransactionGUID bloat the per-column dictionary and defeat Run-Length Encoding (RLE). Dropping unused GUIDs and splitting DateTime timestamps into integer DateKey and TimeMinuteKey columns collapses distinct counts and reduces semantic model RAM by 5-10x.",
+    "keyPoints": [
+      "Dictionary encodes distinct values into 0-based integer IDs",
+      "RLE compresses contiguous repeated values after table sorting",
+      "Split DateTime into DateKey + TimeMinuteKey and drop unused GUIDs"
+    ],
+    "sources": [
+      {
+        "title": "Microsoft Learn: Power BI Semantic Model Optimization",
+        "url": "https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization"
+      }
+    ]
+  },
+  {
+    "id": "mde-pbi-treatas-virtual-grain",
+    "term": "DAX TREATAS Virtual Relationship & Grain Isolation",
+    "category": "POWER BI",
+    "difficulty": "MEDIUM",
+    "definition": "A DAX table function that propagates filter lineage from a disconnected or coarser-grain table onto target columns without creating physical bi-directional or many-to-many joins.",
+    "explanation": "When comparing monthly or currency-level budgets against daily transaction facts, TREATAS applies virtual filters cleanly without cross-filter ambiguity. Combine with SUMX(VALUES(OrderID), CALCULATE(MAX(Fee))) and DIVIDE(num, den, 0) to preserve exact business grain and zero-denominator safety.",
+    "keyPoints": [
+      "Replaces risky bi-directional physical relationships for budget/target variance",
+      "Preserves single-direction star schema filter propagation",
+      "Pair with SUMX(VALUES(...)) to stop header-fee join fan-out"
+    ],
+    "sources": [
+      {
+        "title": "DAX Guide: TREATAS Reference",
+        "url": "https://dax.guide/treatas/"
+      }
+    ]
+  },
+  {
+    "id": "mde-bcdr-split-brain-fencing",
+    "term": "BCDR Split-Brain Prevention & IAM Write-Fencing",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "ARCHITECT",
+    "definition": "An operational failover control that revokes writer service principal RBAC/SAS permissions in a degraded primary region before promoting the secondary region to active writer.",
+    "explanation": "During cross-region Lakehouse failover, allowing both primary and DR writers to commit to mirrored storage causes split-brain divergence and corrupts Delta transaction logs. Automated IAM write-fencing, geo-replication lag checks, Delta DEEP CLONE, and DNS/Front Door cutover enforce single-writer invariants.",
+    "keyPoints": [
+      "Revoke primary writer SP/MI permissions before promoting DR writer",
+      "Verify RPO geo-replication lag prior to az storage account failover",
+      "Use Delta DEEP CLONE to synchronize transaction logs incrementally"
+    ],
+    "sources": [
+      {
+        "title": "Azure Well-Architected Framework: Reliability & BCDR",
+        "url": "https://learn.microsoft.com/en-us/azure/well-architected/reliability/"
+      }
+    ]
+  },
+  {
+    "id": "mde-bcdr-private-dns-hub-links",
+    "term": "Hub-and-Spoke Private DNS Zone Links for Private Link",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "HARD",
+    "definition": "Centralized Private DNS Zone virtual network links (such as privatelink.database.windows.net and privatelink.dfs.core.windows.net) ensuring peered spoke VNets resolve Private Endpoints to 10.x private IPs.",
+    "explanation": "Because Azure VNet peering is non-transitive, missing Private DNS Zone VNet links or UDR next-hop misconfigurations cause NameResolutionFailure or return public IPs during nslookup. Linking each spoke VNet (or hub DNS forwarder) to the Private DNS Zone restores private-backbone routing.",
+    "keyPoints": [
+      "Verify nslookup resolves privatelink.* FQDN to a 10.x private IP",
+      "Attach Private DNS Zone virtual network links to all spoke VNets",
+      "Account for non-transitive VNet peering and Firewall UDR next-hops"
+    ],
+    "sources": [
+      {
+        "title": "Microsoft Learn: Azure Private Endpoint DNS Configuration",
+        "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns"
+      }
+    ]
   }
 ]

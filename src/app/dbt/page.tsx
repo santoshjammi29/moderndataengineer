@@ -32,7 +32,7 @@ export default function DbtPage() {
         secondaryLabel="SQL Hub"
         kpis={[
           { label: "dbt Concepts", value: String(items.length) },
-          { label: "Track Files", value: "57" },
+          { label: "Track Files", value: "74" },
           { label: "SQL Models", value: "10" },
           { label: "Track Words", value: "56.9K" },
         ]}
@@ -49,6 +49,12 @@ export default function DbtPage() {
           { id: "dbt_analytics_engineering_dag", title: "dbt Analytics Engineering DAG", note: "Staging → intermediate → marts lineage and tests." },
           { id: "kimball_dimensional_star_schema", title: "Dimensional Star Schema Marts", note: "Exact-grain fact and conformed dimension outputs." },
           { id: "data_quality_wap_quarantine_architecture", title: "WAP & Quality Gate Pattern", note: "Pre-publish assertions and quarantine routing." },
+        ]}
+        resources={[
+          { kind: "Hands-On Lab", label: "dbt Mesh Producer & Consumer Lab", href: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/sql/dbt/labs/dbt_mesh_producer_consumer" },
+          { kind: "Hands-On Lab", label: "dbt Grain & Microbatch Lab (Python)", href: "https://github.com/santoshjammi29/data-engineering-handbook/blob/main/sql/dbt/labs/dbt_grain_and_microbatch_lab.py" },
+          { kind: "Official Docs", label: "dbt Documentation", href: "https://docs.getdbt.com/" },
+          { kind: "Official Docs", label: "dbt Model Contracts & Mesh", href: "https://docs.getdbt.com/docs/mesh/govern/model-contracts" },
         ]}
         conceptsHeading="dbt Concepts"
         items={items}

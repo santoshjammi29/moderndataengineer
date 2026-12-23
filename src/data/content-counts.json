@@ -1,12 +1,12 @@
 {
-  "searchDocuments": 14288,
-  "validatedAssets": 13292,
-  "qa": 7562,
-  "scenarios": 3589,
-  "concepts": 2141,
+  "searchDocuments": 14300,
+  "validatedAssets": 13304,
+  "qa": 7566,
+  "scenarios": 3591,
+  "concepts": 2147,
   "conceptsByCategory": {
-    "FABRIC": 39,
-    "POWER BI": 25,
+    "FABRIC": 41,
+    "POWER BI": 27,
     "ADF": 227,
     "SQL SERVER": 190,
     "DATALAKE ARCHITECTURE": 57,
@@ -17,7 +17,7 @@
     "DATABRICKS": 137,
     "DATABASE ARCHITECTURE": 375,
     "PYTHON": 24,
-    "SYSTEM DESIGN": 76,
+    "SYSTEM DESIGN": 78,
     "MODERN LAKEHOUSE": 279
   },
   "codeDrills": 481,

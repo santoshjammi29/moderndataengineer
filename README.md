@@ -20,7 +20,7 @@
 
 ## Why This Exists
 
-Data engineering prep is usually split across scattered blog posts, paywalled courses, and stale slides. **Modern Data Engineer** brings **14,288 searchable assets**, **95 hand-drawn architecture whiteboards**, **24 dedicated engineering hubs**, and **11 client-side calculators/simulators** into one fast, offline-first, edge-native web platform backed by the [`data-engineering-handbook`](https://github.com/santoshjammi29/data-engineering-handbook) monorepo.
+Data engineering prep is usually split across scattered blog posts, paywalled courses, and stale slides. **Modern Data Engineer** brings **14,300 searchable assets**, **95 hand-drawn architecture whiteboards**, **24 dedicated engineering hubs**, and **11 client-side calculators/simulators** into one fast, offline-first, edge-native web platform backed by the [`data-engineering-handbook`](https://github.com/santoshjammi29/data-engineering-handbook) monorepo.
 
 ---
 
@@ -30,10 +30,10 @@ Data engineering prep is usually split across scattered blog posts, paywalled co
 
 | Asset Class | Count | Canonical Source | Highlights |
 | :--- | :---: | :--- | :--- |
-| **Searchable Records** | **14,288** | `src/data/json/search_catalog.json` | MiniSearch BM25F inverted index with Web Worker offload |
-| **Core Concepts** | **2,141** | `src/data/json/data_concepts.json` | Engine internals, distributed theory, and mental models |
-| **Architecture Scenarios** | **3,589** | `src/data/json/data_architecture.json` | Real-world design trade-offs, failure modes, and recovery |
-| **Q&A Bank Items** | **7,562** | `src/data/json/questions.json` | Role-tiered interview questions (`Junior` → `Distinguished`) |
+| **Searchable Records** | **14,300** | `src/data/json/search_catalog.json` | MiniSearch BM25F inverted index with Web Worker offload |
+| **Core Concepts** | **2,147** | `src/data/json/data_concepts.json` | Engine internals, distributed theory, and mental models |
+| **Architecture Scenarios** | **3,591** | `src/data/json/data_architecture.json` | Real-world design trade-offs, failure modes, and recovery |
+| **Q&A Bank Items** | **7,566** | `src/data/json/questions.json` | Role-tiered interview questions (`Junior` → `Distinguished`) |
 | **Code Drills** | **481** | `src/data/json/` | `182` PySpark · `172` Spark SQL · `69` MSSQL · `58` Python |
 | **Whiteboard Blueprints** | **95** | `assets/whiteboards/` *(light + dark)* | `1376×768` WebP diagrams synced 1:1 with the handbook |
 | **Vector A4 PDFs** | **27** | `docs/pdf/` *(repo-only, 0 in `public/`)* | Printable technical manuals, cheat sheets & runbooks |
@@ -121,8 +121,8 @@ See [`.github/workflows/deploy-cloudflare.yml`](.github/workflows/deploy-cloudfl
 | Repository | Role | Highlights |
 | :--- | :--- | :--- |
 | **[`moderndataengineer`](https://github.com/santoshjammi29/moderndataengineer)** | Interactive Web Platform | Next.js 16 portal ([moderndataengineer.uk](https://moderndataengineer.uk)), 24 hubs, 11 labs, 27 PDFs |
-| **[`data-engineering-handbook`](https://github.com/santoshjammi29/data-engineering-handbook)** | Open Learning Monorepo | `2,000` files, 6 core tracks, E2E labs, CI-verified tests & `shellcheck` |
-| **[`SantoshJammiProfile`](https://github.com/santoshjammi29/SantoshJammiProfile)** | Portfolio & Case Studies | GitHub Pages site, 9 executive role PDFs & 8 verified synthetic case studies |
+| **[`data-engineering-handbook`](https://github.com/santoshjammi29/data-engineering-handbook)** | Open Learning Monorepo | `2,004` files, 6 core tracks, E2E labs, CI-verified tests & `shellcheck` |
+| **[`SantoshJammiProfile`](https://github.com/santoshjammi29/SantoshJammiProfile)** | Portfolio & Case Studies | Cloudflare & GitHub Pages portfolio, 9 executive role PDFs & 8 verified synthetic case studies |
 
 ---
 

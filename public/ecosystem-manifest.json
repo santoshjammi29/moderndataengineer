@@ -99,7 +99,7 @@
       "slug": "azure-cheat-sheet",
       "github": "santoshjammi29/data-engineering-handbook/tree/main/databricks/azure-reference",
       "name": "Azure Cheat Sheet",
-      "role": "Azure Lakehouse & Infrastructure: Microsoft Fabric OneLake, Synapse, Bicep IaC, vector cheat sheets",
+      "role": "Azure Lakehouse & Infrastructure: Microsoft Fabric OneLake Shortcuts & CU smoothing lab, Power BI VertiPaq/DAX/TMDL labs, BCDR & Private Link runbooks, Synapse, Bicep IaC, 95 whiteboards across 2,000+ handbook files",
       "pillars": [
         "Microsoft Fabric & OneLake",
         "Azure Data Factory & Pipelines",
@@ -176,7 +176,7 @@
       "slug": "SantoshJammiProfile",
       "github": "santoshjammi29/SantoshJammiProfile",
       "name": "Personal Portfolio & Profile",
-      "role": "Interactive GitHub Pages portfolio, 9 role-tailored 2-page executive PDF r\u00e9sum\u00e9s, 8 verified synthetic case studies, 15 Spark trials, 30 incident scenarios",
+      "role": "Interactive Cloudflare Pages (https://santosh-jammi-portfolio.pages.dev/) & GitHub Pages portfolio, 9 role-tailored 2-page PDFs, 8 synthetic case studies, 15 Spark trials, 30 incident runbooks covering Airflow, BCDR/Private Link, dbt, and Python Full-Stack",
       "pillars": [
         "All 14 Pillars"
       ]

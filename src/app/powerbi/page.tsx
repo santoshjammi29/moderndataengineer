@@ -32,7 +32,7 @@ export default function PowerBiPage() {
         secondaryLabel="Fabric Hub"
         kpis={[
           { label: "Power BI Concepts", value: String(items.length) },
-          { label: "Whiteboards", value: "3" },
+          { label: "Whiteboards", value: "4" },
           { label: "Chronicle", value: "#05 Power BI" },
           { label: "Certifications", value: "PL-300 · DP-600" },
         ]}
@@ -62,9 +62,12 @@ export default function PowerBiPage() {
         whiteboards={[
           { id: "powerbi_dax_engine_context", title: "Power BI DAX Engine & Context", note: "Formula Engine, Storage Engine, and CALCULATE context." },
           { id: "powerbi_direct_lake_vertipaq", title: "Direct Lake & VertiPaq Internals", note: "Columnar encoding, framing, and fallback behavior." },
+          { id: "powerbi_direct_lake_vertipaq_architecture", title: "Power BI Direct Lake & VertiPaq Architecture", note: "Row-group guardrails, framing, and fallback prevention." },
           { id: "fabric_onelake_direct_lake_architecture", title: "Fabric OneLake to Power BI", note: "Zero-copy Delta Parquet serving executive semantic models." },
         ]}
         resources={[
+          { kind: "Hands-On Lab", label: "PBIP & TMDL Semantic Model Lab", href: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/azure-reference/labs/powerbi_pbip_tmdl" },
+          { kind: "Hands-On Lab", label: "VertiPaq & DAX Grain Lab", href: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/azure-reference/labs/powerbi_vertipaq_dax_lab" },
           { kind: "Official Docs", label: "Power BI Documentation", href: "https://learn.microsoft.com/en-us/power-bi/" },
           { kind: "Reference", label: "DAX Guide (dax.guide)", href: "https://dax.guide/" },
           { kind: "Performance", label: "Power BI Optimization Guide", href: "https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization" },

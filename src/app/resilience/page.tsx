@@ -32,7 +32,7 @@ export default function ResiliencePage() {
         secondaryLabel="Security Hub"
         kpis={[
           { label: "Resilience Concepts", value: String(items.length) },
-          { label: "Whiteboards", value: "3" },
+          { label: "Whiteboards", value: "4" },
           { label: "JSON Mentions", value: "1,653" },
           { label: "Focus", value: "RPO · RTO · HA" },
         ]}
@@ -63,8 +63,11 @@ export default function ResiliencePage() {
           { id: "azure_sql_hadr_geo_replication_cap", title: "Azure SQL HADR & Geo-Replication", note: "CAP/PACELC trade-offs, failover groups, and SLA tiers." },
           { id: "distributed_systems_resilience_architecture", title: "Distributed Systems Resilience", note: "Retries, circuit breakers, rate limits, and bulkheads." },
           { id: "lakehouse_bcdr_failover_architecture", title: "Lakehouse BCDR Failover", note: "Cross-region catalog, storage, and compute recovery." },
+          { id: "bcdr_active_passive_rpo_rto_tiers", title: "BCDR Active-Passive RPO/RTO Tiers", note: "Tiered recovery objectives, geo-failover, and split-brain fencing." },
         ]}
         resources={[
+          { kind: "Runbook", label: "BCDR & Geo-Replication Failover Runbook", href: "https://github.com/santoshjammi29/data-engineering-handbook/blob/main/databricks/azure-reference/runbooks/05_bcdr_and_cross_region_geo_replication_failover.md" },
+          { kind: "Runbook", label: "VNet Peering & Private Endpoint DNS Triage", href: "https://github.com/santoshjammi29/data-engineering-handbook/blob/main/databricks/azure-reference/runbooks/02_vnet_peering_and_private_endpoint_dns_failures.md" },
           { kind: "Official Docs", label: "Azure Well-Architected Reliability", href: "https://learn.microsoft.com/en-us/azure/well-architected/reliability/" },
           { kind: "Official Docs", label: "Azure Private Link Overview", href: "https://learn.microsoft.com/en-us/azure/private-link/private-link-overview" },
           { kind: "Official Docs", label: "Databricks Disaster Recovery", href: "https://docs.databricks.com/en/admin/backup-restore.html" },

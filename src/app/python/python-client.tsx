@@ -185,7 +185,7 @@ export function PythonClient({ drills }: { drills: PythonDrill[] }) {
               <p className="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed text-pretty">
                 Explore {drills.length} production Python drills with Bad-vs-Good anti-patterns,
                 complexity trade-offs, and multi-tier interview follow-ups — directly bridged to the
-                441-file <code className="font-mono text-xs px-1 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">python-fullstack-engineering</code> handbook track.
+                400-file <code className="font-mono text-xs px-1 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">python-fullstack-engineering</code> handbook track.
               </p>
             </div>
 
@@ -214,7 +214,7 @@ export function PythonClient({ drills }: { drills: PythonDrill[] }) {
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2">
             {[
               { label: "Interactive Drills", value: String(drills.length) },
-              { label: "Handbook Files", value: "441" },
+              { label: "Handbook Files", value: "400" },
               { label: "E2E Projects", value: "20" },
               { label: "Python Whiteboards", value: "4" },
               { label: "Banking Controls", value: "32" },
@@ -268,7 +268,7 @@ export function PythonClient({ drills }: { drills: PythonDrill[] }) {
               href="/whiteboards"
               className="inline-flex items-center gap-1 text-xs font-medium text-[var(--primary)] hover:underline"
             >
-              All 85 whiteboards <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              All 95 whiteboards <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">

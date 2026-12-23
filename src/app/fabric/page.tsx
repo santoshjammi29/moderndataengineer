@@ -32,7 +32,7 @@ export default function FabricPage() {
         secondaryLabel="Azure SQL Hub"
         kpis={[
           { label: "Fabric/BI Concepts", value: String(items.length) },
-          { label: "Whiteboards", value: "3" },
+          { label: "Whiteboards", value: "4" },
           { label: "Chronicles", value: "#05 & #06" },
           { label: "Certifications", value: "DP-600 · PL-300" },
         ]}
@@ -48,7 +48,14 @@ export default function FabricPage() {
         whiteboards={[
           { id: "fabric_onelake_architecture", title: "Microsoft Fabric OneLake", note: "Unified storage, shortcuts, and compute engines." },
           { id: "fabric_onelake_direct_lake_architecture", title: "OneLake Direct Lake Mode", note: "Delta Parquet directly into VertiPaq memory." },
+          { id: "fabric_onelake_cu_smoothing_architecture", title: "Fabric CU Smoothing & Bursting", note: "24-hour capacity smoothing, carryforward debt, and throttling." },
           { id: "powerbi_direct_lake_vertipaq", title: "Power BI Direct Lake & VertiPaq", note: "Fallback guards, framing, and DAX context." },
+        ]}
+        resources={[
+          { kind: "Hands-On Lab", label: "OneLake Shortcuts & CU Smoothing Lab", href: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/azure-reference/labs/fabric_onelake_shortcuts_cu_lab" },
+          { kind: "Official Docs", label: "Microsoft Fabric OneLake Overview", href: "https://learn.microsoft.com/en-us/fabric/onelake/onelake-overview" },
+          { kind: "Official Docs", label: "Direct Lake Overview", href: "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview" },
+          { kind: "Official Docs", label: "Fabric Capacity Smoothing & Throttling", href: "https://learn.microsoft.com/en-us/fabric/enterprise/throttling" },
         ]}
         conceptsHeading="Fabric & BI Concepts"
         items={items}

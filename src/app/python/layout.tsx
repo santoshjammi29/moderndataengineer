@@ -8,7 +8,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Python Full-Stack Data Engineering Hub — 58 Production Drills & Architecture",
   description:
-    "Master Python for modern data engineering: 58 production drills (CDC deduplication, Polars & Arrow, asyncio/GIL, FastAPI idempotent ledgers), 4 architecture whiteboards, and direct links to the 441-file Python Full-Stack Engineering handbook.",
+    "Master Python for modern data engineering: 58 production drills (CDC deduplication, Polars & Arrow, asyncio/GIL, FastAPI idempotent ledgers), 4 architecture whiteboards, and direct links to the 400-file Python Full-Stack Engineering handbook.",
   path: "/python",
   ogImage: "/icon-512.png",
   keywords: [
