@@ -66305,5 +66305,1909 @@
         "publisher": "Microsoft Learn"
       }
     ]
+  },
+  {
+    "id": "c1200-case-spark-01",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "Spark execution",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-01): Speculative execution",
+    "answer": "**Symptom:** A retried partition duplicates writes to an external service.\n\n**Diagnostic Check:** Correlate attempt IDs with stable business event IDs in the destination.\n\n**Decision & Trade-off:** Stage immutable results and merge by event ID. Task attempt IDs identify executions rather than business events.\n\n**Acceptance Test:** Replay the same partition and compare target key multiplicities and totals.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (Spark execution)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-spark-02",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "Schemas and ingestion",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-02): Schema rescue workflow",
+    "answer": "**Symptom:** A producer changes a numeric field to mixed text.\n\n**Diagnostic Check:** Profile the rescued payload by file and producer revision using sample malformed records.\n\n**Decision & Trade-off:** Keep the original input, quarantine invalid conversions and promote a schema only after validating old and new files.\n\n**Acceptance Test:** Accepted plus rejected rows equal input rows, and replaying repaired files is idempotent.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (Schemas and ingestion)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-spark-03",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "PySpark columns",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-03): Expression plan inflation",
+    "answer": "**Symptom:** Hundreds of derived fields increase planning latency before tasks start.\n\n**Diagnostic Check:** Compare plan depth and planning time for chained withColumn calls versus one select.\n\n**Decision & Trade-off:** Group independent projections together and stage dependent expressions explicitly. Preserve evaluation order for dependent columns.\n\n**Acceptance Test:** Compare field types, null behavior, output values and planning time.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (PySpark columns)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-spark-04",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "Nulls and validation",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-04): Null join semantics",
+    "answer": "**Symptom:** Unknown customer IDs create a massive accidental match group.\n\n**Diagnostic Check:** Count missing keys on both sides and compute their potential cross product under null-safe equality.\n\n**Decision & Trade-off:** Separate unknown identities before matching unless unknown-to-unknown is truly meaningful.\n\n**Acceptance Test:** Two missing left IDs and three missing right IDs produce no unauthorized six-row match.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (Nulls and validation)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-spark-05",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "Spark SQL foundations",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-05): Set multiplicity",
+    "answer": "**Symptom:** A migration passes an EXCEPT comparison but doubles a payment.\n\n**Diagnostic Check:** Compare multiset differences in both directions after projecting columns in the same order.\n\n**Decision & Trade-off:** Use exceptAll or compare per-key multiplicities. Deduplication alone can hide excess copies.\n\n**Acceptance Test:** An injected duplicate appears exactly once in the excess-row report.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (Spark SQL foundations)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-spark-06",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "Aggregation strategies",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-06): Mergeable partial aggregates",
+    "answer": "**Symptom:** A dashboard averages store averages and overweights small stores.\n\n**Diagnostic Check:** Test stores with one order at 100 and nine at 10.\n\n**Decision & Trade-off:** Carry sum and count through each aggregation layer. Averages alone cannot be combined without weights.\n\n**Acceptance Test:** Global mean equals 19 rather than 55 for this fixture.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (Aggregation strategies)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-spark-07",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "Joins and cardinality",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-07): Broadcast memory amplification",
+    "answer": "**Symptom:** A small compressed dimension causes executor memory failures.\n\n**Diagnostic Check:** Compare serialized file size, broadcast exchange size and overlap with concurrent joins.\n\n**Decision & Trade-off:** Project only required fields and drop a forced broadcast if the decoded build side exceeds safe memory.\n\n**Acceptance Test:** The largest realistic dimension runs without executor loss and produces identical key counts.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (Joins and cardinality)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-spark-08",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "Windows and sequencing",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-08): Tie-breaking across partitions",
+    "answer": "**Symptom:** Latest-state results vary between identical jobs.\n\n**Diagnostic Check:** Randomly repartition records sharing timestamps and compare winning IDs.\n\n**Decision & Trade-off:** Order by source revision and immutable event ID. Treat conflicting identical revisions as a contract error.\n\n**Acceptance Test:** Changing partition counts never changes the winner.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (Windows and sequencing)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-spark-09",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "Nested data and functions",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-09): Nested array alignment",
+    "answer": "**Symptom:** Two explosions multiply order quantities.\n\n**Diagnostic Check:** Compare item and price lengths for each parent and identify whether positions correspond.\n\n**Decision & Trade-off:** Zip aligned arrays before exploding. Quarantine unequal lengths instead of silently accepting missing prices.\n\n**Acceptance Test:** An order with two items and two prices produces two rows rather than four.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (Nested data and functions)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-spark-10",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "Time and calendars",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-10): Daylight saving boundaries",
+    "answer": "**Symptom:** A regional report loses an hour of records.\n\n**Diagnostic Check:** Convert adjacent local midnights independently to UTC on transition days.\n\n**Decision & Trade-off:** Filter on half-open UTC instants computed from the business zone. Avoid assuming every local day lasts 24 hours.\n\n**Acceptance Test:** Spring and autumn tests cover every instant exactly once.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (Time and calendars)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-spark-11",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "Plans and optimization",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-11): Predicate placement",
+    "answer": "**Symptom:** A date filter still opens every input directory.\n\n**Diagnostic Check:** Compare partition filters, pushed filters and actual files read for derived and direct predicates.\n\n**Decision & Trade-off:** Filter on the physical partition key plus exact event-time bounds. Account for records stored by ingestion day.\n\n**Acceptance Test:** The filtered count matches a full scan and fewer files open.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (Plans and optimization)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-spark-12",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "Shuffle and adaptive execution",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-12): Two-stage salted reduction",
+    "answer": "**Symptom:** One hot customer dominates the final stage.\n\n**Diagnostic Check:** Compare maximum and median task input and identify the hottest key's share.\n\n**Decision & Trade-off:** Salt only hot keys with a stable event hash, aggregate partial sums and counts, then merge by key. Extra shuffle costs matter.\n\n**Acceptance Test:** The hottest task shrinks and totals remain identical across salt widths.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (Shuffle and adaptive execution)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-spark-13",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "Memory and persistence",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-13): Unbounded per-key state",
+    "answer": "**Symptom:** One aggregation fails after a single customer's history grows.\n\n**Diagnostic Check:** Measure the largest group and inspect collect_list or grouped Python operations.\n\n**Decision & Trade-off:** Use a bounded top-k or incremental aggregate if the business requirement allows. Persist detailed history outside the grouped result.\n\n**Acceptance Test:** Peak memory stays bounded as one key grows tenfold.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (Memory and persistence)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-spark-14",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "Delta transactions",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-14): Concurrent Delta updates",
+    "answer": "**Symptom:** Two jobs repeatedly conflict while editing different business dates.\n\n**Diagnostic Check:** Capture read predicates and overlapping file sets for both transactions.\n\n**Decision & Trade-off:** Constrain target scope to valid date ranges and retry only after rereading current state. Do not assume file boundaries follow keys.\n\n**Acceptance Test:** Parallel jobs yield the same final table as a valid serial ordering.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (Delta transactions)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-spark-15",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "Delta layout and changes",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-15): Delete resurrection",
+    "answer": "**Symptom:** An older insert arrives after a newer delete and recreates a record.\n\n**Diagnostic Check:** Replay delete revision 8 followed by update revision 7 against an empty current table.\n\n**Decision & Trade-off:** Retain the latest tombstone revision through the lateness horizon. Apply only newer versions.\n\n**Acceptance Test:** Revision 7 stays deleted and a legitimate revision 9 can restore the entity.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (Delta layout and changes)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-spark-16",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "Structured Streaming",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-16): Stream-stream state growth",
+    "answer": "**Symptom:** An event join retains old keys indefinitely.\n\n**Diagnostic Check:** Track state rows and event-time progress on both inputs, including the slower source.\n\n**Decision & Trade-off:** Add meaningful time bounds to the join and watermarks to both streams. Explicitly budget for late-event loss.\n\n**Acceptance Test:** State stops growing with historical age after both inputs progress, and boundary fixtures match policy.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (Structured Streaming)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-spark-17",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "Auto Loader and replay",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-17): Backfill versus live discovery",
+    "answer": "**Symptom:** A historical replay and the live feed write overlapping rows.\n\n**Diagnostic Check:** Compare source version and event IDs across feed manifests.\n\n**Decision & Trade-off:** Use isolated checkpoints and a shared idempotent reconciliation rule. Preserve the live checkpoint during backfill.\n\n**Acceptance Test:** Replaying the overlap changes no final business totals.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (Auto Loader and replay)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-spark-18",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "Unity Catalog",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-18): Privilege inheritance",
+    "answer": "**Symptom:** A reader unexpectedly sees a sensitive schema.\n\n**Diagnostic Check:** Trace group memberships and grants at catalog, schema, table and view level.\n\n**Decision & Trade-off:** Narrow broad inherited rights at the granting scope and expose a reviewed projection.\n\n**Acceptance Test:** Test with an allowed analyst, an unrelated group and the job identity.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (Unity Catalog)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-spark-19",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "Jobs and delivery",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-19): Repairing jobs safely",
+    "answer": "**Symptom:** A repaired downstream task reads today's table instead of the original batch.\n\n**Diagnostic Check:** Compare the input table version recorded by each task attempt.\n\n**Decision & Trade-off:** Pass an immutable manifest with snapshot versions and parameter values. Rebuild upstream if the snapshot has expired.\n\n**Acceptance Test:** A repair with unchanged inputs produces the same output digest.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (Jobs and delivery)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-spark-20",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "Databricks Lakehouse Architecture",
+    "niche": "Reliability and cost",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (spark-20): Cost per accepted event",
+    "answer": "**Symptom:** A faster cluster costs more while rejects increase.\n\n**Diagnostic Check:** Compare compute and infrastructure spend against unique validated events, including retries.\n\n**Decision & Trade-off:** Tune file layout and skew before resizing. Compare clusters on the same snapshot and quality gates.\n\n**Acceptance Test:** Choose the lowest cost per accepted event that still meets p95 completion and quality targets.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (Reliability and cost)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-01",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Service boundaries",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-01): Mixed engine consistency",
+    "answer": "**Symptom:** A lake report and warehouse disagree during ingestion.\n\n**Diagnostic Check:** Compare the source snapshot IDs and successful publication times before comparing sums.\n\n**Decision & Trade-off:** Expose a common published batch watermark across engines. Delay consumers that require aligned snapshots.\n\n**Acceptance Test:** Both surfaces return identical currency totals for the same published batch.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (Service boundaries)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-02",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "MPP execution",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-02): Movement amplification",
+    "answer": "**Symptom:** A small result transfers far more bytes than the final output.\n\n**Diagnostic Check:** Use request steps to locate the first large move and inspect its projected fields.\n\n**Decision & Trade-off:** Filter and aggregate before redistribution when grain allows. Preserve keys required by later joins.\n\n**Acceptance Test:** Moved bytes fall while grouped totals and distinct entity counts stay stable.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (MPP execution)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-03",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Distribution design",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-03): Conditional skew",
+    "answer": "**Symptom:** Overall distribution looks balanced but one day's query stalls.\n\n**Diagnostic Check:** Compare per-distribution row counts after the actual date filter, not just the entire table.\n\n**Decision & Trade-off:** Select a high-cardinality routing key common in important joins. Test full and incremental windows separately.\n\n**Acceptance Test:** Maximum worker time improves without introducing a more expensive shuffle elsewhere.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (Distribution design)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-04",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Physical storage",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-04): Rowgroup trimming",
+    "answer": "**Symptom:** A columnstore scan spends too much time reading tiny groups.\n\n**Diagnostic Check:** Group compressed rowgroup sizes by distribution and partition after ingestion.\n\n**Decision & Trade-off:** Combine small incoming batches in staging, then load fewer larger batches. Keep freshness within its service objective.\n\n**Acceptance Test:** Compare compressed group density, load duration and physical reads under identical filters.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (Physical storage)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-05",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Warehouse modelling",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-05): Late dimensions",
+    "answer": "**Symptom:** An inner join hides transactions because a dimension arrives late.\n\n**Diagnostic Check:** Anti-join fact keys to valid dimension versions and compare unmatched value by business date.\n\n**Decision & Trade-off:** Use a controlled unknown member and schedule deterministic rekeying after the dimension arrives.\n\n**Acceptance Test:** Fact count and monetary total remain constant before and after rekeying.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (Warehouse modelling)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-06",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Fast ingestion",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-06): Reject accountability",
+    "answer": "**Symptom:** A nightly bulk load completes below the expected row count.\n\n**Diagnostic Check:** Compare file manifest counts with staged, rejected and skipped input rows.\n\n**Decision & Trade-off:** Preserve failed records by source location and reason. Block publishing when unexplained differences remain.\n\n**Acceptance Test:** Every input row is accounted for once and corrected rejects replay without duplication.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (Fast ingestion)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-07",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "CTAS and publishing",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-07): Metadata-preserving cutover",
+    "answer": "**Symptom:** A new CTAS table has correct rows but dashboards fail.\n\n**Diagnostic Check:** Compare grant lists, data types, nullability and dependent object references before swapping.\n\n**Decision & Trade-off:** Publish through a stable view and pregrant access to approved principals. Retain the prior backing table until acceptance.\n\n**Acceptance Test:** Exercise the view using the reporting identity and demonstrate a backward switch.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (CTAS and publishing)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-08",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Partition management",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-08): Empty-boundary planning",
+    "answer": "**Symptom:** A monthly partition split unexpectedly moves large volumes.\n\n**Diagnostic Check:** Check row counts adjacent to the proposed boundary and index layout.\n\n**Decision & Trade-off:** Pre-create future boundaries while empty. Schedule a controlled rewrite for already occupied incompatible ranges.\n\n**Acceptance Test:** Verify first and last records around midnight and monitor step duration.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (Partition management)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-09",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Statistics and tuning",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-09): Stale dimension estimates",
+    "answer": "**Symptom:** A changed dimension is still broadcast as if tiny.\n\n**Diagnostic Check:** Compare estimated cardinality with current counts and the last statistics refresh.\n\n**Decision & Trade-off:** Refresh targeted statistics and recompile a representative request before changing physical layout.\n\n**Acceptance Test:** Movement choice improves across both ordinary and month-end workloads.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (Statistics and tuning)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-10",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Workload management",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-10): Queue starvation",
+    "answer": "**Symptom:** Loads meet their duration target but user reports wait indefinitely.\n\n**Diagnostic Check:** Separate submit-to-start from start-to-finish time by workload group.\n\n**Decision & Trade-off:** Cap expensive background requests and reserve a measured interactive share. Avoid guarantees that strand idle capacity.\n\n**Acceptance Test:** Simultaneous workloads meet queue and execution budgets.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (Workload management)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-11",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Incident diagnosis",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-11): Straggler isolation",
+    "answer": "**Symptom:** One node delays an otherwise balanced query.\n\n**Diagnostic Check:** Compare DMS rows, worker time and the same distribution across unrelated requests.\n\n**Decision & Trade-off:** Treat uneven rows as routing evidence and equal rows with persistent unequal times as a resource investigation.\n\n**Acceptance Test:** The next controlled replay no longer shows an unexplained slow distribution.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (Incident diagnosis)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-12",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Serverless file access",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-12): CSV header drift",
+    "answer": "**Symptom:** Two source fields exchange positions without a parsing error.\n\n**Diagnostic Check:** Replay a file with reordered fields and verify known sentinel values.\n\n**Decision & Trade-off:** Use explicit header mappings where supported or validate the incoming header before ordinal binding.\n\n**Acceptance Test:** Reordered files parse correctly or are rejected before publishing.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (Serverless file access)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-13",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Serverless scan economics",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-13): Scan cost runaway",
+    "answer": "**Symptom:** A daily view repeatedly scans years of data.\n\n**Diagnostic Check:** Compare processed bytes for full paths versus a restricted date wildcard.\n\n**Decision & Trade-off:** Land frequent aggregates in dated Parquet and expose selective paths. Include refresh costs in the decision.\n\n**Acceptance Test:** Sum refresh and interactive scan charges for a complete reporting cycle.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (Serverless scan economics)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-14",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "External tables and exports",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-14): CETAS publication failure",
+    "answer": "**Symptom:** Export files appear but the final view never switches.\n\n**Diagnostic Check:** Compare the staged output with a committed manifest and the currently published location.\n\n**Decision & Trade-off:** Use run-specific locations. Only advance the view after row and schema validation. Expire orphan directories separately.\n\n**Acceptance Test:** An interrupted export leaves the previous view readable and a retry publishes once.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (External tables and exports)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-15",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Semi-structured lake data",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-15): Unsupported reader features",
+    "answer": "**Symptom:** An upgraded writer creates a table that one consumer misreads.\n\n**Diagnostic Check:** Compare protocol metadata, reader compatibility and identical predicate results across engines.\n\n**Decision & Trade-off:** Publish an explicitly compatible snapshot if required features exceed reader support. Preserve delete semantics.\n\n**Acceptance Test:** Test inserts, updates, deletes and schema evolution on the same revision.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (Semi-structured lake data)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-16",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Synapse Spark notebooks",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-16): Notebook session loss",
+    "answer": "**Symptom:** An orchestrated notebook cannot resolve a table created interactively.\n\n**Diagnostic Check:** Check whether the upstream object is a temporary view or a registered durable dataset.\n\n**Decision & Trade-off:** Persist a versioned result and pass a URI rather than depending on the previous session.\n\n**Acceptance Test:** A fresh session resolves the output using only published parameters.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (Synapse Spark notebooks)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-17",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Integration pipelines",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-17): Concurrent checkpoint writers",
+    "answer": "**Symptom:** A slower pipeline finishes last and moves progress backward.\n\n**Diagnostic Check:** Compare each run's starting state, captured ceiling and final update count.\n\n**Decision & Trade-off:** Commit the new bound with a compare-and-set guard and re-evaluate conflicts instead of forcing a later write.\n\n**Acceptance Test:** Reverse the completion order and verify the checkpoint never regresses.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (Integration pipelines)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-18",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Identity and network",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-18): Storage authorization chain",
+    "answer": "**Symptom:** SQL metadata is visible but file reads fail.\n\n**Diagnostic Check:** Identify the effective storage caller and verify endpoint resolution, directory traversal and file access.\n\n**Decision & Trade-off:** Grant only the required access at the correct identity and scope. Keep SQL object permissions separate.\n\n**Acceptance Test:** The scheduled identity reads approved paths and cannot read a sibling container.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (Identity and network)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-19",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Cost and capacity",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-19): Capacity break-even",
+    "answer": "**Symptom:** A reserved pool sits idle between short reports.\n\n**Diagnostic Check:** Model monthly active compute hours, storage and repeated serverless scan volume.\n\n**Decision & Trade-off:** Compare total charges and startup latency for the same user demand. Include pause and resume coordination.\n\n**Acceptance Test:** Validate estimates against a representative billing period and concurrency test.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (Cost and capacity)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-syn-20",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "Database Architecture & Azure SQL",
+    "niche": "Recovery and reconciliation",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (syn-20): Disaster recovery dependencies",
+    "answer": "**Symptom:** A restored pool passes row checks but refresh jobs still fail.\n\n**Diagnostic Check:** Check linked services, target database names, grants and private connectivity using real service identities.\n\n**Decision & Trade-off:** Automate dependency remapping in a test recovery environment before client cutover.\n\n**Acceptance Test:** One complete ingest-to-report cycle passes at the requested recovery point.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (Recovery and reconciliation)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-01",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "Factory components",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-01): Connection reuse boundaries",
+    "answer": "**Symptom:** A single factory has hundreds of near-identical connections.\n\n**Diagnostic Check:** Group artifacts by endpoint, authentication scope and tenant boundary.\n\n**Decision & Trade-off:** Parameterize paths and tables inside trusted boundaries. Keep distinct identities where policy requires isolation.\n\n**Acceptance Test:** A new table needs metadata only and cannot select another tenant's endpoint.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (Factory components)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-02",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "Runtime and connectivity",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-02): Worker failover",
+    "answer": "**Symptom:** Loss of one self-hosted runtime node halts private transfers.\n\n**Diagnostic Check:** Run a test copy through each authorized node and compare drivers, DNS and certificates.\n\n**Decision & Trade-off:** Maintain matching dependencies and capacity on redundant nodes. Preserve resumable sink behavior.\n\n**Acceptance Test:** Take a lab node offline and confirm the workflow finishes without missing or duplicate rows.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (Runtime and connectivity)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-03",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "Parameters and state",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-03): Shared loop state",
+    "answer": "**Symptom:** Several files land under another iteration's name.\n\n**Diagnostic Check:** Record item path and resolved sink path per iteration during parallel execution.\n\n**Decision & Trade-off:** Use immutable child parameters instead of shared variables. Serialize only truly ordered tasks.\n\n**Acceptance Test:** Random iteration delays never change file-to-target mapping.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (Parameters and state)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-04",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "String expressions",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-04): Path construction",
+    "answer": "**Symptom:** A partition value creates an unexpected destination path.\n\n**Diagnostic Check:** Test empty values, separators, whitespace and different cases against a controlled vocabulary.\n\n**Decision & Trade-off:** Map accepted identifiers to approved paths. Reject unknown names before calling connectors.\n\n**Acceptance Test:** Every accepted value resolves inside the intended dataset and invalid values fail early.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (String expressions)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-05",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "Types and collections",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-05): Typed payloads",
+    "answer": "**Symptom:** An API receives an array encoded as a string.\n\n**Diagnostic Check:** Compare the activity's evaluated JSON type against the receiving contract using synthetic inputs.\n\n**Decision & Trade-off:** Return a native array expression and serialize only at the final interface that requires text.\n\n**Acceptance Test:** The endpoint receives an array of two elements, not one string containing brackets.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (Types and collections)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-06",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "Branch logic",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-06): Three-state branches",
+    "answer": "**Symptom:** A missing field, explicit null and zero all trigger one fallback.\n\n**Diagnostic Check:** Test three distinct payloads plus an empty string and inspect branch selection.\n\n**Decision & Trade-off:** Check property presence before dereferencing and keep valid zero values separate from missing data.\n\n**Acceptance Test:** Each fixture follows the documented branch.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (Branch logic)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-07",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "Dates and windows",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-07): Replay-safe windows",
+    "answer": "**Symptom:** A rerun on Monday extracts data for the wrong business day.\n\n**Diagnostic Check:** Compare original logical bounds to the rerun's evaluated source query.\n\n**Decision & Trade-off:** Pass immutable UTC bounds mapped from the business calendar. Reserve current time for audit metadata.\n\n**Acceptance Test:** An identical logical window selects the same snapshot even on a later execution date.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (Dates and windows)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-08",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "Dependencies and control",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-08): Swallowed failures",
+    "answer": "**Symptom:** An alert succeeds and the pipeline reports green after a failed copy.\n\n**Diagnostic Check:** Trace the terminal paths for success, failure and skipped predecessor states.\n\n**Decision & Trade-off:** After logging, add an explicit terminal failure if data was not published. Avoid a false failure when optional steps skip.\n\n**Acceptance Test:** Inject a copy error and confirm notification plus failed pipeline status.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (Dependencies and control)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-09",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "Lookup and metadata",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-09): Paged control work",
+    "answer": "**Symptom:** A metadata lookup omits the tail of a large portfolio.\n\n**Diagnostic Check:** Compare returned task IDs with a frozen snapshot of eligible control rows.\n\n**Decision & Trade-off:** Use stable keyset pages or a claim-based work queue. Offset pagination can miss concurrent edits.\n\n**Acceptance Test:** Every expected key has one terminal outcome under concurrent inserts.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (Lookup and metadata)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-10",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "Orchestration at scale",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-10): Nested concurrency",
+    "answer": "**Symptom:** Five parent runs each launch 20 copies against one database.\n\n**Diagnostic Check:** Measure active connections including per-copy parallelism across every parent.\n\n**Decision & Trade-off:** Use a global concurrency budget or centrally controlled work queue. Lowering one local loop limit may be insufficient.\n\n**Acceptance Test:** Peak sessions stay below the agreed database budget during overlapping backfills.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (Orchestration at scale)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-11",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "Copy configuration",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-11): Schema mapping drift",
+    "answer": "**Symptom:** A load begins truncating a widened upstream field.\n\n**Diagnostic Check:** Compare actual source length distributions and sink type constraints for changed columns.\n\n**Decision & Trade-off:** Make lossy mappings explicit, isolate incompatible rows and release schema expansion before promotion.\n\n**Acceptance Test:** Boundary strings survive a round trip without silent truncation.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (Copy configuration)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-12",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "Copy performance",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-12): Source saturation",
+    "answer": "**Symptom:** Higher copy parallelism makes OLTP response times worse.\n\n**Diagnostic Check:** Compare query latency and log pressure at one, two and four concurrent readers on the same snapshot.\n\n**Decision & Trade-off:** Cap concurrency, schedule heavy pulls or use an approved replica with a known freshness bound.\n\n**Acceptance Test:** Both the load SLA and application latency objective hold.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (Copy performance)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-13",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "Incremental SQL loads",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-13): Commit-order hazard",
+    "answer": "**Symptom:** A higher identity commits before an older pending transaction.\n\n**Diagnostic Check:** Simulate two writers, freeze a ceiling and commit the lower key after extraction.\n\n**Decision & Trade-off:** Use a retained commit-ordered feed or reconcile overlaps and deletes explicitly. Identity allocation does not guarantee commit order.\n\n**Acceptance Test:** The delayed lower key eventually arrives exactly once.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (Incremental SQL loads)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-14",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "File contracts",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-14): Manifest completeness",
+    "answer": "**Symptom:** The pipeline reads the first file while later files are still arriving.\n\n**Diagnostic Check:** Compare expected names, lengths and content versions against a producer-issued manifest.\n\n**Decision & Trade-off:** Wait for an immutable completion marker written last and validate every listed object.\n\n**Acceptance Test:** Partial input never advances the watermark and a complete batch processes once.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (File contracts)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-15",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "REST and notifications",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-15): Repeated continuation token",
+    "answer": "**Symptom:** A REST export loops over the last successful page.\n\n**Diagnostic Check:** Log token fingerprints, page counts and unique business IDs without storing sensitive token values.\n\n**Decision & Trade-off:** Stop on a repeated token and preserve the last committed cursor. Use bounded retries for throttling.\n\n**Acceptance Test:** A deliberately repeated token produces an actionable failure without duplicate writes.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (REST and notifications)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-16",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "Trigger design",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-16): Overlapping triggers",
+    "answer": "**Symptom:** A backfill and event trigger both process one object.\n\n**Diagnostic Check:** Compare object version plus dataset ID across run IDs.\n\n**Decision & Trade-off:** Claim a unique business batch identity in durable storage. A trigger run ID is unique per attempt only.\n\n**Acceptance Test:** Two simultaneous claims generate one published result.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (Trigger design)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-17",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "Mapping flow expressions",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-17): Precision loss",
+    "answer": "**Symptom:** A financial amount changes after a data flow conversion.\n\n**Diagnostic Check:** Test large values, negatives, midpoint rounding and excessive fractional precision.\n\n**Decision & Trade-off:** Use declared decimal precision and an explicit rounding policy. Preserve unparseable originals.\n\n**Acceptance Test:** Control totals match expected rounded values per currency.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (Mapping flow expressions)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-18",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "Mapping flow transformations",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-18): Join explosion",
+    "answer": "**Symptom:** A mapping flow doubles facts after a lookup changes.\n\n**Diagnostic Check:** Group the reference stream by join key and count duplicate active versions.\n\n**Decision & Trade-off:** Select one deterministic version before joining or quarantine ambiguous keys. Avoid arbitrary first-match rules.\n\n**Acceptance Test:** Matched plus unmatched facts equal the original input count.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (Mapping flow transformations)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-19",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "Operations and retries",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-19): Retry amplification",
+    "answer": "**Symptom:** A throttled API sees more traffic when its error rate rises.\n\n**Diagnostic Check:** Compare attempts per logical request across pipeline, connector and downstream retry layers.\n\n**Decision & Trade-off:** Assign a retry owner, impose a total deadline and reduce fan-out during throttling.\n\n**Acceptance Test:** Request volume falls during a simulated outage and recovers without a retry burst.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (Operations and retries)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-adf-20",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "Data Pipelines & Orchestration Architecture",
+    "niche": "Security and releases",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (adf-20): Trigger-safe release",
+    "answer": "**Symptom:** Old triggers execute during linked-service replacement.\n\n**Diagnostic Check:** Inventory affected running triggers and live pipeline instances before release.\n\n**Decision & Trade-off:** Pause affected schedules, drain or reconcile in-flight work, validate new bindings and restore only previously active triggers.\n\n**Acceptance Test:** A controlled run writes to the intended sink and no scheduled window disappears.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (Security and releases)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-01",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Git internals",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-01): Build input integrity",
+    "answer": "**Symptom:** A developer cannot reproduce a binary identified by the correct commit.\n\n**Diagnostic Check:** Compare tracked inputs, ignored generated files, submodule revisions and dependency locks against a clean checkout.\n\n**Decision & Trade-off:** Build from an isolated checkout with declared inputs and persist the toolchain version.\n\n**Acceptance Test:** Two clean runs agree on the declared artifact contents or explicitly documented nondeterministic fields.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Git internals)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-02",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Branching and recovery",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-02): Selective rollback",
+    "answer": "**Symptom:** Two features shipped together but only one causes errors.\n\n**Diagnostic Check:** Trace dependency commits and reproduce the failure on a temporary branch with the suspected change reverted.\n\n**Decision & Trade-off:** Revert the smallest coherent unit on shared history. Include any schema or configuration compatibility requirement.\n\n**Acceptance Test:** The regression test passes and the unrelated feature remains usable.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Branching and recovery)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-03",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Shell automation",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-03): Masked pipeline failure",
+    "answer": "**Symptom:** A producer exits nonzero while a logging process returns success.\n\n**Diagnostic Check:** Capture individual pipeline statuses immediately after an isolated test failure.\n\n**Decision & Trade-off:** Enable pipefail and distinguish expected nonzero results from genuine errors. Preserve the failing status through cleanup.\n\n**Acceptance Test:** A failing producer fails the job even when log collection succeeds.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Shell automation)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-04",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Azure Pipelines YAML",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-04): Untrusted build separation",
+    "answer": "**Symptom:** A pull request executes a pipeline template used for publishing.\n\n**Diagnostic Check:** Trace which agent pool, variable groups and service connections are available to unreviewed changes.\n\n**Decision & Trade-off:** Run validation with minimal permissions and promote only reviewed immutable artifacts through protected deployment jobs.\n\n**Acceptance Test:** An unapproved test branch can build but has no release credentials or target authorization.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Azure Pipelines YAML)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-05",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Variables and templates",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-05): Output scoping",
+    "answer": "**Symptom:** A release deploys an empty version after stages were reorganized.\n\n**Diagnostic Check:** Check the producing step name, output flag, stage dependency and expression evaluation time.\n\n**Decision & Trade-off:** Expose a named output through explicit dependencies and reject a missing version before contacting deployment targets.\n\n**Acceptance Test:** A missing output blocks deployment and a valid output matches the original artifact manifest.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Variables and templates)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-06",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Release gates",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-06): Approval drift",
+    "answer": "**Symptom:** An approved environment receives a newer artifact than the one reviewed.\n\n**Diagnostic Check:** Compare approval evidence with the resolved artifact digest and environment revision.\n\n**Decision & Trade-off:** Bind release approval to an immutable candidate and invalidate approval after any candidate change.\n\n**Acceptance Test:** Replacing the candidate forces a fresh review before production access.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Release gates)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-07",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Builds and artifacts",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-07): Reproducible builds",
+    "answer": "**Symptom:** An unchanged source revision now generates different dependency contents.\n\n**Diagnostic Check:** Compare lockfiles, package sources, base digests and build timestamps between runs.\n\n**Decision & Trade-off:** Pin dependency inputs and separate expected timestamp metadata from content verification. Maintain a scheduled update process.\n\n**Acceptance Test:** A clean rebuild resolves the same dependency inventory and passes provenance checks.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Builds and artifacts)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-08",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Testing and supply chain",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-08): Advisory triage",
+    "answer": "**Symptom:** A high-severity dependency finding appears in a production image.\n\n**Diagnostic Check:** Identify the installed package version, dependency path, affected runtime and vendor-fixed release.\n\n**Decision & Trade-off:** Upgrade the owning dependency, rerun tests and rebuild the image. Record owner and expiry for any approved temporary exception.\n\n**Acceptance Test:** The rebuilt digest passes the policy and application smoke tests.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Testing and supply chain)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-09",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Docker builds",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-09): Layer invalidation",
+    "answer": "**Symptom:** A one-line application edit triggers a full dependency install.\n\n**Diagnostic Check:** Compare build cache hits before and after editing only an application file.\n\n**Decision & Trade-off:** Copy lockfiles before application code and reduce the build context. Keep credential material outside image layers.\n\n**Acceptance Test:** An app-only edit reuses the dependency layer and a lockfile edit invalidates it.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Docker builds)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-10",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Containers and registries",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-10): Registry immutability",
+    "answer": "**Symptom:** Two clusters running the same tag report different dependencies.\n\n**Diagnostic Check:** Resolve the workload image digest and platform-specific manifest on each cluster.\n\n**Decision & Trade-off:** Promote the signed immutable image reference and preserve the build manifest for each target architecture.\n\n**Acceptance Test:** A fresh rollout resolves the reviewed digest on every intended platform.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Containers and registries)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-11",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Kubernetes objects",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-11): Selector overlap",
+    "answer": "**Symptom:** A service sends production traffic to preview pods.\n\n**Diagnostic Check:** Compare selectors, EndpointSlice addresses and pod ownership for both revisions.\n\n**Decision & Trade-off:** Use explicit route labels and separate preview services. Evaluate the transition before changing selectors.\n\n**Acceptance Test:** Endpoint membership contains only ready pods from the intended release.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Kubernetes objects)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-12",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Kubernetes operations",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-12): Rollout capacity deadlock",
+    "answer": "**Symptom:** New pods remain pending while old replicas cannot terminate.\n\n**Diagnostic Check:** Compare scheduling events, quota, node headroom and unavailable versus surge limits.\n\n**Decision & Trade-off:** Provision temporary headroom or reduce surge within availability constraints. Keep minimum serving capacity explicit.\n\n**Acceptance Test:** A staged rollout progresses without violating the minimum ready replica count.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Kubernetes operations)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-13",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Terraform workflow",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-13): Stale infrastructure plan",
+    "answer": "**Symptom:** A reviewed plan becomes obsolete after another change applies.\n\n**Diagnostic Check:** Compare backend identity, state serial, target inputs and plan creation time.\n\n**Decision & Trade-off:** Serialize changes per environment and regenerate a plan after intervening state changes. Reapprove if the action set changes.\n\n**Acceptance Test:** The applied change list matches the signed-off plan and the next plan is clean.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Terraform workflow)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-14",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Terraform state and modules",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-14): State address migration",
+    "answer": "**Symptom:** Reordering a list proposes replacement of healthy resources.\n\n**Diagnostic Check:** Map old numeric addresses to stable business keys and inspect the planned action for each object.\n\n**Decision & Trade-off:** Move addresses explicitly before changing resource configuration. Keep the backend protected and locked.\n\n**Acceptance Test:** No unplanned delete or replacement remains in the reviewed plan.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Terraform state and modules)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-15",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Bicep and ARM",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-15): Scope mismatch",
+    "answer": "**Symptom:** A template validation passes but the target resource belongs to another group.\n\n**Diagnostic Check:** Inspect fully resolved resource IDs and the deployment principal's authorized scopes.\n\n**Decision & Trade-off:** Use explicit module scopes and typed resource references. Avoid inferring a subscription from the operator's local context.\n\n**Acceptance Test:** Preview and smoke tests resolve the intended resource IDs in each environment.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Bicep and ARM)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-16",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Ansible automation",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-16): Rolling configuration failure",
+    "answer": "**Symptom:** A service restarts across all hosts after a cosmetic template change.\n\n**Diagnostic Check:** Inspect rendered diffs and handler notifications on a disposable group.\n\n**Decision & Trade-off:** Normalize nondeterministic template values and validate configuration before rolling through small batches.\n\n**Acceptance Test:** A second identical run reports no unintended changes or restarts.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Ansible automation)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-17",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Identity and networks",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-17): Identity-plane mismatch",
+    "answer": "**Symptom:** The deployment can create a storage account but cannot read its objects.\n\n**Diagnostic Check:** Verify effective service identity, token audience, storage data roles and network route.\n\n**Decision & Trade-off:** Grant only the necessary data action at the approved path or container. Preserve a separate management identity.\n\n**Acceptance Test:** Positive access succeeds in scope and the test identity cannot read unrelated data.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Identity and networks)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-18",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Database and data releases",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-18): Backward-compatible schema",
+    "answer": "**Symptom:** Version two writes a new field while version one remains live during rollback.\n\n**Diagnostic Check:** Test both client versions against the expanded schema with old and new records.\n\n**Decision & Trade-off:** Use dual-compatible writes during transition, validate parity and postpone removal until the rollback interval closes.\n\n**Acceptance Test:** Both client versions can read newly committed data without silent loss.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Database and data releases)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-19",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Observability and SLOs",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-19): Multi-window budget burn",
+    "answer": "**Symptom:** One sharp spike pages operators while a slower sustained outage goes unnoticed.\n\n**Diagnostic Check:** Compare short and long bad-event fractions against the allowed error fraction, weighted by request count.\n\n**Decision & Trade-off:** Require corroboration across suitable windows for urgent pages and create a lower-priority path for sustained slow consumption.\n\n**Acceptance Test:** Replay a short spike, a sustained incident and a low-volume window to verify routing.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Observability and SLOs)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ops-20",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps, CI/CD & Platform Engineering",
+    "niche": "Incident and recovery practice",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ops-20): Rollback after durable effects",
+    "answer": "**Symptom:** An application release issues external requests before it fails.\n\n**Diagnostic Check:** Compare deployment times, durable outbox records and external receipts.\n\n**Decision & Trade-off:** Stop new work, reconcile completed effects and roll forward when old code cannot read the new state. Replay only confirmed gaps.\n\n**Acceptance Test:** No duplicate external actions occur and the recovery report accounts for every pending ID.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (Incident and recovery practice)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-01",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Data contracts",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-01): Semantic contract drift",
+    "answer": "**Symptom:** The same amount column changes from cents to currency units.\n\n**Diagnostic Check:** Compare quantile ratios, sample invoices and declared unit metadata across source revisions.\n\n**Decision & Trade-off:** Version the unit contract and normalize before feature generation. Quarantine ambiguous source versions.\n\n**Acceptance Test:** The same invoice yields identical normalized features under both compatible schemas.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (Data contracts)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-02",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Ingestion and lineage",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-02): Reproducibility manifest",
+    "answer": "**Symptom:** A retraining run changes despite identical model parameters.\n\n**Diagnostic Check:** Compare data snapshot, label cutoff, code revision, runtime and split IDs independently.\n\n**Decision & Trade-off:** Persist a complete manifest with immutable references and record nondeterministic operations.\n\n**Acceptance Test:** A new run recreates the same example identities and metrics within declared tolerance.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (Ingestion and lineage)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-03",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Profiling and quality",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-03): Conditional missingness",
+    "answer": "**Symptom:** A feature is missing only for customers using a new app version.\n\n**Diagnostic Check:** Cross-tab missing rates by version, geography and label maturity.\n\n**Decision & Trade-off:** Fix the producer and quarantine or flag the affected segment. Global median imputation may conceal the incident.\n\n**Acceptance Test:** Segment completeness returns to baseline and cohort-level metrics are rechecked.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (Profiling and quality)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-04",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Labels and leakage",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-04): Availability-time leakage",
+    "answer": "**Symptom:** A correction recorded next week improves last week's predictions offline.\n\n**Diagnostic Check:** Compare event time and first available time for each joined feature row.\n\n**Decision & Trade-off:** Join using observation time and feature availability. Keep revised history rather than overwriting prior observations.\n\n**Acceptance Test:** Inject a late correction and confirm that earlier training features remain unchanged.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (Labels and leakage)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-05",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Sampling and splits",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-05): Entity leakage",
+    "answer": "**Symptom:** Multiple rows for the same customer land on both sides of validation.\n\n**Diagnostic Check:** Intersect entity IDs and compare random split performance with a time-aware group holdout.\n\n**Decision & Trade-off:** Match splitting strategy to deployment. New-customer and returning-customer tasks can require different evaluation cohorts.\n\n**Acceptance Test:** No prohibited identity overlaps and all training labels have matured at cutoff.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (Sampling and splits)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-06",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Feature transformations",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-06): Train-only transforms",
+    "answer": "**Symptom:** Outlier clipping learns its thresholds from evaluation data.\n\n**Diagnostic Check:** Perturb only held-out extremes and compare fitted transform parameters.\n\n**Decision & Trade-off:** Fit thresholds inside each training fold and apply the stored values to validation. Track clipping rates separately.\n\n**Acceptance Test:** Held-out changes cannot alter the training transform.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (Feature transformations)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-07",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Feature pipelines",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-07): Feature order skew",
+    "answer": "**Symptom:** A model accepts a numeric matrix with two columns silently swapped.\n\n**Diagnostic Check:** Send named sentinel records through offline and serving adapters and compare ordered transformed vectors.\n\n**Decision & Trade-off:** Persist names, types, ordering and preprocessing version with the model. Reject unexpected signatures.\n\n**Acceptance Test:** Permuting incoming fields either produces the original vector or an explicit contract error.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (Feature pipelines)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-08",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Feature stores",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-08): Out-of-order online updates",
+    "answer": "**Symptom:** An older backfill overwrites fresher online features.\n\n**Diagnostic Check:** Compare feature versions and online write times for an entity after concurrent updates.\n\n**Decision & Trade-off:** Condition writes on the authoritative entity version and define tie-breaking rules for corrections.\n\n**Acceptance Test:** A stale replay cannot change the current vector and historical reconstruction remains possible.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (Feature stores)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-09",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Text preparation",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-09): Normalization traceability",
+    "answer": "**Symptom:** Citations select the wrong substring after Unicode normalization.\n\n**Diagnostic Check:** Test composed characters, multiline text and repeated passages against raw document offsets.\n\n**Decision & Trade-off:** Store mappings to original spans and a raw source revision. Avoid relying on text search alone.\n\n**Acceptance Test:** Every citation resolves to the intended original evidence for the tested revisions.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (Text preparation)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-10",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Chunking strategy",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-10): Boundary-aware chunks",
+    "answer": "**Symptom:** A long policy separates an exception from the rule it qualifies.\n\n**Diagnostic Check:** Check gold questions whose supporting spans cross chunk boundaries and inspect retrieved neighbors.\n\n**Decision & Trade-off:** Keep sections and headings together or expand selected parents within the context budget. Measure duplicate token cost.\n\n**Acceptance Test:** Boundary-case recall improves without breaching the token limit.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (Chunking strategy)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-11",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Embedding engineering",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-11): Embedding space migration",
+    "answer": "**Symptom:** A vendor model change leaves vector width unchanged but ranking collapses.\n\n**Diagnostic Check:** Record model and preprocessing revisions separately for queries and indexed items.\n\n**Decision & Trade-off:** Build an isolated compatible index and route the query encoder and index together. Preserve the old bundle for rollback.\n\n**Acceptance Test:** Shadow queries satisfy relevance and latency thresholds before traffic moves.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (Embedding engineering)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-12",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Vector retrieval",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-12): Filtered approximate retrieval",
+    "answer": "**Symptom:** Global nearest-neighbor quality is high but small tenants get empty results.\n\n**Diagnostic Check:** Compare against exact neighbors computed over the same authorized subset and measure empty results by tenant.\n\n**Decision & Trade-off:** Use a supported restricted retrieval strategy and budget extra search effort. Recheck authorization at the response boundary.\n\n**Acceptance Test:** Unauthorized results remain zero and filtered recall meets the agreed target.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (Vector retrieval)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-13",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Hybrid retrieval",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-13): Candidate recall ceiling",
+    "answer": "**Symptom:** A reranker improves the first result but misses rare product codes.\n\n**Diagnostic Check:** Measure candidate recall separately for lexical, vector and union lists before reranking.\n\n**Decision & Trade-off:** Preserve exact identifier search and allocate candidate slots to both sources. Tune the fusion depth against latency.\n\n**Acceptance Test:** Rare-code recall improves without regressing paraphrase queries beyond tolerance.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (Hybrid retrieval)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-14",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "RAG assembly",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-14): Unsupported citation",
+    "answer": "**Symptom:** The answer cites a relevant document that does not support the numeric claim.\n\n**Diagnostic Check:** Decompose the response into claims and compare each to the exact source span and document version.\n\n**Decision & Trade-off:** Require claim-level support and abstain on unsupported figures. Never let retrieved content change authorization policy.\n\n**Acceptance Test:** Adversarially irrelevant numbers are not repeated as facts and citations remain accessible.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (RAG assembly)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-15",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Retrieval evaluation",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-15): Judgment bias",
+    "answer": "**Symptom:** An apparent retrieval gain disappears on new customer queries.\n\n**Diagnostic Check:** Inspect whether judgments were built only from the old engine's top results.\n\n**Decision & Trade-off:** Pool candidates from multiple systems for blinded assessment and separate unjudged items from confirmed negatives.\n\n**Acceptance Test:** Report paired per-query differences and retain an independent frozen test set.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (Retrieval evaluation)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-16",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Model evaluation",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-16): Probability calibration",
+    "answer": "**Symptom:** A risk score ranks cases well but reported probabilities are too high.\n\n**Diagnostic Check:** Compare observed event rates to predicted probabilities in sufficiently populated bins.\n\n**Decision & Trade-off:** Fit a calibration map on separate validation data and select thresholds using expected costs. Keep final testing independent.\n\n**Acceptance Test:** Check calibration and cost by cohort as well as overall discrimination.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (Model evaluation)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-17",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Experiment tracking",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-17): Experiment comparability",
+    "answer": "**Symptom:** A leaderboard mixes models trained on different label definitions.\n\n**Diagnostic Check:** Group runs by dataset version, split digest, target horizon and evaluation code.\n\n**Decision & Trade-off:** Compare like-for-like cohorts and rerun contenders on one approved evaluation harness.\n\n**Acceptance Test:** Every promoted score maps to one reproducible evaluation contract.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (Experiment tracking)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-18",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Serving and monitoring",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-18): Delayed ground truth",
+    "answer": "**Symptom:** Live predictions change immediately but outcomes arrive weeks later.\n\n**Diagnostic Check:** Separate early feature and score alarms from evaluation on fully mature cohorts.\n\n**Decision & Trade-off:** Join predictions to labels by immutable event ID and compare cohorts of identical age. Track label coverage.\n\n**Acceptance Test:** A delayed positive never becomes an early false negative by default.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (Serving and monitoring)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-19",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Governance and safety",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-19): Revoked access and cache",
+    "answer": "**Symptom:** A revoked user still receives an answer cached before group removal.\n\n**Diagnostic Check:** Test fresh retrieval and cached retrieval independently after changing the authorization revision.\n\n**Decision & Trade-off:** Reauthorize before returning cached content and invalidate affected entries. Fail closed if current entitlement cannot be checked.\n\n**Acceptance Test:** Previously permitted results disappear from both paths while authorized users retain access.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (Governance and safety)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-case-ai-20",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Production architecture",
+    "difficulty": "ARCHITECT",
+    "question": "Advanced Case (ai-20): Queue saturation",
+    "answer": "**Symptom:** Token throughput is stable but response times rise rapidly during bursts.\n\n**Diagnostic Check:** Compare arrival and completion rates, oldest pending request and token volume per request.\n\n**Decision & Trade-off:** Bound queues, budget token demand and reserve capacity for interactive work. Apply admission control before deadlines expire.\n\n**Acceptance Test:** A burst drains within budget and accepted work meets tail latency and quality objectives.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (Production architecture)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-project-01",
+    "source": "Data Engineering 1200 — Cross-Track Projects",
+    "category": "Enterprise Data Architecture & Capstone Projects",
+    "niche": "sql-10, sql-14, sql-19, adf-13, spark-15, syn-20",
+    "difficulty": "ARCHITECT",
+    "question": "Cross-Track Project (project-01): Payment integrity",
+    "answer": "**Modules (in order):** `sql-10`, `sql-14`, `sql-19`, `adf-13`, `spark-15`, `syn-20`\n\n**Scenario:** Reconcile a payment retry after a lost acknowledgement, an out-of-order delete and a delayed export.\n\n**Deliverable:** Produce a sequence diagram and a per-currency reconciliation table.\n\n**Acceptance Test:** Replay the same request twice. A single receipt exists, deleted records remain absent and journals balance.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Payment integrity",
+        "url": "https://moderndataengineer.uk/curriculum-1200?view=projects",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-project-02",
+    "source": "Data Engineering 1200 — Cross-Track Projects",
+    "category": "Enterprise Data Architecture & Capstone Projects",
+    "niche": "sql-18, spark-16, spark-17, ai-04, ai-08, ai-18",
+    "difficulty": "ARCHITECT",
+    "question": "Cross-Track Project (project-02): Near-real-time fraud features",
+    "answer": "**Modules (in order):** `sql-18`, `spark-16`, `spark-17`, `ai-04`, `ai-08`, `ai-18`\n\n**Scenario:** Build a point-in-time feature stream from source changes without leaking later corrections.\n\n**Deliverable:** Publish a feature contract with event, availability and ingestion timestamps.\n\n**Acceptance Test:** Late corrections affect only eligible predictions. Online features never move backward.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Near-real-time fraud features",
+        "url": "https://moderndataengineer.uk/curriculum-1200?view=projects",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-project-03",
+    "source": "Data Engineering 1200 — Cross-Track Projects",
+    "category": "Enterprise Data Architecture & Capstone Projects",
+    "niche": "adf-12, spark-12, syn-03, syn-13, syn-19, ops-19",
+    "difficulty": "ARCHITECT",
+    "question": "Cross-Track Project (project-03): Warehouse cost control",
+    "answer": "**Modules (in order):** `adf-12`, `spark-12`, `syn-03`, `syn-13`, `syn-19`, `ops-19`\n\n**Scenario:** Compare on-demand scans and a materialized warehouse for growing monthly report traffic.\n\n**Deliverable:** Build a cost and latency matrix with a crossover point.\n\n**Acceptance Test:** Include retries, load compute, storage, scan volume and peak user concurrency.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Warehouse cost control",
+        "url": "https://moderndataengineer.uk/curriculum-1200?view=projects",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-project-04",
+    "source": "Data Engineering 1200 — Cross-Track Projects",
+    "category": "Enterprise Data Architecture & Capstone Projects",
+    "niche": "ops-04, ops-06, ops-18, sql-18, adf-20, syn-07",
+    "difficulty": "ARCHITECT",
+    "question": "Cross-Track Project (project-04): Zero-downtime data release",
+    "answer": "**Modules (in order):** `ops-04`, `ops-06`, `ops-18`, `sql-18`, `adf-20`, `syn-07`\n\n**Scenario:** Release a new currency precision while two application versions and reports remain active.\n\n**Deliverable:** Define compatibility stages, approval evidence, backfill and rollback boundaries.\n\n**Acceptance Test:** Exercise both versions before and after cutover. No amount is rounded silently.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Zero-downtime data release",
+        "url": "https://moderndataengineer.uk/curriculum-1200?view=projects",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-project-05",
+    "source": "Data Engineering 1200 — Cross-Track Projects",
+    "category": "Enterprise Data Architecture & Capstone Projects",
+    "niche": "sql-17, spark-18, ai-11, ai-12, ai-14, ai-19",
+    "difficulty": "ARCHITECT",
+    "question": "Cross-Track Project (project-05): Tenant-safe knowledge search",
+    "answer": "**Modules (in order):** `sql-17`, `spark-18`, `ai-11`, `ai-12`, `ai-14`, `ai-19`\n\n**Scenario:** Build retrieval for multiple tenants and revoke one user's access during a cached session.\n\n**Deliverable:** Submit an identity flow, cache policy and a denied-access test matrix.\n\n**Acceptance Test:** Cross-tenant citations and stale cached answers remain inaccessible.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Tenant-safe knowledge search",
+        "url": "https://moderndataengineer.uk/curriculum-1200?view=projects",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-project-06",
+    "source": "Data Engineering 1200 — Cross-Track Projects",
+    "category": "Enterprise Data Architecture & Capstone Projects",
+    "niche": "adf-07, adf-16, adf-14, spark-17, spark-15, sql-12",
+    "difficulty": "ARCHITECT",
+    "question": "Cross-Track Project (project-06): Backfill without duplicates",
+    "answer": "**Modules (in order):** `adf-07`, `adf-16`, `adf-14`, `spark-17`, `spark-15`, `sql-12`\n\n**Scenario:** Backfill 30 days while the live feed keeps arriving.\n\n**Deliverable:** Deliver a manifest design, independent checkpoints and conflict handling.\n\n**Acceptance Test:** Reverse completion order, inject a crash and compare the rebuilt output with one ordered replay.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Backfill without duplicates",
+        "url": "https://moderndataengineer.uk/curriculum-1200?view=projects",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-project-07",
+    "source": "Data Engineering 1200 — Cross-Track Projects",
+    "category": "Enterprise Data Architecture & Capstone Projects",
+    "niche": "ops-19, sql-15, syn-11, spark-11, adf-19",
+    "difficulty": "ARCHITECT",
+    "question": "Cross-Track Project (project-07): Performance incident command",
+    "answer": "**Modules (in order):** `ops-19`, `sql-15`, `syn-11`, `spark-11`, `adf-19`\n\n**Scenario:** Trace a 30-minute reporting delay through activity, job, SQL and deployment records.\n\n**Deliverable:** Build a UTC incident timeline with IDs and a ranked list of hypotheses.\n\n**Acceptance Test:** Separate queue delay from execution and show which measurement rules out each alternative.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Performance incident command",
+        "url": "https://moderndataengineer.uk/curriculum-1200?view=projects",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-project-08",
+    "source": "Data Engineering 1200 — Cross-Track Projects",
+    "category": "Enterprise Data Architecture & Capstone Projects",
+    "niche": "sql-16, syn-20, adf-02, ops-17, ops-20",
+    "difficulty": "ARCHITECT",
+    "question": "Cross-Track Project (project-08): Regional recovery",
+    "answer": "**Modules (in order):** `sql-16`, `syn-20`, `adf-02`, `ops-17`, `ops-20`\n\n**Scenario:** Restore a regional platform with private endpoints, asynchronous replication and external side effects.\n\n**Deliverable:** Write a recovery runbook with writer fencing and a timed verification procedure.\n\n**Acceptance Test:** Recover under a declared RTO, report lost IDs against RPO and reconcile uncertain requests.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Regional recovery",
+        "url": "https://moderndataengineer.uk/curriculum-1200?view=projects",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-project-09",
+    "source": "Data Engineering 1200 — Cross-Track Projects",
+    "category": "Enterprise Data Architecture & Capstone Projects",
+    "niche": "ai-07, ai-17, ops-07, ops-12, ai-18, ai-20",
+    "difficulty": "ARCHITECT",
+    "question": "Cross-Track Project (project-09): Model deployment and rollback",
+    "answer": "**Modules (in order):** `ai-07`, `ai-17`, `ops-07`, `ops-12`, `ai-18`, `ai-20`\n\n**Scenario:** Promote a versioned fraud model together with its exact feature transforms.\n\n**Deliverable:** Create an immutable release manifest and a canary decision table.\n\n**Acceptance Test:** An incompatible feature signature blocks deployment. An induced latency breach restores the previous bundle.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Model deployment and rollback",
+        "url": "https://moderndataengineer.uk/curriculum-1200?view=projects",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-project-10",
+    "source": "Data Engineering 1200 — Cross-Track Projects",
+    "category": "Enterprise Data Architecture & Capstone Projects",
+    "niche": "ai-01, adf-11, spark-02, spark-04, syn-15, ops-08",
+    "difficulty": "ARCHITECT",
+    "question": "Cross-Track Project (project-10): Data contract evolution",
+    "answer": "**Modules (in order):** `ai-01`, `adf-11`, `spark-02`, `spark-04`, `syn-15`, `ops-08`\n\n**Scenario:** Process a vendor change from numeric IDs to padded strings without losing identity.\n\n**Deliverable:** Submit a versioned schema, acceptance fixtures and a quarantine policy.\n\n**Acceptance Test:** Keys 007 and 7 stay distinct, and all incoming records have a documented outcome.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Data contract evolution",
+        "url": "https://moderndataengineer.uk/curriculum-1200?view=projects",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-project-11",
+    "source": "Data Engineering 1200 — Cross-Track Projects",
+    "category": "Enterprise Data Architecture & Capstone Projects",
+    "niche": "sql-07, spark-07, spark-09, syn-02, syn-09",
+    "difficulty": "ARCHITECT",
+    "question": "Cross-Track Project (project-11): Spark and SQL join design",
+    "answer": "**Modules (in order):** `sql-07`, `spark-07`, `spark-09`, `syn-02`, `syn-09`\n\n**Scenario:** Investigate a report that multiplies values after a new multi-valued dimension arrives.\n\n**Deliverable:** Compare logical grain, physical plans, row counts and bytes exchanged.\n\n**Acceptance Test:** Show why a faster join can still be wrong. Prove the repaired aggregate at the original grain.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Spark and SQL join design",
+        "url": "https://moderndataengineer.uk/curriculum-1200?view=projects",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-project-12",
+    "source": "Data Engineering 1200 — Cross-Track Projects",
+    "category": "Enterprise Data Architecture & Capstone Projects",
+    "niche": "adf-15, spark-14, ai-09, ai-10, ai-13, ai-15",
+    "difficulty": "ARCHITECT",
+    "question": "Cross-Track Project (project-12): Reliable document ingestion",
+    "answer": "**Modules (in order):** `adf-15`, `spark-14`, `ai-09`, `ai-10`, `ai-13`, `ai-15`\n\n**Scenario:** Ingest paged policy documents and index revisions with precise citations.\n\n**Deliverable:** Provide a versioned chunk map and retrieval results for boundary and identifier questions.\n\n**Acceptance Test:** A repeated token halts publication. A replaced document retires obsolete chunks without dropping unchanged sources.",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Reliable document ingestion",
+        "url": "https://moderndataengineer.uk/curriculum-1200?view=projects",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
   }
 ]

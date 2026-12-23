@@ -63168,5 +63168,3805 @@
         "publisher": "Microsoft Learn"
       }
     ]
+  },
+  {
+    "id": "c1200-spark-01-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Spark execution",
+    "difficulty": "MEDIUM",
+    "question": "Why can count succeed while collect fails?",
+    "answer": "Both scan rows, but collect transfers every result to driver memory.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Spark execution",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.3)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-01-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Spark execution",
+    "difficulty": "MEDIUM",
+    "question": "Where does a failed task resume?",
+    "answer": "Spark retries the partition. Lost shuffle blocks can also require upstream stages to rerun.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Spark execution",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.3)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-02-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Schemas and ingestion",
+    "difficulty": "MEDIUM",
+    "question": "Why supply a schema for CSV?",
+    "answer": "Inference costs another pass and can misinterpret identifiers with leading zeros.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Schemas and ingestion",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.4)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-02-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Schemas and ingestion",
+    "difficulty": "MEDIUM",
+    "question": "A CSV key becomes 7 instead of 007. Why?",
+    "answer": "Inference treated it as an integer. Parse as string before information is lost.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Schemas and ingestion",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.4)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-03-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "PySpark columns",
+    "difficulty": "MEDIUM",
+    "question": "Why did the original DataFrame retain the old name?",
+    "answer": "Transformations return new DataFrames. Assign the result explicitly.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "PySpark columns",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.5)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-03-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "PySpark columns",
+    "difficulty": "MEDIUM",
+    "question": "Why prefer built-in expressions?",
+    "answer": "The optimizer can inspect them and often avoid moving data into a Python process.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "PySpark columns",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.5)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-04-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Nulls and validation",
+    "difficulty": "MEDIUM",
+    "question": "Why do count(*) and count(amt) differ?",
+    "answer": "Only the second ignores rows where amt is null.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Nulls and validation",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.6)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-04-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Nulls and validation",
+    "difficulty": "MEDIUM",
+    "question": "How do you count missing amounts?",
+    "answer": "Subtract count(amt) from count(*). A zero amount is still populated.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Nulls and validation",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.6)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-05-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Spark SQL foundations",
+    "difficulty": "MEDIUM",
+    "question": "Why avoid SELECT * in a wide scan?",
+    "answer": "Column pruning can reduce file reads and protects callers from unexpected fields.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Spark SQL foundations",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.7)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-05-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Spark SQL foundations",
+    "difficulty": "MEDIUM",
+    "question": "What makes TOP results stable?",
+    "answer": "Supply a total ordering including a unique tie-breaker. LIMIT alone has no guaranteed order.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Spark SQL foundations",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.7)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-06-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Aggregation strategies",
+    "difficulty": "MEDIUM",
+    "question": "Why is the mean of daily means misleading?",
+    "answer": "Days have different counts. Divide the combined sum by the combined count.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Aggregation strategies",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.8)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-06-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Aggregation strategies",
+    "difficulty": "MEDIUM",
+    "question": "When does pivot become risky?",
+    "answer": "Thousands of distinct categories create a very wide schema. Restrict categories or keep long-form rows.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Aggregation strategies",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.8)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-07-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Joins and cardinality",
+    "difficulty": "MEDIUM",
+    "question": "Why did a left join inflate revenue?",
+    "answer": "A repeated dimension key produced several matches per payment. Check the right grain first.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Joins and cardinality",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.9)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-07-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Joins and cardinality",
+    "difficulty": "MEDIUM",
+    "question": "How do you find unmatched payments?",
+    "answer": "Use a left anti join against the account keys. Audit null account IDs separately.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Joins and cardinality",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.9)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-08-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Windows and sequencing",
+    "difficulty": "MEDIUM",
+    "question": "How do you select one reproducible latest record?",
+    "answer": "Add a unique tie-breaker after descending timestamp and filter row_number to one.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Windows and sequencing",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.10)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-08-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Windows and sequencing",
+    "difficulty": "MEDIUM",
+    "question": "When do ROWS and RANGE differ?",
+    "answer": "With tied order values, RANGE includes all peers. ROWS advances by physical position.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Windows and sequencing",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.10)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-09-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Nested data and functions",
+    "difficulty": "MEDIUM",
+    "question": "Why did exploding a payload reduce the parent count?",
+    "answer": "Ordinary explode omits null and empty arrays. Use explode_outer to preserve their parents.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Nested data and functions",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.11)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-09-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Nested data and functions",
+    "difficulty": "MEDIUM",
+    "question": "Can two arrays multiply an order?",
+    "answer": "Yes. Independent sequential explosions form every pair. Zip parallel arrays before expanding.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Nested data and functions",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.11)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-10-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Time and calendars",
+    "difficulty": "MEDIUM",
+    "question": "Why does a report change at midnight across clusters?",
+    "answer": "Set the session zone explicitly and distinguish business dates from UTC instants.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Time and calendars",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.12)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-10-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Time and calendars",
+    "difficulty": "MEDIUM",
+    "question": "Why prefer half-open time intervals?",
+    "answer": "An event at exactly midnight belongs to only one daily batch.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Time and calendars",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.12)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-11-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Plans and optimization",
+    "difficulty": "HARD",
+    "question": "Why is a filter still expensive after pushdown?",
+    "answer": "A pushed predicate can match every file. Inspect file pruning and bytes read.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Plans and optimization",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.13)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-11-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Plans and optimization",
+    "difficulty": "HARD",
+    "question": "How do you prove column pruning?",
+    "answer": "Inspect the scan read schema and compare input bytes for equally filtered queries.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Plans and optimization",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.13)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-12-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Shuffle and adaptive execution",
+    "difficulty": "HARD",
+    "question": "What distinguishes skew from too few partitions?",
+    "answer": "Compare maximum task bytes with median bytes. A few extreme outliers suggest skew.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Shuffle and adaptive execution",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.14)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-12-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Shuffle and adaptive execution",
+    "difficulty": "HARD",
+    "question": "Can salting change the result?",
+    "answer": "Combine partial sums and counts before averaging. A plain average of partial averages misweights buckets.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Shuffle and adaptive execution",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.14)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-13-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Memory and persistence",
+    "difficulty": "HARD",
+    "question": "Why did caching slow the job?",
+    "answer": "Materialization and eviction cost more than one recomputation. Cache only reused work.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Memory and persistence",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.15)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-13-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Memory and persistence",
+    "difficulty": "HARD",
+    "question": "Would more executor memory fix driver OOM?",
+    "answer": "No. Bound the returned rows and move aggregation or writing to executors.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Memory and persistence",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.15)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-14-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Delta transactions",
+    "difficulty": "HARD",
+    "question": "Why can an old version become unreadable?",
+    "answer": "A remaining log entry cannot restore data files already removed by retention cleanup.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Delta transactions",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.16)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-14-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Delta transactions",
+    "difficulty": "HARD",
+    "question": "Can you treat time travel as backup?",
+    "answer": "No. Cleanup and loss of the underlying storage can remove old versions.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Delta transactions",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.16)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-15-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Delta layout and changes",
+    "difficulty": "HARD",
+    "question": "Why does MERGE fail with duplicate updates?",
+    "answer": "Several source records target the same row. Rank by revision and stable event ID first.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Delta layout and changes",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.17)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-15-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Delta layout and changes",
+    "difficulty": "HARD",
+    "question": "Is compaction enough to improve selective reads?",
+    "answer": "It reduces file overhead. Clustering and selective predicates determine how much data a query skips.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Delta layout and changes",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.17)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-16-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Structured Streaming",
+    "difficulty": "HARD",
+    "question": "Can a checkpoint be shared by independent streams?",
+    "answer": "No. Each query needs its own progress and state directory.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Structured Streaming",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.18)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-16-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Structured Streaming",
+    "difficulty": "HARD",
+    "question": "Does foreachBatch guarantee one external effect?",
+    "answer": "A retry can repeat the callback. Persist a batch or event identity with the external write.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Structured Streaming",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.18)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-17-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Auto Loader and replay",
+    "difficulty": "HARD",
+    "question": "How do you handle an unexpected source column?",
+    "answer": "Inspect rescued data, apply the contract policy and replay retained records with stable keys.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Auto Loader and replay",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.19)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-17-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Auto Loader and replay",
+    "difficulty": "HARD",
+    "question": "What if a source changes data type?",
+    "answer": "Inspect the rescue column, version the contract and test replay on a retained sample.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Auto Loader and replay",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.19)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-18-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Unity Catalog",
+    "difficulty": "HARD",
+    "question": "Why can SELECT still fail after a table grant?",
+    "answer": "Verify parent catalog and schema usage rights and the active identity.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Unity Catalog",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.20)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-18-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Unity Catalog",
+    "difficulty": "HARD",
+    "question": "Does a volume grant imply table access?",
+    "answer": "Files and registered tables have separate privilege checks. Test each path with the actual caller.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Unity Catalog",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.20)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-19-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Jobs and delivery",
+    "difficulty": "HARD",
+    "question": "A repaired task rewrites a batch. How do you avoid duplication?",
+    "answer": "Use a stable logical batch key and transactional merge instead of an unconditional append.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Jobs and delivery",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.21)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-19-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Jobs and delivery",
+    "difficulty": "HARD",
+    "question": "What should pass between job tasks?",
+    "answer": "Pass a version, location and row count. Keep large results in durable tables or files.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Jobs and delivery",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.21)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-20-q1",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Reliability and cost",
+    "difficulty": "HARD",
+    "question": "A larger cluster costs more but barely helps. Why?",
+    "answer": "Check the critical stage for serial work, throttled storage, skew and driver-side operations.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Reliability and cost",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.22)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-spark-20-q2",
+    "source": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark",
+    "category": "SPARK & DATABRICKS",
+    "niche": "Reliability and cost",
+    "difficulty": "HARD",
+    "question": "How do you compare compute choices fairly?",
+    "answer": "Use the same snapshot, concurrency and cache state. Compare cost per valid batch as well as duration.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Reliability and cost",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Databricks, Apache Spark, Spark SQL and PySpark (p.22)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=spark",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-01-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Service boundaries",
+    "difficulty": "MEDIUM",
+    "question": "Which engine should handle occasional Parquet queries?",
+    "answer": "Start with serverless SQL. Compare repeated scan costs with loading curated data into dedicated compute.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Service boundaries",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.3)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-01-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Service boundaries",
+    "difficulty": "MEDIUM",
+    "question": "When would you choose Spark over SQL?",
+    "answer": "Complex nested transformations or custom distributed libraries can justify Spark compute.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Service boundaries",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.3)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-02-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "MPP execution",
+    "difficulty": "MEDIUM",
+    "question": "Why can a small result take minutes?",
+    "answer": "Large intermediate shuffles or scans can precede a tiny final aggregation. Inspect request steps.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "MPP execution",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.4)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-02-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "MPP execution",
+    "difficulty": "MEDIUM",
+    "question": "Does scaling change the distribution count?",
+    "answer": "A dedicated pool still uses 60 distributions. Scaling changes the resources serving them.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "MPP execution",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.4)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-03-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Distribution design",
+    "difficulty": "MEDIUM",
+    "question": "Why can hash distribution still shuffle a join?",
+    "answer": "Both large inputs need compatible distribution columns and matching join keys with compatible types.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Distribution design",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.5)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-03-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Distribution design",
+    "difficulty": "MEDIUM",
+    "question": "Should you distribute on a date?",
+    "answer": "A single-day load can concentrate on one distribution. Consider a high-cardinality join key.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Distribution design",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.5)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-04-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Physical storage",
+    "difficulty": "MEDIUM",
+    "question": "Why are tiny dimension tables poor columnstore candidates?",
+    "answer": "Each distribution receives too few rows to compress well. Compare a small replicated rowstore.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Physical storage",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.6)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-04-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Physical storage",
+    "difficulty": "MEDIUM",
+    "question": "Why would a reporting scan need many reads?",
+    "answer": "Check compressed rowgroup density, segment pruning and whether the query projects unnecessary fields.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Physical storage",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.6)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-05-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Warehouse modelling",
+    "difficulty": "MEDIUM",
+    "question": "Why does a report double-count payments?",
+    "answer": "Verify one row per fact key and exactly one matching dimension version for each event.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Warehouse modelling",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.7)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-05-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Warehouse modelling",
+    "difficulty": "MEDIUM",
+    "question": "Can you trust an unenforced primary key?",
+    "answer": "Validate uniqueness before declaring it and after each load. Incorrect metadata can affect query results.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Warehouse modelling",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.7)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-06-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Fast ingestion",
+    "difficulty": "MEDIUM",
+    "question": "Why load into a heap first?",
+    "answer": "A cheap landing step isolates source parsing from redistribution, validation and final compression.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Fast ingestion",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.8)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-06-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Fast ingestion",
+    "difficulty": "MEDIUM",
+    "question": "Why split a large source file?",
+    "answer": "Multiple balanced files enable parallel reads. Too many tiny files create overhead.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Fast ingestion",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.8)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-07-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "CTAS and publishing",
+    "difficulty": "MEDIUM",
+    "question": "Why did a CTAS migration change precision?",
+    "answer": "The query projection determines output types. Cast explicitly and verify metadata before switching consumers.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "CTAS and publishing",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.9)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-07-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "CTAS and publishing",
+    "difficulty": "MEDIUM",
+    "question": "How do you switch consumers safely?",
+    "answer": "Reconcile both directions, preserve access and switch a stable view under change control.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "CTAS and publishing",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.9)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-08-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Partition management",
+    "difficulty": "MEDIUM",
+    "question": "Why avoid daily partitions on a modest fact table?",
+    "answer": "Each partition is further split across distributions. Sparse rowgroups reduce compression.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Partition management",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.10)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-08-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Partition management",
+    "difficulty": "MEDIUM",
+    "question": "Can you switch unrelated tables?",
+    "answer": "Check column types, distribution policy, indexes and boundary alignment before any switch.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Partition management",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.10)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-09-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Statistics and tuning",
+    "difficulty": "MEDIUM",
+    "question": "A large load changed join order. What should you check?",
+    "answer": "Check freshness of join-column statistics and compare movement estimates with actual steps.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Statistics and tuning",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.11)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-09-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Statistics and tuning",
+    "difficulty": "MEDIUM",
+    "question": "Will refreshing statistics always help?",
+    "answer": "A bad distribution key still requires movement. Compare plans and actual transferred rows.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Statistics and tuning",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.11)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-10-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Workload management",
+    "difficulty": "MEDIUM",
+    "question": "Should you raise memory for all users?",
+    "answer": "More memory per request can lower concurrency. Reserve capacity for important workloads and measure queue time.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Workload management",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.12)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-10-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Workload management",
+    "difficulty": "MEDIUM",
+    "question": "How do you isolate competing workloads?",
+    "answer": "Classify ingestion and BI separately. Test minimum allocations alongside concurrent query demand.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Workload management",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.12)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-11-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Incident diagnosis",
+    "difficulty": "HARD",
+    "question": "What if a query waits before any steps start?",
+    "answer": "Inspect resource waits, submitted time and active workload groups before rewriting the SQL.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Incident diagnosis",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.13)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-11-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Incident diagnosis",
+    "difficulty": "HARD",
+    "question": "What if one distribution is slow?",
+    "answer": "Compare local row counts and bytes before investigating the underlying worker.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Incident diagnosis",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.13)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-12-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Serverless file access",
+    "difficulty": "HARD",
+    "question": "A CSV parses shifted columns. What do you verify?",
+    "answer": "Check delimiters, quoting, header handling, field order and embedded newlines against raw records.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Serverless file access",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.14)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-12-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Serverless file access",
+    "difficulty": "HARD",
+    "question": "Which schema detail matters for CSV?",
+    "answer": "Check whether mapping uses position or header names. A reordered column can parse successfully but incorrectly.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Serverless file access",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.14)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-13-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Serverless scan economics",
+    "difficulty": "HARD",
+    "question": "Why does TOP 10 sometimes remain expensive?",
+    "answer": "The engine may enumerate many files and parse large inputs. Filter paths and project narrow columns.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Serverless scan economics",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.15)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-13-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Serverless scan economics",
+    "difficulty": "HARD",
+    "question": "Will a view cache frequently read files?",
+    "answer": "A normal view stores a definition. Persist a reusable subset with CETAS when justified.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Serverless scan economics",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.15)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-14-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "External tables and exports",
+    "difficulty": "HARD",
+    "question": "Why did a repeated export fail?",
+    "answer": "CETAS requires a suitable new output location. Use unique run paths and publish only after validation.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "External tables and exports",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.16)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-14-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "External tables and exports",
+    "difficulty": "HARD",
+    "question": "Can you overwrite a previous CETAS directory?",
+    "answer": "Use a fresh path. Changing external metadata does not automatically remove the prior files.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "External tables and exports",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.16)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-15-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Semi-structured lake data",
+    "difficulty": "HARD",
+    "question": "Why did the nested query lose customers?",
+    "answer": "CROSS APPLY removes empty arrays. OUTER APPLY preserves a missing child as a null row.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Semi-structured lake data",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.17)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-15-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Semi-structured lake data",
+    "difficulty": "HARD",
+    "question": "Can every Delta writer feed serverless SQL?",
+    "answer": "Check protocol compatibility and table features. Validate counts against the producing engine.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Semi-structured lake data",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.17)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-16-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Synapse Spark notebooks",
+    "difficulty": "HARD",
+    "question": "Why does a notebook table fail in serverless SQL?",
+    "answer": "Session views are temporary. Verify shared metadata support, synchronization delay, storage permissions and compatible types.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Synapse Spark notebooks",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.18)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-16-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Synapse Spark notebooks",
+    "difficulty": "HARD",
+    "question": "What should a notebook return to a pipeline?",
+    "answer": "Return the output URI, commit and counts. Keep the full result in a table or lake folder.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Synapse Spark notebooks",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.18)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-17-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Integration pipelines",
+    "difficulty": "HARD",
+    "question": "A pipeline succeeds but the destination is empty. Why?",
+    "answer": "Inspect source bounds, rows read, rejected records and sink commits before advancing the watermark.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Integration pipelines",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.19)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-17-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Integration pipelines",
+    "difficulty": "HARD",
+    "question": "How should a delayed run select data?",
+    "answer": "Use its supplied logical window rather than current wall time.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Integration pipelines",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.19)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-18-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Identity and network",
+    "difficulty": "HARD",
+    "question": "A query works for an admin but fails in a scheduled run. Why?",
+    "answer": "Compare effective identities, SQL permissions, storage roles, path traversal and private connectivity.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Identity and network",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.20)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-18-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Identity and network",
+    "difficulty": "HARD",
+    "question": "Why does a private DNS check matter?",
+    "answer": "A public address can indicate the wrong DNS zone even when the endpoint resource exists.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Identity and network",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.20)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-19-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Cost and capacity",
+    "difficulty": "HARD",
+    "question": "Does pausing a dedicated pool stop all billing?",
+    "answer": "Compute pauses, but durable storage and other workspace services still have independent charges.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Cost and capacity",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.21)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-19-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Cost and capacity",
+    "difficulty": "HARD",
+    "question": "How should you benchmark a larger pool?",
+    "answer": "Record queue time, run time and price for the same inputs and concurrency.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Cost and capacity",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.21)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-20-q1",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Recovery and reconciliation",
+    "difficulty": "HARD",
+    "question": "How do you prove a restored warehouse is ready?",
+    "answer": "Validate keys, balances, access, dependencies, recovery point and client connectivity before reopening writes.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Recovery and reconciliation",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.22)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-syn-20-q2",
+    "source": "Data Engineering 1200 — Azure Synapse Analytics",
+    "category": "DATABASE ARCHITECTURE",
+    "niche": "Recovery and reconciliation",
+    "difficulty": "HARD",
+    "question": "Is matching a total enough?",
+    "answer": "Different missing and duplicated rows can cancel out. Check keys, multiplicities and totals per currency.",
+    "domain": "Databases, SQL & Storage",
+    "subdomain": "Recovery and reconciliation",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Synapse Analytics (p.22)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=syn",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-01-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Factory components",
+    "difficulty": "MEDIUM",
+    "question": "What belongs in a linked service rather than a dataset?",
+    "answer": "Keep endpoint and authentication in the service. Parameterize the table or path in the dataset.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Factory components",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.3)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-01-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Factory components",
+    "difficulty": "MEDIUM",
+    "question": "Can two datasets reuse one linked service?",
+    "answer": "Yes. Keep endpoint credentials common and pass different authorized object paths to each dataset.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Factory components",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.3)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-02-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Runtime and connectivity",
+    "difficulty": "MEDIUM",
+    "question": "Which runtime reaches an on-premises database?",
+    "answer": "Deploy self-hosted nodes with a route to the source and outbound connectivity to required service endpoints.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Runtime and connectivity",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.4)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-02-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Runtime and connectivity",
+    "difficulty": "MEDIUM",
+    "question": "How do you protect against worker loss?",
+    "answer": "Add tested self-hosted nodes where supported and validate failover with a real copy.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Runtime and connectivity",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.4)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-03-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Parameters and state",
+    "difficulty": "MEDIUM",
+    "question": "Why does a loop sometimes copy the wrong file?",
+    "answer": "Parallel iterations share pipeline variables. Pass the current item as an immutable child parameter.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Parameters and state",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.5)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-03-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Parameters and state",
+    "difficulty": "MEDIUM",
+    "question": "How do you increment a pipeline variable?",
+    "answer": "Compute into a temporary variable first. Avoid concurrent updates to shared state.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Parameters and state",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.5)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-04-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "String expressions",
+    "difficulty": "MEDIUM",
+    "question": "When does interpolation change the output type?",
+    "answer": "An interpolated string is text. Use a whole expression when the target expects an integer or array.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "String expressions",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.6)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-04-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "String expressions",
+    "difficulty": "MEDIUM",
+    "question": "Why did a numeric setting become text?",
+    "answer": "Check whether interpolation coerced it. Use a full expression returning int.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "String expressions",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.6)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-05-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Types and collections",
+    "difficulty": "MEDIUM",
+    "question": "Why does coalesce return a blank value?",
+    "answer": "It skips null only. Use empty or trim if empty strings are also invalid.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Types and collections",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.7)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-05-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Types and collections",
+    "difficulty": "MEDIUM",
+    "question": "When is first unsafe?",
+    "answer": "Guard empty collections before accessing the first element.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Types and collections",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.7)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-06-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Branch logic",
+    "difficulty": "MEDIUM",
+    "question": "A missing property causes failure before fallback. Why?",
+    "answer": "A missing field access can fail evaluation. Check the object for that property before reading it.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Branch logic",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.8)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-06-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Branch logic",
+    "difficulty": "MEDIUM",
+    "question": "What if no branch matches a Switch?",
+    "answer": "Define a default branch that records the input and fails unsupported values.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Branch logic",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.8)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-07-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Dates and windows",
+    "difficulty": "MEDIUM",
+    "question": "Why should replay avoid utcNow for a source boundary?",
+    "answer": "The clock changes on retry. Reuse the recorded window so the input range remains reproducible.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Dates and windows",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.9)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-07-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Dates and windows",
+    "difficulty": "MEDIUM",
+    "question": "What does a UTC day miss?",
+    "answer": "A local business day can start on the prior UTC date. Convert both boundaries explicitly.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Dates and windows",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.9)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-08-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Dependencies and control",
+    "difficulty": "MEDIUM",
+    "question": "Why did a pipeline succeed after its copy failed?",
+    "answer": "An error handler can become the successful terminal path. Add an explicit Fail when the run must remain failed.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Dependencies and control",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.10)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-08-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Dependencies and control",
+    "difficulty": "MEDIUM",
+    "question": "How do you ensure cleanup runs?",
+    "answer": "Wire completion and any relevant skipped paths. Test failure as well as success.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Dependencies and control",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.10)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-09-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Lookup and metadata",
+    "difficulty": "MEDIUM",
+    "question": "When should you avoid returning the entire control table?",
+    "answer": "Lookup limits output to 5,000 rows and 4 MB. Page the control query or use smaller work queues.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Lookup and metadata",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.11)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-09-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Lookup and metadata",
+    "difficulty": "MEDIUM",
+    "question": "Should you list a huge folder every minute?",
+    "answer": "Prefer narrower dated paths, an event or a manifest to reduce enumeration work.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Lookup and metadata",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.11)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-10-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Orchestration at scale",
+    "difficulty": "MEDIUM",
+    "question": "Does batchCount guarantee the requested throughput?",
+    "answer": "It is a concurrency ceiling. Source quotas, sink capacity and runtime scheduling can limit actual parallelism.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Orchestration at scale",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.12)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-10-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Orchestration at scale",
+    "difficulty": "MEDIUM",
+    "question": "How do you handle nested fan-out?",
+    "answer": "Call a child pipeline for the inner loop. Bound total concurrency across both levels.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Orchestration at scale",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.12)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-11-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Copy configuration",
+    "difficulty": "HARD",
+    "question": "Why can an apparently successful copy lose records?",
+    "answer": "Inspect skipped rows, source filters and mappings. Require reconciliation before treating the copy as complete.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Copy configuration",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.13)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-11-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Copy configuration",
+    "difficulty": "HARD",
+    "question": "Does binary copy validate CSV types?",
+    "answer": "No. It transports bytes. Parse and validate in a separate structured step.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Copy configuration",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.13)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-12-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Copy performance",
+    "difficulty": "HARD",
+    "question": "Doubling DIUs leaves throughput flat. What next?",
+    "answer": "Compare source read, transfer and sink write time. Check database log pressure and source partition availability.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Copy performance",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.14)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-12-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Copy performance",
+    "difficulty": "HARD",
+    "question": "What happens with a skewed range key?",
+    "answer": "A single worker can dominate load time. Compare key histograms and use balanced source ranges.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Copy performance",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.14)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-13-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Incremental SQL loads",
+    "difficulty": "HARD",
+    "question": "A transaction commits late with a lower ID. Can an ID watermark miss it?",
+    "answer": "Yes. Prefer a commit-ordered change feed or overlap and reconcile recent records.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Incremental SQL loads",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.15)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-13-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Incremental SQL loads",
+    "difficulty": "HARD",
+    "question": "How do you capture hard deletes?",
+    "answer": "Use a retained change feed or explicit tombstones. A modified timestamp alone cannot see deleted rows.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Incremental SQL loads",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.15)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-14-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "File contracts",
+    "difficulty": "HARD",
+    "question": "Why can a nonempty folder still be incomplete?",
+    "answer": "An upstream writer may still be uploading files. Wait for a manifest and match expected names and sizes.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "File contracts",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.16)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-14-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "File contracts",
+    "difficulty": "HARD",
+    "question": "Can two files share a name?",
+    "answer": "Yes, in different directories. Preserve their relative path or construct a collision-free sink key.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "File contracts",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.16)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-15-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "REST and notifications",
+    "difficulty": "HARD",
+    "question": "How do you prevent infinite pagination?",
+    "answer": "Use a real terminal condition, cap requests and record repeated continuation tokens.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "REST and notifications",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.17)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-15-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "REST and notifications",
+    "difficulty": "HARD",
+    "question": "What status deserves a slower retry?",
+    "answer": "For throttling, honor server retry guidance and bound concurrency. Avoid retrying invalid input.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "REST and notifications",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.17)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-16-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Trigger design",
+    "difficulty": "HARD",
+    "question": "When is a tumbling window preferable to a schedule?",
+    "answer": "Choose stateful contiguous intervals when dependencies, retries and historical backfills matter.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Trigger design",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.18)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-16-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Trigger design",
+    "difficulty": "HARD",
+    "question": "How do you handle duplicate file events?",
+    "answer": "Deduplicate by object identity and version, recording completion atomically.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Trigger design",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.18)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-17-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Mapping flow expressions",
+    "difficulty": "HARD",
+    "question": "Why does a pipeline expression fail in Derived Column?",
+    "answer": "Mapping flows use a separate expression language. Use column references and dollar-prefixed flow parameters.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Mapping flow expressions",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.19)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-17-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Mapping flow expressions",
+    "difficulty": "HARD",
+    "question": "Why preserve a raw field after parsing?",
+    "answer": "A failed conversion may become null. Retain the source value for diagnosis and repair.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Mapping flow expressions",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.19)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-18-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Mapping flow transformations",
+    "difficulty": "HARD",
+    "question": "Why does a lookup multiply the output?",
+    "answer": "Multiple-match settings or a nonunique dimension may return several rows. Define deterministic match rules.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Mapping flow transformations",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.20)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-18-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Mapping flow transformations",
+    "difficulty": "HARD",
+    "question": "Is a generated key stable on rerun?",
+    "answer": "Only if the mapping persists or is deterministically reconstructed. Use business keys for reconciliation.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Mapping flow transformations",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.20)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-19-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Operations and retries",
+    "difficulty": "HARD",
+    "question": "When is retrying a write dangerous?",
+    "answer": "The sink may have committed before the response was lost. Check the batch ledger or use a stable upsert key.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Operations and retries",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.21)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-19-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Operations and retries",
+    "difficulty": "HARD",
+    "question": "When can a run be green but incomplete?",
+    "answer": "A tolerated skip or empty upstream result can still succeed. Gate on expected counts.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Operations and retries",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.21)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-20-q1",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Security and releases",
+    "difficulty": "HARD",
+    "question": "A deployment succeeds but the production trigger fails. Why?",
+    "answer": "Test the production identity, runtime binding and parameter overrides before restarting schedules.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Security and releases",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.22)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-adf-20-q2",
+    "source": "Data Engineering 1200 — Azure Data Factory",
+    "category": "ADF",
+    "niche": "Security and releases",
+    "difficulty": "HARD",
+    "question": "How do you test environment substitution?",
+    "answer": "Inspect the generated target resource names and run a synthetic copy to an isolated sink.",
+    "domain": "Data Pipelines & Ingestion",
+    "subdomain": "Security and releases",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure Data Factory (p.22)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=adf",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-01-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Git internals",
+    "difficulty": "MEDIUM",
+    "question": "What is the difference between staged and committed work?",
+    "answer": "The index is a candidate snapshot. A commit records that snapshot with metadata and parent history.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Git internals",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.3)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-01-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Git internals",
+    "difficulty": "MEDIUM",
+    "question": "How do you inspect the next commit?",
+    "answer": "Run git diff --cached and check git status for accidental untracked omissions.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Git internals",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.3)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-02-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Branching and recovery",
+    "difficulty": "MEDIUM",
+    "question": "Why revert a shared commit instead of resetting main?",
+    "answer": "Revert records a compensating commit and preserves history that other developers already use.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Branching and recovery",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.4)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-02-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Branching and recovery",
+    "difficulty": "MEDIUM",
+    "question": "Which branch strategy reduces merge conflicts?",
+    "answer": "Integrate small reviewed changes frequently. Keep incomplete functionality behind tested controls.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Branching and recovery",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.4)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-03-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Shell automation",
+    "difficulty": "MEDIUM",
+    "question": "Why did a broken producer appear successful?",
+    "answer": "Bash normally reports the last pipeline status. Use pipefail and inspect expected nonzero outcomes explicitly.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Shell automation",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.5)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-03-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Shell automation",
+    "difficulty": "MEDIUM",
+    "question": "Why quote command variables?",
+    "answer": "Unquoted values may split into multiple arguments or expand wildcard characters.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Shell automation",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.5)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-04-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Azure Pipelines YAML",
+    "difficulty": "MEDIUM",
+    "question": "Why does a job start before its sibling finishes?",
+    "answer": "Jobs without explicit dependencies can run concurrently if agents are available.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Azure Pipelines YAML",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.6)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-04-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Azure Pipelines YAML",
+    "difficulty": "MEDIUM",
+    "question": "Where do job files go after an agent changes?",
+    "answer": "Publish required build outputs explicitly. A later agent may have a separate workspace.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Azure Pipelines YAML",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.6)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-05-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Variables and templates",
+    "difficulty": "MEDIUM",
+    "question": "Why is a runtime value absent in template expansion?",
+    "answer": "Templates expand before scripts run. Use a named output and a runtime dependency expression.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Variables and templates",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.7)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-05-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Variables and templates",
+    "difficulty": "MEDIUM",
+    "question": "Why avoid secrets in template parameters?",
+    "answer": "Template expansion can expose parameter values in the compiled configuration. Use protected secret inputs.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Variables and templates",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.7)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-06-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Release gates",
+    "difficulty": "MEDIUM",
+    "question": "Can a YAML condition alone enforce production approval?",
+    "answer": "Administrators should protect the target environment and service connection with checks outside editable pipeline code.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Release gates",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.8)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-06-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Release gates",
+    "difficulty": "MEDIUM",
+    "question": "What prevents two simultaneous deployments?",
+    "answer": "Configure a protected exclusive lock and choose a queue policy that matches the release sequence.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Release gates",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.8)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-07-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Builds and artifacts",
+    "difficulty": "MEDIUM",
+    "question": "How do you prevent environment drift between test and production?",
+    "answer": "Build once, record integrity and provenance, then promote the verified artifact with separate environment settings.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Builds and artifacts",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.9)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-07-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Builds and artifacts",
+    "difficulty": "MEDIUM",
+    "question": "Is a checksum sufficient to prove origin?",
+    "answer": "Only if the expected value comes from a trusted source. Verify provenance independently.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Builds and artifacts",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.9)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-08-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Testing and supply chain",
+    "difficulty": "MEDIUM",
+    "question": "A scanner flags a transitive library. What next?",
+    "answer": "Identify the dependency owner, evaluate the affected runtime, update the parent or lockfile and rerun tests and scans.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Testing and supply chain",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.10)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-08-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Testing and supply chain",
+    "difficulty": "MEDIUM",
+    "question": "A credential was committed. Is deletion enough?",
+    "answer": "Revoke or rotate the exposed credential immediately and follow the incident process for history and logs.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Testing and supply chain",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.10)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-09-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Docker builds",
+    "difficulty": "MEDIUM",
+    "question": "Why does changing one Python file reinstall packages?",
+    "answer": "Copy dependency manifests before source code so application edits preserve the install layer.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Docker builds",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.11)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-09-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Docker builds",
+    "difficulty": "MEDIUM",
+    "question": "Why use a multi-stage container build?",
+    "answer": "Keep compilation dependencies out of the final runtime image and copy only required artifacts.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Docker builds",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.11)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-10-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Containers and registries",
+    "difficulty": "MEDIUM",
+    "question": "Why does the same tag run different code on two hosts?",
+    "answer": "Tags can move and caches can differ. Resolve and deploy a verified immutable digest.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Containers and registries",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.12)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-10-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Containers and registries",
+    "difficulty": "MEDIUM",
+    "question": "A process fails on a read-only root. Why?",
+    "answer": "Find legitimate temporary writes and provide a narrowly scoped writable mount.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Containers and registries",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.12)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-11-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Kubernetes objects",
+    "difficulty": "HARD",
+    "question": "A Service has no endpoints. Where do you start?",
+    "answer": "Compare its selector with pod labels, then inspect readiness and EndpointSlices in the same namespace.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Kubernetes objects",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.13)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-11-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Kubernetes objects",
+    "difficulty": "HARD",
+    "question": "Why isolate namespaces?",
+    "answer": "They separate names and many access controls. Enforce network and workload policies separately.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Kubernetes objects",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.13)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-12-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Kubernetes operations",
+    "difficulty": "HARD",
+    "question": "Why does a pod restart during initial model loading?",
+    "answer": "A liveness probe may fire before startup finishes. Add a measured startup budget and separate readiness.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Kubernetes operations",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.14)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-12-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Kubernetes operations",
+    "difficulty": "HARD",
+    "question": "Why can a healthy process receive no traffic?",
+    "answer": "A failed readiness probe can exclude it while liveness continues to pass.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Kubernetes operations",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.14)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-13-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Terraform workflow",
+    "difficulty": "HARD",
+    "question": "Why apply a saved plan instead of generating one after approval?",
+    "answer": "It binds deployment to reviewed actions. Protect the plan because it may include sensitive values.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Terraform workflow",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.15)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-13-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Terraform workflow",
+    "difficulty": "HARD",
+    "question": "What does exit code 2 mean in a detailed plan?",
+    "answer": "Pending changes were detected. A CI wrapper must distinguish this from a planning error.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Terraform workflow",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.15)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-14-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Terraform state and modules",
+    "difficulty": "HARD",
+    "question": "An address changes after refactoring. Must the resource be recreated?",
+    "answer": "Use a moved block mapping the old address to the new one and inspect the plan for replacement.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Terraform state and modules",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.16)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-14-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Terraform state and modules",
+    "difficulty": "HARD",
+    "question": "Does a sensitive output disappear from state?",
+    "answer": "No. Secure the backend, plans and logs independently of console masking.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Terraform state and modules",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.16)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-15-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Bicep and ARM",
+    "difficulty": "HARD",
+    "question": "What does an existing declaration do?",
+    "answer": "It references an existing resource for names, IDs or properties without creating a duplicate.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Bicep and ARM",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.17)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-15-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Bicep and ARM",
+    "difficulty": "HARD",
+    "question": "Why validate a template before applying it?",
+    "answer": "Catch invalid resource shapes and scope mismatches, then review live differences separately.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Bicep and ARM",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.17)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-16-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Ansible automation",
+    "difficulty": "HARD",
+    "question": "How do you verify idempotency?",
+    "answer": "Apply to disposable hosts twice. The second run should report no unintended changes. Check mode alone is insufficient.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Ansible automation",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.18)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-16-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Ansible automation",
+    "difficulty": "HARD",
+    "question": "Why prefer a handler for restarts?",
+    "answer": "It runs on actual change and can consolidate multiple notifications into a single restart.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Ansible automation",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.18)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-17-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Identity and networks",
+    "difficulty": "HARD",
+    "question": "A pipeline authenticates but receives a 403. What does that mean?",
+    "answer": "Confirm the active principal, resource scope and data-plane permissions. Authentication alone grants no resource action.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Identity and networks",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.19)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-17-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Identity and networks",
+    "difficulty": "HARD",
+    "question": "Why check the subscription before a deployment?",
+    "answer": "A valid identity can reach several environments. Confirm destination scope independently.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Identity and networks",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.19)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-18-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Database and data releases",
+    "difficulty": "HARD",
+    "question": "Can redeploying yesterday's DACPAC restore deleted values?",
+    "answer": "No. Review forward fixes or restore an isolated backup and reconcile data written after the deployment.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Database and data releases",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.20)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-18-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Database and data releases",
+    "difficulty": "HARD",
+    "question": "When do you remove an old column?",
+    "answer": "After every client stops using it, backfill parity is proven and the compatibility window closes.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Database and data releases",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.20)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-19-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Observability and SLOs",
+    "difficulty": "HARD",
+    "question": "Why use the 99th percentile alongside the mean?",
+    "answer": "A severe slowdown for one customer segment can disappear in an average. Segment by operation and release.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Observability and SLOs",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.21)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-19-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Observability and SLOs",
+    "difficulty": "HARD",
+    "question": "How much downtime does 99.9% allow?",
+    "answer": "A 30-day time-based window allows 43.2 minutes. A request-based objective uses failed events instead.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Observability and SLOs",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.21)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-20-q1",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Incident and recovery practice",
+    "difficulty": "HARD",
+    "question": "Should a failed release always trigger an immediate rollback?",
+    "answer": "Check data compatibility, side effects and migration reversibility. Prefer a forward repair if reversal would corrupt state.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Incident and recovery practice",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.22)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ops-20-q2",
+    "source": "Data Engineering 1200 — Azure DevOps and platform engineering",
+    "category": "DataOps & SDLC",
+    "niche": "Incident and recovery practice",
+    "difficulty": "HARD",
+    "question": "What makes rollback testable?",
+    "answer": "Record the exact previous version, compatibility assumptions, verification query and decision owner.",
+    "domain": "Compute & Orchestration",
+    "subdomain": "Incident and recovery practice",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — Azure DevOps and platform engineering (p.22)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ops",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-01-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Data contracts",
+    "difficulty": "MEDIUM",
+    "question": "What breaks if a producer silently changes units?",
+    "answer": "The schema may still pass. Validate units, ranges and distribution shifts before publishing features.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Data contracts",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.3)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-01-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Data contracts",
+    "difficulty": "MEDIUM",
+    "question": "What if a new optional field appears?",
+    "answer": "Record the schema change and keep the inference projection stable until the model is reviewed.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Data contracts",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.3)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-02-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Ingestion and lineage",
+    "difficulty": "MEDIUM",
+    "question": "How do you reproduce a model after the source changes?",
+    "answer": "Keep an immutable input snapshot, processing revision, dependency lock and exact split manifest.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Ingestion and lineage",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.4)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-02-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Ingestion and lineage",
+    "difficulty": "MEDIUM",
+    "question": "Is a file path an immutable data version?",
+    "answer": "No. Use a retained version or content digest together with the source location.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Ingestion and lineage",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.4)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-03-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Profiling and quality",
+    "difficulty": "MEDIUM",
+    "question": "Why can a global quality score hide a failure?",
+    "answer": "A small region can lose all labels while overall completeness stays high. Profile meaningful slices.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Profiling and quality",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.5)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-03-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Profiling and quality",
+    "difficulty": "MEDIUM",
+    "question": "Should every extreme value be removed?",
+    "answer": "Check the business case first. Fraud and outages can be rare but valid examples.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Profiling and quality",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.5)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-04-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Labels and leakage",
+    "difficulty": "MEDIUM",
+    "question": "A fraud model has perfect offline accuracy. What should you inspect?",
+    "answer": "Audit post-decision columns, overlapping entities, label maturity and transforms fitted before splitting.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Labels and leakage",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.6)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-04-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Labels and leakage",
+    "difficulty": "MEDIUM",
+    "question": "How do you validate an as-of join?",
+    "answer": "Sort on the time key and verify no matched feature became available after the prediction.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Labels and leakage",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.6)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-05-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Sampling and splits",
+    "difficulty": "MEDIUM",
+    "question": "When does a random row split overstate quality?",
+    "answer": "Repeated users or nearby events leak across folds. Hold out entire entities or later periods.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Sampling and splits",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.7)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-05-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Sampling and splits",
+    "difficulty": "MEDIUM",
+    "question": "What if records are irregularly spaced?",
+    "answer": "A row gap does not guarantee a fixed time gap. Split using explicit timestamp boundaries.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Sampling and splits",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.7)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-06-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Feature transformations",
+    "difficulty": "MEDIUM",
+    "question": "Why does fitting a scaler before splitting leak information?",
+    "answer": "The test distribution influences the fitted mean and variance. Fit only with training rows inside each fold.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Feature transformations",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.8)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-06-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Feature transformations",
+    "difficulty": "MEDIUM",
+    "question": "How should test-set outliers be scaled?",
+    "answer": "Apply the training transformation. Avoid recomputing bounds from evaluation data.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Feature transformations",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.8)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-07-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Feature pipelines",
+    "difficulty": "MEDIUM",
+    "question": "How do you prevent training and serving transformations diverging?",
+    "answer": "Version the fitted transformation chain with the model and replay identical examples through both interfaces.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Feature pipelines",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.9)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-07-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Feature pipelines",
+    "difficulty": "MEDIUM",
+    "question": "Can a preprocessing pipeline still leak?",
+    "answer": "Yes. A feature created using future events remains invalid even if the pipeline fits correctly.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Feature pipelines",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.9)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-08-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Feature stores",
+    "difficulty": "MEDIUM",
+    "question": "Why can a fresh feature still be incorrect historically?",
+    "answer": "It may include a later correction. Track both business event time and actual availability time.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Feature stores",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.10)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-08-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Feature stores",
+    "difficulty": "MEDIUM",
+    "question": "What if the online feature store is unavailable?",
+    "answer": "Use an approved fallback and track its frequency and outcome quality separately.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Feature stores",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.10)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-09-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Text preparation",
+    "difficulty": "MEDIUM",
+    "question": "Why preserve original document offsets?",
+    "answer": "Normalized text may change character positions. Citations need a stable map back to the source version.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Text preparation",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.11)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-09-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Text preparation",
+    "difficulty": "MEDIUM",
+    "question": "When is whitespace cleanup damaging?",
+    "answer": "It can destroy indentation or table layout. Preserve raw code and structured passages.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Text preparation",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.11)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-10-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Chunking strategy",
+    "difficulty": "MEDIUM",
+    "question": "How much extra embedding work does overlap add?",
+    "answer": "At size 500 and stride 400, long documents need about 25% more chunks. Compare retrieval gain with cost.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Chunking strategy",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.12)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-10-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Chunking strategy",
+    "difficulty": "MEDIUM",
+    "question": "What if a chunk loses its section title?",
+    "answer": "Attach the heading hierarchy as metadata or include it in the embedding input with a token budget.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Chunking strategy",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.12)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-11-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Embedding engineering",
+    "difficulty": "HARD",
+    "question": "Can vectors from two models share a similarity index?",
+    "answer": "Equal dimensions do not imply comparable geometry. Re-embed into a versioned index and switch queries together.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Embedding engineering",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.13)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-11-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Embedding engineering",
+    "difficulty": "HARD",
+    "question": "Should identical text share cached vectors?",
+    "answer": "Only for compatible preprocessing, model and input modes. Keep access decisions independent.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Embedding engineering",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.13)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-12-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Vector retrieval",
+    "difficulty": "HARD",
+    "question": "How do you check approximate search quality?",
+    "answer": "Compare returned IDs against exact neighbors for representative queries at the same k and access scope.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Vector retrieval",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.14)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-12-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Vector retrieval",
+    "difficulty": "HARD",
+    "question": "Why can the same neighbors have different scores?",
+    "answer": "Cosine, inner product and squared distance use different scales and order conventions.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Vector retrieval",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.14)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-13-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Hybrid retrieval",
+    "difficulty": "HARD",
+    "question": "Why avoid adding raw lexical and cosine scores?",
+    "answer": "Their scales differ. Rank fusion combines positions, or calibrate scores using relevance judgments.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Hybrid retrieval",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.15)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-13-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Hybrid retrieval",
+    "difficulty": "HARD",
+    "question": "Can a reranker recover a missing document?",
+    "answer": "Only candidates it receives can be reranked. Improve first-stage retrieval recall first.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Hybrid retrieval",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.15)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-14-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "RAG assembly",
+    "difficulty": "HARD",
+    "question": "How do you keep an answer traceable?",
+    "answer": "Return stable source IDs with exact supporting spans and verify each factual claim against authorized evidence.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "RAG assembly",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.16)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-14-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "RAG assembly",
+    "difficulty": "HARD",
+    "question": "Does a valid citation guarantee correctness?",
+    "answer": "No. The reference may exist while the quoted evidence fails to support the answer.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "RAG assembly",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.16)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-15-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Retrieval evaluation",
+    "difficulty": "HARD",
+    "question": "Can recall improve while the answer gets worse?",
+    "answer": "Extra passages can dilute useful context. Inspect rank, duplicates, answer correctness and context budget together.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Retrieval evaluation",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.17)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-15-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Retrieval evaluation",
+    "difficulty": "HARD",
+    "question": "How should empty relevance sets be evaluated?",
+    "answer": "Define a separate abstention task or document an explicit metric policy. Do not divide by zero.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Retrieval evaluation",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.17)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-16-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Model evaluation",
+    "difficulty": "HARD",
+    "question": "Why can 99% accuracy be useless?",
+    "answer": "A classifier that always predicts the majority class misses every positive when prevalence is 1%.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Model evaluation",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.18)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-16-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Model evaluation",
+    "difficulty": "HARD",
+    "question": "When is a threshold of 0.5 inappropriate?",
+    "answer": "Use validation costs, class prevalence and calibrated probabilities to choose an operating point.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Model evaluation",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.18)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-17-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Experiment tracking",
+    "difficulty": "HARD",
+    "question": "What is missing from a run that records only accuracy?",
+    "answer": "Capture the input snapshot, split, code revision, parameters, environment, slice metrics and model artifact.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Experiment tracking",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.19)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-17-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Experiment tracking",
+    "difficulty": "HARD",
+    "question": "How can you compare experiments fairly?",
+    "answer": "Keep the split, data snapshot, metric definition and preprocessing scope constant.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Experiment tracking",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.19)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-18-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Serving and monitoring",
+    "difficulty": "HARD",
+    "question": "What does drift establish without fresh labels?",
+    "answer": "It shows the input distribution changed. Quality impact still needs outcomes or representative labeled evaluation.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Serving and monitoring",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.20)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-18-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Serving and monitoring",
+    "difficulty": "HARD",
+    "question": "What if the baseline has empty histogram bins?",
+    "answer": "Use common bounds and a documented smoothing rule before taking ratios or logarithms.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Serving and monitoring",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.20)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-19-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Governance and safety",
+    "difficulty": "HARD",
+    "question": "Why is a prompt instruction insufficient for tenant isolation?",
+    "answer": "Enforce access in retrieval and storage. Recheck permissions for cached responses and cited documents.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Governance and safety",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.21)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-19-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Governance and safety",
+    "difficulty": "HARD",
+    "question": "Why include permission revision in the cache?",
+    "answer": "A previously allowed result can become unauthorized after group membership changes.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Governance and safety",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.21)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-20-q1",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Production architecture",
+    "difficulty": "HARD",
+    "question": "An embedding provider changes models. How do you migrate safely?",
+    "answer": "Build an isolated index, replay updates, compare held-out retrieval and latency, then switch encoder and index as one unit.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Production architecture",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.22)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
+  },
+  {
+    "id": "c1200-ai-20-q2",
+    "source": "Data Engineering 1200 — AI data engineering",
+    "category": "SYSTEM DESIGN",
+    "niche": "Production architecture",
+    "difficulty": "HARD",
+    "question": "What if the arrival rate exceeds service capacity?",
+    "answer": "The backlog cannot drain. Increase capacity, reduce input or apply controlled backpressure.",
+    "domain": "Analytics, BI & AI",
+    "subdomain": "Production architecture",
+    "sources": [
+      {
+        "title": "Data Engineering 1200 — AI data engineering (p.22)",
+        "url": "https://moderndataengineer.uk/curriculum-1200?track=ai",
+        "publisher": "Modern Data Engineer Curriculum 1200",
+        "evidenceType": "original-extension"
+      }
+    ]
   }
 ]
