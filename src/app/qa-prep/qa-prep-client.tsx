@@ -621,7 +621,7 @@ export function QaPrepClient({
     searchQuery.trim().length > 0;
 
   const currentTechObj = TECH_ECOSYSTEMS.find((e) => e.id === selectedTech);
-  const currentArchetypeObj = SCENARIO_ARCHETYPES.find((a) => a.id === selectedArchetype);
+  const _currentArchetypeObj = SCENARIO_ARCHETYPES.find((a) => a.id === selectedArchetype);
 
   const switchQaMode = (target: "bank" | "study" | "mock") => {
     setIsMockMode(target === "mock");

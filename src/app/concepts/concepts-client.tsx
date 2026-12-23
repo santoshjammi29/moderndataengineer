@@ -42,7 +42,7 @@ function resolveConceptViewMode(params: Pick<URLSearchParams, "get">): ConceptVi
 }
 
 
-function getCategoryTopicKey(cat: string): string {
+function _getCategoryTopicKey(cat: string): string {
   const c = cat.toLowerCase();
   if (c.includes("spark")) return "spark";
   if (c.includes("databricks")) return "databricks";

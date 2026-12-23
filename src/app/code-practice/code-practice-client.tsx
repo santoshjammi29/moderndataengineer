@@ -316,7 +316,7 @@ export function CodePracticeClient({
     });
   };
 
-  const copyCode = (code: string, id: string, e: React.MouseEvent) => {
+  const _copyCode = (code: string, id: string, e: React.MouseEvent) => {
     e.stopPropagation();
     navigator.clipboard.writeText(code);
     setCopiedId(id);

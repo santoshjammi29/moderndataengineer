@@ -496,7 +496,7 @@ export function DatabricksCodingClient({
     );
   }, [searchQuery]);
 
-  const totalFilteredCount = useMemo(() => {
+  const _totalFilteredCount = useMemo(() => {
     if (viewMode === "manual") return 8;
     if (viewMode === "cheatsheets") return filteredCards.length;
     if (viewMode === "d100") return filteredOperations.length;

@@ -88,7 +88,7 @@ export function DatabricksManualView() {
     }));
   };
 
-  const handleCopy = (text: string, key: string) => {
+  const _handleCopy = (text: string, key: string) => {
     navigator.clipboard.writeText(text);
     setCopiedKey(key);
     toast.success("Code copied to clipboard!");

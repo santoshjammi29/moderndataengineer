@@ -598,7 +598,7 @@ function GuidedLearningContent({ initialPaths, defaultTab = "topics" }: GuidedLe
       .filter((tier) => tier.topics.length > 0);
   }, [selectedDomain]);
 
-  const visibleTopics = useMemo(() => {
+  const _visibleTopics = useMemo(() => {
     return tieredTopics.flatMap((tier) => tier.topics);
   }, [tieredTopics]);
 

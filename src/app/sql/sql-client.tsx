@@ -708,7 +708,7 @@ export function SqlClient() {
 
   // Window Visualizer state
   const [partitionByDept, setPartitionByDept] = useState(true);
-  const [frameBoundMode, setFrameBoundMode] = useState<"unbounded" | "sliding" | "range">("unbounded");
+  const [_frameBoundMode, _setFrameBoundMode] = useState<"unbounded" | "sliding" | "range">("unbounded");
   const [selectedRecordId, setSelectedRecordId] = useState<number | null>(1);
 
   // Rosetta state

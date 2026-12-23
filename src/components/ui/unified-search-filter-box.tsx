@@ -180,7 +180,7 @@ export function UnifiedSearchFilterBox({
   }[themeAccent];
 
   // Helper to get active style for an option based on level accent
-  const getOptionActiveStyle = (
+  const _getOptionActiveStyle = (
     levelAccent?: "blue" | "purple" | "emerald" | "amber" | "cyan" | "indigo",
     optBadgeColor?: string
   ) => {
@@ -205,7 +205,7 @@ export function UnifiedSearchFilterBox({
     }
   };
 
-  const getDifficultyColor = (id: string, isSelected: boolean) => {
+  const _getDifficultyColor = (id: string, isSelected: boolean) => {
     if (!isSelected) {
       return "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]";
     }

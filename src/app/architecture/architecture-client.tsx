@@ -104,7 +104,7 @@ const FRAMEWORKS: { id: FrameworkKey; label: string; topicKey?: string; badgeCol
   { id: "pure_python", label: "Pure Python / AsyncIO", topicKey: "python", badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" },
 ];
 
-const PYTHON_LEVELS: { id: CodeLevel | "all"; label: string; desc: string }[] = [
+const _PYTHON_LEVELS: { id: CodeLevel | "all"; label: string; desc: string }[] = [
   { id: "all", label: "All Levels", desc: "Foundations to Enterprise Architect" },
   { id: "architect", label: "Architect", desc: "Zero-copy, lock-free, distributed engines" },
   { id: "advanced", label: "Advanced", desc: "Streaming, out-of-core, concurrency" },
@@ -753,7 +753,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
   }, []);
 
   // Distinct categories for System Scenarios (include architectureData so background shards update categories - MDE-09)
-  const categories = useMemo(() => {
+  const _categories = useMemo(() => {
     const set = new Set<string>();
     architectureData.forEach((item) => {
       if (item.category) set.add(item.category);
@@ -762,7 +762,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
   }, [architectureData]);
 
   // Distinct domains for Python Runbooks
-  const pyDomains = useMemo(() => {
+  const _pyDomains = useMemo(() => {
     const set = new Set<string>();
     pythonData.forEach((item) => {
       if (item.category) set.add(item.category);

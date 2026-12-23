@@ -242,7 +242,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
   const [selectedLexiconCat, _setSelectedLexiconCat] = useState<string>("all");
 
   // Curriculum State
-  const [selectedPhase, setSelectedPhase] = useState<number | "all">("all");
+  const [_selectedPhase, _setSelectedPhase] = useState<number | "all">("all");
   const [expandedLevels, setExpandedLevels] = useState<Set<string>>(new Set());
 
   const toggleLevelExpand = useCallback((id: string) => {
