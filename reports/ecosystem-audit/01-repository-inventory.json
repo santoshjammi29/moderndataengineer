@@ -1,0 +1,225 @@
+{
+  "generatedAt": "2026-12-25T03:31:02.599712+00:00",
+  "repositoryCount": 19,
+  "repositories": [
+    {
+      "name": ".github",
+      "path": "/Users/santosh/Documents/antigravity/.github",
+      "branch": "main",
+      "commit": "e7c772b",
+      "lastCommitDate": "2026-12-05 09:54:29 +0530",
+      "lastCommitSubject": "fix(security): reject path-traversal relative links and manifest paths escaping repo root",
+      "upstream": "origin/main",
+      "dirtyFileCount": 1,
+      "dirtyFiles": [
+        "M .github/workflows/security.yml"
+      ]
+    },
+    {
+      "name": "SantoshJammiProfile",
+      "path": "/Users/santosh/Documents/antigravity/SantoshJammiProfile",
+      "branch": "main",
+      "commit": "8f38190",
+      "lastCommitDate": "2026-12-25 00:11:43 +0530",
+      "lastCommitSubject": "fix(nav): add scroll padding and clear bottom overlap over cards on mobile",
+      "upstream": "origin/main",
+      "dirtyFileCount": 0,
+      "dirtyFiles": []
+    },
+    {
+      "name": "azure-cheat-sheet",
+      "path": "/Users/santosh/Documents/antigravity/azure-cheat-sheet",
+      "branch": "main",
+      "commit": "715168d",
+      "lastCommitDate": "2026-12-06 23:37:02 +0530",
+      "lastCommitSubject": "feat(whiteboards): sync reference-locked technical diagrams",
+      "upstream": "origin/main",
+      "dirtyFileCount": 0,
+      "dirtyFiles": []
+    },
+    {
+      "name": "azure-databricks-project-blueprints",
+      "path": "/Users/santosh/Documents/antigravity/azure-databricks-project-blueprints",
+      "branch": "fix/ecosystem-audit-p0-remediation",
+      "commit": "070ed58",
+      "lastCommitDate": "2026-12-06 23:37:03 +0530",
+      "lastCommitSubject": "feat(whiteboards): sync reference-locked technical diagrams",
+      "upstream": null,
+      "dirtyFileCount": 2,
+      "dirtyFiles": [
+        "M src/project2_realtime_fraud/alert_egress_idempotent.py",
+        "M tests/test_project2_fraud.py"
+      ]
+    },
+    {
+      "name": "codexcoderepo",
+      "path": "/Users/santosh/Documents/antigravity/codexcoderepo",
+      "branch": "main",
+      "commit": "3de492b",
+      "lastCommitDate": "2026-12-06 11:42:45 +0530",
+      "lastCommitSubject": "Initialize growth strategy, 10-week roadmap, and Week 01 Medallion launch kit",
+      "upstream": "origin/main",
+      "dirtyFileCount": 0,
+      "dirtyFiles": []
+    },
+    {
+      "name": "data-engineering-handbook",
+      "path": "/Users/santosh/Documents/antigravity/data-engineering-handbook",
+      "branch": "fix/ecosystem-audit-p0-remediation",
+      "commit": "ca7030f",
+      "lastCommitDate": "2026-12-25 08:54:03 +0530",
+      "lastCommitSubject": "fix(pyspark): add decision tree & remediation to runbook 07 and expect 7 runbooks",
+      "upstream": null,
+      "dirtyFileCount": 2,
+      "dirtyFiles": [
+        "M pyspark/labs/e2e_streaming_cdc_bronze_gold/cdc_pipeline.py",
+        "M pyspark/tests/test_e2e_projects.py"
+      ]
+    },
+    {
+      "name": "data-engineering-interview-handbook",
+      "path": "/Users/santosh/Documents/antigravity/data-engineering-interview-handbook",
+      "branch": "main",
+      "commit": "2529237",
+      "lastCommitDate": "2026-12-06 23:37:04 +0530",
+      "lastCommitSubject": "feat(whiteboards): sync reference-locked technical diagrams",
+      "upstream": "origin/main",
+      "dirtyFileCount": 0,
+      "dirtyFiles": []
+    },
+    {
+      "name": "data-system-design-handbook",
+      "path": "/Users/santosh/Documents/antigravity/data-system-design-handbook",
+      "branch": "main",
+      "commit": "0f09ed9",
+      "lastCommitDate": "2026-12-06 23:45:29 +0530",
+      "lastCommitSubject": "ci(workflows): update security and CI workflow configuration",
+      "upstream": "origin/main",
+      "dirtyFileCount": 0,
+      "dirtyFiles": []
+    },
+    {
+      "name": "databricks-handbook",
+      "path": "/Users/santosh/Documents/antigravity/databricks-handbook",
+      "branch": "main",
+      "commit": "b2db0d9",
+      "lastCommitDate": "2026-12-06 23:45:22 +0530",
+      "lastCommitSubject": "ci(workflows): update security and CI workflow configuration",
+      "upstream": "origin/main",
+      "dirtyFileCount": 0,
+      "dirtyFiles": []
+    },
+    {
+      "name": "dataops-cicd-handbook",
+      "path": "/Users/santosh/Documents/antigravity/dataops-cicd-handbook",
+      "branch": "main",
+      "commit": "96dc631",
+      "lastCommitDate": "2026-12-06 23:45:31 +0530",
+      "lastCommitSubject": "ci(workflows): update security and CI workflow configuration",
+      "upstream": "origin/main",
+      "dirtyFileCount": 0,
+      "dirtyFiles": []
+    },
+    {
+      "name": "dbt-handbook",
+      "path": "/Users/santosh/Documents/antigravity/dbt-handbook",
+      "branch": "main",
+      "commit": "a311e5f",
+      "lastCommitDate": "2026-12-06 23:37:05 +0530",
+      "lastCommitSubject": "feat(whiteboards): sync reference-locked technical diagrams",
+      "upstream": "origin/main",
+      "dirtyFileCount": 0,
+      "dirtyFiles": []
+    },
+    {
+      "name": "enterprise-banking-risk-alm-lakehouse",
+      "path": "/Users/santosh/Documents/antigravity/enterprise-banking-risk-alm-lakehouse",
+      "branch": "main",
+      "commit": "b1ff3cb",
+      "lastCommitDate": "2026-12-06 23:37:06 +0530",
+      "lastCommitSubject": "feat(whiteboards): sync reference-locked technical diagrams",
+      "upstream": "origin/main",
+      "dirtyFileCount": 0,
+      "dirtyFiles": []
+    },
+    {
+      "name": "github-repo-portal",
+      "path": "/Users/santosh/Documents/antigravity/github-repo-portal",
+      "branch": "main",
+      "commit": "2165276",
+      "lastCommitDate": "2026-11-26 15:42:15 +0530",
+      "lastCommitSubject": "chore: remove vercel references and update SantoshJammiProfile homepage to GitHub Pages",
+      "upstream": null,
+      "dirtyFileCount": 0,
+      "dirtyFiles": []
+    },
+    {
+      "name": "moderndataengineer",
+      "path": "/Users/santosh/Documents/antigravity/moderndataengineer",
+      "branch": "fix/ecosystem-audit-p0-remediation",
+      "commit": "b758869",
+      "lastCommitDate": "2026-12-25 08:54:03 +0530",
+      "lastCommitSubject": "chore(ci,docs): sync 95-whiteboard catalog, 27-PDF index, and ecosystem CI check",
+      "upstream": null,
+      "dirtyFileCount": 1,
+      "dirtyFiles": [
+        "M src/components/command-palette-modal.tsx"
+      ]
+    },
+    {
+      "name": "pyspark-handbook",
+      "path": "/Users/santosh/Documents/antigravity/pyspark-handbook",
+      "branch": "main",
+      "commit": "5611a42",
+      "lastCommitDate": "2026-12-06 23:45:25 +0530",
+      "lastCommitSubject": "ci(workflows): update security and CI workflow configuration",
+      "upstream": "origin/main",
+      "dirtyFileCount": 0,
+      "dirtyFiles": []
+    },
+    {
+      "name": "security-handbook",
+      "path": "/Users/santosh/Documents/antigravity/security-handbook",
+      "branch": "main",
+      "commit": "aae942b",
+      "lastCommitDate": "2026-12-06 23:37:07 +0530",
+      "lastCommitSubject": "feat(whiteboards): sync reference-locked technical diagrams",
+      "upstream": "origin/main",
+      "dirtyFileCount": 0,
+      "dirtyFiles": []
+    },
+    {
+      "name": "spark-experiments",
+      "path": "/Users/santosh/Documents/antigravity/spark-experiments",
+      "branch": "main",
+      "commit": "2e20092",
+      "lastCommitDate": "2026-12-06 23:37:08 +0530",
+      "lastCommitSubject": "feat(whiteboards): sync reference-locked technical diagrams",
+      "upstream": "origin/main",
+      "dirtyFileCount": 0,
+      "dirtyFiles": []
+    },
+    {
+      "name": "sql-handbook",
+      "path": "/Users/santosh/Documents/antigravity/sql-handbook",
+      "branch": "main",
+      "commit": "66660cb",
+      "lastCommitDate": "2026-12-06 23:45:27 +0530",
+      "lastCommitSubject": "ci(workflows): update security and CI workflow configuration",
+      "upstream": "origin/main",
+      "dirtyFileCount": 0,
+      "dirtyFiles": []
+    },
+    {
+      "name": "streaming-handbook",
+      "path": "/Users/santosh/Documents/antigravity/streaming-handbook",
+      "branch": "main",
+      "commit": "44a0f72",
+      "lastCommitDate": "2026-12-06 23:37:08 +0530",
+      "lastCommitSubject": "feat(whiteboards): sync reference-locked technical diagrams",
+      "upstream": "origin/main",
+      "dirtyFileCount": 0,
+      "dirtyFiles": []
+    }
+  ]
+}

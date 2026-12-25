@@ -1,0 +1,225 @@
+{
+  "method": "git grep -l for sibling repo name across 3 primary repos",
+  "dependencies": [
+    {
+      "from": "moderndataengineer",
+      "references": "data-engineering-handbook",
+      "file_count": 58,
+      "sample_files": [
+        "README.md",
+        "docs/architecture/06_enterprise_blueprints.md",
+        "docs/architecture/README.md",
+        "docs/cheatsheets/README.md",
+        "docs/content-expansion-plan.md",
+        "docs/interview_prep/pillars/15_apache_iceberg_deep_dive.md",
+        "docs/interview_prep/pillars/16_apache_flink_streaming.md",
+        "docs/interview_prep/pillars/17_trino_presto_duckdb.md",
+        "docs/interview_prep/pillars/18_genai_vector_lakehouse.md",
+        "docs/interview_prep/pillars/19_finops_compute_optimization.md"
+      ]
+    },
+    {
+      "from": "moderndataengineer",
+      "references": "azure-databricks-project-blueprints",
+      "file_count": 12,
+      "sample_files": [
+        "ROADMAP.md",
+        "TAXONOMY.md",
+        "docs/superpowers/plans/2026-12-08-three-repo-consolidation.md",
+        "docs/superpowers/specs/2026-12-08-three-repo-consolidation-design.md",
+        "ecosystem-manifest.json",
+        "public/ecosystem-manifest.json",
+        "scripts/portfolio_paths.py",
+        "scripts/sync_agents_guidelines.py",
+        "scripts/syndicate_ecosystem.py",
+        "scripts/verify_ecosystem_ci.py"
+      ]
+    },
+    {
+      "from": "data-engineering-handbook",
+      "references": "azure-databricks-project-blueprints",
+      "file_count": 13,
+      "sample_files": [
+        "data-system-design/interview-preparation/README.md",
+        "databricks/projects/blueprints/CONTRIBUTING.md",
+        "databricks/projects/blueprints/databricks.yml",
+        "databricks/projects/blueprints/docs/ROADMAP.md",
+        "databricks/projects/blueprints/docs/whiteboard_diagrams/README.md",
+        "databricks/projects/blueprints/manifest.json",
+        "databricks/projects/blueprints/src/project2_realtime_fraud/dlt_pipeline.sql",
+        "databricks/projects/blueprints/src/project3_warehouse_modernization/dlt_pipeline.sql",
+        "databricks/projects/blueprints/tests/test_project1_transformations.py",
+        "databricks/projects/blueprints/tests/test_project2_fraud.py"
+      ]
+    },
+    {
+      "from": "data-engineering-handbook",
+      "references": "moderndataengineer",
+      "file_count": 134,
+      "sample_files": [
+        "README.md",
+        "SECURITY.md",
+        "curriculum-1200/README.md",
+        "data-system-design/REFERENCE.md",
+        "data-system-design/docs/ROADMAP.md",
+        "data-system-design/docs/whiteboard_diagrams/README.md",
+        "data-system-design/docs/whiteboard_diagrams/companion-source-index.md",
+        "data-system-design/interview-preparation/CONTRIBUTING.md",
+        "data-system-design/interview-preparation/README.md",
+        "data-system-design/interview-preparation/cheatsheets/spark_architecture_and_tuning_cheatsheet.md"
+      ]
+    },
+    {
+      "from": "azure-databricks-project-blueprints",
+      "references": "moderndataengineer",
+      "file_count": 9,
+      "sample_files": [
+        "CONTRIBUTING.md",
+        "README.md",
+        "SECURITY.md",
+        "databricks.yml",
+        "docs/ROADMAP.md",
+        "docs/TAXONOMY.md",
+        "docs/archive/2026-11-industry_grade_audit_and_remediation_plan.md",
+        "docs/whiteboard_diagrams/README.md",
+        "topics/README.md"
+      ]
+    },
+    {
+      "from": "moderndataengineer",
+      "references": "pyspark-handbook",
+      "file_count": 16,
+      "sample_files": [
+        "ROADMAP.md",
+        "TAXONOMY.md",
+        "docs/content-expansion-plan.md",
+        "docs/superpowers/plans/2026-12-08-three-repo-consolidation.md",
+        "docs/superpowers/specs/2026-12-08-three-repo-consolidation-design.md",
+        "ecosystem-manifest.json",
+        "public/ecosystem-manifest.json",
+        "scripts/portfolio_paths.py",
+        "scripts/sync_agents_guidelines.py",
+        "scripts/syndicate_ecosystem.py"
+      ]
+    },
+    {
+      "from": "data-engineering-handbook",
+      "references": "pyspark-handbook",
+      "file_count": 22,
+      "sample_files": [
+        "data-system-design/docs/whiteboard_diagrams/companion-source-index.md",
+        "data-system-design/interview-preparation/README.md",
+        "databricks/azure-reference/scripts/interactive_shell.py",
+        "databricks/src/handbook/notebooks/explorer.py",
+        "dataops-cicd/README.md",
+        "dataops-cicd/docs/TAXONOMY.md",
+        "dataops-cicd/scripts/sync_manifest_and_indexes.py",
+        "docs/shared/TAXONOMY.md",
+        "pyspark/CONTRIBUTING.md",
+        "pyspark/docs/ROADMAP.md"
+      ]
+    },
+    {
+      "from": "azure-databricks-project-blueprints",
+      "references": "pyspark-handbook",
+      "file_count": 4,
+      "sample_files": [
+        "README.md",
+        "docs/ROADMAP.md",
+        "docs/TAXONOMY.md",
+        "topics/README.md"
+      ]
+    },
+    {
+      "from": "moderndataengineer",
+      "references": "databricks-handbook",
+      "file_count": 15,
+      "sample_files": [
+        "ROADMAP.md",
+        "TAXONOMY.md",
+        "docs/superpowers/plans/2026-12-08-three-repo-consolidation.md",
+        "docs/superpowers/specs/2026-12-08-three-repo-consolidation-design.md",
+        "ecosystem-manifest.json",
+        "public/ecosystem-manifest.json",
+        "scripts/portfolio_paths.py",
+        "scripts/sync_agents_guidelines.py",
+        "scripts/syndicate_ecosystem.py",
+        "scripts/verify_ecosystem_ci.py"
+      ]
+    },
+    {
+      "from": "data-engineering-handbook",
+      "references": "databricks-handbook",
+      "file_count": 27,
+      "sample_files": [
+        "data-system-design/docs/whiteboard_diagrams/companion-source-index.md",
+        "data-system-design/interview-preparation/README.md",
+        "databricks/.gitleaks.toml",
+        "databricks/CHANGELOG.md",
+        "databricks/README.md",
+        "databricks/azure-reference/scripts/interactive_shell.py",
+        "databricks/databricks.yml",
+        "databricks/docs/ROADMAP.md",
+        "databricks/docs/audit/COVERAGE_MATRIX.json",
+        "databricks/docs/audits/2026-11-structure-audit.md"
+      ]
+    },
+    {
+      "from": "azure-databricks-project-blueprints",
+      "references": "databricks-handbook",
+      "file_count": 5,
+      "sample_files": [
+        "README.md",
+        "docs/ROADMAP.md",
+        "docs/TAXONOMY.md",
+        "tests/test_project1_transformations.py",
+        "topics/README.md"
+      ]
+    },
+    {
+      "from": "moderndataengineer",
+      "references": "sql-handbook",
+      "file_count": 15,
+      "sample_files": [
+        "ROADMAP.md",
+        "TAXONOMY.md",
+        "docs/superpowers/plans/2026-12-08-three-repo-consolidation.md",
+        "docs/superpowers/specs/2026-12-08-three-repo-consolidation-design.md",
+        "ecosystem-manifest.json",
+        "public/ecosystem-manifest.json",
+        "scripts/portfolio_paths.py",
+        "scripts/sync_agents_guidelines.py",
+        "scripts/syndicate_ecosystem.py",
+        "scripts/verify_ecosystem_ci.py"
+      ]
+    },
+    {
+      "from": "data-engineering-handbook",
+      "references": "sql-handbook",
+      "file_count": 16,
+      "sample_files": [
+        "data-system-design/docs/whiteboard_diagrams/companion-source-index.md",
+        "data-system-design/interview-preparation/README.md",
+        "databricks/azure-reference/scripts/interactive_shell.py",
+        "databricks/src/handbook/notebooks/explorer.py",
+        "dataops-cicd/README.md",
+        "dataops-cicd/docs/TAXONOMY.md",
+        "dataops-cicd/scripts/sync_manifest_and_indexes.py",
+        "docs/shared/TAXONOMY.md",
+        "sql/REFERENCE.md",
+        "sql/dbt/README.md"
+      ]
+    },
+    {
+      "from": "azure-databricks-project-blueprints",
+      "references": "sql-handbook",
+      "file_count": 4,
+      "sample_files": [
+        "README.md",
+        "docs/ROADMAP.md",
+        "docs/TAXONOMY.md",
+        "topics/README.md"
+      ]
+    }
+  ]
+}

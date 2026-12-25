@@ -1,0 +1,91 @@
+{
+  "timestamp": "2026-12-25",
+  "branch": "fix/ecosystem-audit-p0-remediation",
+  "round": 3,
+  "checks": [
+    {
+      "repo": "moderndataengineer",
+      "command": "python3 scripts/analyze-content-duplication.py --apply-metadata",
+      "status": "PASS",
+      "summary": "3,466 records scanned; AST-aware scan caught 2,326 records in clusters >=10 (needs-correction) vs 2,296 normalized-only; 356 flagged needs-review; 2 remediated records tagged verified (arch-p2-t25-010 DLQ StructType schema fixed + arch-p3-t60-010); wrote content-review-queue.json"
+    },
+    {
+      "repo": "moderndataengineer",
+      "command": "npm run content:validate",
+      "status": "PASS",
+      "summary": "13,460 valid assets (2,176 concepts, 3,591 scenarios, 7,693 QA items), 0 errors"
+    },
+    {
+      "repo": "moderndataengineer",
+      "command": "npm run content:shard",
+      "status": "PASS",
+      "summary": "14,393 searchable items, search_catalog.json 7.17 MB, shards written to .build-artifacts/r2"
+    },
+    {
+      "repo": "moderndataengineer",
+      "command": "npx tsc --noEmit",
+      "status": "PASS",
+      "summary": "exit 0"
+    },
+    {
+      "repo": "moderndataengineer",
+      "command": "npm run lint",
+      "status": "PASS",
+      "summary": "exit 0 (pre-existing @typescript-eslint/no-explicit-any warnings only; 0 errors)"
+    },
+    {
+      "repo": "moderndataengineer",
+      "command": "npx vitest run",
+      "status": "PASS",
+      "summary": "74/74 test files passed, 579/579 tests passed in 6.17s; duplicate React key warning and breadcrumbs prefetch warning resolved"
+    },
+    {
+      "repo": "moderndataengineer",
+      "command": "npm run build",
+      "status": "PASS",
+      "summary": "content:validate + content:shard + next build --webpack (74/74 static pages) + opennextjs-cloudflare build (.open-next/worker.js) + check:no-pdfs (0 PDFs & 0 .webp Visual Atlas assets in public/ & .open-next/assets)"
+    },
+    {
+      "repo": "data-engineering-handbook",
+      "command": "JAVA_HOME=/opt/homebrew/opt/openjdk@17 uv run --with pyspark python3 pyspark/labs/e2e_skew_salting_benchmark/spark_skew_benchmark.py --rows 20000 --distribution null_heavy",
+      "status": "PASS",
+      "summary": "PySpark 4.3.0 local[*]: all 4 strategies reconciled (20,000 rows, 2,000,000 cents, 20,000 distinct payment_ids); executedPlan() captured AdaptiveSparkPlan isFinalPlan=true for aqe_skew_join (0.2111s) and isolated_hot_key_broadcast (0.2239s)"
+    },
+    {
+      "repo": "data-engineering-handbook",
+      "command": "uv run --with pillow python3 assets/whiteboards/ecosystem-reference/generate_group_a_whiteboards.py",
+      "status": "PASS",
+      "summary": "Generated 18 new WebPs (REF-04..REF-12, light + dark, 175-285 KB each) + 18 XML-validated SVGs; verified RIFF/WEBP 3840x2160; manifest.json updated to 24 total WebP assets; 3 visually inspected for layout/contrast/overlap"
+    },
+    {
+      "repo": "data-engineering-handbook",
+      "command": "uv run --with pytest pytest pyspark/tests/test_e2e_projects.py pyspark/tests/test_skew_benchmark.py -v",
+      "status": "PASS",
+      "summary": "13/13 passed (Round 2; Python files unchanged in Round 3)"
+    },
+    {
+      "repo": "azure-databricks-project-blueprints",
+      "command": "uv run --with pytest pytest tests/test_project2_fraud.py -v",
+      "status": "PASS",
+      "summary": "6/6 passed (Round 2; Python files unchanged in Round 3)"
+    },
+    {
+      "repo": "7 handbook/blueprint repos",
+      "command": "README extraction script + losslessness assertion + relative link ../ prefixing",
+      "status": "PASS",
+      "summary": "security-handbook (952->129), enterprise-banking-risk-alm-lakehouse (877->109), azure-databricks-project-blueprints (741->109), azure-cheat-sheet (1003->151), spark-experiments (523->92), streaming-handbook (467->130), dbt-handbook (472->130); 0 lines lost across all 7 repos"
+    }
+  ],
+  "remaining_warnings": [
+    "Pre-existing React mock warning (non-boolean prefetch={false}) in components.ticker.test.tsx and components.beginners-rail.test.tsx",
+    "Pre-existing @typescript-eslint/no-explicit-any warnings in eslint",
+    "OpenNext warning: Node.js middleware support is experimental in Cloudflare"
+  ],
+  "not_executed": [
+    "moderndataengineer Playwright E2E (npm run test:e2e)",
+    "Lighthouse / axe-core / live URL audits",
+    "Cluster-scale Spark benchmark beyond local[*]",
+    "Live Databricks Unity Catalog / SIEM / Jira / ServiceNow integration tests",
+    "Manual rewrite of the 2,326 needs-correction templated records in data_architecture.json"
+  ]
+}

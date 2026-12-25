@@ -1,0 +1,143 @@
+{
+  "generatedAt": "2026-12-25T03:31:02.667931+00:00",
+  "sourceFile": "src/data/json/data_architecture.json",
+  "totalRecords": 3466,
+  "recordsWithCodeBlocks": 3232,
+  "uniqueExactCodeHashes": 1313,
+  "uniqueNormalizedCodeHashes": 635,
+  "recordsInGroupsGe10Normalized": 2378,
+  "top10NormalizedGroups": [
+    {
+      "hash": "b16bfdc278c9",
+      "count": 400,
+      "sampleIds": [
+        "arch-p2-t21-001",
+        "arch-p2-t21-002",
+        "arch-p2-t21-003",
+        "arch-p2-t21-004",
+        "arch-p2-t21-005"
+      ],
+      "snippet": "# /production/lakehouse/p2_hardened_pattern_21_001.py\nfrom pyspark.sql import SparkSession\nfrom delta.tables import DeltaTable\nimport pyspark.sql.functions as F"
+    },
+    {
+      "hash": "f44b0bdab2db",
+      "count": 400,
+      "sampleIds": [
+        "arch-p3-t41-001",
+        "arch-p3-t41-002",
+        "arch-p3-t41-003",
+        "arch-p3-t41-004",
+        "arch-p3-t41-005"
+      ],
+      "snippet": "# /production/orchestration/p3_hardened_pattern.py\nfrom datetime import datetime, timedelta\nimport logging\n\nclass ResilientOrchestrationPipeline:\n    def __init"
+    },
+    {
+      "hash": "c4efbb3d31d7",
+      "count": 400,
+      "sampleIds": [
+        "arch-p4-t61-001",
+        "arch-p4-t61-002",
+        "arch-p4-t61-003",
+        "arch-p4-t61-004",
+        "arch-p4-t61-005"
+      ],
+      "snippet": "# /production/governance/p4_hardened_governance_pattern.py\nfrom dataclasses import dataclass\nimport hashlib\nimport hmac\nimport logging\n\n@dataclass\nclass Cryptog"
+    },
+    {
+      "hash": "5574301bd7f0",
+      "count": 400,
+      "sampleIds": [
+        "arch-p5-t81-001",
+        "arch-p5-t81-002",
+        "arch-p5-t81-003",
+        "arch-p5-t81-004",
+        "arch-p5-t81-005"
+      ],
+      "snippet": "# /production/ai_systems/p5_agentic_rag_hardened_pattern.py\nfrom dataclasses import dataclass, field\nfrom typing import List, Dict, Any, Optional\nimport numpy a"
+    },
+    {
+      "hash": "c0e4e5195e49",
+      "count": 400,
+      "sampleIds": [
+        "arch-p6-t101-001",
+        "arch-p6-t101-002",
+        "arch-p6-t101-003",
+        "arch-p6-t101-004",
+        "arch-p6-t101-005"
+      ],
+      "snippet": "# /production/systems_eng/p6_hardware_finops_dr_pattern.py\nfrom dataclasses import dataclass\nfrom typing import Dict, Any, Optional\nimport time\nimport logging\n\n"
+    },
+    {
+      "hash": "90b9a646ddd2",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t3-001",
+        "arch-p1-t3-002",
+        "arch-p1-t3-003",
+        "arch-p1-t3-004",
+        "arch-p1-t3-005"
+      ],
+      "snippet": "# /production/lakehouse/cdc/t3_reconstruct_pattern_001.py\nfrom pyspark.sql import SparkSession, DataFrame\nfrom pyspark.sql import functions as F\nfrom delta.tabl"
+    },
+    {
+      "hash": "239ca0d1491d",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t4-001",
+        "arch-p1-t4-002",
+        "arch-p1-t4-003",
+        "arch-p1-t4-004",
+        "arch-p1-t4-005"
+      ],
+      "snippet": "# /production/kafka/eos/t4_hardened_eos_handler_001.py\nfrom kafka import KafkaProducer, KafkaConsumer\nfrom kafka.errors import ProducerFenced, KafkaError\nimport"
+    },
+    {
+      "hash": "061be10349dc",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t5-001",
+        "arch-p1-t5-002",
+        "arch-p1-t5-003",
+        "arch-p1-t5-004",
+        "arch-p1-t5-005"
+      ],
+      "snippet": "# /production/flink/conf/flink-conf-rocksdb-hardened.yaml\n# Managed Off-Heap Memory Tuning for RocksDB\nstate.backend: embedded-rocksdb\nstate.backend.incremental"
+    },
+    {
+      "hash": "7e0bc5133140",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t6-001",
+        "arch-p1-t6-002",
+        "arch-p1-t6-003",
+        "arch-p1-t6-004",
+        "arch-p1-t6-005"
+      ],
+      "snippet": "# /production/lakehouse/tombstones/t6_tombstone_handler_001.py\nfrom pyspark.sql import DataFrame\nfrom delta.tables import DeltaTable\nimport pyspark.sql.function"
+    },
+    {
+      "hash": "10569d5dce1c",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t7-001",
+        "arch-p1-t7-002",
+        "arch-p1-t7-003",
+        "arch-p1-t7-004",
+        "arch-p1-t7-005"
+      ],
+      "snippet": "# /production/cdc/schema/t7_schema_evolution_sync_001.py\nfrom pyspark.sql import DataFrame\nfrom pyspark.sql.functions import from_json, col\n\ndef process_stream_"
+    }
+  ],
+  "spotChecks": {
+    "arch-p2-t25-010": {
+      "id": "arch-p2-t25-010",
+      "question": "Designing automated audit logging streaming Unity Catalog access telemetry into enterprise SIEM systems",
+      "codeHeader": "# /production/lakehouse/p2_hardened_pattern_25_010.py\nfrom pyspark.sql import SparkSession\nfrom delta.tables import DeltaTable\nimport pyspar"
+    },
+    "arch-p3-t60-010": {
+      "id": "arch-p3-t60-010",
+      "question": "Designing automated ticket creation and resolution workflows in Jira / ServiceNow driven by self-healing pipeline events",
+      "codeHeader": "# /production/orchestration/p3_hardened_pattern.py\nfrom datetime import datetime, timedelta\nimport logging\n\nclass ResilientOrchestrationPipe"
+    }
+  }
+}

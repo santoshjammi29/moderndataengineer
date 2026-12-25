@@ -26,4 +26,4 @@ Use `npm run dev` to try the affected route. For a change to navigation, test op
 
 ## Review generated output
 
-The [package scripts](package.json) define content, build and release commands. Review generated changes alongside their source. For publishing, use the [Cloudflare workflow](.github/workflows/deploy-cloudflare.yml) and the deployment instructions in the README.
+The [package scripts](package.json) define content, build and release commands. Review generated changes alongside their source. For publishing, use the [CI/CD workflow](.github/workflows/ci-cd.yml) and the deployment instructions in the README.

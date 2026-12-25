@@ -4,7 +4,7 @@ import { RollingTicker } from '@/components/dashboard/rolling-ticker'
 
 // Mock next/link since we're in jsdom
 vi.mock('next/link', () => ({
-  default: ({ href, children, ...props }: { href: string; children: React.ReactNode; [key: string]: unknown }) => (
+  default: ({ href, children, prefetch: _prefetch, ...props }: { href: string; children: React.ReactNode; prefetch?: boolean; [key: string]: unknown }) => (
     <a href={href} {...props}>{children}</a>
   ),
 }))

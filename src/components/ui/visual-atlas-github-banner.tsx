@@ -39,7 +39,7 @@ export function VisualAtlasGitHubBanner({
       <div className="flex flex-wrap gap-2">
         {VISUAL_ATLAS_REPO_LINKS.map((item) => (
           <a
-            key={item.url}
+            key={item.name}
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"

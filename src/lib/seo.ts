@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://moderndataengineer.uk";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
+const DEFAULT_CONTENT_MODIFIED = "2026-12-25T00:00:00.000Z";
 
 export interface PageMetadataOptions {
   title: string;
@@ -240,7 +241,7 @@ export function generateTechArticleSchema(options: {
     url: `${SITE_URL}${options.path.startsWith("/") ? options.path : `/${options.path}`}`,
     image: options.image || DEFAULT_OG_IMAGE,
     datePublished: options.datePublished || "2026-01-01T00:00:00Z",
-    dateModified: options.dateModified || new Date().toISOString(),
+    dateModified: options.dateModified || DEFAULT_CONTENT_MODIFIED,
     author: {
       "@type": "Person",
       name: "Santosh Jammi",
