@@ -51,12 +51,12 @@ export function WhiteboardThemeToggle({
           size === "sm" && "px-2.5 py-1 text-xs",
           size === "md" && "px-3 py-1.5 text-xs sm:text-sm",
           isDark
-            ? "bg-purple-700 text-white font-semibold shadow-xs"
+            ? "bg-purple-700 text-white font-semibold shadow-xs e-ink:bg-[#111111] e-ink:text-white e-ink:border e-ink:border-[#111111]"
             : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
         )}
         title="View in Dark Slate Blueprint mode"
       >
-        <Moon size={size === "xs" ? 11 : 13} className={isDark ? "text-purple-200" : "text-slate-400"} />
+        <Moon size={size === "xs" ? 11 : 13} className={isDark ? "text-purple-200 e-ink:text-white" : "text-slate-400 e-ink:text-[#111111]"} />
         {showLabel && <span>Dark Blueprint</span>}
       </button>
 
@@ -70,12 +70,12 @@ export function WhiteboardThemeToggle({
           size === "sm" && "px-2.5 py-1 text-xs",
           size === "md" && "px-3 py-1.5 text-xs sm:text-sm",
           !isDark
-            ? "bg-amber-700 text-white font-bold shadow-xs"
+            ? "bg-amber-700 text-white font-bold shadow-xs e-ink:bg-[#111111] e-ink:text-white e-ink:border e-ink:border-[#111111]"
             : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
         )}
         title="View in Light Whiteboard Canvas mode"
       >
-        <Sun size={size === "xs" ? 11 : 13} className={!isDark ? "text-amber-100" : "text-amber-400"} />
+        <Sun size={size === "xs" ? 11 : 13} className={!isDark ? "text-amber-100 e-ink:text-white" : "text-amber-400 e-ink:text-[#111111]"} />
         {showLabel && <span>Light Canvas</span>}
       </button>
 
