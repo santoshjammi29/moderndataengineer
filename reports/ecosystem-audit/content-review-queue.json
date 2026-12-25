@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-25T03:46:54.592562+00:00",
+  "generatedAt": "2026-12-25T04:48:09.858452+00:00",
   "sourceFile": "src/data/json/data_architecture.json",
   "summary": {
     "totalRecords": 3466,
-    "recordsWithCodeBlocks": 2801,
-    "uniqueExactCodeHashes": 988,
-    "uniqueNormalizedCodeHashes": 323,
-    "uniquePythonAstHashes": 224,
-    "astParsedOk": 2655,
-    "astSyntaxErrors": 146,
-    "recordsInNormalizedClustersGe10": 2296,
+    "recordsWithCodeBlocks": 3232,
+    "uniqueExactCodeHashes": 1314,
+    "uniqueNormalizedCodeHashes": 637,
+    "uniquePythonAstHashes": 242,
+    "astParsedOk": 2673,
+    "astSyntaxErrors": 90,
+    "recordsInNormalizedClustersGe10": 2376,
     "recordsInAstClustersGe10": 2326,
-    "flaggedNeedsCorrection": 2326,
-    "flaggedNeedsReview": 356,
+    "flaggedNeedsCorrection": 2406,
+    "flaggedNeedsReview": 398,
     "lowQuestionRelevanceLt025": 98,
     "remediatedVerified": 2
   },
@@ -128,6 +128,28 @@
       ]
     },
     {
+      "hash": "4163a74d5a60",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t12-001",
+        "arch-p1-t12-002",
+        "arch-p1-t12-003",
+        "arch-p1-t12-004",
+        "arch-p1-t12-005"
+      ]
+    },
+    {
+      "hash": "42e9123cba9e",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t5-001",
+        "arch-p1-t5-002",
+        "arch-p1-t5-003",
+        "arch-p1-t5-004",
+        "arch-p1-t5-005"
+      ]
+    },
+    {
       "hash": "5440403b5411",
       "count": 20,
       "sampleIds": [
@@ -158,28 +180,6 @@
         "arch-p1-t20-003",
         "arch-p1-t20-004",
         "arch-p1-t20-005"
-      ]
-    },
-    {
-      "hash": "70101ec3658a",
-      "count": 20,
-      "sampleIds": [
-        "arch-p1-t10-001",
-        "arch-p1-t10-002",
-        "arch-p1-t10-003",
-        "arch-p1-t10-004",
-        "arch-p1-t10-005"
-      ]
-    },
-    {
-      "hash": "74035abfb38a",
-      "count": 20,
-      "sampleIds": [
-        "arch-p1-t8-001",
-        "arch-p1-t8-002",
-        "arch-p1-t8-003",
-        "arch-p1-t8-004",
-        "arch-p1-t8-005"
       ]
     }
   ],
@@ -2894,11 +2894,5 @@
       "question": "Designing interactive investigation dashboards allowing security analysts to drill down into anomalous query executions"
     }
   ],
-  "fullQueueCount": 2682,
-  "appliedMetadataCounts": {
-    "needs-review": 356,
-    "needs-correction": 2326,
-    "dlq_schema_fixed": 1,
-    "remediated_tagged": 2
-  }
+  "fullQueueCount": 2804
 }

@@ -28,7 +28,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-CODE_BLOCK_RE = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.DOTALL | re.IGNORECASE)
+CODE_BLOCK_RE = re.compile(r"```([a-zA-Z0-9_+-]*)[ \t]*\n(.*?)```", re.DOTALL | re.IGNORECASE)
+PYTHON_LANGS = {"python", "py"}
 HEADING_RE = re.compile(r"^(#{1,4})\s+(.+?)\s*$", re.MULTILINE)
 WORD_RE = re.compile(r"[a-zA-Z][a-zA-Z0-9_]{2,}")
 
@@ -188,8 +189,9 @@ def analyze_records(records: list[dict[str, Any]]) -> dict[str, Any]:
         rid = str(rec.get("id", ""))
         question = str(rec.get("question", ""))
         answer = str(rec.get("answer", ""))
-        blocks = CODE_BLOCK_RE.findall(answer)
-        primary_code = max(blocks, key=len) if blocks else ""
+        raw_blocks = CODE_BLOCK_RE.findall(answer)
+        blocks = [(lang.lower(), code) for lang, code in raw_blocks if code.strip()]
+        primary_lang, primary_code = max(blocks, key=lambda item: len(item[1])) if blocks else ("", "")
 
         exact_hash = None
         norm_hash = None
@@ -202,12 +204,15 @@ def analyze_records(records: list[dict[str, Any]]) -> dict[str, Any]:
             norm_hash = sha12(normalize_code(primary_code))
             exact_groups[exact_hash].append(rid)
             norm_groups[norm_hash].append(rid)
-            ast_hash, ast_status = python_ast_signature(primary_code)
-            if ast_status == "ok" and ast_hash:
-                ast_parsed_ok += 1
-                ast_groups[ast_hash].append(rid)
-            elif ast_status == "syntax_error":
-                ast_syntax_errors += 1
+            if primary_lang in PYTHON_LANGS:
+                ast_hash, ast_status = python_ast_signature(primary_code)
+                if ast_status == "ok" and ast_hash:
+                    ast_parsed_ok += 1
+                    ast_groups[ast_hash].append(rid)
+                elif ast_status == "syntax_error":
+                    ast_syntax_errors += 1
+            else:
+                ast_status = f"skipped_non_python:{primary_lang or 'plain'}"
 
         tmpl = section_template_signature(answer)
         template_counts[tmpl] += 1
