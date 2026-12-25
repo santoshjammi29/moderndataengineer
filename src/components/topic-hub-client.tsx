@@ -73,6 +73,7 @@ export interface TopicHubProps {
 
 const HUB_NAV: Array<{ label: string; href: string }> = [
   { label: "Databricks", href: "/databricks" },
+  { label: "Snowflake", href: "/snowflake" },
   { label: "PySpark", href: "/spark-engine" },
   { label: "SQL", href: "/sql" },
   { label: "Python", href: "/python" },
@@ -304,7 +305,7 @@ export function TopicHubClient({
         {/* Interactive Mastery Pillars */}
         <section className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+            <h2 className="text-base font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
               {pillarsHeading}
             </h2>
             <div className="flex items-center gap-2 text-xs">
@@ -354,7 +355,7 @@ export function TopicHubClient({
         {/* Production Snippets */}
         {snippets.length > 0 && (
           <section className="space-y-3">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--muted-foreground)] flex items-center gap-1.5">
+            <h2 className="text-base font-semibold uppercase tracking-wide text-[var(--muted-foreground)] flex items-center gap-1.5">
               <Code2 className="w-4 h-4" aria-hidden="true" />
               Production Reference Snippets
             </h2>
@@ -400,7 +401,7 @@ export function TopicHubClient({
 
         {/* SEV-1 Incident Triage & Runbooks */}
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--muted-foreground)] flex items-center gap-1.5">
+          <h2 className="text-base font-semibold uppercase tracking-wide text-[var(--muted-foreground)] flex items-center gap-1.5">
             <AlertTriangle className="w-4 h-4 text-amber-600" aria-hidden="true" />
             SEV-1 Incident Triage &amp; Runbook Matrix
           </h2>
@@ -427,7 +428,7 @@ export function TopicHubClient({
         {/* Whiteboards */}
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+            <h2 className="text-base font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
               Architecture Whiteboards
             </h2>
             <Link
@@ -460,7 +461,7 @@ export function TopicHubClient({
         {/* Resources */}
         {resources.length > 0 && (
           <section className="space-y-3">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+            <h2 className="text-base font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
               Official Docs &amp; Primary Resources
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -474,7 +475,7 @@ export function TopicHubClient({
                 >
                   <div className="space-y-0.5 min-w-0">
                     {r.kind && (
-                      <div className="text-[10px] font-mono uppercase text-[var(--muted-foreground)]">
+                      <div className="text-[11px] font-mono uppercase text-[var(--muted-foreground)]">
                         {r.kind}
                       </div>
                     )}

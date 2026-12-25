@@ -24,6 +24,12 @@ const PRIMARY_ROUTES = [
   "/company-research",
   "/studio",
   "/security",
+  "/snowflake",
+  "/ai-rag",
+  "/fabric",
+  "/git-devops",
+  "/table-formats",
+  "/labs",
 ];
 
 const REDIRECT_CASES: Array<{ from: string; toPathname: string; toSearch?: string }> = [
@@ -323,6 +329,28 @@ const TAB_AND_VIEW_CASES: TabCase[] = [
   {
     url: "/whiteboards?tab=diagrams",
     expectedText: /Whiteboard/i,
+  },
+
+  // /snowflake & upgraded ecosystem hubs
+  {
+    url: "/snowflake",
+    expectedText: /Snowflake & Multi-Cloud Data Engineering/i,
+  },
+  {
+    url: "/ai-rag",
+    expectedText: /Production Agentic AI, Vector Cost & MLOps Workbench/i,
+  },
+  {
+    url: "/fabric",
+    expectedText: /DP-700 Fabric Data Engineering Exam Matrix/i,
+  },
+  {
+    url: "/git-devops",
+    expectedText: /Docker for Data Engineers/i,
+  },
+  {
+    url: "/table-formats",
+    expectedText: /Platform Comparison, Modeling \/ OLAP & 40 Data Engineering Terms/i,
   },
 ];
 

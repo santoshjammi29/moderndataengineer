@@ -25,6 +25,12 @@ const CONTRAST_ROUTES = [
   "/company-research",
   "/studio",
   "/security",
+  "/snowflake",
+  "/ai-rag",
+  "/fabric",
+  "/git-devops",
+  "/table-formats",
+  "/labs",
 ];
 
 interface ContrastIssue {
@@ -480,7 +486,19 @@ test.describe("Contrast (Gradient Badges & Open States) Across 4 Themes", () => 
       allIssues.push(...issues);
     }
 
-    // 5. Mobile Navigation Drawer at 375px
+    // 5. Snowflake Hub interactive tab state across all 4 themes
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/snowflake", { waitUntil: "networkidle" });
+    const snowparkTab = page.getByRole("tab", { name: /Snowpark Python \+ dbt-Snowflake Lab/i });
+    await expect(snowparkTab).toBeVisible();
+    await snowparkTab.click();
+    for (const theme of THEMES) {
+      await applyTheme(page, theme);
+      const issues = await auditContrastInPage(page, theme, "/snowflake", "snowflake-snowpark-tab");
+      allIssues.push(...issues);
+    }
+
+    // 6. Mobile Navigation Drawer at 375px
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/code-practice", { waitUntil: "networkidle" });
     const moreBtn = page.getByRole("button", { name: /Open More menu/i });

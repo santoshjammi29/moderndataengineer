@@ -143,7 +143,7 @@ export const RESOURCE_FOOTER_ITEMS: NavItem[] = [
     shortLabel: "Labs",
     href: "/labs",
     icon: Wrench,
-    pill: { text: "11", variant: "new" },
+    pill: { text: "12", variant: "new" },
     categoryColor: "emerald",
   },
   {
@@ -274,6 +274,16 @@ export const CURRICULUM_SECTIONS: NavGroup[] = [
           { id: "c1200-projects", label: "12 Projects", href: "/curriculum-1200?view=projects", icon: Database },
           { id: "c1200-labs", label: "12 Verified Labs", href: "/curriculum-1200?view=labs", icon: Sparkles },
         ],
+      },
+      {
+        id: "snowflake",
+        label: "Snowflake & Cloud",
+        shortLabel: "Snowflake",
+        href: "/snowflake",
+        icon: Cloud,
+        matches: ["/snowflake"],
+        pill: { text: "Multi-Cloud", variant: "new" },
+        categoryColor: "sky",
       },
       {
         id: "learning-stages",

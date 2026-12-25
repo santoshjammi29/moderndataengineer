@@ -2,17 +2,18 @@ import { Suspense } from "react";
 import dataConceptsJson from "@/data/json/data_concepts.json";
 import { TopicHubClient, type TopicConcept } from "@/components/topic-hub-client";
 import { GitRecoverySimulator } from "@/components/calculators/git-recovery-simulator";
+import { DockerDataLabCard } from "@/components/dataops/docker-data-lab-card";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Git Internals, Hooks & DevOps Scripting Hub",
   description:
-    "Git rebase, bisect, worktrees, conflict recovery, pre-push quality hooks, and safe Bash/Python/PowerShell DevOps automation.",
+    "Git rebase, bisect, worktrees, conflict recovery, pre-push quality hooks, Docker data engineering containers, and safe Bash/Python/PowerShell DevOps automation.",
   path: "/git-devops",
   ogImage: "/icon-512.png",
 });
 
-const PAT = /\b(git|rebase|bisect|cherry-pick|worktree|bash|shell|powershell|scripting|hook|merge conflict|branch|ci\/cd|gitops)\b/i;
+const PAT = /\b(git|rebase|bisect|cherry-pick|worktree|bash|shell|powershell|scripting|hook|merge conflict|branch|ci\/cd|gitops|docker|dockerfile|container|compose|distroless)\b/i;
 
 export default function GitDevopsPage() {
   const items = (dataConceptsJson as unknown as TopicConcept[]).filter((c) =>
@@ -65,6 +66,7 @@ export default function GitDevopsPage() {
           { id: "secret_scanning_defense_in_depth", title: "Secret Scanning Defense in Depth", note: "Pre-commit, pre-push, and server-side gitleaks controls." },
         ]}
         resources={[
+          { kind: "Hands-On Lab", label: "Docker for Data Engineers Lab", href: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/labs/docker_for_data_engineers" },
           { kind: "Official Docs", label: "Git Reference Manual (git-scm.com)", href: "https://git-scm.com/docs" },
           { kind: "Book", label: "Pro Git — Git Internals", href: "https://git-scm.com/book/en/v2/Git-Internals-Plumbing-and-Porcelain" },
           { kind: "Security", label: "Gitleaks Secret Scanning", href: "https://github.com/gitleaks/gitleaks" },
@@ -72,7 +74,12 @@ export default function GitDevopsPage() {
         ]}
         conceptsHeading="Git & DevOps Concepts"
         items={items}
-        interactiveSlot={<GitRecoverySimulator />}
+        interactiveSlot={
+          <div className="space-y-4">
+            <GitRecoverySimulator />
+            <DockerDataLabCard />
+          </div>
+        }
       />
     </Suspense>
   );

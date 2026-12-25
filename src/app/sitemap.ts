@@ -47,6 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/finops", changeFrequency: "weekly", priority: 0.85 },
     { path: "/resilience", changeFrequency: "weekly", priority: 0.85 },
     { path: "/databricks", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/snowflake", changeFrequency: "weekly", priority: 0.9 },
     { path: "/azure", changeFrequency: "weekly", priority: 0.85 },
     { path: "/system-design", changeFrequency: "weekly", priority: 0.9 },
     { path: "/interview", changeFrequency: "weekly", priority: 0.9 },

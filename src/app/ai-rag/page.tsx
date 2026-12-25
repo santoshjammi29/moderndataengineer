@@ -3,7 +3,7 @@ import dataConceptsJson from "@/data/json/data_concepts.json";
 import { AiRagClient, type AiConcept } from "./ai-rag-client";
 
 const AI_PATTERN =
-  /\b(rag|llm|genai|generative ai|agentic|embedding|vector search|vector index|vector database|mosaic ai|pgvector|hallucination|mcp|ai agent|copilot|openai|gemini|hitl|human-in-the-loop|prompt engineering|ai governance)\b/i;
+  /\b(rag|llm|genai|generative ai|agentic|embedding|vector search|vector index|vector database|mosaic ai|pgvector|hallucination|mcp|ai agent|copilot|openai|gemini|hitl|human-in-the-loop|prompt engineering|ai governance|langgraph|langchain|deep agent|vectorless|hybrid search|rerank|langsmith|llm gateway|guardrail|mlops|mlflow|dvc|model drift|data drift|qdrant|chroma)\b/i;
 
 export default function AiRagPage() {
   const allConcepts = dataConceptsJson as unknown as AiConcept[];

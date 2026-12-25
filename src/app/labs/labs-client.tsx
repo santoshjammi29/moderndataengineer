@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, Calculator, Cpu, Database, Gauge, GitBranch, GitMerge, Activity, Shield, ShieldCheck, Shuffle, Sparkles } from "lucide-react";
+import { ArrowRight, Calculator, Cpu, Database, Gauge, GitBranch, GitMerge, Activity, Shield, ShieldCheck, Shuffle, Snowflake, Sparkles } from "lucide-react";
 import { FinOpsCalculator } from "@/components/calculators/finops-calculator";
 import { QueueDrainCalculator } from "@/components/calculators/queue-drain-calculator";
 import { RpoRtoPlanner } from "@/components/calculators/rpo-rto-planner";
@@ -15,9 +15,11 @@ import { DbtSlimCiSimulator } from "@/components/calculators/dbt-slim-ci-simulat
 import { FabricCuEstimator } from "@/components/calculators/fabric-cu-estimator";
 import { CdcDedupePlayground } from "@/components/calculators/cdc-dedupe-playground";
 import { SchemaContractDiff } from "@/components/calculators/schema-contract-diff";
+import { SnowflakeWarehouseCalculator } from "@/components/calculators/snowflake-warehouse-calculator";
 
 const TOOLS = [
   { id: "finops", label: "FinOps & Photon", icon: Calculator, hub: "/finops", summary: "DBU cost, Photon break-even & effective unit cost per delivery." },
+  { id: "snowflake", label: "Snowflake Warehouse", icon: Snowflake, hub: "/snowflake", summary: "Virtual Warehouse XS–4XL credits, 60s AUTO_SUSPEND savings & multi-cluster scaling." },
   { id: "spark", label: "Spark Waves", icon: Cpu, hub: "/databricks", summary: "Executor-core alignment, wave efficiency & idle tail slots." },
   { id: "sql", label: "SQL Sargability", icon: Database, hub: "/sql", summary: "Live WHERE-clause detector for non-sargable anti-patterns." },
   { id: "streaming", label: "Queue Drain", icon: Activity, hub: "/streaming", summary: "Arrival vs service rate backlog buildup & recovery time." },
@@ -63,8 +65,8 @@ export function LabsClient() {
             Data Engineering Calculators &amp; Simulators
           </h1>
           <p className="text-sm sm:text-base text-[var(--muted-foreground)] max-w-3xl leading-relaxed text-pretty">
-            Test real production trade-offs directly in your browser — Photon break-even, Spark wave sizing,
-            streaming queue recovery, VertiPaq RAM, Fabric CUs, dbt Slim CI, SQL sargability, BCDR tiers, and Git recovery.
+            Test real production trade-offs directly in your browser — Photon break-even, Snowflake Virtual Warehouse credits,
+            Spark wave sizing, streaming queue recovery, VertiPaq RAM, Fabric CUs, dbt Slim CI, SQL sargability, BCDR tiers, and Git recovery.
           </p>
 
           <div className="flex items-center gap-1.5 overflow-x-auto pt-2 pb-1">
@@ -112,11 +114,22 @@ export function LabsClient() {
               <FinOpsCalculator />
             </section>
           )}
-          {(active === "all" || active === "spark") && (
+          {(active === "all" || active === "snowflake") && (
             <section className="space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-[var(--muted-foreground)]">{TOOLS[1].summary}</span>
                 <Link href={TOOLS[1].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
+                  Snowflake Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                </Link>
+              </div>
+              <SnowflakeWarehouseCalculator />
+            </section>
+          )}
+          {(active === "all" || active === "spark") && (
+            <section className="space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-[var(--muted-foreground)]">{TOOLS[2].summary}</span>
+                <Link href={TOOLS[2].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
                   Databricks Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
                 </Link>
               </div>
@@ -126,8 +139,8 @@ export function LabsClient() {
           {(active === "all" || active === "sql") && (
             <section className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[2].summary}</span>
-                <Link href={TOOLS[2].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
+                <span className="text-[var(--muted-foreground)]">{TOOLS[3].summary}</span>
+                <Link href={TOOLS[3].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
                   SQL Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
                 </Link>
               </div>
@@ -137,8 +150,8 @@ export function LabsClient() {
           {(active === "all" || active === "streaming") && (
             <section className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[3].summary}</span>
-                <Link href={TOOLS[3].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
+                <span className="text-[var(--muted-foreground)]">{TOOLS[4].summary}</span>
+                <Link href={TOOLS[4].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
                   Streaming Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
                 </Link>
               </div>
@@ -148,8 +161,8 @@ export function LabsClient() {
           {(active === "all" || active === "cdc") && (
             <section className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[4].summary}</span>
-                <Link href={TOOLS[4].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
+                <span className="text-[var(--muted-foreground)]">{TOOLS[5].summary}</span>
+                <Link href={TOOLS[5].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
                   Streaming Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
                 </Link>
               </div>
@@ -159,8 +172,8 @@ export function LabsClient() {
           {(active === "all" || active === "contracts") && (
             <section className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[5].summary}</span>
-                <Link href={TOOLS[5].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
+                <span className="text-[var(--muted-foreground)]">{TOOLS[6].summary}</span>
+                <Link href={TOOLS[6].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
                   Data Quality Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
                 </Link>
               </div>
@@ -170,8 +183,8 @@ export function LabsClient() {
           {(active === "all" || active === "bcdr") && (
             <section className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[6].summary}</span>
-                <Link href={TOOLS[6].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
+                <span className="text-[var(--muted-foreground)]">{TOOLS[7].summary}</span>
+                <Link href={TOOLS[7].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
                   Resilience Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
                 </Link>
               </div>
@@ -181,8 +194,8 @@ export function LabsClient() {
           {(active === "all" || active === "fabric") && (
             <section className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[7].summary}</span>
-                <Link href={TOOLS[7].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
+                <span className="text-[var(--muted-foreground)]">{TOOLS[8].summary}</span>
+                <Link href={TOOLS[8].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
                   Fabric Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
                 </Link>
               </div>
@@ -192,8 +205,8 @@ export function LabsClient() {
           {(active === "all" || active === "powerbi") && (
             <section className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[8].summary}</span>
-                <Link href={TOOLS[8].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
+                <span className="text-[var(--muted-foreground)]">{TOOLS[9].summary}</span>
+                <Link href={TOOLS[9].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
                   Power BI Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
                 </Link>
               </div>
@@ -203,8 +216,8 @@ export function LabsClient() {
           {(active === "all" || active === "dbt") && (
             <section className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[9].summary}</span>
-                <Link href={TOOLS[9].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
+                <span className="text-[var(--muted-foreground)]">{TOOLS[10].summary}</span>
+                <Link href={TOOLS[10].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
                   dbt Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
                 </Link>
               </div>
@@ -214,8 +227,8 @@ export function LabsClient() {
           {(active === "all" || active === "git") && (
             <section className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[10].summary}</span>
-                <Link href={TOOLS[10].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
+                <span className="text-[var(--muted-foreground)]">{TOOLS[11].summary}</span>
+                <Link href={TOOLS[11].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
                   Git &amp; DevOps Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
                 </Link>
               </div>

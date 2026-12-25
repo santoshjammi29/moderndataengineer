@@ -1,17 +1,18 @@
 import { Suspense } from "react";
 import dataConceptsJson from "@/data/json/data_concepts.json";
 import { TopicHubClient, type TopicConcept } from "@/components/topic-hub-client";
+import { PlatformAndTermsMatrix } from "@/components/comparisons/platform-and-terms-matrix";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Delta Lake, Apache Iceberg & Open Table Formats Hub",
   description:
-    "Deep dive into Delta Lake 3.2, Apache Iceberg, Hudi, Liquid Clustering, Deletion Vectors, CDF, and UniForm interoperability.",
+    "Deep dive into Delta Lake 3.2, Apache Iceberg, Hudi, UniForm, OBT vs Star Schema vs Data Vault 2.0, ClickHouse vs DuckDB vs Trino, and 40 Data Engineering terms.",
   path: "/table-formats",
   ogImage: "/icon-512.png",
 });
 
-const PAT = /\b(delta lake|iceberg|hudi|uniform|liquid clustering|z-order|deletion vector|cdf|change data feed|time travel|parquet|open table format|compaction|vacuum)\b/i;
+const PAT = /\b(delta lake|iceberg|hudi|uniform|liquid clustering|z-order|deletion vector|cdf|change data feed|time travel|parquet|open table format|compaction|vacuum|obt|one big table|star schema|data vault|clickhouse|mergetree|duckdb|trino)\b/i;
 
 export default function TableFormatsPage() {
   const items = (dataConceptsJson as unknown as TopicConcept[]).filter((c) =>
@@ -51,6 +52,7 @@ export default function TableFormatsPage() {
         ]}
         conceptsHeading="Table Format Concepts"
         items={items}
+        interactiveSlot={<PlatformAndTermsMatrix />}
       />
     </Suspense>
   );

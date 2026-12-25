@@ -5,6 +5,7 @@ import { ArrowRight, Compass } from "lucide-react";
 
 const TOPIC_HUBS = [
   { label: "Databricks", href: "/databricks", tag: "Lakehouse" },
+  { label: "Snowflake", href: "/snowflake", tag: "Multi-Cloud" },
   { label: "Apache Spark", href: "/spark-engine", tag: "Compute" },
   { label: "SQL & T-SQL", href: "/sql", tag: "Query" },
   { label: "Python", href: "/python", tag: "Code" },
@@ -27,7 +28,7 @@ const TOPIC_HUBS = [
   { label: "BCDR Resilience", href: "/resilience", tag: "RPO/RTO" },
   { label: "AI & RAG", href: "/ai-rag", tag: "LLM" },
   { label: "Interview Prep", href: "/interview", tag: "Mock" },
-  { label: "Interactive Labs", href: "/labs", tag: "11 Tools" },
+  { label: "Interactive Labs", href: "/labs", tag: "12 Tools" },
 ] as const;
 
 export function TopicHubsGrid() {
@@ -42,7 +43,7 @@ export function TopicHubsGrid() {
             id="topic-hubs-grid-heading"
             className="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)] text-balance"
           >
-            Explore all 24 engineering hubs
+            Explore all 25 engineering hubs
           </h2>
         </div>
         <Link
@@ -50,7 +51,7 @@ export function TopicHubsGrid() {
           href="/labs"
           className="inline-flex items-center gap-1 text-xs font-semibold text-sky-700 dark:text-sky-400 hover:underline whitespace-nowrap"
         >
-          <span>Open 11 interactive calculators</span>
+          <span>Open 12 interactive calculators</span>
           <ArrowRight size={12} aria-hidden="true" />
         </Link>
       </div>

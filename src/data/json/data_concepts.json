@@ -41635,5 +41635,382 @@
         "url": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns"
       }
     ]
+  },
+  {
+    "id": "mde-snowflake-virtual-warehouse-finops",
+    "term": "Snowflake Virtual Warehouse & Auto-Suspend FinOps",
+    "category": "MODERN LAKEHOUSE",
+    "difficulty": "EASY",
+    "definition": "Independent MPP compute clusters (XS–4XL) in Snowflake billed per-second after a 60-second minimum resume charge, governed by AUTO_SUSPEND and multi-cluster scaling policies.",
+    "explanation": "Decoupling compute from storage lets separate workloads run without contention. Setting AUTO_SUSPEND = 60 and AUTO_RESUME = TRUE avoids burning full 10-minute idle blocks across frequent wakeups, while SCALING_POLICY = 'ECONOMY' queues bursts briefly before adding clusters.",
+    "keyPoints": [
+      "Credits double per T-shirt tier (XS=1 cr/hr through 4XL=128 cr/hr)",
+      "Set AUTO_SUSPEND = 60 (never leave at 10-minute default for bursty BI)",
+      "Profile QUERY_HISTORY bytes_spilled_to_remote_storage before scaling up"
+    ]
+  },
+  {
+    "id": "mde-snowflake-snowpipe-streaming",
+    "term": "Snowpipe & Snowpipe Streaming",
+    "category": "MODERN LAKEHOUSE",
+    "difficulty": "MEDIUM",
+    "definition": "Serverless Snowflake ingestion pipelines: Snowpipe loads micro-batch staged files asynchronously via cloud events, while Snowpipe Streaming writes rows directly via SDK channels at sub-second latency.",
+    "explanation": "Snowpipe uses serverless compute triggered by S3/ADLS/GCS event notifications for file-based ingestion. Snowpipe Streaming (Java/Kafka/REST SDK) streams rows directly into Snowflake micro-partitions without intermediate stage files, pairing with Dynamic Tables for near-real-time Bronze-to-Silver pipelines.",
+    "keyPoints": [
+      "Snowpipe bills serverless compute + per-1,000-file overhead; avoid tiny <10 MB files",
+      "Snowpipe Streaming eliminates staging files for sub-second Kafka/Flink delivery",
+      "Combine with Dynamic Tables for declarative streaming transformations"
+    ]
+  },
+  {
+    "id": "mde-snowflake-dynamic-tables",
+    "term": "Snowflake Dynamic Tables (TARGET_LAG)",
+    "category": "MODERN LAKEHOUSE",
+    "difficulty": "HARD",
+    "definition": "Declarative SQL tables in Snowflake that automatically refresh incrementally to stay within a specified TARGET_LAG freshness SLA, analogous to Databricks Lakeflow Declarative Pipelines.",
+    "explanation": "Instead of manually managing Streams and Tasks DAGs, Dynamic Tables express target SQL and a lag SLA (e.g., TARGET_LAG = '5 minutes' or DOWNSTREAM). Keeping queries free of volatile functions like CURRENT_TIMESTAMP() ensures REFRESH_MODE = INCREMENTAL rather than falling back to FULL recomputation.",
+    "keyPoints": [
+      "TARGET_LAG = DOWNSTREAM chains Silver/Gold refreshes to consumer SLAs",
+      "Verify REFRESH_MODE = INCREMENTAL in DYNAMIC_TABLE_REFRESH_HISTORY",
+      "Avoid non-deterministic functions that force expensive FULL refreshes"
+    ]
+  },
+  {
+    "id": "mde-snowflake-snowpark-dbt-contracts",
+    "term": "Snowpark Python & dbt-Snowflake Contracts",
+    "category": "MODERN LAKEHOUSE",
+    "difficulty": "ARCHITECT",
+    "definition": "Server-side Python DataFrame and UDF execution inside Snowflake's sandboxed runtime paired with dbt incremental MERGE models and enforced schema contracts.",
+    "explanation": "Snowpark compiles Python DataFrame transformations into pushdown SQL executed directly on Virtual Warehouses without moving data out of Snowflake. Pairing Snowpark deterministic deduplication with dbt-Snowflake incremental models (merge_update_columns, cluster_by, and schema contracts) delivers production CI/CD parity.",
+    "keyPoints": [
+      "Snowpark lazy DataFrames push compute down to Virtual Warehouses",
+      "Enforce dbt model contracts and Slim CI state:modified+ checks in PRs",
+      "Pair with Apache Iceberg / Polaris Catalog for open lakehouse interoperability"
+    ]
+  },
+  {
+    "id": "mde-aws-glue-catalog-crawlers",
+    "term": "AWS Glue Data Catalog & Crawlers",
+    "category": "DATALAKE ARCHITECTURE",
+    "difficulty": "EASY",
+    "definition": "Serverless Hive-compatible metadata repository on AWS storing table schemas, S3 locations, and partitions queried by Athena, Glue ETL, EMR, and Redshift Spectrum.",
+    "explanation": "Glue Crawlers infer schemas and discover partitions across S3 Parquet/JSON prefixes, though production pipelines guard against silent breaking mutations using SchemaChangePolicy (UpdateBehavior/DeleteBehavior = LOG) or explicit IaC/Iceberg catalog definitions.",
+    "keyPoints": [
+      "Enable Glue groupFiles / groupSize to coalesce small S3 files during Spark reads",
+      "Persist Glue Job Bookmarks via transformation_ctx + job.commit()",
+      "Set SchemaChangePolicy DeleteBehavior = LOG to block accidental drops"
+    ]
+  },
+  {
+    "id": "mde-aws-athena-partition-projection",
+    "term": "Amazon Athena Partition Projection",
+    "category": "DATALAKE ARCHITECTURE",
+    "difficulty": "MEDIUM",
+    "definition": "Athena table configuration (`projection.enabled = true`) that computes S3 partition paths in memory from date/enum patterns instead of calling Glue GetPartitions.",
+    "explanation": "High-cardinality or multi-year daily partitioned tables with 100,000+ partitions suffer 20–60 seconds of Athena query planning latency querying the Glue Catalog. Partition Projection eliminates catalog partition lookups and MSCK REPAIR TABLE overhead entirely.",
+    "keyPoints": [
+      "Eliminates GetPartitions API bottlenecks and MSCK REPAIR TABLE runs",
+      "Supports date, integer, enum, and injected partition types",
+      "Pair with Athena Workgroups BytesScannedCutoffPerQuery for FinOps caps"
+    ]
+  },
+  {
+    "id": "mde-aws-kinesis-enhanced-fanout",
+    "term": "Amazon Kinesis Data Streams & Enhanced Fan-Out",
+    "category": "DATALAKE ARCHITECTURE",
+    "difficulty": "HARD",
+    "definition": "Real-time shard-based streaming service where Enhanced Fan-Out (EFO) gives each registered consumer a dedicated 2 MB/s HTTP/2 push pipe (~70 ms latency) instead of sharing 2 MB/s per shard.",
+    "explanation": "Standard GetRecords polling shares 2 MB/s per shard across all consumers, triggering ProvisionedThroughputExceededException when 2+ apps read concurrently. Producers avoid hot-shard throttling (1 MB/s or 1,000 rec/s per shard) using high-cardinality composite partition keys and KPL record aggregation.",
+    "keyPoints": [
+      "Shard write limit: 1 MB/s or 1,000 records/s; standard read: 2 MB/s shared",
+      "Use Lambda BisectBatchOnFunctionError + ReportBatchItemFailures for poison pills",
+      "Monitor GetRecords.IteratorAgeMilliseconds to detect consumer lag before retention expiry"
+    ]
+  },
+  {
+    "id": "mde-aws-step-functions-dea-c01",
+    "term": "AWS Step Functions Distributed Map & DEA-C01 Architecture",
+    "category": "DATALAKE ARCHITECTURE",
+    "difficulty": "ARCHITECT",
+    "definition": "Serverless workflow orchestration supporting up to 10,000 parallel child executions via Distributed Map over S3 object lists, `.sync` service integrations, and `.waitForTaskToken` HITL pauses.",
+    "explanation": "Aligned with AWS Certified Data Engineer - Associate (DEA-C01) domains: Standard Workflows run up to 1 year without polling charges using `.sync` integrations (Glue/Athena), while Distributed Map isolates child execution histories from the 25,000-event parent limit. Combine with Lake Formation Data Filters, S3 Bucket Keys, and sts:ExternalId trust policies.",
+    "keyPoints": [
+      "Distributed Map processes millions of S3 objects at up to 10,000 concurrency",
+      "Use S3 Gateway VPC Endpoints to eliminate NAT Gateway charges on Glue/EMR traffic",
+      "Enforce Lake Formation row/column filters and S3 Bucket Keys for KMS scale"
+    ]
+  },
+  {
+    "id": "mde-gcp-pubsub-dlq",
+    "term": "GCP Pub/Sub & Dead-Letter Topics",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "EASY",
+    "definition": "Globally distributed serverless messaging service in Google Cloud supporting at-least-once delivery, ordering keys, ack deadlines, and automated Dead-Letter Topics (DLQ).",
+    "explanation": "Publishers emit messages to topics while subscriptions pull or push independently. Configuring max_delivery_attempts routes poison-pill messages to a Dead-Letter Topic after repeated nacks/timeouts, preventing consumer head-of-line stalls.",
+    "keyPoints": [
+      "Ack deadlines and exponential retry backoff prevent duplicate storming",
+      "Ordering keys preserve FIFO per entity without single-partition throughput caps",
+      "Supports BigQuery and Cloud Storage native subscriptions with zero Dataflow glue"
+    ]
+  },
+  {
+    "id": "mde-gcp-cloud-composer",
+    "term": "Cloud Composer (Managed Airflow on GKE)",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "MEDIUM",
+    "definition": "Google Cloud's managed Apache Airflow service running schedulers, workers, and triggerers on GKE Autopilot with Workload Identity and deferrable operators.",
+    "explanation": "Cloud Composer 2/3 separates control-plane DAG parsing from autoscaling worker pods. Using deferrable (async) operators frees worker slots during long-running BigQuery/Dataproc polls, reducing GKE resource waste and scheduler bottlenecks.",
+    "keyPoints": [
+      "Use deferrable operators for BigQueryInsertJobOperator and Dataproc jobs",
+      "Bind Workload Identity instead of static JSON service-account keys",
+      "Keep top-level DAG Python files free of heavy network/SQL calls to protect DAG parsing"
+    ]
+  },
+  {
+    "id": "mde-gcp-dataflow-beam",
+    "term": "Google Cloud Dataflow & Apache Beam Windowing",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "HARD",
+    "definition": "Fully managed serverless stream and batch execution engine for Apache Beam pipelines featuring unified PCollection transforms, event-time watermarks, triggers, and Streaming Engine.",
+    "explanation": "Dataflow Runner v2 separates shuffle and streaming state off worker VMs into Streaming Engine, enabling horizontal autoscaling for late-arriving event-time windows (Fixed, Sliding, Session) over Pub/Sub and writing directly to BigQuery Storage Write API or Iceberg.",
+    "keyPoints": [
+      "Event-time watermarks + allowed_lateness handle out-of-order mobile/IoT streams",
+      "Streaming Engine offloads shuffle/state to managed backends for faster autoscaling",
+      "Directly analogous to Kafka + Apache Flink stateful stream processing"
+    ]
+  },
+  {
+    "id": "mde-gcp-bigquery-storage-write-slots",
+    "term": "BigQuery Storage Write API & Slot Reservations",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "ARCHITECT",
+    "definition": "High-throughput gRPC BigQuery ingestion API supporting exactly-once offset streams alongside BigQuery Editions autoscaling slot reservations and physical vs logical storage billing.",
+    "explanation": "BigQuery Storage Write API replaces legacy streaming inserts with lower cost, schema validation, and exactly-once committed/pending stream semantics. For FinOps, teams compare on-demand ($6.25/TiB scanned) against Standard/Enterprise/Enterprise Plus slot reservations and physical compressed storage billing.",
+    "keyPoints": [
+      "Storage Write API supports committed (low-latency) and pending (batch atomic) streams",
+      "Partition by ingestion/event date and cluster by up to 4 high-cardinality keys",
+      "Evaluate physical vs logical storage billing based on compression ratio and time-travel churn"
+    ]
+  },
+  {
+    "id": "mde-ai-vectorless-rag",
+    "term": "Vectorless RAG (BM25 & AST/Tree Retrieval)",
+    "category": "GENERAL DE",
+    "difficulty": "EASY",
+    "definition": "Retrieval pattern relying on lexical BM25/BM25F inverted indexes, SQL metadata filters, or AST/page-tree navigation without maintaining dense embedding vector databases.",
+    "explanation": "Vectorless RAG excels on exact identifiers, error codes, legal clauses, and structured documentation catalogs (such as MiniSearch BM25F) with zero embedding latency, zero vector RAM cost, and deterministic auditability.",
+    "keyPoints": [
+      "Zero embedding pipeline lag or vector index RAM overhead",
+      "Outperforms pure dense embeddings on exact IDs, table names, and error codes",
+      "Ideal baseline before adding dense vectors for semantic paraphrase recall"
+    ]
+  },
+  {
+    "id": "mde-ai-hybrid-search-rrf",
+    "term": "Hybrid Search with Reciprocal Rank Fusion (RRF)",
+    "category": "GENERAL DE",
+    "difficulty": "MEDIUM",
+    "definition": "Combining sparse lexical search (BM25) and dense vector HNSW search via Reciprocal Rank Fusion `RRF(d) = sum(1 / (k + r_i(d)))` followed by cross-encoder reranking.",
+    "explanation": "Lexical search catches exact keywords while dense vectors capture semantic synonyms. Because BM25 and cosine similarity scores sit on incompatible scales, RRF fuses rank positions cleanly (typically k=60) before a cross-encoder scores the top-K candidates.",
+    "keyPoints": [
+      "Pre-filter tenant ACLs and classification tags BEFORE vector/BM25 scoring",
+      "RRF avoids fragile min-max score normalization across disparate retrievers",
+      "Measure Recall@K and MRR offline to separate retrieval drops from LLM hallucination"
+    ]
+  },
+  {
+    "id": "py-concept-ai-langsmith-observability",
+    "term": "LangSmith Observability & Trace Evals",
+    "category": "PYTHON",
+    "difficulty": "MEDIUM",
+    "definition": "LLM application tracing and evaluation platform capturing per-step prompt, retrieval, tool-call, latency, and token-cost spans alongside dataset-driven regression evaluators.",
+    "explanation": "Production agentic workflows fail silently when retrieval recall degrades or retry loops balloon token spend. LangSmith spans expose exact bottleneck nodes and pair with frozen golden-set evaluators (faithfulness, groundedness, schema validity) in CI.",
+    "keyPoints": [
+      "Attributes token cost and p95 latency per LangGraph node and retriever call",
+      "Separates retrieval precision failures from synthesis/hallucination errors",
+      "Gates prompt and model upgrades against frozen golden datasets in CI"
+    ]
+  },
+  {
+    "id": "mde-ai-pgvector-chroma-qdrant",
+    "term": "pgvector vs Chroma vs Qdrant Quantization",
+    "category": "DATABASE ARCHITECTURE",
+    "difficulty": "HARD",
+    "definition": "Architectural and RAM cost trade-offs across pgvector (transactional Postgres HNSW), Chroma (developer collections), and Qdrant (payload filtering + scalar/binary quantization).",
+    "explanation": "An unquantized 1536-dim fp32 HNSW index requires ~9–10 GB RAM per 1M vectors (`dims * 4B * 1.5x` index overhead). Scalar int8 quantization cuts RAM by 4× and binary quantization cuts RAM by 32× with minimal Recall@10 loss when paired with oversampling and rescoring.",
+    "keyPoints": [
+      "pgvector wins when transactional SQL joins and Postgres RLS are mandatory",
+      "Qdrant scalar (int8) and binary (1-bit) quantization slash HNSW RAM bills 4x–32x",
+      "Always model total RAM = vectors * dims * bytes_per_dim * HNSW_overhead"
+    ]
+  },
+  {
+    "id": "mde-ai-llm-gateway-guardrails",
+    "term": "LLM Gateway Routing, Semantic Caching & Guardrails",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "HARD",
+    "definition": "Centralized AI proxy layer enforcing complexity-based model routing, cosine semantic caching, fallback circuit breakers, rate limits, and PII/prompt-injection guardrails.",
+    "explanation": "Routing simple classification/extraction to Tier-1 fast models and caching high-similarity queries (>= 0.95 cosine) cuts inference spend by 30–60%. Input/output guardrails redact PII, block prompt-injection overrides, and validate tool-call JSON schemas.",
+    "keyPoints": [
+      "Tiered routing reserves expensive reasoning models for complex escalations",
+      "Semantic cache hits bypass LLM inference for recurring analytical prompts",
+      "Circuit breakers and fallback providers protect SLAs during upstream outages"
+    ]
+  },
+  {
+    "id": "py-concept-ai-langgraph-deep-agents",
+    "term": "LangGraph StateGraph & Deep Agents HITL Checkpointing",
+    "category": "PYTHON",
+    "difficulty": "ARCHITECT",
+    "definition": "Cyclic stateful agent orchestration via LangGraph StateGraph using conditional reflection edges, PostgresSaver durable checkpoints, `interrupt_before` Human-in-the-Loop gates, and planner-executor-critic subgraphs.",
+    "explanation": "Unlike linear DAG chains, StateGraph persists typed state at every node transition so Deep Agents can decompose tasks, reflect on low-confidence retrieval, retry with bounded loops, and pause durably for human sign-off before high-risk mutations.",
+    "keyPoints": [
+      "Conditional edges enable bounded self-correction without infinite loops",
+      "PostgresSaver checkpoints support durable pause/resume across `interrupt_before`",
+      "Deep Agents isolate planner, executor, and critic roles with strict tool schemas"
+    ]
+  },
+  {
+    "id": "mde-ai-mlops-mlflow-dvc-drift",
+    "term": "MLOps Lifecycle: MLflow Model Registry, DVC & PSI Drift Monitoring",
+    "category": "GENERAL DE",
+    "difficulty": "ARCHITECT",
+    "definition": "End-to-end reproducible ML operations linking DVC content-addressed feature datasets to MLflow experiment tracking, `@challenger`/`@champion` registry aliases, and PSI/KS drift alerts.",
+    "explanation": "DVC pins training Parquet snapshots to Git commits via `dvc.yaml` hashes while MLflow logs parameters, metrics, and artifacts. In production, Population Stability Index (PSI >= 0.20) and Kolmogorov-Smirnov tests detect covariate/concept shift and trigger automated retraining.",
+    "keyPoints": [
+      "DVC guarantees byte-identical feature dataset lineage per Git SHA",
+      "MLflow aliases (`@challenger` -> `@champion`) decouple deployment from hardcoded versions",
+      "PSI < 0.10 stable; 0.10–0.20 moderate watch; >= 0.20 significant drift requiring retrain"
+    ]
+  },
+  {
+    "id": "mde-dbx-free-edition-genie",
+    "term": "Databricks Free Edition & Genie AI/BI Spaces",
+    "category": "DATABRICKS",
+    "difficulty": "EASY",
+    "definition": "Zero-cost Databricks Serverless workspace tier supporting Medallion Lakehouse prototyping, AI/BI dashboards, and conversational Genie spaces backed by curated SQL instructions.",
+    "explanation": "Databricks Free Edition provides serverless SQL/Spark compute for end-to-end Bronze-to-Gold pipelines without cloud VM setup. Configuring Genie spaces with explicit business definitions, table comments, and sample SQL yields accurate natural-language BI over Star Schema or OBT Gold tables.",
+    "keyPoints": [
+      "Serverless compute eliminates manual cluster provisioning for prototyping",
+      "Curate Unity Catalog column comments and Genie instructions to prevent metric drift",
+      "Pair with AI/BI Dashboards for governed self-service analytics"
+    ]
+  },
+  {
+    "id": "mde-dbx-lakeflow-designer",
+    "term": "Lakeflow Designer & Declarative Streaming Expectations",
+    "category": "DATABRICKS",
+    "difficulty": "MEDIUM",
+    "definition": "Visual DAG authoring layer generating declarative Lakeflow Declarative Pipelines (DLT) SQL/Python code with built-in data quality expectations (`EXPECT OR DROP` / quarantine) and Auto Loader ingestion.",
+    "explanation": "Lakeflow Designer bridges low-code visual pipeline design and Git-versioned declarative engineering. Pipelines automatically resolve table dependencies, manage streaming checkpoints from cloud queues (SQS/S3, Event Hubs, Kafka), and isolate invalid records into quarantine tables.",
+    "keyPoints": [
+      "Generates clean declarative SQL/Python rather than opaque proprietary blobs",
+      "Expectations support warn, drop (`EXPECT OR DROP`), or fail-on-violation policies",
+      "Seamlessly integrates Auto Loader `cloudFiles` and serverless vertical/horizontal autoscaling"
+    ]
+  },
+  {
+    "id": "mde-modeling-one-big-table",
+    "term": "One Big Table (OBT) Denormalized Modeling",
+    "category": "DATABASE ARCHITECTURE",
+    "difficulty": "MEDIUM",
+    "definition": "Analytical modeling pattern joining fact measures and dimension attributes into a single wide denormalized columnar table to eliminate runtime joins in BI, Genie, and OLAP engines.",
+    "explanation": "Columnar Parquet/Delta encoding compresses repeated dimension strings well via dictionary encoding, trading storage amplification for zero-join scan speed. However, OBT requires strict grain discipline to avoid double-counting header measures when line-item rows repeat.",
+    "keyPoints": [
+      "Zero runtime joins maximize scan speed for ClickHouse, DuckDB, and Databricks Genie",
+      "Higher storage amplification and backfill cost when slow dimensions change",
+      "Star Schema remains safer for multi-fact conformed metrics and Power BI Direct Lake"
+    ]
+  },
+  {
+    "id": "mde-modeling-data-vault-2",
+    "term": "Data Vault 2.0 (Hubs, Links & Satellites)",
+    "category": "DATABASE ARCHITECTURE",
+    "difficulty": "HARD",
+    "definition": "Insert-only enterprise modeling architecture separating immutable business keys (Hubs), many-to-many relationships (Links), and time-tracked descriptive attributes (Satellites).",
+    "explanation": "Data Vault 2.0 absorbs upstream schema drift and enables parallel multi-source loading without cascading foreign-key locks, making it strong for regulated banking/auditability. Because raw vault joins are expensive for BI, Business Vault PIT (Point-in-Time) and Bridge tables expose Star Schemas downstream.",
+    "keyPoints": [
+      "Hash keys allow deterministic parallel loading of Hubs, Links, and Satellites",
+      "100% insert-only full historical audit trail by default",
+      "Materialize PIT/Bridge tables into Gold Star Schemas before BI consumption"
+    ]
+  },
+  {
+    "id": "mde-olap-clickhouse-mergetree",
+    "term": "ClickHouse MergeTree & Sparse Primary Index Granules",
+    "category": "DATABASE ARCHITECTURE",
+    "difficulty": "HARD",
+    "definition": "High-throughput columnar OLAP storage engine (`MergeTree`, `ReplacingMergeTree`, `AggregatingMergeTree`) storing a sparse primary index pointer once every 8,192-row granule.",
+    "explanation": "Unlike B-Tree row stores, ClickHouse keeps its primary index in RAM by indexing only granule boundaries (`index_granularity = 8192`) sorted by `ORDER BY`. Picking leading `ORDER BY` columns from low-to-high cardinality aligned to `WHERE` filters yields sub-second scans over billions of rows.",
+    "keyPoints": [
+      "Sparse index fits in RAM even for multi-billion-row tables",
+      "`ReplacingMergeTree` deduplicates asynchronously on background merges (use `FINAL` or `argMax` for exact reads)",
+      "Contrast with DuckDB (in-process single-node) and Trino (federated MPP over Iceberg/S3)"
+    ]
+  },
+  {
+    "id": "mde-olap-clickhouse-projections-vs-mv",
+    "term": "ClickHouse Projections vs Materialized Views",
+    "category": "DATABASE ARCHITECTURE",
+    "difficulty": "ARCHITECT",
+    "definition": "Two acceleration primitives in ClickHouse: incremental write-time Materialized Views (triggering inserts into target summary tables) vs transparent query-time Projections (alternate sort orders stored per part).",
+    "explanation": "ClickHouse Materialized Views act as insert triggers computing incremental aggregates (`AggregatingMergeTree`) into a separate target table queried explicitly or via state combinators (`-State`/`-Merge`). Projections live inside the source table's parts with an alternate `ORDER BY`, allowing the optimizer to rewrite queries transparently without changing SQL.",
+    "keyPoints": [
+      "Materialized Views transform/aggregate on INSERT and decouple target retention",
+      "Projections maintain alternate sort orders inside parts for transparent query speedup",
+      "Watch join memory (`max_bytes_in_join`, `partial_merge`) and Distributed sharding keys"
+    ]
+  },
+  {
+    "id": "mde-fabric-eventstream-windowing",
+    "term": "Fabric Eventstream Windowing (Tumbling, Hopping, Sliding, Session)",
+    "category": "FABRIC",
+    "difficulty": "MEDIUM",
+    "definition": "Real-Time Intelligence streaming time-window aggregations in Microsoft Fabric Eventstream / Eventhouse supporting Tumbling, Hopping, Sliding, Session, and Snapshot windows.",
+    "explanation": "TumblingWindow produces disjoint fixed intervals; HoppingWindow produces overlapping rolling intervals; SlidingWindow emits only when events enter/exit; SessionWindow groups bursts separated by inactivity gaps; SnapshotWindow groups events with identical timestamps.",
+    "keyPoints": [
+      "Aligned to DP-700 Real-Time Intelligence streaming ingestion & KQL processing",
+      "Pair with Data Activator / Reflex alerts on threshold breaches",
+      "Choose SessionWindow for clickstream/IoT bursts and HoppingWindow for rolling SLAs"
+    ]
+  },
+  {
+    "id": "mde-fabric-database-mirroring",
+    "term": "Fabric Database Mirroring (Azure SQL, Snowflake, Cosmos DB)",
+    "category": "FABRIC",
+    "difficulty": "HARD",
+    "definition": "Zero-ETL continuous replication in Microsoft Fabric synchronizing operational Azure SQL DB, Snowflake, and Cosmos DB tables directly into OneLake Delta Parquet.",
+    "explanation": "Mirroring eliminates brittle custom CDC pipelines and source-system query overhead by replicating transaction logs/change feeds continuously into OneLake, immediately exposing mirrored tables to Fabric Warehouse SQL endpoints, Spark Notebooks, and Power BI Direct Lake.",
+    "keyPoints": [
+      "Zero-ETL near-real-time Delta Parquet sync inside OneLake",
+      "Select Mirroring for zero-copy operational sync vs Copy Activity for batch transforms",
+      "Dataflow Gen2 suits low-code Power Query (<50M rows); Notebooks suit multi-TB Spark ETL"
+    ]
+  },
+  {
+    "id": "mde-fabric-ols-rls-cls",
+    "term": "Fabric Governance: OLS, RLS & CLS Security Matrix",
+    "category": "FABRIC",
+    "difficulty": "ARCHITECT",
+    "definition": "Defense-in-depth access control in Microsoft Fabric combining Workspace Roles, OneLake item RBAC, Object-Level Security (OLS), Row-Level Security (RLS), and Column-Level Security (CLS).",
+    "explanation": "DP-700 governance requires layering coarse Workspace Roles (Admin/Member/Contributor/Viewer) with OneLake folder permissions and SQL/Semantic Model controls: OLS hides restricted tables, RLS enforces `CREATE SECURITY POLICY` row predicates per identity, and CLS + Dynamic Data Masking protect PII columns without duplicating datasets.",
+    "keyPoints": [
+      "Workspace Viewer + OneLake RBAC isolates Lakehouse /Tables vs /Files access",
+      "OLS denies table/column visibility in metadata; RLS filters rows dynamically",
+      "CLS + Dynamic Data Masking guard SSN/email columns on Warehouse & SQL Analytics Endpoints"
+    ]
+  },
+  {
+    "id": "mde-dataops-docker-multistage-nonroot",
+    "term": "Multi-Stage Non-Root Distroless Container for Data Pipelines",
+    "category": "GENERAL DE",
+    "difficulty": "MEDIUM",
+    "definition": "Hardened container build pattern compiling Python dependencies in a builder stage and copying artifacts into a slim/distroless runtime stage running as non-root UID 10001.",
+    "explanation": "Stripping compilers (`gcc`, build headers) from the final image reduces CVE surface and image pull times. Pairing `USER 10001:10001`, `PYTHONDONTWRITEBYTECODE=1`, Compose internal bridge networks, named volumes, and explicit memory/CPU limits prevents OOM storms on shared runners.",
+    "keyPoints": [
+      "Pin base Python/Postgres tags rather than floating `:latest`",
+      "Run ETL workers as unprivileged `USER 10001:10001` with `HEALTHCHECK`",
+      "Isolate Postgres on `internal: true` Compose bridge networks with resource caps"
+    ]
   }
 ]

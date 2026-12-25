@@ -1537,7 +1537,7 @@ code:not(pre code) {
   color: #111111 !important; /* Deep carbon black ink */
 }
 
-/* E-Ink: Protect white text on buttons, badges, and dark containers */
+/* E-Ink: Protect white text on buttons, badges, and dark containers (skip elements stripped by e-ink:bg-transparent or overridden by e-ink:text-*) */
 .e-ink :where(
   button[class*="bg-"],
   a[class*="bg-"],
@@ -1567,7 +1567,7 @@ code:not(pre code) {
   [class*="bg-gradient-"],
   .editorial-btn-primary,
   .editorial-ink-tile
-) .text-white,
+):not([class*="e-ink:bg-transparent"]):not([class*="e-ink:text-"]) .text-white:not([class*="e-ink:bg-transparent"]):not([class*="e-ink:text-"]),
 .e-ink :where(
   button[class*="bg-"],
   a[class*="bg-"],
@@ -1597,7 +1597,7 @@ code:not(pre code) {
   [class*="bg-gradient-"],
   .editorial-btn-primary,
   .editorial-ink-tile
-).text-white {
+).text-white:not([class*="e-ink:bg-transparent"]):not([class*="e-ink:text-"]) {
   color: #ffffff !important;
 }
 
