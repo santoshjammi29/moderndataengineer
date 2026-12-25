@@ -22,9 +22,10 @@ export default function FabricPage() {
   return (
     <Suspense fallback={<div className="p-8 text-sm">Loading Microsoft Fabric Hub...</div>}>
       <TopicHubClient
-        badgeLabel="Microsoft Fabric · DP-600 · DP-700"
+        slug="fabric"
+        badgeLabel="Microsoft Fabric (DP-600 / DP-700)"
         badgeClass="bg-emerald-700 text-white"
-        stackLabel="OneLake · Direct Lake · Eventstream · Mirroring · OLS/RLS/CLS"
+        stackLabel="OneLake, Direct Lake, Eventstream, Mirroring, OLS/RLS/CLS"
         title="Microsoft Fabric & OneLake"
         subtitle="Unified SaaS analytics over open Delta Parquet in OneLake, Direct Lake semantic models, Eventstream windowing, zero-ETL Mirroring, and DP-600 / DP-700 governance."
         githubUrl="https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/azure-reference"
@@ -35,7 +36,7 @@ export default function FabricPage() {
           { label: "Fabric/BI Concepts", value: String(items.length) },
           { label: "Whiteboards", value: "4" },
           { label: "Chronicles", value: "#05 & #06" },
-          { label: "Certifications", value: "DP-600 · DP-700" },
+          { label: "Certifications", value: "DP-600, DP-700" },
         ]}
         pillarsHeading="Core Fabric Pillars"
         pillars={[

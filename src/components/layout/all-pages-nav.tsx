@@ -11,16 +11,22 @@ import {
   HOME_NAV_ITEM,
   UTILITY_NAV_ITEMS,
   isNavItemActive,
-  isSubHrefActive,
   NavItem,
 } from "@/data/navigation-data";
 import { useHasMounted } from "@/lib/url-tab-sync";
 
-const TOP_ITEMS: NavItem[] = [
-  HOME_NAV_ITEM,
-  ...CURRICULUM_SECTIONS.flatMap((section) => section.items),
-  ...UTILITY_NAV_ITEMS,
-];
+function groupBySubGroup(items: NavItem[]): Array<{ subGroup?: string; items: NavItem[] }> {
+  const clusters: Array<{ subGroup?: string; items: NavItem[] }> = [];
+  for (const item of items) {
+    const last = clusters[clusters.length - 1];
+    if (last && last.subGroup === item.subGroup) {
+      last.items.push(item);
+    } else {
+      clusters.push({ subGroup: item.subGroup, items: [item] });
+    }
+  }
+  return clusters;
+}
 
 function AllPagesNavInner() {
   const pathname = usePathname();
@@ -70,21 +76,24 @@ function AllPagesNavInner() {
     setOpenDropdown(null);
   }, [pathname, searchParamsString]);
 
+  const studioItem = UTILITY_NAV_ITEMS.find((u) => u.id === "studio");
+  const isHomeActive = pathname === "/";
+
   return (
     <div
       ref={navContainerRef}
-      className="w-full bg-[var(--surface-1)] border-b border-[var(--border)] select-none shadow-2xs relative z-20"
+      className="mineral-nav w-full bg-[var(--mineral-glass-bg,var(--surface-1))] border-b border-[var(--mineral-border,var(--border))] select-none shadow-2xs relative z-20"
     >
       <div className="mx-auto w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none px-3 sm:px-6 lg:px-8 2xl:px-10 py-2.5 space-y-2">
         <div role="search" aria-label="Universal Search Header">
           <button
             type="button"
             onClick={openSearch}
-            className="w-full flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] hover:border-blue-500/40 text-left transition-all duration-150 group shadow-2xs cursor-pointer"
+            className="w-full flex items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--mineral-border,var(--border))] hover:border-blue-500/40 text-left transition-[background-color,border-color] duration-150 group shadow-2xs cursor-pointer"
             aria-label="Universal search across all Q&As, concepts, architecture blueprints, and topics"
           >
             <div className="flex items-center gap-2.5 min-w-0 text-[var(--muted-foreground)] group-hover:text-[var(--foreground)]">
-              <Search size={15} className="shrink-0 text-blue-500 group-hover:scale-110 transition-transform" />
+              <Search size={15} className="shrink-0 text-blue-700 dark:text-blue-400 group-hover:scale-110 transition-transform" aria-hidden="true" />
               <span className="text-xs sm:text-sm font-medium truncate">
                 {`Search ${formatContentCount(CONTENT_COUNTS.searchDocuments)} learning items, problems, incidents, and concepts...`}
               </span>
@@ -96,84 +105,119 @@ function AllPagesNavInner() {
         </div>
 
         <nav
-          aria-label="All Sections and Subpages Navigation"
-          className="flex items-center gap-1 overflow-x-auto scrollbar-none py-1 -mx-1 px-1"
+          aria-label="Grouped Pillars Navigation"
+          className="flex items-center gap-1.5 overflow-x-auto scrollbar-none py-1 -mx-1 px-1"
         >
-          {TOP_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = isNavItemActive(pathname, searchParams, item, currentHash);
-            const hasSubpages = Boolean(item.subItems && item.subItems.length > 0);
-            const isOpen = openDropdown === item.id;
+          <Link
+            prefetch={false}
+            href={HOME_NAV_ITEM.href}
+            aria-current={isHomeActive ? "page" : undefined}
+            className={cn(
+              "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shrink-0 whitespace-nowrap transition-[background-color,color,border-color] duration-150",
+              isHomeActive
+                ? "bg-blue-700 text-white border-blue-700 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]"
+                : "bg-[var(--surface-2)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]"
+            )}
+          >
+            <HOME_NAV_ITEM.icon size={13} aria-hidden="true" />
+            <span>{HOME_NAV_ITEM.label}</span>
+          </Link>
+
+          {CURRICULUM_SECTIONS.map((section) => {
+            const sectionActive = section.items.some((item) =>
+              isNavItemActive(pathname, searchParams, item, currentHash)
+            );
+            const isOpen = openDropdown === section.id;
+            const clusters = groupBySubGroup(section.items);
 
             return (
-              <div key={item.id} className="relative shrink-0">
-                <div
+              <div key={section.id} className="relative shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setOpenDropdown((prev) => (prev === section.id ? null : section.id))}
+                  aria-expanded={isOpen}
                   className={cn(
-                    "flex items-center rounded-lg border text-xs font-semibold transition-all duration-150",
-                    active
-                      ? "bg-blue-500/10 text-blue-500 border-blue-500/30"
+                    "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold whitespace-nowrap transition-[background-color,color,border-color] duration-150 cursor-pointer",
+                    sectionActive
+                      ? "bg-blue-700 text-white border-blue-700 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]"
                       : "bg-[var(--surface-2)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]"
                   )}
                 >
-                  <Link prefetch={false}
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-l-lg hover:text-[var(--foreground)] transition-colors whitespace-nowrap"
-                  >
-                    <Icon size={13} className={cn(active ? "text-blue-500" : "text-[var(--muted-foreground)]")} />
-                    <span>{item.label}</span>
-                  </Link>
+                  <span>{section.title}</span>
+                  <ChevronDown
+                    size={12}
+                    className={cn("transition-transform duration-200", isOpen && "rotate-180")}
+                    aria-hidden="true"
+                  />
+                </button>
 
-                  {hasSubpages && (
-                    <button
-                      type="button"
-                      onClick={() => setOpenDropdown((prev) => (prev === item.id ? null : item.id))}
-                      className={cn(
-                        "p-1.5 rounded-r-lg border-l transition-colors cursor-pointer",
-                        active ? "border-blue-500/30 hover:bg-blue-500/20" : "border-[var(--border)] hover:bg-[var(--surface-1)]"
-                      )}
-                      aria-expanded={isOpen}
-                      aria-label={`Show subsections for ${item.label}`}
-                    >
-                      <ChevronDown size={12} className={cn("transition-transform duration-200", isOpen && "rotate-180")} />
-                    </button>
-                  )}
-                </div>
-
-                {hasSubpages && isOpen && item.subItems && (
+                {isOpen && (
                   <div
-                    role="menu"
-                    className="absolute left-0 top-full mt-1.5 w-64 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] shadow-xl p-1.5 z-50 space-y-0.5"
+                    className="mineral-surface absolute left-0 top-full mt-1.5 w-72 max-h-[70vh] overflow-y-auto rounded-xl bg-[var(--mineral-glass-bg,var(--surface-1))] border border-[var(--mineral-border,var(--border))] shadow-xl p-2 z-50 space-y-2"
                   >
-                    {item.subItems.map((sub) => {
-                      const isSubActive = isSubHrefActive(pathname, searchParams, sub.href, currentHash);
-                      return (
-                        <Link prefetch={false}
-                          key={sub.href}
-                          href={sub.href}
-                          role="menuitem"
-                          onClick={() => setOpenDropdown(null)}
-                          className={cn(
-                            "flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs transition-colors",
-                            isSubActive
-                              ? "bg-blue-500/15 text-blue-500 font-semibold"
-                              : "hover:bg-[var(--surface-2)] text-[var(--foreground)] font-medium"
-                          )}
-                        >
-                          <span className="break-words">{sub.label}</span>
-                          {sub.badge && (
-                            <span className="text-[9px] px-1.5 py-0.2 rounded font-mono bg-[var(--surface-2)] text-[var(--muted-foreground)] border border-[var(--border)] shrink-0">
-                              {sub.badge}
-                            </span>
-                          )}
-                        </Link>
-                      );
-                    })}
+                    {clusters.map((cluster, ci) => (
+                      <div key={`${section.id}-${ci}`} className="space-y-1">
+                        {cluster.subGroup && (
+                          <div className="px-2 pt-1 text-[11px] font-semibold text-[var(--muted-foreground)]">
+                            {cluster.subGroup}
+                          </div>
+                        )}
+                        <ul className="space-y-0.5" role="list">
+                          {cluster.items.map((item) => {
+                            const Icon = item.icon;
+                            const active = isNavItemActive(pathname, searchParams, item, currentHash);
+                            return (
+                              <li key={item.id}>
+                                <Link
+                                  prefetch={false}
+                                  href={item.href}
+                                  onClick={() => setOpenDropdown(null)}
+                                  aria-current={active ? "page" : undefined}
+                                  className={cn(
+                                    "flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs transition-colors",
+                                    active
+                                      ? "bg-blue-700/15 text-blue-700 dark:text-blue-300 font-semibold e-ink:bg-[#eeebe3] e-ink:text-[#111111]"
+                                      : "hover:bg-[var(--surface-2)] text-[var(--foreground)] font-medium"
+                                  )}
+                                >
+                                  <span className="flex items-center gap-2 min-w-0">
+                                    <Icon size={13} className="shrink-0 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+                                    <span className="break-words">{item.label}</span>
+                                  </span>
+                                  {item.pill?.text && (
+                                    <span className="text-[10px] px-1.5 py-0.2 rounded font-mono bg-[var(--surface-2)] text-[var(--muted-foreground)] border border-[var(--border)] shrink-0">
+                                      {item.pill.text}
+                                    </span>
+                                  )}
+                                </Link>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    ))}
                   </div>
                 )}
               </div>
             );
           })}
+
+          {studioItem && (
+            <Link
+              prefetch={false}
+              href={studioItem.href}
+              aria-current={pathname === studioItem.href ? "page" : undefined}
+              className={cn(
+                "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold shrink-0 whitespace-nowrap transition-[background-color,color,border-color] duration-150",
+                pathname === studioItem.href
+                  ? "bg-blue-700 text-white border-blue-700 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]"
+                  : "bg-[var(--surface-2)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]"
+              )}
+            >
+              <studioItem.icon size={13} aria-hidden="true" />
+              <span>{studioItem.label}</span>
+            </Link>
+          )}
         </nav>
       </div>
     </div>

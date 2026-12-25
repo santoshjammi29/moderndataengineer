@@ -787,52 +787,52 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
 
   return (
     <div className="space-y-4 pb-16 w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6">
-      {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-3 sm:p-4 isolate shadow-xs">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div className="space-y-1 max-w-4xl 2xl:max-w-6xl 3xl:max-w-none">
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-purple-500/10 border border-purple-500/20 text-[10px] font-semibold text-purple-400">
-              <Table size={11} />
+      {/* Neutral Marble Hero Banner */}
+      <header className="mineral-surface relative overflow-hidden rounded-2xl p-5 sm:p-6 isolate shadow-xs">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div className="space-y-1.5 max-w-4xl 2xl:max-w-6xl 3xl:max-w-none min-w-0">
+            <div className="mineral-well inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-[var(--foreground)]">
+              <Table size={11} className="text-blue-600 dark:text-blue-400 e-ink:text-[#111111]" />
               <span>Cloud Platforms &amp; Engine Matrix · 2026 Reference Standards</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] break-words">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] text-balance [overflow-wrap:anywhere]">
               Cloud Platforms &amp; Engine Matrix
             </h1>
-            <p className="text-xs text-[var(--muted-foreground)] leading-relaxed break-words">
+            <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed [overflow-wrap:anywhere]">
               Cross-cloud compatibility analysis across 10 distributed analytical engines (Databricks, Snowflake, Microsoft Fabric, BigQuery, AWS EMR, DuckDB, Trino, ClickHouse, Redshift, Azure Synapse) vs open table formats (Delta Lake, Apache Iceberg, Apache Hudi), plus {modernCostPlaybooks.length} FinOps cost playbooks and 6 interactive platform calculators.
             </p>
           </div>
 
           <div className="flex items-center gap-2 shrink-0 flex-wrap">
-            <div className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-center">
-              <div className="text-sm sm:text-base font-bold text-blue-400 leading-none">
+            <div className="mineral-well px-3 py-1.5 rounded-xl text-center">
+              <div className="text-sm sm:text-base font-bold text-blue-600 dark:text-blue-400 e-ink:text-[#111111] leading-none">
                 10 Engines
               </div>
-              <div className="text-[10px] text-[var(--muted-foreground)] font-medium mt-0.5">Compatibility</div>
+              <div className="text-[11px] text-[var(--muted-foreground)] font-medium mt-0.5">Compatibility</div>
             </div>
-            <div className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-center">
-              <div className="text-sm sm:text-base font-bold text-amber-400 leading-none">
+            <div className="mineral-well px-3 py-1.5 rounded-xl text-center">
+              <div className="text-sm sm:text-base font-bold text-amber-600 dark:text-amber-400 e-ink:text-[#111111] leading-none">
                 {modernCostPlaybooks.length}
               </div>
-              <div className="text-[10px] text-[var(--muted-foreground)] font-medium mt-0.5">FinOps Books</div>
+              <div className="text-[11px] text-[var(--muted-foreground)] font-medium mt-0.5">FinOps Books</div>
             </div>
-            <div className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-center">
-              <div className="text-sm sm:text-base font-bold text-green-400 leading-none">6</div>
-              <div className="text-[10px] text-[var(--muted-foreground)] font-medium mt-0.5">Simulators</div>
+            <div className="mineral-well px-3 py-1.5 rounded-xl text-center">
+              <div className="text-sm sm:text-base font-bold text-emerald-600 dark:text-green-400 e-ink:text-[#111111] leading-none">6</div>
+              <div className="text-[11px] text-[var(--muted-foreground)] font-medium mt-0.5">Simulators</div>
             </div>
-            <div className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-center">
-              <div className="text-sm sm:text-base font-bold text-purple-400 leading-none">
+            <div className="mineral-well px-3 py-1.5 rounded-xl text-center">
+              <div className="text-sm sm:text-base font-bold text-purple-600 dark:text-purple-400 e-ink:text-[#111111] leading-none">
                 {modernConceptsDb.length}
               </div>
-              <div className="text-[10px] text-[var(--muted-foreground)] font-medium mt-0.5">Primitives</div>
+              <div className="text-[11px] text-[var(--muted-foreground)] font-medium mt-0.5">Primitives</div>
             </div>
           </div>
         </div>
-      </div>
+      </header>
 
       {/* Focused 4-Tab Navigation + Canonical Cross-Links */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-1 p-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] overflow-x-auto scrollbar-none max-w-fit shadow-xs">
+        <div className="mineral-well flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl max-w-full shadow-xs">
           {[
             { id: "compatibility", label: "Compatibility Matrix", icon: Table },
             { id: "cost", label: `FinOps Playbooks (${modernCostPlaybooks.length})`, icon: Flame },
@@ -847,9 +847,9 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                 type="button"
                 onClick={() => handleTabChange(tab.id as ModernSubtab)}
                 className={cn(
-                  "flex items-center gap-1.5 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer",
+                  "flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer",
                   isSelected
-                    ? "bg-blue-700 text-white shadow-xs font-semibold"
+                    ? "bg-blue-700 text-white shadow-xs font-semibold e-ink:bg-[#111111] e-ink:text-white"
                     : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                 )}
               >
@@ -863,25 +863,25 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
         <div className="flex flex-wrap items-center gap-2 text-[11px]">
           <Link prefetch={false}
             href="/concepts"
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+            className="mineral-well inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap shrink-0 transition-colors"
           >
-            <BookOpen size={12} className="text-emerald-500" />
+            <BookOpen size={12} className="text-emerald-500 e-ink:text-[#111111]" />
             <span>Concepts</span>
             <ArrowRight size={11} />
           </Link>
           <Link prefetch={false}
             href="/code-practice?tab=matrix"
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+            className="mineral-well inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap shrink-0 transition-colors"
           >
-            <FileCode2 size={12} className="text-cyan-500" />
+            <FileCode2 size={12} className="text-cyan-500 e-ink:text-[#111111]" />
             <span>Polyglot Matrix</span>
             <ArrowRight size={11} />
           </Link>
           <Link prefetch={false}
             href="/whiteboards"
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+            className="mineral-well inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap shrink-0 transition-colors"
           >
-            <Layers size={12} className="text-purple-400" />
+            <Layers size={12} className="text-purple-500 e-ink:text-[#111111]" />
             <span>Whiteboards</span>
             <ArrowRight size={11} />
           </Link>
@@ -894,42 +894,42 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
       {activeTab === "compatibility" && (
         <div
           id="compatibility"
-          className="p-3 sm:p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-4 animate-in fade-in duration-200"
+          className="mineral-surface p-4 sm:p-5 rounded-2xl space-y-4 animate-in fade-in duration-200"
         >
           {/* Top Header & 2026 Standards Badges */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/20 text-[10px] font-semibold text-blue-400">
+            <div className="space-y-1 min-w-0">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/20 e-ink:bg-transparent e-ink:border-[#111111] e-ink:text-[#111111] text-[11px] font-semibold text-blue-600 dark:text-blue-400">
                 <Table size={11} />
                 <span>2026 Lakehouse Cross-Engine Compatibility Matrix</span>
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)] break-words">
+              <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] [overflow-wrap:anywhere]">
                 Cloud Engine × Table Format Compatibility Matrix (2026 Standards)
-              </h3>
-              <p className="text-xs text-[var(--muted-foreground)] break-words">
+              </h2>
+              <p className="text-xs text-[var(--muted-foreground)] [overflow-wrap:anywhere]">
                 Native ACID write, bi-directional metadata synchronization (Delta UniForm &amp; Iceberg v3), REST catalogs (Polaris &amp; Unity Catalog OSS), and zero-copy cross-engine read support.
               </p>
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
-              <span className="text-[10px] px-2 py-0.5 rounded-md bg-green-500/10 text-green-400 border border-green-500/20 font-medium">
+              <span className="text-[11px] px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-green-400 border border-emerald-500/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111] font-medium">
                 10 Engines Analyzed
               </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-400 border border-blue-500/20 font-medium">
+              <span className="text-[11px] px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111] font-medium">
                 Delta UniForm
               </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-md bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-medium">
+              <span className="text-[11px] px-2 py-0.5 rounded-md bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-500/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111] font-medium">
                 Iceberg v3 Deletes
               </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-400 border border-purple-500/20 font-medium">
+              <span className="text-[11px] px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-700 dark:text-purple-400 border border-purple-500/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111] font-medium">
                 Polaris &amp; UC OSS
               </span>
             </div>
           </div>
 
           {/* Filter Bar: Engine Categories & Live Search */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
-            <div className="relative flex-1">
+          <div className="mineral-well flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 p-3 rounded-xl">
+            <div className="relative flex-1 min-w-0">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
               <input
                 type="text"
@@ -940,7 +940,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
               />
             </div>
 
-            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+            <div className="flex flex-wrap items-center gap-1.5">
               {[
                 { id: "all", label: "All Engines (10)" },
                 { id: "lakehouse", label: "Cloud Lakehouse (4)" },
@@ -952,10 +952,10 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                   key={cat.id}
                   onClick={() => setCompatCategory(cat.id)}
                   className={cn(
-                    "px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all whitespace-nowrap cursor-pointer",
+                    "px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer",
                     compatCategory === cat.id
-                      ? "bg-blue-600 text-white shadow-xs"
-                      : "bg-[var(--surface-1)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                      ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
+                      : "bg-[var(--surface-1)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--border)]"
                   )}
                 >
                   {cat.label}
@@ -969,13 +969,13 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
             <table className="w-full text-xs text-left border-collapse min-w-[780px]">
               <thead>
                 <tr className="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                  <th className="py-2.5 px-3 font-semibold break-words">Engine / Service</th>
-                  <th className="py-2.5 px-3 font-semibold break-words">Delta Lake</th>
-                  <th className="py-2.5 px-3 font-semibold break-words">Apache Iceberg</th>
-                  <th className="py-2.5 px-3 font-semibold break-words">Apache Hudi</th>
-                  <th className="py-2.5 px-3 font-semibold break-words">Metadata Catalog</th>
-                  <th className="py-2.5 px-3 font-semibold break-words">2026 Key Capabilities</th>
-                  <th className="py-2.5 px-3 font-semibold text-right">Specs</th>
+                  <th className="py-2.5 px-3 font-semibold">Engine / Service</th>
+                  <th className="py-2.5 px-3 font-semibold">Delta Lake</th>
+                  <th className="py-2.5 px-3 font-semibold">Apache Iceberg</th>
+                  <th className="py-2.5 px-3 font-semibold">Apache Hudi</th>
+                  <th className="py-2.5 px-3 font-semibold">Metadata Catalog</th>
+                  <th className="py-2.5 px-3 font-semibold">2026 Key Capabilities</th>
+                  <th className="py-2.5 px-3 font-semibold text-right min-w-[88px]">Specs</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border)] text-[var(--foreground)]">
@@ -992,12 +992,12 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                             : "hover:bg-[var(--surface-2)]"
                         )}
                       >
-                        <td className="py-2.5 px-3 font-bold break-words">
+                        <td className="py-2.5 px-3 font-bold">
                           <div className="flex flex-col">
-                            <span className="text-[13px] text-[var(--foreground)] group-hover:text-blue-400 transition-colors">
+                            <span className="text-[13px] text-[var(--foreground)] group-hover:text-blue-500 transition-colors">
                               {engine.name}
                             </span>
-                            <span className="text-[10px] text-[var(--muted-foreground)] font-normal">
+                            <span className="text-[11px] text-[var(--muted-foreground)] font-normal">
                               {engine.categoryLabel}
                             </span>
                           </div>
@@ -1006,16 +1006,16 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                         {/* Delta Lake Support */}
                         <td className="py-2.5 px-3">
                           <div className="flex flex-col gap-0.5">
-                            <span className="inline-flex items-center gap-1 font-medium break-words text-green-400">
-                              {engine.deltaLake.status === "native" && <CheckCircle2 size={13} className="shrink-0" />}
-                              {engine.deltaLake.status === "stage" && <AlertTriangle size={13} className="shrink-0 text-yellow-400" />}
-                              {engine.deltaLake.status === "read" && <CheckCircle2 size={13} className="shrink-0 text-emerald-400" />}
-                              {engine.deltaLake.status === "none" && <XCircle size={13} className="shrink-0 text-slate-500" />}
-                              <span className={engine.deltaLake.status === "stage" ? "text-yellow-400" : engine.deltaLake.status === "none" ? "text-slate-500" : "text-green-400"}>
+                            <span className="inline-flex items-center gap-1 font-medium">
+                              {engine.deltaLake.status === "native" && <CheckCircle2 size={13} className="shrink-0 text-emerald-600 dark:text-green-400 e-ink:text-[#111111]" />}
+                              {engine.deltaLake.status === "stage" && <AlertTriangle size={13} className="shrink-0 text-amber-600 dark:text-yellow-400 e-ink:text-[#111111]" />}
+                              {engine.deltaLake.status === "read" && <CheckCircle2 size={13} className="shrink-0 text-emerald-600 dark:text-emerald-400 e-ink:text-[#111111]" />}
+                              {engine.deltaLake.status === "none" && <XCircle size={13} className="shrink-0 text-slate-500 e-ink:text-[#111111]" />}
+                              <span className={engine.deltaLake.status === "stage" ? "text-amber-700 dark:text-yellow-400 e-ink:text-[#111111]" : engine.deltaLake.status === "none" ? "text-slate-500 e-ink:text-[#111111]" : "text-emerald-700 dark:text-green-400 e-ink:text-[#111111]"}>
                                 {engine.deltaLake.label}
                               </span>
                             </span>
-                            <span className="text-[9px] text-[var(--muted-foreground)]">
+                            <span className="text-[11px] text-[var(--muted-foreground)]">
                               {engine.deltaLake.badge}
                             </span>
                           </div>
@@ -1024,17 +1024,17 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                         {/* Apache Iceberg Support */}
                         <td className="py-2.5 px-3">
                           <div className="flex flex-col gap-0.5">
-                            <span className="inline-flex items-center gap-1 font-medium break-words text-green-400">
-                              {engine.iceberg.status === "native" && <CheckCircle2 size={13} className="shrink-0" />}
-                              {engine.iceberg.status === "uniform" && <CheckCircle2 size={13} className="shrink-0 text-blue-400" />}
-                              {engine.iceberg.status === "shortcut" && <CheckCircle2 size={13} className="shrink-0 text-cyan-400" />}
-                              {engine.iceberg.status === "read" && <CheckCircle2 size={13} className="shrink-0 text-emerald-400" />}
-                              {engine.iceberg.status === "none" && <XCircle size={13} className="shrink-0 text-slate-500" />}
-                              <span className={engine.iceberg.status === "uniform" ? "text-blue-400" : engine.iceberg.status === "shortcut" ? "text-cyan-400" : engine.iceberg.status === "none" ? "text-slate-500" : "text-green-400"}>
+                            <span className="inline-flex items-center gap-1 font-medium">
+                              {engine.iceberg.status === "native" && <CheckCircle2 size={13} className="shrink-0 text-emerald-600 dark:text-green-400 e-ink:text-[#111111]" />}
+                              {engine.iceberg.status === "uniform" && <CheckCircle2 size={13} className="shrink-0 text-blue-600 dark:text-blue-400 e-ink:text-[#111111]" />}
+                              {engine.iceberg.status === "shortcut" && <CheckCircle2 size={13} className="shrink-0 text-cyan-600 dark:text-cyan-400 e-ink:text-[#111111]" />}
+                              {engine.iceberg.status === "read" && <CheckCircle2 size={13} className="shrink-0 text-emerald-600 dark:text-emerald-400 e-ink:text-[#111111]" />}
+                              {engine.iceberg.status === "none" && <XCircle size={13} className="shrink-0 text-slate-500 e-ink:text-[#111111]" />}
+                              <span className={engine.iceberg.status === "uniform" ? "text-blue-600 dark:text-blue-400 e-ink:text-[#111111]" : engine.iceberg.status === "shortcut" ? "text-cyan-700 dark:text-cyan-400 e-ink:text-[#111111]" : engine.iceberg.status === "none" ? "text-slate-500 e-ink:text-[#111111]" : "text-emerald-700 dark:text-green-400 e-ink:text-[#111111]"}>
                                 {engine.iceberg.label}
                               </span>
                             </span>
-                            <span className="text-[9px] text-[var(--muted-foreground)]">
+                            <span className="text-[11px] text-[var(--muted-foreground)]">
                               {engine.iceberg.badge}
                             </span>
                           </div>
@@ -1043,27 +1043,27 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                         {/* Apache Hudi Support */}
                         <td className="py-2.5 px-3">
                           <div className="flex flex-col gap-0.5">
-                            <span className="inline-flex items-center gap-1 font-medium break-words">
-                              {engine.hudi.status === "native" && <CheckCircle2 size={13} className="shrink-0 text-green-400" />}
-                              {engine.hudi.status === "read" && <AlertTriangle size={13} className="shrink-0 text-yellow-400" />}
-                              {engine.hudi.status === "none" && <XCircle size={13} className="shrink-0 text-slate-500" />}
-                              <span className={engine.hudi.status === "native" ? "text-green-400" : engine.hudi.status === "read" ? "text-yellow-400" : "text-slate-500"}>
+                            <span className="inline-flex items-center gap-1 font-medium">
+                              {engine.hudi.status === "native" && <CheckCircle2 size={13} className="shrink-0 text-emerald-600 dark:text-green-400 e-ink:text-[#111111]" />}
+                              {engine.hudi.status === "read" && <AlertTriangle size={13} className="shrink-0 text-amber-600 dark:text-yellow-400 e-ink:text-[#111111]" />}
+                              {engine.hudi.status === "none" && <XCircle size={13} className="shrink-0 text-slate-500 e-ink:text-[#111111]" />}
+                              <span className={engine.hudi.status === "native" ? "text-emerald-700 dark:text-green-400 e-ink:text-[#111111]" : engine.hudi.status === "read" ? "text-amber-700 dark:text-yellow-400 e-ink:text-[#111111]" : "text-slate-500 e-ink:text-[#111111]"}>
                                 {engine.hudi.label}
                               </span>
                             </span>
-                            <span className="text-[9px] text-[var(--muted-foreground)]">
+                            <span className="text-[11px] text-[var(--muted-foreground)]">
                               {engine.hudi.badge}
                             </span>
                           </div>
                         </td>
 
                         {/* Metadata Catalog */}
-                        <td className="py-2.5 px-3 text-[var(--muted-foreground)] break-words">
+                        <td className="py-2.5 px-3 text-[var(--muted-foreground)]">
                           <div className="flex flex-col gap-0.5">
                             <span className="font-medium text-[var(--foreground)]">{engine.catalog}</span>
                             <div className="flex flex-wrap gap-1">
                               {engine.catalogStandards.map((std) => (
-                                <span key={std} className="text-[9px] px-1 py-0.2 rounded bg-[var(--surface-2)] text-[var(--muted-foreground)] font-mono">
+                                <span key={std} className="text-[11px] px-1.5 py-0.5 rounded bg-[var(--surface-2)] text-[var(--muted-foreground)] font-mono">
                                   {std}
                                 </span>
                               ))}
@@ -1077,13 +1077,13 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                             {engine.capabilities2026.slice(0, 3).map((cap) => (
                               <span
                                 key={cap}
-                                className="text-[9px] px-1.5 py-0.5 rounded-md bg-blue-500/10 text-blue-300 border border-blue-500/20 whitespace-nowrap"
+                                className="text-[11px] px-1.5 py-0.5 rounded-md bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111] whitespace-nowrap"
                               >
                                 {cap}
                               </span>
                             ))}
                             {engine.capabilities2026.length > 3 && (
-                              <span className="text-[9px] text-[var(--muted-foreground)] self-center">
+                              <span className="text-[11px] text-[var(--muted-foreground)] self-center">
                                 +{engine.capabilities2026.length - 3}
                               </span>
                             )}
@@ -1091,7 +1091,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                         </td>
 
                         {/* Inspect Button */}
-                        <td className="py-2.5 px-3 text-right">
+                        <td className="py-2.5 px-3 text-right min-w-[88px]">
                           <button
                             type="button"
                             onClick={(e) => {
@@ -1099,10 +1099,10 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                               setSelectedEngineId(isSelected ? null : engine.id);
                             }}
                             className={cn(
-                              "px-2 py-1 rounded-md text-[11px] font-semibold transition-all inline-flex items-center gap-1",
+                              "px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer",
                               isSelected
-                                ? "bg-blue-600 text-white shadow-xs"
-                                : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                                ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
+                                : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--border)]"
                             )}
                           >
                             <span>{isSelected ? "Close" : "Inspect"}</span>
@@ -1118,15 +1118,15 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                       {isSelected && (
                         <tr className="bg-[var(--surface-2)]/80 border-b border-[var(--border)]">
                           <td colSpan={7} className="p-3.5 space-y-3">
-                            <div className="p-3.5 rounded-xl bg-[var(--surface-1)] border border-blue-500/30 space-y-3">
+                            <div className="mineral-card p-4 rounded-xl border border-blue-500/30 space-y-3">
                               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
                                 <div>
-                                  <div className="text-[10px] font-semibold text-blue-400 uppercase tracking-wider">
+                                  <div className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 e-ink:text-[#111111] uppercase tracking-wider">
                                     2026 Architecture Deep Dive &amp; Configuration
                                   </div>
                                   <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)] flex items-center gap-2">
                                     <span>{engine.name} ({engine.categoryLabel})</span>
-                                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">
+                                    <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111] font-medium">
                                       2026 Verified
                                     </span>
                                   </h4>
@@ -1141,16 +1141,16 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                               </p>
 
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-                                <div className="p-2.5 rounded-lg bg-[var(--surface-2)] border border-emerald-500/20 space-y-1">
-                                  <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">
+                                <div className="mineral-well p-2.5 rounded-lg border border-emerald-500/20 space-y-1">
+                                  <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] uppercase tracking-wider block">
                                     Architecture Strengths
                                   </span>
                                   <p className="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
                                     {engine.spec.strengths}
                                   </p>
                                 </div>
-                                <div className="p-2.5 rounded-lg bg-[var(--surface-2)] border border-orange-500/20 space-y-1">
-                                  <span className="text-[10px] font-bold text-orange-400 uppercase tracking-wider block">
+                                <div className="mineral-well p-2.5 rounded-lg border border-orange-500/20 space-y-1">
+                                  <span className="text-[11px] font-bold text-orange-700 dark:text-orange-400 e-ink:text-[#111111] uppercase tracking-wider block">
                                     Production Pitfalls &amp; FinOps Warnings
                                   </span>
                                   <p className="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
@@ -1161,7 +1161,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
 
                               {/* Production Code Snippet */}
                               <div className="space-y-1.5 pt-1">
-                                <div className="text-[11px] font-mono text-blue-300 font-semibold flex items-center gap-1.5">
+                                <div className="text-[11px] font-mono text-blue-600 dark:text-blue-300 e-ink:text-[#111111] font-semibold flex items-center gap-1.5">
                                   <Terminal size={12} />
                                   <span>Production Configuration / DDL Snippet</span>
                                 </div>
@@ -1184,7 +1184,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
           </div>
 
           {filteredEngines.length === 0 && (
-            <div className="p-8 text-center text-xs text-[var(--muted-foreground)] rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
+            <div className="mineral-well p-8 text-center text-xs text-[var(--muted-foreground)] rounded-xl">
               No engines found matching your filter criteria.
             </div>
           )}
@@ -1200,12 +1200,12 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <Link prefetch={false}
               href="/concepts?category=MODERN%20LAKEHOUSE"
-              className="p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-purple-500/40 cursor-pointer transition-all space-y-2 group block"
+              className="mineral-card p-4 rounded-2xl hover:border-purple-500/40 cursor-pointer transition-all space-y-2 group block"
             >
-              <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 e-ink:bg-[#eeebe3] e-ink:text-[#111111] flex items-center justify-center font-bold">
                 <BookOpen size={16} />
               </div>
-              <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)] group-hover:text-purple-300 transition-colors flex items-center gap-1.5">
+              <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)] group-hover:text-purple-500 transition-colors flex items-center gap-1.5">
                 Central Concepts Hub ({formatContentCount(CONTENT_COUNTS.concepts)})
                 <ExternalLink size={12} className="opacity-70" />
               </h4>
@@ -1216,12 +1216,12 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
 
             <div
               onClick={() => handleTabChange("simulators")}
-              className="p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-purple-500/40 cursor-pointer transition-all space-y-2 group"
+              className="mineral-card p-4 rounded-2xl hover:border-purple-500/40 cursor-pointer transition-all space-y-2 group"
             >
-              <div className="w-8 h-8 rounded-lg bg-green-500/10 text-green-400 flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-green-400 e-ink:bg-[#eeebe3] e-ink:text-[#111111] flex items-center justify-center font-bold">
                 <Calculator size={16} />
               </div>
-              <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)] group-hover:text-purple-300 transition-colors">
+              <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)] group-hover:text-purple-500 transition-colors">
                 6 Live Simulators
               </h4>
               <p className="text-xs text-[var(--muted-foreground)] leading-relaxed">
@@ -1231,12 +1231,12 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
 
             <div
               onClick={() => handleTabChange("matrix")}
-              className="p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-purple-500/40 cursor-pointer transition-all space-y-2 group"
+              className="mineral-card p-4 rounded-2xl hover:border-purple-500/40 cursor-pointer transition-all space-y-2 group"
             >
-              <div className="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 e-ink:bg-[#eeebe3] e-ink:text-[#111111] flex items-center justify-center font-bold">
                 <FileCode2 size={16} />
               </div>
-              <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)] group-hover:text-purple-300 transition-colors">
+              <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)] group-hover:text-purple-500 transition-colors">
                 {modernCodeMatrix.length} Polyglot Matrix
               </h4>
               <p className="text-xs text-[var(--muted-foreground)] leading-relaxed">
@@ -1246,12 +1246,12 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
 
             <div
               onClick={() => handleTabChange("python")}
-              className="p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-purple-500/40 cursor-pointer transition-all space-y-2 group"
+              className="mineral-card p-4 rounded-2xl hover:border-purple-500/40 cursor-pointer transition-all space-y-2 group"
             >
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold">
+              <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 e-ink:bg-[#eeebe3] e-ink:text-[#111111] flex items-center justify-center font-bold">
                 <Code2 size={16} />
               </div>
-              <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)] group-hover:text-purple-300 transition-colors">
+              <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)] group-hover:text-purple-500 transition-colors">
                 {modernStackDb.length} Python Q&amp;As
               </h4>
               <p className="text-xs text-[var(--muted-foreground)] leading-relaxed">
@@ -1261,12 +1261,12 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
           </div>
 
           {/* Architecture Trade-off Comparison Table */}
-          <div className="p-3 sm:p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3">
+          <div className="mineral-surface p-4 rounded-2xl space-y-3">
             <div>
-              <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)] break-words">
+              <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)] [overflow-wrap:anywhere]">
                 Modern Lakehouse Architecture Trade-off Matrix
               </h3>
-              <p className="text-xs text-[var(--muted-foreground)] break-words">
+              <p className="text-xs text-[var(--muted-foreground)] [overflow-wrap:anywhere]">
                 Key architectural decisions when evaluating modern storage, catalog, and serving patterns.
               </p>
             </div>
@@ -1282,49 +1282,49 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                 </thead>
                 <tbody className="divide-y divide-[var(--border)] text-[var(--foreground)]">
                   <tr>
-                    <td className="py-2.5 px-3 font-semibold text-purple-300">Storage &amp; Format</td>
+                    <td className="py-2.5 px-3 font-semibold text-purple-700 dark:text-purple-300 e-ink:text-[#111111]">Storage &amp; Format</td>
                     <td className="py-2.5 px-3">Open Parquet in customer S3/ADLS with Delta UniForm or Iceberg v2/v3 metadata</td>
                     <td className="py-2.5 px-3">Proprietary micro-partition format or managed external Iceberg tables</td>
                     <td className="py-2.5 px-3">Local single-file database or remote Parquet reading via HTTP range requests</td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3 font-semibold text-purple-300">Catalog Governance</td>
+                    <td className="py-2.5 px-3 font-semibold text-purple-700 dark:text-purple-300 e-ink:text-[#111111]">Catalog Governance</td>
                     <td className="py-2.5 px-3">Unity Catalog OSS / Apache Polaris REST (vendor-neutral open standard)</td>
                     <td className="py-2.5 px-3">Snowflake / BigQuery native catalog with external REST federated links</td>
                     <td className="py-2.5 px-3">MotherDuck cloud catalog or in-process local file paths</td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3 font-semibold text-purple-300">Compute &amp; Engine</td>
+                    <td className="py-2.5 px-3 font-semibold text-purple-700 dark:text-purple-300 e-ink:text-[#111111]">Compute &amp; Engine</td>
                     <td className="py-2.5 px-3">Serverless Photon C++ SIMD, Apache Spark 3.5/4.0, and Polars streaming</td>
                     <td className="py-2.5 px-3">Multi-cluster elastic virtual warehouses, Dynamic Tables, and Serverless SQL</td>
                     <td className="py-2.5 px-3">In-process vectorized C++ execution with zero JVM garbage collection</td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3 font-semibold text-purple-300">Row Mutations &amp; Deletions</td>
+                    <td className="py-2.5 px-3 font-semibold text-purple-700 dark:text-purple-300 e-ink:text-[#111111]">Row Mutations &amp; Deletions</td>
                     <td className="py-2.5 px-3">Delta Deletion Vectors (bitmap) &amp; Iceberg Position Deletes without file rewrites</td>
                     <td className="py-2.5 px-3">Micro-partition partition rewrites or managed Iceberg position delete files</td>
                     <td className="py-2.5 px-3">In-memory append-only upsert (ON CONFLICT) or sorted Parquet export</td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3 font-semibold text-purple-300">Zero-Copy Interoperability</td>
+                    <td className="py-2.5 px-3 font-semibold text-purple-700 dark:text-purple-300 e-ink:text-[#111111]">Zero-Copy Interoperability</td>
                     <td className="py-2.5 px-3">Direct Lake VertiPaq in Fabric, bi-directional Delta UniForm &amp; Iceberg sync</td>
                     <td className="py-2.5 px-3">BigLake Omni multi-cloud scan, Snowflake Iceberg External Volumes</td>
                     <td className="py-2.5 px-3">Apache Arrow C Data Interface zero-copy memory exchange with Polars/Pandas</td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3 font-semibold text-purple-300">Compute Cost Model</td>
+                    <td className="py-2.5 px-3 font-semibold text-purple-700 dark:text-purple-300 e-ink:text-[#111111]">Compute Cost Model</td>
                     <td className="py-2.5 px-3">Serverless DBU or VM compute; zero storage markup on customer cloud bucket</td>
                     <td className="py-2.5 px-3">Credit-based warehouse compute + per-TB storage / on-demand scan charges</td>
                     <td className="py-2.5 px-3">Free local compute; low-cost serverless MotherDuck cloud tier</td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3 font-semibold text-purple-300">Best Suited Workloads</td>
+                    <td className="py-2.5 px-3 font-semibold text-purple-700 dark:text-purple-300 e-ink:text-[#111111]">Best Suited Workloads</td>
                     <td className="py-2.5 px-3">Multi-engine enterprise lakehouses, petabyte ETL, streaming CDC, GenAI RAG</td>
                     <td className="py-2.5 px-3">Interactive BI, financial reporting, highly structured EDWs, SQL-first teams</td>
                     <td className="py-2.5 px-3">Sub-500GB pipelines, local analytics, edge processing, serverless apps</td>
                   </tr>
                   <tr>
-                    <td className="py-2.5 px-3 font-semibold text-purple-300">Primary Anti-Patterns</td>
+                    <td className="py-2.5 px-3 font-semibold text-purple-700 dark:text-purple-300 e-ink:text-[#111111]">Primary Anti-Patterns</td>
                     <td className="py-2.5 px-3">High-frequency single-row OLTP transactions without batching/micro-batching</td>
                     <td className="py-2.5 px-3">Unbounded ad-hoc full-table scans on on-demand pricing without query limits</td>
                     <td className="py-2.5 px-3">Multi-terabyte distributed shuffles requiring multi-node coordination</td>
@@ -1335,9 +1335,9 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
           </div>
 
           {/* Unified Location Notice */}
-          <div className="p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="mineral-well p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/30 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-0.5">
-              <div className="text-xs font-bold text-purple-400 flex items-center gap-1.5">
+              <div className="text-xs font-bold text-purple-700 dark:text-purple-400 e-ink:text-[#111111] flex items-center gap-1.5">
                 <Sparkles size={14} /> Unified into the Architecture &amp; Delivery Stages Hub
               </div>
               <p className="text-xs text-[var(--muted-foreground)]">
@@ -1346,7 +1346,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
             </div>
             <Link prefetch={false}
               href="/stages?tab=lakehouse"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold whitespace-nowrap transition-colors shrink-0 shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 e-ink:bg-[#111111] e-ink:text-white text-white text-xs font-semibold whitespace-nowrap transition-colors shrink-0 shadow-xs"
             >
               <span>Open in Stages Hub</span>
               <ArrowRight size={13} />
@@ -1354,18 +1354,18 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
           </div>
 
           {/* Interactive Stack Flow Canvas */}
-          <div className="p-3 sm:p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3">
+          <div className="mineral-surface p-4 rounded-2xl space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)] flex items-center gap-2 break-words">
-                  <Workflow size={16} className="text-purple-400" />
+                <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)] flex items-center gap-2 [overflow-wrap:anywhere]">
+                  <Workflow size={16} className="text-purple-500 e-ink:text-[#111111]" />
                   Enterprise Modern Data &amp; AI Stack Flow
                 </h3>
-                <p className="text-xs text-[var(--muted-foreground)] break-words">
+                <p className="text-xs text-[var(--muted-foreground)] [overflow-wrap:anywhere]">
                   Click any stage to inspect the technical architecture, SLAs, production pitfalls, and code implementation.
                 </p>
               </div>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-300 border border-purple-500/20 self-start sm:self-auto">
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111] self-start sm:self-auto">
                 Stage {selectedCanvasStage + 1} of {canvasStages.length} Active
               </span>
             </div>
@@ -1381,20 +1381,20 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                     className={cn(
                       "p-2.5 rounded-xl border text-left transition-all relative group cursor-pointer",
                       isSelected
-                        ? "bg-purple-600/15 border-purple-500 shadow-sm shadow-purple-500/15 ring-1 ring-purple-500/50"
-                        : "bg-[var(--surface-2)] border-[var(--border)] hover:border-purple-500/40 hover:bg-[var(--surface-3)]"
+                        ? "mineral-well bg-purple-600/15 border-purple-500 e-ink:!border-[#111111] shadow-sm ring-1 ring-purple-500/50"
+                        : "mineral-card hover:border-purple-500/40"
                     )}
                   >
                     <div className="flex items-center justify-between">
                       <TopicIcon topic={stage.topicKey} size={18} />
-                      <span className="text-[10px] font-mono text-[var(--muted-foreground)]">
+                      <span className="text-[11px] font-mono text-[var(--muted-foreground)]">
                         0{idx + 1}
                       </span>
                     </div>
-                    <div className="font-bold text-xs text-[var(--foreground)] mt-2 break-words">
+                    <div className="font-bold text-xs text-[var(--foreground)] mt-2 [overflow-wrap:anywhere]">
                       {stage.step}
                     </div>
-                    <div className="text-[10px] text-[var(--muted-foreground)] mt-0.5 break-words">
+                    <div className="text-[11px] text-[var(--muted-foreground)] mt-0.5 [overflow-wrap:anywhere]">
                       {stage.tech.split("·")[0]}
                     </div>
                   </button>
@@ -1406,17 +1406,17 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
             {(() => {
               const cur = canvasStages[selectedCanvasStage];
               return (
-                <div className="p-3.5 rounded-xl bg-[var(--surface-2)] border border-purple-500/30 space-y-3">
+                <div className="mineral-well p-3.5 rounded-xl border-purple-500/30 space-y-3">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
                     <div className="space-y-0.5">
-                      <div className="text-[11px] font-semibold text-purple-400 uppercase tracking-wider">
+                      <div className="text-[11px] font-semibold text-purple-600 dark:text-purple-400 e-ink:text-[#111111] uppercase tracking-wider">
                         Architecture Deep Dive
                       </div>
-                      <h4 className="text-sm sm:text-base font-bold text-[var(--foreground)] break-words">
+                      <h4 className="text-sm sm:text-base font-bold text-[var(--foreground)] [overflow-wrap:anywhere]">
                         {cur.title}
                       </h4>
                     </div>
-                    <div className="flex items-center gap-1.5 text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-lg">
+                    <div className="flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111] px-2.5 py-1 rounded-lg">
                       <CheckCircle2 size={13} />
                       <span>{cur.tech}</span>
                     </div>
@@ -1428,7 +1428,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs pt-1">
                     <div className="p-2.5 rounded-lg bg-[var(--surface-1)] border border-[var(--border)] space-y-1">
-                      <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider block">
+                      <span className="text-[11px] font-bold text-cyan-700 dark:text-cyan-400 e-ink:text-[#111111] uppercase tracking-wider block">
                         Tech Standards
                       </span>
                       <p className="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
@@ -1436,7 +1436,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                       </p>
                     </div>
                     <div className="p-2.5 rounded-lg bg-[var(--surface-1)] border border-[var(--border)] space-y-1">
-                      <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">
+                      <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] uppercase tracking-wider block">
                         Target SLA &amp; Throughput
                       </span>
                       <p className="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
@@ -1444,7 +1444,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                       </p>
                     </div>
                     <div className="p-2.5 rounded-lg bg-[var(--surface-1)] border border-[var(--border)] space-y-1">
-                      <span className="text-[10px] font-bold text-orange-400 uppercase tracking-wider block">
+                      <span className="text-[11px] font-bold text-orange-700 dark:text-orange-400 e-ink:text-[#111111] uppercase tracking-wider block">
                         Production Pitfalls
                       </span>
                       <p className="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
@@ -1456,7 +1456,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                   {cur.code && (
                     <div className="space-y-1.5 pt-1">
                       <div className="flex items-center justify-between text-xs px-0.5">
-                        <span className="text-[11px] font-mono text-purple-300 font-medium">
+                        <span className="text-[11px] font-mono text-purple-600 dark:text-purple-300 e-ink:text-[#111111] font-medium">
                           Production Blueprint Code / DDL
                         </span>
                       </div>
@@ -1481,31 +1481,31 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
       {activeTab === "concepts" && (
         <div id="concepts" className="space-y-4 animate-in fade-in duration-200">
           {/* Single-Roof Concepts Consolidation Alert Banner */}
-          <div className="p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+          <div className="mineral-well p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/30 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2.5">
-              <span className="p-2 rounded-lg bg-purple-500/20 text-purple-400 shrink-0">
+              <span className="p-2 rounded-lg bg-purple-500/20 text-purple-700 dark:text-purple-400 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border e-ink:border-[#111111] shrink-0">
                 <BookOpen size={16} />
               </span>
               <div>
-                <div className="font-semibold text-purple-200">
+                <div className="font-semibold text-purple-900 dark:text-purple-200 e-ink:text-[#111111]">
                   All Concepts Merged Under Single Roof: /concepts
                 </div>
-                <div className="text-[11px] text-purple-300/80">
-                  These {modernConceptsDb.length} Modern Lakehouse & Cloud Matrix primitives are curated for multi-engine interoperability, serverless scaling, and distributed architecture.
+                <div className="text-[11px] text-purple-800 dark:text-purple-300/80 e-ink:text-[#111111]">
+                  These {modernConceptsDb.length} Modern Lakehouse &amp; Cloud Matrix primitives are curated for multi-engine interoperability, serverless scaling, and distributed architecture.
                 </div>
               </div>
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <Link prefetch={false}
                 href="/concepts?category=MODERN%20LAKEHOUSE"
-                className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-medium text-[11px] transition-colors flex items-center gap-1.5 shadow-xs"
+                className="px-3 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 e-ink:bg-[#111111] e-ink:text-white text-white font-medium text-[11px] whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 shadow-xs"
               >
                 <span>Central Concepts Hub</span>
                 <ArrowRight size={12} />
               </Link>
               <Link prefetch={false}
                 href="/concepts?view=mindmap"
-                className="px-3 py-1.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--foreground)] border border-[var(--border)] font-medium text-[11px] transition-colors flex items-center gap-1.5"
+                className="px-3 py-1.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--foreground)] border border-[var(--border)] font-medium text-[11px] whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5"
               >
                 <span>Mind Map</span>
                 <ArrowRight size={12} />
@@ -1513,18 +1513,18 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
             </div>
           </div>
           {/* Controls Bar */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border)]">
-            <div className="relative flex-1">
+          <div className="mineral-well flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 rounded-xl">
+            <div className="relative flex-1 min-w-0">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
               <input
                 type="text"
                 placeholder="Search concepts by name, mechanism, or trade-off..."
                 value={conceptSearch}
                 onChange={(e) => setConceptSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--surface-1)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20"
               />
             </div>
-            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+            <div className="flex flex-wrap items-center gap-1.5">
               {[
                 { id: "all", label: "All Subdomains" },
                 { id: "lakehouse-formats", label: "Lakehouse Formats" },
@@ -1540,10 +1540,10 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                   key={sub.id}
                   onClick={() => setSelectedSubdomain(sub.id)}
                   className={cn(
-                    "px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all whitespace-nowrap cursor-pointer",
+                    "px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer",
                     selectedSubdomain === sub.id
-                      ? "bg-blue-600 text-white shadow-xs"
-                      : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                      ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
+                      : "bg-[var(--surface-1)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--border)]"
                   )}
                 >
                   {sub.label}
@@ -1558,15 +1558,15 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
               const isOpen = openConceptId === concept.id;
               const diffColor =
                 concept.difficulty === "ARCHITECT"
-                  ? "bg-purple-500/10 text-purple-400 border-purple-500/20"
+                  ? "bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/20"
                   : concept.difficulty === "HARD"
-                  ? "bg-orange-500/10 text-orange-400 border-orange-500/20"
-                  : "bg-blue-500/10 text-blue-400 border-blue-500/20";
+                  ? "bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-500/20"
+                  : "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/20";
 
               return (
                 <div
                   key={concept.id}
-                  className="rounded-xl bg-[var(--surface-1)] border border-[var(--border)] overflow-hidden transition-all"
+                  className="mineral-card rounded-2xl overflow-hidden transition-all"
                 >
                   <button
                     onClick={() => setOpenConceptId(isOpen ? null : concept.id)}
@@ -1574,14 +1574,14 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                   >
                     <div className="space-y-1 min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className={cn("text-[10px] font-semibold px-2 py-0.5 rounded-full border", diffColor)}>
+                        <span className={cn("text-[11px] font-semibold px-2 py-0.5 rounded-full border e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]", diffColor)}>
                           {concept.difficulty}
                         </span>
-                        <span className="text-[10px] font-mono text-[var(--muted-foreground)]">
+                        <span className="text-[11px] font-mono text-[var(--muted-foreground)]">
                           {concept.subdomain}
                         </span>
                       </div>
-                      <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)] break-words">
+                      <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)] [overflow-wrap:anywhere]">
                         {concept.title}
                       </h4>
                       <p className="text-xs text-[var(--muted-foreground)] leading-relaxed">
@@ -1600,7 +1600,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                   <SmoothAccordion isOpen={isOpen} innerClassName="px-3 pb-3 pt-2 space-y-2.5 text-xs bg-[var(--surface-2)]/40 border-t border-[var(--border)]">
                     {concept.details && (
                       <div className="space-y-1">
-                        <span className="text-[10px] font-bold text-blue-400 uppercase tracking-wider block">
+                        <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 e-ink:text-[#111111] uppercase tracking-wider block">
                           Deep Implementation Mechanics
                         </span>
                         <p className="text-[var(--foreground)] opacity-90 leading-relaxed text-xs">
@@ -1611,7 +1611,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
 
                     {concept.keyMechanisms && concept.keyMechanisms.length > 0 && (
                       <div className="space-y-1 pt-1 border-t border-[var(--border)]/40">
-                        <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">
+                        <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] uppercase tracking-wider block">
                           Key Technical Pillars
                         </span>
                         <ul className="space-y-0.5 pl-3 list-disc text-[11px] text-[var(--foreground)] opacity-85">
@@ -1623,8 +1623,8 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                     )}
 
                     {concept.tradeoffs && (
-                      <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-300">
-                        <span className="font-bold block text-[10px] uppercase tracking-wider mb-0.5">
+                      <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] text-[11px] text-amber-800 dark:text-amber-300 e-ink:!text-[#111111]">
+                        <span className="font-bold block text-[11px] uppercase tracking-wider mb-0.5">
                           Architectural Trade-Off
                         </span>
                         {concept.tradeoffs}
@@ -1633,7 +1633,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
 
                     {concept.codeSnippet && (
                       <div className="pt-1">
-                        <span className="text-[10px] font-bold text-[var(--muted-foreground)] uppercase tracking-wider block mb-1">
+                        <span className="text-[11px] font-bold text-[var(--muted-foreground)] uppercase tracking-wider block mb-1">
                           Production Configuration Snippet
                         </span>
                         <CodeBlock
@@ -1681,10 +1681,10 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
       {activeTab === "simulators" && (
         <div id="simulators" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 animate-in fade-in duration-200">
           {/* Simulator 1: Shuffle & Skew Sizer */}
-          <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3 flex flex-col justify-between">
+          <div className="mineral-card p-4 rounded-2xl space-y-3 flex flex-col justify-between">
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold text-purple-400 uppercase tracking-wider flex items-center gap-1.5">
+                <span className="text-[11px] font-bold text-purple-600 dark:text-purple-400 e-ink:text-[#111111] uppercase tracking-wider flex items-center gap-1.5">
                   <Calculator size={12} /> 1. Shuffle &amp; Data Skew Sizer
                 </span>
                 <button
@@ -1693,7 +1693,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                     setShuffleSkew(1.5);
                     setRowSizeBytes(250);
                   }}
-                  className="text-[10px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
+                  className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
                 >
                   ↺ Reset
                 </button>
@@ -1703,7 +1703,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                 <div className="space-y-0.5">
                   <label htmlFor="sim-shuffle-rows" className="flex justify-between text-xs font-medium cursor-pointer">
                     <span>Input Rows:</span>
-                    <span className="font-bold text-purple-400">{shuffleRows}M rows</span>
+                    <span className="font-bold text-purple-600 dark:text-purple-400 e-ink:text-[#111111]">{shuffleRows}M rows</span>
                   </label>
                   <input
                     id="sim-shuffle-rows"
@@ -1719,7 +1719,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                 <div className="space-y-0.5">
                   <label htmlFor="sim-shuffle-skew" className="flex justify-between text-xs font-medium cursor-pointer">
                     <span>Data Skew Multiplier:</span>
-                    <span className={cn("font-bold", shuffleSkew >= 2.5 ? "text-amber-400" : "text-orange-400")}>
+                    <span className={cn("font-bold e-ink:text-[#111111]", shuffleSkew >= 2.5 ? "text-amber-600 dark:text-amber-400" : "text-orange-600 dark:text-orange-400")}>
                       {shuffleSkew}x
                     </span>
                   </label>
@@ -1761,12 +1761,12 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
               const isHighSkew = shuffleSkew >= 2.5;
 
               return (
-                <div className="p-3 rounded-lg bg-[var(--surface-2)] border border-purple-500/20 text-xs space-y-1.5">
+                <div className="mineral-well p-3 rounded-xl text-xs space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-purple-300 font-bold">Predicted Shuffle Spill:</span>
+                    <span className="text-purple-700 dark:text-purple-300 e-ink:text-[#111111] font-bold">Predicted Shuffle Spill:</span>
                     <span className={cn(
-                      "text-[10px] font-semibold px-2 py-0.5 rounded-full border",
-                      isHighSkew ? "bg-amber-500/10 text-amber-400 border-amber-500/20" : "bg-green-500/10 text-green-400 border-green-500/20"
+                      "text-[11px] font-semibold px-2 py-0.5 rounded-full border e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border-[#111111]",
+                      isHighSkew ? "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20" : "bg-emerald-500/10 text-emerald-700 dark:text-green-400 border-emerald-500/20"
                     )}>
                       {isHighSkew ? "⚠️ High Disk Spill Risk" : "Normal Spill Risk"}
                     </span>
@@ -1775,11 +1775,11 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                     Shuffle Volume: ~{shuffleSizeGb.toFixed(1)} GB (Raw: {rawSizeGb.toFixed(1)} GB)
                   </div>
                   <div className="text-[var(--muted-foreground)] text-[11px]">
-                    Optimal Partitions: <span className="text-purple-300 font-mono font-bold">{recPartitions}</span> (target ~150MB/partition)
+                    Optimal Partitions: <span className="text-purple-700 dark:text-purple-300 e-ink:text-[#111111] font-mono font-bold">{recPartitions}</span> (target ~150MB/partition)
                   </div>
                   {isHighSkew && (
-                    <div className="text-[10px] text-amber-300/90 pt-1 border-t border-amber-500/20 leading-relaxed">
-                      💡 Skew &gt; 2.5x detected! Enable AQE skew join: <code className="text-purple-300">spark.sql.adaptive.skewJoin.enabled = true</code> or apply salting keys.
+                    <div className="text-[11px] text-amber-700 dark:text-amber-300/90 e-ink:text-[#111111] pt-1 border-t border-amber-500/20 leading-relaxed">
+                      💡 Skew &gt; 2.5x detected! Enable AQE skew join: <code className="text-purple-700 dark:text-purple-300 e-ink:text-[#111111]">spark.sql.adaptive.skewJoin.enabled = true</code> or apply salting keys.
                     </div>
                   )}
 
@@ -1787,7 +1787,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                   <div className="pt-2 border-t border-[var(--border)] space-y-1.5">
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="text-[var(--muted-foreground)] font-medium">Core Workload Distribution:</span>
-                      <span className={cn("text-[10px] font-mono font-bold", isHighSkew ? "text-amber-400" : "text-emerald-400")}>
+                      <span className={cn("text-[11px] font-mono font-bold e-ink:text-[#111111]", isHighSkew ? "text-amber-600 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400")}>
                         {isHighSkew ? "Straggler on Core 0" : "Balanced Load"}
                       </span>
                     </div>
@@ -1808,19 +1808,19 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                                 : "bg-blue-500/60"
                             )}
                           />
-                          <span className="text-[9px] font-mono text-[var(--muted-foreground)] mt-0.5">{p.id}</span>
+                          <span className="text-[11px] font-mono text-[var(--muted-foreground)] mt-0.5">{p.id}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
                   {/* Cross-Repository Link */}
-                  <div className="pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-1.5 text-[10px]">
+                  <div className="pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
                     <a
                       href="https://github.com/afaqueahmad7117/spark-experiments/blob/main/spark/1_data_skew/3_solving_data_skew_aqe_broadcast.ipynb"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-purple-400 hover:text-purple-300 hover:underline font-medium"
+                      className="inline-flex items-center gap-1 text-purple-600 dark:text-purple-400 e-ink:text-[#111111] hover:underline font-medium"
                     >
                       <span>🧪 Real Skew Benchmark (39.8M)</span>
                       <span>↗</span>
@@ -1838,10 +1838,10 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
           </div>
 
           {/* Simulator 2: Open Table Format & Catalog Selector */}
-          <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3 flex flex-col justify-between">
+          <div className="mineral-card p-4 rounded-2xl space-y-3 flex flex-col justify-between">
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
+                <span className="text-[11px] font-bold text-cyan-700 dark:text-cyan-400 e-ink:text-[#111111] uppercase tracking-wider flex items-center gap-1.5">
                   <Table size={12} /> 2. Table Format &amp; Catalog Selector
                 </span>
                 <button
@@ -1849,7 +1849,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                     setTargetCatalogEngine("uc");
                     setTableWriteMode("stream");
                   }}
-                  className="text-[10px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
+                  className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
                 >
                   ↺ Reset
                 </button>
@@ -1869,9 +1869,9 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                         key={c.id}
                         onClick={() => setTargetCatalogEngine(c.id)}
                         className={cn(
-                          "py-1 text-[10px] font-semibold rounded-md transition-all cursor-pointer",
+                          "py-1 px-1 text-[11px] font-semibold rounded-md transition-all cursor-pointer",
                           targetCatalogEngine === c.id
-                            ? "bg-blue-600 text-white shadow-xs"
+                            ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                             : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                         )}
                       >
@@ -1893,9 +1893,9 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                         key={m.id}
                         onClick={() => setTableWriteMode(m.id as typeof tableWriteMode)}
                         className={cn(
-                          "py-1 text-[10px] font-semibold rounded-md transition-all cursor-pointer",
+                          "py-1 px-1 text-[11px] font-semibold rounded-md transition-all cursor-pointer",
                           tableWriteMode === m.id
-                            ? "bg-cyan-700 text-white shadow-xs"
+                            ? "bg-cyan-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                             : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                         )}
                       >
@@ -1907,12 +1907,12 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
               </div>
             </div>
 
-            <div className="p-3 rounded-lg bg-[var(--surface-2)] border border-cyan-500/20 text-xs space-y-1">
-              <div className="text-cyan-300 font-bold">Architect Recommendation:</div>
+            <div className="mineral-well p-3 rounded-xl text-xs space-y-1">
+              <div className="text-cyan-700 dark:text-cyan-300 e-ink:text-[#111111] font-bold">Architect Recommendation:</div>
               <div className="text-[var(--foreground)] text-[11px] leading-relaxed">
                 {targetCatalogEngine === "uc" && (
                   <>
-                    <strong>Format:</strong> Delta Lake with UniForm enabled (<code className="text-cyan-300">iceberg</code> metadata).
+                    <strong>Format:</strong> Delta Lake with UniForm enabled (<code className="text-cyan-700 dark:text-cyan-300 e-ink:text-[#111111]">iceberg</code> metadata).
                     {tableWriteMode === "merge" && " Use Deletion Vectors to eliminate 500MB Parquet rewrites on single row updates."}
                     {tableWriteMode === "stream" && " Enable Auto-Compact and write.delete.mode=merge-on-read."}
                   </>
@@ -1940,10 +1940,10 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
           </div>
 
           {/* Simulator 3: Serverless Storage vs Scan Cost */}
-          <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3 flex flex-col justify-between">
+          <div className="mineral-card p-4 rounded-2xl space-y-3 flex flex-col justify-between">
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold text-green-400 uppercase tracking-wider flex items-center gap-1.5">
+                <span className="text-[11px] font-bold text-emerald-700 dark:text-green-400 e-ink:text-[#111111] uppercase tracking-wider flex items-center gap-1.5">
                   <Flame size={12} /> 3. Query Scan Cost Estimator
                 </span>
                 <button
@@ -1951,7 +1951,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                     setCostTb(15);
                     setQueriesPerDay(120);
                   }}
-                  className="text-[10px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
+                  className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
                 >
                   ↺ Reset
                 </button>
@@ -1961,7 +1961,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                 <div className="space-y-0.5">
                   <label htmlFor="sim-cost-tb" className="flex justify-between text-xs font-medium cursor-pointer">
                     <span>Monthly TB Scanned:</span>
-                    <span className="font-bold text-green-400">{costTb} TB</span>
+                    <span className="font-bold text-emerald-700 dark:text-green-400 e-ink:text-[#111111]">{costTb} TB</span>
                   </label>
                   <input
                     id="sim-cost-tb"
@@ -2000,8 +2000,8 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
               const s3Express = (costTb * 0.16 * 1024 * 0.05); // S3 Express One Zone sub-10ms tier (5% hot working set)
 
               return (
-                <div className="p-3 rounded-lg bg-[var(--surface-2)] border border-green-500/20 text-xs space-y-1">
-                  <div className="text-green-300 font-bold">Monthly Cloud Cost Breakdown:</div>
+                <div className="mineral-well p-3 rounded-xl text-xs space-y-1">
+                  <div className="text-emerald-700 dark:text-green-300 e-ink:text-[#111111] font-bold">Monthly Cloud Cost Breakdown:</div>
                   <div className="text-[var(--foreground)] font-mono text-[11px] flex justify-between">
                     <span>BigQuery On-Demand ($6.25/TB):</span>
                     <span className="font-bold">${bqCost.toFixed(2)}</span>
@@ -2012,13 +2012,13 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                   </div>
                   <div className="text-[var(--muted-foreground)] font-mono text-[11px] flex justify-between pt-0.5 border-t border-[var(--border)]">
                     <span>S3 Standard (90% pruned):</span>
-                    <span className="text-emerald-400 font-bold">~${s3Standard.toFixed(2)}</span>
+                    <span className="text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] font-bold">~${s3Standard.toFixed(2)}</span>
                   </div>
                   <div className="text-[var(--muted-foreground)] font-mono text-[11px] flex justify-between">
                     <span>S3 Express One Zone (hot shuffle/state):</span>
-                    <span className="text-cyan-400 font-bold">~${s3Express.toFixed(2)}</span>
+                    <span className="text-cyan-700 dark:text-cyan-400 e-ink:text-[#111111] font-bold">~${s3Express.toFixed(2)}</span>
                   </div>
-                  <p className="text-[10px] text-green-300/80 pt-0.5">
+                  <p className="text-[11px] text-emerald-700 dark:text-green-300/80 e-ink:text-[#111111] pt-0.5">
                     💡 Applying Liquid Clustering cuts scan volume by up to 85%; S3 Express One Zone reduces PUT costs by 50% for high-churn streaming checkpoints.
                   </p>
                 </div>
@@ -2027,10 +2027,10 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
           </div>
 
           {/* Simulator 4: Spark Cluster Sizing */}
-          <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3 flex flex-col justify-between">
+          <div className="mineral-card p-4 rounded-2xl space-y-3 flex flex-col justify-between">
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+                <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 e-ink:text-[#111111] uppercase tracking-wider flex items-center gap-1.5">
                   <Zap size={12} /> 4. Spark 3.5/4.0 Cluster Sizer
                 </span>
                 <button
@@ -2039,7 +2039,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                     setCoresPerWorker(4);
                     setRamPerWorkerGb(16);
                   }}
-                  className="text-[10px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
+                  className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
                 >
                   ↺ Reset
                 </button>
@@ -2049,7 +2049,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                 <div className="space-y-0.5">
                   <label htmlFor="sim-workers" className="flex justify-between text-xs font-medium cursor-pointer">
                     <span>Worker Nodes:</span>
-                    <span className="font-bold text-amber-400">{sparkWorkers} Nodes</span>
+                    <span className="font-bold text-amber-700 dark:text-amber-400 e-ink:text-[#111111]">{sparkWorkers} Nodes</span>
                   </label>
                   <input
                     id="sim-workers"
@@ -2090,15 +2090,15 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
               const driverOverheadMb = Math.max(384, Math.round(driverMemGb * 1024 * 0.1));
 
               return (
-                <div className="p-3 rounded-lg bg-[var(--surface-2)] border border-amber-500/20 text-xs space-y-1">
-                  <div className="text-amber-300 font-bold">Cluster Execution Profile:</div>
+                <div className="mineral-well p-3 rounded-xl text-xs space-y-1">
+                  <div className="text-amber-700 dark:text-amber-300 e-ink:text-[#111111] font-bold">Cluster Execution Profile:</div>
                   <div className="text-[var(--foreground)] font-mono text-[11px]">
                     Total Cores: {totalCores} · RAM: {totalRam} GB · Driver: {driverMemGb} GB (+{driverOverheadMb}MB overhead)
                   </div>
                   <div className="text-[var(--muted-foreground)] text-[11px]">
                     Recommended spark.executor.memoryOverhead: ~{Math.max(1, Math.round(ramPerWorkerGb * 0.15))} GB · Off-Heap: {offHeapMemGb} GB
                   </div>
-                  <div className="text-[10px] text-amber-300/80 pt-0.5">
+                  <div className="text-[11px] text-amber-700 dark:text-amber-300/80 e-ink:text-[#111111] pt-0.5">
                     Photon vectorized C++ execution provides up to 3x throughput. Sized to prevent Driver OOM during broadcast hash joins.
                   </div>
                 </div>
@@ -2107,10 +2107,10 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
           </div>
 
           {/* Simulator 5: RAG Chunk & Token Config */}
-          <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3 flex flex-col justify-between">
+          <div className="mineral-card p-4 rounded-2xl space-y-3 flex flex-col justify-between">
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold text-pink-400 uppercase tracking-wider flex items-center gap-1.5">
+                <span className="text-[11px] font-bold text-pink-700 dark:text-pink-400 e-ink:text-[#111111] uppercase tracking-wider flex items-center gap-1.5">
                   <Bot size={12} /> 5. RAG Vector &amp; Token Sizer
                 </span>
                 <button
@@ -2119,7 +2119,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                     setRagOverlapPct(15);
                     setDocCorpusCount(50000);
                   }}
-                  className="text-[10px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
+                  className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
                 >
                   ↺ Reset
                 </button>
@@ -2129,7 +2129,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                 <div className="space-y-0.5">
                   <label htmlFor="sim-rag-chunk" className="flex justify-between text-xs font-medium cursor-pointer">
                     <span>Chunk Size:</span>
-                    <span className="font-bold text-pink-400">{ragChunk} tokens</span>
+                    <span className="font-bold text-pink-700 dark:text-pink-400 e-ink:text-[#111111]">{ragChunk} tokens</span>
                   </label>
                   <input
                     id="sim-rag-chunk"
@@ -2169,15 +2169,15 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
               const vectorMemoryMb = Math.round((estChunks * 1536 * 4 * 1.25) / (1024 * 1024)); // 1.25x for HNSW graph structure
 
               return (
-                <div className="p-3 rounded-lg bg-[var(--surface-2)] border border-pink-500/20 text-xs space-y-1">
-                  <div className="text-pink-300 font-bold">Vector Index Geometry:</div>
+                <div className="mineral-well p-3 rounded-xl text-xs space-y-1">
+                  <div className="text-pink-700 dark:text-pink-300 e-ink:text-[#111111] font-bold">Vector Index Geometry:</div>
                   <div className="text-[var(--foreground)] font-mono text-[11px]">
                     Effective Step: {effectiveChunk} tokens (Overlap: {overlapTokens} tok)
                   </div>
                   <div className="text-[var(--muted-foreground)] text-[11px]">
                     Estimated HNSW Memory Footprint (1536d + graph edges): ~{vectorMemoryMb} MB for {estChunks.toLocaleString()} chunks
                   </div>
-                  <div className="text-[10px] text-pink-300/80 pt-0.5">
+                  <div className="text-[11px] text-pink-700 dark:text-pink-300/80 e-ink:text-[#111111] pt-0.5">
                     {ragChunk <= 512
                       ? "High precision search, ideal for exact factual Q&A and OWASP LLM01/06 sandboxed tool queries."
                       : "Broad context window, optimal for long executive summaries and complex multi-document reasoning."}
@@ -2188,10 +2188,10 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
           </div>
 
           {/* Simulator 6: Streaming Watermark */}
-          <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3 flex flex-col justify-between">
+          <div className="mineral-card p-4 rounded-2xl space-y-3 flex flex-col justify-between">
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+                <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 e-ink:text-[#111111] uppercase tracking-wider flex items-center gap-1.5">
                   <RotateCcw size={12} /> 6. Streaming Watermark &amp; State Sizer
                 </span>
                 <button
@@ -2199,7 +2199,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                     setWatermarkMins(10);
                     setStreamIngestRate(10000);
                   }}
-                  className="text-[10px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
+                  className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
                 >
                   ↺ Reset
                 </button>
@@ -2209,7 +2209,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                 <div className="space-y-0.5">
                   <label htmlFor="sim-watermark" className="flex justify-between text-xs font-medium cursor-pointer">
                     <span>Allowed Lateness:</span>
-                    <span className="font-bold text-amber-400">{watermarkMins} Mins</span>
+                    <span className="font-bold text-amber-700 dark:text-amber-400 e-ink:text-[#111111]">{watermarkMins} Mins</span>
                   </label>
                   <input
                     id="sim-watermark"
@@ -2248,15 +2248,15 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
               const stateMb = Math.round((inFlightEvents * 200) / (1024 * 1024));
 
               return (
-                <div className="p-3 rounded-lg bg-[var(--surface-2)] border border-amber-500/20 text-xs space-y-1">
-                  <div className="text-amber-300 font-bold">State Store Memory Impact:</div>
+                <div className="mineral-well p-3 rounded-xl text-xs space-y-1">
+                  <div className="text-amber-700 dark:text-amber-300 e-ink:text-[#111111] font-bold">State Store Memory Impact:</div>
                   <div className="text-[var(--foreground)] font-mono text-[11px]">
                     In-Flight State Store: ~{(stateMb / 1024).toFixed(2)} GB ({inFlightEvents.toLocaleString()} events)
                   </div>
                   <div className="text-[var(--muted-foreground)] text-[11px]">
                     Events lagging &gt; {watermarkMins}m dropped without updating state.
                   </div>
-                  <div className="text-[10px] text-amber-300/80 pt-0.5">
+                  <div className="text-[11px] text-amber-700 dark:text-amber-300/80 e-ink:text-[#111111] pt-0.5">
                     💡 RocksDB state provider on local NVMe SSDs avoids JVM heap garbage collection pauses. Enable changelog checkpointing for sub-second snapshot latency.
                   </div>
                 </div>
@@ -2272,9 +2272,9 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
       {activeTab === "blueprints" && (
         <div id="blueprints" className="space-y-4 animate-in fade-in duration-200">
           {/* Top Banner with Whiteboard Link */}
-          <div className="p-3.5 sm:p-4 rounded-xl border border-purple-500/30 bg-purple-500/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="mineral-well p-4 rounded-xl border border-purple-500/30 bg-purple-500/5 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="space-y-0.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-purple-400 flex items-center gap-1.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400 e-ink:text-[#111111] flex items-center gap-1.5">
                 <Sparkles size={13} /> Full Visual System Blueprints &amp; Architecture Hub
               </span>
               <h3 className="text-xs sm:text-sm font-bold text-[var(--foreground)]">
@@ -2286,7 +2286,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
             </div>
             <Link prefetch={false}
               href="/architecture?tab=diagrams"
-              className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shrink-0 transition-colors shadow-xs whitespace-nowrap inline-flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white text-white text-xs font-semibold shrink-0 transition-colors shadow-xs whitespace-nowrap inline-flex items-center gap-1.5"
             >
               <span>Open Whiteboard Hub</span>
               <ArrowRight size={13} />
@@ -2294,27 +2294,27 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
           </div>
 
           {/* Filter Bar */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border)]">
-            <div className="relative flex-1">
+          <div className="mineral-well flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 p-3 rounded-xl">
+            <div className="relative flex-1 min-w-0">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
               <input
                 type="text"
                 placeholder="Search blueprints by name, category, or technology..."
                 value={blueprintSearch}
                 onChange={(e) => setBlueprintSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--surface-1)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20"
               />
             </div>
-            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+            <div className="flex flex-wrap items-center gap-1.5">
               {blueprintCategories.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setBlueprintCategory(cat)}
                   className={cn(
-                    "px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all whitespace-nowrap cursor-pointer",
+                    "px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer",
                     blueprintCategory === cat
-                      ? "bg-blue-600 text-white shadow-xs"
-                      : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                      ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
+                      : "bg-[var(--surface-1)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--border)]"
                   )}
                 >
                   {cat === "all" ? "All Categories" : cat}
@@ -2331,14 +2331,14 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                 <div
                   key={bp.id}
                   id={`bp-${bp.id}`}
-                  className="p-3.5 sm:p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3 flex flex-col justify-between"
+                  className="mineral-card p-4 rounded-2xl space-y-3 flex flex-col justify-between"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-purple-400 uppercase tracking-wider">
+                      <span className="text-[11px] font-bold text-purple-600 dark:text-purple-400 e-ink:text-[#111111] uppercase tracking-wider">
                         {bp.category}
                       </span>
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-green-500/10 text-green-400 border border-green-500/20">
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-green-400 border border-emerald-500/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]">
                         {bp.costEstimate}
                       </span>
                     </div>
@@ -2349,7 +2349,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                       {bp.tags.map((tag: string) => (
                         <span
                           key={tag}
-                          className="text-[9px] px-1.5 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--muted-foreground)] font-mono"
+                          className="text-[11px] px-1.5 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--muted-foreground)] font-mono"
                         >
                           {tag}
                         </span>
@@ -2367,10 +2367,10 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                     {bp.ascii}
                   </div>
 
-                  <div className="flex items-center justify-between pt-1 border-t border-[var(--border)] text-xs">
+                  <div className="flex items-center justify-between pt-1 border-t border-[var(--border)] text-xs gap-2">
                     <button
                       onClick={() => setInspectBlueprintId(isInspecting ? null : bp.id)}
-                      className="text-purple-400 hover:text-purple-300 font-semibold inline-flex items-center gap-1 cursor-pointer text-xs"
+                      className="text-purple-700 dark:text-purple-400 e-ink:!text-[#111111] hover:underline font-semibold inline-flex items-center gap-1 cursor-pointer text-xs whitespace-nowrap shrink-0"
                     >
                       <Info size={13} />
                       <span>{isInspecting ? "Hide Specifications" : "Inspect Specifications"}</span>
@@ -2390,7 +2390,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                       This pattern uses decoupled storage and independent compute nodes to guarantee high availability and zero vendor lock-in.
                       All components communicate via asynchronous event queues and metadata catalogs without point-to-point hard dependencies.
                     </p>
-                    <div className="text-[10px] text-purple-300 pt-1 border-t border-[var(--border)]">
+                    <div className="text-[11px] text-purple-600 dark:text-purple-300 e-ink:text-[#111111] pt-1 border-t border-[var(--border)]">
                       Target SLA: 99.95% Availability · Failover Time: &lt; 2 minutes
                     </div>
                   </SmoothAccordion>
@@ -2400,7 +2400,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
           </div>
 
           {filteredBlueprints.length === 0 && (
-            <div className="p-8 text-center text-xs text-[var(--muted-foreground)] rounded-xl bg-[var(--surface-1)] border border-[var(--border)]">
+            <div className="mineral-well p-8 text-center text-xs text-[var(--muted-foreground)] rounded-xl">
               No blueprints found matching your filter criteria.
             </div>
           )}
@@ -2413,9 +2413,9 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
       {activeTab === "matrix" && (
         <div id="matrix" className="space-y-4 animate-in fade-in duration-200">
           {/* Relocated Notice */}
-          <div className="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="mineral-well p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/30 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-0.5">
-              <div className="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+              <div className="text-xs font-bold text-blue-700 dark:text-blue-400 e-ink:text-[#111111] flex items-center gap-1.5">
                 <Code2 size={14} /> Unified into Code Practice Hub
               </div>
               <p className="text-xs text-[var(--muted-foreground)]">
@@ -2424,7 +2424,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
             </div>
             <Link prefetch={false}
               href="/code-practice?tab=matrix"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold whitespace-nowrap transition-colors shrink-0 shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white text-white text-xs font-semibold whitespace-nowrap transition-colors shrink-0 shadow-xs"
             >
               <span>Open in Code Practice</span>
               <ArrowRight size={13} />
@@ -2432,12 +2432,12 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
           </div>
 
           {/* Header & Mode Selector */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border)]">
+          <div className="mineral-surface flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl">
             <div>
-              <h3 className="text-xs sm:text-sm font-bold text-[var(--foreground)] flex items-center gap-1.5">
-                <FileCode2 size={15} className="text-purple-400" />
+              <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-1.5">
+                <FileCode2 size={15} className="text-purple-500 e-ink:text-[#111111]" />
                 Polyglot Engine Translation Matrix ({filteredCodeMatrix.length} of {modernCodeMatrix.length} Core Patterns)
-              </h3>
+              </h2>
               <p className="text-xs text-[var(--muted-foreground)]">
                 Compare idiomatic implementations across modern distributed and single-node engines.
               </p>
@@ -2457,7 +2457,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
           </div>
 
           {/* Engine Filter Pills */}
-          <div className="flex items-center gap-1 overflow-x-auto scrollbar-none p-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
+          <div className="mineral-well flex flex-wrap items-center gap-1.5 p-2 rounded-xl">
             {[
               { id: "side_by_side", label: "Side-by-Side (3-Engine)" },
               { id: "python", label: "Polars (Python)" },
@@ -2473,9 +2473,9 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                 key={tab.id}
                 onClick={() => setMatrixEngineFilter(tab.id as typeof matrixEngineFilter)}
                 className={cn(
-                  "px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer",
+                  "px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer",
                   matrixEngineFilter === tab.id
-                    ? "bg-blue-600 text-white shadow-xs font-semibold"
+                    ? "bg-blue-700 text-white shadow-xs font-semibold e-ink:bg-[#111111] e-ink:text-white"
                     : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-1)]"
                 )}
               >
@@ -2489,14 +2489,14 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
             {filteredCodeMatrix.map((item, idx) => (
               <div
                 key={idx}
-                className="p-3.5 sm:p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3"
+                className="mineral-card p-4 rounded-2xl space-y-3"
               >
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)] flex items-center gap-1.5">
-                    <Sparkles size={14} className="text-purple-400" />
+                    <Sparkles size={14} className="text-purple-500 e-ink:text-[#111111]" />
                     <span>{idx + 1}. {item.topic}</span>
                   </h4>
-                  <span className="text-[10px] font-mono text-[var(--muted-foreground)]">
+                  <span className="text-[11px] font-mono text-[var(--muted-foreground)]">
                     Pattern #{idx + 1}
                   </span>
                 </div>
@@ -2683,14 +2683,14 @@ def validate_agent_sql(sql_str: str, allowed_tables: set[str]) -> bool:
             ].map((item, idx) => (
               <div
                 key={idx}
-                className="p-3.5 sm:p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-2.5 flex flex-col justify-between"
+                className="mineral-card p-4 rounded-2xl space-y-2.5 flex flex-col justify-between"
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-pink-500/10 text-pink-400 border border-pink-500/20">
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-pink-500/10 text-pink-700 dark:text-pink-400 border border-pink-500/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]">
                       {item.badge}
                     </span>
-                    <span className="text-[10px] font-mono text-[var(--muted-foreground)]">AI-0{idx + 1}</span>
+                    <span className="text-[11px] font-mono text-[var(--muted-foreground)]">AI-0{idx + 1}</span>
                   </div>
                   <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)]">{item.title}</h4>
                   <p className="text-xs text-[var(--muted-foreground)] leading-relaxed">{item.desc}</p>
@@ -2713,12 +2713,12 @@ def validate_agent_sql(sql_str: str, allowed_tables: set[str]) -> bool:
       {activeTab === "cost" && (
         <div id="cost" className="space-y-4 animate-in fade-in duration-200">
           {/* Header & Search */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border)]">
+          <div className="mineral-surface flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl">
             <div>
-              <h3 className="text-xs sm:text-sm font-bold text-[var(--foreground)] flex items-center gap-1.5">
-                <Flame size={15} className="text-orange-400" />
+              <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-1.5">
+                <Flame size={15} className="text-orange-500 e-ink:text-[#111111]" />
                 FinOps &amp; Cloud Cost Engineering Playbooks ({filteredCostPlaybooks.length} of {modernCostPlaybooks.length} Strategies)
-              </h3>
+              </h2>
               <p className="text-xs text-[var(--muted-foreground)]">
                 Quantifiable cloud compute and storage reduction techniques with production automation code.
               </p>
@@ -2732,13 +2732,13 @@ def validate_agent_sql(sql_str: str, allowed_tables: set[str]) -> bool:
                 placeholder="Search FinOps strategies (e.g. DBU, lag, tiering)..."
                 value={costSearch}
                 onChange={(e) => setCostSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--surface-1)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20"
               />
             </div>
           </div>
 
           {/* Category Filter Pills */}
-          <div className="flex items-center gap-1 overflow-x-auto scrollbar-none p-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
+          <div className="mineral-well flex flex-wrap items-center gap-1.5 p-2 rounded-xl">
             {[
               { id: "all", label: "All Strategies (15)" },
               { id: "compute", label: "Compute & Auto-Stop" },
@@ -2751,9 +2751,9 @@ def validate_agent_sql(sql_str: str, allowed_tables: set[str]) -> bool:
                 key={cat.id}
                 onClick={() => setCostCategoryFilter(cat.id)}
                 className={cn(
-                  "px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer",
+                  "px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer",
                   costCategoryFilter === cat.id
-                    ? "bg-orange-600 text-white shadow-xs font-semibold"
+                    ? "bg-amber-700 text-white shadow-xs font-semibold e-ink:bg-[#111111] e-ink:text-white"
                     : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-1)]"
                 )}
               >
@@ -2767,12 +2767,12 @@ def validate_agent_sql(sql_str: str, allowed_tables: set[str]) -> bool:
             {filteredCostPlaybooks.map((item, idx) => (
               <div
                 key={idx}
-                className="p-3.5 sm:p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-2.5 flex flex-col justify-between"
+                className="mineral-card p-4 rounded-2xl space-y-2.5 flex flex-col justify-between"
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
                     <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)]">{item.title}</h4>
-                    <span className="text-[10px] font-bold text-green-400 px-2 py-0.5 rounded-full bg-green-500/10 border border-green-500/20 shrink-0">
+                    <span className="text-[11px] font-bold text-emerald-700 dark:text-green-400 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111] shrink-0">
                       {item.savings.split("(")[0]}
                     </span>
                   </div>
@@ -2790,7 +2790,7 @@ def validate_agent_sql(sql_str: str, allowed_tables: set[str]) -> bool:
           </div>
 
           {filteredCostPlaybooks.length === 0 && (
-            <div className="p-8 text-center text-xs text-[var(--muted-foreground)] rounded-xl bg-[var(--surface-1)] border border-[var(--border)]">
+            <div className="mineral-well p-8 text-center text-xs text-[var(--muted-foreground)] rounded-xl">
               No FinOps playbooks found matching your search.
             </div>
           )}
@@ -2803,44 +2803,44 @@ def validate_agent_sql(sql_str: str, allowed_tables: set[str]) -> bool:
       {activeTab === "python" && (
         <div id="python" className="space-y-4 animate-in fade-in duration-200">
           {/* Section Intro */}
-          <div className="p-3 sm:p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3">
+          <div className="mineral-surface p-4 rounded-2xl space-y-3">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 e-ink:bg-[#eeebe3] e-ink:text-[#111111] flex items-center justify-center shrink-0">
                 <TopicIcon topic="python" size={18} />
               </div>
               <div>
-                <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)] break-words">
+                <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] [overflow-wrap:anywhere]">
                   Python for Modern Data Stacks &amp; Lakehouses
-                </h3>
-                <p className="text-xs text-[var(--muted-foreground)] break-words">
+                </h2>
+                <p className="text-xs text-[var(--muted-foreground)] [overflow-wrap:anywhere]">
                   {modernStackDb.length} runnable Python, PySpark, and SQL implementations across distributed computing, open table formats, and AI-native pipelines.
                 </p>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-2 text-center">
-              <div className="px-3 py-1.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]">
-                <div className="text-base font-bold text-blue-400 leading-none">{modernStackDb.length}</div>
-                <div className="text-[10px] text-[var(--muted-foreground)] mt-0.5">Modern Q&amp;As with Code</div>
+              <div className="mineral-well px-3 py-1.5 rounded-xl">
+                <div className="text-base font-bold text-blue-600 dark:text-blue-400 e-ink:text-[#111111] leading-none">{modernStackDb.length}</div>
+                <div className="text-[11px] text-[var(--muted-foreground)] mt-0.5">Modern Q&amp;As with Code</div>
               </div>
-              <div className="px-3 py-1.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]">
-                <div className="text-base font-bold text-green-400 leading-none">{modernCodeMatrix.length}</div>
-                <div className="text-[10px] text-[var(--muted-foreground)] mt-0.5">Polyglot Matrix Entries</div>
+              <div className="mineral-well px-3 py-1.5 rounded-xl">
+                <div className="text-base font-bold text-emerald-700 dark:text-green-400 e-ink:text-[#111111] leading-none">{modernCodeMatrix.length}</div>
+                <div className="text-[11px] text-[var(--muted-foreground)] mt-0.5">Polyglot Matrix Entries</div>
               </div>
-              <div className="px-3 py-1.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]">
-                <div className="text-base font-bold text-purple-400 leading-none">
+              <div className="mineral-well px-3 py-1.5 rounded-xl">
+                <div className="text-base font-bold text-purple-600 dark:text-purple-400 e-ink:text-[#111111] leading-none">
                   {pythonData.filter((p) =>
                     ["Delta Lake", "Distributed Computing", "Streaming", "Architecture", "Data Patterns", "Performance"].includes(p.category)
                   ).length}
                 </div>
-                <div className="text-[10px] text-[var(--muted-foreground)] mt-0.5">DE Python Runbooks</div>
+                <div className="text-[11px] text-[var(--muted-foreground)] mt-0.5">DE Python Runbooks</div>
               </div>
             </div>
 
             {/* Relocated Notice */}
-            <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mt-2">
+            <div className="mineral-well p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mt-2">
               <div className="space-y-0.5">
-                <div className="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+                <div className="text-xs font-bold text-blue-700 dark:text-blue-400 e-ink:text-[#111111] flex items-center gap-1.5">
                   <Terminal size={14} /> Unified into Code Practice Hub
                 </div>
                 <div className="text-xs text-[var(--muted-foreground)]">
@@ -2849,7 +2849,7 @@ def validate_agent_sql(sql_str: str, allowed_tables: set[str]) -> bool:
               </div>
               <Link prefetch={false}
                 href="/code-practice?tab=runbooks"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs whitespace-nowrap transition-colors shrink-0 shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-700 hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white text-white font-semibold text-xs whitespace-nowrap transition-colors shrink-0 shadow-xs"
               >
                 <span>Open in Code Practice</span>
                 <ArrowRight size={13} />
@@ -2857,9 +2857,9 @@ def validate_agent_sql(sql_str: str, allowed_tables: set[str]) -> bool:
             </div>
 
             {/* Link to Python Guided Learning */}
-            <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mt-2">
+            <div className="mineral-well p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 e-ink:bg-[#eeebe3] e-ink:border-[#111111] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mt-2">
               <div className="space-y-0.5">
-                <div className="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+                <div className="text-xs font-bold text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] flex items-center gap-1.5">
                   <Sparkles size={13} /> Python Guided Learning &amp; Practice
                 </div>
                 <div className="text-xs text-[var(--muted-foreground)]">
@@ -2868,7 +2868,7 @@ def validate_agent_sql(sql_str: str, allowed_tables: set[str]) -> bool:
               </div>
               <Link prefetch={false}
                 href="/guided-learning?topic=python"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-500 text-white font-semibold text-xs whitespace-nowrap transition-colors shrink-0 shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 e-ink:bg-[#111111] e-ink:text-white text-white font-semibold text-xs whitespace-nowrap transition-colors shrink-0 shadow-xs"
               >
                 <span>Open Python Track</span>
                 <ArrowRight size={13} />
@@ -2877,27 +2877,27 @@ def validate_agent_sql(sql_str: str, allowed_tables: set[str]) -> bool:
           </div>
 
           {/* Filter Bar */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border)]">
-            <div className="relative flex-1">
+          <div className="mineral-well flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 p-3 rounded-xl">
+            <div className="relative flex-1 min-w-0">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
               <input
                 type="text"
                 placeholder="Search Python solutions by topic, library, or keyword..."
                 value={pythonQSearch}
                 onChange={(e) => setPythonQSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--surface-1)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20"
               />
             </div>
-            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+            <div className="flex flex-wrap items-center gap-1.5">
               {pythonCategories.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setPythonCategory(cat)}
                   className={cn(
-                    "px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all whitespace-nowrap cursor-pointer",
+                    "px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer",
                     pythonCategory === cat
-                      ? "bg-blue-600 text-white shadow-xs"
-                      : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                      ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
+                      : "bg-[var(--surface-1)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--border)]"
                   )}
                 >
                   {cat === "all" ? "All Categories" : cat}
@@ -2909,29 +2909,29 @@ def validate_agent_sql(sql_str: str, allowed_tables: set[str]) -> bool:
           {/* Modern Stack Q&A with Python Code */}
           <div className="space-y-3">
             <h3 className="text-xs sm:text-sm font-bold text-[var(--foreground)] flex items-center gap-2 px-0.5">
-              <Terminal size={15} className="text-blue-400" />
+              <Terminal size={15} className="text-blue-500 e-ink:text-[#111111]" />
               Modern Stack Interview Q&amp;A · Complete Implementations ({filteredPythonQuestions.length})
             </h3>
             {filteredPythonQuestions.map((q) => (
-              <div key={q.id} className="rounded-xl bg-[var(--surface-1)] border border-[var(--border)] overflow-hidden">
-                <div className="p-3.5 space-y-2">
+              <div key={q.id} className="mineral-card rounded-2xl overflow-hidden">
+                <div className="p-4 space-y-2">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[10px] font-semibold text-purple-400 tracking-wide uppercase">
+                    <span className="text-[11px] font-semibold text-purple-600 dark:text-purple-400 e-ink:text-[#111111] tracking-wide uppercase">
                       {q.category}
                     </span>
                     <span
                       className={cn(
-                        "text-[10px] font-semibold px-2 py-0.5 rounded-full border",
+                        "text-[11px] font-semibold px-2 py-0.5 rounded-full border e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]",
                         q.difficulty === "HARD"
-                          ? "bg-orange-500/10 text-orange-400 border-orange-500/20"
+                          ? "bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-500/20"
                           : q.difficulty === "ARCHITECT"
-                          ? "bg-purple-500/10 text-purple-400 border-purple-500/20"
-                          : "bg-blue-500/10 text-blue-400 border-blue-500/20"
+                          ? "bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/20"
+                          : "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/20"
                       )}
                     >
                       {q.difficulty}
                     </span>
-                    <span className="text-[10px] font-mono text-[var(--muted-foreground)] ml-auto">
+                    <span className="text-[11px] font-mono text-[var(--muted-foreground)] ml-auto">
                       ID: {q.id}
                     </span>
                   </div>

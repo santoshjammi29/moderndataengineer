@@ -407,19 +407,15 @@ export function WhiteboardsClient() {
   );
 
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] pb-20">
+    <div className="min-h-screen text-[var(--foreground)] pb-20">
       {/* ── TOP HERO COMMAND CENTER ────────────────────────────────────────── */}
-      <section className="relative border-b border-[var(--border)] bg-[var(--surface-1)] pt-8 pb-10 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        {/* Subtle background glow */}
-        <div className="absolute top-0 right-1/4 -translate-y-1/2 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/4 translate-y-1/2 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto space-y-6 relative z-10">
+      <div className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+        <header className="mineral-surface rounded-2xl p-5 sm:p-6 space-y-5">
           {/* Badge & Breadcrumb */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-600 dark:text-purple-300 border border-purple-500/20">
-                <Sparkles size={13} className="text-purple-500" />
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-700 text-white e-ink:bg-transparent e-ink:border e-ink:border-[#111111] e-ink:text-[#111111]">
+                <Sparkles size={13} aria-hidden="true" />
                 {TOTAL_WHITEBOARDS_COUNT} Master Whiteboard Blueprints
               </span>
               <span className="text-xs text-[var(--muted-foreground)] hidden sm:inline">•</span>
@@ -429,11 +425,11 @@ export function WhiteboardsClient() {
             </div>
 
             {/* Quick Global Progress Pill */}
-            <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[var(--surface-2)] border border-[var(--border)] text-xs">
+            <div className="mineral-well flex items-center gap-2.5 px-3 py-1.5 rounded-full text-xs">
               <span className="text-[var(--muted-foreground)]">Curriculum Progress:</span>
               <div className="w-20 sm:w-28 h-2 rounded-full bg-[var(--surface-3)] overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-purple-500 to-emerald-500 transition-all duration-500"
+                  className="h-full bg-gradient-to-r from-purple-600 to-emerald-600 e-ink:bg-[#111111] transition-all duration-500"
                   style={{ width: `${percentComplete}%` }}
                 />
               </div>
@@ -444,7 +440,7 @@ export function WhiteboardsClient() {
           </div>
 
           {/* Main Title & Editorial Pitch */}
-          <div className="max-w-3xl space-y-2">
+          <div className="max-w-3xl space-y-2 min-w-0">
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
               Architecture Whiteboards Mastery Hub
             </h1>
@@ -456,64 +452,63 @@ export function WhiteboardsClient() {
           </div>
 
           {/* High-Level Metrics Ribbon */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-            <div className="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+            <div className="mineral-well p-3.5 rounded-xl min-w-0">
               <div className="text-[11px] font-medium text-[var(--muted-foreground)] uppercase tracking-wider">
                 Digital Whiteboards
               </div>
               <div className="text-xl sm:text-2xl font-bold font-mono text-[var(--foreground)] mt-0.5">
                 {TOTAL_WHITEBOARDS_COUNT}
               </div>
-              <div className="text-[11px] text-purple-600 dark:text-purple-400 mt-0.5">
+              <div className="text-[11px] text-purple-700 dark:text-purple-400 e-ink:text-[#111111] mt-0.5">
                 Hand-drawn vector blueprints
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]">
+            <div className="mineral-well p-3.5 rounded-xl min-w-0">
               <div className="text-[11px] font-medium text-[var(--muted-foreground)] uppercase tracking-wider">
                 Core Concepts
               </div>
               <div className="text-xl sm:text-2xl font-bold font-mono text-[var(--foreground)] mt-0.5">
                 {totalCategoryConcepts}
               </div>
-              <div className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5">
+              <div className="text-[11px] text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] mt-0.5">
                 Definitions &amp; mechanisms
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]">
+            <div className="mineral-well p-3.5 rounded-xl min-w-0">
               <div className="text-[11px] font-medium text-[var(--muted-foreground)] uppercase tracking-wider">
                 Architect Drills
               </div>
               <div className="text-xl sm:text-2xl font-bold font-mono text-[var(--foreground)] mt-0.5">
                 {totalCategoryQuestions}
               </div>
-              <div className="text-[11px] text-blue-600 dark:text-blue-400 mt-0.5">
+              <div className="text-[11px] text-blue-700 dark:text-blue-400 e-ink:text-[#111111] mt-0.5">
                 Real-world Q&amp;A scenarios
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)]">
+            <div className="mineral-well p-3.5 rounded-xl min-w-0">
               <div className="text-[11px] font-medium text-[var(--muted-foreground)] uppercase tracking-wider">
                 System Designs
               </div>
               <div className="text-xl sm:text-2xl font-bold font-mono text-[var(--foreground)] mt-0.5">
                 {totalCategoryBlueprints}
               </div>
-              <div className="text-[11px] text-amber-600 dark:text-amber-400 mt-0.5">
+              <div className="text-[11px] text-amber-700 dark:text-amber-400 e-ink:text-[#111111] mt-0.5">
                 Mermaid flows &amp; topologies
               </div>
             </div>
           </div>
-
-        </div>
-      </section>
+        </header>
+      </div>
 
       {/* ── STICKY CATEGORY NAVIGATION DECK ───────────────────────────────── */}
-      <section className="sticky top-14 lg:top-0 z-30 bg-[var(--background)]/90 backdrop-blur-md border-b border-[var(--border)] py-3 px-4 sm:px-6 lg:px-8 shadow-sm">
+      <section className="sticky top-14 lg:top-0 z-30 mineral-nav border-y py-3 px-4 sm:px-6 lg:px-8">
         <div className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-          {/* Scrollable Categories List */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
+          {/* Wrapping Categories List — never clips pills mid-word */}
+          <div className="flex flex-wrap items-center gap-1.5">
             {WHITEBOARD_CATEGORIES.map((cat, _idx) => {
               const Icon = ICON_MAP[cat.icon] || Cpu;
               const isSelected = cat.id === selectedCatId;
@@ -522,20 +517,23 @@ export function WhiteboardsClient() {
               return (
                 <button
                   key={cat.id}
+                  type="button"
                   onClick={() => handleSelectCategory(cat.id)}
                   className={cn(
-                    "flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 border cursor-pointer shrink-0 select-none",
+                    "flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 border cursor-pointer shrink-0 select-none",
                     isSelected
-                      ? "bg-purple-600 text-white border-purple-600 shadow-md shadow-purple-600/20"
-                      : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--surface-3)]"
+                      ? "bg-purple-700 text-white border-purple-700 shadow-xs e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
+                      : "mineral-well text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]"
                   )}
                 >
-                  <Icon size={14} className={isSelected ? "text-white" : "text-purple-400"} />
+                  <Icon size={14} className={isSelected ? "text-white" : "text-purple-600 dark:text-purple-400 e-ink:text-[#111111]"} />
                   <span>{cat.shortTitle}</span>
                   <span
                     className={cn(
-                      "px-1.5 py-0.2 rounded text-[10px] font-mono",
-                      isSelected ? "bg-white/20 text-white" : "bg-[var(--surface-3)] text-[var(--muted-foreground)]"
+                      "px-1.5 py-0.2 rounded text-[11px] font-mono",
+                      isSelected
+                        ? "bg-white/20 text-white e-ink:bg-white e-ink:text-[#111111]"
+                        : "bg-[var(--surface-3)] text-[var(--muted-foreground)] e-ink:bg-white e-ink:text-[#111111]"
                     )}
                   >
                     {cat.diagrams.length}
@@ -543,7 +541,7 @@ export function WhiteboardsClient() {
                   {isMastered && (
                     <CheckCircle2
                       size={12}
-                      className={isSelected ? "text-emerald-300" : "text-emerald-500"}
+                      className={isSelected ? "text-emerald-300 e-ink:text-white" : "text-emerald-600 dark:text-emerald-500 e-ink:text-[#111111]"}
                     />
                   )}
                 </button>
@@ -564,12 +562,14 @@ export function WhiteboardsClient() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filter current category..."
-                className="w-full pl-8 pr-7 py-1.5 rounded-lg text-xs bg-[var(--surface-2)] border border-[var(--border)] focus:outline-none focus:border-purple-500 transition-colors"
+                className="mineral-well w-full pl-8 pr-7 py-1.5 rounded-lg text-xs focus:outline-none focus:border-purple-500 transition-colors"
               />
               {searchQuery && (
                 <button
+                  type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
+                  aria-label="Clear search"
                 >
                   <X size={12} />
                 </button>
@@ -577,18 +577,22 @@ export function WhiteboardsClient() {
             </div>
 
             {/* Stepper buttons */}
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1 shrink-0">
               <button
+                type="button"
                 onClick={() => handleSelectCategory(prevCategory.id)}
-                className="p-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
+                className="mineral-well p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
                 title={`Previous Category: ${prevCategory.shortTitle}`}
+                aria-label={`Previous Category: ${prevCategory.shortTitle}`}
               >
                 <ArrowLeft size={14} />
               </button>
               <button
+                type="button"
                 onClick={() => handleSelectCategory(nextCategory.id)}
-                className="p-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
+                className="mineral-well p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
                 title={`Next Category: ${nextCategory.shortTitle}`}
+                aria-label={`Next Category: ${nextCategory.shortTitle}`}
               >
                 <ArrowRight size={14} />
               </button>
@@ -600,11 +604,11 @@ export function WhiteboardsClient() {
       {/* ── ACTIVE CATEGORY CONTENT CONTAINER ─────────────────────────────── */}
       <div className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-4 sm:px-6 lg:px-8 2xl:px-10 pt-5 space-y-5">
         {/* Category Header Milestone Card */}
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] p-5 sm:p-7 relative overflow-hidden">
+        <div className="mineral-card p-5 sm:p-7 relative overflow-hidden">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
-            <div className="space-y-2 max-w-3xl">
+            <div className="space-y-2 max-w-3xl min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-300 border border-purple-500/20">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]">
                   Category {currentIndex + 1} of {WHITEBOARD_CATEGORIES.length}
                 </span>
                 <span className="text-xs font-medium text-[var(--muted-foreground)]">
@@ -616,7 +620,7 @@ export function WhiteboardsClient() {
                 {currentCategory.title}
               </h2>
 
-              <p className="text-sm font-medium text-purple-600 dark:text-purple-400">
+              <p className="text-sm font-medium text-purple-700 dark:text-purple-400 e-ink:text-[#111111]">
                 {currentCategory.tagline}
               </p>
 
@@ -628,19 +632,20 @@ export function WhiteboardsClient() {
             {/* Category Actions */}
             <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
               <button
+                type="button"
                 onClick={() => toggleMastered(currentCategory.id)}
                 className={cn(
-                  "flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer border",
+                  "flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer border whitespace-nowrap shrink-0",
                   isCurrentMastered
-                    ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/25"
-                    : "bg-[var(--surface-2)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--surface-3)]"
+                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/25 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]"
+                    : "mineral-well text-[var(--foreground)] hover:bg-[var(--surface-3)]"
                 )}
               >
-                <CheckCircle2 size={16} className={isCurrentMastered ? "text-emerald-500" : "text-[var(--muted-foreground)]"} />
+                <CheckCircle2 size={16} className={isCurrentMastered ? "text-emerald-600 dark:text-emerald-500 e-ink:text-[#111111]" : "text-[var(--muted-foreground)]"} />
                 <span>{isCurrentMastered ? "Category Mastered" : "Mark as Mastered"}</span>
               </button>
 
-              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+              <div className="mineral-well flex items-center justify-between px-3 py-2 rounded-xl text-xs text-[var(--muted-foreground)]">
                 <span>Diagram Theme:</span>
                 <WhiteboardThemeToggle size="xs" showLabel={false} />
               </div>
@@ -656,9 +661,9 @@ export function WhiteboardsClient() {
               {currentCategory.learningMilestones.map((milestone, mIdx) => (
                 <div
                   key={mIdx}
-                  className="flex items-start gap-2 p-2.5 rounded-lg bg-[var(--surface-2)] text-xs text-[var(--foreground)] border border-[var(--border)]/60"
+                  className="mineral-well flex items-start gap-2 p-2.5 rounded-lg text-xs text-[var(--foreground)]"
                 >
-                  <Check size={14} className="text-purple-500 shrink-0 mt-0.5" />
+                  <Check size={14} className="text-purple-600 dark:text-purple-500 e-ink:text-[#111111] shrink-0 mt-0.5" />
                   <span className="leading-snug">{milestone}</span>
                 </div>
               ))}
@@ -668,14 +673,15 @@ export function WhiteboardsClient() {
 
         {/* ── 4-PILLAR MODALITY TABS (Executive View Switcher) ──────────────── */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+          <div className="mineral-well flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl max-w-full">
             <button
+              type="button"
               onClick={() => handleSelectTab("master")}
               className={cn(
-                "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer",
+                "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0",
                 activeTab === "master"
-                  ? "bg-purple-700 text-white"
-                  : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  ? "bg-purple-700 text-white e-ink:bg-[#111111] e-ink:text-white"
+                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]/50"
               )}
             >
               <Compass size={14} />
@@ -683,82 +689,87 @@ export function WhiteboardsClient() {
             </button>
 
             <button
+              type="button"
               onClick={() => handleSelectTab("diagrams")}
               className={cn(
-                "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer",
+                "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0",
                 activeTab === "diagrams"
-                  ? "bg-purple-700 text-white"
-                  : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  ? "bg-purple-700 text-white e-ink:bg-[#111111] e-ink:text-white"
+                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]/50"
               )}
             >
               <Maximize2 size={14} />
               <span>Whiteboard Diagrams</span>
-              <span className="font-mono text-[10px] px-1 rounded bg-black/20 text-current">
+              <span className="font-mono text-[11px] px-1.5 rounded bg-black/20 text-current e-ink:bg-white e-ink:text-[#111111]">
                 {currentCategory.diagrams.length}
               </span>
             </button>
 
             <button
+              type="button"
               onClick={() => handleSelectTab("concepts")}
               className={cn(
-                "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer",
+                "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0",
                 activeTab === "concepts"
-                  ? "bg-purple-700 text-white"
-                  : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  ? "bg-purple-700 text-white e-ink:bg-[#111111] e-ink:text-white"
+                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]/50"
               )}
             >
               <BookOpen size={14} />
               <span>Core Concepts</span>
-              <span className="font-mono text-[10px] px-1 rounded bg-black/20 text-current">
+              <span className="font-mono text-[11px] px-1.5 rounded bg-black/20 text-current e-ink:bg-white e-ink:text-[#111111]">
                 {currentCategory.concepts.length}
               </span>
             </button>
 
             <button
+              type="button"
               onClick={() => handleSelectTab("blueprints")}
               className={cn(
-                "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer",
+                "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0",
                 activeTab === "blueprints"
-                  ? "bg-purple-700 text-white"
-                  : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  ? "bg-purple-700 text-white e-ink:bg-[#111111] e-ink:text-white"
+                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]/50"
               )}
             >
               <Layers size={14} />
               <span>System Blueprints</span>
-              <span className="font-mono text-[10px] px-1 rounded bg-black/20 text-current">
+              <span className="font-mono text-[11px] px-1.5 rounded bg-black/20 text-current e-ink:bg-white e-ink:text-[#111111]">
                 {currentCategory.blueprints.length + currentCategory.scenarios.length}
               </span>
             </button>
 
             <button
+              type="button"
               onClick={() => handleSelectTab("qa")}
               className={cn(
-                "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer",
+                "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0",
                 activeTab === "qa"
-                  ? "bg-purple-700 text-white"
-                  : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  ? "bg-purple-700 text-white e-ink:bg-[#111111] e-ink:text-white"
+                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]/50"
               )}
             >
               <MessageSquare size={14} />
               <span>Technical Q&amp;A</span>
-              <span className="font-mono text-[10px] px-1 rounded bg-black/20 text-current">
+              <span className="font-mono text-[11px] px-1.5 rounded bg-black/20 text-current e-ink:bg-white e-ink:text-[#111111]">
                 {currentCategory.questions.length}
               </span>
             </button>
           </div>
 
           {/* Density & Difficulty Filter */}
-          <div className="flex items-center gap-2 self-end sm:self-auto">
+          <div className="flex flex-wrap items-center gap-2 self-end sm:self-auto shrink-0">
             {(activeTab === "concepts" || activeTab === "qa") && (
-              <div className="flex items-center gap-1 bg-[var(--surface-2)] p-0.5 rounded-lg border border-[var(--border)] text-[11px]">
+              <div className="mineral-well flex flex-wrap items-center gap-1 p-1 rounded-lg text-[11px]">
                 {(["ALL", "EASY", "MEDIUM", "HARD", "ARCHITECT"] as DifficultyLevel[]).map((lvl) => (
                   <button
                     key={lvl}
+                    type="button"
                     onClick={() => setDifficultyFilter(lvl)}
                     className={cn(
-                      "px-2 py-0.5 rounded font-medium transition-colors cursor-pointer",
+                      "px-2 py-0.5 rounded font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0",
                       difficultyFilter === lvl
-                        ? "bg-purple-600 text-white"
+                        ? "bg-purple-700 text-white e-ink:bg-[#111111] e-ink:text-white"
                         : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                     )}
                   >
@@ -769,14 +780,16 @@ export function WhiteboardsClient() {
             )}
 
             <button
+              type="button"
               onClick={() => setIsCompact(!isCompact)}
               className={cn(
-                "p-1.5 rounded-lg border border-[var(--border)] transition-colors cursor-pointer",
+                "p-1.5 rounded-lg border transition-colors cursor-pointer shrink-0",
                 isCompact
-                  ? "bg-purple-600 text-white border-purple-600"
-                  : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  ? "bg-purple-700 text-white border-purple-700 e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
+                  : "mineral-well text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
               title={isCompact ? "Switch to detailed cards" : "Switch to compact view"}
+              aria-label={isCompact ? "Switch to detailed cards" : "Switch to compact view"}
             >
               {isCompact ? <List size={14} /> : <LayoutGrid size={14} />}
             </button>
@@ -808,7 +821,7 @@ export function WhiteboardsClient() {
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] p-4 sm:p-6">
+                <div className="mineral-card grid grid-cols-1 lg:grid-cols-12 gap-5 p-4 sm:p-6">
                   {/* Blueprint Image Preview */}
                   <div
                     onClick={() => setActiveDiagram(currentCategory.diagrams[0])}
@@ -835,9 +848,9 @@ export function WhiteboardsClient() {
                   </div>
 
                   {/* Blueprint Highlights & Points */}
-                  <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
+                  <div className="lg:col-span-5 flex flex-col justify-between space-y-4 min-w-0">
                     <div className="space-y-2">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-purple-500/10 text-purple-600 dark:text-purple-300 border border-purple-500/20">
+                      <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]">
                         {currentCategory.diagrams[0].category}
                       </span>
                       <h4 className="text-base sm:text-xl font-bold text-[var(--foreground)]">
@@ -858,7 +871,7 @@ export function WhiteboardsClient() {
                       <ul className="space-y-1 text-xs text-[var(--foreground)]">
                         {currentCategory.diagrams[0].keyPoints.slice(0, 3).map((kp, idx) => (
                           <li key={idx} className="flex items-start gap-1.5">
-                            <span className="text-purple-500 font-bold">•</span>
+                            <span className="text-purple-600 dark:text-purple-500 e-ink:text-[#111111] font-bold">•</span>
                             <span className="leading-tight">{kp}</span>
                           </li>
                         ))}
@@ -867,16 +880,19 @@ export function WhiteboardsClient() {
 
                     <div className="flex items-center gap-2 pt-2">
                       <button
+                        type="button"
                         onClick={() => setActiveDiagram(currentCategory.diagrams[0])}
-                        className="flex-1 py-2 px-3 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                        className="flex-1 py-2 px-3 rounded-lg bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 e-ink:bg-[#111111] e-ink:text-white"
                       >
                         <Maximize2 size={13} />
                         <span>Inspect Blueprint</span>
                       </button>
                       <button
+                        type="button"
                         onClick={(e) => handleDownload(currentCategory.diagrams[0], e)}
-                        className="p-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
+                        className="mineral-well p-2 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer shrink-0"
                         title="Download WebP Diagram"
+                        aria-label="Download WebP Diagram"
                       >
                         <Download size={14} />
                       </button>
@@ -885,8 +901,9 @@ export function WhiteboardsClient() {
                           href={currentCategory.diagrams[0].docLink}
                           target="_blank"
                           rel="noreferrer"
-                          className="p-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
+                          className="mineral-well p-2 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer shrink-0"
                           title="Official Documentation"
+                          aria-label="Official Documentation"
                         >
                           <ExternalLink size={14} />
                         </a>
@@ -900,15 +917,16 @@ export function WhiteboardsClient() {
             {/* Tri-Pillar Previews: Concepts, System Blueprints & Q&A */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Top Concepts */}
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] p-5 space-y-4">
+              <div className="mineral-card p-5 space-y-4">
                 <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
                   <div className="flex items-center gap-2">
-                    <BookOpen size={16} className="text-emerald-500" />
+                    <BookOpen size={16} className="text-emerald-600 dark:text-emerald-500 e-ink:text-[#111111]" />
                     <h4 className="text-sm font-bold text-[var(--foreground)]">Core Concepts</h4>
                   </div>
                   <button
+                    type="button"
                     onClick={() => handleSelectTab("concepts")}
-                    className="text-xs text-purple-600 dark:text-purple-400 hover:underline font-semibold"
+                    className="text-xs text-purple-700 dark:text-purple-400 e-ink:text-[#111111] hover:underline font-semibold cursor-pointer"
                   >
                     All {currentCategory.concepts.length} →
                   </button>
@@ -918,13 +936,13 @@ export function WhiteboardsClient() {
                   {currentCategory.concepts.slice(0, 3).map((concept) => (
                     <div
                       key={concept.id}
-                      className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] space-y-1.5"
+                      className="mineral-well p-3 rounded-xl space-y-1.5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-bold text-xs text-[var(--foreground)]">
                           {concept.term}
                         </span>
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">
+                        <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 e-ink:bg-white e-ink:text-[#111111] e-ink:border e-ink:border-[#111111] font-semibold">
                           {concept.difficulty}
                         </span>
                       </div>
@@ -937,15 +955,16 @@ export function WhiteboardsClient() {
               </div>
 
               {/* Top System Blueprints */}
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] p-5 space-y-4">
+              <div className="mineral-card p-5 space-y-4">
                 <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
                   <div className="flex items-center gap-2">
-                    <Layers size={16} className="text-blue-500" />
+                    <Layers size={16} className="text-blue-600 dark:text-blue-500 e-ink:text-[#111111]" />
                     <h4 className="text-sm font-bold text-[var(--foreground)]">System Designs</h4>
                   </div>
                   <button
+                    type="button"
                     onClick={() => handleSelectTab("blueprints")}
-                    className="text-xs text-purple-600 dark:text-purple-400 hover:underline font-semibold"
+                    className="text-xs text-purple-700 dark:text-purple-400 e-ink:text-[#111111] hover:underline font-semibold cursor-pointer"
                   >
                     All {currentCategory.blueprints.length + currentCategory.scenarios.length} →
                   </button>
@@ -955,18 +974,18 @@ export function WhiteboardsClient() {
                   {currentCategory.blueprints.slice(0, 2).map((bp) => (
                     <div
                       key={bp.id}
-                      className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] space-y-2"
+                      className="mineral-well p-3 rounded-xl space-y-2"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <h5 className="font-bold text-xs text-[var(--foreground)] break-words">
                           {bp.title}
                         </h5>
-                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 font-semibold shrink-0">
+                        <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-700 dark:text-blue-400 e-ink:bg-white e-ink:text-[#111111] e-ink:border e-ink:border-[#111111] font-semibold shrink-0">
                           Blueprint
                         </span>
                       </div>
                       {bp.costEstimate && (
-                        <div className="text-[10px] text-amber-600 dark:text-amber-400 font-medium">
+                        <div className="text-[11px] text-amber-700 dark:text-amber-400 e-ink:text-[#111111] font-medium">
                           💰 {bp.costEstimate}
                         </div>
                       )}
@@ -974,7 +993,7 @@ export function WhiteboardsClient() {
                         {bp.tags.slice(0, 3).map((t, idx) => (
                           <span
                             key={idx}
-                            className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-[var(--surface-3)] text-[var(--muted-foreground)]"
+                            className="text-[11px] font-mono px-1.5 py-0.2 rounded bg-[var(--surface-3)] text-[var(--muted-foreground)] e-ink:bg-white e-ink:text-[#111111] e-ink:border e-ink:border-[#111111]/40"
                           >
                             {t}
                           </span>
@@ -986,15 +1005,16 @@ export function WhiteboardsClient() {
               </div>
 
               {/* Top Technical Q&A */}
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] p-5 space-y-4">
+              <div className="mineral-card p-5 space-y-4">
                 <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
                   <div className="flex items-center gap-2">
-                    <MessageSquare size={16} className="text-amber-500" />
+                    <MessageSquare size={16} className="text-amber-600 dark:text-amber-500 e-ink:text-[#111111]" />
                     <h4 className="text-sm font-bold text-[var(--foreground)]">Interview Drills</h4>
                   </div>
                   <button
+                    type="button"
                     onClick={() => handleSelectTab("qa")}
-                    className="text-xs text-purple-600 dark:text-purple-400 hover:underline font-semibold"
+                    className="text-xs text-purple-700 dark:text-purple-400 e-ink:text-[#111111] hover:underline font-semibold cursor-pointer"
                   >
                     All {currentCategory.questions.length} →
                   </button>
@@ -1004,13 +1024,13 @@ export function WhiteboardsClient() {
                   {currentCategory.questions.slice(0, 3).map((q) => (
                     <div
                       key={q.id}
-                      className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] space-y-1.5"
+                      className="mineral-well p-3 rounded-xl space-y-1.5"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-mono uppercase text-purple-600 dark:text-purple-400 font-bold break-words">
+                        <span className="text-[11px] font-mono uppercase text-purple-700 dark:text-purple-400 e-ink:text-[#111111] font-bold break-words">
                           {q.niche || q.category}
                         </span>
-                        <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 shrink-0">
+                        <span className="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-700 dark:text-amber-400 e-ink:!bg-white e-ink:!text-[#111111] e-ink:border e-ink:!border-[#111111] shrink-0">
                           {q.difficulty}
                         </span>
                       </div>
@@ -1054,7 +1074,7 @@ export function WhiteboardsClient() {
                   key={diagram.id}
                   id={`diagram-${diagram.id}`}
                   onClick={() => setActiveDiagram(diagram)}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] hover:border-purple-500/40 transition-all duration-200 overflow-hidden flex flex-col group cursor-pointer shadow-sm hover:shadow-lg hover:shadow-purple-500/5"
+                  className="mineral-card hover:border-purple-500/40 overflow-hidden flex flex-col group cursor-pointer"
                 >
                   {/* Canvas Container — True 16:9 edge-to-edge seamless dark/light whiteboard frame */}
                   <div
@@ -1084,11 +1104,11 @@ export function WhiteboardsClient() {
                     <div className="space-y-1">
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">
+                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400 e-ink:text-[#111111]">
                             {diagram.category}
                           </span>
                           {diagram.personaBreakdown && (
-                            <span className="text-[9px] font-mono font-semibold px-1.5 py-0.2 rounded bg-purple-500/10 text-purple-600 dark:text-purple-300 border border-purple-500/20">
+                            <span className="text-[11px] font-mono font-semibold px-1.5 py-0.2 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]">
                               5 Roles
                             </span>
                           )}
@@ -1101,14 +1121,14 @@ export function WhiteboardsClient() {
                             className={cn(
                               "p-1 rounded-md transition-colors cursor-pointer",
                               bookmarks.includes(diagram.id)
-                                ? "text-amber-400 bg-amber-500/10 hover:bg-amber-500/20"
+                                ? "text-amber-700 dark:text-amber-400 bg-amber-500/10 hover:bg-amber-500/20 e-ink:!bg-[#111111] e-ink:!text-white"
                                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]"
                             )}
                             title={bookmarks.includes(diagram.id) ? "Remove Bookmark" : "Save Bookmark"}
                             aria-label={bookmarks.includes(diagram.id) ? "Remove Bookmark" : "Save Bookmark"}
                           >
                             {bookmarks.includes(diagram.id) ? (
-                              <BookmarkCheck size={14} className="text-amber-400" />
+                              <BookmarkCheck size={14} className="text-amber-600 dark:text-amber-400 e-ink:text-[#111111]" />
                             ) : (
                               <Bookmark size={14} />
                             )}
@@ -1128,7 +1148,7 @@ export function WhiteboardsClient() {
                           </button>
                         </div>
                       </div>
-                      <h4 className="text-sm font-bold text-[var(--foreground)] group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors break-words">
+                      <h4 className="text-sm font-bold text-[var(--foreground)] group-hover:text-purple-700 dark:group-hover:text-purple-400 transition-colors break-words">
                         {diagram.title}
                       </h4>
                       <p className="text-xs text-[var(--muted-foreground)] leading-relaxed">
@@ -1141,14 +1161,14 @@ export function WhiteboardsClient() {
                         {diagram.tags.slice(0, 3).map((tag, idx) => (
                           <span
                             key={idx}
-                            className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[var(--surface-2)] text-[var(--muted-foreground)]"
+                            className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-[var(--surface-2)] text-[var(--muted-foreground)] e-ink:bg-[#eeebe3] e-ink:text-[#111111]"
                           >
                             {tag}
                           </span>
                         ))}
                       </div>
 
-                      <div className="flex items-center justify-between text-xs text-purple-600 dark:text-purple-400 font-semibold pt-1">
+                      <div className="flex items-center justify-between text-xs text-purple-700 dark:text-purple-400 e-ink:text-[#111111] font-semibold pt-1">
                         <span>Inspect in Lightbox</span>
                         <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
                       </div>
@@ -1159,7 +1179,7 @@ export function WhiteboardsClient() {
             </div>
 
             {filteredDiagrams.length === 0 && (
-              <div className="py-16 text-center text-sm text-[var(--muted-foreground)] border border-dashed border-[var(--border)] rounded-2xl">
+              <div className="mineral-card py-16 text-center text-sm text-[var(--muted-foreground)] border-dashed">
                 No whiteboard blueprints match &quot;{searchQuery}&quot; in this category.
               </div>
             )}
@@ -1189,35 +1209,39 @@ export function WhiteboardsClient() {
                 return (
                   <div
                     key={concept.id}
-                    className="rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] p-4 sm:p-5 transition-all hover:border-purple-500/30 space-y-3"
+                    className="mineral-card p-4 sm:p-5 hover:border-purple-500/30 space-y-3"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2">
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
                           <h4 className="text-base font-bold text-[var(--foreground)]">
                             {concept.term}
                           </h4>
-                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                          <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]">
                             {concept.difficulty}
                           </span>
                         </div>
-                        <span className="text-[10px] font-mono text-[var(--muted-foreground)] uppercase tracking-wider">
+                        <span className="text-[11px] font-mono text-[var(--muted-foreground)] uppercase tracking-wider">
                           {concept.category}
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-1">
+                      <div className="flex items-center gap-1 shrink-0">
                         <button
+                          type="button"
                           onClick={() => handleCopy(concept.definition, "Concept definition")}
                           className="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
                           title="Copy Definition"
+                          aria-label="Copy Definition"
                         >
                           <Share2 size={13} />
                         </button>
                         <button
+                          type="button"
                           onClick={() => toggleCardExpanded(concept.id)}
                           className="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
                           title={isExpanded ? "Collapse" : "Expand Deep-Dive"}
+                          aria-label={isExpanded ? "Collapse" : "Expand Deep-Dive"}
                         >
                           {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                         </button>
@@ -1225,7 +1249,7 @@ export function WhiteboardsClient() {
                     </div>
 
                     {/* Definition */}
-                    <div className="p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
+                    <div className="mineral-well p-3 rounded-xl text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
                       {concept.definition}
                     </div>
 
@@ -1251,7 +1275,7 @@ export function WhiteboardsClient() {
                             <ul className="space-y-1 text-xs text-[var(--foreground)]">
                               {concept.keyPoints.map((kp, kIdx) => (
                                 <li key={kIdx} className="flex items-start gap-1.5">
-                                  <span className="text-emerald-500 font-bold">•</span>
+                                  <span className="text-emerald-600 dark:text-emerald-500 e-ink:text-[#111111] font-bold">•</span>
                                   <span>{kp}</span>
                                 </li>
                               ))}
@@ -1263,8 +1287,9 @@ export function WhiteboardsClient() {
 
                     <div className="flex items-center justify-between text-xs pt-1">
                       <button
+                        type="button"
                         onClick={() => toggleCardExpanded(concept.id)}
-                        className="text-purple-600 dark:text-purple-400 hover:underline font-semibold cursor-pointer"
+                        className="text-purple-700 dark:text-purple-400 e-ink:text-[#111111] hover:underline font-semibold cursor-pointer"
                       >
                         {isExpanded ? "Show Less" : "Deep Dive Explanation & Key Points →"}
                       </button>
@@ -1275,7 +1300,7 @@ export function WhiteboardsClient() {
             </div>
 
             {filteredConcepts.length === 0 && (
-              <div className="py-16 text-center text-sm text-[var(--muted-foreground)] border border-dashed border-[var(--border)] rounded-2xl">
+              <div className="mineral-card py-16 text-center text-sm text-[var(--muted-foreground)] border-dashed">
                 No concepts found matching your filters.
               </div>
             )}
@@ -1289,7 +1314,7 @@ export function WhiteboardsClient() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Layers size={18} className="text-blue-500" />
+                  <Layers size={18} className="text-blue-600 dark:text-blue-500 e-ink:text-[#111111]" />
                   <h3 className="text-base sm:text-lg font-bold text-[var(--foreground)]">
                     Production Architecture Blueprints ({filteredBlueprints.length})
                   </h3>
@@ -1303,11 +1328,11 @@ export function WhiteboardsClient() {
                 {filteredBlueprints.map((bp) => (
                   <div
                     key={bp.id}
-                    className="rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] p-5 sm:p-7 space-y-4"
+                    className="mineral-card p-5 sm:p-7 space-y-4"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
-                      <div className="space-y-1">
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                      <div className="space-y-1 min-w-0">
+                        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 e-ink:text-[#111111]">
                           {bp.category}
                         </span>
                         <h4 className="text-base sm:text-xl font-bold text-[var(--foreground)]">
@@ -1316,7 +1341,7 @@ export function WhiteboardsClient() {
                       </div>
 
                       {bp.costEstimate && (
-                        <div className="px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs font-mono font-semibold text-amber-600 dark:text-amber-400 self-start sm:self-auto">
+                        <div className="px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] e-ink:!text-[#111111] text-xs font-mono font-semibold text-amber-700 dark:text-amber-400 self-start sm:self-auto">
                           💰 Cost: {bp.costEstimate}
                         </div>
                       )}
@@ -1326,7 +1351,7 @@ export function WhiteboardsClient() {
                       {bp.tags.map((tag, tIdx) => (
                         <span
                           key={tIdx}
-                          className="text-xs font-mono px-2 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--muted-foreground)] border border-[var(--border)]"
+                          className="mineral-well text-xs font-mono px-2 py-0.5 rounded-md text-[var(--muted-foreground)]"
                         >
                           {tag}
                         </span>
@@ -1339,7 +1364,7 @@ export function WhiteboardsClient() {
                         <div className="text-[11px] font-bold text-[var(--muted-foreground)] uppercase tracking-wider">
                           Pipeline Flow Topology:
                         </div>
-                        <pre className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] font-mono text-xs overflow-x-auto text-[var(--foreground)] leading-relaxed">
+                        <pre className="mineral-well p-4 rounded-xl font-mono text-xs overflow-x-auto text-[var(--foreground)] leading-relaxed">
                           {bp.ascii}
                         </pre>
                       </div>
@@ -1353,7 +1378,7 @@ export function WhiteboardsClient() {
             {filteredScenarios.length > 0 && (
               <div className="space-y-4 pt-4 border-t border-[var(--border)]">
                 <div className="flex items-center gap-2">
-                  <Cpu size={18} className="text-purple-500" />
+                  <Cpu size={18} className="text-purple-600 dark:text-purple-500 e-ink:text-[#111111]" />
                   <h3 className="text-base sm:text-lg font-bold text-[var(--foreground)]">
                     Deep Architectural Troubleshooting &amp; Scenarios ({filteredScenarios.length})
                   </h3>
@@ -1365,11 +1390,11 @@ export function WhiteboardsClient() {
                     return (
                       <div
                         key={scenario.id}
-                        className="rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] p-4 sm:p-5 space-y-3"
+                        className="mineral-card p-4 sm:p-5 space-y-3"
                       >
                         <div className="flex items-start justify-between gap-3">
-                          <div className="space-y-1">
-                            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">
+                          <div className="space-y-1 min-w-0">
+                            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400 e-ink:text-[#111111]">
                               {scenario.niche || scenario.category}
                             </span>
                             <h4 className="text-sm sm:text-base font-bold text-[var(--foreground)]">
@@ -1378,8 +1403,10 @@ export function WhiteboardsClient() {
                           </div>
 
                           <button
+                            type="button"
                             onClick={() => toggleCardExpanded(scenario.id)}
                             className="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer shrink-0"
+                            aria-label={isExpanded ? "Collapse scenario" : "Expand scenario"}
                           >
                             {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                           </button>
@@ -1388,7 +1415,7 @@ export function WhiteboardsClient() {
                         {/* Collapsed vs Expanded Answer */}
                         <div
                           className={cn(
-                            "p-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs sm:text-sm text-[var(--foreground)] leading-relaxed",
+                            "mineral-well p-3.5 rounded-xl text-xs sm:text-sm text-[var(--foreground)] leading-relaxed",
                             !isExpanded && "line-clamp-3"
                           )}
                         >
@@ -1396,10 +1423,11 @@ export function WhiteboardsClient() {
                         </div>
 
                         <button
+                          type="button"
                           onClick={() => toggleCardExpanded(scenario.id)}
                           aria-expanded={isExpanded}
                           aria-label={isExpanded ? `Collapse analysis for ${scenario.id}` : `Expand architectural rationale for ${scenario.id}`}
-                          className="text-xs text-purple-600 dark:text-purple-400 hover:underline font-semibold cursor-pointer"
+                          className="text-xs text-purple-700 dark:text-purple-400 e-ink:text-[#111111] hover:underline font-semibold cursor-pointer"
                         >
                           {isExpanded ? "Collapse Analysis" : "Expand Architectural Rationale →"}
                         </button>
@@ -1430,20 +1458,20 @@ export function WhiteboardsClient() {
                 return (
                   <div
                     key={q.id}
-                    className="rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] p-4 sm:p-5 transition-all hover:border-purple-500/30 space-y-3"
+                    className="mineral-card p-4 sm:p-5 hover:border-purple-500/30 space-y-3"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div className="space-y-1 flex-1">
+                      <div className="space-y-1 flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">
+                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400 e-ink:text-[#111111]">
                             {q.niche || q.category}
                           </span>
                           <span
                             className={cn(
-                              "text-[9px] font-mono font-bold px-2 py-0.5 rounded-full border",
+                              "text-[11px] font-mono font-bold px-2 py-0.5 rounded-full border e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]",
                               q.difficulty === "HARD" || q.difficulty === "ARCHITECT"
-                                ? "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20"
-                                : "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20"
+                                ? "bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-500/20"
+                                : "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/20"
                             )}
                           >
                             {q.difficulty}
@@ -1456,13 +1484,16 @@ export function WhiteboardsClient() {
 
                       <div className="flex items-center gap-1 shrink-0">
                         <button
+                          type="button"
                           onClick={() => handleCopy(q.answer, "Answer")}
                           className="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
                           title="Copy Answer"
+                          aria-label="Copy Answer"
                         >
                           <Share2 size={13} />
                         </button>
                         <button
+                          type="button"
                           onClick={() => toggleCardExpanded(q.id)}
                           aria-expanded={isExpanded}
                           aria-label={isExpanded ? `Collapse question ${q.id}` : `Expand question ${q.id}`}
@@ -1476,7 +1507,7 @@ export function WhiteboardsClient() {
                     {/* Answer Block */}
                     <div
                       className={cn(
-                        "p-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs sm:text-sm text-[var(--foreground)] leading-relaxed whitespace-pre-line font-sans",
+                        "mineral-well p-3.5 rounded-xl text-xs sm:text-sm text-[var(--foreground)] leading-relaxed whitespace-pre-line font-sans",
                         !isExpanded && "line-clamp-2"
                       )}
                     >
@@ -1485,10 +1516,11 @@ export function WhiteboardsClient() {
 
                     <div className="flex items-center justify-between text-xs pt-1">
                       <button
+                        type="button"
                         onClick={() => toggleCardExpanded(q.id)}
                         aria-expanded={isExpanded}
                         aria-label={isExpanded ? `Collapse answer for question ${q.id}` : `View comprehensive answer for question ${q.id}`}
-                        className="text-purple-600 dark:text-purple-400 hover:underline font-semibold cursor-pointer"
+                        className="text-purple-700 dark:text-purple-400 e-ink:text-[#111111] hover:underline font-semibold cursor-pointer"
                       >
                         {isExpanded ? "Collapse Answer" : "View Comprehensive Answer →"}
                       </button>
@@ -1499,7 +1531,7 @@ export function WhiteboardsClient() {
             </div>
 
             {filteredQuestions.length === 0 && (
-              <div className="py-16 text-center text-sm text-[var(--muted-foreground)] border border-dashed border-[var(--border)] rounded-2xl">
+              <div className="mineral-card py-16 text-center text-sm text-[var(--muted-foreground)] border-dashed">
                 No questions found matching your filter criteria.
               </div>
             )}
@@ -1509,12 +1541,13 @@ export function WhiteboardsClient() {
         {/* ── BOTTOM GUIDED LEARNING STEPPER FOOTER ─────────────────────────── */}
         <section className="mt-12 pt-8 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-4">
           <button
+            type="button"
             onClick={() => handleSelectCategory(prevCategory.id)}
-            className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[var(--border)] bg-[var(--surface-1)] hover:bg-[var(--surface-2)] text-xs font-bold transition-all cursor-pointer"
+            className="mineral-card w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 text-xs font-bold transition-all cursor-pointer"
           >
             <ArrowLeft size={14} />
             <div className="text-left">
-              <div className="text-[10px] text-[var(--muted-foreground)] font-normal uppercase">
+              <div className="text-[11px] text-[var(--muted-foreground)] font-normal uppercase">
                 Previous Category
               </div>
               <div className="text-xs font-bold text-[var(--foreground)]">{prevCategory.shortTitle}</div>
@@ -1528,11 +1561,12 @@ export function WhiteboardsClient() {
           </div>
 
           <button
+            type="button"
             onClick={() => handleSelectCategory(nextCategory.id)}
-            className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-purple-500/30 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition-all cursor-pointer shadow-md shadow-purple-600/20"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-purple-700 bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold transition-all cursor-pointer shadow-md shadow-purple-700/20 e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
           >
             <div className="text-right">
-              <div className="text-[10px] text-white/90 font-normal uppercase">Next Category</div>
+              <div className="text-[11px] text-white/90 font-normal uppercase">Next Category</div>
               <div className="text-xs font-bold text-white">{nextCategory.shortTitle}</div>
             </div>
             <ArrowRight size={14} />
@@ -1559,10 +1593,10 @@ export function WhiteboardsClient() {
               <div className="space-y-0.5 min-w-0 w-full sm:flex-1 sm:pr-3">
                 <div className="flex items-start sm:items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5 min-w-0 flex-1">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-lg bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30 shrink-0">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-lg bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border-[#111111] shrink-0">
                       {activeDiagram.category}
                     </span>
-                    <h2 id="whiteboard-modal-title" className="text-sm sm:text-base font-bold text-[var(--foreground)] break-words [overflow-wrap:anywhere] leading-snug min-w-0">
+                    <h2 id="whiteboard-modal-title" className="text-base sm:text-lg font-bold text-[var(--foreground)] break-words [overflow-wrap:anywhere] leading-snug min-w-0">
                       {activeDiagram.title}
                     </h2>
                   </div>
@@ -1590,14 +1624,14 @@ export function WhiteboardsClient() {
                     className={cn(
                       "p-1.5 rounded-lg transition-colors cursor-pointer",
                       bookmarks.includes(activeDiagram.id)
-                        ? "text-amber-500 dark:text-amber-400 bg-amber-500/10 hover:bg-amber-500/20"
+                        ? "text-amber-700 dark:text-amber-400 bg-amber-500/10 hover:bg-amber-500/20 e-ink:!bg-[#111111] e-ink:!text-white"
                         : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]"
                     )}
                     title={bookmarks.includes(activeDiagram.id) ? "Remove Bookmark" : "Save Bookmark"}
                     aria-label={bookmarks.includes(activeDiagram.id) ? "Remove Bookmark" : "Save Bookmark"}
                   >
                     {bookmarks.includes(activeDiagram.id) ? (
-                      <BookmarkCheck size={16} className="text-amber-500 dark:text-amber-400" />
+                      <BookmarkCheck size={16} className="text-amber-700 dark:text-amber-400 e-ink:!text-white" />
                     ) : (
                       <Bookmark size={16} />
                     )}
@@ -1707,30 +1741,30 @@ export function WhiteboardsClient() {
             {/* Modal Footer with Multi-Perspective Architectural Context & Runbooks */}
             <div className="border-t border-[var(--border)] bg-[var(--surface-2)] flex flex-col max-h-[46vh] sm:max-h-[48vh] overflow-hidden">
               {/* Modal Sub-Tabs */}
-              <div className="flex items-center justify-between px-4 sm:px-6 py-2 border-b border-[var(--border)] bg-[var(--surface-1)] shrink-0 gap-2">
-                <div className="flex items-center gap-1 overflow-x-auto scrollbar-none">
+              <div className="flex items-center justify-between px-4 sm:px-6 py-2 border-b border-[var(--border)] bg-[var(--surface-1)] shrink-0 gap-2 flex-wrap">
+                <div className="flex flex-wrap items-center gap-1">
                   <button
                     type="button"
                     onClick={() => setModalTab("journey")}
                     className={cn(
-                      "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer",
+                      "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                       modalTab === "journey"
-                        ? "bg-blue-600 text-white shadow-xs"
+                        ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                         : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)]"
                     )}
                   >
-                    <Sparkles size={13} className="text-amber-400" />
+                    <Sparkles size={13} className={modalTab === "journey" ? "text-amber-300 e-ink:text-white" : "text-amber-500"} />
                     <span>8-Stage Journey (Map → Operate)</span>
-                    <span className="text-[10px] px-1 rounded bg-black/20 font-mono">8</span>
+                    <span className="text-[11px] px-1 rounded bg-black/20 font-mono e-ink:bg-white e-ink:text-[#111111]">8</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setModalTab("architecture")}
                     className={cn(
-                      "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer",
+                      "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                       modalTab === "architecture"
-                        ? "bg-purple-600 text-white shadow-xs"
+                        ? "bg-purple-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                         : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)]"
                     )}
                   >
@@ -1742,15 +1776,15 @@ export function WhiteboardsClient() {
                     type="button"
                     onClick={() => setModalTab("personas")}
                     className={cn(
-                      "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer",
+                      "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                       modalTab === "personas"
-                        ? "bg-purple-600 text-white shadow-xs"
+                        ? "bg-purple-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                         : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)]"
                     )}
                   >
                     <Users size={13} />
                     <span>5 Role Perspectives</span>
-                    <span className="text-[10px] px-1 rounded bg-black/20 font-mono">5</span>
+                    <span className="text-[11px] px-1 rounded bg-black/20 font-mono e-ink:bg-white e-ink:text-[#111111]">5</span>
                   </button>
 
                   {activeDiagram.failureModesAndTriage && activeDiagram.failureModesAndTriage.length > 0 && (
@@ -1758,15 +1792,15 @@ export function WhiteboardsClient() {
                       type="button"
                       onClick={() => setModalTab("triage")}
                       className={cn(
-                        "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer",
+                        "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                         modalTab === "triage"
-                          ? "bg-amber-700 text-white shadow-xs"
+                          ? "bg-amber-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                           : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)]"
                       )}
                     >
                       <AlertTriangle size={13} />
                       <span>Production Triage</span>
-                      <span className="text-[10px] px-1 rounded bg-black/20 font-mono">
+                      <span className="text-[11px] px-1 rounded bg-black/20 font-mono e-ink:bg-white e-ink:text-[#111111]">
                         {activeDiagram.failureModesAndTriage.length}
                       </span>
                     </button>
@@ -1777,9 +1811,9 @@ export function WhiteboardsClient() {
                       type="button"
                       onClick={() => setModalTab("governance")}
                       className={cn(
-                        "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer",
+                        "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                         modalTab === "governance"
-                          ? "bg-emerald-700 text-white shadow-xs"
+                          ? "bg-emerald-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                           : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)]"
                       )}
                     >
@@ -1791,8 +1825,9 @@ export function WhiteboardsClient() {
 
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
+                    type="button"
                     onClick={(e) => handleDownload(activeDiagram, e)}
-                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-xs font-semibold transition-colors cursor-pointer"
+                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <Download size={13} />
                     <span className="hidden sm:inline">Download</span>
@@ -1803,7 +1838,7 @@ export function WhiteboardsClient() {
                       href={activeDiagram.docLink}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold transition-colors cursor-pointer"
+                      className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 e-ink:bg-[#111111] e-ink:text-white"
                     >
                       <span className="hidden sm:inline">Docs</span>
                       <ExternalLink size={12} />
@@ -1828,11 +1863,11 @@ export function WhiteboardsClient() {
 
                     {/* Architect Manifesto Box */}
                     {activeDiagram.architectNotes && (
-                      <div className="p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/25 space-y-1">
-                        <div className="text-xs font-bold text-purple-600 dark:text-purple-300 uppercase tracking-wider flex items-center gap-1.5">
-                          <Compass size={14} className="text-purple-500" /> Executive Architect Manifesto &amp; Trade-offs
+                      <div className="p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/25 e-ink:bg-[#eeebe3] e-ink:border-[#111111] space-y-1">
+                        <div className="text-xs font-bold text-purple-700 dark:text-purple-300 e-ink:text-[#111111] uppercase tracking-wider flex items-center gap-1.5">
+                          <Compass size={14} /> Executive Architect Manifesto &amp; Trade-offs
                         </div>
-                        <p className="text-xs text-[var(--foreground)] leading-relaxed">
+                        <p className="text-xs text-[var(--foreground)] e-ink:text-[#111111] leading-relaxed">
                           {activeDiagram.architectNotes}
                         </p>
                       </div>
@@ -1841,12 +1876,12 @@ export function WhiteboardsClient() {
                     {/* Key Architectural Pillars */}
                     <div className="space-y-2 pt-1 border-t border-[var(--border)]">
                       <div className="text-xs font-bold uppercase tracking-wider text-[var(--foreground)] flex items-center gap-1.5">
-                        <Sparkles size={13} className="text-purple-500" /> Key Architectural Pillars ({activeDiagram.keyPoints.length})
+                        <Sparkles size={13} className="text-purple-600 dark:text-purple-500 e-ink:text-[#111111]" /> Key Architectural Pillars ({activeDiagram.keyPoints.length})
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-[var(--muted-foreground)]">
                         {activeDiagram.keyPoints.map((point, idx) => (
                           <div key={idx} className="flex items-start gap-1.5 p-2 rounded-lg bg-[var(--surface-1)] border border-[var(--border)]/60">
-                            <CheckCircle2 size={14} className="text-emerald-500 shrink-0 mt-0.5" />
+                            <CheckCircle2 size={14} className="text-emerald-600 dark:text-emerald-500 e-ink:text-[#111111] shrink-0 mt-0.5" />
                             <span className="leading-relaxed text-[var(--foreground)]">{point}</span>
                           </div>
                         ))}
@@ -1856,13 +1891,13 @@ export function WhiteboardsClient() {
                     {/* Under-The-Hood Technical Mechanisms */}
                     {activeDiagram.technicalMechanisms && activeDiagram.technicalMechanisms.length > 0 && (
                       <div className="space-y-2 pt-2 border-t border-[var(--border)]">
-                        <div className="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 flex items-center gap-1.5">
+                        <div className="text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400 e-ink:text-[#111111] flex items-center gap-1.5">
                           <Cpu size={14} /> Under-The-Hood Engine Mechanisms
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {activeDiagram.technicalMechanisms.map((mech, idx) => (
                             <div key={idx} className="p-2.5 rounded-lg bg-[var(--surface-1)] border border-[var(--border)] text-xs text-[var(--foreground)] flex items-start gap-2">
-                              <span className="text-purple-500 font-mono font-bold shrink-0">#{idx + 1}</span>
+                              <span className="text-purple-700 dark:text-purple-400 e-ink:text-[#111111] font-mono font-bold shrink-0">#{idx + 1}</span>
                               <span className="leading-snug">{mech}</span>
                             </div>
                           ))}
@@ -1875,13 +1910,13 @@ export function WhiteboardsClient() {
                 {/* 2. Persona Perspectives Tab */}
                 {modalTab === "personas" && (
                   <div className="space-y-4">
-                    <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+                    <div className="flex flex-wrap items-center gap-1.5 pb-1">
                       {[
-                        { id: "architect", label: "Lead Architect", icon: Compass, color: "text-purple-400" },
-                        { id: "seniorDe", label: "Senior / Staff DE", icon: Cpu, color: "text-blue-400" },
-                        { id: "dataEngineer", label: "Data Engineer", icon: Wrench, color: "text-emerald-400" },
-                        { id: "steward", label: "Data Steward", icon: ShieldCheck, color: "text-amber-400" },
-                        { id: "businessAnalyst", label: "Business Analyst", icon: BarChart3, color: "text-pink-400" },
+                        { id: "architect", label: "Lead Architect", icon: Compass, color: "text-purple-600 dark:text-purple-400" },
+                        { id: "seniorDe", label: "Senior / Staff DE", icon: Cpu, color: "text-blue-600 dark:text-blue-400" },
+                        { id: "dataEngineer", label: "Data Engineer", icon: Wrench, color: "text-emerald-600 dark:text-emerald-400" },
+                        { id: "steward", label: "Data Steward", icon: ShieldCheck, color: "text-amber-600 dark:text-amber-400" },
+                        { id: "businessAnalyst", label: "Business Analyst", icon: BarChart3, color: "text-pink-600 dark:text-pink-400" },
                       ].map((p) => {
                         const Icon = p.icon;
                         const isSelected = activePersona === p.id;
@@ -1891,9 +1926,9 @@ export function WhiteboardsClient() {
                             type="button"
                             onClick={() => setActivePersona(p.id as any)}
                             className={cn(
-                              "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer border",
+                              "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer border",
                               isSelected
-                                ? "bg-purple-600 border-purple-500 text-white"
+                                ? "bg-purple-700 border-purple-700 text-white e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
                                 : "bg-[var(--surface-1)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                             )}
                           >
@@ -1907,7 +1942,7 @@ export function WhiteboardsClient() {
                     {activeDiagram.personaBreakdown && (
                       <div className="p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">
+                          <span className="text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400 e-ink:text-[#111111]">
                             Role Responsibility &amp; Tactical Ownership:
                           </span>
                           <span className="text-[11px] font-mono text-[var(--muted-foreground)]">
@@ -1925,21 +1960,21 @@ export function WhiteboardsClient() {
                 {/* 3. Production Triage & Runbooks Tab */}
                 {modalTab === "triage" && activeDiagram.failureModesAndTriage && (
                   <div className="space-y-3">
-                    <div className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+                    <div className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 e-ink:text-[#111111] flex items-center gap-1.5">
                       <AlertTriangle size={14} /> Production Incident Scenarios &amp; Engineering Triage Runbooks
                     </div>
                     <div className="space-y-2.5">
                       {activeDiagram.failureModesAndTriage.map((failure, idx) => (
                         <div
                           key={idx}
-                          className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 space-y-1.5"
+                          className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] e-ink:!text-[#111111] space-y-1.5"
                         >
-                          <div className="flex items-center gap-2 text-xs font-bold text-amber-600 dark:text-amber-400">
-                            <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-[10px] font-mono">
+                          <div className="flex items-center gap-2 text-xs font-bold text-amber-700 dark:text-amber-400 e-ink:!text-[#111111]">
+                            <span className="px-1.5 py-0.5 rounded bg-amber-500/20 e-ink:!bg-white e-ink:border e-ink:!border-[#111111] e-ink:!text-[#111111] text-[11px] font-mono">
                               INCIDENT #{idx + 1}
                             </span>
                           </div>
-                          <p className="text-xs text-[var(--foreground)] leading-relaxed">
+                          <p className="text-xs text-[var(--foreground)] e-ink:text-[#111111] leading-relaxed">
                             {failure}
                           </p>
                         </div>
@@ -1951,16 +1986,16 @@ export function WhiteboardsClient() {
                 {/* 4. Governance & Compliance Tab */}
                 {modalTab === "governance" && activeDiagram.governanceAndCompliance && (
                   <div className="space-y-3">
-                    <div className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                    <div className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] flex items-center gap-1.5">
                       <ShieldCheck size={14} /> Regulatory Compliance, Lineage &amp; Security Guardrails
                     </div>
                     <div className="space-y-2">
                       {activeDiagram.governanceAndCompliance.map((gov, idx) => (
                         <div
                           key={idx}
-                          className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-start gap-2 text-xs text-[var(--foreground)]"
+                          className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 e-ink:bg-[#eeebe3] e-ink:border-[#111111] flex items-start gap-2 text-xs text-[var(--foreground)] e-ink:text-[#111111]"
                         >
-                          <CheckCircle2 size={15} className="text-emerald-500 shrink-0 mt-0.5" />
+                          <CheckCircle2 size={15} className="text-emerald-600 dark:text-emerald-500 e-ink:text-[#111111] shrink-0 mt-0.5" />
                           <span className="leading-relaxed">{gov}</span>
                         </div>
                       ))}
@@ -1971,7 +2006,7 @@ export function WhiteboardsClient() {
                           href={activeDiagram.docLink}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition-colors e-ink:bg-[#111111] e-ink:text-white"
                         >
                           <span>Official Technical Documentation</span>
                           <ExternalLink size={13} />

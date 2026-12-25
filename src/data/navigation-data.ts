@@ -28,6 +28,9 @@ import {
   Wrench,
   DollarSign,
   Scale,
+  Flame,
+  Compass,
+  Building2,
 } from "lucide-react";
 
 export interface SubNavItem {
@@ -52,10 +55,14 @@ export interface NavItem {
   pill?: { text: string; variant: "easy" | "medium" | "hard" | "architect" | "new" | "info" };
   /** Alias paths that also belong to this page */
   matches?: string[];
-  /** Query params that exclude this item from being active (e.g. when a sibling page owns ?tab=matrix or ?mode=mock) */
+  /** When true, only exact pathname matches (prevents /code-practice from matching /code-practice/databricks) */
+  exactMatch?: boolean;
+  /** Query params that exclude this item from being active (e.g. when a sibling page owns ?tab=runbooks or ?mode=mock) */
   excludeQuery?: Record<string, string[]>;
   subItems?: SubNavItem[];
   categoryColor?: string;
+  /** Optional sub-cluster heading within large pillars (e.g., Platforms & Engines) */
+  subGroup?: string;
 }
 
 export interface NavGroup {
@@ -93,8 +100,27 @@ export interface SitemapSection {
   }[];
 }
 
+export interface DomainHubLink {
+  id: string;
+  label: string;
+  shortLabel?: string;
+  href: string;
+  description: string;
+  icon: React.ElementType;
+  badge?: string;
+}
+
+export interface DomainHubGroup {
+  id: string;
+  title: string;
+  shortTitle: string;
+  description: string;
+  accentColor: "blue" | "indigo" | "emerald" | "amber" | "teal" | "purple";
+  items: DomainHubLink[];
+}
+
 // ============================================================================
-// Single Source of Truth: Ordered Learner-Intent Navigation Registry
+// Single Source of Truth: Canonical 5-Pillar + Workspace IA Registry (43/43)
 // ============================================================================
 
 export const HOME_NAV_ITEM: NavItem = {
@@ -138,15 +164,6 @@ export const UTILITY_NAV_ITEMS: NavItem[] = [
 
 export const RESOURCE_FOOTER_ITEMS: NavItem[] = [
   {
-    id: "labs",
-    label: "Interactive Labs",
-    shortLabel: "Labs",
-    href: "/labs",
-    icon: Wrench,
-    pill: { text: "12", variant: "new" },
-    categoryColor: "emerald",
-  },
-  {
     id: "repositories",
     label: "Repositories",
     shortLabel: "Repositories",
@@ -158,7 +175,7 @@ export const RESOURCE_FOOTER_ITEMS: NavItem[] = [
   },
   {
     id: "security",
-    label: "Security & Contact",
+    label: "Security & Disclosure",
     shortLabel: "Security",
     href: "/security",
     icon: ShieldCheck,
@@ -169,7 +186,7 @@ export const RESOURCE_FOOTER_ITEMS: NavItem[] = [
 export const CURRICULUM_SECTIONS: NavGroup[] = [
   {
     id: "learn",
-    title: "1 · Learn",
+    title: "1 · Learn & Roadmaps",
     shortTitle: "Learn",
     order: 1,
     kind: "curriculum",
@@ -195,7 +212,7 @@ export const CURRICULUM_SECTIONS: NavGroup[] = [
           },
           {
             id: "guided-labs",
-            label: "Labs",
+            label: "Deep Dives",
             href: "/guided-learning?tab=tree",
             badge: `${CONTENT_COUNTS.deepDiveTopics}`,
             icon: GitBranch,
@@ -204,7 +221,7 @@ export const CURRICULUM_SECTIONS: NavGroup[] = [
       },
       {
         id: "concepts",
-        label: "Concepts",
+        label: "Core Concepts",
         shortLabel: "Concepts",
         href: "/concepts",
         icon: BookOpen,
@@ -230,39 +247,8 @@ export const CURRICULUM_SECTIONS: NavGroup[] = [
         ],
       },
       {
-        id: "sql-guide",
-        label: "SQL Guide",
-        shortLabel: "SQL Guide",
-        href: "/sql",
-        icon: Database,
-        matches: ["/sql", "/sql-study-guide"],
-        pill: { text: "Guide", variant: "new" },
-        categoryColor: "indigo",
-        subItems: [
-          { id: "sql-stepper", label: "Query Execution", href: "/sql?tab=stepper", isDefault: true, icon: Activity },
-          { id: "sql-window", label: "Windows", href: "/sql?tab=window", icon: Database },
-          { id: "sql-rosetta", label: "Dialect Differences", href: "/sql?tab=rosetta", icon: Code2 },
-          { id: "sql-drills", label: "Try a Problem", href: "/sql?tab=drills", icon: Sparkles },
-        ],
-      },
-      {
-        id: "azure-sql-200",
-        label: "Azure SQL 200",
-        shortLabel: "Azure SQL 200",
-        href: "/azure-sql",
-        icon: Cloud,
-        matches: ["/azure-sql"],
-        pill: { text: "200", variant: "new" },
-        categoryColor: "sky",
-        subItems: [
-          { id: "azure-sql-tracks", label: "20 Tracks", href: "/azure-sql?view=tracks", isDefault: true, icon: Layers },
-          { id: "azure-sql-all", label: "All 200 Concepts", href: "/azure-sql?view=all", icon: Database },
-          { id: "azure-sql-whiteboards", label: "Whiteboards", href: "/azure-sql?view=whiteboards", icon: Network },
-        ],
-      },
-      {
         id: "curriculum-1200",
-        label: "DE 1200 Hub",
+        label: "DE 1200 Curriculum",
         shortLabel: "DE 1200",
         href: "/curriculum-1200",
         icon: Layers,
@@ -276,19 +262,9 @@ export const CURRICULUM_SECTIONS: NavGroup[] = [
         ],
       },
       {
-        id: "snowflake",
-        label: "Snowflake & Cloud",
-        shortLabel: "Snowflake",
-        href: "/snowflake",
-        icon: Cloud,
-        matches: ["/snowflake"],
-        pill: { text: "Multi-Cloud", variant: "new" },
-        categoryColor: "sky",
-      },
-      {
         id: "learning-stages",
-        label: "Learning Stages",
-        shortLabel: "Learning Stages",
+        label: "Mastery & Stages",
+        shortLabel: "Stages",
         href: "/stages",
         icon: Workflow,
         pill: { text: "4 Stages", variant: "info" },
@@ -302,40 +278,126 @@ export const CURRICULUM_SECTIONS: NavGroup[] = [
     ],
   },
   {
-    id: "practise",
-    title: "2 · Practise",
-    shortTitle: "Practise",
+    id: "platforms",
+    title: "2 · Platforms & Engines",
+    shortTitle: "Platforms",
     order: 2,
     kind: "curriculum",
-    badge: "Hands-On",
+    badge: "15 Hubs",
     items: [
       {
-        id: "coding-problems",
-        label: "Coding Problems",
-        shortLabel: "Coding Problems",
-        href: "/code-practice",
-        icon: Code2,
-        matches: ["/code-practice", "/code-practice/databricks"],
-        excludeQuery: { tab: ["matrix", "runbooks"] },
-        pill: { text: "Drills", variant: "medium" },
+        id: "databricks",
+        label: "Databricks",
+        shortLabel: "Databricks",
+        href: "/databricks",
+        icon: Flame,
+        pill: { text: "Lakehouse", variant: "medium" },
+        categoryColor: "indigo",
+        subGroup: "Cloud Platforms",
+      },
+      {
+        id: "fabric",
+        label: "Microsoft Fabric",
+        shortLabel: "Fabric",
+        href: "/fabric",
+        icon: Cloud,
+        pill: { text: "OneLake", variant: "new" },
         categoryColor: "cyan",
+        subGroup: "Cloud Platforms",
+      },
+      {
+        id: "snowflake",
+        label: "Snowflake",
+        shortLabel: "Snowflake",
+        href: "/snowflake",
+        icon: Cloud,
+        pill: { text: "Multi-Cloud", variant: "info" },
+        categoryColor: "blue",
+        subGroup: "Cloud Platforms",
+      },
+      {
+        id: "azure",
+        label: "Azure Data",
+        shortLabel: "Azure",
+        href: "/azure",
+        icon: Cloud,
+        pill: { text: "Cloud", variant: "info" },
+        categoryColor: "blue",
+        subGroup: "Cloud Platforms",
+      },
+      {
+        id: "azure-sql-200",
+        label: "Azure SQL 200",
+        shortLabel: "Azure SQL",
+        href: "/azure-sql",
+        icon: Database,
+        matches: ["/azure-sql"],
+        pill: { text: "200", variant: "new" },
+        categoryColor: "blue",
+        subGroup: "Cloud Platforms",
         subItems: [
-          { id: "code-mssql", label: "SQL (T-SQL)", href: "/code-practice?db=mssql", badge: `${formatContentCount(CONTENT_COUNTS.mssqlDrills)}`, icon: Database },
-          { id: "code-python", label: "Python", href: "/code-practice?db=python", badge: `${formatContentCount(CONTENT_COUNTS.pythonDrills)}`, icon: Code2 },
-          { id: "code-pyspark", label: "PySpark", href: "/code-practice?db=pyspark", badge: `${formatContentCount(CONTENT_COUNTS.pysparkDrills)}`, isDefault: true, icon: Code2 },
-          { id: "code-sparksql", label: "Spark SQL", href: "/code-practice?db=sparksql", badge: `${formatContentCount(CONTENT_COUNTS.sparkSqlDrills)}`, icon: Database },
-          { id: "code-databricks", label: "Databricks", href: "/code-practice/databricks", badge: `${formatContentCount(CONTENT_COUNTS.databricksOps)}`, icon: Terminal },
+          { id: "azure-sql-tracks", label: "20 Tracks", href: "/azure-sql?view=tracks", isDefault: true, icon: Layers },
+          { id: "azure-sql-all", label: "All 200 Concepts", href: "/azure-sql?view=all", icon: Database },
+          { id: "azure-sql-whiteboards", label: "Whiteboards", href: "/azure-sql?view=whiteboards", icon: Network },
         ],
       },
       {
+        id: "sql-guide",
+        label: "SQL Mastery Guide",
+        shortLabel: "SQL Guide",
+        href: "/sql",
+        icon: Database,
+        matches: ["/sql", "/sql-study-guide"],
+        pill: { text: "Guide", variant: "new" },
+        categoryColor: "indigo",
+        subGroup: "SQL, Python, Modeling & Formats",
+        subItems: [
+          { id: "sql-stepper", label: "Query Execution", href: "/sql?tab=stepper", isDefault: true, icon: Activity },
+          { id: "sql-window", label: "Windows", href: "/sql?tab=window", icon: Database },
+          { id: "sql-rosetta", label: "Dialect Differences", href: "/sql?tab=rosetta", icon: Code2 },
+          { id: "sql-drills", label: "Try a Problem", href: "/sql?tab=drills", icon: Sparkles },
+        ],
+      },
+      {
+        id: "python-fullstack",
+        label: "Python Full-Stack",
+        shortLabel: "Python",
+        href: "/python",
+        icon: Code2,
+        pill: { text: "Polars", variant: "easy" },
+        categoryColor: "emerald",
+        subGroup: "SQL, Python, Modeling & Formats",
+      },
+      {
+        id: "table-formats",
+        label: "Open Table Formats",
+        shortLabel: "Table Formats",
+        href: "/table-formats",
+        icon: Layers,
+        pill: { text: "Delta/Iceberg", variant: "medium" },
+        categoryColor: "indigo",
+        subGroup: "SQL, Python, Modeling & Formats",
+      },
+      {
+        id: "data-modeling",
+        label: "Data Modeling",
+        shortLabel: "Modeling",
+        href: "/data-modeling",
+        icon: Network,
+        pill: { text: "Schema", variant: "easy" },
+        categoryColor: "indigo",
+        subGroup: "SQL, Python, Modeling & Formats",
+      },
+      {
         id: "spark-lab",
-        label: "Spark Lab",
+        label: "Apache Spark Lab",
         shortLabel: "Spark Lab",
         href: "/spark-engine",
         icon: Cpu,
         matches: ["/spark-engine", "/spark-catalyst", "/visualizer", "/spark-visualizer"],
         pill: { text: "Spark", variant: "medium" },
         categoryColor: "purple",
+        subGroup: "Compute, Streaming & Pipelines",
         subItems: [
           { id: "spark-basics", label: "Execution Basics", href: "/spark-engine", isDefault: true },
           { id: "spark-catalyst", label: "Catalyst", href: "/spark-engine?tab=catalyst", icon: Zap },
@@ -345,19 +407,60 @@ export const CURRICULUM_SECTIONS: NavGroup[] = [
         ],
       },
       {
-        id: "compare-code",
-        label: "Compare Code",
-        shortLabel: "Compare Code",
-        href: "/code-practice?tab=matrix",
-        icon: Scale,
-        pill: { text: `${CONTENT_COUNTS.polyglotMatrix}`, variant: "info" },
+        id: "streaming",
+        label: "Streaming & CDC",
+        shortLabel: "Streaming",
+        href: "/streaming",
+        icon: Activity,
+        pill: { text: "Kafka/Flink", variant: "hard" },
         categoryColor: "cyan",
+        subGroup: "Compute, Streaming & Pipelines",
+      },
+      {
+        id: "dbt",
+        label: "dbt & Analytics Eng",
+        shortLabel: "dbt",
+        href: "/dbt",
+        icon: GitBranch,
+        pill: { text: "Transform", variant: "easy" },
+        categoryColor: "emerald",
+        subGroup: "Compute, Streaming & Pipelines",
+      },
+      {
+        id: "airflow",
+        label: "Apache Airflow",
+        shortLabel: "Airflow",
+        href: "/airflow",
+        icon: Workflow,
+        pill: { text: "Orchestrate", variant: "medium" },
+        categoryColor: "cyan",
+        subGroup: "Compute, Streaming & Pipelines",
+      },
+      {
+        id: "powerbi",
+        label: "Power BI & Semantic",
+        shortLabel: "Power BI",
+        href: "/powerbi",
+        icon: Activity,
+        pill: { text: "Direct Lake", variant: "info" },
+        categoryColor: "blue",
+        subGroup: "Analytics, BI & AI",
+      },
+      {
+        id: "ai-rag",
+        label: "AI & Governed RAG",
+        shortLabel: "AI & RAG",
+        href: "/ai-rag",
+        icon: Sparkles,
+        pill: { text: "LLM/Agent", variant: "architect" },
+        categoryColor: "purple",
+        subGroup: "Analytics, BI & AI",
       },
     ],
   },
   {
     id: "design",
-    title: "3 · Design",
+    title: "3 · Design & Practice",
     shortTitle: "Design",
     order: 3,
     kind: "curriculum",
@@ -365,48 +468,111 @@ export const CURRICULUM_SECTIONS: NavGroup[] = [
     items: [
       {
         id: "system-design",
-        label: "System Design",
-        shortLabel: "System Design",
+        label: "System Scenarios",
+        shortLabel: "Scenarios",
         href: "/architecture",
         icon: Layers,
         pill: { text: `${formatContentCount(CONTENT_COUNTS.scenarios)}+`, variant: "architect" },
         categoryColor: "purple",
+        subGroup: "Architecture & Domain Solutions",
         subItems: [
           { id: "arch-scenarios", label: "Scenarios", href: "/architecture?tab=scenarios", isDefault: true },
           { id: "arch-distributed", label: "Distributed Systems", href: "/architecture?tab=distributed", icon: Network },
         ],
       },
       {
+        id: "distributed-system-design",
+        label: "System Design Hub",
+        shortLabel: "System Design",
+        href: "/system-design",
+        icon: Compass,
+        pill: { text: "CAP/Mesh", variant: "architect" },
+        categoryColor: "purple",
+        subGroup: "Architecture & Domain Solutions",
+      },
+      {
         id: "whiteboards",
-        label: "Whiteboards",
+        label: "Whiteboard Gallery",
         shortLabel: "Whiteboards",
         href: "/whiteboards",
         icon: Sparkles,
         matches: ["/whiteboards", "/blueprints"],
         pill: { text: `${CONTENT_COUNTS.whiteboards}`, variant: "architect" },
         categoryColor: "purple",
+        subGroup: "Architecture & Domain Solutions",
       },
       {
         id: "platform-choices",
-        label: "Platform Choices",
-        shortLabel: "Platform Choices",
+        label: "Modern Stack Matrix",
+        shortLabel: "Modern Stack",
         href: "/modern-stack",
         icon: Cloud,
-        excludeQuery: { tab: ["cost"] },
         pill: { text: "Matrix", variant: "easy" },
         categoryColor: "purple",
+        subGroup: "Architecture & Domain Solutions",
         subItems: [
           { id: "modern-compat", label: "Compatibility", href: "/modern-stack?tab=compatibility", isDefault: true, icon: Zap },
           { id: "modern-blueprints", label: "Blueprints", href: "/modern-stack?tab=blueprints", icon: Layers },
           { id: "modern-simulators", label: "Simulators", href: "/modern-stack?tab=simulators", icon: Cpu },
           { id: "modern-ai", label: "Specialised Serving", href: "/modern-stack?tab=ai", icon: Sparkles },
+          { id: "modern-cost", label: "Cost & FinOps", href: "/modern-stack?tab=cost", icon: DollarSign },
         ],
+      },
+      {
+        id: "banking",
+        label: "Banking Risk & ALM",
+        shortLabel: "Banking ALM",
+        href: "/banking",
+        icon: Building2,
+        pill: { text: "BCBS 239", variant: "architect" },
+        categoryColor: "purple",
+        subGroup: "Architecture & Domain Solutions",
+      },
+      {
+        id: "coding-problems",
+        label: "Coding Practice",
+        shortLabel: "Coding",
+        href: "/code-practice",
+        icon: Code2,
+        exactMatch: true,
+        matches: ["/code-practice", "/practice"],
+        excludeQuery: { tab: ["runbooks"] },
+        pill: { text: "Drills", variant: "medium" },
+        categoryColor: "cyan",
+        subGroup: "Hands-On Coding & Labs",
+        subItems: [
+          { id: "code-mssql", label: "SQL (T-SQL)", href: "/code-practice?db=mssql", badge: `${formatContentCount(CONTENT_COUNTS.mssqlDrills)}`, icon: Database },
+          { id: "code-python", label: "Python", href: "/code-practice?db=python", badge: `${formatContentCount(CONTENT_COUNTS.pythonDrills)}`, icon: Code2 },
+          { id: "code-pyspark", label: "PySpark", href: "/code-practice?db=pyspark", badge: `${formatContentCount(CONTENT_COUNTS.pysparkDrills)}`, isDefault: true, icon: Code2 },
+          { id: "code-sparksql", label: "Spark SQL", href: "/code-practice?db=sparksql", badge: `${formatContentCount(CONTENT_COUNTS.sparkSqlDrills)}`, icon: Database },
+          { id: "code-matrix", label: "Compare Matrix", href: "/code-practice?tab=matrix", badge: `${CONTENT_COUNTS.polyglotMatrix}`, icon: Scale },
+        ],
+      },
+      {
+        id: "databricks-coding",
+        label: "Databricks Coding Hub",
+        shortLabel: "Databricks Ops",
+        href: "/code-practice/databricks",
+        icon: Terminal,
+        pill: { text: `${formatContentCount(CONTENT_COUNTS.databricksOps)}`, variant: "medium" },
+        categoryColor: "cyan",
+        subGroup: "Hands-On Coding & Labs",
+      },
+      {
+        id: "labs",
+        label: "Interactive Labs",
+        shortLabel: "Labs",
+        href: "/labs",
+        icon: Wrench,
+        pill: { text: "12 Tools", variant: "new" },
+        categoryColor: "emerald",
+        subGroup: "Hands-On Coding & Labs",
       },
     ],
   },
   {
     id: "operate",
-    title: "4 · Operate",
+    title: "4 · Operate & Govern",
     shortTitle: "Operate",
     order: 4,
     kind: "curriculum",
@@ -414,12 +580,13 @@ export const CURRICULUM_SECTIONS: NavGroup[] = [
     items: [
       {
         id: "troubleshooting",
-        label: "Troubleshooting",
-        shortLabel: "Troubleshooting",
+        label: "Runbooks & Cheatsheets",
+        shortLabel: "Runbooks",
         href: "/cheat-sheet",
         icon: Wrench,
         pill: { text: `${CONTENT_COUNTS.cheatSheetsTotal}`, variant: "medium" },
         categoryColor: "cyan",
+        subGroup: "Runbooks, Quality & Delivery",
         subItems: [
           { id: "cheat-runbooks", label: "Incident Runbooks", href: "/cheat-sheet?tab=runbooks", badge: `${CONTENT_COUNTS.incidentRunbooks}`, isDefault: true, icon: Terminal },
           { id: "cheat-databricks", label: "Databricks References", href: "/cheat-sheet?tab=databricks", badge: `${CONTENT_COUNTS.databricksCheatCards}`, icon: FileCode2 },
@@ -428,12 +595,13 @@ export const CURRICULUM_SECTIONS: NavGroup[] = [
       },
       {
         id: "dataops",
-        label: "DataOps",
+        label: "DataOps & SDLC",
         shortLabel: "DataOps",
         href: "/dataops",
         icon: Workflow,
         pill: { text: "E2E", variant: "info" },
         categoryColor: "purple",
+        subGroup: "Runbooks, Quality & Delivery",
         subItems: [
           { id: "dataops-lifecycle", label: "Delivery Lifecycle", href: "/dataops?tab=lifecycle", isDefault: true },
           { id: "dataops-conn", label: "Connections & Secrets", href: "/dataops?tab=connectivity", icon: Network },
@@ -443,19 +611,70 @@ export const CURRICULUM_SECTIONS: NavGroup[] = [
         ],
       },
       {
-        id: "cost-finops",
-        label: "Cost & FinOps",
-        shortLabel: "Cost & FinOps",
-        href: "/modern-stack?tab=cost",
+        id: "data-quality",
+        label: "Data Quality & Contracts",
+        shortLabel: "Data Quality",
+        href: "/data-quality",
+        icon: ShieldCheck,
+        pill: { text: "WAP", variant: "easy" },
+        categoryColor: "emerald",
+        subGroup: "Runbooks, Quality & Delivery",
+      },
+      {
+        id: "git-devops",
+        label: "Git & DevOps Scripting",
+        shortLabel: "Git & DevOps",
+        href: "/git-devops",
+        icon: GitBranch,
+        pill: { text: "CI/CD", variant: "medium" },
+        categoryColor: "cyan",
+        subGroup: "Runbooks, Quality & Delivery",
+      },
+      {
+        id: "iac",
+        label: "Infrastructure as Code",
+        shortLabel: "IaC",
+        href: "/iac",
+        icon: Terminal,
+        pill: { text: "Terraform", variant: "medium" },
+        categoryColor: "indigo",
+        subGroup: "Runbooks, Quality & Delivery",
+      },
+      {
+        id: "governance",
+        label: "Governance & Lineage",
+        shortLabel: "Governance",
+        href: "/governance",
+        icon: ShieldCheck,
+        pill: { text: "UC/PII", variant: "info" },
+        categoryColor: "blue",
+        subGroup: "Governance, FinOps & Reliability",
+      },
+      {
+        id: "finops",
+        label: "FinOps & Cost",
+        shortLabel: "FinOps",
+        href: "/finops",
         icon: DollarSign,
         pill: { text: `${CONTENT_COUNTS.finopsPlaybooks}`, variant: "easy" },
-        categoryColor: "purple",
+        categoryColor: "emerald",
+        subGroup: "Governance, FinOps & Reliability",
+      },
+      {
+        id: "resilience",
+        label: "Resilience & HADR",
+        shortLabel: "Resilience",
+        href: "/resilience",
+        icon: Activity,
+        pill: { text: "RPO/RTO", variant: "hard" },
+        categoryColor: "amber",
+        subGroup: "Governance, FinOps & Reliability",
       },
     ],
   },
   {
     id: "interviews",
-    title: "5 · Interviews",
+    title: "5 · Interviews & Careers",
     shortTitle: "Interviews",
     order: 5,
     kind: "curriculum",
@@ -463,18 +682,18 @@ export const CURRICULUM_SECTIONS: NavGroup[] = [
     items: [
       {
         id: "interview-questions",
-        label: "Interview Questions",
+        label: "Interview Q&A Bank",
         shortLabel: "Interview Questions",
         href: "/qa-prep",
         icon: MessageSquare,
-        matches: ["/qa-prep", "/boost"],
+        matches: ["/qa-prep", "/boost", "/prep"],
         excludeQuery: { mode: ["mock"] },
         pill: { text: `${formatContentCount(CONTENT_COUNTS.qa)}+`, variant: "hard" },
         categoryColor: "amber",
       },
       {
         id: "mock-interviews",
-        label: "Mock Interviews",
+        label: "Timed Mock Interviews",
         shortLabel: "Mock Interviews",
         href: "/qa-prep?mode=mock",
         icon: Timer,
@@ -482,9 +701,18 @@ export const CURRICULUM_SECTIONS: NavGroup[] = [
         categoryColor: "amber",
       },
       {
+        id: "interview-defense",
+        label: "Interview Defense & Portfolio",
+        shortLabel: "Defense Playbook",
+        href: "/interview",
+        icon: GraduationCap,
+        pill: { text: "Strategy", variant: "architect" },
+        categoryColor: "amber",
+      },
+      {
         id: "company-research",
         label: "Company Research",
-        shortLabel: "Company Research",
+        shortLabel: "Companies",
         href: "/company-research",
         icon: Briefcase,
         pill: { text: `${formatContentCount(CONTENT_COUNTS.companyProfiles)}`, variant: "info" },
@@ -495,8 +723,302 @@ export const CURRICULUM_SECTIONS: NavGroup[] = [
 ];
 
 /**
+ * Grouped Domain Hub Switcher (5 technical clusters; strictly excludes /security Responsible Disclosure Policy).
+ */
+export const DOMAIN_HUB_GROUPS: DomainHubGroup[] = [
+  {
+    id: "cloud-lakehouse-platforms",
+    title: "Cloud & Lakehouse Platforms",
+    shortTitle: "Cloud Platforms",
+    description: "Core enterprise lakehouse, cloud data platform, and Azure SQL reference hubs.",
+    accentColor: "blue",
+    items: [
+      {
+        id: "hub-databricks",
+        label: "Databricks",
+        shortLabel: "Databricks",
+        href: "/databricks",
+        description: "Unity Catalog, Lakeflow, Photon, DABs, and Spark Waves.",
+        icon: Flame,
+        badge: "Lakehouse",
+      },
+      {
+        id: "hub-fabric",
+        label: "Microsoft Fabric",
+        shortLabel: "Fabric",
+        href: "/fabric",
+        description: "OneLake, Direct Lake, DP-600/DP-700, and CU Estimator.",
+        icon: Cloud,
+        badge: "OneLake",
+      },
+      {
+        id: "hub-snowflake",
+        label: "Snowflake",
+        shortLabel: "Snowflake",
+        href: "/snowflake",
+        description: "Virtual Warehouses, Snowpipe, Dynamic Tables, and FinOps.",
+        icon: Cloud,
+        badge: "Multi-Cloud",
+      },
+      {
+        id: "hub-azure",
+        label: "Azure Data",
+        shortLabel: "Azure",
+        href: "/azure",
+        description: "ADLS Gen2, ADF, Private Link, and Azure architecture.",
+        icon: Cloud,
+        badge: "Cloud",
+      },
+      {
+        id: "hub-azure-sql",
+        label: "Azure SQL 200",
+        shortLabel: "Azure SQL",
+        href: "/azure-sql",
+        description: "20 tracks, 200 Azure SQL concepts, query tuning, HADR, and whiteboards.",
+        icon: Database,
+        badge: "200",
+      },
+    ],
+  },
+  {
+    id: "sql-python-modeling-formats",
+    title: "SQL, Python, Modeling & Formats",
+    shortTitle: "SQL, Code & Formats",
+    description: "Query mastery, full-stack Python engineering, open table formats, and dimensional modeling.",
+    accentColor: "indigo",
+    items: [
+      {
+        id: "hub-sql",
+        label: "SQL Mastery",
+        shortLabel: "SQL",
+        href: "/sql",
+        description: "Execution stepper, window functions, dialect differences, and drills.",
+        icon: Database,
+        badge: "Query",
+      },
+      {
+        id: "hub-python",
+        label: "Python Full-Stack",
+        shortLabel: "Python",
+        href: "/python",
+        description: "Arrow, Polars, FastAPI, concurrency, and runnable data drills.",
+        icon: Code2,
+        badge: "Code",
+      },
+      {
+        id: "hub-table-formats",
+        label: "Table Formats",
+        shortLabel: "Table Formats",
+        href: "/table-formats",
+        description: "Delta Lake, Apache Iceberg, Liquid Clustering, and Deletion Vectors.",
+        icon: Layers,
+        badge: "Delta/Iceberg",
+      },
+      {
+        id: "hub-data-modeling",
+        label: "Data Modeling",
+        shortLabel: "Modeling",
+        href: "/data-modeling",
+        description: "Kimball star schema, SCD2, Data Vault 2.0, and sargability.",
+        icon: Network,
+        badge: "Schema",
+      },
+    ],
+  },
+  {
+    id: "compute-pipelines-bi-ai",
+    title: "Compute, Pipelines, BI & AI",
+    shortTitle: "Compute, BI & AI",
+    description: "Distributed Spark compute, real-time streaming, dbt/Airflow pipelines, semantic BI, and governed AI.",
+    accentColor: "teal",
+    items: [
+      {
+        id: "hub-spark",
+        label: "Apache Spark",
+        shortLabel: "PySpark",
+        href: "/spark-engine",
+        description: "Catalyst optimizer, Tungsten memory, AQE, and shuffle mechanics.",
+        icon: Cpu,
+        badge: "Compute",
+      },
+      {
+        id: "hub-streaming",
+        label: "Streaming & CDC",
+        shortLabel: "Streaming",
+        href: "/streaming",
+        description: "Kafka KRaft, Flink, Debezium CDC, and queue drain labs.",
+        icon: Activity,
+        badge: "Real-Time",
+      },
+      {
+        id: "hub-dbt",
+        label: "dbt & Analytics",
+        shortLabel: "dbt",
+        href: "/dbt",
+        description: "Layered DAGs, microbatch, contracts, and dbt Slim CI.",
+        icon: GitBranch,
+        badge: "Transform",
+      },
+      {
+        id: "hub-airflow",
+        label: "Apache Airflow",
+        shortLabel: "Airflow",
+        href: "/airflow",
+        description: "Thin DAGs, deferrable operators, and executor scaling.",
+        icon: Workflow,
+        badge: "Orchestrate",
+      },
+      {
+        id: "hub-powerbi",
+        label: "Power BI & DAX",
+        shortLabel: "Power BI",
+        href: "/powerbi",
+        description: "Direct Lake, VertiPaq compression, DAX context, and RAM estimator.",
+        icon: Activity,
+        badge: "Semantic BI",
+      },
+      {
+        id: "hub-ai-rag",
+        label: "AI & Governed RAG",
+        shortLabel: "AI & RAG",
+        href: "/ai-rag",
+        description: "Agentic RAG, hybrid RRF, LangGraph, and governed MLOps.",
+        icon: Sparkles,
+        badge: "LLM",
+      },
+    ],
+  },
+  {
+    id: "architecture-domain-solutions",
+    title: "Architecture, Domains & Strategy",
+    shortTitle: "Architecture & Domains",
+    description: "End-to-end system scenarios, distributed design, stack compatibility, banking ALM, and interview defense.",
+    accentColor: "purple",
+    items: [
+      {
+        id: "hub-architecture",
+        label: "System Scenarios",
+        shortLabel: "Scenarios",
+        href: "/architecture",
+        description: "Real-world architecture scenarios, trade-off matrices, and failure modes.",
+        icon: Layers,
+        badge: "Scenarios",
+      },
+      {
+        id: "hub-system-design",
+        label: "System Design",
+        shortLabel: "System Design",
+        href: "/system-design",
+        description: "CAP/PACELC, outbox, data mesh, and backpressure patterns.",
+        icon: Compass,
+        badge: "Scale",
+      },
+      {
+        id: "hub-modern-stack",
+        label: "Modern Stack",
+        shortLabel: "Modern Stack",
+        href: "/modern-stack",
+        description: "Cloud compatibility matrix, reference blueprints, serving, and FinOps.",
+        icon: Cloud,
+        badge: "Matrix",
+      },
+      {
+        id: "hub-banking",
+        label: "Banking ALM",
+        shortLabel: "Banking ALM",
+        href: "/banking",
+        description: "Zero-float Decimal ledgers, BCBS 239, and IFRS 9 compliance.",
+        icon: Building2,
+        badge: "BCBS 239",
+      },
+      {
+        id: "hub-interview",
+        label: "Interview Defense",
+        shortLabel: "Interview",
+        href: "/interview",
+        description: "Principal rubrics, 60s openers, STAR defense, and portfolio.",
+        icon: GraduationCap,
+        badge: "Strategy",
+      },
+    ],
+  },
+  {
+    id: "governance-ops",
+    title: "Operations, Quality & Governance",
+    shortTitle: "Ops & Governance",
+    description: "DataOps SDLC, data contracts, catalog governance, IaC, Git/DevOps, FinOps, and HADR resilience.",
+    accentColor: "amber",
+    items: [
+      {
+        id: "hub-dataops",
+        label: "DataOps & SDLC",
+        shortLabel: "DataOps",
+        href: "/dataops",
+        description: "CI/CD gates, secrets, deployment topology, and recovery.",
+        icon: Workflow,
+        badge: "SDLC",
+      },
+      {
+        id: "hub-data-quality",
+        label: "Data Quality",
+        shortLabel: "Data Quality",
+        href: "/data-quality",
+        description: "Write-Audit-Publish, quarantine, reconciliation, and contracts.",
+        icon: ShieldCheck,
+        badge: "Contracts",
+      },
+      {
+        id: "hub-governance",
+        label: "Governance",
+        shortLabel: "Governance",
+        href: "/governance",
+        description: "Unity Catalog, RBAC, RLS/CLS, PII tagging, and lineage.",
+        icon: ShieldCheck,
+        badge: "UC/PII",
+      },
+      {
+        id: "hub-iac",
+        label: "IaC & Terraform",
+        shortLabel: "IaC",
+        href: "/iac",
+        description: "Terraform, Bicep, and reproducible infrastructure automation.",
+        icon: Terminal,
+        badge: "Infra",
+      },
+      {
+        id: "hub-git-devops",
+        label: "Git & Scripting",
+        shortLabel: "Git & DevOps",
+        href: "/git-devops",
+        description: "Git internals, bisect, recovery simulator, and Docker lab.",
+        icon: GitBranch,
+        badge: "CI/CD",
+      },
+      {
+        id: "hub-finops",
+        label: "FinOps & Cost",
+        shortLabel: "FinOps",
+        href: "/finops",
+        description: "Unit economics, Photon break-even, and cost governance.",
+        icon: DollarSign,
+        badge: "DBU/CU",
+      },
+      {
+        id: "hub-resilience",
+        label: "Resilience & HADR",
+        shortLabel: "Resilience",
+        href: "/resilience",
+        description: "Private Link, backoff, circuit breakers, and RPO/RTO planner.",
+        icon: Activity,
+        badge: "RPO/RTO",
+      },
+    ],
+  },
+];
+
+/**
  * Desktop sidebar navigation groups:
- * Home + 5 ordered curriculum sections + pinned utilities (Search & My Studio) outside the curriculum.
+ * Home + 5 ordered curriculum pillars + pinned utilities (Search & My Studio).
  */
 export const NAV_GROUPS: NavGroup[] = [
   {
@@ -519,13 +1041,13 @@ export const NAV_GROUPS: NavGroup[] = [
 ];
 
 /**
- * Mobile "More" drawer order: Design and Operate first, then Learn, Practise, Interviews, Utilities, and Resources.
+ * Mobile "More" drawer order: Design and Operate first, then Platforms, Learn, Interviews, Utilities, and Resources.
  */
 export const MOBILE_MORE_GROUPS: NavGroup[] = [
   CURRICULUM_SECTIONS.find((s) => s.id === "design")!,
   CURRICULUM_SECTIONS.find((s) => s.id === "operate")!,
+  CURRICULUM_SECTIONS.find((s) => s.id === "platforms")!,
   CURRICULUM_SECTIONS.find((s) => s.id === "learn")!,
-  CURRICULUM_SECTIONS.find((s) => s.id === "practise")!,
   CURRICULUM_SECTIONS.find((s) => s.id === "interviews")!,
   {
     id: "utilities",
@@ -555,14 +1077,44 @@ export interface MobileTabSpec {
 }
 
 /**
- * Primary mobile bottom tabs: Home, Learn, Practise, Interviews (+ More button in MobileNav).
+ * Primary mobile bottom tabs: Home, Learn, Practice, Interviews (+ More button in MobileNav).
  */
 export const MOBILE_BOTTOM_TABS: MobileTabSpec[] = [
   { id: "home", label: "Home", href: "/", icon: Home },
   { id: "learn", label: "Learn", href: "/guided-learning", icon: Route, sectionId: "learn" },
-  { id: "practise", label: "Practise", href: "/code-practice", icon: Code2, sectionId: "practise" },
+  { id: "practice", label: "Practice", href: "/code-practice", icon: Code2 },
   { id: "interviews", label: "Interviews", href: "/qa-prep", icon: MessageSquare, sectionId: "interviews" },
 ];
+
+/**
+ * Checks whether a mobile bottom tab is active for the current URL.
+ * Guarantees zero overlap across the 4 bottom tabs so More is always their exact logical complement.
+ */
+export function isMobileTabActive(
+  tabId: string,
+  pathname: string | null,
+  searchParams: URLSearchParams | null,
+  currentHash = ""
+): boolean {
+  if (!pathname) return false;
+  if (tabId === "home") return pathname === "/";
+  if (tabId === "practice") {
+    return (
+      pathname === "/code-practice" ||
+      pathname.startsWith("/code-practice/") ||
+      pathname === "/labs" ||
+      pathname === "/spark-engine" ||
+      pathname === "/sql"
+    );
+  }
+  const section = CURRICULUM_SECTIONS.find((s) => s.id === tabId);
+  if (section) {
+    return section.items.some((item) =>
+      isNavItemActive(pathname, searchParams, item, currentHash)
+    );
+  }
+  return false;
+}
 
 /**
  * Derived flat list of all canonical pages and subpages from the shared registry.
@@ -584,7 +1136,7 @@ export const ALL_FLAT_PAGES_AND_SUBPAGES: FlatNavPage[] = (() => {
       for (const sub of item.subItems) {
         flat.push({
           id: sub.id || `${item.id}-${sub.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
-          label: `${item.label} · ${sub.label}`,
+          label: `${item.label} — ${sub.label}`,
           shortLabel: sub.shortLabel || sub.label,
           href: sub.href,
           parentId: item.id,
@@ -729,7 +1281,7 @@ export function isSubHrefActive(
 }
 
 /**
- * Determines whether a top-level NavItem matches the current URL (accounting for query strings and exclusions).
+ * Determines whether a top-level NavItem matches the current URL (accounting for query strings, exactMatch, and exclusions).
  * Returns true for the exact page owning the current route+query.
  */
 export function isNavItemActive(
@@ -741,7 +1293,7 @@ export function isNavItemActive(
   if (!pathname) return false;
   if (item.href === "/") return pathname === "/";
 
-  // Check if excluded by a sibling page owning a specific query param (e.g. ?tab=matrix, ?tab=cost, ?mode=mock)
+  // Check if excluded by a sibling page owning a specific query param (e.g. ?tab=runbooks, ?mode=mock)
   if (item.excludeQuery && searchParams) {
     for (const [key, excludedValues] of Object.entries(item.excludeQuery)) {
       const val = searchParams.get(key)?.toLowerCase();
@@ -751,14 +1303,21 @@ export function isNavItemActive(
     }
   }
 
-  // If the item itself has a query string (e.g. /code-practice?tab=matrix, /modern-stack?tab=cost, /qa-prep?mode=mock)
+  // If the item itself has a query string (e.g. /qa-prep?mode=mock)
   if (item.href.includes("?")) {
     return isSubHrefActive(pathname, searchParams, item.href, currentHash);
   }
 
-  // Special case: /code-practice?tab=runbooks belongs to Troubleshooting under 4 · Operate
+  // Special case: /code-practice?tab=runbooks belongs to Runbooks & Cheatsheets under 4 · Operate & Govern
   if (item.id === "troubleshooting" && pathname === "/code-practice" && searchParams?.get("tab")?.toLowerCase() === "runbooks") {
     return true;
+  }
+
+  if (item.exactMatch) {
+    if (item.matches && item.matches.some((m) => pathname === m)) {
+      return true;
+    }
+    return pathname === item.href;
   }
 
   if (item.matches && item.matches.some((m) => pathname === m || pathname.startsWith(`${m}/`))) {
@@ -802,7 +1361,7 @@ export function resolveBreadcrumbContext(
     { id: "resources", title: "Resources", order: 7, kind: "resource", items: RESOURCE_FOOTER_ITEMS },
   ];
 
-  // First pass: check query-specific items (Compare Code, Cost & FinOps, Mock Interviews)
+  // First pass: check query-specific items (e.g. Mock Interviews)
   for (const group of allGroups) {
     for (const item of group.items) {
       if (item.href.includes("?") && isNavItemActive(pathname, searchParams, item, currentHash)) {
@@ -811,7 +1370,19 @@ export function resolveBreadcrumbContext(
     }
   }
 
-  // Second pass: check standard items & subitems
+  // Second pass: exact pathname matches take precedence over prefix matches
+  for (const group of allGroups) {
+    for (const item of group.items) {
+      if (!item.href.includes("?") && pathname === item.href && isNavItemActive(pathname, searchParams, item, currentHash)) {
+        const subItem = item.subItems?.find((sub) =>
+          isSubHrefActive(pathname, searchParams, sub.href, currentHash)
+        );
+        return { section: group, page: item, subItem };
+      }
+    }
+  }
+
+  // Third pass: alias/prefix matches & subitems
   for (const group of allGroups) {
     for (const item of group.items) {
       if (isNavItemActive(pathname, searchParams, item, currentHash)) {

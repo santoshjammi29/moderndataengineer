@@ -162,19 +162,19 @@ export function WhiteboardLightboxModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-1)] shadow-2xl"
+        className="mineral-surface flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl shadow-2xl"
       >
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface-2)] px-4 py-3">
+        <div className="mineral-well flex flex-wrap items-center justify-between gap-2 border-b border-[var(--mineral-border,var(--border))] px-4 py-3">
           <div className="min-w-0 flex-1 space-y-0.5 pr-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className={cn("inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-bold", badgeClass)}>
+              <span className={cn("inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-bold e-ink:bg-transparent e-ink:border e-ink:border-[#111111] e-ink:text-[#111111]", badgeClass)}>
                 {diagram.category}
               </span>
               <span className="font-mono text-[11px] font-semibold text-[var(--muted-foreground)]">
                 #{globalIndex} of {architectureDiagrams.length}
                 {currentIndex !== -1 && diagramsList.length !== architectureDiagrams.length
-                  ? ` · ${currentIndex + 1}/${diagramsList.length} shown`
+                  ? ` (${currentIndex + 1}/${diagramsList.length} shown)`
                   : ""}
               </span>
             </div>
@@ -194,7 +194,7 @@ export function WhiteboardLightboxModal({
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous whiteboard"
-                  title="Previous (←)"
+                  title="Previous"
                   className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-1)] text-[var(--foreground)] hover:bg-[var(--surface-3)] cursor-pointer"
                 >
                   <ArrowLeft size={15} aria-hidden="true" />
@@ -203,7 +203,7 @@ export function WhiteboardLightboxModal({
                   type="button"
                   onClick={handleNext}
                   aria-label="Next whiteboard"
-                  title="Next (→)"
+                  title="Next"
                   className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-1)] text-[var(--foreground)] hover:bg-[var(--surface-3)] cursor-pointer"
                 >
                   <ArrowRight size={15} aria-hidden="true" />
@@ -277,12 +277,12 @@ export function WhiteboardLightboxModal({
         </div>
 
         {/* Footer */}
-        <div className="border-t border-[var(--border)] bg-[var(--surface-2)] px-4 py-3 space-y-2.5">
+        <div className="mineral-well border-t border-[var(--mineral-border,var(--border))] px-4 py-3 space-y-2.5">
           {diagram.keyPoints && diagram.keyPoints.length > 0 && (
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-xs text-[var(--foreground)]">
               {diagram.keyPoints.slice(0, 4).map((kp, idx) => (
                 <li key={idx} className="flex items-start gap-1.5 leading-snug">
-                  <CheckCircle2 size={13} className="text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                  <CheckCircle2 size={13} className="text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5 e-ink:text-[#111111]" aria-hidden="true" />
                   <span className="[overflow-wrap:anywhere]">{kp}</span>
                 </li>
               ))}
@@ -303,7 +303,7 @@ export function WhiteboardLightboxModal({
                 </a>
               )}
               <span className="text-[11px] text-[var(--muted-foreground)] hidden sm:inline">
-                Use ← → arrows to browse · + / − to zoom · Esc to close
+                Keyboard: Arrow keys to browse, + / - to zoom, Esc to close
               </span>
             </div>
 
@@ -311,7 +311,7 @@ export function WhiteboardLightboxModal({
               prefetch={false}
               href={categoryHref}
               onClick={onClose}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors e-ink:bg-[#111111] e-ink:text-white"
             >
               <span>Open {diagram.category} Track</span>
               <ArrowRight size={13} aria-hidden="true" />
@@ -371,14 +371,14 @@ export function HomeWhiteboardDeck({ onOpenLightbox }: HomeWhiteboardDeckProps) 
   return (
     <section
       id="whiteboards-deck"
-      className="rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] p-4 sm:p-5 space-y-4"
+      className="mineral-surface rounded-2xl p-4 sm:p-5 space-y-4"
       aria-labelledby="whiteboards-deck-heading"
     >
       {/* Header Row */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="space-y-0.5 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-md bg-purple-700 px-2 py-0.5 text-[11px] font-bold text-white">
+            <span className="inline-flex items-center gap-1 rounded-md bg-purple-700 px-2 py-0.5 text-[11px] font-bold text-white e-ink:bg-transparent e-ink:border e-ink:border-[#111111] e-ink:text-[#111111]">
               <Sparkles size={12} aria-hidden="true" />
               <span>{architectureDiagrams.length} Whiteboards</span>
             </span>
@@ -400,7 +400,7 @@ export function HomeWhiteboardDeck({ onOpenLightbox }: HomeWhiteboardDeckProps) 
           <button
             type="button"
             onClick={handleShuffleOpen}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-2)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
+            className="mineral-well inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
           >
             <Shuffle size={13} aria-hidden="true" />
             <span>Random Preview</span>
@@ -409,7 +409,7 @@ export function HomeWhiteboardDeck({ onOpenLightbox }: HomeWhiteboardDeckProps) 
           <Link
             prefetch={false}
             href="/whiteboards"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 px-3 py-1.5 text-xs font-semibold text-white transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 px-3 py-1.5 text-xs font-semibold text-white transition-colors e-ink:bg-[#111111] e-ink:text-white"
           >
             <Grid2x2 size={13} aria-hidden="true" />
             <span>Full Gallery</span>
@@ -451,8 +451,8 @@ export function HomeWhiteboardDeck({ onOpenLightbox }: HomeWhiteboardDeckProps) 
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer",
                   isSelected
-                    ? "border-purple-700 bg-purple-700 text-white"
-                    : "border-[var(--border)] bg-[var(--surface-2)] text-[var(--foreground)] hover:border-[var(--border-hover)] hover:bg-[var(--surface-3)]"
+                    ? "border-purple-700 bg-purple-700 text-white e-ink:bg-[#111111] e-ink:border-[#111111] e-ink:text-white"
+                    : "mineral-well text-[var(--foreground)] hover:border-[var(--border-hover)] hover:bg-[var(--surface-3)]"
                 )}
               >
                 <span>{shortLabel}</span>
@@ -481,7 +481,7 @@ export function HomeWhiteboardDeck({ onOpenLightbox }: HomeWhiteboardDeckProps) 
             onChange={(e) => setQuery(e.target.value)}
             placeholder={`Filter ${architectureDiagrams.length} diagrams...`}
             aria-label="Filter whiteboard diagrams"
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface-2)] py-1.5 pl-8 pr-7 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:border-[var(--border-interactive)] focus:outline-none"
+            className="mineral-well w-full rounded-lg py-1.5 pl-8 pr-7 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:border-[var(--border-interactive)] focus:outline-none"
           />
           {query && (
             <button
@@ -498,7 +498,7 @@ export function HomeWhiteboardDeck({ onOpenLightbox }: HomeWhiteboardDeckProps) 
 
       {/* Dense Thumbnail Grid */}
       {visibleDiagrams.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface-2)] p-6 text-center space-y-2">
+        <div className="mineral-well rounded-xl border border-dashed p-6 text-center space-y-2">
           <p className="text-sm font-semibold text-[var(--foreground)]">
             No diagrams match &ldquo;{query}&rdquo;
           </p>
@@ -508,7 +508,7 @@ export function HomeWhiteboardDeck({ onOpenLightbox }: HomeWhiteboardDeckProps) 
               setQuery("");
               setSelectedCategory("All");
             }}
-            className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-1)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-3)] cursor-pointer"
+            className="mineral-card inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-3)] cursor-pointer"
           >
             Reset Filters
           </button>
@@ -522,12 +522,12 @@ export function HomeWhiteboardDeck({ onOpenLightbox }: HomeWhiteboardDeckProps) 
             return (
               <div
                 key={diagram.id}
-                className="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-left transition-all hover:border-[var(--border-hover)] hover:bg-[var(--surface-3)]"
+                className="mineral-card group relative flex flex-col overflow-hidden rounded-xl text-left min-w-0"
               >
                 {/* 16:9 Whiteboard Thumbnail */}
                 <div
                   className={cn(
-                    "relative w-full aspect-[16/9] border-b border-[var(--border)] overflow-hidden p-1.5 whiteboard-container-themed [&_a]:z-20",
+                    "relative w-full aspect-[16/9] border-b border-[var(--mineral-border,var(--border))] overflow-hidden p-1.5 whiteboard-container-themed [&_a]:z-20",
                     isDark ? "whiteboard-container-dark" : "whiteboard-container-light"
                   )}
                 >
@@ -545,7 +545,7 @@ export function HomeWhiteboardDeck({ onOpenLightbox }: HomeWhiteboardDeckProps) 
                 <div className="flex flex-1 flex-col justify-between gap-1.5 p-2.5 min-w-0">
                   <div className="space-y-1 min-w-0">
                     <div className="flex items-center justify-between gap-1.5">
-                      <span className={cn("inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-bold leading-none", badgeClass)}>
+                      <span className={cn("inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-bold leading-none e-ink:bg-transparent e-ink:border e-ink:border-[#111111] e-ink:text-[#111111]", badgeClass)}>
                         {shortBadge}
                       </span>
                       <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--muted-foreground)] shrink-0">
@@ -574,7 +574,7 @@ export function HomeWhiteboardDeck({ onOpenLightbox }: HomeWhiteboardDeckProps) 
 
       {/* Expand / Collapse Bar */}
       {!isFiltering && filteredDiagrams.length > INITIAL_VISIBLE_COUNT && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--mineral-border,var(--border))] pt-3">
           <span className="text-xs text-[var(--muted-foreground)]">
             Showing <strong className="text-[var(--foreground)]">{visibleDiagrams.length}</strong> of{" "}
             <strong className="text-[var(--foreground)]">{filteredDiagrams.length}</strong> diagrams
@@ -583,7 +583,7 @@ export function HomeWhiteboardDeck({ onOpenLightbox }: HomeWhiteboardDeckProps) 
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-2)] px-3.5 py-1.5 text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
+              className="mineral-well inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
             >
               <span>{showAll ? "Collapse to 8" : `Show All ${filteredDiagrams.length} Here (+${hiddenCount})`}</span>
               <ArrowRight size={13} aria-hidden="true" />

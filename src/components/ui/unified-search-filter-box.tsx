@@ -155,26 +155,26 @@ export function UnifiedSearchFilterBox({
   const accentStyles = {
     blue: {
       border: "focus-within:border-blue-500/60 focus-within:ring-blue-500/20",
-      activeBg: "bg-blue-600 border-blue-500 text-white shadow-xs",
-      badge: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+      activeBg: "bg-blue-700 border-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]",
+      badge: "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]",
       indicator: "text-blue-500",
     },
     purple: {
       border: "focus-within:border-purple-500/60 focus-within:ring-purple-500/20",
-      activeBg: "bg-purple-600 border-purple-500 text-white shadow-xs",
-      badge: "bg-purple-500/10 text-purple-400 border-purple-500/20",
+      activeBg: "bg-purple-700 border-purple-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]",
+      badge: "bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]",
       indicator: "text-purple-500",
     },
     emerald: {
       border: "focus-within:border-emerald-500/60 focus-within:ring-emerald-500/20",
-      activeBg: "bg-emerald-700 border-emerald-600 text-white shadow-xs",
-      badge: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+      activeBg: "bg-emerald-700 border-emerald-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]",
+      badge: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]",
       indicator: "text-emerald-500",
     },
     cyan: {
       border: "focus-within:border-cyan-500/60 focus-within:ring-cyan-500/20",
-      activeBg: "bg-cyan-700 border-cyan-600 text-white shadow-xs",
-      badge: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
+      activeBg: "bg-cyan-700 border-cyan-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]",
+      badge: "bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border-cyan-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]",
       indicator: "text-cyan-500",
     },
   }[themeAccent];
@@ -190,18 +190,18 @@ export function UnifiedSearchFilterBox({
     const color = levelAccent || themeAccent;
     switch (color) {
       case "purple":
-        return "bg-purple-600 border-purple-500 text-white shadow-xs";
+        return "bg-purple-700 border-purple-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]";
       case "emerald":
-        return "bg-emerald-700 border-emerald-600 text-white shadow-xs";
+        return "bg-emerald-700 border-emerald-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]";
       case "amber":
-        return "bg-amber-700 border-amber-600 text-white shadow-xs";
+        return "bg-amber-700 border-amber-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]";
       case "cyan":
-        return "bg-cyan-700 border-cyan-600 text-white shadow-xs";
+        return "bg-cyan-700 border-cyan-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]";
       case "indigo":
-        return "bg-indigo-600 border-indigo-500 text-white shadow-xs";
+        return "bg-indigo-700 border-indigo-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]";
       case "blue":
       default:
-        return "bg-blue-600 border-blue-500 text-white shadow-xs";
+        return "bg-blue-700 border-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]";
     }
   };
 
@@ -213,15 +213,15 @@ export function UnifiedSearchFilterBox({
     switch (upper) {
       case "EASY":
       case "BEGINNER":
-        return "bg-emerald-700 text-white border-emerald-600 shadow-xs font-bold";
+        return "bg-emerald-700 text-white border-emerald-700 shadow-xs font-bold e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]";
       case "MEDIUM":
       case "INTERMEDIATE":
-        return "bg-sky-700 text-white border-sky-600 shadow-xs font-bold";
+        return "bg-sky-700 text-white border-sky-700 shadow-xs font-bold e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]";
       case "HARD":
       case "ADVANCED":
-        return "bg-amber-700 text-white border-amber-600 shadow-xs font-bold";
+        return "bg-amber-700 text-white border-amber-700 shadow-xs font-bold e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]";
       case "ARCHITECT":
-        return "bg-purple-600 text-white border-purple-500 shadow-xs font-bold";
+        return "bg-purple-700 text-white border-purple-700 shadow-xs font-bold e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]";
       case "ALL":
       default:
         return accentStyles.activeBg;
@@ -235,15 +235,15 @@ export function UnifiedSearchFilterBox({
       role="search"
       aria-label="Unified Search and Multi-Level Filter Hub"
       className={cn(
-        "rounded-xl bg-[var(--surface-1)] border border-[var(--border)] shadow-xs transition-all",
+        "mineral-surface rounded-2xl transition-all",
         accentStyles.border,
         className
       )}
     >
       {/* ─── LEVEL 0: UNIFIED COMMAND & SEARCH BAR ─── */}
-      <div className="p-2 sm:p-2.5 flex flex-col md:flex-row items-stretch md:items-center gap-2">
+      <div className="p-2.5 sm:p-3 flex flex-col md:flex-row items-stretch md:items-center gap-2">
         {/* Search Input Box */}
-        <div className="relative flex-1 min-w-[220px]">
+        <div className="relative flex-1 min-w-0 sm:min-w-[220px]">
           <Search
             size={15}
             className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] shrink-0 pointer-events-none"
@@ -256,7 +256,7 @@ export function UnifiedSearchFilterBox({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder={searchPlaceholder}
-            className="w-full pl-9 pr-20 py-1.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-xs sm:text-sm text-[var(--foreground)] placeholder-[var(--muted-foreground)] outline-none focus:ring-1 focus:ring-blue-500/30 transition-all font-medium"
+            className="mineral-well w-full pl-9 pr-20 py-1.5 rounded-lg text-xs sm:text-sm text-[var(--foreground)] placeholder-[var(--muted-foreground)] outline-none focus:ring-1 focus:ring-blue-500/30 transition-all font-medium"
             aria-label="Search items"
           />
 
@@ -276,7 +276,7 @@ export function UnifiedSearchFilterBox({
               </button>
             ) : (
               <kbd
-                className="hidden sm:inline-flex items-center justify-center font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--surface-1)] text-[var(--muted-foreground)] select-none"
+                className="hidden sm:inline-flex items-center justify-center font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--surface-1)] text-[var(--muted-foreground)] select-none"
                 title="Press / to focus search"
               >
                 /
@@ -289,8 +289,8 @@ export function UnifiedSearchFilterBox({
         <div className="flex items-center gap-1.5 shrink-0 flex-wrap justify-between md:justify-end">
           {/* Matched Count Badge */}
           {matchCount !== undefined && (
-            <div className="px-2.5 py-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] whitespace-nowrap flex items-center gap-1.5 shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <div className="mineral-well px-2.5 py-1 rounded-xl text-xs font-semibold text-[var(--foreground)] whitespace-nowrap shrink-0 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse e-ink:bg-[#111111]" />
               <span>
                 <strong className="font-mono">{matchCount.toLocaleString()}</strong>
                 {totalCount !== undefined && (
@@ -309,10 +309,10 @@ export function UnifiedSearchFilterBox({
               type="button"
               onClick={actions.readAll.onToggle}
               className={cn(
-                "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer shadow-xs whitespace-nowrap",
+                "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer shadow-xs whitespace-nowrap shrink-0",
                 actions.readAll.isActive
-                  ? "bg-emerald-700 border-emerald-600 text-white shadow-emerald-700/20 font-bold"
-                  : "bg-[var(--surface-2)] border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--surface-3)]"
+                  ? "bg-emerald-700 border-emerald-700 text-white shadow-emerald-700/20 font-bold e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
+                  : "mineral-well text-[var(--foreground)] hover:bg-[var(--surface-3)]"
               )}
               title="Toggle Read All continuous mode (Shortcut: Shift + E)"
               aria-pressed={actions.readAll.isActive}
@@ -320,12 +320,12 @@ export function UnifiedSearchFilterBox({
               <BookOpen size={13} className={cn(actions.readAll.isActive && "animate-pulse")} />
               <span>{actions.readAll.label || (actions.readAll.isActive ? "Reading All" : "Read All")}</span>
               {actions.readAll.shortcut && (
-                <kbd className="hidden lg:inline-block text-[10px] px-1 py-0.5 rounded bg-black/20 text-current border border-white/20 font-mono ml-0.5">
+                <kbd className="hidden lg:inline-block text-[11px] px-1 py-0.2 rounded bg-black/20 text-current border border-white/20 font-mono ml-0.5">
                   {actions.readAll.shortcut}
                 </kbd>
               )}
               {actions.readAll.isActive && (
-                <span className="px-1 py-0.2 rounded-full bg-emerald-700/90 text-[10px] text-white font-mono">
+                <span className="px-1 py-0.2 rounded-full bg-emerald-800 text-[11px] text-white font-mono e-ink:bg-white e-ink:text-[#111111]">
                   ON
                 </span>
               )}
@@ -338,10 +338,10 @@ export function UnifiedSearchFilterBox({
               type="button"
               onClick={actions.studyMode.onToggle}
               className={cn(
-                "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer shadow-xs whitespace-nowrap",
+                "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer shadow-xs whitespace-nowrap shrink-0",
                 actions.studyMode.isActive
-                  ? "bg-purple-600 border-purple-500 text-white font-bold"
-                  : "bg-[var(--surface-2)] border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--surface-3)]"
+                  ? "bg-purple-700 border-purple-700 text-white font-bold e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
+                  : "mineral-well text-[var(--foreground)] hover:bg-[var(--surface-3)]"
               )}
               title="Toggle Flashcard Study Mode"
               aria-pressed={actions.studyMode.isActive}
@@ -353,7 +353,7 @@ export function UnifiedSearchFilterBox({
 
           {/* Action: Shuffle Button */}
           {actions?.shuffle && (
-            <div className="inline-flex items-center gap-1">
+            <div className="inline-flex items-center gap-1 shrink-0">
               {actions.shuffle.statusAnnouncement && (
                 <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
                   {actions.shuffle.statusAnnouncement}
@@ -363,11 +363,11 @@ export function UnifiedSearchFilterBox({
                 type="button"
                 onClick={actions.shuffle.onShuffle}
                 className={cn(
-                  "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer shadow-xs whitespace-nowrap",
+                  "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer shadow-xs whitespace-nowrap shrink-0",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-indicator)]",
                   actions.shuffle.isShuffled
-                    ? "bg-purple-600 border-purple-500 text-white"
-                    : "bg-[var(--surface-2)] border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--surface-3)]"
+                    ? "bg-purple-700 border-purple-700 text-white e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
+                    : "mineral-well text-[var(--foreground)] hover:bg-[var(--surface-3)]"
                 )}
                 aria-label={actions.shuffle.label || (actions.shuffle.isShuffled ? "Reshuffle items order" : "Shuffle items order")}
                 title={actions.shuffle.label || (actions.shuffle.isShuffled ? "Reshuffle items order" : "Shuffle items order")}
@@ -379,7 +379,7 @@ export function UnifiedSearchFilterBox({
                 <button
                   type="button"
                   onClick={actions.shuffle.onReset}
-                  className="px-2 py-1 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline underline-offset-2 cursor-pointer"
+                  className="px-2 py-1 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline underline-offset-2 cursor-pointer whitespace-nowrap shrink-0"
                   title="Reset to default canonical order"
                   aria-label="Reset to default canonical order"
                 >
@@ -391,11 +391,11 @@ export function UnifiedSearchFilterBox({
 
           {/* Action: Expand / Collapse All */}
           {actions?.expandCollapse && (
-            <div className="hidden sm:inline-flex items-center gap-0.5 p-0.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
+            <div className="mineral-well hidden sm:inline-flex items-center gap-0.5 p-0.5 rounded-xl shrink-0">
               <button
                 type="button"
                 onClick={actions.expandCollapse.onExpandAll}
-                className="px-2 py-1 rounded-lg text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-all cursor-pointer whitespace-nowrap"
+                className="px-2 py-1 rounded-lg text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-all cursor-pointer whitespace-nowrap shrink-0"
                 title="Expand all cards"
               >
                 Expand All
@@ -403,7 +403,7 @@ export function UnifiedSearchFilterBox({
               <button
                 type="button"
                 onClick={actions.expandCollapse.onCollapseAll}
-                className="px-2 py-1 rounded-lg text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-all cursor-pointer whitespace-nowrap"
+                className="px-2 py-1 rounded-lg text-[11px] font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-all cursor-pointer whitespace-nowrap shrink-0"
                 title="Collapse all cards"
               >
                 Collapse All
@@ -418,7 +418,7 @@ export function UnifiedSearchFilterBox({
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className="p-1.5 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer"
+            className="mineral-well p-1.5 rounded-xl hover:bg-[var(--surface-3)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer shrink-0"
             aria-expanded={isExpanded}
             aria-label={isExpanded ? "Collapse filter levels" : "Expand filter levels"}
             title={isExpanded ? "Collapse filter levels" : "Expand filter levels"}
@@ -431,23 +431,23 @@ export function UnifiedSearchFilterBox({
       {/* Optional Sub-header */}
       {subHeader && <div className="px-3 pb-2 border-b border-[var(--border)]">{subHeader}</div>}
 
-      {/* ─── COMPACT HORIZONTAL FILTER SLICERS (MATCHING USER PILL STYLE) ─── */}
+      {/* ─── WRAPPING HORIZONTAL FILTER SLICERS ─── */}
       {isExpanded && levels.length > 0 && (
-        <div className="border-t border-[var(--border)] p-2 sm:p-2.5 space-y-2 bg-[var(--surface-1)]">
+        <div className="border-t border-[var(--border)] p-2.5 sm:p-3 space-y-2.5">
           {displayedLevels.map((level, levelIdx) => (
             <div
               key={level.id}
               className={cn(
-                "space-y-1",
-                levelIdx > 0 && "pt-1.5 border-t border-[var(--border)]/60"
+                "space-y-1.5",
+                levelIdx > 0 && "pt-2 border-t border-[var(--border)]/60"
               )}
             >
               {/* Level Header Label */}
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--foreground)]">
+                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--foreground)] min-w-0">
                   {level.icon}
                   <span className="tracking-wide">{level.title}</span>
-                  <span className="text-[10px] font-normal text-[var(--muted-foreground)]">
+                  <span className="text-[11px] font-normal text-[var(--muted-foreground)]">
                     ({level.options.length})
                   </span>
                 </div>
@@ -456,21 +456,18 @@ export function UnifiedSearchFilterBox({
                   <button
                     type="button"
                     onClick={() => level.onSelect("ALL")}
-                    className="text-[11px] text-[var(--muted-foreground)] hover:text-blue-400 underline cursor-pointer"
+                    className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--text-link)] underline cursor-pointer whitespace-nowrap shrink-0"
                   >
                     Clear
                   </button>
                 )}
               </div>
 
-              {/* Horizontal Pill Track Container (Directly modeled on uploaded user reference) */}
+              {/* Wrapping Pill Track Container — never clips pills mid-word */}
               <div
                 role="radiogroup"
                 aria-label={level.title}
-                className={cn(
-                  "flex items-center gap-1 p-0.5 sm:p-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] overflow-x-auto scrollbar-none max-w-full shadow-xs",
-                  level.layout === "grid" ? "flex-wrap max-w-full" : "max-w-fit"
-                )}
+                className="mineral-well flex flex-wrap items-center gap-1 p-1 rounded-xl max-w-full"
               >
                 {level.options.map((opt) => {
                   const isSelected = level.selectedId === opt.id;
@@ -483,9 +480,9 @@ export function UnifiedSearchFilterBox({
                       onClick={() => level.onSelect(opt.id)}
                       title={opt.description || opt.label}
                       className={cn(
-                        "px-3 sm:px-3.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center justify-center gap-1.5 shrink-0",
+                        "px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center justify-center gap-1.5 shrink-0",
                         isSelected
-                          ? "bg-blue-700 text-white shadow-xs font-bold"
+                          ? "bg-blue-700 text-white shadow-xs font-bold e-ink:bg-[#111111] e-ink:text-white"
                           : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]/60 font-medium"
                       )}
                     >
@@ -495,10 +492,10 @@ export function UnifiedSearchFilterBox({
                       {opt.count !== undefined && (
                         <span
                           className={cn(
-                            "text-[10px] px-1.5 py-0.2 rounded-full font-mono shrink-0 ml-0.5",
+                            "text-[11px] px-1.5 py-0.2 rounded-full font-mono shrink-0 ml-0.5",
                             isSelected
-                              ? "bg-white/20 text-white font-bold"
-                              : "bg-[var(--surface-3)] text-[var(--muted-foreground)]"
+                              ? "bg-white/20 text-white font-bold e-ink:bg-white e-ink:text-[#111111]"
+                              : "bg-[var(--surface-3)] text-[var(--muted-foreground)] e-ink:bg-white e-ink:text-[#111111] e-ink:border e-ink:border-[#111111]/30"
                           )}
                         >
                           {opt.count.toLocaleString()}
@@ -515,9 +512,9 @@ export function UnifiedSearchFilterBox({
 
       {/* ─── ACTIVE FILTER CHIPS & RESET ROW ─── */}
       {(hasActiveFilters || activeFilters.length > 0) && (
-        <div className="flex items-center gap-1.5 flex-wrap px-3 py-2 border-t border-[var(--border)]/70 bg-[var(--surface-2)]/60 text-xs">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] flex items-center gap-1 mr-1">
-            <SlidersHorizontal size={10} /> Active:
+        <div className="flex items-center gap-1.5 flex-wrap px-3 py-2 border-t border-[var(--border)]/70 bg-[var(--surface-2)]/60 rounded-b-2xl text-xs">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] flex items-center gap-1 mr-1">
+            <SlidersHorizontal size={11} /> Active:
           </span>
 
           {activeFilters.map((af) => (
@@ -527,8 +524,8 @@ export function UnifiedSearchFilterBox({
               onClick={af.onRemove}
               aria-label={`Remove filter: ${af.label}`}
               className={cn(
-                "inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-medium transition-all cursor-pointer hover:opacity-80 shadow-2xs",
-                af.color || "bg-blue-500/10 border-blue-500/30 text-blue-400"
+                "inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-medium transition-all cursor-pointer hover:opacity-80 shadow-2xs e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] e-ink:!text-[#111111]",
+                af.color || "bg-blue-500/10 border-blue-500/30 text-blue-700 dark:text-blue-400"
               )}
               title={`Remove filter: ${af.label}`}
             >
@@ -541,9 +538,9 @@ export function UnifiedSearchFilterBox({
             <button
               type="button"
               onClick={onResetAll}
-              className="text-[11px] text-[var(--muted-foreground)] hover:text-amber-400 underline cursor-pointer ml-1 font-medium inline-flex items-center gap-1"
+              className="text-[11px] text-[var(--muted-foreground)] hover:text-amber-600 dark:hover:text-amber-400 underline cursor-pointer ml-1 font-medium inline-flex items-center gap-1 whitespace-nowrap shrink-0"
             >
-              <RotateCcw size={10} />
+              <RotateCcw size={11} />
               <span>Reset all</span>
             </button>
           )}

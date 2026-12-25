@@ -69,19 +69,19 @@ function resolveInitialArchTab(searchParams: Pick<URLSearchParams, "get">): Arch
 
 // Difficulty badges configuration
 const difficultyColors: Record<Difficulty, { bg: string; text: string; border: string }> = {
-  EASY: { bg: "bg-green-500/10", text: "text-green-700 dark:text-green-400", border: "border-green-500/20" },
-  MEDIUM: { bg: "bg-blue-500/10", text: "text-blue-700 dark:text-blue-400", border: "border-blue-500/20" },
-  HARD: { bg: "bg-orange-500/10", text: "text-orange-700 dark:text-orange-400", border: "border-orange-500/20" },
-  STAFF: { bg: "bg-rose-500/10", text: "text-rose-700 dark:text-rose-400", border: "border-rose-500/20" },
-  ARCHITECT: { bg: "bg-purple-500/10", text: "text-purple-700 dark:text-purple-400", border: "border-purple-500/20" },
+  EASY: { bg: "bg-green-500/10 e-ink:bg-[#eeebe3]", text: "text-green-700 dark:text-green-400 e-ink:text-[#111111]", border: "border-green-500/20 e-ink:border-[#111111]" },
+  MEDIUM: { bg: "bg-blue-500/10 e-ink:bg-[#eeebe3]", text: "text-blue-700 dark:text-blue-400 e-ink:text-[#111111]", border: "border-blue-500/20 e-ink:border-[#111111]" },
+  HARD: { bg: "bg-orange-500/10 e-ink:bg-[#eeebe3]", text: "text-orange-700 dark:text-orange-400 e-ink:text-[#111111]", border: "border-orange-500/20 e-ink:border-[#111111]" },
+  STAFF: { bg: "bg-rose-500/10 e-ink:bg-[#eeebe3]", text: "text-rose-700 dark:text-rose-400 e-ink:text-[#111111]", border: "border-rose-500/20 e-ink:border-[#111111]" },
+  ARCHITECT: { bg: "bg-purple-500/10 e-ink:bg-[#eeebe3]", text: "text-purple-700 dark:text-purple-400 e-ink:text-[#111111]", border: "border-purple-500/20 e-ink:border-[#111111]" },
 };
 
 // Python Level badges configuration
 const levelBadges: Record<CodeLevel, { bg: string; text: string; border: string; dot: string }> = {
-  beginner: { bg: "bg-emerald-500/10", text: "text-emerald-400", border: "border-emerald-500/20", dot: "bg-emerald-400" },
-  intermediate: { bg: "bg-blue-500/10", text: "text-blue-400", border: "border-blue-500/20", dot: "bg-blue-400" },
-  advanced: { bg: "bg-amber-500/10", text: "text-amber-400", border: "border-amber-500/20", dot: "bg-amber-400" },
-  architect: { bg: "bg-purple-500/10", text: "text-purple-400", border: "border-purple-500/20", dot: "bg-purple-400" },
+  beginner: { bg: "bg-emerald-500/10 e-ink:bg-[#eeebe3]", text: "text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111]", border: "border-emerald-500/20 e-ink:border-[#111111]", dot: "bg-emerald-500 e-ink:bg-[#111111]" },
+  intermediate: { bg: "bg-blue-500/10 e-ink:bg-[#eeebe3]", text: "text-blue-700 dark:text-blue-400 e-ink:text-[#111111]", border: "border-blue-500/20 e-ink:border-[#111111]", dot: "bg-blue-500 e-ink:bg-[#111111]" },
+  advanced: { bg: "bg-amber-500/10 e-ink:!bg-[#eeebe3]", text: "text-amber-700 dark:text-amber-400 e-ink:!text-[#111111]", border: "border-amber-500/20 e-ink:!border-[#111111]", dot: "bg-amber-500 e-ink:!bg-[#111111]" },
+  architect: { bg: "bg-purple-500/10 e-ink:bg-[#eeebe3]", text: "text-purple-700 dark:text-purple-400 e-ink:text-[#111111]", border: "border-purple-500/20 e-ink:border-[#111111]", dot: "bg-purple-500 e-ink:bg-[#111111]" },
 };
 
 type FrameworkKey = "all" | "pandas" | "polars" | "pyspark" | "delta" | "pure_python";
@@ -96,12 +96,12 @@ function detectFramework(item: CodeSheetItem): "pandas" | "polars" | "pyspark" |
 }
 
 const FRAMEWORKS: { id: FrameworkKey; label: string; topicKey?: string; badgeColor: string }[] = [
-  { id: "all", label: "All Stacks", badgeColor: "bg-slate-500/10 text-slate-300 border-slate-500/20" },
-  { id: "polars", label: "Polars (Rust Engine)", topicKey: "polars", badgeColor: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20" },
-  { id: "pyspark", label: "PySpark & Connect", topicKey: "spark", badgeColor: "bg-orange-500/10 text-orange-400 border-orange-500/20" },
-  { id: "delta", label: "Delta-RS / Lakehouse", topicKey: "datalake", badgeColor: "bg-blue-500/10 text-blue-400 border-blue-500/20" },
-  { id: "pandas", label: "Pandas 2.0 / Arrow", topicKey: "pandas", badgeColor: "bg-purple-500/10 text-purple-400 border-purple-500/20" },
-  { id: "pure_python", label: "Pure Python / AsyncIO", topicKey: "python", badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" },
+  { id: "all", label: "All Stacks", badgeColor: "bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]" },
+  { id: "polars", label: "Polars (Rust Engine)", topicKey: "polars", badgeColor: "bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border-cyan-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]" },
+  { id: "pyspark", label: "PySpark & Connect", topicKey: "spark", badgeColor: "bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]" },
+  { id: "delta", label: "Delta-RS / Lakehouse", topicKey: "datalake", badgeColor: "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]" },
+  { id: "pandas", label: "Pandas 2.0 / Arrow", topicKey: "pandas", badgeColor: "bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]" },
+  { id: "pure_python", label: "Pure Python / AsyncIO", topicKey: "python", badgeColor: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]" },
 ];
 
 const _PYTHON_LEVELS: { id: CodeLevel | "all"; label: string; desc: string }[] = [
@@ -148,10 +148,10 @@ const RunbookCard = React.memo(function RunbookCard({
     <div
       id={`python-${item.id}`}
       className={cn(
-        "rounded-xl border transition-all duration-200 overflow-hidden scroll-mt-20",
+        "mineral-card transition-all duration-200 overflow-hidden scroll-mt-20",
         isExpanded
-          ? "bg-[var(--surface-1)] border-emerald-500/50 shadow-xs ring-1 ring-emerald-500/20"
-          : "bg-[var(--surface-1)] border-[var(--border)] hover:border-[var(--border-hover)] hover:bg-[var(--surface-2)]"
+          ? "border-emerald-500/50 ring-1 ring-emerald-500/20"
+          : "hover:border-[var(--border-hover)]"
       )}
     >
       <div
@@ -161,12 +161,12 @@ const RunbookCard = React.memo(function RunbookCard({
         <div className="flex items-start justify-between gap-2.5">
           <div className="space-y-1 flex-1 min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] font-bold text-emerald-400 tracking-wider uppercase px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20">
+              <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] tracking-wider uppercase px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 e-ink:bg-[#eeebe3] e-ink:border-[#111111]">
                 {item.category}
               </span>
               <span
                 className={cn(
-                  "text-[10px] font-semibold px-2 py-0.5 rounded-md border flex items-center gap-1",
+                  "text-[11px] font-semibold px-2 py-0.5 rounded-md border flex items-center gap-1",
                   lvlMeta.bg,
                   lvlMeta.text,
                   lvlMeta.border
@@ -177,7 +177,7 @@ const RunbookCard = React.memo(function RunbookCard({
               </span>
               <span
                 className={cn(
-                  "text-[10px] font-semibold px-2 py-0.5 rounded-md border flex items-center gap-1",
+                  "text-[11px] font-semibold px-2 py-0.5 rounded-md border flex items-center gap-1",
                   fwMeta.badgeColor
                 )}
               >
@@ -252,10 +252,10 @@ const RunbookCard = React.memo(function RunbookCard({
 
         <div className="space-y-1">
           <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-            <span className="font-mono text-emerald-400 text-[11px]">
+            <span className="font-mono text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] text-[11px]">
               {item.title.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 42)}.py
             </span>
-            <span className="text-[10px] uppercase font-semibold text-slate-400">Python 3.11+ / Data Platform</span>
+            <span className="text-[11px] uppercase font-semibold text-[var(--muted-foreground)]">Python 3.11+ / Data Platform</span>
           </div>
           <CodeBlock
             code={item.code}
@@ -267,14 +267,14 @@ const RunbookCard = React.memo(function RunbookCard({
 
         {notesList.length > 0 && (
           <div className="space-y-1.5 pt-2 border-t border-[var(--border)]">
-            <h4 className="text-[11px] font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+            <h4 className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 e-ink:text-[#111111] flex items-center gap-1.5">
               <Sparkles size={13} /> Production Tuning &amp; Gotchas
             </h4>
             <ul className="space-y-1">
               {notesList.map((note, idx) => (
                 <li key={idx} className="flex items-start gap-1.5 text-xs text-[var(--muted-foreground)]">
-                  <CheckCircle2 size={13} className="text-emerald-400 mt-0.5 shrink-0" />
-                  <span className="leading-snug text-slate-300">{note}</span>
+                  <CheckCircle2 size={13} className="text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] mt-0.5 shrink-0" />
+                  <span className="leading-snug text-[var(--foreground)]">{note}</span>
                 </li>
               ))}
             </ul>
@@ -283,12 +283,12 @@ const RunbookCard = React.memo(function RunbookCard({
 
         {item.use_case && (
           <div className="pt-2 border-t border-[var(--border)]">
-            <div className="p-2.5 rounded-lg bg-purple-500/10 border border-purple-500/20 text-xs space-y-1">
-              <div className="font-bold text-purple-300 flex items-center gap-1.5 text-[11px]">
-                <Target size={13} className="text-purple-400 shrink-0" />
+            <div className="p-2.5 rounded-lg bg-purple-500/10 border border-purple-500/20 e-ink:bg-[#eeebe3] e-ink:border-[#111111] text-xs space-y-1">
+              <div className="font-bold text-purple-700 dark:text-purple-300 e-ink:text-[#111111] flex items-center gap-1.5 text-[11px]">
+                <Target size={13} className="text-purple-700 dark:text-purple-400 e-ink:text-[#111111] shrink-0" />
                 <span>Enterprise Scenario:</span>
               </div>
-              <p className="text-purple-200/90 leading-relaxed text-xs">{item.use_case}</p>
+              <p className="text-[var(--foreground)] e-ink:text-[#111111] leading-relaxed text-xs">{item.use_case}</p>
             </div>
           </div>
         )}
@@ -310,17 +310,17 @@ function PolyglotCard({
   const [activeEngine, setActiveEngine] = useState<"side_by_side" | "python" | "pyspark" | "duckdb" | "sparksql" | "snowflake">("side_by_side");
 
   return (
-    <div className="rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-3.5 sm:p-4 space-y-3.5 shadow-sm">
+    <div className="mineral-card p-3.5 sm:p-4 space-y-3.5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
-        <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-semibold text-emerald-400 mb-1">
+        <div className="min-w-0">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 e-ink:bg-[#eeebe3] e-ink:border-[#111111] text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] mb-1">
             <Sparkles size={12} />
             <span>Cross-Engine Translation</span>
           </div>
           <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)]">{item.topic}</h3>
         </div>
 
-        <div className="flex items-center gap-1 overflow-x-auto scrollbar-none p-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] self-start sm:self-auto shadow-xs">
+        <div className="mineral-well flex flex-wrap items-center gap-1 p-1 rounded-xl self-start sm:self-auto max-w-full">
           {[
             { id: "side_by_side", label: "Side-by-Side" },
             { id: "python", label: "Python (Polars)" },
@@ -331,11 +331,12 @@ function PolyglotCard({
           ].map((tab) => (
             <button
               key={tab.id}
+              type="button"
               onClick={() => setActiveEngine(tab.id as typeof activeEngine)}
               className={cn(
-                "px-3.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer",
+                "px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer",
                 activeEngine === tab.id
-                  ? "bg-blue-700 text-white shadow-xs"
+                  ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                   : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
@@ -1107,23 +1108,24 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
   }, []);
 
   return (
-    <div className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6 space-y-4 pb-16 animate-in fade-in duration-300">
+    <div className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6 space-y-4 pb-16 animate-in fade-in duration-300 min-w-0">
       {/* 1. FOCUSED ARCHITECTURE TABS + CANONICAL CROSS-LINKS */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-1 overflow-x-auto scrollbar-none p-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] max-w-fit shadow-xs">
+        <div className="mineral-well flex flex-wrap items-center gap-1 p-1 rounded-xl max-w-full">
           {[
-            { id: "scenarios", label: "System Scenarios", count: totalScenariosCount, iconComponent: Layers, iconColor: "text-purple-400" },
-            { id: "distributed", label: "Distributed Systems", count: modernStackWithPy.length, iconComponent: Terminal, iconColor: "text-blue-400" },
+            { id: "scenarios", label: "System Scenarios", count: totalScenariosCount, iconComponent: Layers, iconColor: "text-purple-600 dark:text-purple-400" },
+            { id: "distributed", label: "Distributed Systems", count: modernStackWithPy.length, iconComponent: Terminal, iconColor: "text-blue-600 dark:text-blue-400" },
           ].map((tab) => {
             const TabIcon = tab.iconComponent;
             return (
               <button
                 key={tab.id}
+                type="button"
                 onClick={() => handleTabChange(tab.id as ArchHubTab)}
                 className={cn(
-                  "px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 cursor-pointer",
+                  "px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 shrink-0 cursor-pointer",
                   activeTab === tab.id
-                    ? "bg-blue-700 text-white shadow-xs"
+                    ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                     : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                 )}
               >
@@ -1131,8 +1133,10 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                 <span>{tab.label}</span>
                 <span
                   className={cn(
-                    "text-[10px] px-1.5 py-0.2 rounded-full font-bold",
-                    activeTab === tab.id ? "bg-white/20 text-white" : "bg-[var(--surface-3)] text-[var(--muted-foreground)]"
+                    "text-[11px] px-1.5 py-0.2 rounded-full font-bold",
+                    activeTab === tab.id
+                      ? "bg-white/20 text-white e-ink:bg-white e-ink:text-[#111111]"
+                      : "bg-[var(--surface-3)] text-[var(--muted-foreground)] e-ink:bg-white e-ink:text-[#111111]"
                   )}
                 >
                   {tab.count}
@@ -1145,44 +1149,44 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
         <div className="flex flex-wrap items-center gap-2 text-[11px]">
           <Link prefetch={false}
             href="/whiteboards"
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+            className="mineral-well inline-flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-[var(--surface-3)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors whitespace-nowrap shrink-0"
           >
-            <Sparkles size={12} className="text-purple-400" />
+            <Sparkles size={12} className="text-purple-600 dark:text-purple-400 e-ink:text-[#111111]" />
             <span>Whiteboard Blueprints ({architectureDiagrams.length})</span>
             <ArrowRight size={11} />
           </Link>
           <Link prefetch={false}
             href="/code-practice?tab=runbooks"
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+            className="mineral-well inline-flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-[var(--surface-3)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors whitespace-nowrap shrink-0"
           >
-            <Code2 size={12} className="text-cyan-500" />
+            <Code2 size={12} className="text-cyan-600 dark:text-cyan-500 e-ink:text-[#111111]" />
             <span>Python Runbooks &amp; Matrix</span>
             <ArrowRight size={11} />
           </Link>
         </div>
       </div>
 
-      {/* 2. COMPACT HEADER HUB BANNER */}
-      <div className="relative rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-3 sm:p-4 shadow-xs isolate">
+      {/* 2. MARBLE HERO HEADER BANNER */}
+      <header className="mineral-surface relative rounded-2xl p-5 sm:p-6 isolate">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="space-y-1">
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/20">
+          <div className="space-y-1.5 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-700 text-white e-ink:bg-transparent e-ink:border e-ink:border-[#111111] e-ink:text-[#111111]">
                 <Layers size={11} />
                 <span>Architecture Hub</span>
               </span>
-              <span className="text-[10px] text-[var(--muted-foreground)]">
+              <span className="text-[11px] text-[var(--muted-foreground)]">
                 Enterprise Systems Engineering
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-[var(--foreground)] tracking-tight break-words">
               Enterprise Architecture &amp; Systems Engineering Hub
             </h1>
-            <p className="text-xs text-[var(--muted-foreground)] max-w-3xl leading-relaxed break-words">
+            <p className="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed break-words">
               End-to-end distributed system blueprints, Lakehouse medallion topologies, high-performance Python runbooks, and cross-engine polyglot translation matrices engineered for high-concurrency production platforms.
             </p>
           </div>
-          <div className="text-xs text-[var(--muted-foreground)] shrink-0 self-start sm:self-auto">
+          <div className="mineral-well px-3 py-2 rounded-xl text-xs text-[var(--muted-foreground)] shrink-0 self-start sm:self-auto">
             {activeTab === "scenarios" && (
               <span>Showing <strong className="text-[var(--foreground)]">{paginatedItems.length}</strong> of {filteredItems.length} scenarios</span>
             )}
@@ -1200,7 +1204,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
             )}
           </div>
         </div>
-      </div>
+      </header>
 
       {/* ─── UNIFIED SEARCH & MULTI-LEVEL FILTER BOX (ACTIVE PER TAB) ─── */}
       {activeTab === "scenarios" && (
@@ -1288,7 +1292,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                   {
                     id: "difficulty",
                     label: `Difficulty: ${selectedDifficulty}`,
-                    color: "bg-amber-500/10 border-amber-500/30 text-amber-400",
+                    color: "bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-400 e-ink:!bg-[#111111] e-ink:!text-white e-ink:!border-[#111111]",
                     onRemove: () => {
                       setSelectedDifficulty("ALL");
                       setVisibleCount(initialBatch);
@@ -1302,7 +1306,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                   {
                     id: "search",
                     label: `Search: "${searchQuery}"`,
-                    color: "bg-emerald-500/10 border-emerald-500/30 text-emerald-400",
+                    color: "bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-400 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] e-ink:!text-[#111111]",
                     onRemove: () => {
                       setSearchQuery("");
                       setVisibleCount(initialBatch);
@@ -1338,9 +1342,9 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                   setPyPage(1);
                 }}
                 className={cn(
-                  "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer shadow-xs whitespace-nowrap",
+                  "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer shadow-xs whitespace-nowrap shrink-0",
                   showPyBookmarksOnly
-                    ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
+                    ? "bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/40 e-ink:!bg-[#111111] e-ink:!text-white e-ink:!border-[#111111]"
                     : "bg-[var(--surface-2)] border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--surface-3)]"
                 )}
               >
@@ -1356,7 +1360,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                   {
                     id: "framework",
                     label: `Engine: ${FRAMEWORKS.find((f) => f.id === selectedPyFramework)?.label || selectedPyFramework}`,
-                    color: "bg-cyan-500/10 border-cyan-500/30 text-cyan-400",
+                    color: "bg-cyan-500/10 border-cyan-500/30 text-cyan-700 dark:text-cyan-400 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] e-ink:!text-[#111111]",
                     onRemove: () => {
                       setSelectedPyFramework("all");
                       setPyPage(1);
@@ -1369,7 +1373,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                   {
                     id: "level",
                     label: `Level: ${selectedPyLevel}`,
-                    color: "bg-amber-500/10 border-amber-500/30 text-amber-400",
+                    color: "bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-400 e-ink:!bg-[#111111] e-ink:!text-white e-ink:!border-[#111111]",
                     onRemove: () => {
                       setSelectedPyLevel("all");
                       setPyPage(1);
@@ -1383,7 +1387,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                   {
                     id: "bookmarks",
                     label: `Bookmarks Only (${pyBookmarks.length})`,
-                    color: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+                    color: "bg-amber-500/20 text-amber-700 dark:text-amber-300 border-amber-500/40 e-ink:!bg-[#111111] e-ink:!text-white e-ink:!border-[#111111]",
                     onRemove: () => {
                       setShowPyBookmarksOnly(false);
                       setPyPage(1);
@@ -1396,7 +1400,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                   {
                     id: "search",
                     label: `Search: "${pySearch}"`,
-                    color: "bg-emerald-500/10 border-emerald-500/30 text-emerald-400",
+                    color: "bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-400 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] e-ink:!text-[#111111]",
                     onRemove: () => {
                       setPySearch("");
                       setPyPage(1);
@@ -1467,7 +1471,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
 
           {/* Scenarios Stream */}
           {filteredItems.length === 0 ? (
-            <div className="py-20 text-center rounded-3xl bg-[var(--surface-1)] border border-[var(--border)] p-8">
+            <div className="mineral-card py-20 text-center p-8">
               <Layers size={40} className="mx-auto text-[var(--muted-foreground)] mb-3 opacity-40" />
               <h3 className="text-base font-semibold text-[var(--foreground)]">No matching scenarios found</h3>
               <p className="text-xs text-[var(--muted-foreground)] mt-1 max-w-sm mx-auto">
@@ -1479,7 +1483,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                   setSelectedCategory("ALL");
                   setSelectedDifficulty("ALL");
                 }}
-                className="mt-4 px-4 py-2 rounded-xl bg-purple-700 text-white text-xs font-semibold hover:bg-purple-800 transition-colors"
+                className="mt-4 px-4 py-2 rounded-xl bg-purple-700 text-white text-xs font-semibold hover:bg-purple-800 transition-colors cursor-pointer e-ink:bg-[#111111] e-ink:text-white"
               >
                 Reset Filters
               </button>
@@ -1496,10 +1500,10 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                     key={item.id}
                     id={`arch-${item.id}`}
                     className={cn(
-                      "rounded-xl border transition-all duration-200 overflow-hidden scroll-mt-20",
+                      "mineral-card transition-all duration-200 overflow-hidden scroll-mt-20",
                       isExpanded
-                        ? "bg-[var(--surface-1)] border-blue-500/40 shadow-xs"
-                        : "bg-[var(--surface-1)] border-[var(--border)] hover:border-[var(--border-hover)] hover:bg-[var(--surface-2)]"
+                        ? "border-blue-500/40"
+                        : "hover:border-[var(--border-hover)]"
                     )}
                   >
                     <div className="p-3 sm:p-3.5 select-none space-y-1">
@@ -1508,15 +1512,15 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                           type="button"
                           onClick={() => toggleExpand(item.id)}
                           aria-expanded={isExpanded}
-                          className="flex-1 min-w-0 text-left space-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
+                          className="flex-1 min-w-0 text-left space-y-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
                         >
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 tracking-wide uppercase">
+                            <span className="text-[11px] font-semibold text-blue-700 dark:text-blue-400 e-ink:text-[#111111] tracking-wide uppercase">
                               {item.category} {typeof item.niche === "string" && item.niche ? `· ${item.niche}` : ""}
                             </span>
                             <span
                               className={cn(
-                                "text-[9px] font-semibold px-1.5 py-0.5 rounded border",
+                                "text-[11px] font-semibold px-1.5 py-0.5 rounded border",
                                 diffStyle.bg,
                                 diffStyle.text,
                                 diffStyle.border
@@ -1537,7 +1541,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                             className={cn(
                               "p-1.5 rounded-lg transition-colors cursor-pointer",
                               isBookmarked
-                                ? "text-amber-500 dark:text-amber-400 bg-amber-400/10"
+                                ? "text-amber-700 dark:text-amber-400 bg-amber-500/10 e-ink:!bg-[#111111] e-ink:!text-white"
                                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]"
                             )}
                             aria-label={isBookmarked ? "Remove Bookmark" : "Save Bookmark"}
@@ -1571,7 +1575,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                               size={15}
                               className={cn(
                                 "transition-transform duration-200",
-                                isExpanded && "rotate-180 text-blue-500 dark:text-blue-400"
+                                isExpanded && "rotate-180 text-blue-600 dark:text-blue-400 e-ink:text-[#111111]"
                               )}
                             />
                           </button>
@@ -1580,7 +1584,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                     </div>
 
                     <SmoothAccordion isOpen={isExpanded} innerClassName="px-3.5 py-2.5 sm:px-4 sm:py-3 space-y-1.5 text-xs sm:text-sm bg-[var(--surface-2)]/30">
-                      <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400 pb-0.5">
+                      <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400 e-ink:text-[#111111] pb-0.5">
                         <Sparkles size={12} className="shrink-0" />
                         <span>Principal Architect Blueprint</span>
                       </div>
@@ -1597,14 +1601,14 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                 <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <button
                     onClick={() => setVisibleCount((prev) => prev * 2)}
-                    className="px-5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold transition-all shadow-xs flex items-center gap-2 cursor-pointer"
+                    className="px-5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold transition-all shadow-xs flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 e-ink:bg-[#111111] e-ink:text-white"
                   >
                     <span>⚡ Load More (+{Math.min(paginatedItems.length, filteredItems.length - paginatedItems.length).toLocaleString()})</span>
                     <span className="opacity-75 font-normal">· {(filteredItems.length - paginatedItems.length).toLocaleString()} remaining</span>
                   </button>
                   <button
                     onClick={() => setVisibleCount(filteredItems.length)}
-                    className="px-4 py-3 rounded-2xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[var(--foreground)] text-xs sm:text-sm font-semibold transition-all"
+                    className="mineral-well px-4 py-3 rounded-2xl hover:bg-[var(--surface-3)] text-[var(--foreground)] text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Load All ({filteredItems.length.toLocaleString()})
                   </button>
@@ -1626,18 +1630,18 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
       {activeTab === "python" && (
         <div className="space-y-6 animate-in fade-in duration-300">
           {/* Relocated Notice */}
-          <div className="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-0.5">
-              <div className="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+          <div className="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/30 e-ink:bg-[#eeebe3] e-ink:border-[#111111] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-0.5 min-w-0">
+              <div className="text-xs font-bold text-blue-700 dark:text-blue-400 e-ink:text-[#111111] flex items-center gap-1.5">
                 <Terminal size={14} /> Unified into Code Practice Hub
               </div>
-              <p className="text-xs text-[var(--muted-foreground)]">
+              <p className="text-xs text-[var(--muted-foreground)] e-ink:text-[#111111]">
                 All production Python runbooks, multi-engine drills, and polyglot code matrices are now unified under one dedicated Code Practice hub.
               </p>
             </div>
             <Link prefetch={false}
               href="/code-practice?tab=runbooks"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold whitespace-nowrap transition-colors shrink-0 shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold whitespace-nowrap transition-colors shrink-0 shadow-xs e-ink:bg-[#111111] e-ink:text-white"
             >
               <span>Open in Code Practice</span>
               <ArrowRight size={13} />
@@ -1680,7 +1684,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
 
           {/* Runbooks Stream */}
           {filteredRunbooks.length === 0 ? (
-            <div className="py-20 text-center rounded-3xl bg-[var(--surface-1)] border border-[var(--border)] p-8">
+            <div className="mineral-card py-20 text-center p-8">
               <Code2 size={40} className="mx-auto text-[var(--muted-foreground)] mb-3 opacity-40" />
               <h3 className="text-base font-semibold text-[var(--foreground)]">No matching runbooks found</h3>
               <p className="text-xs text-[var(--muted-foreground)] mt-1 max-w-sm mx-auto">
@@ -1694,7 +1698,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                   setSelectedPyFramework("all");
                   setShowPyBookmarksOnly(false);
                 }}
-                className="mt-4 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-500 transition-colors shadow-sm"
+                className="mt-4 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition-colors shadow-sm cursor-pointer e-ink:bg-[#111111] e-ink:text-white"
               >
                 Reset All Slicers
               </button>
@@ -1724,23 +1728,23 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                 onClick={() => setPyPage((p) => Math.max(p - 1, 1))}
                 disabled={pyPage === 1}
                 className={cn(
-                  "px-4 py-2 rounded-xl border text-xs font-semibold transition-all",
+                  "px-4 py-2 rounded-xl border text-xs font-semibold transition-all whitespace-nowrap shrink-0",
                   pyPage === 1
                     ? "opacity-50 cursor-not-allowed border-[var(--border)] text-[var(--muted-foreground)]"
-                    : "hover:bg-[var(--surface-2)] border-[var(--border)] text-[var(--foreground)]"
+                    : "mineral-well hover:bg-[var(--surface-3)] text-[var(--foreground)] cursor-pointer"
                 )}
               >
                 Previous
               </button>
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1 flex-wrap justify-center">
                 {Array.from({ length: totalPyPages }, (_, i) => i + 1).map((p) => (
                   <button
                     key={p}
                     onClick={() => setPyPage(p)}
                     className={cn(
-                      "w-8 h-8 rounded-lg text-xs font-semibold transition-all",
+                      "w-8 h-8 rounded-lg text-xs font-semibold transition-all cursor-pointer",
                       pyPage === p
-                        ? "bg-emerald-700 text-white shadow-sm"
+                        ? "bg-emerald-700 text-white shadow-sm e-ink:bg-[#111111] e-ink:text-white"
                         : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)]"
                     )}
                   >
@@ -1752,10 +1756,10 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
                 onClick={() => setPyPage((p) => Math.min(p + 1, totalPyPages))}
                 disabled={pyPage === totalPyPages}
                 className={cn(
-                  "px-4 py-2 rounded-xl border text-xs font-semibold transition-all",
+                  "px-4 py-2 rounded-xl border text-xs font-semibold transition-all whitespace-nowrap shrink-0",
                   pyPage === totalPyPages
                     ? "opacity-50 cursor-not-allowed border-[var(--border)] text-[var(--muted-foreground)]"
-                    : "hover:bg-[var(--surface-2)] border-[var(--border)] text-[var(--foreground)]"
+                    : "mineral-well hover:bg-[var(--surface-3)] text-[var(--foreground)] cursor-pointer"
                 )}
               >
                 Next
@@ -1769,30 +1773,30 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
       {activeTab === "polyglot" && (
         <div className="space-y-6 animate-in fade-in duration-300">
           {/* Relocated Notice */}
-          <div className="p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-0.5">
-              <div className="text-xs font-bold text-purple-400 flex items-center gap-1.5">
+          <div className="p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/30 e-ink:bg-[#eeebe3] e-ink:border-[#111111] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-0.5 min-w-0">
+              <div className="text-xs font-bold text-purple-700 dark:text-purple-400 e-ink:text-[#111111] flex items-center gap-1.5">
                 <Code2 size={14} /> Unified into Code Practice Hub
               </div>
-              <p className="text-xs text-[var(--muted-foreground)]">
+              <p className="text-xs text-[var(--muted-foreground)] e-ink:text-[#111111]">
                 The Polyglot Code Translation Matrix is now unified under the single Code Practice hub.
               </p>
             </div>
             <Link prefetch={false}
               href="/code-practice?tab=matrix"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold whitespace-nowrap transition-colors shrink-0 shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold whitespace-nowrap transition-colors shrink-0 shadow-xs e-ink:bg-[#111111] e-ink:text-white"
             >
               <span>Open in Code Practice</span>
               <ArrowRight size={13} />
             </Link>
           </div>
 
-          <div className="p-6 rounded-3xl bg-[var(--surface-1)] border border-[var(--border)] space-y-2">
-            <div className="flex items-center gap-2 text-xs font-semibold text-amber-400">
+          <div className="mineral-surface rounded-2xl p-6 space-y-2">
+            <div className="flex items-center gap-2 text-xs font-semibold text-amber-700 dark:text-amber-400 e-ink:text-[#111111]">
               <Sparkles size={14} />
               <span>Multi-Engine Code Equivalents</span>
             </div>
-            <h2 className="text-xl font-bold text-[var(--foreground)]">
+            <h2 className="text-lg sm:text-xl font-bold text-[var(--foreground)]">
               Cross-Engine Polyglot Translation Matrix
             </h2>
             <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
@@ -1816,12 +1820,12 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
       {/* 6. MODERN STACK PYTHON SCENARIOS VIEW */}
       {activeTab === "distributed" && (
         <div className="space-y-6 animate-in fade-in duration-300">
-          <div className="p-6 rounded-3xl bg-[var(--surface-1)] border border-[var(--border)] space-y-2">
-            <div className="flex items-center gap-2 text-xs font-semibold text-blue-400">
+          <div className="mineral-surface rounded-2xl p-5 sm:p-6 space-y-2">
+            <div className="flex items-center gap-2 text-xs font-semibold text-blue-700 dark:text-blue-400 e-ink:text-[#111111]">
               <Terminal size={14} />
               <span>Production Distributed Scenarios</span>
             </div>
-            <h2 className="text-xl font-bold text-[var(--foreground)]">
+            <h2 className="text-lg sm:text-xl font-bold text-[var(--foreground)]">
               Modern Stack Python Solutions &amp; System Scenarios
             </h2>
             <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
@@ -1833,21 +1837,21 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
             {modernStackWithPy.map((q) => (
               <div
                 key={q.id}
-                className="rounded-3xl bg-[var(--surface-1)] border border-[var(--border)] p-6 space-y-4 shadow-sm"
+                className="mineral-card p-5 sm:p-6 space-y-4"
               >
                 <div className="flex items-center justify-between gap-3 flex-wrap">
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-bold text-blue-400 uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/20">
+                    <span className="text-[11px] font-bold text-blue-700 dark:text-blue-400 e-ink:text-[#111111] uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/20 e-ink:bg-[#eeebe3] e-ink:border-[#111111]">
                       {q.category}
                     </span>
                     <span
                       className={cn(
-                        "text-[10px] font-semibold px-2 py-0.5 rounded-md border",
+                        "text-[11px] font-semibold px-2 py-0.5 rounded-md border e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]",
                         q.difficulty === "HARD"
-                          ? "bg-amber-500/10 text-amber-400 border-amber-500/20"
+                          ? "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border-[#111111]"
                           : q.difficulty === "ARCHITECT"
-                          ? "bg-purple-500/10 text-purple-400 border-purple-500/20"
-                          : "bg-blue-500/10 text-blue-400 border-blue-500/20"
+                          ? "bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/20 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border-[#111111]"
+                          : "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/20 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border-[#111111]"
                       )}
                     >
                       {q.difficulty}
@@ -1866,7 +1870,7 @@ function ArchitectureHubContent(props: ArchitectureClientProps) {
 
                 <div className="space-y-2 pt-2">
                   <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)] px-1">
-                    <span className="font-semibold text-emerald-400 flex items-center gap-1.5">
+                    <span className="font-semibold text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] flex items-center gap-1.5">
                       <Code2 size={14} /> Production Python Implementation
                     </span>
                   </div>

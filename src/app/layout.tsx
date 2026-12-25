@@ -199,12 +199,8 @@ export default function RootLayout({
             Skip to main content
           </a>
 
-          {/* Aurora ambient background */}
-          <div className="aurora-bg" aria-hidden="true">
-            <div className="aurora-orb aurora-orb-1" />
-            <div className="aurora-orb aurora-orb-2" />
-            <div className="aurora-orb aurora-orb-3" />
-          </div>
+          {/* Honed stone / marble ambient canvas */}
+          <div className="marble-canvas" aria-hidden="true" />
 
           {/* App shell */}
           <div className="relative z-10 flex min-h-dvh">
@@ -248,11 +244,11 @@ export default function RootLayout({
           <Toaster
             position="bottom-right"
             toastOptions={{
-              className: "glass-card",
+              className: "mineral-surface glass-card",
               style: {
-                background: "var(--card)",
+                background: "var(--mineral-glass-bg)",
                 color: "var(--foreground)",
-                border: "1px solid var(--border)",
+                border: "1px solid var(--mineral-border)",
               },
             }}
           />

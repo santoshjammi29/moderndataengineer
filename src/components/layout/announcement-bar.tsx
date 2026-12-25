@@ -34,24 +34,24 @@ export function AnnouncementBar() {
   return (
     <aside
       aria-label="Latest release announcement"
-      className="relative z-30 w-full bg-gradient-to-r from-purple-950/90 via-[#111124] to-blue-950/90 e-ink:bg-none e-ink:bg-[var(--surface-2)] border-b border-white/10 e-ink:border-[var(--border)] px-4 py-2.5 text-xs text-slate-200 e-ink:text-[var(--foreground)] transition-all duration-300"
+      className="mineral-well relative z-30 w-full bg-[#14161b] e-ink:bg-[#eeebe3] border-b border-white/10 e-ink:border-[var(--border)] px-4 py-2.5 text-xs text-slate-200 e-ink:text-[var(--foreground)] transition-[opacity,background-color,border-color] duration-300"
     >
       <div className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none px-2 sm:px-4 2xl:px-8 mx-auto flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5 mx-auto sm:mx-0 overflow-hidden">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 e-ink:bg-transparent e-ink:text-purple-800 e-ink:border-purple-700/40 font-bold text-[10px] uppercase tracking-wider shrink-0">
-            <Sparkles size={11} className="text-purple-400 e-ink:text-purple-800" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-200 border border-blue-400/30 e-ink:bg-white e-ink:text-[#111111] e-ink:border-[#111111]/40 font-semibold text-[11px] shrink-0">
+            <Sparkles size={11} className="text-blue-300 e-ink:text-[#111111]" aria-hidden="true" />
             2026 Edition
           </span>
           <p className="truncate font-medium text-slate-300 e-ink:text-[var(--foreground)] text-[11px] sm:text-xs">
             <strong className="text-white e-ink:text-[var(--foreground)]">Microsoft Fabric DP-600 &amp; Spark 4.0 Architecture Bank</strong>{" "}
-            <span className="hidden md:inline text-slate-400 e-ink:text-[var(--muted-foreground)]">— {formatContentCount(CONTENT_COUNTS.qa)} interview questions, 6 simulators &amp; polyglot sheets.</span>
+            <span className="hidden md:inline text-slate-300 e-ink:text-[var(--muted-foreground)]">— {formatContentCount(CONTENT_COUNTS.qa)} interview questions, 6 simulators &amp; polyglot sheets.</span>
           </p>
           <Link prefetch={false}
             href="/qa-prep"
-            className="inline-flex items-center gap-1 text-purple-400 hover:text-purple-300 e-ink:text-purple-800 e-ink:hover:text-purple-950 font-semibold text-[11px] shrink-0 ml-1 hover:underline"
+            className="inline-flex items-center gap-1 text-blue-300 hover:text-blue-200 e-ink:text-[#111111] font-semibold text-[11px] shrink-0 ml-1 hover:underline"
           >
             <span>Explore Bank</span>
-            <ArrowRight size={12} />
+            <ArrowRight size={12} aria-hidden="true" />
           </Link>
         </div>
 

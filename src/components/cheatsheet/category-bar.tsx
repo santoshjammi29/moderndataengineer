@@ -71,9 +71,9 @@ export function CategoryBar({
   totalCount,
 }: CategoryBarProps) {
   return (
-    <div className="space-y-2 p-2 sm:p-2.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] shadow-xs">
-      {/* LINE 1: DOMAINS (TOPICS) SLICERS - Styled after media_1792228927376_5ece2e88.png */}
-      <div className="flex items-center gap-1 overflow-x-auto scrollbar-none p-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] max-w-fit shadow-xs">
+    <div className="mineral-well space-y-2.5 p-2.5 sm:p-3 rounded-xl shadow-xs">
+      {/* LINE 1: DOMAINS (TOPICS) SLICERS */}
+      <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] shadow-xs">
         <button
           type="button"
           onClick={() => {
@@ -81,9 +81,9 @@ export function CategoryBar({
             onSelectScenario("ALL");
           }}
           className={cn(
-            "px-3 sm:px-4 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all shrink-0 cursor-pointer",
+            "px-3 sm:px-4 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all shrink-0 cursor-pointer",
             selectedCategory === "ALL" && selectedScenario === "ALL"
-              ? "bg-blue-600 text-white shadow-xs"
+              ? "bg-blue-700 text-white shadow-xs e-ink:!bg-[#111111] e-ink:!text-white e-ink:!border-[#111111]"
               : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
           )}
         >
@@ -102,22 +102,22 @@ export function CategoryBar({
                 onSelectScenario("ALL");
               }}
               className={cn(
-                "px-3 sm:px-3.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all shrink-0 cursor-pointer",
+                "px-3 sm:px-3.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all shrink-0 cursor-pointer",
                 isSelected
-                  ? "bg-blue-600 text-white shadow-xs"
+                  ? "bg-blue-700 text-white shadow-xs e-ink:!bg-[#111111] e-ink:!text-white e-ink:!border-[#111111]"
                   : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
               <span>{cat}</span>
-              <span className="ml-1 opacity-70 text-[10px]">({count})</span>
+              <span className="ml-1 opacity-80 text-[11px]">({count})</span>
             </button>
           );
         })}
       </div>
 
       {/* LINE 2: SEARCH FILTER + DIFFICULTY / IMPACT + STRETCH SLICERS */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1 border-t border-[var(--border)]">
-        <div className="relative flex-1">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1.5 border-t border-[var(--border)]">
+        <div className="relative flex-1 min-w-0">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
           <input
             type="text"
@@ -130,25 +130,25 @@ export function CategoryBar({
             <button
               type="button"
               onClick={() => onSearchChange("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer whitespace-nowrap shrink-0"
             >
               Clear
             </button>
           )}
         </div>
 
-        <div className="flex items-center gap-2 shrink-0 overflow-x-auto scrollbar-none">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           {/* Difficulty / Impact Selector Pills */}
-          <div className="flex items-center gap-0.5 p-0.5 rounded-full bg-[var(--surface-2)] border border-[var(--border)] shadow-xs">
+          <div className="flex flex-wrap items-center gap-0.5 p-0.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] shadow-xs">
             {IMPACT_OPTIONS.map((opt) => (
               <button
                 key={opt.value}
                 type="button"
                 onClick={() => onSelectImpact(opt.value)}
                 className={cn(
-                  "px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap",
+                  "px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0",
                   selectedImpact === opt.value
-                    ? "bg-blue-600 text-white shadow-xs"
+                    ? "bg-blue-700 text-white shadow-xs e-ink:!bg-[#111111] e-ink:!text-white e-ink:!border-[#111111]"
                     : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                 )}
               >

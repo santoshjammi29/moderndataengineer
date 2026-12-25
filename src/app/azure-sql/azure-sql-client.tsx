@@ -37,11 +37,11 @@ type ViewMode = "tracks" | "all" | "whiteboards";
 type DifficultyFilter = "ALL" | "EASY" | "MEDIUM" | "HARD" | "ARCHITECT";
 
 const DIFF_BADGE_STYLES: Record<string, string> = {
-  EASY: "bg-emerald-700 text-white border-emerald-700",
-  MEDIUM: "bg-sky-700 text-white border-sky-700",
-  HARD: "bg-amber-700 text-white border-amber-700",
-  ARCHITECT: "bg-rose-700 text-white border-rose-700",
-  STAFF: "bg-purple-700 text-white border-purple-700",
+  EASY: "bg-emerald-700 text-white border-emerald-700 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]",
+  MEDIUM: "bg-sky-700 text-white border-sky-700 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]",
+  HARD: "bg-amber-700 text-white border-amber-700 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]",
+  ARCHITECT: "bg-rose-700 text-white border-rose-700 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]",
+  STAFF: "bg-purple-700 text-white border-purple-700 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]",
 };
 
 interface AzureSqlClientProps {
@@ -191,9 +191,9 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
       <article
         key={topic.id}
         id={topic.id}
-        className="rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-sky-500/40 transition-colors"
+        className="mineral-card rounded-xl hover:border-sky-500/40 transition-colors"
       >
-        <div className="px-3 py-2.5 flex flex-col gap-2">
+        <div className="px-3.5 py-3 flex flex-col gap-2">
           {/* Header Row */}
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="flex items-start gap-2 min-w-0 flex-1">
@@ -201,7 +201,7 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
                 #{String(topic.num).padStart(3, "0")}
               </span>
               <div className="min-w-0 flex-1">
-                <h3 className="text-sm font-semibold text-[var(--foreground)] leading-snug break-words">
+                <h3 className="text-sm font-semibold text-[var(--foreground)] leading-snug [overflow-wrap:anywhere]">
                   {topic.title}
                 </h3>
                 <p className="text-[11px] text-[var(--muted-foreground)] mt-0.5">
@@ -212,8 +212,8 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
             <div className="flex items-center gap-1.5 shrink-0">
               <span
                 className={cn(
-                  "text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded border",
-                  DIFF_BADGE_STYLES[topic.difficulty] || "bg-slate-700 text-white border-slate-700"
+                  "text-[11px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded border whitespace-nowrap shrink-0",
+                  DIFF_BADGE_STYLES[topic.difficulty] || "bg-slate-700 text-white border-slate-700 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]"
                 )}
               >
                 {topic.difficulty}
@@ -223,7 +223,7 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
                 onClick={() => toggleTopic(topic.id)}
                 aria-expanded={isExpanded}
                 aria-label={`${isExpanded ? "Collapse" : "Expand"} deep notes for ${topic.title}`}
-                className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium rounded border border-[var(--border)] bg-[var(--surface-2)] text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors"
+                className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium rounded border border-[var(--border)] bg-[var(--surface-2)] text-[var(--foreground)] hover:bg-[var(--surface-3)] whitespace-nowrap shrink-0 transition-colors cursor-pointer"
               >
                 {isExpanded ? (
                   <>
@@ -241,7 +241,7 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
           </div>
 
           {/* Concise definition always visible */}
-          <p className="text-xs leading-relaxed text-[var(--foreground)]/90 break-words">
+          <p className="text-xs leading-relaxed text-[var(--foreground)]/90 [overflow-wrap:anywhere]">
             {topic.definition}
           </p>
 
@@ -252,24 +252,24 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
                 key={wb.id}
                 type="button"
                 onClick={() => setModalWb(wb)}
-                className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium rounded bg-sky-700 text-white hover:bg-sky-800 transition-colors"
+                className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium rounded bg-sky-700 text-white hover:bg-sky-800 e-ink:bg-[#111111] e-ink:text-white transition-colors cursor-pointer"
                 aria-label={`Preview whiteboard: ${wb.title}`}
               >
                 <Network className="w-3 h-3 shrink-0" />
-                <span className="break-words text-left">{wb.title}</span>
+                <span className="[overflow-wrap:anywhere] text-left">{wb.title}</span>
               </button>
             ))}
 
             <Link
               href={`/concepts?q=${encodeURIComponent(topic.title)}`}
-              className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium rounded border border-[var(--border)] bg-[var(--surface-2)] text-[var(--foreground)] hover:border-sky-500/50 transition-colors"
+              className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium rounded border border-[var(--border)] bg-[var(--surface-2)] text-[var(--foreground)] hover:border-sky-500/50 transition-colors"
             >
               <BookOpen className="w-2.5 h-2.5" />
               Concept
             </Link>
             <Link
               href={`/qa-prep?q=${encodeURIComponent(topic.title)}`}
-              className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium rounded border border-[var(--border)] bg-[var(--surface-2)] text-[var(--foreground)] hover:border-sky-500/50 transition-colors"
+              className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium rounded border border-[var(--border)] bg-[var(--surface-2)] text-[var(--foreground)] hover:border-sky-500/50 transition-colors"
             >
               <MessageSquare className="w-2.5 h-2.5" />
               Q&A
@@ -277,7 +277,7 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
             {topic.linkedScenarioId && (
               <Link
                 href={`/architecture?q=${encodeURIComponent(topic.title)}`}
-                className="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium rounded border border-[var(--border)] bg-[var(--surface-2)] text-[var(--foreground)] hover:border-sky-500/50 transition-colors"
+                className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium rounded border border-[var(--border)] bg-[var(--surface-2)] text-[var(--foreground)] hover:border-sky-500/50 transition-colors"
               >
                 <Sparkles className="w-2.5 h-2.5" />
                 Scenario
@@ -288,17 +288,17 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
           {/* Expandable deep explanation & key points */}
           {isExpanded && (
             <div className="mt-1 pt-2.5 border-t border-[var(--border)] space-y-2.5">
-              <p className="text-xs leading-relaxed text-[var(--muted-foreground)] max-w-4xl break-words">
+              <p className="text-xs leading-relaxed text-[var(--muted-foreground)] max-w-4xl [overflow-wrap:anywhere]">
                 {topic.explanation}
               </p>
 
-              <div className="rounded-md border border-[var(--border)] bg-[var(--surface-1)] p-2.5">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-1.5">
+              <div className="mineral-well rounded-lg p-2.5">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-1.5">
                   Production Key Takeaways
                 </p>
                 <ul className="space-y-1 text-xs text-[var(--foreground)] list-disc list-inside">
                   {topic.keyPoints.map((kp, i) => (
-                    <li key={i} className="leading-relaxed break-words">
+                    <li key={i} className="leading-relaxed [overflow-wrap:anywhere]">
                       {kp}
                     </li>
                   ))}
@@ -314,7 +314,7 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
                       href={src.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sky-700 dark:text-sky-400 hover:underline font-medium break-words"
+                      className="inline-flex items-center gap-1 text-sky-700 dark:text-sky-400 e-ink:text-[#111111] hover:underline font-medium [overflow-wrap:anywhere]"
                     >
                       {src.title}
                       <ExternalLink className="w-3 h-3 shrink-0" />
@@ -331,70 +331,70 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
 
   return (
     <div className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-3 sm:px-5 py-4 space-y-4">
-      {/* Compact Header */}
-      <header className="rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 flex flex-col gap-2">
+      {/* Mineral Hero Header */}
+      <header className="mineral-surface rounded-2xl p-5 sm:p-6 flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="p-2 rounded-lg bg-sky-700 text-white shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="p-2.5 rounded-xl bg-sky-700 text-white e-ink:bg-[#111111] e-ink:text-white shrink-0">
               <Cloud className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <h1 className="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)] text-balance">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] text-balance">
                 {dataset.title}
               </h1>
-              <p className="text-xs text-[var(--muted-foreground)] mt-0.5 break-words">
+              <p className="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5 [overflow-wrap:anywhere]">
                 {dataset.subtitle}
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono shrink-0">
-            <span className="px-2 py-1 rounded bg-sky-700 text-white font-semibold">
+            <span className="px-2.5 py-1 rounded-lg bg-sky-700 text-white font-semibold e-ink:bg-transparent e-ink:text-[#111111] e-ink:border e-ink:border-[#111111]">
               {dataset.totalTopics} Topics
             </span>
-            <span className="px-2 py-1 rounded bg-indigo-700 text-white font-semibold">
+            <span className="px-2.5 py-1 rounded-lg bg-indigo-700 text-white font-semibold e-ink:bg-transparent e-ink:text-[#111111] e-ink:border e-ink:border-[#111111]">
               {dataset.totalSections} Tracks
             </span>
-            <span className="px-2 py-1 rounded bg-emerald-700 text-white font-semibold">
+            <span className="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-semibold e-ink:bg-transparent e-ink:text-[#111111] e-ink:border e-ink:border-[#111111]">
               {whiteboards.length} Whiteboards
             </span>
           </div>
         </div>
 
         {/* Synced Ecosystem Cross-links */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border)] text-[11px]">
+        <div className="flex flex-wrap items-center gap-2 pt-2.5 border-t border-[var(--border)] text-[11px]">
           <span className="text-[var(--muted-foreground)] font-medium">Synced across:</span>
           <Link
             href="/concepts?category=DATABASE%20ARCHITECTURE"
-            className="text-sky-700 dark:text-sky-400 hover:underline font-medium"
+            className="text-sky-700 dark:text-sky-400 e-ink:text-[#111111] hover:underline font-medium"
           >
             Concepts Glossary
           </Link>
           <span className="text-[var(--muted-foreground)]">·</span>
           <Link
             href="/qa-prep?domain=Databases"
-            className="text-sky-700 dark:text-sky-400 hover:underline font-medium"
+            className="text-sky-700 dark:text-sky-400 e-ink:text-[#111111] hover:underline font-medium"
           >
             Q&A Prep
           </Link>
           <span className="text-[var(--muted-foreground)]">·</span>
           <Link
             href="/architecture"
-            className="text-sky-700 dark:text-sky-400 hover:underline font-medium"
+            className="text-sky-700 dark:text-sky-400 e-ink:text-[#111111] hover:underline font-medium"
           >
             Architecture Scenarios
           </Link>
           <span className="text-[var(--muted-foreground)]">·</span>
           <Link
             href="/whiteboards"
-            className="text-sky-700 dark:text-sky-400 hover:underline font-medium"
+            className="text-sky-700 dark:text-sky-400 e-ink:text-[#111111] hover:underline font-medium"
           >
             Whiteboards Hub
           </Link>
           <span className="text-[var(--muted-foreground)]">·</span>
           <Link
             href="/sql"
-            className="text-sky-700 dark:text-sky-400 hover:underline font-medium"
+            className="text-sky-700 dark:text-sky-400 e-ink:text-[#111111] hover:underline font-medium"
           >
             Interactive SQL Guide
           </Link>
@@ -402,17 +402,17 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
       </header>
 
       {/* Single-Roof View Switcher & Filter Deck */}
-      <section className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 space-y-3">
+      <section className="mineral-well rounded-xl p-3 sm:p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           {/* View Switcher */}
-          <div className="inline-flex items-center gap-1 p-1 bg-[var(--surface-2)] rounded-lg border border-[var(--border)]">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 bg-[var(--surface-1)] rounded-lg border border-[var(--border)]">
             <button
               type="button"
               onClick={() => setView("tracks")}
               className={cn(
-                "inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-md transition-colors",
+                "inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                 activeView === "tracks"
-                  ? "bg-sky-700 text-white font-semibold"
+                  ? "bg-sky-700 text-white font-semibold e-ink:bg-[#111111] e-ink:text-white"
                   : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
@@ -423,9 +423,9 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
               type="button"
               onClick={() => setView("all")}
               className={cn(
-                "inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-md transition-colors",
+                "inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                 activeView === "all"
-                  ? "bg-sky-700 text-white font-semibold"
+                  ? "bg-sky-700 text-white font-semibold e-ink:bg-[#111111] e-ink:text-white"
                   : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
@@ -436,9 +436,9 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
               type="button"
               onClick={() => setView("whiteboards")}
               className={cn(
-                "inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-md transition-colors",
+                "inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                 activeView === "whiteboards"
-                  ? "bg-sky-700 text-white font-semibold"
+                  ? "bg-sky-700 text-white font-semibold e-ink:bg-[#111111] e-ink:text-white"
                   : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
@@ -452,14 +452,14 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
               <button
                 type="button"
                 onClick={expandAllVisible}
-                className="px-2.5 py-1 text-[11px] font-medium rounded border border-[var(--border)] bg-[var(--surface-2)] text-[var(--foreground)] hover:bg-[var(--surface-3)]"
+                className="px-2.5 py-1 text-[11px] font-medium rounded border border-[var(--border)] bg-[var(--surface-1)] text-[var(--foreground)] hover:bg-[var(--surface-3)] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Expand All
               </button>
               <button
                 type="button"
                 onClick={collapseAll}
-                className="px-2.5 py-1 text-[11px] font-medium rounded border border-[var(--border)] bg-[var(--surface-2)] text-[var(--foreground)] hover:bg-[var(--surface-3)]"
+                className="px-2.5 py-1 text-[11px] font-medium rounded border border-[var(--border)] bg-[var(--surface-1)] text-[var(--foreground)] hover:bg-[var(--surface-3)] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Collapse All
               </button>
@@ -487,12 +487,12 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label="Clear search query"
-                    className="absolute right-2 p-0.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                    className="absolute right-2 p-0.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
                 ) : (
-                  <kbd className="absolute right-2 px-1.5 py-0.5 text-[10px] font-mono bg-[var(--surface-2)] text-[var(--muted-foreground)] rounded border border-[var(--border)]">
+                  <kbd className="absolute right-2 px-1.5 py-0.5 text-[11px] font-mono bg-[var(--surface-2)] text-[var(--muted-foreground)] rounded border border-[var(--border)]">
                     /
                   </kbd>
                 )}
@@ -524,10 +524,10 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
                       type="button"
                       onClick={() => setDifficulty(d)}
                       className={cn(
-                        "px-2.5 py-0.5 text-[11px] font-semibold rounded border transition-colors",
+                        "px-2.5 py-0.5 text-[11px] font-semibold rounded border whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                         active
-                          ? "bg-sky-700 text-white border-sky-700"
-                          : "bg-[var(--surface-2)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--surface-3)]"
+                          ? "bg-sky-700 text-white border-sky-700 e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
+                          : "bg-[var(--surface-1)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--surface-3)]"
                       )}
                     >
                       {d} ({diffCounts[d]})
@@ -544,7 +544,7 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="text-rose-700 dark:text-rose-400 hover:underline font-medium"
+                    className="text-rose-700 dark:text-rose-400 e-ink:text-[#111111] hover:underline font-medium cursor-pointer"
                   >
                     Reset Filters
                   </button>
@@ -563,12 +563,12 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
             return (
               <div
                 key={wb.id}
-                className="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden flex flex-col"
+                className="mineral-card rounded-xl overflow-hidden flex flex-col"
               >
                 <button
                   type="button"
                   onClick={() => setModalWb(wb)}
-                  className="relative group bg-white border-b border-[var(--border)] overflow-hidden text-left"
+                  className="relative group bg-white border-b border-[var(--border)] overflow-hidden text-left cursor-pointer"
                   aria-label={`Open full preview of ${wb.title}`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -578,26 +578,26 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
                     loading="lazy"
                     className="w-full h-44 object-contain bg-white"
                   />
-                  <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold rounded bg-slate-900/80 text-white opacity-90 group-hover:opacity-100">
+                  <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-semibold rounded bg-slate-900/80 text-white opacity-90 group-hover:opacity-100">
                     <ZoomIn className="w-3 h-3" />
                     Preview
                   </span>
                 </button>
-                <div className="p-3 flex flex-col gap-1.5 flex-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+                <div className="p-3.5 flex flex-col gap-1.5 flex-1">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400 e-ink:text-[#111111]">
                     {wb.category}
                   </span>
-                  <h2 className="text-sm font-semibold text-[var(--foreground)] leading-snug break-words">
+                  <h2 className="text-base sm:text-lg font-semibold text-[var(--foreground)] leading-snug [overflow-wrap:anywhere]">
                     {wb.title}
                   </h2>
-                  <p className="text-xs text-[var(--muted-foreground)] leading-relaxed break-words flex-1">
+                  <p className="text-xs text-[var(--muted-foreground)] leading-relaxed [overflow-wrap:anywhere] flex-1">
                     {wb.description}
                   </p>
                   <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border)] mt-1">
                     <button
                       type="button"
                       onClick={() => setModalWb(wb)}
-                      className="text-[11px] font-semibold text-sky-700 dark:text-sky-400 hover:underline"
+                      className="text-[11px] font-semibold text-sky-700 dark:text-sky-400 e-ink:text-[#111111] hover:underline cursor-pointer"
                     >
                       Open Zoom
                     </button>
@@ -627,31 +627,31 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
             return (
               <div
                 key={sec.sectionNum}
-                className="rounded-xl border border-[var(--border)] bg-[var(--surface-1)] overflow-hidden"
+                className="mineral-surface rounded-2xl overflow-hidden"
               >
-                <div className="px-3.5 py-2.5 bg-[var(--card)] flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)]">
+                <div className="px-4 py-3 bg-[var(--surface-1)] flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)]">
                   <button
                     type="button"
                     onClick={() => toggleSection(sec.sectionNum)}
                     aria-expanded={isOpen}
-                    className="flex items-start gap-2.5 text-left min-w-0 flex-1"
+                    className="flex items-start gap-2.5 text-left min-w-0 flex-1 cursor-pointer"
                   >
                     {isOpen ? (
-                      <ChevronDown className="w-4 h-4 mt-0.5 text-sky-700 dark:text-sky-400 shrink-0" />
+                      <ChevronDown className="w-4 h-4 mt-1 text-sky-700 dark:text-sky-400 e-ink:text-[#111111] shrink-0" />
                     ) : (
-                      <ChevronRight className="w-4 h-4 mt-0.5 text-[var(--muted-foreground)] shrink-0" />
+                      <ChevronRight className="w-4 h-4 mt-1 text-[var(--muted-foreground)] shrink-0" />
                     )}
                     <div className="min-w-0">
-                      <h2 className="text-sm font-bold text-[var(--foreground)] break-words">
-                        <span className="font-mono text-sky-700 dark:text-sky-400 mr-1.5">
+                      <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] [overflow-wrap:anywhere]">
+                        <span className="font-mono text-sky-700 dark:text-sky-400 e-ink:text-[#111111] mr-1.5">
                           {sec.sectionNum}.
                         </span>
                         {sec.title}
-                        <span className="ml-2 font-mono text-[11px] font-normal text-[var(--muted-foreground)]">
+                        <span className="ml-2 font-mono text-xs font-normal text-[var(--muted-foreground)]">
                           ({secTopics.length} topics)
                         </span>
                       </h2>
-                      <p className="text-[11px] text-[var(--muted-foreground)] mt-0.5 break-words">
+                      <p className="text-[11px] text-[var(--muted-foreground)] mt-0.5 [overflow-wrap:anywhere]">
                         {sec.summary}
                       </p>
                     </div>
@@ -663,7 +663,7 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
                         key={wb.id}
                         type="button"
                         onClick={() => setModalWb(wb)}
-                        className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold rounded bg-indigo-700 text-white hover:bg-indigo-800 transition-colors"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-indigo-700 text-white hover:bg-indigo-800 e-ink:bg-[#111111] e-ink:text-white whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                       >
                         <Network className="w-3 h-3 shrink-0" />
                         Whiteboard
@@ -682,14 +682,14 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
           })}
 
           {filteredTopics.length === 0 && (
-            <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-8 text-center">
+            <div className="mineral-card rounded-2xl p-8 text-center">
               <p className="text-sm text-[var(--muted-foreground)]">
                 No topics match your current filter.
               </p>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-2 px-3 py-1 text-xs font-semibold rounded bg-sky-700 text-white hover:bg-sky-800"
+                className="mt-2 px-3 py-1 text-xs font-semibold rounded bg-sky-700 text-white hover:bg-sky-800 e-ink:bg-[#111111] e-ink:text-white cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -700,14 +700,14 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
         <section className="grid grid-cols-1 xl:grid-cols-2 3xl:grid-cols-3 gap-2.5">
           {filteredTopics.map(renderTopicCard)}
           {filteredTopics.length === 0 && (
-            <div className="col-span-full rounded-xl border border-[var(--border)] bg-[var(--card)] p-8 text-center">
+            <div className="mineral-card col-span-full rounded-2xl p-8 text-center">
               <p className="text-sm text-[var(--muted-foreground)]">
                 No topics match your current filter.
               </p>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-2 px-3 py-1 text-xs font-semibold rounded bg-sky-700 text-white hover:bg-sky-800"
+                className="mt-2 px-3 py-1 text-xs font-semibold rounded bg-sky-700 text-white hover:bg-sky-800 e-ink:bg-[#111111] e-ink:text-white cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -726,16 +726,16 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
           onClick={() => setModalWb(null)}
         >
           <div
-            className="relative w-full max-w-6xl max-h-[92vh] rounded-xl border border-[var(--border)] bg-[var(--card)] flex flex-col overflow-hidden shadow-2xl"
+            className="mineral-surface relative w-full max-w-6xl max-h-[92vh] rounded-2xl flex flex-col overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-4 py-2.5 border-b border-[var(--border)] flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <h2 className="text-sm font-bold text-[var(--foreground)] break-words">
+                <h2 className="text-base font-bold text-[var(--foreground)] [overflow-wrap:anywhere]">
                   {modalWb.title}
                 </h2>
                 {modalWb.subtitle && (
-                  <p className="text-[11px] text-[var(--muted-foreground)] break-words">
+                  <p className="text-[11px] text-[var(--muted-foreground)] [overflow-wrap:anywhere]">
                     {modalWb.subtitle}
                   </p>
                 )}
@@ -743,7 +743,7 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
               <div className="flex items-center gap-2 shrink-0">
                 <Link
                   href="/whiteboards"
-                  className="px-2.5 py-1 text-[11px] font-semibold rounded bg-sky-700 text-white hover:bg-sky-800"
+                  className="px-2.5 py-1 text-[11px] font-semibold rounded bg-sky-700 text-white hover:bg-sky-800 e-ink:bg-[#111111] e-ink:text-white whitespace-nowrap shrink-0"
                 >
                   Open in Hub
                 </Link>
@@ -751,7 +751,7 @@ export function AzureSqlClient({ dataset, whiteboards }: AzureSqlClientProps) {
                   type="button"
                   onClick={() => setModalWb(null)}
                   aria-label="Close whiteboard preview"
-                  className="p-1.5 rounded border border-[var(--border)] bg-[var(--surface-2)] text-[var(--foreground)] hover:bg-[var(--surface-3)]"
+                  className="p-1.5 rounded border border-[var(--border)] bg-[var(--surface-2)] text-[var(--foreground)] hover:bg-[var(--surface-3)] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>

@@ -262,7 +262,7 @@ export function detectNavigationalIntent(query: string): NavigationalJump | null
     return {
       title: "Interactive Mind Map",
       description: `Visual hierarchical relationship tree connecting ${formatContentCount(CONTENT_COUNTS.concepts)} data engineering concepts.`,
-      href: "/mindmap",
+      href: "/concepts?view=mindmap",
       page: "Mind Map",
       badge: "Interactive Graph",
       iconType: "compass",

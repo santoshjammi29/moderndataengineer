@@ -102,19 +102,18 @@ export function LearningProgressBar() {
   const activeStepConfig = CURRICULUM_STEPS[activeStep - 1] || CURRICULUM_STEPS[0];
 
   return (
-    <div className="w-full bg-[var(--surface-0)] border-b border-[var(--border)] py-2 px-4 sm:px-6 lg:px-8 text-xs sticky top-14 lg:top-0 z-30 shadow-sm">
+    <div className="mineral-nav w-full bg-[var(--mineral-glass-bg,var(--surface-0))] border-b border-[var(--mineral-border,var(--border))] py-2 px-4 sm:px-6 lg:px-8 text-xs sticky top-14 lg:top-0 z-30 shadow-sm">
       <div className="mx-auto w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none flex items-center justify-between gap-4">
         {/* Left: Active Location & Track Indicator */}
         <div className="flex items-center gap-2.5 shrink-0">
-          <span className="hidden sm:inline-flex items-center gap-1 font-bold px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wider bg-purple-500/10 text-purple-400 border border-purple-500/20">
-            {tierConfig.label} Rail
+          <span className="hidden sm:inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-full text-[11px] bg-blue-500/12 text-blue-700 dark:text-blue-300 border border-blue-500/25 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]">
+            {tierConfig.label} rail
           </span>
           <div className="flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
             <span className="text-[var(--muted-foreground)]">Location:</span>
-            <span className="text-cyan-400 font-bold">Step {activeStep} of 6</span>
-            <span className="text-[var(--muted-foreground)] hidden md:inline">·</span>
+            <span className="text-blue-700 dark:text-blue-400 font-bold e-ink:text-[#111111]">Step {activeStep} of 6</span>
             <span className="hidden md:inline font-bold text-[var(--foreground)] truncate max-w-[180px]">
-              {activeStepConfig.title}
+              ({activeStepConfig.title})
             </span>
           </div>
         </div>
@@ -127,7 +126,7 @@ export function LearningProgressBar() {
             
             {/* Filled line */}
             <div
-              className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full transition-all duration-300 -z-0"
+              className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-blue-700 dark:bg-blue-500 e-ink:bg-[#111111] rounded-full transition-[width] duration-300 -z-0"
               style={{ width: `${((activeStep - 1) / 5) * 100}%` }}
             />
 
@@ -143,27 +142,28 @@ export function LearningProgressBar() {
                 <Link prefetch={false}
                   key={s.step}
                   href={s.href}
+                  aria-current={isCurrent ? "step" : undefined}
                   className="group relative z-10 flex flex-col items-center"
                   title={`${s.step}. ${s.title}${!isUnlocked ? " (Locked)" : ""}`}
                 >
                   <div
                     className={cn(
-                      "w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold transition-all border",
+                      "w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold transition-[background-color,color,border-color,transform] border",
                       isCurrent
-                        ? "bg-purple-600 text-white border-purple-400 ring-2 ring-purple-500/30 scale-110 shadow-md shadow-purple-600/30"
+                        ? "bg-blue-700 text-white border-blue-500 ring-2 ring-blue-500/30 scale-110 shadow-md e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]"
                         : isPast
-                        ? "bg-cyan-500 text-black border-cyan-400 shadow-sm"
+                        ? "bg-emerald-700 text-white border-emerald-500 shadow-sm e-ink:bg-white e-ink:text-[#111111] e-ink:border-[#111111]"
                         : isUnlocked
-                        ? "bg-[var(--surface-1)] text-[var(--muted-foreground)] border-[var(--border)] group-hover:border-cyan-400 group-hover:text-[var(--foreground)]"
-                        : "bg-[var(--surface-2)] text-neutral-500 border-neutral-800"
+                        ? "bg-[var(--surface-1)] text-[var(--muted-foreground)] border-[var(--border)] group-hover:border-blue-500 group-hover:text-[var(--foreground)]"
+                        : "bg-[var(--surface-2)] text-[var(--muted-foreground)] border-[var(--border)]"
                     )}
                   >
-                    {isPast ? <Check size={11} className="stroke-[3]" /> : isUnlocked ? s.step : <Lock size={10} />}
+                    {isPast ? <Check size={11} className="stroke-[3]" aria-hidden="true" /> : isUnlocked ? s.step : <Lock size={10} aria-hidden="true" />}
                   </div>
                   <span
                     className={cn(
                       "absolute top-7 text-[10px] font-semibold whitespace-nowrap transition-colors pointer-events-none opacity-0 group-hover:opacity-100",
-                      isCurrent ? "text-purple-400 opacity-100 font-bold" : "text-[var(--muted-foreground)]"
+                      isCurrent ? "text-blue-700 dark:text-blue-300 opacity-100 font-bold" : "text-[var(--muted-foreground)]"
                     )}
                   >
                     {s.shortTitle}
@@ -184,10 +184,10 @@ export function LearningProgressBar() {
           {activeStep < 6 && (
             <Link prefetch={false}
               href={CURRICULUM_STEPS[activeStep].href}
-              className="inline-flex items-center gap-1 py-1 px-2.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-cyan-400 hover:text-cyan-300 font-semibold text-[11px] border border-[var(--border)] transition-colors"
+              className="inline-flex items-center gap-1 py-1 px-2.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-blue-700 dark:text-blue-400 font-semibold text-[11px] border border-[var(--border)] transition-colors"
             >
               <span>Next: {CURRICULUM_STEPS[activeStep].shortTitle}</span>
-              <ChevronRight size={12} />
+              <ChevronRight size={12} aria-hidden="true" />
             </Link>
           )}
         </div>

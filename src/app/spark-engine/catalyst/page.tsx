@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export default function SparkEngineCatalystRedirect() {
-  redirect("/spark-catalyst");
+  redirect("/spark-engine?tab=catalyst");
 }

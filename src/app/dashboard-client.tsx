@@ -3,25 +3,24 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
 import {
-  Activity,
   ArrowRight,
   BarChart3,
   BookOpen,
   Code2,
+  Compass,
   Cpu,
   Database,
   Eye,
   GitBranch,
   Layers,
   Maximize2,
-  MessageSquare,
   Search,
   Sparkles,
-  Wrench,
   Zap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CONTENT_COUNTS, formatContentCount } from "@/data/content-counts";
+import { DOMAIN_HUB_GROUPS } from "@/data/navigation-data";
 import { architectureDiagrams, type ArchitectureDiagramItem } from "@/data/diagrams";
 import { useDiagramTheme } from "@/lib/diagram-theme";
 import { ThemedWebpImage } from "@/components/ui/themed-webp-image";
@@ -54,7 +53,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
     step: "01",
     label: "Ingest",
     summary: "Batch & stream arrival",
-    tools: "Kafka · Event Hubs · Auto Loader",
+    tools: "Kafka, Event Hubs, Auto Loader",
     detail:
       "Land events reliably with checkpoints, schema evolution, and dead-letter queues before transforming a single row.",
     href: "/dataops",
@@ -68,7 +67,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
     step: "02",
     label: "Bronze",
     summary: "Immutable raw zone",
-    tools: "Delta Lake · Iceberg · Parquet",
+    tools: "Delta Lake, Iceberg, Parquet",
     detail:
       "Preserve raw history as append-only tables with source metadata so any downstream bug can be replayed cleanly.",
     href: "/whiteboards?category=storage-engine",
@@ -82,7 +81,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
     step: "03",
     label: "Silver",
     summary: "Clean & conformed",
-    tools: "PySpark · Spark SQL · dbt",
+    tools: "PySpark, Spark SQL, dbt",
     detail:
       "Deduplicate records, enforce data contracts, handle late events with watermarks, and track history via SCD Type 2.",
     href: "/code-practice",
@@ -96,7 +95,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
     step: "04",
     label: "Gold",
     summary: "Business aggregates",
-    tools: "Liquid Clustering · Star Schema",
+    tools: "Liquid Clustering, Star Schema",
     detail:
       "Model fast, metric-consistent facts and dimensions tuned with pruning, clustering, and zero-copy semantics.",
     href: "/sql",
@@ -110,7 +109,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
     step: "05",
     label: "Serve",
     summary: "BI, APIs & AI",
-    tools: "Direct Lake · DBSQL · Unity Catalog",
+    tools: "Direct Lake, DBSQL, Unity Catalog",
     detail:
       "Deliver sub-second dashboards, governance policies, row/column masking, and feature tables with FinOps visibility.",
     href: "/architecture",
@@ -121,58 +120,19 @@ const PIPELINE_STAGES: PipelineStage[] = [
   },
 ];
 
-const VISUAL_LABS = [
-  {
-    title: "Concept Mind Map",
-    subtitle: `${formatContentCount(CONTENT_COUNTS.concepts)} linked nodes`,
-    href: "/concepts?view=mindmap",
-    icon: GitBranch,
-    badgeClass: "bg-emerald-700 text-white",
-  },
-  {
-    title: "Spark Execution Lab",
-    subtitle: "Catalyst, skew & spills",
-    href: "/spark-engine?tab=catalyst",
-    icon: Cpu,
-    badgeClass: "bg-purple-700 text-white",
-  },
-  {
-    title: "SQL Query Stepper",
-    subtitle: "Step-by-step execution",
-    href: "/sql?tab=stepper",
-    icon: Activity,
-    badgeClass: "bg-indigo-700 text-white",
-  },
-  {
-    title: "System Design",
-    subtitle: `${formatContentCount(CONTENT_COUNTS.scenarios)} scenarios`,
-    href: "/architecture",
-    icon: Layers,
-    badgeClass: "bg-sky-700 text-white",
-  },
-  {
-    title: "Incident Runbooks",
-    subtitle: `${CONTENT_COUNTS.incidentRunbooks} symptom-first fixes`,
-    href: "/cheat-sheet?tab=runbooks",
-    icon: Wrench,
-    badgeClass: "bg-amber-700 text-white",
-  },
-  {
-    title: "Interview Prep",
-    subtitle: `${formatContentCount(CONTENT_COUNTS.qa)} Q&As + mocks`,
-    href: "/qa-prep",
-    icon: MessageSquare,
-    badgeClass: "bg-teal-700 text-white",
-  },
-];
-
 export function DashboardClient() {
   const [isClient, setIsClient] = useState(false);
   const [activeStageId, setActiveStageId] = useState<string>("silver");
+  const [browseView, setBrowseView] = useState<"directory" | "clusters">("directory");
   const [lightboxDiagram, setLightboxDiagram] = useState<ArchitectureDiagramItem | null>(null);
   const [lightboxList, setLightboxList] = useState<ArchitectureDiagramItem[]>(architectureDiagrams);
   const [diagramTheme] = useDiagramTheme();
   const isDarkDiagram = diagramTheme === "dark";
+
+  const totalDomainHubs = useMemo(
+    () => DOMAIN_HUB_GROUPS.reduce((sum, g) => sum + g.items.length, 0),
+    []
+  );
 
   const activeTier = isClient ? getStoredExperienceTier() : "associate";
   const lastTopic = getLastTopic(activeTier);
@@ -217,12 +177,12 @@ export function DashboardClient() {
   return (
     <div className="mx-auto w-full max-w-7xl 2xl:max-w-[1800px] space-y-5 pb-10">
       {/* 1. Compact, High-Density Split Hero with Live Whiteboard Spotlight */}
-      <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] p-4 sm:p-6">
+      <section className="mineral-surface rounded-2xl p-4 sm:p-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           {/* Left: Title, Search, Fast Launch Pills & Compact Metrics */}
           <div className="lg:col-span-7 space-y-3.5 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-2)] px-2.5 py-0.5 text-xs font-semibold text-[var(--foreground)]">
+              <span className="mineral-well inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold text-[var(--foreground)]">
                 <BookOpen size={13} aria-hidden="true" />
                 <span>Visual Data Engineering Workbench</span>
               </span>
@@ -236,7 +196,7 @@ export function DashboardClient() {
                 Learn lakehouse systems visually.
               </h1>
               <p className="text-sm sm:text-base leading-relaxed text-[var(--muted-foreground)] max-w-2xl">
-                All {CONTENT_COUNTS.whiteboards} hand-drawn whiteboards, interactive concept maps, and every page &amp; subpage are right below — inspect any diagram in one click.
+                All {CONTENT_COUNTS.whiteboards} hand-drawn whiteboards, interactive concept maps, and every page &amp; subpage are organized into 5 clear pillars below.
               </p>
             </div>
 
@@ -244,7 +204,7 @@ export function DashboardClient() {
             <button
               type="button"
               onClick={openCommandPalette}
-              className="flex w-full max-w-xl items-center justify-between gap-3 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-2)] px-3.5 py-2.5 text-left text-xs sm:text-sm text-[var(--muted-foreground)] transition-colors hover:border-[var(--border-interactive)] hover:text-[var(--foreground)] cursor-pointer"
+              className="mineral-well flex w-full max-w-xl items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-xs sm:text-sm text-[var(--muted-foreground)] transition-[border-color,color] duration-150 hover:border-[var(--border-interactive)] hover:text-[var(--foreground)] cursor-pointer"
               aria-label="Search all learning topics"
             >
               <span className="flex items-center gap-2.5 min-w-0">
@@ -269,7 +229,8 @@ export function DashboardClient() {
               </a>
               <a
                 href="#all-pages-directory"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-2)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--surface-3)]"
+                onClick={() => setBrowseView("directory")}
+                className="mineral-well inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--surface-3)]"
               >
                 <Layers size={13} aria-hidden="true" />
                 <span>All Pages</span>
@@ -277,7 +238,7 @@ export function DashboardClient() {
               <Link
                 prefetch={false}
                 href="/concepts?view=mindmap"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1.5 text-xs font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--surface-3)]"
+                className="mineral-well inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--surface-3)]"
               >
                 <GitBranch size={13} aria-hidden="true" />
                 <span>Concept Map</span>
@@ -285,7 +246,7 @@ export function DashboardClient() {
               <Link
                 prefetch={false}
                 href="/spark-engine?tab=catalyst"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1.5 text-xs font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--surface-3)]"
+                className="mineral-well inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--surface-3)]"
               >
                 <Cpu size={13} aria-hidden="true" />
                 <span>Spark Lab</span>
@@ -293,51 +254,62 @@ export function DashboardClient() {
             </div>
 
             {/* Single-Row Dense Content Counts */}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[var(--border)] pt-2.5 text-xs text-[var(--muted-foreground)]">
-              <span>
-                <strong className="font-mono font-bold text-[var(--foreground)]">
-                  {CONTENT_COUNTS.whiteboards}
-                </strong>{" "}
-                Whiteboards
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>
-                <strong className="font-mono font-bold text-[var(--foreground)]">
-                  {formatContentCount(CONTENT_COUNTS.concepts)}
-                </strong>{" "}
-                Concepts
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>
-                <strong className="font-mono font-bold text-[var(--foreground)]">
-                  {formatContentCount(CONTENT_COUNTS.scenarios)}
-                </strong>{" "}
-                Scenarios
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>
-                <strong className="font-mono font-bold text-[var(--foreground)]">
-                  {formatContentCount(CONTENT_COUNTS.qa)}
-                </strong>{" "}
-                Q&amp;As
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>
-                <strong className="font-mono font-bold text-[var(--foreground)]">
-                  {formatContentCount(CONTENT_COUNTS.codeDrills)}
-                </strong>{" "}
-                Drills
-              </span>
-            </div>
+            <dl className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-[var(--mineral-border,var(--border))] pt-2.5 text-xs text-[var(--muted-foreground)]">
+              <div className="flex items-baseline gap-1">
+                <dt className="sr-only">Whiteboards</dt>
+                <dd>
+                  <strong className="font-mono font-bold text-[var(--foreground)]">
+                    {CONTENT_COUNTS.whiteboards}
+                  </strong>{" "}
+                  Whiteboards
+                </dd>
+              </div>
+              <div className="flex items-baseline gap-1">
+                <dt className="sr-only">Concepts</dt>
+                <dd>
+                  <strong className="font-mono font-bold text-[var(--foreground)]">
+                    {formatContentCount(CONTENT_COUNTS.concepts)}
+                  </strong>{" "}
+                  Concepts
+                </dd>
+              </div>
+              <div className="flex items-baseline gap-1">
+                <dt className="sr-only">Scenarios</dt>
+                <dd>
+                  <strong className="font-mono font-bold text-[var(--foreground)]">
+                    {formatContentCount(CONTENT_COUNTS.scenarios)}
+                  </strong>{" "}
+                  Scenarios
+                </dd>
+              </div>
+              <div className="flex items-baseline gap-1">
+                <dt className="sr-only">Q&amp;As</dt>
+                <dd>
+                  <strong className="font-mono font-bold text-[var(--foreground)]">
+                    {formatContentCount(CONTENT_COUNTS.qa)}
+                  </strong>{" "}
+                  Q&amp;As
+                </dd>
+              </div>
+              <div className="flex items-baseline gap-1">
+                <dt className="sr-only">Drills</dt>
+                <dd>
+                  <strong className="font-mono font-bold text-[var(--foreground)]">
+                    {formatContentCount(CONTENT_COUNTS.codeDrills)}
+                  </strong>{" "}
+                  Drills
+                </dd>
+              </div>
+            </dl>
           </div>
 
           {/* Right: 1-Click Spotlight Whiteboard Card + Resume Bar */}
           <div className="lg:col-span-5 space-y-2.5 min-w-0">
-            <div className="group relative block w-full overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--surface-2)] text-left transition-all hover:border-[var(--border-interactive)]">
-              <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] px-3 py-1.5">
+            <div className="mineral-card group relative block w-full overflow-hidden rounded-xl text-left hover:border-[var(--border-interactive)]">
+              <div className="flex items-center justify-between gap-2 border-b border-[var(--mineral-border,var(--border))] px-3 py-1.5">
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--foreground)]">
                   <Eye size={12} aria-hidden="true" />
-                  <span>Featured Blueprint · 1-Click Zoom</span>
+                  <span>Featured Blueprint (1-Click Zoom)</span>
                 </span>
                 <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--text-link)]">
                   <Maximize2 size={11} aria-hidden="true" />
@@ -360,7 +332,7 @@ export function DashboardClient() {
                   className="h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.02]"
                 />
               </div>
-              <div className="border-t border-[var(--border)] px-3 py-2">
+              <div className="border-t border-[var(--mineral-border,var(--border))] px-3 py-2">
                 <button
                   type="button"
                   onClick={() => handleOpenLightbox(spotlightDiagram, architectureDiagrams)}
@@ -372,11 +344,11 @@ export function DashboardClient() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs">
+            <div className="mineral-well flex flex-wrap items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs">
               <span className="text-[var(--muted-foreground)] min-w-0 [overflow-wrap:anywhere]">
                 {hasProgress ? (
                   <>
-                    <strong className="font-semibold text-[var(--foreground)]">{bookmarks.length}</strong> saved ·{" "}
+                    <strong className="font-semibold text-[var(--foreground)]">{bookmarks.length}</strong> saved,{" "}
                     <strong className="font-semibold text-[var(--foreground)]">{userData.reviewedCount}</strong> reviewed
                   </>
                 ) : (
@@ -401,7 +373,7 @@ export function DashboardClient() {
 
       {/* 3. Compact Interactive Lakehouse Flow with Stage Diagram Preview */}
       <section
-        className="rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] p-4 sm:p-5 space-y-3"
+        className="mineral-surface rounded-2xl p-4 sm:p-5 space-y-3"
         aria-labelledby="lakehouse-flow-heading"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -442,10 +414,10 @@ export function DashboardClient() {
                 aria-selected={isSelected}
                 onClick={() => setActiveStageId(stage.id)}
                 className={cn(
-                  "flex items-center gap-2.5 rounded-xl border p-3 text-left transition-all cursor-pointer",
+                  "flex items-center gap-2.5 rounded-xl border p-3 text-left transition-[background-color,border-color,box-shadow] duration-150 cursor-pointer min-w-0",
                   isSelected
                     ? "border-[var(--border-interactive)] bg-[var(--surface-selected)] shadow-xs e-ink:border-[#111111] e-ink:bg-[#111111] e-ink:text-white"
-                    : "border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--border-hover)] hover:bg-[var(--surface-3)]"
+                    : "mineral-well hover:border-[var(--border-hover)] hover:bg-[var(--surface-3)]"
                 )}
               >
                 <span className={cn("inline-flex h-8 w-8 items-center justify-center rounded-lg shrink-0", stage.badgeClass)}>
@@ -458,11 +430,12 @@ export function DashboardClient() {
                       isSelected ? "text-[var(--foreground)] e-ink:text-white" : "text-[var(--foreground)]"
                     )}
                   >
-                    {stage.step} · {stage.label}
+                    <span className="font-mono mr-1">{stage.step}</span>
+                    {stage.label}
                   </div>
                   <div
                     className={cn(
-                      "text-[11px] leading-snug mt-0.5",
+                      "text-[11px] leading-snug mt-0.5 [overflow-wrap:anywhere]",
                       isSelected ? "text-[var(--text-secondary)] e-ink:text-white/90" : "text-[var(--muted-foreground)]"
                     )}
                   >
@@ -478,7 +451,7 @@ export function DashboardClient() {
         <div
           role="tabpanel"
           aria-label={`${activeStage.label} stage details`}
-          className="flex flex-col md:flex-row md:items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4"
+          className="mineral-well flex flex-col md:flex-row md:items-center justify-between gap-3 rounded-xl p-4"
         >
           <div className="flex items-start gap-3 min-w-0">
             <span className={cn("inline-flex h-9 w-9 items-center justify-center rounded-lg shrink-0 mt-0.5", activeStage.badgeClass)}>
@@ -487,13 +460,14 @@ export function DashboardClient() {
             <div className="space-y-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)]">
-                  {activeStage.step} · {activeStage.label}
+                  <span className="font-mono mr-1.5">{activeStage.step}</span>
+                  {activeStage.label}
                 </h3>
-                <span className="rounded-md border border-[var(--border)] bg-[var(--surface-1)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-secondary)]">
+                <span className="mineral-card rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--text-secondary)]">
                   {activeStage.tools}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed max-w-3xl">
+              <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed max-w-3xl [overflow-wrap:anywhere]">
                 {activeStage.detail}
               </p>
             </div>
@@ -503,7 +477,7 @@ export function DashboardClient() {
             <button
               type="button"
               onClick={() => handleOpenLightbox(activeStageDiagram, architectureDiagrams)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 px-3 py-2 text-xs font-semibold text-white transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 px-3 py-2 text-xs font-semibold text-white transition-colors cursor-pointer e-ink:bg-[#111111] e-ink:text-white"
             >
               <Eye size={13} aria-hidden="true" />
               <span>Preview Diagram</span>
@@ -511,7 +485,7 @@ export function DashboardClient() {
             <Link
               prefetch={false}
               href={activeStage.href}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-1)] px-3 py-2 text-xs font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--surface-3)]"
+              className="mineral-card inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-3)]"
             >
               <span>{activeStage.linkLabel}</span>
               <ArrowRight size={13} aria-hidden="true" />
@@ -520,48 +494,83 @@ export function DashboardClient() {
         </div>
       </section>
 
-      {/* 4. Dense Visual Labs & Interactive Tools Strip */}
-      <section className="space-y-2.5" aria-labelledby="visual-labs-heading">
-        <div className="flex items-center justify-between gap-2 px-0.5">
-          <h2
-            id="visual-labs-heading"
-            className="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]"
-          >
-            Interactive visual tools &amp; labs
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-2.5">
-          {VISUAL_LABS.map((lab) => {
-            const Icon = lab.icon;
-            return (
-              <Link
-                key={lab.href}
-                prefetch={false}
-                href={lab.href}
-                className="flex items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface-1)] p-3 transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--surface-2)]"
+      {/* 4. Unified Workspace Directory & Domain Clusters Switcher */}
+      <section
+        id="workspace-directory"
+        className="mineral-surface rounded-2xl p-4 sm:p-5 space-y-4"
+        aria-labelledby="workspace-browse-heading"
+      >
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[var(--mineral-border,var(--border))] pb-3.5">
+          <div className="space-y-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1 rounded-md bg-emerald-700 px-2 py-0.5 text-[11px] font-bold text-white e-ink:bg-transparent e-ink:border e-ink:border-[#111111] e-ink:text-[#111111]">
+                <Compass size={12} aria-hidden="true" />
+                <span>1-Click Directory</span>
+              </span>
+              <h2
+                id="workspace-browse-heading"
+                className="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]"
               >
-                <span className={cn("inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", lab.badgeClass)}>
-                  <Icon size={15} aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <div className="text-xs font-bold leading-tight text-[var(--foreground)] [overflow-wrap:anywhere]">
-                    {lab.title}
-                  </div>
-                  <div className="text-[11px] leading-snug text-[var(--muted-foreground)] mt-0.5">
-                    {lab.subtitle}
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
+                Browse All Pages &amp; Domain Hubs
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Explore all 43 canonical pages across 5 study pillars, or switch to the {DOMAIN_HUB_GROUPS.length} technical domain clusters.
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Browse workspace view"
+            className="mineral-well inline-flex flex-wrap items-center gap-1.5 rounded-xl p-1.5 self-start lg:self-auto"
+          >
+            <button
+              type="button"
+              role="tab"
+              id="tab-pillars-directory"
+              aria-selected={browseView === "directory"}
+              aria-controls="panel-pillars-directory"
+              onClick={() => setBrowseView("directory")}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-[background-color,color] duration-150 cursor-pointer whitespace-nowrap",
+                browseView === "directory"
+                  ? "bg-blue-700 text-white e-ink:bg-[#111111] e-ink:text-white e-ink:border e-ink:border-[#111111]"
+                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] e-ink:text-[#111111]"
+              )}
+            >
+              <span>5 Pillars Directory (All 43 Pages)</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-domain-clusters"
+              aria-selected={browseView === "clusters"}
+              aria-controls="panel-domain-clusters"
+              onClick={() => setBrowseView("clusters")}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-[background-color,color] duration-150 cursor-pointer whitespace-nowrap",
+                browseView === "clusters"
+                  ? "bg-blue-700 text-white e-ink:bg-[#111111] e-ink:text-white e-ink:border e-ink:border-[#111111]"
+                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] e-ink:text-[#111111]"
+              )}
+            >
+              <span>
+                {DOMAIN_HUB_GROUPS.length} Domain Clusters ({totalDomainHubs} Hubs)
+              </span>
+            </button>
+          </div>
         </div>
+
+        {browseView === "directory" ? (
+          <div id="panel-pillars-directory" role="tabpanel" aria-labelledby="tab-pillars-directory">
+            <HomeDirectoryMatrix embedded />
+          </div>
+        ) : (
+          <div id="panel-domain-clusters" role="tabpanel" aria-labelledby="tab-domain-clusters">
+            <TopicHubsGrid embedded />
+          </div>
+        )}
       </section>
-
-      {/* 4b. Compact 24-Topic Engineering Hub Grid */}
-      <TopicHubsGrid />
-
-      {/* 5. Complete 1-Click Directory of Every Page & Subpage */}
-      <HomeDirectoryMatrix />
 
       {/* Global In-Page Whiteboard Zoom Lightbox */}
       <WhiteboardLightboxModal

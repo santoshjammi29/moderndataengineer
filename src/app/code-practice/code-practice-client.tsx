@@ -168,28 +168,28 @@ export function CodePracticeClient({
         shortLabel: "SQL (T-SQL)",
         topicKey: "mssql",
         data: initialData.mssql,
-        badgeColor: "bg-purple-500/10 text-purple-400 border-purple-500/20",
+        badgeColor: "bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/20 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border-[#111111]",
       },
       python: {
         name: "Python",
         shortLabel: "Python",
         topicKey: "python",
         data: initialData.python,
-        badgeColor: "bg-green-500/10 text-green-400 border-green-500/20",
+        badgeColor: "bg-green-500/10 text-green-700 dark:text-green-400 border-green-500/20 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border-[#111111]",
       },
       pyspark: {
         name: "PySpark",
         shortLabel: "PySpark",
         topicKey: "spark",
         data: initialData.pyspark,
-        badgeColor: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+        badgeColor: "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/20 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border-[#111111]",
       },
       sparksql: {
         name: "Spark SQL",
         shortLabel: "Spark SQL",
         topicKey: "sql",
         data: initialData.sparksql,
-        badgeColor: "bg-amber-500/10 text-amber-400 border-amber-500/20",
+        badgeColor: "bg-amber-500/10 text-amber-800 dark:text-amber-400 border-amber-500/20 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border-[#111111]",
       },
     }),
     [initialData]
@@ -463,10 +463,10 @@ export function CodePracticeClient({
 
   return (
     <div className="space-y-4 sm:space-y-5 pb-16 w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6">
-      {/* Compact First-Viewport Header & Local Mode Tabs */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div className="space-y-0.5 min-w-0">
-          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--foreground)] tracking-tight break-words">
+      {/* Mineral Hero Header & Local Mode Tabs */}
+      <header className="mineral-surface rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="space-y-1 min-w-0">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--foreground)] tracking-tight text-balance [overflow-wrap:anywhere]">
             {activeMainTab === "matrix"
               ? "Compare Code"
               : activeMainTab === "runbooks"
@@ -475,14 +475,14 @@ export function CodePracticeClient({
               ? "Databricks Coding Problems"
               : "Coding Problems"}
           </h1>
-          <p className="text-xs text-[var(--muted-foreground)]">
+          <p className="text-xs sm:text-sm text-[var(--muted-foreground)] [overflow-wrap:anywhere]">
             {activeMainTab === "matrix"
               ? "Compare two engines against identical inputs and expected outputs, then inspect dialect gaps on demand."
               : "Attempt problems cold in Practice Mode or toggle Reference Mode for quick lookup."}
           </p>
         </div>
 
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] overflow-x-auto scrollbar-none max-w-fit shrink-0">
+        <div className="mineral-well flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl max-w-full shrink-0">
           {[
             { id: "drills", label: `Problems (${totalDrillsCount})`, icon: Code2 },
             { id: "databricks", label: `Databricks (${databricksOpsCount})`, icon: Flame },
@@ -499,7 +499,7 @@ export function CodePracticeClient({
                 className={cn(
                   "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer",
                   isSelected
-                    ? "bg-blue-700 text-white shadow-xs"
+                    ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                     : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                 )}
               >
@@ -509,7 +509,7 @@ export function CodePracticeClient({
             );
           })}
         </div>
-      </div>
+      </header>
 
       {/* ────────────────────────────────────────────────────────── */}
       {/* 1. CODING PROBLEMS TAB (SQL T-SQL → Python → PySpark → Spark SQL → Databricks) */}
@@ -528,17 +528,17 @@ export function CodePracticeClient({
                   onClick={() => handleLangChange(key)}
                   aria-pressed={isSelected}
                   className={cn(
-                    "p-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-center justify-between gap-2",
+                    "p-3 rounded-xl text-left transition-all cursor-pointer flex items-center justify-between gap-2",
                     isSelected
-                      ? "bg-blue-700 text-white border-blue-700 shadow-xs"
-                      : "bg-[var(--surface-1)] border-[var(--border)] text-[var(--foreground)] hover:border-blue-500/40"
+                      ? "bg-blue-700 text-white border border-blue-700 shadow-xs e-ink:!bg-[#111111] e-ink:!text-white e-ink:!border-[#111111]"
+                      : "mineral-card text-[var(--foreground)] hover:border-blue-500/40"
                   )}
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <TopicIcon topic={cfg.topicKey} size={16} />
-                    <span className="text-xs font-bold break-words leading-tight">{cfg.name}</span>
+                    <span className="text-xs font-bold [overflow-wrap:anywhere] leading-tight">{cfg.name}</span>
                   </div>
-                  <span className={cn("text-[10px] font-mono shrink-0", isSelected ? "text-white/90" : "text-[var(--muted-foreground)]")}>
+                  <span className={cn("text-[11px] font-mono shrink-0", isSelected ? "text-white/90" : "text-[var(--muted-foreground)]")}>
                     {cfg.data.length}
                   </span>
                 </button>
@@ -547,29 +547,29 @@ export function CodePracticeClient({
             <button
               type="button"
               onClick={() => handleMainTabChange("databricks")}
-              className="p-2.5 rounded-xl border bg-[var(--surface-1)] border-[var(--border)] text-[var(--foreground)] hover:border-orange-500/40 text-left transition-all cursor-pointer flex items-center justify-between gap-2"
+              className="mineral-card p-3 rounded-xl text-[var(--foreground)] hover:border-orange-500/40 text-left transition-all cursor-pointer flex items-center justify-between gap-2"
             >
               <div className="flex items-center gap-2 min-w-0">
                 <Flame size={16} className="text-orange-500 shrink-0" aria-hidden="true" />
                 <span className="text-xs font-bold leading-tight">Databricks</span>
               </div>
-              <span className="text-[10px] font-mono text-[var(--muted-foreground)] shrink-0">
+              <span className="text-[11px] font-mono text-[var(--muted-foreground)] shrink-0">
                 {databricksOpsCount}
               </span>
             </button>
           </div>
 
           {/* Filter Bar: Search, Topic, Difficulty, Unsolved, Practice/Reference Toggle */}
-          <div className="space-y-2 p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border)]">
+          <div className="mineral-well space-y-2.5 p-3 sm:p-3.5 rounded-xl">
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
-              <div className="relative flex-1">
+              <div className="relative flex-1 min-w-0">
                 <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
                 <input
                   type="text"
                   placeholder={`Search ${languageConfigs[activeLang].name} problems by brief, symptom, or function...`}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-blue-500/50"
+                  className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--surface-1)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-blue-500/50"
                 />
               </div>
 
@@ -578,7 +578,7 @@ export function CodePracticeClient({
                   aria-label="Filter by topic"
                   value={selectedTopic}
                   onChange={(e) => setSelectedTopic(e.target.value)}
-                  className="px-2.5 py-1.5 text-xs rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-[var(--foreground)]"
+                  className="px-2.5 py-1.5 text-xs rounded-lg bg-[var(--surface-1)] border border-[var(--border)] text-[var(--foreground)]"
                 >
                   {availableTopics.map((t) => (
                     <option key={t} value={t}>
@@ -592,10 +592,10 @@ export function CodePracticeClient({
                   onClick={() => setOnlyUnsolved((u) => !u)}
                   aria-pressed={onlyUnsolved}
                   className={cn(
-                    "px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors cursor-pointer",
+                    "px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer",
                     onlyUnsolved
-                      ? "bg-emerald-700 text-white border-emerald-700"
-                      : "bg-[var(--surface-2)] text-[var(--foreground)] border-[var(--border)]"
+                      ? "bg-emerald-700 text-white border-emerald-700 e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
+                      : "bg-[var(--surface-1)] text-[var(--foreground)] border-[var(--border)]"
                   )}
                 >
                   Unsolved only
@@ -606,10 +606,10 @@ export function CodePracticeClient({
                   onClick={() => setPracticeMode((p) => !p)}
                   aria-pressed={practiceMode}
                   className={cn(
-                    "inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors cursor-pointer",
+                    "inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer",
                     practiceMode
-                      ? "bg-blue-700 text-white border-blue-700"
-                      : "bg-[var(--surface-2)] text-[var(--foreground)] border-[var(--border)]"
+                      ? "bg-blue-700 text-white border-blue-700 e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
+                      : "bg-[var(--surface-1)] text-[var(--foreground)] border-[var(--border)]"
                   )}
                 >
                   {practiceMode ? <EyeOff size={12} aria-hidden="true" /> : <Eye size={12} aria-hidden="true" />}
@@ -618,18 +618,18 @@ export function CodePracticeClient({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[var(--border)]/60">
-              <div className="flex items-center gap-1 overflow-x-auto scrollbar-none">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]/60">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {["ALL", "beginner", "intermediate", "advanced", "architect"].map((lvl) => (
                   <button
                     key={lvl}
                     type="button"
                     onClick={() => setSelectedLevel(lvl)}
                     className={cn(
-                      "px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all whitespace-nowrap cursor-pointer uppercase",
+                      "px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer uppercase",
                       selectedLevel === lvl
-                        ? "bg-blue-700 text-white shadow-xs"
-                        : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                        ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
+                        : "bg-[var(--surface-1)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--border)]"
                     )}
                   >
                     {lvl}
@@ -651,7 +651,7 @@ export function CodePracticeClient({
 
           {/* Problems List */}
           {filteredDrills.length === 0 ? (
-            <div className="p-8 text-center rounded-xl bg-[var(--surface-1)] border border-[var(--border)]">
+            <div className="mineral-card p-8 text-center rounded-2xl">
               <p className="text-sm font-semibold text-[var(--foreground)]">No problems match your filter criteria.</p>
               <p className="text-xs text-[var(--muted-foreground)] mt-1">Try another topic, difficulty, or toggle off Unsolved only.</p>
             </div>
@@ -672,8 +672,8 @@ export function CodePracticeClient({
                     key={qualifiedId}
                     id={`drill-${item.id}`}
                     className={cn(
-                      "rounded-xl border transition-all duration-200 overflow-hidden bg-[var(--surface-1)] scroll-mt-20",
-                      isExpanded ? "border-blue-500/40 shadow-xs" : "border-[var(--border)] hover:border-blue-500/30"
+                      "mineral-card rounded-2xl transition-all duration-200 overflow-hidden scroll-mt-20",
+                      isExpanded ? "border-blue-500/40 shadow-xs" : "hover:border-blue-500/30"
                     )}
                   >
                     <div
@@ -683,22 +683,22 @@ export function CodePracticeClient({
                       <div className="flex items-start justify-between gap-3">
                         <div className="space-y-1 min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="text-[10px] font-mono text-[var(--muted-foreground)]">{item.id}</span>
-                            <span className={cn("text-[10px] font-semibold px-2 py-0.5 rounded-full border uppercase", lvlBadge.bg, lvlBadge.text, lvlBadge.border)}>
+                            <span className="text-[11px] font-mono text-[var(--muted-foreground)]">{item.id}</span>
+                            <span className={cn("text-[11px] font-semibold px-2 py-0.5 rounded-full border uppercase e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]", lvlBadge.bg, lvlBadge.text, lvlBadge.border)}>
                               {item.level}
                             </span>
                             {hasPracticePayload && (
-                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-700 text-white">
+                              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-700 text-white e-ink:bg-transparent e-ink:text-[#111111] e-ink:border e-ink:border-[#111111]">
                                 Interactive Brief
                               </span>
                             )}
                             {item.verifiedEngine && (
-                              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--surface-2)] border border-[var(--border)] text-[var(--muted-foreground)]">
+                              <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-[var(--surface-2)] border border-[var(--border)] text-[var(--muted-foreground)]">
                                 Verified: {item.verifiedEngine}
                               </span>
                             )}
                           </div>
-                          <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)] tracking-tight leading-snug break-words">
+                          <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)] tracking-tight leading-snug [overflow-wrap:anywhere]">
                             {item.title}
                           </h3>
                         </div>
@@ -709,9 +709,9 @@ export function CodePracticeClient({
                             onClick={(e) => toggleSolved(qualifiedId, e)}
                             aria-pressed={isSolved}
                             className={cn(
-                              "px-2 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 border transition-colors cursor-pointer",
+                              "px-2 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 border whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                               isSolved
-                                ? "bg-emerald-700 text-white border-emerald-700"
+                                ? "bg-emerald-700 text-white border-emerald-700 e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
                                 : "bg-[var(--surface-2)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
                             )}
                             title={isSolved ? "Marked solved" : "Mark solved"}
@@ -724,7 +724,7 @@ export function CodePracticeClient({
                             onClick={(e) => toggleBookmark(item.id, e)}
                             className={cn(
                               "p-1.5 rounded-lg transition-colors cursor-pointer",
-                              isBookmarked ? "text-amber-500 bg-amber-500/10" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                              isBookmarked ? "text-amber-700 dark:text-amber-400 bg-amber-500/10 border border-amber-500/25 e-ink:!bg-[#111111] e-ink:!text-white e-ink:!border-[#111111]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                             )}
                             title={isBookmarked ? "Remove Bookmark" : "Save Bookmark"}
                           >
@@ -739,7 +739,7 @@ export function CodePracticeClient({
                         </div>
                       </div>
 
-                      <p className="text-xs text-[var(--muted-foreground)] leading-relaxed break-words">
+                      <p className="text-xs text-[var(--muted-foreground)] leading-relaxed [overflow-wrap:anywhere]">
                         {item.brief || item.description}
                       </p>
                     </div>
@@ -750,7 +750,7 @@ export function CodePracticeClient({
                         <div className="space-y-3">
                           {item.schemaOrSignature && (
                             <div className="space-y-1">
-                              <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+                              <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
                                 Schema / Signature
                               </div>
                               <pre className="p-2.5 rounded-lg bg-[var(--surface-1)] border border-[var(--border)] text-xs font-mono overflow-x-auto text-[var(--foreground)]">
@@ -762,7 +762,7 @@ export function CodePracticeClient({
                           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                             {item.fixture && (
                               <div className="space-y-1">
-                                <div className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                                <div className="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 e-ink:text-[#111111]">
                                   Input Fixture
                                 </div>
                                 <pre className="p-2.5 rounded-lg bg-[var(--surface-1)] border border-[var(--border)] text-xs font-mono overflow-x-auto text-[var(--foreground)]">
@@ -772,7 +772,7 @@ export function CodePracticeClient({
                             )}
                             {item.expectedOutput && (
                               <div className="space-y-1">
-                                <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                                <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 e-ink:text-[#111111]">
                                   Expected Exact Output
                                 </div>
                                 <pre className="p-2.5 rounded-lg bg-[var(--surface-1)] border border-[var(--border)] text-xs font-mono overflow-x-auto text-[var(--foreground)]">
@@ -794,7 +794,7 @@ export function CodePracticeClient({
                             <div className="space-y-1">
                               <label
                                 htmlFor={`scratch-${qualifiedId}`}
-                                className="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] block"
+                                className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] block"
                               >
                                 Your Cold Attempt Scratchpad
                               </label>
@@ -840,7 +840,7 @@ export function CodePracticeClient({
                                     return next;
                                   })
                                 }
-                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
                               >
                                 {showSolution ? <EyeOff size={13} /> : <Eye size={13} />}
                                 <span>{showSolution ? "Hide Worked Solution" : "Reveal Worked Solution"}</span>
@@ -851,7 +851,7 @@ export function CodePracticeClient({
                           {item.hints && hintsShown > 0 && (
                             <div className="space-y-1.5">
                               {item.hints.slice(0, hintsShown).map((hint, hIdx) => (
-                                <div key={hIdx} className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-xs text-[var(--foreground)]">
+                                <div key={hIdx} className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] e-ink:!text-[#111111] text-xs text-[var(--foreground)]">
                                   <strong>Hint {hIdx + 1}: </strong>
                                   {hint}
                                 </div>
@@ -865,10 +865,10 @@ export function CodePracticeClient({
                       {showSolution && (
                         <div className="space-y-3 pt-1">
                           {item.use_case && (
-                            <div className="p-2.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-[var(--foreground)] flex items-start gap-2">
-                              <Briefcase size={14} className="text-blue-500 mt-0.5 shrink-0" />
+                            <div className="p-2.5 rounded-lg bg-blue-500/10 border border-blue-500/20 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] text-[var(--foreground)] flex items-start gap-2">
+                              <Briefcase size={14} className="text-blue-500 e-ink:text-[#111111] mt-0.5 shrink-0" />
                               <div className="space-y-0.5 min-w-0">
-                                <span className="font-bold text-[10px] uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                                <span className="font-bold text-[11px] uppercase tracking-wider text-blue-600 dark:text-blue-400 e-ink:text-[#111111]">
                                   Production Context:
                                 </span>
                                 <p className="text-xs text-[var(--foreground)]/90 leading-relaxed">{item.use_case}</p>
@@ -891,8 +891,8 @@ export function CodePracticeClient({
                           )}
 
                           {item.wrongSolution && (
-                            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2">
-                              <div className="flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400">
+                            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] space-y-2">
+                              <div className="flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400 e-ink:!text-[#111111]">
                                 <AlertTriangle size={14} aria-hidden="true" />
                                 <span>Plausible Wrong Solution: {item.wrongSolution.title}</span>
                               </div>
@@ -928,7 +928,7 @@ export function CodePracticeClient({
 
                           {item.assertions && item.assertions.length > 0 && (
                             <div className="space-y-1">
-                              <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                              <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 e-ink:text-[#111111]">
                                 Boundary &amp; Correctness Assertions
                               </div>
                               <ul className="space-y-1 text-xs font-mono text-[var(--muted-foreground)]">
@@ -947,7 +947,7 @@ export function CodePracticeClient({
                               {item.followUps.map((fu, fi) => (
                                 <details key={fi} className="p-2.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] text-xs">
                                   <summary className="cursor-pointer font-semibold text-[var(--foreground)]">
-                                    <span className="px-1.5 py-0.5 rounded bg-blue-700 text-white text-[10px] font-bold mr-1.5">{fu.level}</span>
+                                    <span className="px-1.5 py-0.5 rounded bg-blue-700 text-white e-ink:bg-[#111111] e-ink:text-white text-[11px] font-bold mr-1.5">{fu.level}</span>
                                     {fu.prompt}
                                   </summary>
                                   <p className="mt-2 text-[var(--muted-foreground)] leading-relaxed">{fu.answer}</p>
@@ -959,15 +959,15 @@ export function CodePracticeClient({
                           {item.rubric && (
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-2 pt-2 border-t border-[var(--border)] text-xs">
                               <div className="p-2.5 rounded-lg bg-[var(--surface-1)] border border-[var(--border)]">
-                                <div className="text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400">Basic</div>
+                                <div className="text-[11px] font-bold uppercase text-blue-600 dark:text-blue-400 e-ink:text-[#111111]">Basic</div>
                                 <p className="text-[var(--muted-foreground)] mt-0.5">{item.rubric.basic}</p>
                               </div>
                               <div className="p-2.5 rounded-lg bg-[var(--surface-1)] border border-[var(--border)]">
-                                <div className="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400">Strong</div>
+                                <div className="text-[11px] font-bold uppercase text-emerald-600 dark:text-emerald-400 e-ink:text-[#111111]">Strong</div>
                                 <p className="text-[var(--muted-foreground)] mt-0.5">{item.rubric.strong}</p>
                               </div>
                               <div className="p-2.5 rounded-lg bg-[var(--surface-1)] border border-[var(--border)]">
-                                <div className="text-[10px] font-bold uppercase text-purple-600 dark:text-purple-400">Architect</div>
+                                <div className="text-[11px] font-bold uppercase text-purple-600 dark:text-purple-400 e-ink:text-[#111111]">Architect</div>
                                 <p className="text-[var(--muted-foreground)] mt-0.5">{item.rubric.architect}</p>
                               </div>
                             </div>
@@ -1067,7 +1067,7 @@ export function CodePracticeClient({
       {activeMainTab === "matrix" && (
         <div className="space-y-4 animate-in fade-in duration-200">
           {/* Task Selector & Two-Engine Picker */}
-          <div className="p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3">
+          <div className="mineral-well p-3.5 sm:p-4 rounded-xl space-y-3">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
               <div className="flex flex-wrap items-center gap-2 flex-1">
                 <label className="text-xs font-semibold text-[var(--muted-foreground)]" htmlFor="compare-task-select">
@@ -1077,7 +1077,7 @@ export function CodePracticeClient({
                   id="compare-task-select"
                   value={Math.min(selectedMatrixIdx, Math.max(0, filteredCodeMatrix.length - 1))}
                   onChange={(e) => setSelectedMatrixIdx(Number(e.target.value))}
-                  className="flex-1 min-w-[200px] px-2.5 py-1.5 text-xs rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-[var(--foreground)] font-semibold"
+                  className="flex-1 min-w-[200px] px-2.5 py-1.5 text-xs rounded-lg bg-[var(--surface-1)] border border-[var(--border)] text-[var(--foreground)] font-semibold"
                 >
                   {filteredCodeMatrix.map((m, idx) => (
                     <option key={m.topic} value={idx}>
@@ -1097,7 +1097,7 @@ export function CodePracticeClient({
                     setMatrixSearch(e.target.value);
                     setSelectedMatrixIdx(0);
                   }}
-                  className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-[var(--foreground)]"
+                  className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--surface-1)] border border-[var(--border)] text-[var(--foreground)]"
                 />
               </div>
             </div>
@@ -1109,7 +1109,7 @@ export function CodePracticeClient({
                   aria-label="First engine"
                   value={matrixEngineA}
                   onChange={(e) => setMatrixEngineA(e.target.value as MatrixEngineKey)}
-                  className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-[var(--foreground)] font-semibold"
+                  className="px-2.5 py-1 rounded-lg bg-[var(--surface-1)] border border-[var(--border)] text-[var(--foreground)] font-semibold"
                 >
                   {MATRIX_ENGINES.map((eng) => (
                     <option key={eng.id} value={eng.id}>{eng.label}</option>
@@ -1120,7 +1120,7 @@ export function CodePracticeClient({
                   aria-label="Second engine"
                   value={matrixEngineB}
                   onChange={(e) => setMatrixEngineB(e.target.value as MatrixEngineKey)}
-                  className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-[var(--foreground)] font-semibold"
+                  className="px-2.5 py-1 rounded-lg bg-[var(--surface-1)] border border-[var(--border)] text-[var(--foreground)] font-semibold"
                 >
                   {MATRIX_ENGINES.map((eng) => (
                     <option key={eng.id} value={eng.id}>{eng.label}</option>
@@ -1128,12 +1128,12 @@ export function CodePracticeClient({
                 </select>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setShowMatrixExtensions((v) => !v)}
                   aria-pressed={showMatrixExtensions}
-                  className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-[var(--surface-1)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {showMatrixExtensions ? "Hide Dialect Notes & Extensions" : "Dialect Differences & Extensions"}
                 </button>
@@ -1142,10 +1142,10 @@ export function CodePracticeClient({
                   onClick={() => setShowAllMatrixEngines((v) => !v)}
                   aria-pressed={showAllMatrixEngines}
                   className={cn(
-                    "px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer",
+                    "px-2.5 py-1 rounded-lg border text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer",
                     showAllMatrixEngines
-                      ? "bg-blue-700 text-white border-blue-700"
-                      : "bg-[var(--surface-2)] text-[var(--foreground)] border-[var(--border)]"
+                      ? "bg-blue-700 text-white border-blue-700 e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
+                      : "bg-[var(--surface-1)] text-[var(--foreground)] border-[var(--border)]"
                   )}
                 >
                   {showAllMatrixEngines ? "Back to 2 Engines" : "Show All 8 Engines"}
@@ -1161,22 +1161,22 @@ export function CodePracticeClient({
             const visibleEngines = showAllMatrixEngines ? MATRIX_ENGINES : [engA, engB];
 
             return (
-              <div className="p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3">
-                <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)]">
+              <div className="mineral-card p-4 sm:p-5 rounded-2xl space-y-3">
+                <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)]">
                   {activeItem.topic}
-                </h3>
+                </h2>
 
                 {(activeItem.inputDataset || activeItem.expectedResult) && (
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 text-xs">
                     {activeItem.inputDataset && (
                       <div className="p-2.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]">
-                        <div className="text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400 mb-1">Shared Input</div>
+                        <div className="text-[11px] font-bold uppercase text-blue-600 dark:text-blue-400 e-ink:text-[#111111] mb-1">Shared Input</div>
                         <pre className="font-mono text-[11px] overflow-x-auto text-[var(--foreground)]">{activeItem.inputDataset}</pre>
                       </div>
                     )}
                     {activeItem.expectedResult && (
                       <div className="p-2.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]">
-                        <div className="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400 mb-1">Identical Expected Result</div>
+                        <div className="text-[11px] font-bold uppercase text-emerald-600 dark:text-emerald-400 e-ink:text-[#111111] mb-1">Identical Expected Result</div>
                         <pre className="font-mono text-[11px] overflow-x-auto text-[var(--foreground)]">{activeItem.expectedResult}</pre>
                       </div>
                     )}
@@ -1199,8 +1199,8 @@ export function CodePracticeClient({
                 {showMatrixExtensions && (
                   <div className="space-y-2 pt-2 border-t border-[var(--border)] text-xs">
                     {activeItem.dialectGaps && (
-                      <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25">
-                        <strong className="text-amber-700 dark:text-amber-400">Dialect differences &amp; caveats: </strong>
+                      <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111]">
+                        <strong className="text-amber-700 dark:text-amber-400 e-ink:!text-[#111111]">Dialect differences &amp; caveats: </strong>
                         <span className="text-[var(--foreground)]">{activeItem.dialectGaps}</span>
                       </div>
                     )}
@@ -1208,7 +1208,7 @@ export function CodePracticeClient({
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                         {Object.entries(activeItem.extensions).map(([k, v]) => (
                           <div key={k} className="p-2.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]">
-                            <div className="text-[10px] font-bold uppercase text-purple-600 dark:text-purple-400">{k} Extension</div>
+                            <div className="text-[11px] font-bold uppercase text-purple-600 dark:text-purple-400 e-ink:text-[#111111]">{k} Extension</div>
                             <pre className="mt-1 font-mono text-[11px] overflow-x-auto text-[var(--foreground)]">{v}</pre>
                           </div>
                         ))}
@@ -1227,39 +1227,39 @@ export function CodePracticeClient({
       {/* ────────────────────────────────────────────────────────── */}
       {activeMainTab === "runbooks" && (
         <div className="space-y-4 animate-in fade-in duration-200">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)]">
-            <div>
-              <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)] flex items-center gap-2">
-                <Terminal size={16} className="text-emerald-400" />
-                Python Lakehouse &amp; Architecture Runbooks ({filteredRunbooks.length})
-              </h3>
+          <div className="mineral-well flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-xl">
+            <div className="min-w-0">
+              <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
+                <Terminal size={16} className="text-emerald-500 shrink-0" />
+                <span>Python Lakehouse &amp; Architecture Runbooks ({filteredRunbooks.length})</span>
+              </h2>
               <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
                 Full-code production Python scripts covering Delta Lake, Iceberg REST, CDC streaming, and data pipelines.
               </p>
             </div>
 
-            <div className="relative w-full sm:w-72">
+            <div className="relative w-full sm:w-72 shrink-0">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
               <input
                 type="text"
                 placeholder="Search Python runbooks..."
                 value={runbookSearch}
                 onChange={(e) => setRunbookSearch(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-blue-500/50"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--surface-1)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-blue-500/50"
               />
             </div>
           </div>
 
           {/* Categories */}
-          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none p-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
+          <div className="mineral-well flex flex-wrap items-center gap-1.5 p-2 rounded-xl">
             {runbookCategories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setRunbookCategory(cat)}
                 className={cn(
-                  "px-3 py-1 text-xs font-semibold rounded-lg transition-all whitespace-nowrap cursor-pointer",
+                  "px-3 py-1 text-xs font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer",
                   runbookCategory === cat
-                    ? "bg-blue-600 text-white shadow-xs"
+                    ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                     : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-1)]"
                 )}
               >
@@ -1273,18 +1273,18 @@ export function CodePracticeClient({
             {filteredRunbooks.map((rb) => (
               <div
                 key={rb.id}
-                className="p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3"
+                className="mineral-card p-4 rounded-2xl space-y-3"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div className="space-y-0.5">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-mono text-[var(--muted-foreground)]">ID: {rb.id}</span>
-                      <span className="text-[10px] font-semibold text-purple-400 uppercase">{rb.category}</span>
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                  <div className="space-y-0.5 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[11px] font-mono text-[var(--muted-foreground)]">ID: {rb.id}</span>
+                      <span className="text-[11px] font-semibold text-purple-600 dark:text-purple-400 e-ink:text-[#111111] uppercase">{rb.category}</span>
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]">
                         {rb.level}
                       </span>
                     </div>
-                    <h4 className="text-sm font-bold text-[var(--foreground)]">{rb.title}</h4>
+                    <h3 className="text-sm font-bold text-[var(--foreground)] [overflow-wrap:anywhere]">{rb.title}</h3>
                   </div>
                 </div>
 

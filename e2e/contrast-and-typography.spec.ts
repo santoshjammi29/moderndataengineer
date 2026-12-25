@@ -501,7 +501,7 @@ test.describe("Contrast (Gradient Badges & Open States) Across 4 Themes", () => 
     // 6. Mobile Navigation Drawer at 375px
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/code-practice", { waitUntil: "networkidle" });
-    const moreBtn = page.getByRole("button", { name: /Open More menu/i });
+    const moreBtn = page.getByRole("button", { name: "More — Open all sections drawer" });
     await expect(moreBtn, "Mobile More menu button should be visible at 375px").toBeVisible();
     await moreBtn.click();
     const drawer = page.getByRole("dialog", { name: /Study Navigation Drawer/i });

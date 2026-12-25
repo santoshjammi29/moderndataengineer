@@ -3,7 +3,22 @@
 import { useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, Calculator, Cpu, Database, Gauge, GitBranch, GitMerge, Activity, Shield, ShieldCheck, Shuffle, Snowflake, Sparkles } from "lucide-react";
+import {
+  Activity,
+  ArrowRight,
+  Calculator,
+  Cpu,
+  Database,
+  Gauge,
+  GitBranch,
+  GitMerge,
+  Shield,
+  ShieldCheck,
+  Shuffle,
+  Snowflake,
+  Sparkles,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
 import { FinOpsCalculator } from "@/components/calculators/finops-calculator";
 import { QueueDrainCalculator } from "@/components/calculators/queue-drain-calculator";
 import { RpoRtoPlanner } from "@/components/calculators/rpo-rto-planner";
@@ -17,82 +32,254 @@ import { CdcDedupePlayground } from "@/components/calculators/cdc-dedupe-playgro
 import { SchemaContractDiff } from "@/components/calculators/schema-contract-diff";
 import { SnowflakeWarehouseCalculator } from "@/components/calculators/snowflake-warehouse-calculator";
 
-const TOOLS = [
-  { id: "finops", label: "FinOps & Photon", icon: Calculator, hub: "/finops", summary: "DBU cost, Photon break-even & effective unit cost per delivery." },
-  { id: "snowflake", label: "Snowflake Warehouse", icon: Snowflake, hub: "/snowflake", summary: "Virtual Warehouse XS–4XL credits, 60s AUTO_SUSPEND savings & multi-cluster scaling." },
-  { id: "spark", label: "Spark Waves", icon: Cpu, hub: "/databricks", summary: "Executor-core alignment, wave efficiency & idle tail slots." },
-  { id: "sql", label: "SQL Sargability", icon: Database, hub: "/sql", summary: "Live WHERE-clause detector for non-sargable anti-patterns." },
-  { id: "streaming", label: "Queue Drain", icon: Activity, hub: "/streaming", summary: "Arrival vs service rate backlog buildup & recovery time." },
-  { id: "cdc", label: "CDC Dedupe", icon: Shuffle, hub: "/streaming", summary: "Out-of-order replay & tombstone correctness playground." },
-  { id: "contracts", label: "Schema Contracts", icon: ShieldCheck, hub: "/data-quality", summary: "JSON v1-to-v2 compatibility gate detecting breaking changes." },
-  { id: "bcdr", label: "RPO / RTO", icon: Shield, hub: "/resilience", summary: "Tier 0–3 BCDR replication strategy & cost selector." },
-  { id: "fabric", label: "Fabric CU", icon: Gauge, hub: "/fabric", summary: "F-SKU capacity sizing & daily auto-pause cost estimator." },
-  { id: "powerbi", label: "VertiPaq RAM", icon: Database, hub: "/powerbi", summary: "Columnar dictionary & bit-packed memory footprint estimator." },
-  { id: "dbt", label: "dbt Slim CI", icon: GitMerge, hub: "/dbt", summary: "state:modified+ DAG selection & CI compute savings." },
-  { id: "git", label: "Git Recovery", icon: GitBranch, hub: "/git-devops", summary: "Safe recovery playbooks for real Git disasters." },
+interface LabToolDef {
+  id: string;
+  label: string;
+  icon: React.ElementType;
+  hub: string;
+  hubLabel: string;
+  summary: string;
+  cluster: string;
+  render: () => React.ReactNode;
+}
+
+const LAB_CLUSTERS = [
+  {
+    id: "cloud-lakehouse",
+    title: "Cloud & Lakehouse Platforms",
+    description: "Capacity sizing, multi-cluster warehouse credits, and Photon DBU unit economics.",
+  },
+  {
+    id: "compute-query",
+    title: "Compute, Query & Modeling",
+    description: "Executor wave efficiency, SQL sargability checks, and VertiPaq columnar RAM sizing.",
+  },
+  {
+    id: "pipelines-quality",
+    title: "Pipelines, Streaming & Quality",
+    description: "Backpressure recovery, out-of-order CDC dedupe, schema contract gates, and dbt Slim CI.",
+  },
+  {
+    id: "ops-resilience",
+    title: "Governance, Ops & Delivery",
+    description: "BCDR RPO/RTO replication tiering and safe Git recovery playbooks.",
+  },
 ] as const;
 
-type ToolId = (typeof TOOLS)[number]["id"];
+const TOOLS: LabToolDef[] = [
+  {
+    id: "finops",
+    label: "FinOps & Photon",
+    icon: Calculator,
+    hub: "/finops",
+    hubLabel: "FinOps Hub",
+    summary: "DBU cost, Photon break-even & effective unit cost per delivery.",
+    cluster: "cloud-lakehouse",
+    render: () => <FinOpsCalculator />,
+  },
+  {
+    id: "snowflake",
+    label: "Snowflake Warehouse",
+    icon: Snowflake,
+    hub: "/snowflake",
+    hubLabel: "Snowflake Hub",
+    summary: "Virtual Warehouse XS–4XL credits, 60s AUTO_SUSPEND savings & multi-cluster scaling.",
+    cluster: "cloud-lakehouse",
+    render: () => <SnowflakeWarehouseCalculator />,
+  },
+  {
+    id: "fabric",
+    label: "Fabric CU",
+    icon: Gauge,
+    hub: "/fabric",
+    hubLabel: "Fabric Hub",
+    summary: "F-SKU capacity sizing & daily auto-pause cost estimator.",
+    cluster: "cloud-lakehouse",
+    render: () => <FabricCuEstimator />,
+  },
+  {
+    id: "spark",
+    label: "Spark Waves",
+    icon: Cpu,
+    hub: "/databricks",
+    hubLabel: "Databricks Hub",
+    summary: "Executor-core alignment, wave efficiency & idle tail slots.",
+    cluster: "compute-query",
+    render: () => <SparkWavesCalculator />,
+  },
+  {
+    id: "sql",
+    label: "SQL Sargability",
+    icon: Database,
+    hub: "/sql",
+    hubLabel: "SQL Hub",
+    summary: "Live WHERE-clause detector for non-sargable anti-patterns.",
+    cluster: "compute-query",
+    render: () => <SqlSargabilityChecker />,
+  },
+  {
+    id: "powerbi",
+    label: "VertiPaq RAM",
+    icon: Database,
+    hub: "/powerbi",
+    hubLabel: "Power BI Hub",
+    summary: "Columnar dictionary & bit-packed memory footprint estimator.",
+    cluster: "compute-query",
+    render: () => <PowerBiCardinalityEstimator />,
+  },
+  {
+    id: "streaming",
+    label: "Queue Drain",
+    icon: Activity,
+    hub: "/streaming",
+    hubLabel: "Streaming Hub",
+    summary: "Arrival vs service rate backlog buildup & recovery time.",
+    cluster: "pipelines-quality",
+    render: () => <QueueDrainCalculator />,
+  },
+  {
+    id: "cdc",
+    label: "CDC Dedupe",
+    icon: Shuffle,
+    hub: "/streaming",
+    hubLabel: "Streaming Hub",
+    summary: "Out-of-order replay & tombstone correctness playground.",
+    cluster: "pipelines-quality",
+    render: () => <CdcDedupePlayground />,
+  },
+  {
+    id: "contracts",
+    label: "Schema Contracts",
+    icon: ShieldCheck,
+    hub: "/data-quality",
+    hubLabel: "Data Quality Hub",
+    summary: "JSON v1-to-v2 compatibility gate detecting breaking changes.",
+    cluster: "pipelines-quality",
+    render: () => <SchemaContractDiff />,
+  },
+  {
+    id: "dbt",
+    label: "dbt Slim CI",
+    icon: GitMerge,
+    hub: "/dbt",
+    hubLabel: "dbt Hub",
+    summary: "state:modified+ DAG selection & CI compute savings.",
+    cluster: "pipelines-quality",
+    render: () => <DbtSlimCiSimulator />,
+  },
+  {
+    id: "bcdr",
+    label: "RPO / RTO",
+    icon: Shield,
+    hub: "/resilience",
+    hubLabel: "Resilience Hub",
+    summary: "Tier 0–3 BCDR replication strategy & cost selector.",
+    cluster: "ops-resilience",
+    render: () => <RpoRtoPlanner />,
+  },
+  {
+    id: "git",
+    label: "Git Recovery",
+    icon: GitBranch,
+    hub: "/git-devops",
+    hubLabel: "Git & DevOps Hub",
+    summary: "Safe recovery playbooks for real Git disasters.",
+    cluster: "ops-resilience",
+    render: () => <GitRecoverySimulator />,
+  },
+];
+
 const VALID_TOOL_IDS = new Set<string>(TOOLS.map((t) => t.id));
 
 export function LabsClient() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const paramTool = searchParams.get("tool") || "";
-  const initial: ToolId | "all" = VALID_TOOL_IDS.has(paramTool) ? (paramTool as ToolId) : "all";
-  const [active, setActive] = useState<ToolId | "all">(initial);
+  const initial = VALID_TOOL_IDS.has(paramTool) ? paramTool : "all";
+  const [active, setActive] = useState<string>(initial);
 
-  const selectTool = (next: ToolId | "all") => {
+  const selectTool = (next: string) => {
     setActive(next);
     const url = next === "all" ? "/labs" : `/labs?tool=${next}`;
     router.replace(url, { scroll: false });
   };
 
+  const renderToolSection = (tool: LabToolDef) => (
+    <article key={tool.id} className="mineral-card p-4 sm:p-5 space-y-3 min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span className="text-[var(--muted-foreground)] [overflow-wrap:anywhere]">{tool.summary}</span>
+        <Link
+          prefetch={false}
+          href={tool.hub}
+          className="inline-flex items-center gap-1 text-[var(--text-link)] hover:underline font-medium whitespace-nowrap shrink-0"
+        >
+          {tool.hubLabel} <ArrowRight className="w-3 h-3" aria-hidden="true" />
+        </Link>
+      </div>
+      {tool.render()}
+    </article>
+  );
+
+  const activeTool = active !== "all" ? TOOLS.find((t) => t.id === active) : undefined;
+
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 min-w-0">
-        <header className="space-y-3 border-b border-[var(--border)] pb-6">
+    <div className="min-h-screen text-[var(--foreground)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 min-w-0">
+        <header className="mineral-surface rounded-2xl p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-700 text-white font-medium e-ink:bg-transparent e-ink:border e-ink:border-[var(--border)] e-ink:text-[var(--foreground)]">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-700 text-white font-medium e-ink:bg-transparent e-ink:border e-ink:border-[#111111] e-ink:text-[#111111]">
               <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
               Interactive Engineering Labs
             </span>
-            <span className="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] font-mono text-[var(--muted-foreground)]">
-              {TOOLS.length} Live Calculators &amp; Simulators · 100% Client-Side
+            <span className="mineral-well px-2.5 py-1 rounded-full font-mono text-[var(--muted-foreground)]">
+              {TOOLS.length} Live Calculators &amp; Simulators (100% Client-Side)
             </span>
           </div>
-          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-balance">
-            Data Engineering Calculators &amp; Simulators
-          </h1>
-          <p className="text-sm sm:text-base text-[var(--muted-foreground)] max-w-3xl leading-relaxed text-pretty">
-            Test real production trade-offs directly in your browser — Photon break-even, Snowflake Virtual Warehouse credits,
-            Spark wave sizing, streaming queue recovery, VertiPaq RAM, Fabric CUs, dbt Slim CI, SQL sargability, BCDR tiers, and Git recovery.
-          </p>
+          <div className="space-y-2 max-w-3xl min-w-0">
+            <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-balance">
+              Data Engineering Calculators &amp; Simulators
+            </h1>
+            <p className="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed text-pretty [overflow-wrap:anywhere]">
+              Test real production trade-offs directly in your browser — Photon break-even, Snowflake Virtual Warehouse credits,
+              Spark wave sizing, streaming queue recovery, VertiPaq RAM, Fabric CUs, dbt Slim CI, SQL sargability, BCDR tiers, and Git recovery.
+            </p>
+          </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto pt-2 pb-1">
+          <div
+            role="tablist"
+            aria-label="Filter interactive labs"
+            className="mineral-well flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl max-w-full"
+          >
             <button
               type="button"
+              role="tab"
+              aria-selected={active === "all"}
               onClick={() => selectTool("all")}
-              className={`px-3 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap transition shrink-0 ${
+              className={cn(
+                "px-3 py-1.5 rounded-lg text-xs font-medium border whitespace-nowrap transition-[background-color,color,border-color] duration-150 shrink-0 cursor-pointer",
                 active === "all"
-                  ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
-                  : "bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]"
-              }`}
+                  ? "bg-blue-700 text-white border-blue-700 font-semibold e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
+                  : "border-transparent text-[var(--foreground)] hover:bg-[var(--surface-3)]"
+              )}
             >
               Show All ({TOOLS.length})
             </button>
             {TOOLS.map((t) => {
               const Icon = t.icon;
+              const isSelected = active === t.id;
               return (
                 <button
                   key={t.id}
                   type="button"
+                  role="tab"
+                  aria-selected={isSelected}
                   onClick={() => selectTool(t.id)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap transition shrink-0 ${
-                    active === t.id
-                      ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
-                      : "bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]"
-                  }`}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border whitespace-nowrap transition-[background-color,color,border-color] duration-150 shrink-0 cursor-pointer",
+                    isSelected
+                      ? "bg-blue-700 text-white border-blue-700 font-semibold e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
+                      : "border-transparent text-[var(--foreground)] hover:bg-[var(--surface-3)]"
+                  )}
                 >
                   <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                   {t.label}
@@ -102,140 +289,42 @@ export function LabsClient() {
           </div>
         </header>
 
-        <div className="space-y-6">
-          {(active === "all" || active === "finops") && (
-            <section className="space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[0].summary}</span>
-                <Link href={TOOLS[0].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
-                  FinOps Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                </Link>
-              </div>
-              <FinOpsCalculator />
-            </section>
-          )}
-          {(active === "all" || active === "snowflake") && (
-            <section className="space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[1].summary}</span>
-                <Link href={TOOLS[1].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
-                  Snowflake Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                </Link>
-              </div>
-              <SnowflakeWarehouseCalculator />
-            </section>
-          )}
-          {(active === "all" || active === "spark") && (
-            <section className="space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[2].summary}</span>
-                <Link href={TOOLS[2].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
-                  Databricks Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                </Link>
-              </div>
-              <SparkWavesCalculator />
-            </section>
-          )}
-          {(active === "all" || active === "sql") && (
-            <section className="space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[3].summary}</span>
-                <Link href={TOOLS[3].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
-                  SQL Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                </Link>
-              </div>
-              <SqlSargabilityChecker />
-            </section>
-          )}
-          {(active === "all" || active === "streaming") && (
-            <section className="space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[4].summary}</span>
-                <Link href={TOOLS[4].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
-                  Streaming Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                </Link>
-              </div>
-              <QueueDrainCalculator />
-            </section>
-          )}
-          {(active === "all" || active === "cdc") && (
-            <section className="space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[5].summary}</span>
-                <Link href={TOOLS[5].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
-                  Streaming Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                </Link>
-              </div>
-              <CdcDedupePlayground />
-            </section>
-          )}
-          {(active === "all" || active === "contracts") && (
-            <section className="space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[6].summary}</span>
-                <Link href={TOOLS[6].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
-                  Data Quality Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                </Link>
-              </div>
-              <SchemaContractDiff />
-            </section>
-          )}
-          {(active === "all" || active === "bcdr") && (
-            <section className="space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[7].summary}</span>
-                <Link href={TOOLS[7].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
-                  Resilience Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                </Link>
-              </div>
-              <RpoRtoPlanner />
-            </section>
-          )}
-          {(active === "all" || active === "fabric") && (
-            <section className="space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[8].summary}</span>
-                <Link href={TOOLS[8].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
-                  Fabric Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                </Link>
-              </div>
-              <FabricCuEstimator />
-            </section>
-          )}
-          {(active === "all" || active === "powerbi") && (
-            <section className="space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[9].summary}</span>
-                <Link href={TOOLS[9].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
-                  Power BI Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                </Link>
-              </div>
-              <PowerBiCardinalityEstimator />
-            </section>
-          )}
-          {(active === "all" || active === "dbt") && (
-            <section className="space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[10].summary}</span>
-                <Link href={TOOLS[10].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
-                  dbt Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                </Link>
-              </div>
-              <DbtSlimCiSimulator />
-            </section>
-          )}
-          {(active === "all" || active === "git") && (
-            <section className="space-y-2">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[var(--muted-foreground)]">{TOOLS[11].summary}</span>
-                <Link href={TOOLS[11].hub} className="inline-flex items-center gap-1 text-[var(--primary)] hover:underline font-medium">
-                  Git &amp; DevOps Hub <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                </Link>
-              </div>
-              <GitRecoverySimulator />
-            </section>
-          )}
-        </div>
+        {activeTool ? (
+          <div className="space-y-4">{renderToolSection(activeTool)}</div>
+        ) : (
+          <div className="space-y-8">
+            {LAB_CLUSTERS.map((cluster) => {
+              const clusterTools = TOOLS.filter((t) => t.cluster === cluster.id);
+              return (
+                <section
+                  key={cluster.id}
+                  aria-labelledby={`lab-cluster-${cluster.id}`}
+                  className="space-y-3"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-1 px-0.5">
+                    <div>
+                      <h2
+                        id={`lab-cluster-${cluster.id}`}
+                        className="text-lg font-bold tracking-tight text-[var(--foreground)]"
+                      >
+                        {cluster.title}
+                      </h2>
+                      <p className="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                        {cluster.description}
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs text-[var(--muted-foreground)]">
+                      {clusterTools.length} tools
+                    </span>
+                  </div>
+                  <div className="space-y-4">
+                    {clusterTools.map((tool) => renderToolSection(tool))}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );

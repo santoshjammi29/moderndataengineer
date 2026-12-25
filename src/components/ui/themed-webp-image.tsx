@@ -122,7 +122,7 @@ export function ThemedWebpImage({
         loading={priority ? "eager" : "lazy"}
         decoding="async"
         onError={() => {
-          if (isDark) setDarkFailed(true);
+          if (activeSrc === asset.darkRawUrl) setDarkFailed(true);
           else setLightFailed(true);
         }}
         className={cn(
@@ -137,7 +137,7 @@ export function ThemedWebpImage({
         onClick={(e) => e.stopPropagation()}
         title="Open original .webp on GitHub"
         className={cn(
-          "absolute top-2 right-2 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-mono font-semibold opacity-0 group-hover/webp:opacity-100 focus:opacity-100 transition-opacity shadow-sm",
+          "absolute top-2 right-2 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-mono font-semibold opacity-0 group-hover/webp:opacity-100 focus:opacity-100 transition-opacity shadow-sm",
           isDark
             ? "bg-white/15 hover:bg-white/25 text-white backdrop-blur-sm border border-white/15"
             : "bg-slate-900/80 hover:bg-slate-900 text-white"

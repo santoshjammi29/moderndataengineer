@@ -54,12 +54,12 @@ describe("Theme System & Switcher Components", () => {
       const grey = THEME_OPTIONS.find((t) => t.id === "grey");
       expect(grey).toBeDefined();
       expect(grey?.label).toBe("Grey");
-      expect(grey?.badge).toBe("Balanced");
+      expect(grey?.badge).toBe("Pietra");
 
       const eink = THEME_OPTIONS.find((t) => t.id === "e-ink");
       expect(eink).toBeDefined();
       expect(eink?.label).toBe("E-Ink Reader");
-      expect(eink?.badge).toBe("Eye Care");
+      expect(eink?.badge).toBe("Limestone");
     });
   });
 

@@ -44,34 +44,41 @@ describe("Streamlined Navigation & Meaningful Bottom Page Notes", () => {
   it("renders ALL ordered learner-intent hubs in the left Sidebar", () => {
     render(<Sidebar />);
 
-    expect(screen.getByText("Platform Choices")).toBeDefined();
-    expect(screen.getByText("System Design")).toBeDefined();
-    expect(screen.getByText("Spark Lab")).toBeDefined();
-    expect(screen.getByText("DataOps")).toBeDefined();
-    expect(screen.getAllByText("Concepts")[0]).toBeDefined();
-    expect(screen.getByText("Coding Problems")).toBeDefined();
-    expect(screen.getByText("Troubleshooting")).toBeDefined();
-    expect(screen.getByText("Interview Questions")).toBeDefined();
-    expect(screen.getByText("Mock Interviews")).toBeDefined();
+    fireEvent.click(screen.getByRole("button", { name: /Expand all subpages/i }));
+
+    expect(screen.getByText("Modern Stack Matrix")).toBeDefined();
+    expect(screen.getByText("System Scenarios")).toBeDefined();
+    expect(screen.getByText("Apache Spark Lab")).toBeDefined();
+    expect(screen.getByText("DataOps & SDLC")).toBeDefined();
+    expect(screen.getAllByText("Core Concepts")[0]).toBeDefined();
+    expect(screen.getByText("Coding Practice")).toBeDefined();
+    expect(screen.getByText("Runbooks & Cheatsheets")).toBeDefined();
+    expect(screen.getByText("Interview Q&A Bank")).toBeDefined();
+    expect(screen.getByText("Timed Mock Interviews")).toBeDefined();
     expect(screen.getByText("Learning Paths")).toBeDefined();
     expect(screen.getByText("Company Research")).toBeDefined();
     expect(screen.getAllByText("My Studio")[0]).toBeDefined();
 
-    // Verify 5 · Interviews contains Interview Questions, Mock Interviews, and Company Research
+    // Verify 5 · Interviews & Careers contains Interview Q&A Bank, Timed Mock Interviews, Interview Defense & Portfolio, and Company Research
     const interviewsGroup = NAV_GROUPS.find((g) => g.id === "interviews");
     const interviewItems = interviewsGroup!.items.map((i) => i.label);
-    expect(interviewItems).toEqual(["Interview Questions", "Mock Interviews", "Company Research"]);
+    expect(interviewItems).toEqual([
+      "Interview Q&A Bank",
+      "Timed Mock Interviews",
+      "Interview Defense & Portfolio",
+      "Company Research",
+    ]);
 
-    // Verify Concept Map is under Concepts in 1 · Learn
-    const conceptsItem = NAV_GROUPS.find((g) => g.id === "learn")?.items.find((i) => i.label === "Concepts");
+    // Verify Concept Map is under Core Concepts in 1 · Learn & Roadmaps
+    const conceptsItem = NAV_GROUPS.find((g) => g.id === "learn")?.items.find((i) => i.label === "Core Concepts");
     expect(conceptsItem?.subItems?.map((s) => s.label)).toEqual(["Glossary", "Concept Map", "Flashcards"]);
 
-    // Verify By Role is under Learning Paths in 1 · Learn
+    // Verify By Role is under Learning Paths in 1 · Learn & Roadmaps
     const guidedItem = NAV_GROUPS.find((g) => g.id === "learn")?.items.find((i) => i.label === "Learning Paths");
-    expect(guidedItem?.subItems?.map((s) => s.label)).toEqual(["By Topic", "By Role", "Labs"]);
+    expect(guidedItem?.subItems?.map((s) => s.label)).toEqual(["By Topic", "By Role", "Deep Dives"]);
 
-    // Verify Spark Lab has Simulator sub-item
-    const sparkItem = NAV_GROUPS.find((g) => g.id === "practise")?.items.find((i) => i.label === "Spark Lab");
+    // Verify Apache Spark Lab has Simulator sub-item under 2 · Platforms & Engines
+    const sparkItem = NAV_GROUPS.find((g) => g.id === "platforms")?.items.find((i) => i.label === "Apache Spark Lab");
     expect(sparkItem?.subItems?.map((s) => s.label)).toContain("Simulator");
   });
 
@@ -82,23 +89,21 @@ describe("Streamlined Navigation & Meaningful Bottom Page Notes", () => {
     expect(screen.getByText(new RegExp(`Search ${formatContentCount(CONTENT_COUNTS.searchDocuments)} learning items`, "i"))).toBeDefined();
     expect(screen.getByText("⌘K")).toBeDefined();
 
-    expect(screen.getByRole("navigation", { name: /All Sections and Subpages Navigation/i })).toBeDefined();
+    expect(screen.getByRole("navigation", { name: /Grouped Pillars Navigation/i })).toBeDefined();
     expect(screen.getByRole("link", { name: /Home/i })).toBeDefined();
-    expect(screen.getByRole("link", { name: /Learning Paths/i })).toBeDefined();
-    expect(screen.getByRole("link", { name: /Concepts/i })).toBeDefined();
-    expect(screen.getByRole("link", { name: /System Design/i })).toBeDefined();
-    expect(screen.getByRole("link", { name: /Spark Lab/i })).toBeDefined();
-    expect(screen.getByRole("link", { name: /Coding Problems/i })).toBeDefined();
-    expect(screen.getByRole("link", { name: /Troubleshooting/i })).toBeDefined();
-    expect(screen.getByRole("link", { name: /Interview Questions/i })).toBeDefined();
+    expect(screen.getByRole("button", { name: /1 · Learn & Roadmaps/i })).toBeDefined();
+    expect(screen.getByRole("button", { name: /2 · Platforms & Engines/i })).toBeDefined();
+    expect(screen.getByRole("button", { name: /3 · Design & Practice/i })).toBeDefined();
+    expect(screen.getByRole("button", { name: /4 · Operate & Govern/i })).toBeDefined();
+    expect(screen.getByRole("button", { name: /5 · Interviews & Careers/i })).toBeDefined();
     expect(screen.getByRole("link", { name: /My Studio/i })).toBeDefined();
 
-    const sparkLabToggle = screen.getByRole("button", { name: /Show subsections for Spark Lab/i });
+    const platformsToggle = screen.getByRole("button", { name: /2 · Platforms & Engines/i });
     act(() => {
-      fireEvent.click(sparkLabToggle);
+      fireEvent.click(platformsToggle);
     });
-    expect(screen.getByRole("menuitem", { name: /Catalyst/i })).toBeDefined();
-    expect(screen.getByRole("menuitem", { name: /Simulator/i })).toBeDefined();
+    expect(screen.getByRole("link", { name: /Databricks/i })).toBeDefined();
+    expect(screen.getByRole("link", { name: /Apache Spark Lab/i })).toBeDefined();
   });
 
   it("renders AllPagesFooter with ordered 5-section directory and resource links", () => {
@@ -107,12 +112,11 @@ describe("Streamlined Navigation & Meaningful Bottom Page Notes", () => {
     expect(screen.getByText("Modern Data Engineer")).toBeDefined();
     expect(screen.getByText("2026 Edition")).toBeDefined();
     expect(screen.getByText(formatContentCount(CONTENT_COUNTS.searchDocuments))).toBeDefined();
-    expect(screen.getByText("Searchable Items")).toBeDefined();
-    expect(screen.getByText(`${CONTENT_COUNTS.whiteboards} Whiteboards`)).toBeDefined();
-    expect(screen.getByText(`${formatContentCount(CONTENT_COUNTS.companyProfiles)} Companies`)).toBeDefined();
-    expect(screen.getByText(`${formatContentCount(CONTENT_COUNTS.concepts)} Concepts`)).toBeDefined();
+    expect(screen.getByText(`${CONTENT_COUNTS.whiteboards} whiteboards`)).toBeDefined();
+    expect(screen.getByText(`${formatContentCount(CONTENT_COUNTS.companyProfiles)} companies`)).toBeDefined();
+    expect(screen.getByText(`${formatContentCount(CONTENT_COUNTS.concepts)} concepts`)).toBeDefined();
     expect(screen.getByRole("link", { name: "Repositories" })).toBeDefined();
-    expect(screen.getByRole("link", { name: "Security & Contact" })).toBeDefined();
+    expect(screen.getByRole("link", { name: "Security & Disclosure" })).toBeDefined();
 
     expect(screen.queryByText("Shortcuts:")).toBeNull();
   });

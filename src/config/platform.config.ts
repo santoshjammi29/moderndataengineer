@@ -89,7 +89,7 @@ export const PLATFORM_CONFIG = {
     guidedLearning: {
       title: "Guided Learning Roadmaps",
       path: "/guided-learning",
-      badge: `${CONTENT_COUNTS.guidedTracks} Tracks · ${CONTENT_COUNTS.learningPaths} Paths`,
+      badge: `${CONTENT_COUNTS.guidedTracks} Tracks, ${CONTENT_COUNTS.learningPaths} Paths`,
       description: `Structured progressive learning paths, ${CONTENT_COUNTS.deepDiveTopics} production deep dives, and ${CONTENT_COUNTS.sdlcControls} SDLC controls from foundations to principal architect.`,
     },
     sparkEngine: {
@@ -105,6 +105,52 @@ export const PLATFORM_CONFIG = {
       description: "Syntax, patterns, and best practices across PySpark, SQL, Delta Lake, and dbt with 250-DPI reference posters.",
     },
   },
+
+  // Canonical 5-Pillar + Workspace Information Architecture
+  pillars: [
+    {
+      id: "learn",
+      title: "1 · Learn & Roadmaps",
+      shortTitle: "Learn",
+      description: "Structured learning paths, core concepts, 1,200-topic curriculum, and delivery stages.",
+      primaryPath: "/guided-learning",
+    },
+    {
+      id: "platforms",
+      title: "2 · Platforms & Engines",
+      shortTitle: "Platforms",
+      description: "15 engineering hubs across cloud lakehouses & Azure SQL, SQL/Python/modeling/table formats, Spark/streaming/dbt/Airflow, and Power BI & governed AI.",
+      primaryPath: "/databricks",
+    },
+    {
+      id: "design",
+      title: "3 · Design & Practice",
+      shortTitle: "Design & Practice",
+      description: "System scenarios, distributed design, 75 whiteboards, stack compatibility, banking ALM architecture, polyglot coding drills, Databricks recipes, and 12 interactive labs.",
+      primaryPath: "/architecture",
+    },
+    {
+      id: "operate",
+      title: "4 · Operate & Govern",
+      shortTitle: "Operate & Govern",
+      description: "SEV-1 incident runbooks, DataOps SDLC, data contracts, Git/IaC automation, governance, FinOps, and HADR resilience.",
+      primaryPath: "/cheat-sheet",
+    },
+    {
+      id: "interviews",
+      title: "5 · Interviews & Careers",
+      shortTitle: "Interviews",
+      description: "Vetted Q&A bank, timed mock interviews, senior defense playbooks, and 156 enterprise company dossiers.",
+      primaryPath: "/qa-prep",
+    },
+    {
+      id: "workspace",
+      title: "Utilities & Resources",
+      shortTitle: "Workspace",
+      description: "Universal search, personal study studio, repository library, and responsible disclosure policy.",
+      primaryPath: "/studio",
+    },
+  ],
 
   // Difficulty Badges & Visual Colors
   difficultySpecs: {
