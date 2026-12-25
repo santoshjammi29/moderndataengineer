@@ -436,6 +436,298 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
     "docLink": "https://learn.microsoft.com/en-us/azure/data-factory/create-self-hosted-integration-runtime"
   },
   {
+    "id": "adf-infra-networking-security",
+    "title": "ADF Infrastructure, Networking & Zero-Trust Security",
+    "subtitle": "Managed VNet IR, Private Endpoints, HA SHIR Cluster, ExpressRoute, Key Vault & Bicep IaC",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/adf_infra_networking_security.webp",
+    "tags": [
+      "Azure Data Factory",
+      "Managed VNet",
+      "Private Endpoints",
+      "SHIR",
+      "ExpressRoute",
+      "Key Vault",
+      "Managed Identity",
+      "Bicep IaC"
+    ],
+    "description": "Concentric zero-trust network topology for Azure Data Factory separating the on-premises corporate zone, ADF Managed VNet Integration Runtime with Data Exfiltration Protection, and private-link cloud targets (Key Vault, ADLS Gen2, Databricks, and Azure SQL).",
+    "architectNotes": "Enterprise ADF factories must run with publicNetworkAccess disabled in UAT and PROD, Git binding restricted strictly to DEV, and all cloud legs routed through Managed Private Endpoints backed by privatelink.* DNS zones. On-premises SQL Server and ERP sources connect exclusively via a 2+ node active-active HA SHIR cluster over outbound TLS 443 through ExpressRoute—zero inbound firewall ports.",
+    "keyPoints": [
+      "Concentric Network Isolation: Separates on-prem sources, ADF Managed VNet IR (Data Exfiltration Protection ON), and private cloud targets with zero public IPs.",
+      "System-Assigned Managed Identity: Authenticates ADF to Key Vault, ADLS Gen2, Databricks, and Azure SQL with zero hardcoded keys or SAS tokens.",
+      "2-Node HA SHIR Cluster: VMSS Windows nodes (32 GB RAM) with active-active failover, DPAPI secret encryption at rest, and MaxConcurrentJobs caps to prevent OOM.",
+      "Managed Private Endpoints & DNS: Dedicated Private Endpoints for Key Vault, ADLS Gen2, Databricks Jobs 2.1 API, and Azure SQL watermark table resolved via privatelink.* DNS zones.",
+      "Bicep IaC Environment Guardrails: Provisions sub-nonprod and sub-prod deterministically with publicNetworkAccess: Disabled in UAT/PROD and Git repo binding only in DEV."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines ExpressRoute private peering, Managed VNet Data Exfiltration Protection policies, and Private DNS zone topology across subscriptions.",
+      "seniorDe": "Sizes HA SHIR VMSS nodes, tunes MaxConcurrentJobs, and validates end-to-end Managed PE approval states.",
+      "dataEngineer": "Authors Linked Services pointing to Key Vault secret names and Managed Identity auth rather than inline connection strings.",
+      "steward": "Audits zero-public-IP posture, TLS 1.2+/1.3 enforcement, and RBAC least-privilege assignments on Key Vault and ADLS Gen2.",
+      "businessAnalyst": "Confirms regulated ERP and payment data remains strictly inside approved private network boundaries and regions."
+    },
+    "technicalMechanisms": [
+      "Outbound-only TLS 443 relay over ExpressRoute to Azure Service Bus",
+      "Managed VNet Data Exfiltration Protection blocking unapproved target endpoints",
+      "Private DNS zone resolution (privatelink.*) mapping FQDNs to private IPs",
+      "DPAPI encryption at rest for SHIR node credentials"
+    ],
+    "failureModesAndTriage": [
+      "Managed PE Stuck in Pending: Private Endpoint created in ADF but not approved on target resource; approve the connection on Key Vault/ADLS/Databricks and verify privatelink DNS resolution.",
+      "SHIR OOM Under High Concurrency: Default concurrency exhausts 16 GB node RAM; scale to 2+ 32 GB nodes and cap MaxConcurrentJobs.",
+      "Public Network Access Denied (403): Target firewall blocks public routes; route Linked Service through Managed VNet IR."
+    ],
+    "governanceAndCompliance": [
+      "Zero hardcoded secrets, SAS tokens, or connection strings across all environments",
+      "publicNetworkAccess disabled in UAT and PROD factories via Bicep",
+      "Diagnostic logs forwarded to Azure Log Analytics for auditability"
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/azure/data-factory/managed-virtual-network-private-endpoint"
+  },
+  {
+    "id": "adf-config-cicd-deployment",
+    "title": "ADF Configuration, Git Integration & CI/CD Promotion",
+    "subtitle": "DEV-Only Git Binding, Global Parameters, Automated ARM Build & Zero-Manual-Publish Rollout",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/adf_config_cicd_deployment.webp",
+    "tags": [
+      "Azure Data Factory",
+      "CI/CD",
+      "Git Integration",
+      "ARM Templates",
+      "Global Parameters",
+      "OIDC",
+      "PrePostDeploymentScript"
+    ],
+    "description": "4-stage deterministic CI/CD promotion pipeline for Azure Data Factory covering DEV-only Git binding, automated npm validation and ARM export via @microsoft/azure-data-factory-utilities, Global Parameters overrides, OIDC authentication, and PrePostDeploymentScript.ps1 trigger lifecycle management.",
+    "architectNotes": "Only the DEV factory should bind to Git (with disablePublish: true to enforce CI-generated ARM templates over manual adf_publish clicks). UAT and PROD remain read-only in Studio, deploy via OIDC Workload Identity Federation, and wrap every ARM incremental release with PrePostDeploymentScript.ps1 to safely stop active triggers, apply overrides, restart triggers, and purge orphaned resources.",
+    "keyPoints": [
+      "DEV-Only Git Binding: feature/* branches merge via PR to main under /adf; UAT and PROD have no Git link and stay read-only.",
+      "Automated npm Build & Validation: @microsoft/azure-data-factory-utilities validates expressions pre-merge and exports ARMTemplateForFactory.json plus parameters JSON.",
+      "PrePostDeploymentScript.ps1 Hook: Stops active triggers before ARM incremental rollout, deploys templates with Global Parameter overrides, restarts triggers, and purges orphans.",
+      "Environment Parameterization: Global Parameters (env, adlsUrl, kvUrl, dbxHost) and arm-template-parameters-definition.json isolate env-specific endpoints without secrets in Git.",
+      "CAB Gate & Rollback: PROD promotion requires manual CAB approval and rolls back deterministically using the previous immutable ARM artifact."
+    ],
+    "personaBreakdown": {
+      "architect": "Enforces zero-manual-publish governance, OIDC Workload Identity Federation, and immutable artifact promotion across subscriptions.",
+      "seniorDe": "Maintains arm-template-parameters-definition.json, CI validation pipelines, and PrePostDeploymentScript.ps1 automation.",
+      "dataEngineer": "Develops pipelines in DEV feature branches, resolves PR validation errors, and parameterizes Linked Services for promotion.",
+      "steward": "Verifies zero secrets/SAS tokens exist in Git JSON or ARM parameter artifacts and enforces CAB approval evidence for PROD.",
+      "businessAnalyst": "Benefits from predictable release windows with automated trigger stop/start preventing duplicate or partial runs during deploys."
+    },
+    "technicalMechanisms": [
+      "@microsoft/azure-data-factory-utilities CLI validate and export commands",
+      "ARMTemplateForFactory.json incremental deployment mode",
+      "OIDC Workload Identity Federation eliminating long-lived service principal secrets",
+      "PowerShell trigger state reconciliation and orphan resource cleanup"
+    ],
+    "failureModesAndTriage": [
+      "Trigger Fails to Deploy or Stops After Release: Active trigger blocked ARM update; ensure PrePostDeploymentScript.ps1 runs pre- and post-deployment.",
+      "Broken Dynamic Expression in PROD: Expression syntax skipped manual review; enforce npm run build validate on every PR.",
+      "Environment Drift / Stale Assets: Manual edits in UAT/PROD Studio; remove Git binding and restrict Studio write RBAC outside DEV."
+    ],
+    "governanceAndCompliance": [
+      "Immutable ARM artifacts traced to Git commit SHAs and PR approvals",
+      "Manual CAB gate enforced before PROD deployment",
+      "Secrets fetched strictly from Azure Key Vault at runtime"
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/azure/data-factory/continuous-integration-delivery-improvements"
+  },
+  {
+    "id": "adf-features-patterns-matrix",
+    "title": "ADF Core Features, Trigger Types & Design Patterns",
+    "subtitle": "Metadata-Driven Framework, Building Blocks, Triggers & Compute Offloading Decisions",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/adf_features_patterns_matrix.webp",
+    "tags": [
+      "Azure Data Factory",
+      "Metadata-Driven",
+      "Triggers",
+      "Tumbling Window",
+      "Copy Activity",
+      "Mapping Data Flow",
+      "Design Patterns"
+    ],
+    "description": "Architectural blueprint summarizing ADF core building blocks (Linked Service -> Dataset -> Activity -> Pipeline), the metadata-driven ingestion framework, trigger selection matrix (Schedule, Tumbling Window, Event Grid), Copy Activity vs Mapping Data Flow trade-offs, and reusable production design patterns.",
+    "architectNotes": "Replace 200 copy-paste pipelines with 1 master and 1 generic child pipeline driven by a dbo.etl_watermark control table. Reserve ADF Copy Activity for high-speed EL ingestion and offload heavy Spark transformations to Azure Databricks or Fabric rather than paying Mapping Data Flow cluster spin-up tax for simple logic.",
+    "keyPoints": [
+      "Core Building Block Chain: Linked Service (connection + MI auth) -> Dataset (parameterized schema/path) -> Activity -> Pipeline using expressions like @pipeline().RunId, @item(), and @activity().",
+      "Metadata-Driven Pattern: Single master/child framework backed by dbo.etl_watermark—onboarding a new table is a single SQL INSERT with zero code deployments.",
+      "Trigger Selection Matrix: Schedule for simple wall-clock cron batch, Tumbling Window for contiguous time-slices/backfill/dependsOn, and Event Grid for low-latency blob arrival.",
+      "Copy Activity vs Mapping Data Flow: Copy Activity excels at low-cost bulk EL; offload complex transforms to Databricks/Fabric Spark to avoid MDF startup overhead and billing.",
+      "Reusable Patterns: Parent-child Execute Pipeline modularization, idempotent partition overwrites by run_id/window, audit logging hooks, and conditional watermark commits."
+    ],
+    "personaBreakdown": {
+      "architect": "Standardizes metadata-driven ingestion across teams and defines clear boundaries between ADF orchestration and Databricks/Fabric compute.",
+      "seniorDe": "Designs parameterized generic child pipelines, dynamic expression templates, and Tumbling Window dependency chains.",
+      "dataEngineer": "Onboards new source tables via control-table inserts and selects the right trigger type for each workload SLA.",
+      "steward": "Maintains centralized lineage and audit metadata inside dbo.etl_watermark and pipeline execution audit tables.",
+      "businessAnalyst": "Gains faster onboarding for new datasets without waiting on multi-sprint pipeline deployments."
+    },
+    "technicalMechanisms": [
+      "ADF Expression Language runtime evaluation (@pipeline().RunId, @concat(), @activity())",
+      "Tumbling Window state tracking, retry windows, and dependsOn chaining",
+      "Event Grid storage event subscription filtering by container and suffix",
+      "Dynamic parameterized dataset resolution against shared Linked Services"
+    ],
+    "failureModesAndTriage": [
+      "Pipeline Sprawl / Maintenance Debt: Per-table pipelines duplicate logic; consolidate into metadata-driven master/child framework.",
+      "Mapping Data Flow Cost Spike: Short frequent MDF runs pay repeated Spark spin-up overhead; switch to Copy + Databricks Job Clusters.",
+      "Missed Backfill Slices: Schedule trigger lacks contiguous window state; migrate time-windowed loads to Tumbling Window triggers."
+    ],
+    "governanceAndCompliance": [
+      "Centralized control table acts as single source of truth for active ingestion scope",
+      "On-Success and On-Failure stored proc audit hooks guarantee complete run traceability",
+      "Idempotent window writes enable safe regulatory restatements"
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/azure/data-factory/concepts-pipelines-activities"
+  },
+  {
+    "id": "adf-logical-execution-flow",
+    "title": "ADF Metadata-Driven Logical Execution Flow",
+    "subtitle": "End-to-End Runtime Sequence: Trigger -> Lookup -> ForEach -> Copy -> Poll -> Conditional Commit",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/adf_logical_execution_flow.webp",
+    "tags": [
+      "Azure Data Factory",
+      "Execution Flow",
+      "Watermark",
+      "ForEach",
+      "Until Poll",
+      "Idempotency",
+      "Error Handling"
+    ],
+    "description": "Step-by-step runtime execution flow for a production metadata-driven ADF pipeline: Trigger fires with @pipeline().RunId, Lookup reads active tables from dbo.etl_watermark, ForEach fans out parallel child pipelines, Copy writes Change Tracking / keyset slices to ADLS Gen2 Bronze Snappy Parquet, Databricks Jobs 2.1 executes with idempotency_token, Until polls runs/get, and watermark commits strictly on SUCCESS.",
+    "architectNotes": "Never advance the source watermark after Copy alone—commit the watermark strictly after the downstream lakehouse target confirms TERMINATED/SUCCESS via the Until polling loop. On any failure branch, transient faults retry automatically, errors write to Log Analytics / Audit DB, and alerts fire while the watermark stays intact for safe replay.",
+    "keyPoints": [
+      "Step 1-2 (Trigger & Lookup): Captures window_start/end and @pipeline().RunId token, then reads active tables (< 500 rows) from dbo.etl_watermark as a JSON config array.",
+      "Step 3-4 (ForEach & Copy): Parallel ForEach (batchCount: 10) invokes pl_ingest_table_generic to extract Change Tracking / keyset SQL slices (>= @last_lsn AND <= @upper_lsn) into ADLS Gen2 Snappy Parquet.",
+      "Step 5-6 (Databricks Trigger & Until Poll): Calls Jobs 2.1 runs/run-now with idempotency_token and polls runs/get every 30s until TERMINATED and result_state == SUCCESS.",
+      "Step 7 (Conditional Watermark Commit): Stored Proc advances the LSN watermark and logs row counts/duration ONLY after Step 6 succeeds.",
+      "Failure & Observability Lane: Never advances watermark on failure; retries transient faults (2-3x, 30s), writes RunId/errors to Log Analytics, and fires Azure Monitor alerts."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines end-to-end idempotency contracts and failure-isolation seams between ADF and Databricks.",
+      "seniorDe": "Tunes ForEach batchCount, Change Tracking slice predicates, and Until polling intervals/timeouts.",
+      "dataEngineer": "Implements child pipeline error paths, structured audit logging, and watermark commit stored procedures.",
+      "steward": "Audits row counts, duration, and LSN progression across every batch window for completeness guarantees.",
+      "businessAnalyst": "Relies on zero-silent-data-loss watermark gating to trust downstream dashboards and regulatory closes."
+    },
+    "technicalMechanisms": [
+      "Deterministic idempotency_token (@pipeline().RunId) preventing duplicate Databricks job runs",
+      "SQL Change Tracking / keyset range extraction eliminating offset-pagination drift",
+      "Asynchronous Jobs 2.1 runs/run-now + runs/get status polling inside Until loop",
+      "Strict conditional branching ensuring atomic watermark advancement"
+    ],
+    "failureModesAndTriage": [
+      "Premature Watermark Advance: Updating watermark after Copy before Databricks completes causes lost records on downstream failure; move commit strictly after Until SUCCESS check.",
+      "Hung Until Poll Loop: Databricks cluster hangs or API fails; configure explicit Until timeout (e.g., 2 hours) and break on non-retryable terminal states.",
+      "Duplicate Restatement Runs: Missing idempotency_token causes double execution on retry; always pass @pipeline().RunId."
+    ],
+    "governanceAndCompliance": [
+      "Complete audit log tying every batch window to source LSN, RunId, row count, and duration",
+      "Zero silent skips: failures explicitly alert via Azure Monitor (Teams / PagerDuty)"
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/azure/data-factory/tutorial-incremental-copy-multiple-tables-portal"
+  },
+  {
+    "id": "adf-known-blockers-service-limits",
+    "title": "ADF Known Blockers, Hard Service Limits & Triage",
+    "subtitle": "Official Quotas, Common Production Failure Modes & Verified Workarounds",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/adf_known_blockers_service_limits.webp",
+    "tags": [
+      "Azure Data Factory",
+      "Service Limits",
+      "Quotas",
+      "Troubleshooting",
+      "Lookup Limit",
+      "SHIR OOM",
+      "HTTP 429"
+    ],
+    "description": "Symptom-to-fix triage matrix covering official Azure Data Factory hard service limits and common production blockers: Lookup 5,000-row / 4 MB cap, 120 activities per pipeline, ForEach 50 batchCount / nesting restriction (100K items max), activity output/variable size caps, SHIR OutOfMemoryException, default timeouts (up to 7d max), Private Endpoint DNS traps, silent triggers after deploy, and HTTP 429 throttling.",
+    "architectNotes": "Design around ADF's hard control-plane limits upfront rather than discovering them during a month-end restatement. Never pass bulk rows through Lookup or pipeline variables—keep payloads as metadata pointers to ADLS Gen2, split complex pipelines before hitting 120 activities, and enforce explicit SLA timeouts on every activity.",
+    "keyPoints": [
+      "Lookup: Max 5,000 rows / 4 MB output JSON—filter the metadata table or offload large reads to Copy Activity or Azure Function paging.",
+      "Pipeline Activity Cap: Max 120 activities per pipeline (including inner container activities)—modularize via Execute Pipeline child pipelines.",
+      "ForEach Limits: Max 50 batchCount parallelism, up to 100,000 items, and no nested ForEach (nor inside If/Until)—wrap nested loops in a child Execute Pipeline.",
+      "Activity Output / Variable Size: Payloads exceeding 1-4 MB fail—pass ADLS Gen2 file paths/pointers rather than bulk data rows.",
+      "SHIR OOM & Default Timeouts: Cap MaxConcurrentJobs on 2+ node 32 GB HA clusters and override default timeouts (up to 7 days max) with explicit SLA windows (e.g., 0.02:00:00).",
+      "Operational Traps: Approve Managed PEs + verify privatelink DNS, restart triggers via PrePostDeploymentScript.ps1, and apply exponential retry backoff for HTTP 429 throttling."
+    ],
+    "personaBreakdown": {
+      "architect": "Establishes hard-limit review gates during design reviews before pipelines reach production.",
+      "seniorDe": "Triages SEV-1 SHIR OOMs, Lookup 4 MB crashes, and HTTP 429 rate-limit cascades under SLA pressure.",
+      "dataEngineer": "Refactors nested loops and oversized pipelines into modular child pipelines with explicit SLA timeouts.",
+      "steward": "Documents known platform quotas and runbook mitigations for operational readiness reviews.",
+      "businessAnalyst": "Understands SLA protection mechanisms preventing hung pipelines from silently delaying morning reports."
+    },
+    "technicalMechanisms": [
+      "Official ADF control-plane quotas (5,000 rows / 4 MB Lookup, 120 activities, 50 batchCount)",
+      "Managed Private Endpoint approval and privatelink DNS zone validation",
+      "Exponential retry backoff mitigating source DB and REST API HTTP 429 throttling"
+    ],
+    "failureModesAndTriage": [
+      "Lookup Truncated / >4 MB Error: Filter dbo.etl_watermark to active batch rows or replace Lookup with Copy Activity.",
+      "Nested ForEach Validation Error: Move inner loop into a separate child pipeline invoked via Execute Pipeline.",
+      "Post-Deploy Silent Trigger: Ensure PrePostDeploymentScript.ps1 restarts triggers after ARM incremental rollout."
+    ],
+    "governanceAndCompliance": [
+      "Explicit activity timeouts prevent runaway compute billing and silent SLA breaches",
+      "Operational triage runbooks standardized across on-call engineering teams"
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#azure-data-factory-limits"
+  },
+  {
+    "id": "adf-performance-tuning-settings",
+    "title": "ADF Performance Tuning, Settings & Recommendations",
+    "subtitle": "DIU Sizing, Copy Parallelism, Source Partitioning, Reliability Settings & FinOps Guardrails",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/adf_performance_tuning_settings.webp",
+    "tags": [
+      "Azure Data Factory",
+      "Performance Tuning",
+      "DIU",
+      "Copy Parallelism",
+      "Partitioning",
+      "Staged Copy",
+      "FinOps"
+    ],
+    "description": "4-tier Copy Throughput Priority Pyramid paired with a production recommended settings checklist covering Azure IR DIU sizing (2-256, cap 4-32), degreeOfCopyParallelism (4-16), source partitioning (Dynamic Range / Physical Partitions), staged copy, sink file sizing (128 MB-1 GB Snappy Parquet), retry policies, SLA timeouts, Secure Input/Output, and FinOps cost guardrails.",
+    "architectNotes": "Optimize from the base of the pyramid upward: source partitioning and incremental slicing deliver far greater ROI than blindly cranking DIUs. Cap DIUs to avoid runaway billing, target 128 MB-1 GB Snappy Parquet files to eliminate small-file overhead downstream, and offload Spark transforms to Databricks Job Clusters (cutting monthly ADF spend by ~85% in the FinScale story: $2.9K -> $420/mo).",
+    "keyPoints": [
+      "4-Tier Priority Pyramid: (1) Source Partitioning & Incremental -> (2) DIU & Copy Parallelism -> (3) Staged Copy (ADLS + Gzip/Snappy) -> (4) Binary Copy & Fault Tolerance.",
+      "DIU & Copy Parallelism: Azure IR supports 2-256 DIUs (recommend Auto or 4-32 cap); set degreeOfCopyParallelism to 4-16 matching source/sink capacity.",
+      "Sink File Size: Target 128 MB-1 GB Snappy Parquet files to prevent downstream Databricks/Fabric small-file problems.",
+      "Reliability Settings: Set retry 2-3x with 30s interval, explicit SLA activity timeout (e.g., 2h instead of 7d default), and Secure Input/Output enabled to mask tokens in run logs.",
+      "FinOps & Observability: Set Mapping Data Flow cluster TTL to 0-10 min or offload Spark to Databricks Job Clusters; alert in Log Analytics on SHIR CPU/RAM > 80%, copy queue time, and SLA breach."
+    ],
+    "personaBreakdown": {
+      "architect": "Sets FinOps guardrails, DIU caps, and compute-offload policy between ADF and Databricks.",
+      "seniorDe": "Benchmarks Dynamic Range partitioning, staged copy compression, and parallel copy throughput without saturating OLTP sources.",
+      "dataEngineer": "Applies recommended Retry, Timeout, Secure Input/Output, and Parquet sizing defaults across every pipeline template.",
+      "steward": "Enforces Secure Input/Output masking so credentials and bearer tokens never leak into pipeline monitoring logs.",
+      "businessAnalyst": "Benefits from faster, predictable ingestion SLAs at ~85% lower monthly platform spend."
+    },
+    "technicalMechanisms": [
+      "Dynamic Range and Physical Partitioned SQL reads parallelized across copy threads",
+      "Intermediate ADLS Gen2 staging with Gzip/Snappy compression minimizing WAN lock time",
+      "Secure Input / Secure Output log redaction in ADF monitoring plane",
+      "Azure Monitor / Log Analytics alerts on SHIR saturation and copy queue metrics"
+    ],
+    "failureModesAndTriage": [
+      "Runaway DIU Billing: Uncapped Auto DIU scales aggressively during backfill; set explicit upper cap (e.g., 4-32) per workload tier.",
+      "Downstream Spark Slowness: Thousands of tiny Parquet files written by high parallelism; tune sink block/file size to 128 MB-1 GB.",
+      "OLTP Source Blocking: Excessive parallel reads degrade production DB; enable RCSI/Change Tracking and cap degreeOfCopyParallelism."
+    ],
+    "governanceAndCompliance": [
+      "Secure Input/Output mandatory on activities handling API tokens or secrets",
+      "Cost monitoring and budget alerts tied to ADF DIU and MDF cluster utilization"
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/azure/data-factory/copy-activity-performance"
+  },
+  {
     "id": "kafka-event-streaming-pipeline",
     "title": "Real-Time Event Streaming & Kafka Architecture",
     "subtitle": "Distributed Broker Clusters, KRaft Consensus, Partitioning, and Consumer Rebalance Protocols",

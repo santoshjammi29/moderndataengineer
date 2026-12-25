@@ -32,7 +32,7 @@ export default function AzurePage() {
         secondaryLabel="Azure SQL Hub"
         kpis={[
           { label: "Azure Concepts", value: String(items.length) },
-          { label: "Whiteboards", value: "4" },
+          { label: "Whiteboards", value: "9" },
           { label: "Track Words", value: "73K" },
           { label: "Certifications", value: "DP-203 · DP-900" },
         ]}
@@ -61,6 +61,12 @@ export default function AzurePage() {
         ]}
         whiteboards={[
           { id: "adf_hybrid_architecture", title: "ADF Hybrid Ingestion Architecture", note: "SHIR, Private Link, watermarked loads, and ADLS Gen2." },
+          { id: "adf_infra_networking_security", title: "ADF Infra, Networking & Zero-Trust", note: "Managed VNet IR, Private Endpoints, HA SHIR, Key Vault & Bicep IaC." },
+          { id: "adf_config_cicd_deployment", title: "ADF Config, Git & CI/CD Promotion", note: "DEV-only Git binding, npm ARM build, Global Params & PrePostDeploymentScript." },
+          { id: "adf_features_patterns_matrix", title: "ADF Features, Triggers & Patterns", note: "Building blocks, metadata-driven framework, triggers & Copy vs MDF." },
+          { id: "adf_logical_execution_flow", title: "ADF Logical Execution Flow", note: "Trigger, Lookup, ForEach, Copy, Databricks Poll & conditional commit." },
+          { id: "adf_known_blockers_service_limits", title: "ADF Known Blockers & Service Limits", note: "Lookup 5K/4 MB, 120 activities, ForEach 50/nesting, SHIR OOM & triage." },
+          { id: "adf_performance_tuning_settings", title: "ADF Performance Tuning & Settings", note: "DIU sizing (2–256), parallelism, partitioning, retries & FinOps." },
           { id: "azure_sql_service_tiers_architecture", title: "Azure SQL Service Tiers", note: "General Purpose, Business Critical, and Hyperscale." },
           { id: "azure_sql_security_zero_trust_governance", title: "Azure SQL Zero Trust Governance", note: "Entra ID auth, Always Encrypted, and Private Endpoints." },
         ]}
