@@ -59,7 +59,7 @@ export function ThemedWebpImage({
         )}
       >
         <div className="flex items-center gap-2 text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
-          <ImageIcon size={14} className="shrink-0 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+          <ImageIcon size={14} className="shrink-0 text-sky-600 dark:text-sky-400 e-ink:text-[#111111]" aria-hidden="true" />
           <span>{kindLabel}</span>
         </div>
 
@@ -75,7 +75,7 @@ export function ThemedWebpImage({
             href={asset.blobUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold transition-colors shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold transition-colors shadow-xs e-ink:bg-[#111111] e-ink:hover:bg-[#2b2b2b] e-ink:text-white e-ink:border e-ink:border-[#111111]"
           >
             <ExternalLink size={13} aria-hidden="true" />
             <span>View .webp on GitHub</span>

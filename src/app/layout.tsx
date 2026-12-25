@@ -242,7 +242,7 @@ export default function RootLayout({
 
           {/* Toast notifications */}
           <Toaster
-            position="bottom-right"
+            position="top-right"
             toastOptions={{
               className: "mineral-surface glass-card",
               style: {

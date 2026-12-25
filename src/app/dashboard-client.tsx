@@ -60,7 +60,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
     linkLabel: "DataOps & Ingestion",
     diagramId: "lakehouse-ingestion-autoloader",
     icon: Zap,
-    badgeClass: "bg-indigo-700 text-white",
+    badgeClass: "bg-indigo-700 text-white e-ink:bg-[#111111] e-ink:text-white e-ink:border e-ink:border-white/30",
   },
   {
     id: "bronze",
@@ -74,7 +74,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
     linkLabel: "Storage Whiteboards",
     diagramId: "delta-lake-under-the-hood",
     icon: Database,
-    badgeClass: "bg-amber-700 text-white",
+    badgeClass: "bg-amber-700 text-white e-ink:bg-[#111111] e-ink:text-white e-ink:border e-ink:border-white/30",
   },
   {
     id: "silver",
@@ -88,7 +88,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
     linkLabel: "Silver Code Drills",
     diagramId: "databricks-medallion-pipeline",
     icon: Code2,
-    badgeClass: "bg-sky-700 text-white",
+    badgeClass: "bg-sky-700 text-white e-ink:bg-[#111111] e-ink:text-white e-ink:border e-ink:border-white/30",
   },
   {
     id: "gold",
@@ -102,7 +102,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
     linkLabel: "SQL & Modeling",
     diagramId: "kimball-dimensional-star-schema",
     icon: Layers,
-    badgeClass: "bg-emerald-700 text-white",
+    badgeClass: "bg-emerald-700 text-white e-ink:bg-[#111111] e-ink:text-white e-ink:border e-ink:border-white/30",
   },
   {
     id: "serve",
@@ -116,7 +116,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
     linkLabel: "System Designs",
     diagramId: "fabric-onelake-direct-lake-architecture",
     icon: BarChart3,
-    badgeClass: "bg-purple-700 text-white",
+    badgeClass: "bg-purple-700 text-white e-ink:bg-[#111111] e-ink:text-white e-ink:border e-ink:border-white/30",
   },
 ];
 
