@@ -5772,5 +5772,96 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
       "End-to-end encryption and Purview lineage coverage across mirrored and streamed sources"
     ],
     "docLink": "https://learn.microsoft.com/en-us/fabric/database/mirrored-database/overview"
+  },
+  {
+    "id": "databricks-system-tables-finops-observability",
+    "title": "Databricks System Tables: FinOps & Observability",
+    "subtitle": "Account-Wide system.* Catalog · Indefinite Billing Retention · 395-Day Query, Job & Audit Logs",
+    "category": "Governance & Security",
+    "image": "/diagrams/databricks_system_tables_finops_observability.webp",
+    "tags": [
+      "Databricks",
+      "System Tables",
+      "FinOps",
+      "Unity Catalog",
+      "Observability",
+      "Audit Logs",
+      "Lineage"
+    ],
+    "description": "Account-wide hub-and-spoke observability blueprint centered on Unity Catalog's `system` catalog spanning FinOps cost attribution (`system.billing.usage`, `list_prices`), SQL/compute telemetry (`system.query.history`, `compute.*`), Lakeflow job run timelines, and security audit/column lineage tables.",
+    "architectNotes": "Eliminate fragile manual log-shipping pipelines by querying Unity Catalog's governed `system.*` Delta tables directly. Join `system.billing.usage` (retained indefinitely) with `system.billing.list_prices` and `system.query.history` (395d default) to power exact workspace/tag chargeback in Lakeview FinOps dashboards.",
+    "keyPoints": [
+      "Central `system` Catalog: Account-wide governed Delta tables with retention configurable 30–3,650 days by Account Admin.",
+      "FinOps & Cost Attribution: `system.billing.usage` (indefinite retention) joined to `system.billing.list_prices` yields exact $ chargeback by SKU, workspace, and custom_tags.",
+      "SQL & Compute Telemetry: `system.query.history` (395d default) tracks duration, spill bytes, and warehouse_id alongside `system.compute.clusters / warehouses`.",
+      "Lakeflow Job & Pipeline Runs: `system.lakeflow.job_run_timeline` (395d default) catches SLA drift and retry storms across workspaces.",
+      "Security Audit & Lineage: `system.access.audit` and `system.access.column_lineage` (395d default) deliver end-to-end table/column impact graphs."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines account-wide FinOps tagging standards, system-table retention policies, and centralized chargeback views.",
+      "seniorDe": "Builds Lakeview dashboards joining `billing.usage`, `list_prices`, and `query.history` to isolate top cost drivers.",
+      "dataEngineer": "Monitors `lakeflow.job_run_timeline` for queue waits, task duration regressions, and retry storms.",
+      "steward": "Audits `system.access.audit` and `column_lineage` for compliance investigations and impact analysis.",
+      "businessAnalyst": "Reviews transparent per-domain compute spend and SLA reliability metrics."
+    },
+    "technicalMechanisms": [
+      "Account-wide Delta system schemas managed natively by Unity Catalog",
+      "Temporal SKU join between `billing.usage` and `billing.list_prices` for dollar attribution",
+      "Configurable retention policy (30–3,650 days; billing indefinite)"
+    ],
+    "failureModesAndTriage": [
+      "Unattributed DBU Spend: Missing `custom_tags` on clusters/warehouses; enforce cluster policy tagging rules.",
+      "Unexpected Cost Spike: Join `billing.usage` with `query.history` and `job_run_timeline` to pinpoint runaway SQL or retry storms."
+    ],
+    "governanceAndCompliance": [
+      "Read access gated strictly via Unity Catalog permissions on `system.*` schemas",
+      "395-day default audit and column-lineage trail satisfying enterprise compliance reviews"
+    ],
+    "docLink": "https://docs.databricks.com/en/admin/system-tables/index.html"
+  },
+  {
+    "id": "duckdb-clickhouse-trino-olap-engines",
+    "title": "Modern OLAP Engines: DuckDB vs. ClickHouse vs. Trino",
+    "subtitle": "In-Process Vectorized · Real-Time MergeTree · Distributed Federated MPP SQL",
+    "category": "Compute & Optimization",
+    "image": "/diagrams/duckdb_clickhouse_trino_olap_engines.webp",
+    "tags": [
+      "DuckDB",
+      "ClickHouse",
+      "Trino",
+      "OLAP",
+      "MergeTree",
+      "Apache Arrow",
+      "Federated SQL"
+    ],
+    "description": "3-column architectural comparison of modern OLAP engines—DuckDB (embedded single-node vectorized C++ with zero-copy Arrow IPC), ClickHouse (real-time MergeTree serving with `index_granularity = 8192`), and Trino (distributed federated MPP SQL over Iceberg/Delta/Postgres/Kafka).",
+    "architectNotes": "Pick the simplest OLAP engine that matches your latency and scale envelope: embedded <1 TB local/CI analytics -> DuckDB; sub-second high-QPS user-facing dashboards -> ClickHouse; federated interactive SQL across PB-scale heterogeneous lakes -> Trino.",
+    "keyPoints": [
+      "DuckDB (In-Process OLAP): Embedded single-node C++ vectorized engine with zero-copy Apache Arrow IPC and direct Parquet/Iceberg scan (best for 10 GB–1 TB).",
+      "ClickHouse (Real-Time Serving): Native MergeTree immutable parts with sparse primary index (`index_granularity = 8192` rows) delivering sub-100ms high-QPS aggregations.",
+      "Trino (Federated MPP SQL): Coordinator + stateless Workers with zero native storage querying Iceberg, Delta, Postgres, and Kafka in place.",
+      "Clear Trade-Offs: DuckDB is RAM/local-disk bound; ClickHouse shines for user-facing analytics/logs; Trino spills on huge shuffles and is not for sub-50ms OLTP APIs."
+    ],
+    "personaBreakdown": {
+      "architect": "Selects the right OLAP serving engine per workload latency, QPS, storage ownership, and operational budget.",
+      "seniorDe": "Optimizes ClickHouse MergeTree ordering keys, DuckDB zero-copy Arrow pipelines, and Trino worker memory/connector pushdown.",
+      "dataEngineer": "Uses DuckDB for fast local/CI validation, ClickHouse Materialized Views for serving, and Trino for cross-source federation.",
+      "steward": "Tracks unified access control across federated Trino catalogs and analytical serving tiers.",
+      "businessAnalyst": "Gets sub-second dashboards and interactive cross-source SQL exploration without copying data unnecessarily."
+    },
+    "technicalMechanisms": [
+      "Zero-copy Apache Arrow IPC memory sharing in DuckDB",
+      "ClickHouse MergeTree sparse primary index (`index_granularity = 8192`)",
+      "Trino distributed Coordinator/Worker MPP execution with connector predicate pushdown"
+    ],
+    "failureModesAndTriage": [
+      "Trino Query Fails OOM on Giant Join: Broadcast join or skew exceeds worker memory; enable spilling or pre-aggregate upstream.",
+      "ClickHouse Slow Point Lookup / Too Many Parts: Poor `ORDER BY` key or excessive small inserts; batch inserts and align sort key with filter predicates."
+    ],
+    "governanceAndCompliance": [
+      "Read-only federated SQL prevents accidental mutations on operational source systems",
+      "Column-level RBAC enforced via Trino Ranger/OPA or serving-layer views"
+    ],
+    "docLink": "https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/mergetree"
   }
 ];

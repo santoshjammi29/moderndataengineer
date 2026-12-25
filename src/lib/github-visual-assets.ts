@@ -1,6 +1,6 @@
 /**
  * Canonical GitHub repository URL resolver for repository-hosted visual assets
- * (114 hand-drawn Whiteboard Architecture Blueprints and 37 Visual Cheatsheet Posters/Pages).
+ * (116 hand-drawn Whiteboard Architecture Blueprints and 37 Visual Cheatsheet Posters/Pages).
  *
  * All .webp visual assets are hosted exclusively in GitHub repositories
  * (never published to public/, Cloudflare Static Assets, or R2).
@@ -47,7 +47,7 @@ export const GITHUB_VISUAL_REPOS = {
 
 export const VISUAL_ATLAS_REPO_LINKS = [
   {
-    name: "Whiteboard Blueprints (114 WebP)",
+    name: "Whiteboard Blueprints (116 WebP)",
     repo: "santoshjammi29/moderndataengineer",
     path: "assets/whiteboards",
     url: GITHUB_VISUAL_REPOS.hub.whiteboardsDirUrl,

@@ -78,7 +78,7 @@ describe("Whiteboard Learning Data & Architecture", () => {
     const compute = getCategoryById("compute-optimization");
     expect(compute).toBeDefined();
     expect(compute?.title).toBe("Compute & Optimization");
-    expect(compute?.diagrams.length).toBe(24);
+    expect(compute?.diagrams.length).toBe(25);
 
     const storage = getCategoryById("storage-engine");
     expect(storage).toBeDefined();
