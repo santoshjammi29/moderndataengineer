@@ -32,7 +32,7 @@ export default function ResiliencePage() {
         secondaryLabel="Security Hub"
         kpis={[
           { label: "Resilience Concepts", value: String(items.length) },
-          { label: "Whiteboards", value: "4" },
+          { label: "Whiteboards", value: "5" },
           { label: "JSON Mentions", value: "1,653" },
           { label: "Focus", value: "RPO · RTO · HA" },
         ]}
@@ -64,6 +64,7 @@ export default function ResiliencePage() {
           { id: "distributed_systems_resilience_architecture", title: "Distributed Systems Resilience", note: "Retries, circuit breakers, rate limits, and bulkheads." },
           { id: "lakehouse_bcdr_failover_architecture", title: "Lakehouse BCDR Failover", note: "Cross-region catalog, storage, and compute recovery." },
           { id: "bcdr_active_passive_rpo_rto_tiers", title: "BCDR Active-Passive RPO/RTO Tiers", note: "Tiered recovery objectives, geo-failover, and split-brain fencing." },
+          { id: "adls-gen2-throughput-throttling-security", title: "ADLS Gen2 Scale Limits & 503 Throttling Triage", note: "60 Gbps / 20k req/s bounds, hotspot mitigation, exponential backoff, and Private Link." },
         ]}
         resources={[
           { kind: "Runbook", label: "BCDR & Geo-Replication Failover Runbook", href: "https://github.com/santoshjammi29/data-engineering-handbook/blob/main/databricks/azure-reference/runbooks/05_bcdr_and_cross_region_geo_replication_failover.md" },

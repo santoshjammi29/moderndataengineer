@@ -17,6 +17,7 @@ import {
   Sparkles,
   Terminal,
 } from "lucide-react";
+import { TOTAL_WHITEBOARDS_COUNT } from "@/data/whiteboards-learning-data";
 
 export interface PythonFollowUp {
   level?: string;
@@ -268,7 +269,7 @@ export function PythonClient({ drills }: { drills: PythonDrill[] }) {
               href="/whiteboards"
               className="inline-flex items-center gap-1 text-xs font-medium text-[var(--primary)] hover:underline"
             >
-              All 95 whiteboards <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              All {TOTAL_WHITEBOARDS_COUNT} whiteboards <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">

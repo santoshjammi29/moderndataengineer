@@ -32,7 +32,7 @@ export default function TableFormatsPage() {
         secondaryLabel="Architecture Hub"
         kpis={[
           { label: "Format Concepts", value: String(items.length) },
-          { label: "Whiteboards", value: "4" },
+          { label: "Whiteboards", value: "6" },
           { label: "Dedicated PDF", value: "1 Guide" },
           { label: "Databricks Tests", value: "36" },
         ]}
@@ -49,6 +49,9 @@ export default function TableFormatsPage() {
           { id: "delta_lake_mechanism", title: "Delta Lake Transaction Mechanism", note: "Log commits, checkpoints, and optimistic concurrency." },
           { id: "delta_lake_vs_iceberg_architecture", title: "Delta Lake vs Apache Iceberg", note: "Metadata trees, catalogs, and ecosystem trade-offs." },
           { id: "delta_liquid_clustering_vs_zorder", title: "Liquid Clustering vs Z-Order", note: "Incremental compaction and data skipping." },
+          { id: "snowflake-snowpipe-dynamic-tables-iceberg", title: "Snowflake Ingestion, Dynamic Tables & Iceberg", note: "Snowflake-managed vs external Apache Iceberg & Polaris open catalog." },
+          { id: "adls-gen2-hns-storage-architecture", title: "ADLS Gen2 HNS Storage Architecture", note: "Atomic O(1) directory renames, POSIX ACLs, and lifecycle tiering for lakehouse commits." },
+          { id: "oltp-vs-edw-lake-lakehouse-architecture", title: "OLTP vs. EDW vs. Data Lake vs. Lakehouse", note: "Storage layouts, ACID transaction logs, and open multi-engine convergence." },
         ]}
         conceptsHeading="Table Format Concepts"
         items={items}

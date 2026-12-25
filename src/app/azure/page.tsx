@@ -32,7 +32,7 @@ export default function AzurePage() {
         secondaryLabel="Azure SQL Hub"
         kpis={[
           { label: "Azure Concepts", value: String(items.length) },
-          { label: "Whiteboards", value: "9" },
+          { label: "Whiteboards", value: "11" },
           { label: "Track Words", value: "73K" },
           { label: "Certifications", value: "DP-203 · DP-900" },
         ]}
@@ -60,6 +60,8 @@ export default function AzurePage() {
           },
         ]}
         whiteboards={[
+          { id: "adls-gen2-hns-storage-architecture", title: "ADLS Gen2 Architecture: HNS, POSIX ACLs & Lifecycle", note: "Hierarchical namespace O(1) rename, abfss:// 4 MB increments, 32-ACL limit, and storage tiers." },
+          { id: "adls-gen2-throughput-throttling-security", title: "ADLS Gen2 Scale Limits, 503 Throttling & Zero Trust", note: "60 Gbps ingress, 20k–40k req/s limits, hotspot triage, Private Link, and Entra OAuth2." },
           { id: "adf_hybrid_architecture", title: "ADF Hybrid Ingestion Architecture", note: "SHIR, Private Link, watermarked loads, and ADLS Gen2." },
           { id: "adf_infra_networking_security", title: "ADF Infra, Networking & Zero-Trust", note: "Managed VNet IR, Private Endpoints, HA SHIR, Key Vault & Bicep IaC." },
           { id: "adf_config_cicd_deployment", title: "ADF Config, Git & CI/CD Promotion", note: "DEV-only Git binding, npm ARM build, Global Params & PrePostDeploymentScript." },

@@ -122,7 +122,11 @@ export function WhiteboardsClient() {
     const diagramParam = rawDiagramParam ? DIAGRAM_ALIAS_MAP[rawDiagramParam] || rawDiagramParam : null;
     if (diagramParam) {
       for (const category of WHITEBOARD_CATEGORIES) {
-        const found = category.diagrams.find((d) => d.id === diagramParam);
+        const found = category.diagrams.find(
+          (d) =>
+            d.id === diagramParam ||
+            d.image.replace(/^\/diagrams\//, "").replace(/\.webp$/, "") === diagramParam
+        );
         if (found) {
           setSelectedCatId(category.id);
           setActiveTab("diagrams");

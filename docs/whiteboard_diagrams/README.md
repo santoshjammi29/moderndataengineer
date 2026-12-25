@@ -1,6 +1,6 @@
 # Modern Data Platform & Lakehouse Architecture Whiteboard Blueprints
 
-> **Repository Master Index**: 95 architect-grade, hand-drawn digital whiteboard schematics across 12 enterprise domains with 2x2 visual blueprint grids, 5-role persona breakdowns, engine-level mechanisms, failure mode playbooks, and primary documentation links.
+> **Repository Master Index**: 107 architect-grade, hand-drawn digital whiteboard schematics across 13 enterprise domains with 2x2 visual blueprint grids, 5-role persona breakdowns, engine-level mechanisms, failure mode playbooks, and primary documentation links.
 > 
 > 📘 **Complete Handbook Blueprints (20 Pillars & 8 Playbooks)**: See [`handbook_whiteboard_blueprints.md`](./handbook_whiteboard_blueprints.md) for the end-to-end Dual-Plane & 3-Panel Mermaid whiteboard diagrams covering all 20 Knowledge Pillars and 8 Playbooks from the [Data Engineering Interview Handbook](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/interview-preparation).
 
@@ -21,6 +21,7 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
 - [Spark & Databricks Production Diagnostics (7 Blueprints)](#spark-databricks-production-diagnostics)
 - [Python Full-Stack & Banking Platform (4 Blueprints)](#python-full-stack-banking-platform)
 - [SQL, Azure SQL, Fabric, Governance & DevOps Expansion (20 Blueprints)](#sql-azure-sql-fabric-governance-devops-expansion)
+- [ADF, Snowflake, ADLS Gen2 & Lakehouse Expansion (12 Blueprints)](#adf-snowflake-adls-gen2-lakehouse-expansion)
 
 ---
 
@@ -3800,6 +3801,62 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
 ### 20. Unity Catalog RLS, CLS & Lineage
 - **File**: [`assets/whiteboards/unity_catalog_rls_cls_lineage.webp`](../../assets/whiteboards/unity_catalog_rls_cls_lineage.webp)
 - **Scope**: Row filters, column masks, 3-level namespace privileges, external locations, and automated column-level lineage.
+
+[Top of Catalog](#domain-table-of-contents)
+
+---
+
+<a id="adf-snowflake-adls-gen2-lakehouse-expansion"></a>
+## ADF, Snowflake, ADLS Gen2 & Lakehouse Expansion
+*12 Canonical Architecture Blueprints synchronized with `data-engineering-handbook/assets/whiteboards/`*
+
+### 1. ADF Infrastructure, Networking & Zero-Trust Security
+- **File**: [`assets/whiteboards/adf_infra_networking_security.webp`](../../assets/whiteboards/adf_infra_networking_security.webp)
+- **Scope**: Managed VNet IR, Private Endpoints, HA Self-Hosted Integration Runtime (SHIR), ExpressRoute, Key Vault Managed Identity, and Bicep IaC.
+
+### 2. ADF Configuration, Git Integration & CI/CD Promotion
+- **File**: [`assets/whiteboards/adf_config_cicd_deployment.webp`](../../assets/whiteboards/adf_config_cicd_deployment.webp)
+- **Scope**: DEV-only Git binding, Global Parameters, automated ARM template npm validation/build, OIDC, and `PrePostDeploymentScript`.
+
+### 3. ADF Core Features, Trigger Types & Design Patterns
+- **File**: [`assets/whiteboards/adf_features_patterns_matrix.webp`](../../assets/whiteboards/adf_features_patterns_matrix.webp)
+- **Scope**: Linked Service → Dataset → Activity → Pipeline hierarchy, metadata-driven control tables, Tumbling Window vs Event triggers, and Copy vs Mapping Data Flow offloading.
+
+### 4. ADF Metadata-Driven Logical Execution Flow
+- **File**: [`assets/whiteboards/adf_logical_execution_flow.webp`](../../assets/whiteboards/adf_logical_execution_flow.webp)
+- **Scope**: End-to-end runtime sequence from Trigger (`@pipeline().RunId`) through Lookup watermark, ForEach parallelism, Copy, Databricks Until poll, and conditional commit.
+
+### 5. ADF Known Blockers, Hard Service Limits & Triage
+- **File**: [`assets/whiteboards/adf_known_blockers_service_limits.webp`](../../assets/whiteboards/adf_known_blockers_service_limits.webp)
+- **Scope**: Official ADF limits (Lookup 5,000 rows / 4 MB, 120 activities/pipeline, ForEach 50 batchCount & nesting limits), SHIR memory OOM, HTTP 429 throttling, and triage fixes.
+
+### 6. ADF Performance Tuning, Settings & Recommendations
+- **File**: [`assets/whiteboards/adf_performance_tuning_settings.webp`](../../assets/whiteboards/adf_performance_tuning_settings.webp)
+- **Scope**: 4-tier Copy Throughput Pyramid covering Azure IR DIU sizing (2–256), `parallelCopies`, source partitioning, staged copy, retry policies, and FinOps guardrails.
+
+### 7. Snowflake Architecture: Storage, Compute & Caching
+- **File**: [`assets/whiteboards/snowflake_architecture_virtual_warehouses.webp`](../../assets/whiteboards/snowflake_architecture_virtual_warehouses.webp)
+- **Scope**: Decoupled 3-layer architecture (Cloud Services, Virtual Warehouses XS–6XL with 60s min + per-sec billing, 50–500 MB micro-partitions), 24h Result Cache, Local SSD Cache, and Zero-Copy Clones.
+
+### 8. Snowflake Ingestion, Dynamic Tables & Iceberg
+- **File**: [`assets/whiteboards/snowflake_snowpipe_dynamic_tables_iceberg.webp`](../../assets/whiteboards/snowflake_snowpipe_dynamic_tables_iceberg.webp)
+- **Scope**: Snowpipe vs Snowpipe Streaming, Streams & Tasks vs declarative Dynamic Tables (`TARGET_LAG` / `DOWNSTREAM`), Snowflake-managed vs Apache Iceberg / Polaris, Time Travel (0–90d Enterprise+), and Fail-safe (7d).
+
+### 9. Snowflake Snowpark, Horizon Governance & FinOps
+- **File**: [`assets/whiteboards/snowflake_snowpark_finops_governance.webp`](../../assets/whiteboards/snowflake_snowpark_finops_governance.webp)
+- **Scope**: Snowpark Python pushdown and `SECURE UDF` sandbox, Horizon Dynamic Data Masking & Row Access Policies, Resource Monitors (`NOTIFY` / `SUSPEND` / `SUSPEND_IMMEDIATE`), and 365-day `ACCOUNT_USAGE`.
+
+### 10. ADLS Gen2 Architecture: HNS, POSIX ACLs & Lifecycle
+- **File**: [`assets/whiteboards/adls_gen2_hns_storage_architecture.webp`](../../assets/whiteboards/adls_gen2_hns_storage_architecture.webp)
+- **Scope**: Hierarchical Namespace (`abfss://`) atomic `O(1)` rename vs flat Blob (`wasbs://`), 4–100 MB blocks & 4 MB metering, RBAC-then-POSIX ACL order (32 Access + 32 Default ACL cap), Hot/Cool/Cold/Archive lifecycle tiers, and WORM immutability.
+
+### 11. ADLS Gen2 Scale Limits, 503 Throttling & Zero Trust
+- **File**: [`assets/whiteboards/adls_gen2_throughput_throttling_security.webp`](../../assets/whiteboards/adls_gen2_throughput_throttling_security.webp)
+- **Scope**: Default GPv2 limits (60 Gbps ingress / 50 Gbps egress / 20k–40k req/s), HTTP 503 hotspot & small-file triage, ABFS exponential backoff + jitter, Private Endpoint (`privatelink.dfs.core.windows.net`), Entra ID OAuth2 (`disallowSharedKeyAccess = true`), and Key Vault CMK.
+
+### 12. OLTP vs. Data Warehouse vs. Data Lake vs. Lakehouse
+- **File**: [`assets/whiteboards/oltp_vs_edw_lake_lakehouse_architecture.webp`](../../assets/whiteboards/oltp_vs_edw_lake_lakehouse_architecture.webp)
+- **Scope**: Four-column architecture comparison across row-oriented 3NF OLTP (`<10 ms`), proprietary columnar EDW, schema-on-read Data Lake, and Open Data Lakehouse (Parquet + Delta/Iceberg ACID logs + Unity Catalog/Horizon).
 
 [Top of Catalog](#domain-table-of-contents)
 

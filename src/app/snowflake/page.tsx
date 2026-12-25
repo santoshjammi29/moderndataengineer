@@ -36,7 +36,7 @@ export default function SnowflakePage() {
         secondaryLabel="Databricks Hub"
         kpis={[
           { label: "Multi-Cloud Concepts", value: String(items.length) },
-          { label: "Whiteboards", value: "3" },
+          { label: "Whiteboards", value: "6" },
           { label: "Cloud Platforms", value: "Snowflake · AWS · GCP" },
           { label: "Exam Alignment", value: "DEA-C01 · SnowPro" },
         ]}
@@ -99,6 +99,21 @@ export default function SnowflakePage() {
           },
         ]}
         whiteboards={[
+          {
+            id: "snowflake-architecture-virtual-warehouses",
+            title: "Snowflake Architecture: Storage, Compute & Caching",
+            note: "Decoupled 3-layer design, 50–500 MB micro-partitions, and multi-cluster autoscaling.",
+          },
+          {
+            id: "snowflake-snowpipe-dynamic-tables-iceberg",
+            title: "Snowflake Ingestion, Dynamic Tables & Iceberg",
+            note: "Snowpipe vs Streaming, declarative TARGET_LAG, Time Travel (90d), and Fail-Safe (7d).",
+          },
+          {
+            id: "snowflake-snowpark-finops-governance",
+            title: "Snowflake Snowpark, Horizon Governance & FinOps",
+            note: "Python pushdown sandbox, dynamic masking/row policies, Resource Monitors, and ACCOUNT_USAGE.",
+          },
           {
             id: "open-table-formats-lakehouse",
             title: "Open Table Formats & Lakehouse Architecture",
