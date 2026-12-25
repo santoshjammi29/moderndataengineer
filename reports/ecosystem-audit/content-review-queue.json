@@ -1,0 +1,2904 @@
+{
+  "generatedAt": "2026-12-25T03:46:54.592562+00:00",
+  "sourceFile": "src/data/json/data_architecture.json",
+  "summary": {
+    "totalRecords": 3466,
+    "recordsWithCodeBlocks": 2801,
+    "uniqueExactCodeHashes": 988,
+    "uniqueNormalizedCodeHashes": 323,
+    "uniquePythonAstHashes": 224,
+    "astParsedOk": 2655,
+    "astSyntaxErrors": 146,
+    "recordsInNormalizedClustersGe10": 2296,
+    "recordsInAstClustersGe10": 2326,
+    "flaggedNeedsCorrection": 2326,
+    "flaggedNeedsReview": 356,
+    "lowQuestionRelevanceLt025": 98,
+    "remediatedVerified": 2
+  },
+  "topNormalizedClusters": [
+    {
+      "hash": "27be8d58570b",
+      "count": 400,
+      "sampleIds": [
+        "arch-p5-t81-001",
+        "arch-p5-t81-002",
+        "arch-p5-t81-003",
+        "arch-p5-t81-004",
+        "arch-p5-t81-005"
+      ]
+    },
+    {
+      "hash": "288bcb84b2a1",
+      "count": 400,
+      "sampleIds": [
+        "arch-p4-t61-001",
+        "arch-p4-t61-002",
+        "arch-p4-t61-003",
+        "arch-p4-t61-004",
+        "arch-p4-t61-005"
+      ]
+    },
+    {
+      "hash": "99f07eb084a0",
+      "count": 400,
+      "sampleIds": [
+        "arch-p6-t101-001",
+        "arch-p6-t101-002",
+        "arch-p6-t101-003",
+        "arch-p6-t101-004",
+        "arch-p6-t101-005"
+      ]
+    },
+    {
+      "hash": "f14991299ebe",
+      "count": 399,
+      "sampleIds": [
+        "arch-p2-t21-001",
+        "arch-p2-t21-002",
+        "arch-p2-t21-003",
+        "arch-p2-t21-004",
+        "arch-p2-t21-005"
+      ]
+    },
+    {
+      "hash": "fb7edba931a8",
+      "count": 399,
+      "sampleIds": [
+        "arch-p3-t41-001",
+        "arch-p3-t41-002",
+        "arch-p3-t41-003",
+        "arch-p3-t41-004",
+        "arch-p3-t41-005"
+      ]
+    },
+    {
+      "hash": "1baf9f7ade19",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t18-001",
+        "arch-p1-t18-002",
+        "arch-p1-t18-003",
+        "arch-p1-t18-004",
+        "arch-p1-t18-005"
+      ]
+    },
+    {
+      "hash": "212a3c5d746a",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t15-001",
+        "arch-p1-t15-002",
+        "arch-p1-t15-003",
+        "arch-p1-t15-004",
+        "arch-p1-t15-005"
+      ]
+    },
+    {
+      "hash": "26404eb0dd01",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t6-001",
+        "arch-p1-t6-002",
+        "arch-p1-t6-003",
+        "arch-p1-t6-004",
+        "arch-p1-t6-005"
+      ]
+    },
+    {
+      "hash": "3121c8e6d4bb",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t16-001",
+        "arch-p1-t16-002",
+        "arch-p1-t16-003",
+        "arch-p1-t16-004",
+        "arch-p1-t16-005"
+      ]
+    },
+    {
+      "hash": "386ac2d498a5",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t11-001",
+        "arch-p1-t11-002",
+        "arch-p1-t11-003",
+        "arch-p1-t11-004",
+        "arch-p1-t11-005"
+      ]
+    },
+    {
+      "hash": "5440403b5411",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t7-001",
+        "arch-p1-t7-002",
+        "arch-p1-t7-003",
+        "arch-p1-t7-004",
+        "arch-p1-t7-005"
+      ]
+    },
+    {
+      "hash": "6c743e4bfbe6",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t17-001",
+        "arch-p1-t17-002",
+        "arch-p1-t17-003",
+        "arch-p1-t17-004",
+        "arch-p1-t17-005"
+      ]
+    },
+    {
+      "hash": "6fd521dcbb09",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t20-001",
+        "arch-p1-t20-002",
+        "arch-p1-t20-003",
+        "arch-p1-t20-004",
+        "arch-p1-t20-005"
+      ]
+    },
+    {
+      "hash": "70101ec3658a",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t10-001",
+        "arch-p1-t10-002",
+        "arch-p1-t10-003",
+        "arch-p1-t10-004",
+        "arch-p1-t10-005"
+      ]
+    },
+    {
+      "hash": "74035abfb38a",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t8-001",
+        "arch-p1-t8-002",
+        "arch-p1-t8-003",
+        "arch-p1-t8-004",
+        "arch-p1-t8-005"
+      ]
+    }
+  ],
+  "topAstClusters": [
+    {
+      "hash": "2a85a13c1108",
+      "count": 400,
+      "sampleIds": [
+        "arch-p4-t61-001",
+        "arch-p4-t61-002",
+        "arch-p4-t61-003",
+        "arch-p4-t61-004",
+        "arch-p4-t61-005"
+      ]
+    },
+    {
+      "hash": "700c4e7e2471",
+      "count": 400,
+      "sampleIds": [
+        "arch-p5-t81-001",
+        "arch-p5-t81-002",
+        "arch-p5-t81-003",
+        "arch-p5-t81-004",
+        "arch-p5-t81-005"
+      ]
+    },
+    {
+      "hash": "c63e80139383",
+      "count": 400,
+      "sampleIds": [
+        "arch-p6-t101-001",
+        "arch-p6-t101-002",
+        "arch-p6-t101-003",
+        "arch-p6-t101-004",
+        "arch-p6-t101-005"
+      ]
+    },
+    {
+      "hash": "3ab542890f25",
+      "count": 399,
+      "sampleIds": [
+        "arch-p2-t21-001",
+        "arch-p2-t21-002",
+        "arch-p2-t21-003",
+        "arch-p2-t21-004",
+        "arch-p2-t21-005"
+      ]
+    },
+    {
+      "hash": "6649b03a619d",
+      "count": 399,
+      "sampleIds": [
+        "arch-p3-t41-001",
+        "arch-p3-t41-002",
+        "arch-p3-t41-003",
+        "arch-p3-t41-004",
+        "arch-p3-t41-005"
+      ]
+    },
+    {
+      "hash": "953097132d47",
+      "count": 30,
+      "sampleIds": [
+        "arch-spec-0061",
+        "arch-spec-0065",
+        "arch-spec-0072",
+        "arch-spec-0078",
+        "arch-spec-0084"
+      ]
+    },
+    {
+      "hash": "00b5567e2add",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t9-001",
+        "arch-p1-t9-002",
+        "arch-p1-t9-003",
+        "arch-p1-t9-004",
+        "arch-p1-t9-005"
+      ]
+    },
+    {
+      "hash": "10d2a35ac2ff",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t20-001",
+        "arch-p1-t20-002",
+        "arch-p1-t20-003",
+        "arch-p1-t20-004",
+        "arch-p1-t20-005"
+      ]
+    },
+    {
+      "hash": "2c7700b7daa1",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t10-001",
+        "arch-p1-t10-002",
+        "arch-p1-t10-003",
+        "arch-p1-t10-004",
+        "arch-p1-t10-005"
+      ]
+    },
+    {
+      "hash": "5420c975be22",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t8-001",
+        "arch-p1-t8-002",
+        "arch-p1-t8-003",
+        "arch-p1-t8-004",
+        "arch-p1-t8-005"
+      ]
+    },
+    {
+      "hash": "591345855be7",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t4-001",
+        "arch-p1-t4-002",
+        "arch-p1-t4-003",
+        "arch-p1-t4-004",
+        "arch-p1-t4-005"
+      ]
+    },
+    {
+      "hash": "5bf4b1dfd82f",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t6-001",
+        "arch-p1-t6-002",
+        "arch-p1-t6-003",
+        "arch-p1-t6-004",
+        "arch-p1-t6-005"
+      ]
+    },
+    {
+      "hash": "644a5e792031",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t17-001",
+        "arch-p1-t17-002",
+        "arch-p1-t17-003",
+        "arch-p1-t17-004",
+        "arch-p1-t17-005"
+      ]
+    },
+    {
+      "hash": "64dc5a20c7ee",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t18-001",
+        "arch-p1-t18-002",
+        "arch-p1-t18-003",
+        "arch-p1-t18-004",
+        "arch-p1-t18-005"
+      ]
+    },
+    {
+      "hash": "731fe9fafea3",
+      "count": 20,
+      "sampleIds": [
+        "arch-p1-t14-001",
+        "arch-p1-t14-002",
+        "arch-p1-t14-003",
+        "arch-p1-t14-004",
+        "arch-p1-t14-005"
+      ]
+    }
+  ],
+  "topSectionTemplates": [
+    {
+      "template": "### N. production scenario | ### N. hardened implementation | # /production/governance/pN_hardened_governance_pattern.py | ### N. deep systems analysis | ### N. compliance & security audit | ### N. modernity check (N\u2013N)",
+      "count": 400
+    },
+    {
+      "template": "### N. production scenario | ### N. hardened implementation | # /production/ai_systems/pN_agentic_rag_hardened_pattern.py | ### N. deep systems analysis | ### N. compliance & security audit | ### N. modernity check (N\u2013N)",
+      "count": 400
+    },
+    {
+      "template": "### N. production scenario | ### N. hardened implementation | # /production/systems_eng/pN_hardware_finops_dr_pattern.py | ### N. deep systems analysis | ### N. compliance & security audit | ### N. modernity check (N\u2013N)",
+      "count": 400
+    },
+    {
+      "template": "### N. production scenario | ### N. hardened implementation | # /production/lakehouse/pN_hardened_pattern_N_N.py | ### N. deep systems analysis | ### N. compliance & security audit | ### N. modernity check (N\u2013N)",
+      "count": 399
+    },
+    {
+      "template": "### N. production scenario | ### N. hardened implementation | # /production/orchestration/pN_hardened_pattern.py | ### N. deep systems analysis | ### N. compliance & security audit | ### N. modernity check (N\u2013N)",
+      "count": 399
+    },
+    {
+      "template": "none",
+      "count": 152
+    },
+    {
+      "template": "### N. production scenario | ### N. hardened implementation | ### N. deep systems analysis | ### N. compliance & security audit | ### N. modernity check (N\u2013N)",
+      "count": 25
+    },
+    {
+      "template": "### N. production scenario | ### N. hardened implementation | # /production/lakehouse/cdc/tN_reconstruct_pattern_N.py | ### N. deep systems analysis | ### N. compliance & security audit | ### N. modernity check (N\u2013N)",
+      "count": 20
+    },
+    {
+      "template": "### N. production scenario | ### N. hardened implementation | # /production/kafka/eos/tN_hardened_eos_handler_N.py | ### N. deep systems analysis | ### N. compliance & security audit | ### N. modernity check (N\u2013N)",
+      "count": 20
+    },
+    {
+      "template": "### N. production scenario | ### N. hardened implementation | # /production/flink/conf/flink-conf-rocksdb-hardened.yaml | # managed off-heap memory tuning for rocksdb | # rocksdb native memory controls | # compaction & thread tuning | # jemalloc configuration to purge dirty pages aggressively | ### N. deep systems analysis | ### N. compliance & security audit | ### N. modernity check (N\u2013N)",
+      "count": 20
+    }
+  ],
+  "reviewQueueSample": [
+    {
+      "id": "arch-p4-t61-001",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Architecting deterministic cryptographic erasure (Crypto-Shredding) pipelines that bypass rewriting petabytes of Parquet files"
+    },
+    {
+      "id": "arch-p4-t61-002",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing dedicated key management hierarchies associating individual customer encryption keys with KMS master keys"
+    },
+    {
+      "id": "arch-p4-t61-003",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling irreversible key destruction workflows to guarantee legally binding GDPR Article 17 physical compliance"
+    },
+    {
+      "id": "arch-p4-t61-004",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Benchmarking compute cost and runtime: physical file rewriting via Delta MERGE vs cryptographic key shredding"
+    },
+    {
+      "id": "arch-p4-t61-005",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated tombstone retention registries tracking shredded customer keys and erasure timestamps"
+    },
+    {
+      "id": "arch-p4-t61-006",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Mitigating memory and key cache retention in long-running streaming query workers following key destruction"
+    },
+    {
+      "id": "arch-p4-t61-007",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling partial-key shredding when transactional records contain shared multi-party identifiers"
+    },
+    {
+      "id": "arch-p4-t61-008",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated verification daemons that attempt decryption on shredded rows and assert complete unrecoverability"
+    },
+    {
+      "id": "arch-p4-t61-009",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling regulatory audits requiring cryptographically verifiable certificates of destruction for personal data"
+    },
+    {
+      "id": "arch-p4-t61-010",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing disaster recovery snapshot replication when historical backups retain encrypted payloads with destroyed keys"
+    },
+    {
+      "id": "arch-p4-t61-011",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning KMS API rate limiting when decrypting millions of rows across high-concurrency analytical queries"
+    },
+    {
+      "id": "arch-p4-t61-012",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated fallback procedures when KMS endpoints experience transient network connectivity failures"
+    },
+    {
+      "id": "arch-p4-t61-013",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling re-identification risks when secondary demographic columns can be correlated to identify shredded entities"
+    },
+    {
+      "id": "arch-p4-t61-014",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated GDPR erasure pipelines across multi-cloud hybrid storage tiers (S3, ADLS, Snowflake)"
+    },
+    {
+      "id": "arch-p4-t61-015",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning Parquet page compression and column layout when storing encrypted ciphertext payloads in lakehouses"
+    },
+    {
+      "id": "arch-p4-t61-016",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing unit test fixtures simulating cryptographic erasure and verifying zero plaintext data leakage"
+    },
+    {
+      "id": "arch-p4-t61-017",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling regulatory exceptions where certain financial ledger rows must be retained under statutory legal holds"
+    },
+    {
+      "id": "arch-p4-t61-018",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated logging and telemetry tracking erasure execution velocity, shredded key counts, and audit logs"
+    },
+    {
+      "id": "arch-p4-t61-019",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Mitigating performance degradation in vectorized readers (Photon) when executing on-the-fly decryption passes"
+    },
+    {
+      "id": "arch-p4-t61-020",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Architecting enterprise zero-trust cryptographic erasure standards establishing automated GDPR compliance"
+    },
+    {
+      "id": "arch-p4-t62-001",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing dynamic hashing and tokenization functions that preserve analytical join capability while masking PII"
+    },
+    {
+      "id": "arch-p4-t62-002",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Eliminating rainbow table and frequency analysis attacks on deterministic masked columns using salted cryptographic hashes"
+    },
+    {
+      "id": "arch-p4-t62-003",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Configuring Unity Catalog column masks adapting dynamically based on user identity, role, and workspace context"
+    },
+    {
+      "id": "arch-p4-t62-004",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Benchmarking query scan performance: unmasked tables vs deterministic masked tables vs randomized masked tables"
+    },
+    {
+      "id": "arch-p4-t62-005",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Mitigating join plan regressions in Spark Catalyst when joining multi-million-row tables on masked identifier columns"
+    },
+    {
+      "id": "arch-p4-t62-006",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated schema scanning daemons that detect unmasked PII and automatically apply Unity Catalog masking tags"
+    },
+    {
+      "id": "arch-p4-t62-007",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling nested JSON and struct field masking without deserializing full payloads into JVM heap memory"
+    },
+    {
+      "id": "arch-p4-t62-008",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing role-based privileged bypass rules allowing authorized compliance officers to view original plaintext PII"
+    },
+    {
+      "id": "arch-p4-t62-009",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling dynamic masking on date and timestamp columns using random date shifting within bounded intervals"
+    },
+    {
+      "id": "arch-p4-t62-010",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated regression test suites verifying that masking rules cannot be bypassed via subquery injection"
+    },
+    {
+      "id": "arch-p4-t62-011",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning metastore permission caching to eliminate latency overhead on high-frequency interactive BI queries"
+    },
+    {
+      "id": "arch-p4-t62-012",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated audit logging recording every execution where privileged roles access unmasked PII data"
+    },
+    {
+      "id": "arch-p4-t62-013",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling dynamic masking across federated lakehouse queries spanning external Snowflake and BigQuery databases"
+    },
+    {
+      "id": "arch-p4-t62-014",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing unit test fixtures simulating adversarial SQL queries attempting to infer masked values via side-channels"
+    },
+    {
+      "id": "arch-p4-t62-015",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning Parquet dictionary encoding efficiency when applying deterministic pseudonymization to high-cardinality keys"
+    },
+    {
+      "id": "arch-p4-t62-016",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated notifications alerting security teams when unauthorized users attempt queries on masked columns"
+    },
+    {
+      "id": "arch-p4-t62-017",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling dynamic masking in streaming Delta Live Tables pipelines without breaking continuous streaming checkpoints"
+    },
+    {
+      "id": "arch-p4-t62-018",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing differential privacy noise injection on aggregated analytical queries to protect masked customer distributions"
+    },
+    {
+      "id": "arch-p4-t62-019",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Mitigating memory consumption on worker nodes during large-scale cryptographic tokenization of string columns"
+    },
+    {
+      "id": "arch-p4-t62-020",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Architecting enterprise data protection standards mandating dynamic masking across all non-production environments"
+    },
+    {
+      "id": "arch-p4-t63-001",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Building an automated lineage crawler intercepting complex nested SQL queries and reconstructing dependency DAGs"
+    },
+    {
+      "id": "arch-p4-t63-002",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Parsing dialect-specific SQL ASTs (Databricks SQL, T-SQL, Snowflake, BigQuery) into unified graph representations"
+    },
+    {
+      "id": "arch-p4-t63-003",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Extracting indirect column dependencies created through CASE statements, window functions, and WHERE predicates"
+    },
+    {
+      "id": "arch-p4-t63-004",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated metadata pipelines streaming extracted lineage graphs into enterprise catalogs (Purview / Collibra)"
+    },
+    {
+      "id": "arch-p4-t63-005",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling dynamic SQL queries and table alias renamings without corrupting column-level lineage edge mappings"
+    },
+    {
+      "id": "arch-p4-t63-006",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Benchmarking AST parsing latency: in-line query plan extraction vs post-hoc query history log parsing"
+    },
+    {
+      "id": "arch-p4-t63-007",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated impact analysis calculators predicting downstream report breaks before modifying upstream columns"
+    },
+    {
+      "id": "arch-p4-t63-008",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling column lineage across multi-language pipelines combining SQL transformations, PySpark, and dbt models"
+    },
+    {
+      "id": "arch-p4-t63-009",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated visual lineage graphs in interactive enterprise data discovery portals for business analysts"
+    },
+    {
+      "id": "arch-p4-t63-010",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Mitigating graph database memory exhaustion when storing billions of lineage edges in Neo4j / AWS Neptune"
+    },
+    {
+      "id": "arch-p4-t63-011",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated validation daemons that cross-check parsed lineage edges against physical table query execution plans"
+    },
+    {
+      "id": "arch-p4-t63-012",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling temporary views, common table expressions (CTEs), and staging tables without creating clutter in lineage graphs"
+    },
+    {
+      "id": "arch-p4-t63-013",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated security tag propagation flowing confidentiality classifications downstream along lineage edges"
+    },
+    {
+      "id": "arch-p4-t63-014",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling cross-workspace and cross-catalog lineage propagation in multi-tenant Databricks Unity Catalog deployments"
+    },
+    {
+      "id": "arch-p4-t63-015",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing unit test fixtures simulating complex SQL queries (lateral joins, unnesting) to validate AST parser accuracy"
+    },
+    {
+      "id": "arch-p4-t63-016",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning query log ingestion pipelines to extract lineage from millions of daily queries with sub-second lag"
+    },
+    {
+      "id": "arch-p4-t63-017",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated notifications alerting downstream model owners when upstream lineage dependencies change"
+    },
+    {
+      "id": "arch-p4-t63-018",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling schema evolution and column renames in lineage graphs without breaking historical lineage records"
+    },
+    {
+      "id": "arch-p4-t63-019",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated compliance reporting mapping regulatory data elements (e.g. BCBS 239) from source to report"
+    },
+    {
+      "id": "arch-p4-t63-020",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Architecting enterprise metadata lineage standards establishing autonomous column-level provenance tracking"
+    },
+    {
+      "id": "arch-p4-t64-001",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Implementing AES-FFX format-preserving encryption in analytical lakehouses maintaining downstream data type shapes"
+    },
+    {
+      "id": "arch-p4-t64-002",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Encrypting credit card numbers (PANs) and Social Security Numbers (SSNs) while preserving length, format, and Luhn parity"
+    },
+    {
+      "id": "arch-p4-t64-003",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Benchmarking compute throughput and CPU core consumption: standard AES-256-GCM vs AES-FF1 format-preserving encryption"
+    },
+    {
+      "id": "arch-p4-t64-004",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing distributed key-management architectures distributing FPE encryption keys across hundreds of Spark worker nodes"
+    },
+    {
+      "id": "arch-p4-t64-005",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Mitigating CPU instruction stalls during high-throughput FPE encryption passes using native C++ SIMD optimizations"
+    },
+    {
+      "id": "arch-p4-t64-006",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated validation daemons that verify ciphertext outputs maintain identical character sets and regex patterns"
+    },
+    {
+      "id": "arch-p4-t64-007",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling FPE encryption on high-throughput CDC streaming feeds without introducing ingestion latency bottlenecks"
+    },
+    {
+      "id": "arch-p4-t64-008",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing role-based decryption proxies that re-translate FPE ciphertext to plaintext for authorized payment gateways"
+    },
+    {
+      "id": "arch-p4-t64-009",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning Parquet compression ratios and dictionary encoding efficiency when storing FPE-encrypted columnar datasets"
+    },
+    {
+      "id": "arch-p4-t64-010",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated key rotation workflows re-encrypting petabyte-scale historical FPE columns without downtime"
+    },
+    {
+      "id": "arch-p4-t64-011",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Preventing cryptographic leakage in FPE implementations by rotating initialization vectors and domain tweaks"
+    },
+    {
+      "id": "arch-p4-t64-012",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling multi-tenant encryption keys across isolated customer namespaces in Databricks Unity Catalog"
+    },
+    {
+      "id": "arch-p4-t64-013",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated telemetry monitors tracking FPE encryption throughput, key retrieval latency, and error rates"
+    },
+    {
+      "id": "arch-p4-t64-014",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing unit test fixtures validating that FPE encryption algorithms satisfy strict NIST SP 800-38G requirements"
+    },
+    {
+      "id": "arch-p4-t64-015",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling edge cases in alphanumeric FPE encryption when input strings contain unexpected Unicode characters"
+    },
+    {
+      "id": "arch-p4-t64-016",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Mitigating memory allocation overhead in Java and Python workers when calling native FPE cryptographic libraries"
+    },
+    {
+      "id": "arch-p4-t64-017",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated compliance auditing verifying that all stored sensitive attributes utilize approved FPE standards"
+    },
+    {
+      "id": "arch-p4-t64-018",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling FPE encryption across distributed machine learning feature stores without degrading model training accuracy"
+    },
+    {
+      "id": "arch-p4-t64-019",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated alerting dispatching security warnings when unencrypted plaintext patterns are detected in storage"
+    },
+    {
+      "id": "arch-p4-t64-020",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Architecting enterprise cryptographic engineering standards mandating format-preserving encryption for all PII"
+    },
+    {
+      "id": "arch-p4-t65-001",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing multi-tier catalog architectures separating development, staging, and production across global subsidiaries"
+    },
+    {
+      "id": "arch-p4-t65-002",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Enforcing strict isolation between multi-tenant analytical workloads sharing underlying physical cloud storage buckets"
+    },
+    {
+      "id": "arch-p4-t65-003",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Configuring storage credentials and external locations in Unity Catalog to eliminate cloud IAM credential leakage"
+    },
+    {
+      "id": "arch-p4-t65-004",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated workspace provisioning pipelines with pre-configured catalog bindings and least-privilege RBAC"
+    },
+    {
+      "id": "arch-p4-t65-005",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Mitigating noisy-neighbor resource starvation across multi-tenant workspaces using compute cluster policies and quotas"
+    },
+    {
+      "id": "arch-p4-t65-006",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing cross-workspace data sharing workflows using Delta Sharing to eliminate data duplication across tenants"
+    },
+    {
+      "id": "arch-p4-t65-007",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling regulatory isolation requirements (e.g. sovereign data residency) by fencing catalogs to regional buckets"
+    },
+    {
+      "id": "arch-p4-t65-008",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated telemetry dashboards tracking compute spend, storage consumption, and query volume per tenant"
+    },
+    {
+      "id": "arch-p4-t65-009",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning metastore access token lifetimes and session revocations to enforce continuous zero-trust authentication"
+    },
+    {
+      "id": "arch-p4-t65-010",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated audit logging streaming all workspace data access events into centralized security monitoring lakes"
+    },
+    {
+      "id": "arch-p4-t65-011",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling tenant offboarding workflows: securely purging tenant catalogs, credentials, and data files with zero remnants"
+    },
+    {
+      "id": "arch-p4-t65-012",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing unit test fixtures simulating unauthorized cross-tenant data access attempts to validate security boundaries"
+    },
+    {
+      "id": "arch-p4-t65-013",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning catalog query response times across multi-tenant environments with thousands of registered schemas and tables"
+    },
+    {
+      "id": "arch-p4-t65-014",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated security scanners detecting misconfigured table permissions or overly permissive public grants"
+    },
+    {
+      "id": "arch-p4-t65-015",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling multi-tenant machine learning model registries in Unity Catalog with strict model access and deployment controls"
+    },
+    {
+      "id": "arch-p4-t65-016",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing dynamic row and column access controls adapting based on tenant workspace context and user attributes"
+    },
+    {
+      "id": "arch-p4-t65-017",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Preventing accidental data leakage between tenant environments during automated CI/CD pipeline deployments"
+    },
+    {
+      "id": "arch-p4-t65-018",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling cross-tenant data joins: enforcing strict administrative authorization gates before allowing cross-catalog links"
+    },
+    {
+      "id": "arch-p4-t65-019",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated incident isolation runbooks capable of revoking workspace access credentials instantaneously"
+    },
+    {
+      "id": "arch-p4-t65-020",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Architecting enterprise zero-trust multi-tenancy frameworks establishing complete cryptographic and logical isolation"
+    },
+    {
+      "id": "arch-p4-t66-001",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Engineering real-time telemetry scanners that flag rogue unmasked PII, schema drifts, or un-audited table accesses"
+    },
+    {
+      "id": "arch-p4-t66-002",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated differential profiling jobs comparing current table state against historical baseline profiles"
+    },
+    {
+      "id": "arch-p4-t66-003",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Detecting unauthorized PII field additions in unstructured text or JSON columns using natural language classification models"
+    },
+    {
+      "id": "arch-p4-t66-004",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning continuous scanning frequency to balance discovery latency against lakehouse compute resource consumption"
+    },
+    {
+      "id": "arch-p4-t66-005",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated alerting webhooks notifying Data Protection Officers (DPOs) within 60 seconds of detected PII leaks"
+    },
+    {
+      "id": "arch-p4-t66-006",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling petabyte-scale table profiling efficiently by scanning incremental Change Data Feed (CDF) commits"
+    },
+    {
+      "id": "arch-p4-t66-007",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated quarantine workflows that isolate non-compliant tables and revoke access permissions automatically"
+    },
+    {
+      "id": "arch-p4-t66-008",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Benchmarking discovery accuracy: regex pattern matching vs machine learning Named Entity Recognition (NER) models"
+    },
+    {
+      "id": "arch-p4-t66-009",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing immutable audit log tables recording every detected compliance anomaly, scanned table version, and remediation action"
+    },
+    {
+      "id": "arch-p4-t66-010",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling false positives in automated PII discovery using human-in-the-loop review portals and exception registries"
+    },
+    {
+      "id": "arch-p4-t66-011",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated compliance scoring metrics calculating GDPR risk scores across enterprise data domains"
+    },
+    {
+      "id": "arch-p4-t66-012",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning memory allocation and parallel execution in profiling jobs to prevent cluster resource starvation"
+    },
+    {
+      "id": "arch-p4-t66-013",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated reports generating executive compliance summaries for regulatory data protection authorities"
+    },
+    {
+      "id": "arch-p4-t66-014",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling encrypted columns during compliance profiling: verifying encryption algorithm compliance without decrypting data"
+    },
+    {
+      "id": "arch-p4-t66-015",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing unit test fixtures validating that automated scanners accurately detect synthetic PII injection payloads"
+    },
+    {
+      "id": "arch-p4-t66-016",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling multi-cloud lakehouse environments: federating compliance scanning across AWS S3, Azure ADLS, and Google Cloud"
+    },
+    {
+      "id": "arch-p4-t66-017",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated lineage tracking linking detected PII anomalies back to originating operational database tables"
+    },
+    {
+      "id": "arch-p4-t66-018",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning sampling rates on multi-terabyte tables to achieve 99%+ discovery confidence with <5% compute overhead"
+    },
+    {
+      "id": "arch-p4-t66-019",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated data cleansing pipelines that redact rogue PII fields from historical Parquet files automatically"
+    },
+    {
+      "id": "arch-p4-t66-020",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Architecting enterprise continuous compliance auditing standards establishing autonomous regulatory oversight"
+    },
+    {
+      "id": "arch-p4-t67-001",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Running encrypted aggregate statistical analytics on cloud infrastructure without decrypting customer financial metrics"
+    },
+    {
+      "id": "arch-p4-t67-002",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Benchmarking computational overhead: plaintext aggregation vs CKKS / BFV homomorphic encryption arithmetic"
+    },
+    {
+      "id": "arch-p4-t67-003",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing distributed homomorphic encryption pipelines in PySpark using Microsoft SEAL and OpenFHE native libraries"
+    },
+    {
+      "id": "arch-p4-t67-004",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Mitigating ciphertext expansion and memory bloat when storing homomorphically encrypted numerical vectors in Parquet"
+    },
+    {
+      "id": "arch-p4-t67-005",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning polynomial modulus degree and coefficient modulus parameters to balance cryptographic security against computation speed"
+    },
+    {
+      "id": "arch-p4-t67-006",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling multi-party homomorphic encryption where distinct business entities contribute encrypted datasets for joint analysis"
+    },
+    {
+      "id": "arch-p4-t67-007",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing client-side decryption utilities that decrypt aggregate analytical results using customer-held private keys"
+    },
+    {
+      "id": "arch-p4-t67-008",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning vectorized SIMD instruction sets (AVX-512) to accelerate homomorphic polynomial multiplication operations"
+    },
+    {
+      "id": "arch-p4-t67-009",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated verification test suites validating that homomorphic calculations match plaintext results within precision tolerances"
+    },
+    {
+      "id": "arch-p4-t67-010",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling noise accumulation in homomorphic ciphertexts during multi-step analytical computations via bootstrapping"
+    },
+    {
+      "id": "arch-p4-t67-011",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated telemetry monitors tracking homomorphic operation duration, memory consumption, and noise levels"
+    },
+    {
+      "id": "arch-p4-t67-012",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Preventing side-channel timing attacks on cloud worker nodes during homomorphic cryptographic operations"
+    },
+    {
+      "id": "arch-p4-t67-013",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing hybrid processing architectures: running non-sensitive filtering in plaintext while computing aggregations homomorphically"
+    },
+    {
+      "id": "arch-p4-t67-014",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling large-scale machine learning model inference over homomorphically encrypted customer feature vectors"
+    },
+    {
+      "id": "arch-p4-t67-015",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning cloud worker instance selections (compute-optimized vs memory-optimized) for intensive homomorphic workloads"
+    },
+    {
+      "id": "arch-p4-t67-016",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing unit test fixtures simulating cloud hypervisor compromise to validate that zero plaintext data can be extracted"
+    },
+    {
+      "id": "arch-p4-t67-017",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling key distribution and rotation workflows for public evaluation keys used across cloud compute clusters"
+    },
+    {
+      "id": "arch-p4-t67-018",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated compliance documentation proving that homomorphic processing eliminates cloud provider access to PII"
+    },
+    {
+      "id": "arch-p4-t67-019",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Benchmarking financial ledger reconciliation performance using homomorphic encryption across cross-border banking partners"
+    },
+    {
+      "id": "arch-p4-t67-020",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Architecting enterprise confidential computing standards utilizing homomorphic encryption for untrusted environments"
+    },
+    {
+      "id": "arch-p4-t68-001",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Eliminating join plan regressions when injecting dynamic subqueries and user attribute lookups into distributed table scans"
+    },
+    {
+      "id": "arch-p4-t68-002",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Benchmarking query execution times: static table joins vs dynamic RLS-filtered joins across 100M-row fact tables"
+    },
+    {
+      "id": "arch-p4-t68-003",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning Spark Catalyst optimizer rules to push down injected RLS predicate expressions ahead of distributed shuffle stages"
+    },
+    {
+      "id": "arch-p4-t68-004",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing cached user entitlement lookup tables in executor memory to eliminate repetitive database permission queries"
+    },
+    {
+      "id": "arch-p4-t68-005",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Mitigating data skew and task straggler creation caused by highly restrictive RLS filters on multi-node clusters"
+    },
+    {
+      "id": "arch-p4-t68-006",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated query rewrite rules that replace complex subquery RLS filters with pre-computed security bitmasks"
+    },
+    {
+      "id": "arch-p4-t68-007",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling RLS in Databricks Photon: ensuring native vectorized readers execute row filtering without falling back to JVM"
+    },
+    {
+      "id": "arch-p4-t68-008",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated telemetry monitors tracking query planning duration and execution time overhead introduced by RLS"
+    },
+    {
+      "id": "arch-p4-t68-009",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling hierarchical organizational access structures (departments, regions, roles) without recursive subquery overhead"
+    },
+    {
+      "id": "arch-p4-t68-010",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated regression test suites verifying that RLS filters preserve exact row isolation across all user roles"
+    },
+    {
+      "id": "arch-p4-t68-011",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning Parquet data skipping and Liquid Clustering to prune files effectively even when dynamic RLS predicates are active"
+    },
+    {
+      "id": "arch-p4-t68-012",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing secure view alternatives vs native Unity Catalog row filters: performance comparison and architectural trade-offs"
+    },
+    {
+      "id": "arch-p4-t68-013",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling RLS across complex multi-table analytical joins without generating Cartesian product plan regressions"
+    },
+    {
+      "id": "arch-p4-t68-014",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing unit test fixtures simulating privilege escalation attempts to confirm that RLS filters cannot be bypassed"
+    },
+    {
+      "id": "arch-p4-t68-015",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning metastore connection pools to prevent bottlenecks during high-frequency concurrent RLS token validations"
+    },
+    {
+      "id": "arch-p4-t68-016",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated alerting notifying security administrators when queries attempt to access unauthorized row partitions"
+    },
+    {
+      "id": "arch-p4-t68-017",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling dynamic RLS filters in streaming Delta Live Tables pipelines without breaking streaming state continuity"
+    },
+    {
+      "id": "arch-p4-t68-018",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated compliance auditing documenting row-level filtering rules across all corporate analytical assets"
+    },
+    {
+      "id": "arch-p4-t68-019",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Mitigating memory consumption during Catalyst query compilation for queries containing dozens of nested RLS policies"
+    },
+    {
+      "id": "arch-p4-t68-020",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Architecting enterprise row-level security guidelines establishing high-performance, non-regressive access filtering"
+    },
+    {
+      "id": "arch-p4-t69-001",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Architecting automated geo-fenced ingestion and storage routing that halts illegal replication of European data assets"
+    },
+    {
+      "id": "arch-p4-t69-002",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Configuring cloud storage regional replication rules to guarantee that EU customer data never crosses geographic boundaries"
+    },
+    {
+      "id": "arch-p4-t69-003",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated metadata tagging in Unity Catalog classifying datasets by sovereign jurisdiction and transfer restrictions"
+    },
+    {
+      "id": "arch-p4-t69-004",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Mitigating accidental cross-border replication during automated disaster recovery failover across global cloud regions"
+    },
+    {
+      "id": "arch-p4-t69-005",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated egress inspection proxies intercepting and blocking cross-border transfers of unencrypted European PII"
+    },
+    {
+      "id": "arch-p4-t69-006",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Benchmarking query latency and compliance overhead: centralized global lakehouse vs regionally sovereign federated lakehouses"
+    },
+    {
+      "id": "arch-p4-t69-007",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing cryptographic key management where decryption keys for EU data are held exclusively within European sovereign HSMs"
+    },
+    {
+      "id": "arch-p4-t69-008",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling cross-border analytical reporting using privacy-preserving aggregation and anonymization at geographic borders"
+    },
+    {
+      "id": "arch-p4-t69-009",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated audit logging recording every cross-region data transfer request, originating IP, and regulatory justification"
+    },
+    {
+      "id": "arch-p4-t69-010",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning cloud networking routing tables and VPC peering connections to enforce strict sovereign boundary isolation"
+    },
+    {
+      "id": "arch-p4-t69-011",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated compliance reporting verifying adherence to European Data Protection Board (EDPB) recommendations"
+    },
+    {
+      "id": "arch-p4-t69-012",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling multi-national employee access: enforcing geographic access fencing based on authenticated client physical location"
+    },
+    {
+      "id": "arch-p4-t69-013",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing unit test fixtures simulating cross-border replication requests to confirm automated blocking and alerting"
+    },
+    {
+      "id": "arch-p4-t69-014",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling third-party SaaS data integration pipelines ensuring external vendors comply with regional sovereignty bounds"
+    },
+    {
+      "id": "arch-p4-t69-015",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated quarantine workflows that isolate data assets replicated across borders in violation of policy"
+    },
+    {
+      "id": "arch-p4-t69-016",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning Delta Sharing server configurations to enforce geographic recipient restrictions and export controls"
+    },
+    {
+      "id": "arch-p4-t69-017",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated notifications alerting legal compliance teams when cross-border transfer volume anomalies occur"
+    },
+    {
+      "id": "arch-p4-t69-018",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling schema evolution and metadata synchronization across sovereign regional lakehouses without transferring row data"
+    },
+    {
+      "id": "arch-p4-t69-019",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated verification daemons auditing physical cloud storage bucket locations against regulatory registries"
+    },
+    {
+      "id": "arch-p4-t69-020",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Architecting enterprise sovereign data architectures establishing verifiable regulatory compliance across global clouds"
+    },
+    {
+      "id": "arch-p4-t70-001",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Implementing Merkle-tree verification over Delta commit logs to cryptographically guarantee historical data has not been modified"
+    },
+    {
+      "id": "arch-p4-t70-002",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated signing daemons that sign Delta transaction commit JSON files using hardware security module (HSM) keys"
+    },
+    {
+      "id": "arch-p4-t70-003",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Detecting and alerting on unauthorized physical modifications to underlying Parquet files bypassing the Delta transaction log"
+    },
+    {
+      "id": "arch-p4-t70-004",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Benchmarking verification latency: validating cryptographic commit chains across 100,000 Delta table transaction versions"
+    },
+    {
+      "id": "arch-p4-t70-005",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing immutable tamper-evident audit tables in Databricks Unity Catalog storing cryptographic block signatures"
+    },
+    {
+      "id": "arch-p4-t70-006",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling disaster recovery verification: asserting that replicated remote lakehouses match source cryptographic proofs exactly"
+    },
+    {
+      "id": "arch-p4-t70-007",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated verification webhooks running periodic integrity assertions and publishing tamper-evident certificates"
+    },
+    {
+      "id": "arch-p4-t70-008",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning cryptographic hashing performance using SHA-256 / BLAKE3 native instructions in distributed worker processes"
+    },
+    {
+      "id": "arch-p4-t70-009",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing public key infrastructure (PKI) managing verification certificates across enterprise data engineering teams"
+    },
+    {
+      "id": "arch-p4-t70-010",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling transaction log compaction: preserving cryptographic provenance chains when rolling commits into Parquet checkpoints"
+    },
+    {
+      "id": "arch-p4-t70-011",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated forensics analyzers that isolate exact points of data corruption or tampering in compromised tables"
+    },
+    {
+      "id": "arch-p4-t70-012",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Mitigating cloud object storage API costs during continuous cryptographic verification scans of massive multi-petabyte tables"
+    },
+    {
+      "id": "arch-p4-t70-013",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated compliance documentation satisfying regulatory evidentiary standards for legal proceeding submissions"
+    },
+    {
+      "id": "arch-p4-t70-014",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling multi-writer environments: aggregating digital signatures from distributed compute clusters into unified commit proofs"
+    },
+    {
+      "id": "arch-p4-t70-015",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing unit test fixtures simulating physical bit-rot and malicious file tampering to validate detection sensitivity"
+    },
+    {
+      "id": "arch-p4-t70-016",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning Spark driver memory and thread pools during large-scale cryptographic provenance chain validation sweeps"
+    },
+    {
+      "id": "arch-p4-t70-017",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated alerts dispatching critical security notices when cryptographic signature verification fails"
+    },
+    {
+      "id": "arch-p4-t70-018",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling encrypted Parquet files: integrating cryptographic provenance verification with customer-managed KMS encryption"
+    },
+    {
+      "id": "arch-p4-t70-019",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated integration with enterprise SIEM and blockchain-based immutable timestamping services"
+    },
+    {
+      "id": "arch-p4-t70-020",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Architecting enterprise tamper-evident storage standards establishing mathematical proof of data integrity at scale"
+    },
+    {
+      "id": "arch-p4-t71-001",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Implementing dynamic declarative security rules driven entirely by object metadata and identity provider claims"
+    },
+    {
+      "id": "arch-p4-t71-002",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated tagging pipelines applying sensitivity classifications (`confidential`, `pii`, `financial`) at schema ingestion"
+    },
+    {
+      "id": "arch-p4-t71-003",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Configuring Unity Catalog ABAC policies automatically restricting access based on user attributes passed via SCIM / SAML tokens"
+    },
+    {
+      "id": "arch-p4-t71-004",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Benchmarking access evaluation speed: role-based access control (RBAC) vs attribute-based access control (ABAC) at 10,000 users"
+    },
+    {
+      "id": "arch-p4-t71-005",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Mitigating permission management complexity by replacing thousands of static grants with unified declarative tag policies"
+    },
+    {
+      "id": "arch-p4-t71-006",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated tag inheritance models propagating security classifications from catalogs to schemas, tables, and columns"
+    },
+    {
+      "id": "arch-p4-t71-007",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling attribute conflicts when users possess overlapping claims across multiple enterprise project roles"
+    },
+    {
+      "id": "arch-p4-t71-008",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated compliance scanners identifying untagged assets and applying default restrictive governance tags"
+    },
+    {
+      "id": "arch-p4-t71-009",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning metastore policy evaluation caching to eliminate query planning latency on complex ABAC-governed tables"
+    },
+    {
+      "id": "arch-p4-t71-010",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated audit logging recording every ABAC access evaluation, resolved user attributes, and access decisions"
+    },
+    {
+      "id": "arch-p4-t71-011",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling dynamic masking rules driven directly by column-level ABAC tags without requiring table-specific code modifications"
+    },
+    {
+      "id": "arch-p4-t71-012",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing unit test fixtures validating that ABAC policies block unauthorized access across simulated user personas"
+    },
+    {
+      "id": "arch-p4-t71-013",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning identity provider directory synchronization to ensure user attribute updates propagate to Unity Catalog within 60 seconds"
+    },
+    {
+      "id": "arch-p4-t71-014",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated alerting notifying data stewards when high-sensitivity tags are applied to new enterprise assets"
+    },
+    {
+      "id": "arch-p4-t71-015",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling cross-workspace ABAC policy federation across distributed analytical environments in Databricks and cloud catalogs"
+    },
+    {
+      "id": "arch-p4-t71-016",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated access request workflows allowing users to request temporary elevation of specific attribute claims"
+    },
+    {
+      "id": "arch-p4-t71-017",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Mitigating policy evaluation overhead in Spark Catalyst optimizer when resolving multi-tag inheritance rules"
+    },
+    {
+      "id": "arch-p4-t71-018",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated documentation catalogs displaying effective ABAC permissions and access rules for data consumers"
+    },
+    {
+      "id": "arch-p4-t71-019",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling external federated databases (Snowflake, BigQuery) under unified Unity Catalog ABAC governance policies"
+    },
+    {
+      "id": "arch-p4-t71-020",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Architecting enterprise zero-trust access frameworks powered by attribute-based access control and automated tagging"
+    },
+    {
+      "id": "arch-p4-t72-001",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing key-rotation pipelines that update underlying customer salt values and tokenizations without stalling continuous OLAP"
+    },
+    {
+      "id": "arch-p4-t72-002",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Implementing dual-version tokenization schemes allowing analytical queries to evaluate across active and previous key epochs"
+    },
+    {
+      "id": "arch-p4-t72-003",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing asynchronous background re-encryption jobs that migrate historical Parquet columns to updated key versions"
+    },
+    {
+      "id": "arch-p4-t72-004",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Benchmarking query execution times during active key rotation across 50 TB high-concurrency analytical fact tables"
+    },
+    {
+      "id": "arch-p4-t72-005",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning KMS key rotation frequency and lifecycle management in compliance with PCI-DSS and corporate security mandates"
+    },
+    {
+      "id": "arch-p4-t72-006",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated verification daemons that audit table partitions and verify 100% completion of historical key rotations"
+    },
+    {
+      "id": "arch-p4-t72-007",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling streaming CDC ingestion during active key rotation: tagging incoming records with current active key epoch IDs"
+    },
+    {
+      "id": "arch-p4-t72-008",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Mitigating cloud object storage API costs and write amplification during petabyte-scale historical column re-encryption"
+    },
+    {
+      "id": "arch-p4-t72-009",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated rollback procedures capable of restoring previous key versions if rotation jobs encounter errors"
+    },
+    {
+      "id": "arch-p4-t72-010",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning Spark executor memory and thread allocations to optimize throughput of cryptographic column re-encryption batches"
+    },
+    {
+      "id": "arch-p4-t72-011",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated audit logging recording key rotation timestamps, re-encrypted record counts, and authorized administrator IDs"
+    },
+    {
+      "id": "arch-p4-t72-012",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling downstream BI dashboards and cached query results during key rotation without returning mismatched data joins"
+    },
+    {
+      "id": "arch-p4-t72-013",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing unit test fixtures validating that multi-version tokenization preserves exact join equality across key rotation boundaries"
+    },
+    {
+      "id": "arch-p4-t72-014",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling distributed cache invalidation across query worker nodes following successful promotion of new key epochs"
+    },
+    {
+      "id": "arch-p4-t72-015",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated notifications alerting engineering teams upon successful completion of scheduled key rotations"
+    },
+    {
+      "id": "arch-p4-t72-016",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Mitigating driver memory pressure during large-scale transaction log commits associated with key rotation file rewrites"
+    },
+    {
+      "id": "arch-p4-t72-017",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling encrypted surrogate keys in dimensional models: updating dimension tables and foreign keys consistently"
+    },
+    {
+      "id": "arch-p4-t72-018",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated compliance reporting documenting continuous key rotation history for external security auditors"
+    },
+    {
+      "id": "arch-p4-t72-019",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning KMS client connection pools on worker nodes to prevent rate limiting during mass re-encryption passes"
+    },
+    {
+      "id": "arch-p4-t72-020",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Architecting enterprise cryptographic lifecycle management standards mandating zero-downtime key rotation protocols"
+    },
+    {
+      "id": "arch-p4-t73-001",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Building ML-based access pattern analysis over Databricks and cloud storage access logs to detect insider threats and exfiltration"
+    },
+    {
+      "id": "arch-p4-t73-002",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Ingesting and parsing multi-gigabyte cloud storage access logs (AWS S3 Server Access Logs / Azure Storage Analytics) in real time"
+    },
+    {
+      "id": "arch-p4-t73-003",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Training unsupervised anomaly detection models (Isolation Forests, Autoencoders) establishing baseline user query behaviors"
+    },
+    {
+      "id": "arch-p4-t73-004",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Detecting mass data exfiltration attempts: identifying abnormal byte egress volumes or massive sequential table scans"
+    },
+    {
+      "id": "arch-p4-t73-005",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated incident response workflows that revoke compromised user tokens and freeze sessions within 30 seconds"
+    },
+    {
+      "id": "arch-p4-t73-006",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Tuning anomaly detection sensitivity to eliminate false alarms during legitimate month-end financial reporting batch jobs"
+    },
+    {
+      "id": "arch-p4-t73-007",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Correlating Databricks query history logs with physical cloud storage access logs to reconstruct complete forensic timelines"
+    },
+    {
+      "id": "arch-p4-t73-008",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing automated alerting dispatching high-priority incident notifications to enterprise Security Operations Centers (SOC)"
+    },
+    {
+      "id": "arch-p4-t73-009",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Handling encrypted access logs: ensuring continuous real-time decryption and parsing without introducing processing lag"
+    },
+    {
+      "id": "arch-p4-t73-010",
+      "reviewStatus": "needs-correction",
+      "clusterId": "ast-2a85a13c1108",
+      "clusterSize": 400,
+      "questionOverlap": 1.0,
+      "astStatus": "ok",
+      "category": "Enterprise Data Governance & Cataloging (Microsoft Purview, Databricks Unity Catalog)",
+      "question": "Designing interactive investigation dashboards allowing security analysts to drill down into anomalous query executions"
+    }
+  ],
+  "fullQueueCount": 2682,
+  "appliedMetadataCounts": {
+    "needs-review": 356,
+    "needs-correction": 2326,
+    "dlq_schema_fixed": 1,
+    "remediated_tagged": 2
+  }
+}

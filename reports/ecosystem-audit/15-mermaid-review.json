@@ -1,0 +1,8 @@
+{
+  "scope": "data-engineering-handbook markdown files",
+  "markdown_files_scanned": 830,
+  "mermaid_blocks_found": 552,
+  "syntax_warnings_count": 0,
+  "syntax_warnings_sample": [],
+  "note": "Static heuristic scan only; full mermaid-cli render test was NOT executed."
+}

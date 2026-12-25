@@ -1,0 +1,22 @@
+{
+  "scope": "Targeted scan of 6 primary READMEs (not exhaustive across all 19 repos)",
+  "files_scanned": [
+    "moderndataengineer/README.md",
+    "data-engineering-handbook/README.md",
+    "data-engineering-handbook/pyspark/README.md",
+    "data-engineering-handbook/pyspark/labs/e2e_skew_salting_benchmark/README.md",
+    "data-engineering-handbook/pyspark/labs/e2e_streaming_cdc_bronze_gold/README.md",
+    "azure-databricks-project-blueprints/README.md"
+  ],
+  "local_links_checked": 244,
+  "broken_links_count": 0,
+  "broken_links": [],
+  "resolved_links": [
+    {
+      "source": "moderndataengineer/README.md",
+      "previous_target": ".github/workflows/deploy-cloudflare.yml",
+      "fixed_target": ".github/workflows/ci-cd.yml",
+      "note": "ci-cd.yml contains the deploy job 'Deploy to Cloudflare Workers'."
+    }
+  ]
+}

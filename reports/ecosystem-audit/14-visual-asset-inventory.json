@@ -1,0 +1,48 @@
+{
+  "directory": "data-engineering-handbook/assets/whiteboards",
+  "top_level_webp_count": 95,
+  "top_level_total_bytes": 15806068,
+  "top_level_dimensions": {
+    "1376x768": 95
+  },
+  "ecosystem_reference_webp_count": 6,
+  "ecosystem_reference_assets": [
+    {
+      "file": "modern-data-engineer-information-architecture-dark.webp",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 296512
+    },
+    {
+      "file": "modern-data-engineer-information-architecture.webp",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 321064
+    },
+    {
+      "file": "payment-settlement-90-percent-overstatement-dark.webp",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 430870
+    },
+    {
+      "file": "payment-settlement-90-percent-overstatement.webp",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 454612
+    },
+    {
+      "file": "search-request-race-condition-dark.webp",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 359916
+    },
+    {
+      "file": "search-request-race-condition.webp",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 382068
+    }
+  ],
+  "ecosystem_reference_manifest": "data-engineering-handbook/assets/whiteboards/ecosystem-reference/manifest.json"
+}

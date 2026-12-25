@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "moderndataengineer_json": {
+    "azure_sql_200.json": {
+      "bytes": 406938,
+      "top_level_type": "dict",
+      "count": 6
+    },
+    "company_profiles.json": {
+      "bytes": 295432,
+      "top_level_type": "list",
+      "count": 156
+    },
+    "data_architecture.json": {
+      "bytes": 11875310,
+      "top_level_type": "list",
+      "count": 3466
+    },
+    "data_cheatsheet.json": {
+      "bytes": 235098,
+      "top_level_type": "list",
+      "count": 119
+    },
+    "data_concepts.json": {
+      "bytes": 2539880,
+      "top_level_type": "list",
+      "count": 2176
+    },
+    "data_de.json": {
+      "bytes": 2944608,
+      "top_level_type": "list",
+      "count": 3759
+    },
+    "data_engineering_1200.json": {
+      "bytes": 711891,
+      "top_level_type": "dict",
+      "count": 9
+    },
+    "data_mssql.json": {
+      "bytes": 175897,
+      "top_level_type": "list",
+      "count": 69
+    },
+    "data_paths.json": {
+      "bytes": 41513,
+      "top_level_type": "list",
+      "count": 16
+    },
+    "data_personalised.json": {
+      "bytes": 80557,
+      "top_level_type": "list",
+      "count": 50
+    },
+    "data_pyspark.json": {
+      "bytes": 630716,
+      "top_level_type": "list",
+      "count": 182
+    },
+    "data_python.json": {
+      "bytes": 181789,
+      "top_level_type": "list",
+      "count": 58
+    },
+    "data_sparksql.json": {
+      "bytes": 438721,
+      "top_level_type": "list",
+      "count": 172
+    },
+    "databricks_100.json": {
+      "bytes": 147297,
+      "top_level_type": "list",
+      "count": 100
+    },
+    "databricks_cheatsheets.json": {
+      "bytes": 194155,
+      "top_level_type": "dict",
+      "count": 5
+    },
+    "extreme_architect_questions_block1.json": {
+      "bytes": 147733,
+      "top_level_type": "list",
+      "count": 25
+    },
+    "extreme_architect_questions_block2.json": {
+      "bytes": 157718,
+      "top_level_type": "list",
+      "count": 25
+    },
+    "extreme_architect_questions_block3.json": {
+      "bytes": 121331,
+      "top_level_type": "list",
+      "count": 25
+    },
+    "extreme_architect_questions_block4.json": {
+      "bytes": 118353,
+      "top_level_type": "list",
+      "count": 25
+    },
+    "extreme_architect_questions_block5.json": {
+      "bytes": 118750,
+      "top_level_type": "list",
+      "count": 25
+    },
+    "modern_badges.json": {
+      "bytes": 1296,
+      "top_level_type": "dict",
+      "count": 13
+    },
+    "modern_blueprints.json": {
+      "bytes": 23417,
+      "top_level_type": "list",
+      "count": 22
+    },
+    "modern_code_matrix.json": {
+      "bytes": 54909,
+      "top_level_type": "list",
+      "count": 24
+    },
+    "modern_concepts.json": {
+      "bytes": 55617,
+      "top_level_type": "list",
+      "count": 37
+    },
+    "modern_cost_playbooks.json": {
+      "bytes": 14735,
+      "top_level_type": "list",
+      "count": 15
+    },
+    "modern_stack.json": {
+      "bytes": 55158,
+      "top_level_type": "list",
+      "count": 20
+    },
+    "modern_subdomains.json": {
+      "bytes": 1767,
+      "top_level_type": "list",
+      "count": 17
+    },
+    "questions.json": {
+      "bytes": 6430576,
+      "top_level_type": "list",
+      "count": 3902
+    },
+    "questions_unified_cleaned.json": {
+      "bytes": 4321600,
+      "top_level_type": "list",
+      "count": 3113
+    },
+    "search_catalog.json": {
+      "bytes": 7515161,
+      "top_level_type": "dict",
+      "count": 4
+    }
+  },
+  "data_engineering_handbook": {
+    "markdown_files": 830,
+    "python_files": 10750,
+    "notebook_files": 13
+  }
+}

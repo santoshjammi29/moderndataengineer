@@ -110,7 +110,7 @@ Maintainers with Cloudflare credentials can deploy via:
 NODE_OPTIONS="--max-old-space-size=4096" npm run deploy:cf
 ```
 
-See [`.github/workflows/deploy-cloudflare.yml`](.github/workflows/deploy-cloudflare.yml) and [`docs/engineering/development_guide.md`](docs/engineering/development_guide.md) for binding configuration and R2 artifact sync.
+See [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml) and [`docs/engineering/development_guide.md`](docs/engineering/development_guide.md) for binding configuration and R2 artifact sync.
 
 </details>
 

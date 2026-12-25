@@ -120,6 +120,19 @@ export interface Question {
 // 4. Architecture Question (data_architecture.js)
 // ==========================================
 
+export type ExecutionLevel =
+  | 'untested'
+  | 'static-reviewed'
+  | 'unit-tested'
+  | 'local-engine-verified'
+  | 'cloud-verified';
+
+export type ReviewStatus =
+  | 'draft'
+  | 'needs-review'
+  | 'needs-correction'
+  | 'verified';
+
 export interface ArchitectureQuestion {
   id: string;
   source: string;
@@ -135,6 +148,11 @@ export interface ArchitectureQuestion {
   alternatives?: Array<{ name: string; pros: string; cons: string }>;
   constraintShock?: { prompt: string; impact: string };
   rubric?: ScoringRubric;
+  executionLevel?: ExecutionLevel;
+  reviewStatus?: ReviewStatus;
+  limitations?: string;
+  verificationEvidence?: string;
+  duplicationClusterId?: string;
 }
 
 // ==========================================

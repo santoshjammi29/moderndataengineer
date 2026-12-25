@@ -65,7 +65,7 @@ function HighlightMatch({ text, query }: { text: string; query: string }) {
   return (
     <>
       {parts.map((part, i) =>
-        regex.test(part) ? (
+        i % 2 === 1 ? (
           <mark
             key={i}
             className="bg-purple-500/20 text-purple-700 dark:text-purple-200 font-semibold px-0.5 rounded"
@@ -73,7 +73,7 @@ function HighlightMatch({ text, query }: { text: string; query: string }) {
             {part}
           </mark>
         ) : (
-          part
+          <React.Fragment key={i}>{part}</React.Fragment>
         )
       )}
     </>
@@ -165,6 +165,7 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
   const router = useRouter();
   const { setTheme } = useTheme();
   const { setTextSize, increaseTextSize, decreaseTextSize, resetTextSize } = useTextSize();
+  const searchRequestIdRef = useRef(0);
 
   // Text size quick commands
   const textSizeRoutes: CommandItem[] = useMemo(
@@ -292,6 +293,8 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
   // Unified Search Handler (Supports Local In-Memory & Server API)
   useEffect(() => {
     const q = query.trim();
+    const requestId = ++searchRequestIdRef.current;
+
     if (!q) {
       setRemoteResults([]);
       setIdentifiedTopics([]);
@@ -304,6 +307,7 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
     // In testing environments, execute portal search directly
     if (process.env.NODE_ENV === "test") {
       import("@/lib/search-engine").then(({ executePortalSearch }) => {
+        if (requestId !== searchRequestIdRef.current) return;
         const searchRes = executePortalSearch(q, 40);
         setIdentifiedTopics(searchRes.identifiedTopics);
         setPageCounts(searchRes.pageCounts);
@@ -313,31 +317,57 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
       return;
     }
 
-    // Client Debounced Fetch
+    // Client Debounced Fetch with AbortController + latest-request guard
+    const controller = new AbortController();
     setIsLoading(true);
     const timer = setTimeout(() => {
-      fetch(`/api/search?q=${encodeURIComponent(q)}&limit=40`)
+      fetch(`/api/search?q=${encodeURIComponent(q)}&limit=40`, {
+        signal: controller.signal,
+      })
         .then((res) => {
           if (!res.ok) throw new Error("Search API error");
           return res.json();
         })
         .then((data) => {
+          if (requestId !== searchRequestIdRef.current || controller.signal.aborted) {
+            return;
+          }
           if (Array.isArray(data?.items)) {
             setIdentifiedTopics(data.identifiedTopics || []);
             setPageCounts(data.pageCounts || {});
             setNavigationalJump(data.navigationalJump || null);
             setRemoteResults(data.items.map(mapSearchResultToCommandItem));
+          } else {
+            setIdentifiedTopics([]);
+            setPageCounts({});
+            setNavigationalJump(null);
+            setRemoteResults([]);
           }
         })
-        .catch(() => {
+        .catch((err) => {
+          if (
+            controller.signal.aborted ||
+            requestId !== searchRequestIdRef.current ||
+            (err && err.name === "AbortError")
+          ) {
+            return;
+          }
+          setIdentifiedTopics([]);
+          setPageCounts({});
+          setNavigationalJump(null);
           setRemoteResults([]);
         })
         .finally(() => {
-          setIsLoading(false);
+          if (requestId === searchRequestIdRef.current && !controller.signal.aborted) {
+            setIsLoading(false);
+          }
         });
     }, 120);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
   }, [query, mapSearchResultToCommandItem]);
 
   // Filter items based on active category filter tab & query
