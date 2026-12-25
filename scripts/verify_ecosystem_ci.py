@@ -120,8 +120,8 @@ def main() -> int:
     failed = False
 
     canonical_whiteboards = {p.name for p in (HUB_DIR / "assets/whiteboards").glob("*.webp")}
-    if len(canonical_whiteboards) != 75:
-        print(f"moderndataengineer: expected 75 canonical whiteboards, found {len(canonical_whiteboards)}", flush=True)
+    if len(canonical_whiteboards) != 95:
+        print(f"moderndataengineer: expected 95 canonical whiteboards, found {len(canonical_whiteboards)}", flush=True)
         failed = True
 
     max_workers = min(len(REPOSITORIES), max(4, (os.cpu_count() or 4)))

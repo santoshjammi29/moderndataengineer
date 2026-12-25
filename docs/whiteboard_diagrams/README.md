@@ -1,6 +1,6 @@
 # Modern Data Platform & Lakehouse Architecture Whiteboard Blueprints
 
-> **Repository Master Index**: 75 architect-grade, hand-drawn digital whiteboard schematics across 11 enterprise domains with 2x2 visual blueprint grids, 5-role persona breakdowns, engine-level mechanisms, failure mode playbooks, and primary documentation links.
+> **Repository Master Index**: 95 architect-grade, hand-drawn digital whiteboard schematics across 12 enterprise domains with 2x2 visual blueprint grids, 5-role persona breakdowns, engine-level mechanisms, failure mode playbooks, and primary documentation links.
 > 
 > 📘 **Complete Handbook Blueprints (20 Pillars & 8 Playbooks)**: See [`handbook_whiteboard_blueprints.md`](./handbook_whiteboard_blueprints.md) for the end-to-end Dual-Plane & 3-Panel Mermaid whiteboard diagrams covering all 20 Knowledge Pillars and 8 Playbooks from the [Data Engineering Interview Handbook](https://github.com/santoshjammi29/data-engineering-handbook/tree/main/data-system-design/interview-preparation).
 
@@ -20,6 +20,7 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
 - [Apache Spark Deep-Dive Series (5 Blueprints)](#apache-spark-deep-dive-series)
 - [Spark & Databricks Production Diagnostics (7 Blueprints)](#spark-databricks-production-diagnostics)
 - [Python Full-Stack & Banking Platform (4 Blueprints)](#python-full-stack-banking-platform)
+- [SQL, Azure SQL, Fabric, Governance & DevOps Expansion (20 Blueprints)](#sql-azure-sql-fabric-governance-devops-expansion)
 
 ---
 
@@ -3711,6 +3712,94 @@ The live website at [/whiteboards](https://moderndataengineer.uk/whiteboards) li
 ### 4. Governed Banking AI Assistant & Human-in-the-Loop
 - **File**: [`assets/whiteboards/governed_banking_ai_hitl_architecture.webp`](../../assets/whiteboards/governed_banking_ai_hitl_architecture.webp)
 - **Scope**: Policy-enforced retrieval, PII redaction, deterministic tool execution, audit logging, and mandatory Human-in-the-Loop (HITL) approval gates for regulated financial operations.
+
+[Top of Catalog](#domain-table-of-contents)
+
+---
+
+<a id="sql-azure-sql-fabric-governance-devops-expansion"></a>
+## SQL, Azure SQL, Fabric, Governance & DevOps Expansion
+*20 Canonical Architecture Blueprints synchronized with `data-engineering-handbook/assets/whiteboards/`*
+
+### 1. Airflow Deferrable Operators Architecture
+- **File**: [`assets/whiteboards/airflow_deferrable_operators_architecture.webp`](../../assets/whiteboards/airflow_deferrable_operators_architecture.webp)
+- **Scope**: Triggerer async event loop, worker slot reclamation, deferrable sensors, and cost-efficient orchestration at scale.
+
+### 2. Azure SQL HA/DR, Geo-Replication & CAP Trade-offs
+- **File**: [`assets/whiteboards/azure_sql_hadr_geo_replication_cap.webp`](../../assets/whiteboards/azure_sql_hadr_geo_replication_cap.webp)
+- **Scope**: Failover groups, active geo-replication, zone redundancy, RPO/RTO boundaries, and synchronous vs asynchronous commit trade-offs.
+
+### 3. Azure SQL Security & Zero Trust Governance
+- **File**: [`assets/whiteboards/azure_sql_security_zero_trust_governance.webp`](../../assets/whiteboards/azure_sql_security_zero_trust_governance.webp)
+- **Scope**: Private Link, Entra ID auth, Dynamic Data Masking, Row-Level Security, Always Encrypted, and audit telemetry.
+
+### 4. Azure SQL Service Tiers Architecture
+- **File**: [`assets/whiteboards/azure_sql_service_tiers_architecture.webp`](../../assets/whiteboards/azure_sql_service_tiers_architecture.webp)
+- **Scope**: General Purpose vs Business Critical vs Hyperscale storage separation, log service, and read scale-out.
+
+### 5. BCDR Active-Passive RPO/RTO Tiers
+- **File**: [`assets/whiteboards/bcdr_active_passive_rpo_rto_tiers.webp`](../../assets/whiteboards/bcdr_active_passive_rpo_rto_tiers.webp)
+- **Scope**: Backup/restore, pilot light, warm standby, and multi-region active-active resilience tiers with failover orchestration.
+
+### 6. CAP & PACELC Trade-offs for Distributed SQL
+- **File**: [`assets/whiteboards/cap_pacelc_sql_distributed_tradeoffs.webp`](../../assets/whiteboards/cap_pacelc_sql_distributed_tradeoffs.webp)
+- **Scope**: Partition tolerance, consistency vs availability, latency vs consistency under normal operation, and isolation level mapping.
+
+### 7. Data Contracts & Schema Evolution
+- **File**: [`assets/whiteboards/data_contracts_schema_evolution.webp`](../../assets/whiteboards/data_contracts_schema_evolution.webp)
+- **Scope**: Producer-consumer schemas, compatibility modes, CI validation gates, dead-letter isolation, and breaking-change versioning.
+
+### 8. dbt Mesh, Microbatch & Model Contracts
+- **File**: [`assets/whiteboards/dbt_mesh_microbatch_contracts.webp`](../../assets/whiteboards/dbt_mesh_microbatch_contracts.webp)
+- **Scope**: Cross-project refs, public/private access modifiers, model contracts, and microbatch incremental execution.
+
+### 9. Microsoft Fabric OneLake & CU Smoothing Architecture
+- **File**: [`assets/whiteboards/fabric_onelake_cu_smoothing_architecture.webp`](../../assets/whiteboards/fabric_onelake_cu_smoothing_architecture.webp)
+- **Scope**: OneLake shortcuts, capacity unit (CU) bursting/smoothing windows, interactive vs background jobs, and throttling recovery.
+
+### 10. Git Internals & `git bisect` Workflow
+- **File**: [`assets/whiteboards/git_internals_bisect_workflow.webp`](../../assets/whiteboards/git_internals_bisect_workflow.webp)
+- **Scope**: Object graph (blobs, trees, commits), binary-search regression hunting with `git bisect`, and automated test scripts.
+
+### 11. Git Worktrees & Branching Strategy
+- **File**: [`assets/whiteboards/git_worktrees_branching_strategy.webp`](../../assets/whiteboards/git_worktrees_branching_strategy.webp)
+- **Scope**: Parallel working trees sharing one `.git` store, clean feature isolation, and trunk-based branching workflows.
+
+### 12. Power BI Direct Lake & VertiPaq Architecture
+- **File**: [`assets/whiteboards/powerbi_direct_lake_vertipaq_architecture.webp`](../../assets/whiteboards/powerbi_direct_lake_vertipaq_architecture.webp)
+- **Scope**: Direct Lake Parquet framing into VertiPaq memory, V-Order encoding, DirectQuery fallback causes, and refresh strategies.
+
+### 13. Terraform & Bicep Lakehouse Zero Trust IaC
+- **File**: [`assets/whiteboards/terraform_bicep_lakehouse_zero_trust.webp`](../../assets/whiteboards/terraform_bicep_lakehouse_zero_trust.webp)
+- **Scope**: State backend hardening, OIDC keyless deploys, Private Endpoints, managed identities, and drift detection.
+
+### 14. T-SQL Architect Interview Patterns Cheatsheet
+- **File**: [`assets/whiteboards/tsql_architect_interview_patterns_cheatsheet.webp`](../../assets/whiteboards/tsql_architect_interview_patterns_cheatsheet.webp)
+- **Scope**: High-frequency T-SQL design patterns, window functions, gaps-and-islands, SCD2 merges, and plan-reading heuristics.
+
+### 15. T-SQL Deadlocks & Blocking Triage Map
+- **File**: [`assets/whiteboards/tsql_deadlocks_blocking_triage_map.webp`](../../assets/whiteboards/tsql_deadlocks_blocking_triage_map.webp)
+- **Scope**: Lock graph cycles, head-blocker isolation, Extended Events deadlock XML, victim selection, and remediation steps.
+
+### 16. T-SQL Indexing Internals & SARGability
+- **File**: [`assets/whiteboards/tsql_indexing_internals_sargability.webp`](../../assets/whiteboards/tsql_indexing_internals_sargability.webp)
+- **Scope**: B-Tree clustered/nonclustered seeks vs scans, key lookup elimination with `INCLUDE`, and SARGable predicate rewrites.
+
+### 17. T-SQL Isolation Levels, MVCC & Locking
+- **File**: [`assets/whiteboards/tsql_isolation_levels_mvcc_locking.webp`](../../assets/whiteboards/tsql_isolation_levels_mvcc_locking.webp)
+- **Scope**: Read Committed vs RCSI vs Snapshot vs Serializable anomalies, version store contention, and lock escalation thresholds.
+
+### 18. T-SQL Parameter Sniffing, Plan Cache & IQP
+- **File**: [`assets/whiteboards/tsql_parameter_sniffing_plan_cache_iqp.webp`](../../assets/whiteboards/tsql_parameter_sniffing_plan_cache_iqp.webp)
+- **Scope**: Skewed cached plans, Parameter Sensitive Plan (PSP) optimization, Query Store forced plans, and `OPTIMIZE FOR` trade-offs.
+
+### 19. T-SQL Query Tuning, Joins & TempDB Spills
+- **File**: [`assets/whiteboards/tsql_query_tuning_joins_tempdb_spills.webp`](../../assets/whiteboards/tsql_query_tuning_joins_tempdb_spills.webp)
+- **Scope**: Nested Loops vs Hash Match vs Merge Join selection, memory grant underestimation, sort/hash TempDB spills, and batch mode.
+
+### 20. Unity Catalog RLS, CLS & Lineage
+- **File**: [`assets/whiteboards/unity_catalog_rls_cls_lineage.webp`](../../assets/whiteboards/unity_catalog_rls_cls_lineage.webp)
+- **Scope**: Row filters, column masks, 3-level namespace privileges, external locations, and automated column-level lineage.
 
 [Top of Catalog](#domain-table-of-contents)
 
