@@ -223,16 +223,18 @@ html.dark {
   --glass-bg: rgba(20, 22, 27, 0.78);
   --glass-border: rgba(255, 255, 255, 0.10);
 
-  /* Marble & Stone Mineral Tokens — Nero Marquina / Obsidian */
+  /* Marble & Stone Mineral Tokens — Nero Portoro (Ultra-Black & Subtle Gold) */
   --marble-base: var(--background);
-  --marble-vein-primary: rgba(203, 213, 225, 0.11);
-  --marble-vein-secondary: rgba(148, 163, 184, 0.075);
-  --mineral-glass-bg: rgba(20, 22, 27, 0.72);
-  --mineral-glass-raised: rgba(28, 31, 38, 0.82);
-  --mineral-glass-blur: blur(18px) saturate(1.22);
-  --mineral-border: rgba(255, 255, 255, 0.13);
-  --mineral-specular: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  --mineral-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.58);
+  --marble-vein-primary: rgba(212, 175, 55, 0.085);
+  --marble-vein-secondary: rgba(184, 147, 47, 0.045);
+  --marble-gold-hairline: rgba(229, 199, 107, 0.11);
+  --marble-obsidian: #020203;
+  --mineral-glass-bg: rgba(7, 7, 9, 0.80);
+  --mineral-glass-raised: rgba(14, 14, 17, 0.88);
+  --mineral-glass-blur: blur(18px) saturate(1.18);
+  --mineral-border: rgba(212, 175, 55, 0.14);
+  --mineral-specular: inset 0 1px 0 rgba(229, 199, 107, 0.09);
+  --mineral-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.72);
   --mineral-ring: #60A5FA;
   
   /* Shadows — Linear Muted Style */
@@ -1166,6 +1168,34 @@ dialog,
     radial-gradient(ellipse 70% 50% at 84% 78%, var(--marble-vein-secondary) 0%, transparent 68%);
 }
 
+.marble-canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+:root:not(.light):not(.grey):not(.e-ink) .marble-canvas,
+.dark .marble-canvas,
+html.dark .marble-canvas {
+  background-color: var(--marble-obsidian, #020203);
+  background-image:
+    radial-gradient(ellipse 90% 65% at 15% 18%, rgba(212, 175, 55, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 75% 55% at 86% 78%, rgba(184, 147, 47, 0.032) 0%, transparent 64%),
+    radial-gradient(ellipse 100% 100% at 50% 45%, #070709 0%, #020203 72%, #000000 100%);
+}
+
+:root:not(.light):not(.grey):not(.e-ink) .marble-canvas::before,
+.dark .marble-canvas::before,
+html.dark .marble-canvas::before {
+  opacity: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900' fill='none' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3Cfilter id='gv' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011 0.018' numOctaves='4' seed='7' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='38' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cfilter id='soft'%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3ClinearGradient id='g1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23D4AF37' stop-opacity='0'/%3E%3Cstop offset='28%25' stop-color='%23C9A227' stop-opacity='0.14'/%3E%3Cstop offset='54%25' stop-color='%23E5C76B' stop-opacity='0.22'/%3E%3Cstop offset='78%25' stop-color='%23A6822A' stop-opacity='0.11'/%3E%3Cstop offset='100%25' stop-color='%23D4AF37' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='100%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23B8932F' stop-opacity='0'/%3E%3Cstop offset='35%25' stop-color='%23D4AF37' stop-opacity='0.11'/%3E%3Cstop offset='66%25' stop-color='%23F0D88A' stop-opacity='0.15'/%3E%3Cstop offset='100%25' stop-color='%239A7724' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg filter='url(%23gv)'%3E%3Cpath d='M-40 180 C160 220, 290 120, 480 260 C660 390, 820 310, 1020 490 C1110 570, 1180 610, 1250 640' stroke='url(%23g1)' stroke-width='2.1' stroke-linecap='round' opacity='0.52'/%3E%3Cpath d='M-40 180 C160 220, 290 120, 480 260 C660 390, 820 310, 1020 490 C1110 570, 1180 610, 1250 640' stroke='%23E5C76B' stroke-width='0.65' stroke-linecap='round' opacity='0.13'/%3E%3Cpath d='M320 198 C410 265, 490 360, 560 465 C625 562, 695 620, 810 735' stroke='url(%23g1)' stroke-width='1.15' stroke-linecap='round' opacity='0.44'/%3E%3Cpath d='M1050 -20 C950 110, 880 215, 760 295 C620 388, 520 510, 390 610 C250 718, 120 790, -30 890' stroke='url(%23g2)' stroke-width='1.65' stroke-linecap='round' opacity='0.48'/%3E%3Cpath d='M760 295 C720 390, 680 445, 735 550 C780 635, 905 705, 1060 920' stroke='url(%23g2)' stroke-width='0.95' stroke-linecap='round' opacity='0.36'/%3E%3Cpath d='M180 -30 C235 90, 305 155, 360 230' stroke='%23C9A227' stroke-width='0.8' stroke-linecap='round' opacity='0.14'/%3E%3Cpath d='M60 540 C220 490, 380 545, 530 480 C665 422, 815 470, 990 420 C1090 392, 1165 340, 1240 290' stroke='url(%23g1)' stroke-width='0.95' stroke-linecap='round' opacity='0.38'/%3E%3Cpath d='M520 760 C645 690, 745 725, 895 645 C1015 582, 1110 610, 1240 535' stroke='url(%23g2)' stroke-width='0.85' stroke-linecap='round' opacity='0.34'/%3E%3C/g%3E%3Cg filter='url(%23soft)' opacity='0.26'%3E%3Cpath d='M-40 180 C160 220, 290 120, 480 260 C660 390, 820 310, 1020 490' stroke='%23D4AF37' stroke-width='4' stroke-linecap='round' opacity='0.18'/%3E%3Cpath d='M1050 -20 C950 110, 880 215, 760 295 C620 388, 520 510, 390 610' stroke='%23C5A059' stroke-width='3.5' stroke-linecap='round' opacity='0.14'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
 .marble-canvas::after {
   content: "";
   position: absolute;
@@ -1177,11 +1207,18 @@ dialog,
   background-size: 320px 320px;
 }
 
+:root:not(.light):not(.grey):not(.e-ink) .marble-canvas::after,
+.dark .marble-canvas::after,
+html.dark .marble-canvas::after {
+  opacity: 0.045;
+}
+
 .light .marble-canvas::after {
   opacity: 0.095;
 }
 
 .e-ink .marble-canvas,
+.e-ink .marble-canvas::before,
 .e-ink .marble-canvas::after {
   display: none !important;
 }
@@ -1268,6 +1305,11 @@ dialog,
     border-color: var(--mineral-border);
   }
 
+  .sidebar-marble {
+    background: var(--mineral-glass-bg);
+    border-color: var(--mineral-border);
+  }
+
   @supports not (backdrop-filter: blur(1px)) {
     .mineral-surface,
     .mineral-card,
@@ -1283,6 +1325,7 @@ dialog,
 .e-ink .mineral-surface,
 .e-ink .mineral-card,
 .e-ink .mineral-nav,
+.e-ink .sidebar-marble,
 .e-ink .glass-card,
 .e-ink .bento-slab {
   background: #FFFFFF !important;
@@ -1292,6 +1335,21 @@ dialog,
   border: 1.5px solid #111111 !important;
   box-shadow: none !important;
   transform: none !important;
+}
+
+:root:not(.light):not(.grey):not(.e-ink) .sidebar-marble,
+.dark .sidebar-marble,
+html.dark .sidebar-marble {
+  background-color: #020203;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='900' viewBox='0 0 320 900' fill='none' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3Cfilter id='sv' x='-15%25' y='-10%25' width='130%25' height='120%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.015 0.022' numOctaves='4' seed='19' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='26' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3ClinearGradient id='sg1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23D4AF37' stop-opacity='0'/%3E%3Cstop offset='32%25' stop-color='%23C9A227' stop-opacity='0.14'/%3E%3Cstop offset='60%25' stop-color='%23E5C76B' stop-opacity='0.2'/%3E%3Cstop offset='100%25' stop-color='%23A6822A' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='sg2' x1='100%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23B8932F' stop-opacity='0'/%3E%3Cstop offset='40%25' stop-color='%23D4AF37' stop-opacity='0.11'/%3E%3Cstop offset='78%25' stop-color='%23E5C76B' stop-opacity='0.14'/%3E%3Cstop offset='100%25' stop-color='%239A7724' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg filter='url(%23sv)'%3E%3Cpath d='M-20 120 C85 170, 145 95, 255 215 C300 265, 325 290, 345 310' stroke='url(%23sg1)' stroke-width='1.6' stroke-linecap='round' opacity='0.52'/%3E%3Cpath d='M-20 120 C85 170, 145 95, 255 215 C300 265, 325 290, 345 310' stroke='%23E5C76B' stroke-width='0.5' stroke-linecap='round' opacity='0.12'/%3E%3Cpath d='M330 220 C245 310, 175 385, 85 470 C35 515, -10 550, -30 585' stroke='url(%23sg2)' stroke-width='1.25' stroke-linecap='round' opacity='0.46'/%3E%3Cpath d='M135 415 C185 495, 225 575, 260 665 C285 725, 305 785, 335 860' stroke='url(%23sg1)' stroke-width='0.95' stroke-linecap='round' opacity='0.4'/%3E%3Cpath d='M-15 690 C70 655, 130 715, 215 660 C270 625, 305 640, 340 605' stroke='url(%23sg2)' stroke-width='0.85' stroke-linecap='round' opacity='0.36'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse 110% 55% at 22% 16%, rgba(212, 175, 55, 0.04) 0%, transparent 65%),
+    radial-gradient(ellipse 100% 45% at 85% 82%, rgba(184, 147, 47, 0.03) 0%, transparent 68%),
+    linear-gradient(180deg, rgba(6, 6, 8, 0.94) 0%, rgba(2, 2, 3, 0.97) 55%, rgba(0, 0, 0, 0.98) 100%);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  border-right-color: rgba(212, 175, 55, 0.16);
 }
 
 .e-ink .mineral-well {

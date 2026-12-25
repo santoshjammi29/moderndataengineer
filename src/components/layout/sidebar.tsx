@@ -425,8 +425,8 @@ function SidebarInner() {
         style={{ width: currentWidth }}
         aria-label="Study workspace navigation"
         className={cn(
-          "mineral-nav hidden lg:flex fixed top-0 bottom-0 left-0 z-30 flex-col h-dvh border-r shrink-0",
-          "bg-[var(--mineral-glass-bg,var(--surface-1))] border-[var(--mineral-border,var(--border))]",
+          "mineral-nav sidebar-marble hidden lg:flex fixed top-0 bottom-0 left-0 z-30 flex-col h-dvh border-r shrink-0",
+          "border-[var(--mineral-border,var(--border))]",
           isDragging ? "transition-none select-none" : "transition-[width] duration-200 ease-in-out"
         )}
       >
@@ -736,7 +736,7 @@ export function Sidebar() {
     <Suspense
       fallback={
         <aside
-          className="mineral-nav hidden lg:flex flex-col h-dvh fixed top-0 left-0 border-r shrink-0 z-30 w-[295px] bg-[var(--mineral-glass-bg,var(--surface-1))] border-[var(--mineral-border,var(--border))]"
+          className="mineral-nav sidebar-marble hidden lg:flex flex-col h-dvh fixed top-0 left-0 border-r shrink-0 z-30 w-[295px] border-[var(--mineral-border,var(--border))]"
           aria-hidden="true"
         />
       }
