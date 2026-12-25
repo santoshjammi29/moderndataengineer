@@ -225,14 +225,14 @@ html.dark {
 
   /* Marble & Stone Mineral Tokens — Nero Marquina / Obsidian */
   --marble-base: var(--background);
-  --marble-vein-primary: rgba(203, 213, 225, 0.045);
-  --marble-vein-secondary: rgba(148, 163, 184, 0.03);
-  --mineral-glass-bg: rgba(20, 22, 27, 0.78);
-  --mineral-glass-raised: rgba(28, 31, 38, 0.84);
-  --mineral-glass-blur: blur(14px) saturate(1.12);
-  --mineral-border: rgba(255, 255, 255, 0.10);
-  --mineral-specular: inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  --mineral-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  --marble-vein-primary: rgba(203, 213, 225, 0.11);
+  --marble-vein-secondary: rgba(148, 163, 184, 0.075);
+  --mineral-glass-bg: rgba(20, 22, 27, 0.72);
+  --mineral-glass-raised: rgba(28, 31, 38, 0.82);
+  --mineral-glass-blur: blur(18px) saturate(1.22);
+  --mineral-border: rgba(255, 255, 255, 0.13);
+  --mineral-specular: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --mineral-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.58);
   --mineral-ring: #60A5FA;
   
   /* Shadows — Linear Muted Style */
@@ -349,14 +349,14 @@ html.light {
 
   /* Marble & Stone Mineral Tokens — Carrara / Warm Travertine */
   --marble-base: var(--background);
-  --marble-vein-primary: rgba(92, 80, 68, 0.065);
-  --marble-vein-secondary: rgba(138, 127, 116, 0.045);
-  --mineral-glass-bg: rgba(255, 253, 249, 0.80);
-  --mineral-glass-raised: rgba(247, 244, 238, 0.88);
-  --mineral-glass-blur: blur(14px) saturate(1.08);
-  --mineral-border: rgba(32, 14, 50, 0.11);
-  --mineral-specular: inset 0 1px 0 rgba(255, 255, 255, 0.75);
-  --mineral-shadow: 0 8px 24px -10px rgba(32, 14, 50, 0.10);
+  --marble-vein-primary: rgba(92, 80, 68, 0.16);
+  --marble-vein-secondary: rgba(120, 108, 96, 0.10);
+  --mineral-glass-bg: rgba(255, 253, 249, 0.78);
+  --mineral-glass-raised: rgba(246, 243, 236, 0.88);
+  --mineral-glass-blur: blur(18px) saturate(1.18);
+  --mineral-border: rgba(32, 14, 50, 0.14);
+  --mineral-specular: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --mineral-shadow: 0 14px 36px -14px rgba(32, 14, 50, 0.15);
   --mineral-ring: #1D4ED8;
   
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
@@ -471,14 +471,14 @@ html.grey {
 
   /* Marble & Stone Mineral Tokens — Pietra Grey / Honed Basalt */
   --marble-base: var(--background);
-  --marble-vein-primary: rgba(226, 232, 240, 0.04);
-  --marble-vein-secondary: rgba(148, 163, 184, 0.025);
-  --mineral-glass-bg: rgba(30, 33, 40, 0.82);
-  --mineral-glass-raised: rgba(38, 42, 50, 0.88);
-  --mineral-glass-blur: blur(12px) saturate(1.06);
-  --mineral-border: rgba(255, 255, 255, 0.12);
-  --mineral-specular: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --mineral-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.35);
+  --marble-vein-primary: rgba(226, 232, 240, 0.10);
+  --marble-vein-secondary: rgba(148, 163, 184, 0.065);
+  --mineral-glass-bg: rgba(30, 33, 40, 0.76);
+  --mineral-glass-raised: rgba(38, 42, 50, 0.86);
+  --mineral-glass-blur: blur(18px) saturate(1.16);
+  --mineral-border: rgba(255, 255, 255, 0.14);
+  --mineral-specular: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --mineral-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.48);
   --mineral-ring: #60A5FA;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
@@ -1171,14 +1171,14 @@ dialog,
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018 0.032' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23m)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.028' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23m)' opacity='1'/%3E%3C/svg%3E");
   background-repeat: repeat;
-  background-size: 240px 240px;
+  background-size: 320px 320px;
 }
 
 .light .marble-canvas::after {
-  opacity: 0.045;
+  opacity: 0.095;
 }
 
 .e-ink .marble-canvas,
@@ -1206,11 +1206,53 @@ dialog,
   }
 
   .mineral-card {
+    background-image: linear-gradient(
+      132deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      transparent 34%,
+      var(--marble-vein-secondary) 52%,
+      transparent 68%
+    );
     transition: border-color 180ms ease-out, background-color 180ms ease-out, box-shadow 180ms ease-out, transform 180ms ease-out;
   }
 
   .mineral-card:hover {
     border-color: var(--border-hover);
+  }
+
+  .bento-slab {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--mineral-glass-bg);
+    background-image:
+      linear-gradient(
+        128deg,
+        var(--marble-vein-primary) 0%,
+        transparent 28%,
+        transparent 58%,
+        var(--marble-vein-secondary) 72%,
+        transparent 88%
+      ),
+      radial-gradient(ellipse 90% 60% at 88% 12%, var(--marble-vein-primary) 0%, transparent 65%);
+    backdrop-filter: var(--mineral-glass-blur);
+    -webkit-backdrop-filter: var(--mineral-glass-blur);
+    border: 1px solid var(--mineral-border);
+    box-shadow: var(--mineral-specular), var(--mineral-shadow);
+    transition: border-color 180ms ease-out, box-shadow 180ms ease-out, transform 180ms ease-out;
+  }
+
+  .bento-slab:hover {
+    border-color: var(--border-interactive);
+    transform: translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bento-slab,
+    .bento-slab:hover {
+      transition: none;
+      transform: none;
+    }
   }
 
   .mineral-well {
@@ -1241,12 +1283,15 @@ dialog,
 .e-ink .mineral-surface,
 .e-ink .mineral-card,
 .e-ink .mineral-nav,
-.e-ink .glass-card {
+.e-ink .glass-card,
+.e-ink .bento-slab {
   background: #FFFFFF !important;
+  background-image: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   border: 1.5px solid #111111 !important;
   box-shadow: none !important;
+  transform: none !important;
 }
 
 .e-ink .mineral-well {

@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CONTENT_COUNTS, formatContentCount } from "@/data/content-counts";
-import { DOMAIN_HUB_GROUPS } from "@/data/navigation-data";
+import { CURRICULUM_SECTIONS, DOMAIN_HUB_GROUPS } from "@/data/navigation-data";
 import { architectureDiagrams, type ArchitectureDiagramItem } from "@/data/diagrams";
 import { useDiagramTheme } from "@/lib/diagram-theme";
 import { ThemedWebpImage } from "@/components/ui/themed-webp-image";
@@ -119,6 +119,53 @@ const PIPELINE_STAGES: PipelineStage[] = [
     badgeClass: "bg-purple-700 text-white",
   },
 ];
+
+const PILLAR_BENTO_META: Record<
+  string,
+  {
+    span: string;
+    accentBar: string;
+    iconBg: string;
+    eyebrow: string;
+    description: string;
+  }
+> = {
+  learn: {
+    span: "lg:col-span-5",
+    accentBar: "bg-sky-700",
+    iconBg: "bg-sky-700 text-white",
+    eyebrow: "Start here",
+    description: "Structured paths, core lakehouse theory, and mastery checkpoints from zero to architect.",
+  },
+  platforms: {
+    span: "lg:col-span-7",
+    accentBar: "bg-indigo-700",
+    iconBg: "bg-indigo-700 text-white",
+    eyebrow: "Core stack",
+    description: "Cloud platforms separated cleanly from engines, languages, modeling, BI, and governed AI.",
+  },
+  design: {
+    span: "lg:col-span-4",
+    accentBar: "bg-purple-700",
+    iconBg: "bg-purple-700 text-white",
+    eyebrow: "Build & prove",
+    description: "System design scenarios, whiteboards, coding drills, labs, and banking domain patterns.",
+  },
+  operate: {
+    span: "lg:col-span-4",
+    accentBar: "bg-emerald-700",
+    iconBg: "bg-emerald-700 text-white",
+    eyebrow: "Run in prod",
+    description: "Runbooks, DataOps SDLC, quality contracts, IaC, governance, FinOps, and HADR.",
+  },
+  interviews: {
+    span: "lg:col-span-4",
+    accentBar: "bg-amber-700",
+    iconBg: "bg-amber-700 text-white",
+    eyebrow: "Get hired",
+    description: "Curated Q&A bank, timed mock interviews, defense frameworks, and company guides.",
+  },
+};
 
 export function DashboardClient() {
   const [isClient, setIsClient] = useState(false);
@@ -365,6 +412,114 @@ export function DashboardClient() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 1.5. Asymmetric 5-Pillar Marble Bento Grid */}
+      <section aria-labelledby="bento-pillars-heading" className="space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-2 px-0.5">
+          <div>
+            <h2
+              id="bento-pillars-heading"
+              className="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)] text-balance"
+            >
+              5 Pillars — Marble Bento Map
+            </h2>
+            <p className="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Every topic grouped with its siblings so you can jump straight to what you need.
+            </p>
+          </div>
+          <a
+            href="#workspace-directory"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-link)] hover:underline whitespace-nowrap"
+          >
+            <span>Full 43-page index</span>
+            <ArrowRight size={13} aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5">
+          {CURRICULUM_SECTIONS.map((section) => {
+            const meta = PILLAR_BENTO_META[section.id] || PILLAR_BENTO_META.learn;
+            const LeadIcon = section.items[0]?.icon || Layers;
+            const leadHref = section.items[0]?.href || "/";
+            const previewItems = section.id === "platforms" ? section.items : section.items.slice(0, 8);
+
+            return (
+              <article
+                key={section.id}
+                className={cn(
+                  "bento-slab flex flex-col justify-between p-4 sm:p-5 min-w-0",
+                  meta.span
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute inset-x-0 top-0 h-1 e-ink:bg-[#111111]",
+                    meta.accentBar
+                  )}
+                />
+
+                <div className="space-y-3 min-w-0">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className={cn(
+                          "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl e-ink:bg-[#111111] e-ink:text-white",
+                          meta.iconBg
+                        )}
+                      >
+                        <LeadIcon size={17} aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+                          {meta.eyebrow}
+                        </div>
+                        <h3 className="text-base font-bold leading-tight text-[var(--foreground)] [overflow-wrap:anywhere]">
+                          {section.title}
+                        </h3>
+                      </div>
+                    </div>
+                    <span className="mineral-well shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--foreground)] whitespace-nowrap">
+                      {section.items.length} pages
+                    </span>
+                  </div>
+
+                  <p className="text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)] text-pretty">
+                    {meta.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {previewItems.map((item) => (
+                      <Link
+                        key={item.id}
+                        prefetch={false}
+                        href={item.href}
+                        className="mineral-well inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--border-interactive)] hover:bg-[var(--surface-3)] whitespace-nowrap"
+                      >
+                        <span>{item.shortLabel || item.label}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-[var(--mineral-border,var(--border))] flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
+                    Pillar 0{section.order}
+                  </span>
+                  <Link
+                    prefetch={false}
+                    href={leadHref}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-link)] hover:underline whitespace-nowrap"
+                  >
+                    <span>Explore {section.shortTitle || section.title}</span>
+                    <ArrowRight size={13} aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
