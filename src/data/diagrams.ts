@@ -5447,5 +5447,330 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
       "Unified catalog RBAC, RLS/CLS masking, and lineage across BI, ML, and GenAI consumers without proprietary warehouse silos.",
       "Auditable ACID time-travel snapshots supporting financial reconciliation and GDPR right-to-be-forgotten deletes."
     ]
+  },
+  {
+    "id": "enterprise-warehouse-and-data-marts-topology",
+    "title": "Enterprise Data Warehouse & Data Marts Topology",
+    "subtitle": "Inmon CIF vs. Kimball Conformed Bus · Independent Mart Anti-Pattern · Lakehouse Gold Marts",
+    "category": "Data Modeling & Architecture",
+    "image": "/diagrams/enterprise_warehouse_and_data_marts_topology.webp",
+    "tags": [
+      "Data Warehouse",
+      "Data Marts",
+      "Inmon",
+      "Kimball",
+      "Conformed Dimensions",
+      "Bus Matrix",
+      "Gold Layer"
+    ],
+    "description": "End-to-end topology comparing Inmon 3NF Enterprise Data Warehouse feeding dependent marts, Kimball Conformed Bus & Dimensions radiating to governed Finance, Sales & Growth, and Risk & Compliance marts, and the Independent Data Marts silo anti-pattern.",
+    "architectNotes": "Enterprise analytics fails when departments build independent data marts directly from raw sources with divergent metric definitions. Combine normalized atomic history (Inmon/Silver) with a Kimball Conformed Bus (`dim_customer`, `dim_date`, `dim_product`) to publish governed Gold views and dbt marts across Finance, Sales, and Risk with zero KPI drift.",
+    "keyPoints": [
+      "Inmon 3NF EDW (Normalized Core): Single atomic enterprise store feeding dependent data marts downstream.",
+      "Kimball Conformed Bus & Dimensions: Shared grain and conformed dimensions (`dim_customer`, `dim_date`, `dim_product`) prevent conflicting Revenue KPIs.",
+      "Governed Domain Marts: Finance (GL, P&L, RLS), Sales & Growth (funnel, Direct Lake), and Risk & Compliance (audit trail, line-level ACLs) built as Gold views / dbt marts.",
+      "Independent Data Mart Anti-Pattern: Siloed direct-from-source extracts create metric drift, duplicated ETL, and broken governance."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines the enterprise Bus Matrix, conformed dimension ownership, and Silver-to-Gold mart contracts.",
+      "seniorDe": "Implements conformed dimension builds, incremental dbt marts, and shared grain enforcement tests.",
+      "dataEngineer": "Maintains domain mart models, row-level security policies, and upstream CDC ingestion.",
+      "steward": "Governs canonical KPI definitions and eliminates duplicate shadow reporting marts.",
+      "businessAnalyst": "Queries Finance, Sales, and Risk marts trusting consistent customer, date, and revenue figures."
+    },
+    "technicalMechanisms": [
+      "Conformed dimension keys linking cross-domain fact tables without fan-out",
+      "Enterprise Bus Matrix mapping business processes to shared dimensions",
+      "dbt Gold mart materializations with contract enforcement and RLS/ACL views"
+    ],
+    "failureModesAndTriage": [
+      "Conflicting Revenue KPIs Across Dashboards: Departments built independent marts with custom filter logic; consolidate onto conformed Gold dimensions.",
+      "Duplicated ETL Costs: Multiple teams extract the same ERP tables separately; centralize atomic ingestion once upstream."
+    ],
+    "governanceAndCompliance": [
+      "Line-level ACLs and regulatory RLS applied uniformly at domain mart serving layers",
+      "Centralized audit trails linking KPI definitions to governed Gold tables"
+    ],
+    "docLink": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/"
+  },
+  {
+    "id": "ai-unstructured-chunking-hybrid-search",
+    "title": "AI Unstructured Ingestion, Chunking & Hybrid Search",
+    "subtitle": "Layout-Aware Parsing · HNSW Indexing · Pre-Retrieval ACLs · BM25 + Dense RRF (k=60) & Rerank",
+    "category": "Platform Landscape",
+    "image": "/diagrams/ai_unstructured_chunking_hybrid_search.webp",
+    "tags": [
+      "AI Data Engineering",
+      "RAG",
+      "Chunking",
+      "HNSW",
+      "Hybrid Search",
+      "BM25",
+      "RRF",
+      "Reranker"
+    ],
+    "description": "End-to-end unstructured AI data pipeline covering layout-aware PDF/DOCX/HTML parsing, chunking strategies with ACL metadata, HNSW vector indexing with quantization, mandatory pre-retrieval security filtering, dual Dense + BM25 retrieval, Reciprocal Rank Fusion (k=60), and cross-encoder reranking.",
+    "architectNotes": "Enterprise RAG accuracy hinges on ingestion quality and retrieval hygiene—not prompt tweaking. Parse tables to Markdown, attach `tenant_id` and `acl_groups` at chunk time, ALWAYS apply pre-retrieval ACL filtering before top-K similarity search, and combine dense embeddings with BM25 lexical search via RRF (`score = sum(1 / (60 + rank))`) followed by a cross-encoder reranker.",
+    "keyPoints": [
+      "Unstructured Parsing: Layout OCR + table-to-Markdown preserves structure from PDFs, DOCX, HTML, and embedded tables.",
+      "Chunking & ACL Metadata: Recursive, semantic, and parent-child strategies tagged with `doc_id`, `page`, `tenant_id`, and `acl_groups`.",
+      "HNSW Index & Quantization: Tune `m`, `ef_construction`, and `ef_search`; scalar/PQ quantization cuts vector RAM 4x–8x.",
+      "Pre-Retrieval Security Gate: Filter by caller `acl_groups` BEFORE top-K similarity to guarantee zero cross-tenant leakage.",
+      "Hybrid Search & Rerank: Fuse Dense Vector (semantic intent) + BM25 (exact SKUs/error IDs) with RRF (`k=60`) and cross-encoder rerank top-50 -> top-5."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines multi-tenant vector isolation, pre-retrieval ACL enforcement, and embedding versioning architecture.",
+      "seniorDe": "Benchmarks HNSW recall/latency, quantization memory savings, and hybrid RRF fusion weights.",
+      "dataEngineer": "Builds incremental unstructured document parsing, chunking, metadata enrichment, and index sync pipelines.",
+      "steward": "Audits ACL metadata propagation ensuring revoked source permissions propagate before retrieval.",
+      "businessAnalyst": "Benefits from higher-precision citations on exact codes, SKUs, and complex regulatory documents."
+    },
+    "technicalMechanisms": [
+      "Reciprocal Rank Fusion (RRF): `score = sum(1 / (60 + rank))`",
+      "HNSW graph indexing with scalar/product quantization (4x–8x RAM reduction)",
+      "Pre-retrieval metadata filtering on `acl_groups` and `tenant_id`",
+      "Two-stage retrieval: hybrid candidate generation (top-50) + cross-encoder rerank (top-5)"
+    ],
+    "failureModesAndTriage": [
+      "Cross-Tenant Data Leak: Post-retrieval filtering drops unauthorized hits after top-K, risking empty/leaked context; move ACL checks pre-retrieval.",
+      "Missed Exact SKU / Error IDs: Pure dense search blurs lexical identifiers; add BM25 sparse search + RRF fusion."
+    ],
+    "governanceAndCompliance": [
+      "Mandatory document-level `acl_groups` and `tenant_id` metadata persisted on every chunk",
+      "Source citations (`doc_id`, `page`) preserved through reranking to final LLM output"
+    ],
+    "docLink": "https://docs.databricks.com/en/generative-ai/vector-search.html"
+  },
+  {
+    "id": "llm-evals-guardrails-observability",
+    "title": "LLM Gateways, Guardrails, Evals & Observability",
+    "subtitle": "OWASP LLM01/LLM02 Defense · Semantic Cache & Fallback · RAGAS CI Gates · OpenTelemetry",
+    "category": "Governance & Security",
+    "image": "/diagrams/llm_evals_guardrails_observability.webp",
+    "tags": [
+      "LLM",
+      "AI Security",
+      "OWASP LLM Top 10",
+      "RAGAS",
+      "LLM Gateway",
+      "OpenTelemetry",
+      "Guardrails"
+    ],
+    "description": "Production LLM serving and governance blueprint combining Input Guardrails (OWASP LLM01 prompt injection & LLM02 PII redaction), LLM Gateway (semantic cache, rate limits, multi-provider fallback), Output Guardrails, OpenTelemetry/MLflow observability, and RAGAS CI/CD release gates.",
+    "architectNotes": "Never expose raw foundation model endpoints directly to applications. Route every prompt through Input Guardrails, a centralized LLM Gateway (semantic cache, quotas, multi-provider fallback), and Output Guardrails—instrumented with OpenTelemetry GenAI spans and gated in CI by RAGAS retrieval/generation metrics on a golden dataset.",
+    "keyPoints": [
+      "Input Guardrail: Blocks prompt injection/jailbreaks (OWASP LLM01) and redacts PII/secrets before egress (OWASP LLM02).",
+      "LLM Gateway: Semantic cache skips redundant LLM calls; enforces rate limits, token quotas, and multi-provider fallback.",
+      "Output Guardrail: Validates strict JSON schema, toxicity, and hallucination checks before returning to callers.",
+      "Production Observability: OpenTelemetry/MLflow GenAI spans trace retriever, reranker, LLM, tool latency, TTFT, tokens/sec, and $/query by tenant.",
+      "RAGAS CI Release Gate: Blocks prompt/model deployments if Context Precision, Context Recall, Faithfulness, or Answer Relevance regress."
+    ],
+    "personaBreakdown": {
+      "architect": "Standardizes LLM Gateway routing, fallback SLAs, and OWASP LLM01/LLM02 defense-in-depth boundaries.",
+      "seniorDe": "Implements semantic caching, OpenTelemetry tracing pipelines, and automated RAGAS regression gates in CI.",
+      "dataEngineer": "Curates golden evaluation datasets from anonymized production hard-failure traces.",
+      "steward": "Verifies PII/secret redaction before external model egress and audits per-tenant token spend.",
+      "businessAnalyst": "Tracks groundedness scores, answer relevance, and cost-per-query trends across AI assistants."
+    },
+    "technicalMechanisms": [
+      "OWASP LLM01 prompt-injection classifier and LLM02 PII/secret redaction",
+      "Vector semantic cache intercepting repeat intents at the gateway",
+      "OpenTelemetry GenAI distributed span tracing across retrieval and inference",
+      "RAGAS golden-dataset evaluation gates blocking regressed releases in CI"
+    ],
+    "failureModesAndTriage": [
+      "Silent Hallucination Regression After Prompt Edit: Enforce Faithfulness and Context Recall CI gates before promotion.",
+      "Single-Provider Outage / Rate Limit: Configure multi-provider fallback and per-tenant token quotas in the LLM Gateway."
+    ],
+    "governanceAndCompliance": [
+      "Pre-egress PII redaction satisfies data protection mandates (GDPR / OWASP LLM02)",
+      "Full span-level audit trail linking prompts, retrieved chunk IDs, model versions, and cost"
+    ],
+    "docLink": "https://genai.owasp.org/llm-top-10/"
+  },
+  {
+    "id": "mlops-feature-store-drift-lifecycle",
+    "title": "MLOps Lifecycle: Feature Store, Registry & Drift",
+    "subtitle": "Point-in-Time AS OF Joins · Zero Training-Serving Skew · @Champion/@Challenger · PSI Drift",
+    "category": "Platform Landscape",
+    "image": "/diagrams/mlops_feature_store_drift_lifecycle.webp",
+    "tags": [
+      "MLOps",
+      "Feature Store",
+      "MLflow",
+      "Drift Detection",
+      "PSI",
+      "Model Registry",
+      "Unity Catalog"
+    ],
+    "description": "End-to-end MLOps lifecycle illustrating Unity Catalog unified offline (Delta/Iceberg) and online (low-latency KV) Feature Stores with point-in-time AS OF joins, reproducible training with MLflow @Challenger/@Champion aliases, production Model Serving, and PSI drift-triggered automated retraining.",
+    "architectNotes": "Eliminate training-serving skew and temporal leakage by defining features once in Unity Catalog, joining offline history with `AS OF` point-in-time lookups (`FeatureLookup(timestamp_lookup_key)`), syncing incrementally to low-latency online stores for serving, and automating retrain DAGs when Population Stability Index (PSI) crosses `>= 0.20`.",
+    "keyPoints": [
+      "Offline Feature Store (Delta/Iceberg): Point-in-time `AS OF` joins via `FeatureLookup(timestamp_lookup_key)` prevent future data leakage.",
+      "Online Feature Store (Low-Latency KV): Continuous incremental sync serves features in single-digit ms for real-time inference.",
+      "Training & Model Registry: Pin Delta/DVC versions in MLflow Tracking, log feature metadata with the model, and promote `@Challenger` -> `@Champion`.",
+      "Zero Training-Serving Skew: Production Model Serving reads `models:/catalog.schema.model@Champion` using identical feature definitions.",
+      "PSI Drift & Auto-Retrain: Monitor `< 0.10` Stable, `0.10–0.20` Monitor, `>= 0.20` Shift; fire retrain DAG on PSI `>= 0.20` or KS p-value alert."
+    ],
+    "personaBreakdown": {
+      "architect": "Designs zero-skew feature sharing boundaries across batch training, online KV serving, and drift telemetry.",
+      "seniorDe": "Implements continuous offline-to-online sync pipelines, MLflow alias promotion workflows, and PSI drift jobs.",
+      "dataEngineer": "Authors point-in-time safe feature tables and monitors inference log ingestion latency.",
+      "steward": "Audits model lineage tying `@Champion` artifacts to exact feature table snapshots and training runs.",
+      "businessAnalyst": "Tracks live model stability and understands when automated retraining protects business KPIs."
+    },
+    "technicalMechanisms": [
+      "Point-in-time `AS OF` joins eliminating future-data leakage",
+      "MLflow Model Registry aliases (`@Champion` / `@Challenger`) decoupled from version numbers",
+      "Population Stability Index (PSI) and Kolmogorov-Smirnov (KS) drift checks"
+    ],
+    "failureModesAndTriage": [
+      "Offline Accuracy High, Live Accuracy Drops: Classic training-serving skew or future leakage; enforce unified `FeatureLookup` with `timestamp_lookup_key`.",
+      "Silent Concept Drift: Distribution shifts degrade scoring unnoticed; alert at PSI `0.10–0.20` and auto-trigger retrain at `>= 0.20`."
+    ],
+    "governanceAndCompliance": [
+      "Full reproducibility pinning Delta table versions, code SHAs, and feature metadata in MLflow",
+      "Controlled promotion gate requiring `@Challenger` evaluation before replacing `@Champion`"
+    ],
+    "docLink": "https://docs.databricks.com/en/machine-learning/feature-store/index.html"
+  },
+  {
+    "id": "databricks-serverless-sql-warehouse-dbsql",
+    "title": "Databricks Serverless SQL Warehouse (DBSQL) Internals",
+    "subtitle": "Warm Compute Pool · Intelligent Workload Management (IWM) · Photon & Predictive I/O",
+    "category": "Compute & Optimization",
+    "image": "/diagrams/databricks_serverless_sql_warehouse_dbsql.webp",
+    "tags": [
+      "Databricks",
+      "DBSQL",
+      "Serverless SQL",
+      "IWM",
+      "Photon",
+      "Predictive IO",
+      "Query Profile"
+    ],
+    "description": "Internal execution blueprint for Databricks Serverless SQL Warehouses comparing Classic/Pro vs Serverless warm compute pools, Intelligent Workload Management (IWM) predictive sizing and auto-scale, Photon C++ vectorized execution with Predictive I/O, the 3-tier caching hierarchy, and Query Profile triage.",
+    "architectNotes": "Serverless SQL Warehouses eliminate the 4–6 minute VPC VM spin-up tax using warm compute pools (~2–6s start) and IWM predictive queue draining. Combine with 10-minute default auto-stop (configurable down to 5m UI / 1m API), Photon + Predictive I/O, and Liquid Clustering when Query Profile flags spill or low pruning.",
+    "keyPoints": [
+      "Classic/Pro vs Serverless: Replaces 4–6m customer-VPC VM spin-up with ~2–6s warm compute pools and 10m default auto-stop (5m UI / 1m API min).",
+      "Intelligent Workload Management (IWM): ML predicts query memory/slots and rapidly scales clusters out to drain queues, then down when idle.",
+      "Photon C++ & Predictive I/O: SIMD vectorized execution (zero JVM GC) plus ML-guided file skipping and fast MERGE with Deletion Vectors.",
+      "3-Tier Caching Hierarchy: Result Cache (24h, instant on unchanged Delta) -> Local NVMe SSD Disk Cache -> Remote Cloud Storage (ADLS/S3).",
+      "Query Profile Triage: Inspect bytes spilled to disk, partition pruning %, and Photon % coverage before bumping T-shirt size."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines SQL Warehouse T-shirt sizing tiers, Serverless adoption policy, and auto-stop FinOps defaults.",
+      "seniorDe": "Diagnoses slow BI queries via Query Profile (spill, pruning %, Photon coverage) and applies Liquid Clustering.",
+      "dataEngineer": "Connects BI tools, JDBC clients, and AI/BI Genie to governed Serverless SQL endpoints.",
+      "steward": "Ensures query history and access controls are logged consistently across Serverless endpoints.",
+      "businessAnalyst": "Experiences sub-second cached dashboard loads without waiting minutes for clusters to wake up."
+    },
+    "technicalMechanisms": [
+      "IWM predictive memory estimation and fast horizontal cluster scaling",
+      "Photon native C++ vectorized operators eliminating JVM garbage collection",
+      "24h Query Result Cache layered above NVMe disk cache and object storage"
+    ],
+    "failureModesAndTriage": [
+      "High Queue Wait Time: Concurrent BI burst outpaces single cluster; enable multi-cluster auto-scale under IWM.",
+      "Disk Spill in Query Profile: Memory-heavy join/agg exceeds warehouse size; optimize clustering/filters first, then bump T-shirt size."
+    ],
+    "governanceAndCompliance": [
+      "All Serverless SQL queries enforced through Unity Catalog RBAC, RLS, and CLS policies",
+      "Full query metrics retained in `system.query.history` for chargeback and auditing"
+    ],
+    "docLink": "https://docs.databricks.com/en/compute/sql-warehouse/index.html"
+  },
+  {
+    "id": "databricks-lakeflow-genie-metric-views",
+    "title": "Databricks Lakeflow, Metric Views & AI/BI Genie",
+    "subtitle": "Lakeflow Connect & SDP · Unity Catalog YAML v1.1 Metric Views · Governed NL-to-SQL",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/databricks_lakeflow_genie_metric_views.webp",
+    "tags": [
+      "Databricks",
+      "Lakeflow",
+      "SDP",
+      "Metric Views",
+      "Genie",
+      "Unity Catalog",
+      "Semantic Layer"
+    ],
+    "description": "End-to-end unified Databricks data and BI flow spanning Lakeflow Connect zero-code managed CDC ingestion, Lakeflow Declarative Pipelines (SDP/DLT) & Jobs orchestration, Unity Catalog YAML v1.1 Metric Views (`MEASURE()`), and AI/BI Dashboards & Genie Spaces under unified UC governance.",
+    "architectNotes": "Centralizing business KPIs inside Unity Catalog Metric Views (`YAML v1.1`) stops metric drift between dashboards, notebooks, and natural-language AI/BI Genie Spaces. Lakeflow Connect + SDP + Jobs deliver Bronze-to-Gold pipelines while Genie translates business questions into governed SQL inheriting all UC RBAC, Row Filters, and Column Masks.",
+    "keyPoints": [
+      "Lakeflow Connect: Zero-code managed CDC ingestion from Postgres, SQL Server, Salesforce, and Workday directly into Bronze Unity Catalog tables.",
+      "Lakeflow SDP & Jobs: Declarative Streaming Tables + Materialized Views with data quality Expectations orchestrated by serverless Lakeflow Jobs.",
+      "Unity Catalog Metric Views (YAML v1.1): Define `source`, `dimensions`, and `measures` once; query with `MEASURE(Revenue) ... GROUP BY ALL`.",
+      "AI/BI Dashboards & Genie Spaces: Natural language translated to governed SQL grounded on Metric Views—inheriting UC RBAC, RLS, and CLS.",
+      "End-to-End Governance Bar: Unified Unity Catalog lineage, audit, and access control span every stage from Bronze to BI."
+    ],
+    "personaBreakdown": {
+      "architect": "Designs unified Lakeflow ingestion-to-semantic-layer architecture eliminating siloed BI semantic models.",
+      "seniorDe": "Authors YAML v1.1 Metric Views, SDP Streaming Tables/MVs, and Lakeflow Job DAG triggers.",
+      "dataEngineer": "Onboards managed CDC connectors via Lakeflow Connect and configures quality Expectations.",
+      "steward": "Certifies governed Metric Views and validates UC row/column policy inheritance in Genie Spaces.",
+      "businessAnalyst": "Asks natural-language questions in Genie and trusts consistent, governed metric definitions."
+    },
+    "technicalMechanisms": [
+      "YAML v1.1 declarative Metric View definitions queried via `MEASURE()`",
+      "Lakeflow SDP incremental Streaming Tables and Materialized Views",
+      "Governed NL-to-SQL grounding AI/BI Genie on certified semantic metadata"
+    ],
+    "failureModesAndTriage": [
+      "BI Metric Drift Across Tools: Duplicate DAX/LookML/SQL formulas diverge; centralize KPI expressions in UC Metric Views.",
+      "Genie Generates Wrong Joins: Ambiguous raw tables confuse NL-to-SQL; ground Genie Spaces on curated Metric Views with descriptions."
+    ],
+    "governanceAndCompliance": [
+      "Single Unity Catalog RBAC, Row Filter, and Column Mask boundary inherited by Genie and dashboards",
+      "End-to-end table and column lineage tracked across Lakeflow Connect, SDP, and Metric Views"
+    ],
+    "docLink": "https://docs.databricks.com/en/unity-catalog/metric-views/index.html"
+  },
+  {
+    "id": "fabric-realtime-eventstream-mirroring",
+    "title": "Microsoft Fabric: Eventstream, Eventhouse & Mirroring",
+    "subtitle": "Real-Time Intelligence · OneLake Availability (Delta Parquet) · Zero-ETL Mirroring (DP-700)",
+    "category": "Fabric & Power BI",
+    "image": "/diagrams/fabric_realtime_eventstream_mirroring.webp",
+    "tags": [
+      "Microsoft Fabric",
+      "Eventstream",
+      "Eventhouse",
+      "KQL",
+      "Mirroring",
+      "OneLake",
+      "DP-700",
+      "Data Activator"
+    ],
+    "description": "Dual-track Microsoft Fabric Real-Time Intelligence and Zero-ETL Mirroring architecture showing Eventstream -> Eventhouse (KQL) with OneLake Availability and Operational DBs (Azure SQL, Cosmos DB, Snowflake, Open Mirroring) -> Fabric Mirroring Engine converging into OneLake Delta Parquet and Data Activator (Reflex).",
+    "architectNotes": "Fabric unifies streaming telemetry and operational CDC without fragile glue ETL. Use Eventstream + Eventhouse (KQL) for sub-second indexed analytics while enabling OneLake Availability for Delta Parquet backfill; use Mirroring (Azure SQL, Cosmos DB with zero RU impact, Snowflake, or Open Mirroring) for continuous zero-ETL sync into OneLake with an auto-generated SQL analytics endpoint.",
+    "keyPoints": [
+      "Eventstream (No-Code Ingestion): Ingests Kafka, Event Hubs, IoT, and Azure CDC with Tumbling/Hopping/Sliding windows and inline filters.",
+      "Eventhouse (KQL Database): Sub-second indexed KQL queries plus OneLake Availability (historical backfill + adaptive batching to Delta Parquet).",
+      "Fabric Mirroring (Zero-ETL): Continuously syncs Azure SQL, Cosmos DB (zero RU impact), Snowflake, and Open Mirroring changes into OneLake Delta.",
+      "Auto-Generated SQL Endpoint: Provides instant read-only T-SQL analytics access over mirrored Delta tables.",
+      "OneLake & Data Activator (Reflex): Single logical Delta copy serves Power BI Direct Lake, Fabric Spark, and Warehouse; Reflex fires Teams/Email/Power Automate alerts."
+    ],
+    "personaBreakdown": {
+      "architect": "Selects Eventstream/Eventhouse vs Mirroring vs Spark pipelines to minimize ETL overhead under DP-700 best practices.",
+      "seniorDe": "Tunes windowing operators, KQL retention/caching policies, and Open Mirroring landing-zone contracts.",
+      "dataEngineer": "Configures CDC mirroring connections, SQL analytics endpoints, and Reflex alerting thresholds.",
+      "steward": "Governs OneLake single-copy access policies and tracks lineage across mirrored operational sources.",
+      "businessAnalyst": "Consumes real-time operational data directly via Power BI Direct Lake and receives automated Reflex alerts."
+    },
+    "technicalMechanisms": [
+      "OneLake Availability adaptive batching syncing KQL Eventhouse data to Delta Parquet",
+      "Continuous CDC replication into OneLake Delta with auto-generated T-SQL endpoint",
+      "Open Mirroring landing-zone contract for custom application CDC feeds"
+    ],
+    "failureModesAndTriage": [
+      "Mirroring Lag on High-Churn Tables: Large uncommitted transactions delay sync; monitor mirroring replication latency and keep OLTP batches bounded.",
+      "Excessive CU Burn on Eventstream: Unfiltered high-volume events drive continuous processing; push down filters early in Eventstream topology."
+    ],
+    "governanceAndCompliance": [
+      "Single logical Delta copy in OneLake eliminates duplicate governed datasets across engines",
+      "End-to-end encryption and Purview lineage coverage across mirrored and streamed sources"
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/fabric/database/mirrored-database/overview"
   }
 ];
