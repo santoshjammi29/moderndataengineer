@@ -1601,15 +1601,17 @@ code:not(pre code) {
   color: #6b21a8 !important; /* purple-800: 7.8:1 contrast on white */
 }
 
+.light .text-blue-600,
 .light .text-blue-500,
 .light .text-blue-400,
 .light .text-blue-300,
 .light .text-blue-200,
+.e-ink .text-blue-600,
 .e-ink .text-blue-500,
 .e-ink .text-blue-400,
 .e-ink .text-blue-300,
 .e-ink .text-blue-200 {
-  color: #1d4ed8 !important; /* blue-700: 6.2:1 contrast on white */
+  color: #1d4ed8 !important; /* blue-700: 5.5+:1 contrast on light surface */
 }
 
 .light .text-green-500,
@@ -1621,17 +1623,19 @@ code:not(pre code) {
   color: #166534 !important; /* green-800: 6.08:1 on surfaceRaised */
 }
 
+.light .text-emerald-700,
 .light .text-emerald-600,
 .light .text-emerald-500,
 .light .text-emerald-400,
 .light .text-emerald-300,
 .light .text-emerald-200,
+.e-ink .text-emerald-700,
 .e-ink .text-emerald-600,
 .e-ink .text-emerald-500,
 .e-ink .text-emerald-400,
 .e-ink .text-emerald-300,
 .e-ink .text-emerald-200 {
-  color: #047857 !important; /* emerald-700: 5.8:1 contrast on white */
+  color: #065f46 !important; /* emerald-800: 6.2+:1 contrast on warm light surface */
 }
 
 .light .text-orange-500,
@@ -1645,17 +1649,19 @@ code:not(pre code) {
   color: #9a3412 !important; /* orange-800: 6.23:1 on surfaceRaised */
 }
 
+.light .text-amber-700,
 .light .text-amber-600,
 .light .text-amber-500,
 .light .text-amber-400,
 .light .text-amber-300,
 .light .text-amber-200,
+.e-ink .text-amber-700,
 .e-ink .text-amber-600,
 .e-ink .text-amber-500,
 .e-ink .text-amber-400,
 .e-ink .text-amber-300,
 .e-ink .text-amber-200 {
-  color: #92400e !important; /* amber-800: 6.0:1 contrast on white */
+  color: #92400e !important; /* amber-800: 5.9+:1 contrast on warm light surface */
 }
 
 .light .text-yellow-500,
