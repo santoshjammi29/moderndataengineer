@@ -144,7 +144,7 @@ function runValidation() {
   }
 
   // 3. Validate QA items (including data_personalised.json)
-  const qaFiles = ['questions.json', 'data_de.json', 'data_personalised.json', 'questions_unified_cleaned.json'];
+  const qaFiles = ['questions.json', 'data_de.json', 'data_personalised.json'];
   const qaIds = new Set<string>();
   let qaErrors = 0;
 

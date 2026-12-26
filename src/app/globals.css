@@ -884,7 +884,7 @@ body {
   background-color: rgba(168, 85, 247, 0.75);
 }
 
-.light html {
+html.light {
   scrollbar-color: rgba(124, 58, 237, 0.35) rgba(0, 0, 0, 0.02);
 }
 
@@ -901,7 +901,7 @@ body {
   background-color: rgba(124, 58, 237, 0.75);
 }
 
-.grey html {
+html.grey {
   scrollbar-color: rgba(96, 165, 250, 0.35) rgba(0, 0, 0, 0.02);
 }
 
@@ -918,7 +918,7 @@ body {
   background-color: rgba(148, 163, 184, 0.7);
 }
 
-.e-ink html {
+html.e-ink {
   scrollbar-color: rgba(0, 0, 0, 0.4) rgba(0, 0, 0, 0.02);
 }
 

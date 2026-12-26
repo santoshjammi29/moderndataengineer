@@ -387,7 +387,7 @@ def main():
     # 4. Verify Content Integrity
     print("\n▶ [4/4] Validating local dataset integrity...")
     data_json_dir = HUB_DIR / "src" / "data" / "json"
-    qa_path = data_json_dir / "questions_unified_cleaned.json"
+    qa_path = data_json_dir / "questions.json"
     arch_path = data_json_dir / "data_architecture.json"
     concepts_path = data_json_dir / "data_concepts.json"
     dbx100_path = data_json_dir / "databricks_100.json"

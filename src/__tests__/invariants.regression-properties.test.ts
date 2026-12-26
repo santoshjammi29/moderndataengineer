@@ -44,7 +44,6 @@ describe("Regression Property Tests & Repository Invariants", () => {
       "data_concepts.json",
       "data_architecture.json",
       "questions.json",
-      "questions_unified_cleaned.json",
       "data_de.json",
     ];
 

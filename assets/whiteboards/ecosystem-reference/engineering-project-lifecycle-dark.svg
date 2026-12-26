@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>Engineering Project Lifecycle</title>
+  <defs>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#182235" />
+    </pattern>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(0,0,0,0.35)" />
+    </filter>
+    <marker id="arrowInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#B4C0D0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#60A5FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#4ADE80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#FB7185" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#C4B5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .hand { font-family: 'Kalam', 'Patrick Hand', 'Virgil', 'Chalkboard SE', 'Bradley Hand', cursive; }
+      .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', monospace; }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="#0C111B" />
+  <rect width="1920" height="1080" fill="url(#dots)" opacity="0.85" />
+
+  <rect x="70" y="34" width="90" height="38" rx="19" fill="#112240" stroke="#60A5FA" stroke-width="2" />
+  <text x="115" y="59" text-anchor="middle" class="mono" font-size="16" font-weight="700" fill="#60A5FA">REF-12</text>
+  <text x="960" y="66" text-anchor="middle" class="hand" font-size="42" font-weight="700" fill="#E8EEF7">Engineering Project Lifecycle</text>
+  <text x="960" y="102" text-anchor="middle" class="hand" font-size="21" fill="#B4C0D0">End-to-End Delivery Workflow for Labs, Blueprints, and Platform Fixes</text>
+  <line x1="120" y1="122" x2="1800" y2="122" stroke="#2B3A55" stroke-width="2" stroke-dasharray="8 6" />
+  <rect x="80.0" y="240" width="328.0" height="490" rx="18" fill="#112240" stroke="#60A5FA" stroke-width="2.6" filter="url(#cardShadow)" />
+  <rect x="80.0" y="240" width="328.0" height="10" rx="5" fill="#60A5FA" opacity="0.88" />
+  <rect x="326.0" y="260" width="66" height="28" rx="14" fill="#60A5FA" opacity="0.16" stroke="#60A5FA" stroke-width="1.2" />
+  <text x="359.0" y="279" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#60A5FA">PLAN</text>
+  <text x="102.0" y="282" class="hand" font-size="23" font-weight="700" fill="#E8EEF7">1. Scope &amp; Branch</text>
+  <text x="102.0" y="314" class="hand" font-size="17" fill="#B4C0D0">• Read original task</text>
+  <text x="102.0" y="341" class="hand" font-size="17" fill="#B4C0D0">• Isolated feature branch</text>
+  <text x="102.0" y="368" class="hand" font-size="17" fill="#B4C0D0">• Smallest working diff</text>
+  <line x1="414.0" y1="485.0" x2="430.0" y2="485.0" stroke="#60A5FA" stroke-width="3" marker-end="url(#arrowBlue)" />
+  <rect x="438.0" y="240" width="328.0" height="490" rx="18" fill="#0D2B2B" stroke="#2DD4BF" stroke-width="2.6" filter="url(#cardShadow)" />
+  <rect x="438.0" y="240" width="328.0" height="10" rx="5" fill="#2DD4BF" opacity="0.88" />
+  <rect x="678.0" y="260" width="72" height="28" rx="14" fill="#2DD4BF" opacity="0.16" stroke="#2DD4BF" stroke-width="1.2" />
+  <text x="714.0" y="279" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#2DD4BF">BUILD</text>
+  <text x="460.0" y="282" class="hand" font-size="23" font-weight="700" fill="#E8EEF7">2. Core Logic</text>
+  <text x="460.0" y="314" class="hand" font-size="17" fill="#B4C0D0">• Pure-Python estimator</text>
+  <text x="460.0" y="341" class="hand" font-size="17" fill="#B4C0D0">• Idempotent contracts</text>
+  <text x="460.0" y="368" class="hand" font-size="17" fill="#B4C0D0">• Schema safety</text>
+  <line x1="772.0" y1="485.0" x2="788.0" y2="485.0" stroke="#2DD4BF" stroke-width="3" marker-end="url(#arrowTeal)" />
+  <rect x="796.0" y="240" width="328.0" height="490" rx="18" fill="#21193D" stroke="#C4B5FD" stroke-width="2.6" filter="url(#cardShadow)" />
+  <rect x="796.0" y="240" width="328.0" height="10" rx="5" fill="#C4B5FD" opacity="0.88" />
+  <rect x="1042.0" y="260" width="66" height="28" rx="14" fill="#C4B5FD" opacity="0.16" stroke="#C4B5FD" stroke-width="1.2" />
+  <text x="1075.0" y="279" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#C4B5FD">TEST</text>
+  <text x="818.0" y="282" class="hand" font-size="23" font-weight="700" fill="#E8EEF7">3. Tests &amp; Edge Cases</text>
+  <text x="818.0" y="314" class="hand" font-size="17" fill="#B4C0D0">• Order invariance</text>
+  <text x="818.0" y="341" class="hand" font-size="17" fill="#B4C0D0">• Null/empty/replay</text>
+  <text x="818.0" y="368" class="hand" font-size="17" fill="#B4C0D0">• PySpark local[*] run</text>
+  <line x1="1130.0" y1="485.0" x2="1146.0" y2="485.0" stroke="#C4B5FD" stroke-width="3" marker-end="url(#arrowPurple)" />
+  <rect x="1154.0" y="240" width="328.0" height="490" rx="18" fill="#2E200B" stroke="#FBBF24" stroke-width="2.6" filter="url(#cardShadow)" />
+  <rect x="1154.0" y="240" width="328.0" height="10" rx="5" fill="#FBBF24" opacity="0.88" />
+  <rect x="1400.0" y="260" width="66" height="28" rx="14" fill="#FBBF24" opacity="0.16" stroke="#FBBF24" stroke-width="1.2" />
+  <text x="1433.0" y="279" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FBBF24">DOCS</text>
+  <text x="1176.0" y="282" class="hand" font-size="23" font-weight="700" fill="#E8EEF7">4. Docs &amp; Extraction</text>
+  <text x="1176.0" y="314" class="hand" font-size="17" fill="#B4C0D0">• Concise README</text>
+  <text x="1176.0" y="341" class="hand" font-size="17" fill="#B4C0D0">• Deep guides in docs/</text>
+  <text x="1176.0" y="368" class="hand" font-size="17" fill="#B4C0D0">• Accurate status badges</text>
+  <line x1="1488.0" y1="485.0" x2="1504.0" y2="485.0" stroke="#FBBF24" stroke-width="3" marker-end="url(#arrowOrange)" />
+  <rect x="1512.0" y="240" width="328.0" height="490" rx="18" fill="#0E291D" stroke="#4ADE80" stroke-width="2.6" filter="url(#cardShadow)" />
+  <rect x="1512.0" y="240" width="328.0" height="10" rx="5" fill="#4ADE80" opacity="0.88" />
+  <rect x="1752.0" y="260" width="72" height="28" rx="14" fill="#4ADE80" opacity="0.16" stroke="#4ADE80" stroke-width="1.2" />
+  <text x="1788.0" y="279" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#4ADE80">AUDIT</text>
+  <text x="1534.0" y="282" class="hand" font-size="23" font-weight="700" fill="#E8EEF7">5. Verify &amp; Record</text>
+  <text x="1534.0" y="314" class="hand" font-size="17" fill="#B4C0D0">• Run full CI checks</text>
+  <text x="1534.0" y="341" class="hand" font-size="17" fill="#B4C0D0">• Update audit JSON</text>
+  <text x="1534.0" y="368" class="hand" font-size="17" fill="#B4C0D0">• No unverified claims</text>
+  <rect x="80" y="795" width="1760" height="126" rx="18" fill="#131B2A" stroke="#4ADE80" stroke-width="2.5" filter="url(#cardShadow)" />
+  <rect x="80" y="795" width="12" height="126" rx="6" fill="#4ADE80" />
+  <text x="118" y="839" class="hand" font-size="24" font-weight="700" fill="#4ADE80">Safety &amp; Reproducibility Gate</text>
+  <text x="118" y="873" class="hand" font-size="18" fill="#B4C0D0">Never push or deploy blindly, never weaken existing tests to pass, and record exact command outputs plus unverified</text>
+  <text x="118" y="899" class="hand" font-size="18" fill="#B4C0D0">cloud/cluster boundaries before handoff.</text>
+
+  <line x1="90" y1="1008" x2="1830" y2="1008" stroke="#2B3A55" stroke-width="1.5" />
+  <text x="90" y="1040" class="hand" font-size="17" fill="#8B99AE">Modern Data Engineer Ecosystem · Group A Reference Diagram 12/12</text>
+  <text x="1830" y="1040" text-anchor="end" class="mono" font-size="14" fill="#8B99AE">3840x2160 WebP · DARK · Editable SVG Source</text>
+</svg>

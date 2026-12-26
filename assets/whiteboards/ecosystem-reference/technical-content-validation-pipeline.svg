@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>Technical Content Validation Pipeline</title>
+  <defs>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#EDEAE0" />
+    </pattern>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(24,33,47,0.08)" />
+    </filter>
+    <marker id="arrowInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#3F4C5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#16803C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#D97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#087F75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .hand { font-family: 'Kalam', 'Patrick Hand', 'Virgil', 'Chalkboard SE', 'Bradley Hand', cursive; }
+      .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', monospace; }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="#FFFEF8" />
+  <rect width="1920" height="1080" fill="url(#dots)" opacity="0.85" />
+
+  <rect x="70" y="34" width="90" height="38" rx="19" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+  <text x="115" y="59" text-anchor="middle" class="mono" font-size="16" font-weight="700" fill="#2563EB">REF-05</text>
+  <text x="960" y="66" text-anchor="middle" class="hand" font-size="42" font-weight="700" fill="#18212F">Technical Content Validation Pipeline</text>
+  <text x="960" y="102" text-anchor="middle" class="hand" font-size="21" fill="#3F4C5E">Automated Static, AST-Aware Duplication, Schema, and Search-Index Quality Gates</text>
+  <line x1="120" y1="122" x2="1800" y2="122" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 6" />
+  <rect x="80.0" y="175" width="405.5" height="265" rx="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.6" filter="url(#cardShadow)" />
+  <rect x="80.0" y="175" width="405.5" height="10" rx="5" fill="#2563EB" opacity="0.88" />
+  <rect x="397.5" y="195" width="72" height="28" rx="14" fill="#2563EB" opacity="0.16" stroke="#2563EB" stroke-width="1.2" />
+  <text x="433.5" y="214" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#2563EB">INPUT</text>
+  <text x="102.0" y="217" class="hand" font-size="23" font-weight="700" fill="#18212F">1. Source JSON</text>
+  <text x="102.0" y="249" class="hand" font-size="17" fill="#3F4C5E">• data_architecture.json</text>
+  <text x="102.0" y="276" class="hand" font-size="17" fill="#3F4C5E">• data_concepts.json</text>
+  <text x="102.0" y="303" class="hand" font-size="17" fill="#3F4C5E">• Q&amp;A &amp; Extreme blocks</text>
+  <line x1="491.5" y1="307.5" x2="523.5" y2="307.5" stroke="#2563EB" stroke-width="3" marker-end="url(#arrowBlue)" />
+  <rect x="531.5" y="175" width="405.5" height="265" rx="18" fill="#F0FDFA" stroke="#087F75" stroke-width="2.6" filter="url(#cardShadow)" />
+  <rect x="531.5" y="175" width="405.5" height="10" rx="5" fill="#087F75" opacity="0.88" />
+  <rect x="839.0" y="195" width="82" height="28" rx="14" fill="#087F75" opacity="0.16" stroke="#087F75" stroke-width="1.2" />
+  <text x="880.0" y="214" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#087F75">GATE 1</text>
+  <text x="553.5" y="217" class="hand" font-size="23" font-weight="700" fill="#18212F">2. Schema &amp; ID Gate</text>
+  <text x="553.5" y="249" class="hand" font-size="17" fill="#3F4C5E">• content:validate (Zod)</text>
+  <text x="553.5" y="276" class="hand" font-size="17" fill="#3F4C5E">• O(N) duplicate ID check</text>
+  <text x="553.5" y="303" class="hand" font-size="17" fill="#3F4C5E">• 13,460 assets checked</text>
+  <line x1="943.0" y1="307.5" x2="975.0" y2="307.5" stroke="#087F75" stroke-width="3" marker-end="url(#arrowTeal)" />
+  <rect x="983.0" y="175" width="405.5" height="265" rx="18" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.6" filter="url(#cardShadow)" />
+  <rect x="983.0" y="175" width="405.5" height="10" rx="5" fill="#7C3AED" opacity="0.88" />
+  <rect x="1290.5" y="195" width="82" height="28" rx="14" fill="#7C3AED" opacity="0.16" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="1331.5" y="214" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#7C3AED">GATE 2</text>
+  <text x="1005.0" y="217" class="hand" font-size="23" font-weight="700" fill="#18212F">3. Duplication Scan</text>
+  <text x="1005.0" y="249" class="hand" font-size="17" fill="#3F4C5E">• Exact + normalized hash</text>
+  <text x="1005.0" y="276" class="hand" font-size="17" fill="#3F4C5E">• Python AST structure</text>
+  <text x="1005.0" y="303" class="hand" font-size="17" fill="#3F4C5E">• Question keyword overlap</text>
+  <line x1="1394.5" y1="307.5" x2="1426.5" y2="307.5" stroke="#7C3AED" stroke-width="3" marker-end="url(#arrowPurple)" />
+  <rect x="1434.5" y="175" width="405.5" height="265" rx="18" fill="#FFFBEB" stroke="#D97706" stroke-width="2.6" filter="url(#cardShadow)" />
+  <rect x="1434.5" y="175" width="405.5" height="10" rx="5" fill="#D97706" opacity="0.88" />
+  <rect x="1742.0" y="195" width="82" height="28" rx="14" fill="#D97706" opacity="0.16" stroke="#D97706" stroke-width="1.2" />
+  <text x="1783.0" y="214" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#D97706">TRIAGE</text>
+  <text x="1456.5" y="217" class="hand" font-size="23" font-weight="700" fill="#18212F">4. Review Tagging</text>
+  <text x="1456.5" y="249" class="hand" font-size="17" fill="#3F4C5E">• needs-correction (2,326)</text>
+  <text x="1456.5" y="276" class="hand" font-size="17" fill="#3F4C5E">• needs-review (356)</text>
+  <text x="1456.5" y="303" class="hand" font-size="17" fill="#3F4C5E">• verified (2 remediated)</text>
+  <line x1="960" y1="446" x2="960" y2="505" stroke="#3F4C5E" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#arrowInk)" />
+  <rect x="80.0" y="515" width="405.5" height="265" rx="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.6" filter="url(#cardShadow)" />
+  <rect x="80.0" y="515" width="405.5" height="10" rx="5" fill="#2563EB" opacity="0.88" />
+  <rect x="397.5" y="535" width="72" height="28" rx="14" fill="#2563EB" opacity="0.16" stroke="#2563EB" stroke-width="1.2" />
+  <text x="433.5" y="554" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#2563EB">BUILD</text>
+  <text x="102.0" y="557" class="hand" font-size="23" font-weight="700" fill="#18212F">5. Content Sharding</text>
+  <text x="102.0" y="589" class="hand" font-size="17" fill="#3F4C5E">• npm run content:shard</text>
+  <text x="102.0" y="616" class="hand" font-size="17" fill="#3F4C5E">• 14,393 searchable items</text>
+  <text x="102.0" y="643" class="hand" font-size="17" fill="#3F4C5E">• Atomic catalog write</text>
+  <line x1="491.5" y1="647.5" x2="523.5" y2="647.5" stroke="#2563EB" stroke-width="3" marker-end="url(#arrowBlue)" />
+  <rect x="531.5" y="515" width="405.5" height="265" rx="18" fill="#F0FDFA" stroke="#087F75" stroke-width="2.6" filter="url(#cardShadow)" />
+  <rect x="531.5" y="515" width="405.5" height="10" rx="5" fill="#087F75" opacity="0.88" />
+  <rect x="849.0" y="535" width="72" height="28" rx="14" fill="#087F75" opacity="0.16" stroke="#087F75" stroke-width="1.2" />
+  <text x="885.0" y="554" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#087F75">INDEX</text>
+  <text x="553.5" y="557" class="hand" font-size="23" font-weight="700" fill="#18212F">6. MiniSearch Index</text>
+  <text x="553.5" y="589" class="hand" font-size="17" fill="#3F4C5E">• 7.17 MB search catalog</text>
+  <text x="553.5" y="616" class="hand" font-size="17" fill="#3F4C5E">• R2 shard artifacts</text>
+  <text x="553.5" y="643" class="hand" font-size="17" fill="#3F4C5E">• Client race protection</text>
+  <line x1="943.0" y1="647.5" x2="975.0" y2="647.5" stroke="#087F75" stroke-width="3" marker-end="url(#arrowTeal)" />
+  <rect x="983.0" y="515" width="405.5" height="265" rx="18" fill="#F0FDF4" stroke="#16803C" stroke-width="2.6" filter="url(#cardShadow)" />
+  <rect x="983.0" y="515" width="405.5" height="10" rx="5" fill="#16803C" opacity="0.88" />
+  <rect x="1290.5" y="535" width="82" height="28" rx="14" fill="#16803C" opacity="0.16" stroke="#16803C" stroke-width="1.2" />
+  <text x="1331.5" y="554" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#16803C">VERIFY</text>
+  <text x="1005.0" y="557" class="hand" font-size="23" font-weight="700" fill="#18212F">7. Type &amp; Unit Tests</text>
+  <text x="1005.0" y="589" class="hand" font-size="17" fill="#3F4C5E">• npx tsc --noEmit</text>
+  <text x="1005.0" y="616" class="hand" font-size="17" fill="#3F4C5E">• Vitest 74/74 files</text>
+  <text x="1005.0" y="643" class="hand" font-size="17" fill="#3F4C5E">• pytest lab suites</text>
+  <line x1="1394.5" y1="647.5" x2="1426.5" y2="647.5" stroke="#16803C" stroke-width="3" marker-end="url(#arrowGreen)" />
+  <rect x="1434.5" y="515" width="405.5" height="265" rx="18" fill="#F0FDF4" stroke="#16803C" stroke-width="2.6" filter="url(#cardShadow)" />
+  <rect x="1434.5" y="515" width="405.5" height="10" rx="5" fill="#16803C" opacity="0.88" />
+  <rect x="1758.0" y="535" width="66" height="28" rx="14" fill="#16803C" opacity="0.16" stroke="#16803C" stroke-width="1.2" />
+  <text x="1791.0" y="554" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#16803C">SHIP</text>
+  <text x="1456.5" y="557" class="hand" font-size="23" font-weight="700" fill="#18212F">8. Production Build</text>
+  <text x="1456.5" y="589" class="hand" font-size="17" fill="#3F4C5E">• opennextjs-cloudflare</text>
+  <text x="1456.5" y="616" class="hand" font-size="17" fill="#3F4C5E">• check:no-pdfs guard</text>
+  <text x="1456.5" y="643" class="hand" font-size="17" fill="#3F4C5E">• Local pre-push gate</text>
+  <rect x="80" y="835" width="1760" height="126" rx="18" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5" filter="url(#cardShadow)" />
+  <rect x="80" y="835" width="12" height="126" rx="6" fill="#7C3AED" />
+  <text x="118" y="879" class="hand" font-size="24" font-weight="700" fill="#7C3AED">Key Insight — Why AST Scanning Matters</text>
+  <text x="118" y="913" class="hand" font-size="18" fill="#3F4C5E">Whitespace/comment normalization flagged 2,296 records in clusters &gt;=10, while Python AST structural hashing caught 30</text>
+  <text x="118" y="939" class="hand" font-size="18" fill="#3F4C5E">additional clones (2,326 total) with renamed literals or docstrings.</text>
+
+  <line x1="90" y1="1008" x2="1830" y2="1008" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="90" y="1040" class="hand" font-size="17" fill="#64748B">Modern Data Engineer Ecosystem · Group A Reference Diagram 05/12</text>
+  <text x="1830" y="1040" text-anchor="end" class="mono" font-size="14" fill="#64748B">3840x2160 WebP · LIGHT · Editable SVG Source</text>
+</svg>

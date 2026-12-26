@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>How a Successful Spark Job Overstated Payments by 90%</title>
+  <defs>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#EDEAE0" />
+    </pattern>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(24,33,47,0.08)" />
+    </filter>
+    <marker id="arrowInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#3F4C5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#16803C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#D97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#087F75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .hand { font-family: 'Kalam', 'Patrick Hand', 'Virgil', 'Chalkboard SE', 'Bradley Hand', cursive; }
+      .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', monospace; }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="#FFFEF8" />
+  <rect width="1920" height="1080" fill="url(#dots)" opacity="0.85" />
+
+  <text x="960" y="54" text-anchor="middle" class="hand" font-size="41" font-weight="700" fill="#18212F">How a Successful Spark Job Overstated Payments by 90%</text>
+  <text x="960" y="86" text-anchor="middle" class="hand" font-size="19.5" fill="#3F4C5E">Join Fan-Out on Unbounded Dimension History · Why Correctness Precedes Performance Optimization</text>
+
+  <rect x="260" y="104" width="1400" height="62" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.6" filter="url(#cardShadow)" />
+  <text x="960" y="143" text-anchor="middle" class="mono" font-size="21" font-weight="700" fill="#2563EB">INPUT: 100,000 payments  ×  100 cents each  =  10,000,000 expected cents ($100,000.00)</text>
+
+  <rect x="54" y="192" width="576" height="540" rx="20" fill="#FFFFFF" stroke="#DC2626" stroke-width="3" filter="url(#cardShadow)" />
+  <rect x="54" y="192" width="576" height="52" rx="18" fill="#FEF2F2" />
+  <rect x="54" y="226" width="576" height="18" fill="#FEF2F2" />
+  <line x1="54" y1="244" x2="630" y2="244" stroke="#DC2626" stroke-width="2" />
+  <text x="342" y="227" text-anchor="middle" class="hand" font-size="24" font-weight="700" fill="#DC2626">INCORRECT — Equality-Only Join</text>
+  <rect x="86" y="264" width="512" height="62" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2" />
+  <text x="342" y="291" text-anchor="middle" class="hand" font-size="18.5" font-weight="700" fill="#2563EB">Payment fact table (100,000 rows)</text>
+  <text x="342" y="313" text-anchor="middle" class="mono" font-size="13.5" fill="#18212F">merchant_id, payment_ts, amount_cents</text>
+  <line x1="342" y1="328" x2="342" y2="348" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrowRed)" />
+  <rect x="86" y="350" width="512" height="62" rx="12" fill="#F0FDFA" stroke="#087F75" stroke-width="2.2" />
+  <text x="342" y="377" text-anchor="middle" class="hand" font-size="18.5" font-weight="700" fill="#087F75">Merchant history (SCD Type 2)</text>
+  <text x="342" y="399" text-anchor="middle" class="mono" font-size="13.5" fill="#18212F">Multiple rows per merchant_id over time</text>
+  <line x1="342" y1="414" x2="342" y2="434" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrowRed)" />
+  <rect x="86" y="436" width="512" height="62" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.2" />
+  <text x="342" y="463" text-anchor="middle" class="hand" font-size="18.5" font-weight="700" fill="#DC2626">Equality-only join (MISSING dates!)</text>
+  <text x="342" y="485" text-anchor="middle" class="mono" font-size="13.5" fill="#18212F">ON p.merchant_id = m.merchant_id</text>
+  <line x1="342" y1="500" x2="342" y2="520" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrowRed)" />
+  <rect x="86" y="522" width="512" height="62" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2" />
+  <text x="342" y="549" text-anchor="middle" class="hand" font-size="18.5" font-weight="700" fill="#D97706">Multiple matching dimension records</text>
+  <text x="342" y="571" text-anchor="middle" class="mono" font-size="13.5" fill="#18212F">1 payment × 2 (or N) active/expired versions</text>
+  <line x1="342" y1="586" x2="342" y2="606" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrowRed)" />
+  <rect x="86" y="608" width="512" height="62" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.2" />
+  <text x="342" y="635" text-anchor="middle" class="hand" font-size="18.5" font-weight="700" fill="#DC2626">190,000 joined rows → 19,000,000 cents</text>
+  <text x="342" y="657" text-anchor="middle" class="mono" font-size="13.5" fill="#18212F">+90% overstatement · fan-out · wrong grain!</text>
+
+  <rect x="656" y="192" width="608" height="540" rx="20" fill="#FFFFFF" stroke="#D97706" stroke-width="3" filter="url(#cardShadow)" />
+  <rect x="656" y="192" width="608" height="52" rx="18" fill="#FFFBEB" />
+  <rect x="656" y="226" width="608" height="18" fill="#FFFBEB" />
+  <line x1="656" y1="244" x2="1264" y2="244" stroke="#D97706" stroke-width="2" />
+  <text x="960" y="227" text-anchor="middle" class="hand" font-size="24" font-weight="700" fill="#D97706">INVESTIGATION — 7-Step Root-Cause Check</text>
+  <rect x="688" y="266" width="544" height="40" rx="10" fill="#F7F5EE" stroke="#D97706" stroke-width="1.6" />
+  <text x="708" y="292" class="hand" font-size="18" font-weight="700" fill="#18212F">1. Verify payment grain (1 row per payment_id)</text>
+  <rect x="688" y="318" width="544" height="40" rx="10" fill="#F7F5EE" stroke="#D97706" stroke-width="1.6" />
+  <text x="708" y="344" class="hand" font-size="18" font-weight="700" fill="#18212F">2. Compare row counts (before join vs after join)</text>
+  <rect x="688" y="370" width="544" height="40" rx="10" fill="#F7F5EE" stroke="#D97706" stroke-width="1.6" />
+  <text x="708" y="396" class="hand" font-size="18" font-weight="700" fill="#18212F">3. Inspect dimension history (SCD-2 versions)</text>
+  <rect x="688" y="422" width="544" height="40" rx="10" fill="#F7F5EE" stroke="#D97706" stroke-width="1.6" />
+  <text x="708" y="448" class="hand" font-size="18" font-weight="700" fill="#18212F">4. Identify duplicate matches (GROUP BY merchant_id)</text>
+  <rect x="688" y="474" width="544" height="40" rx="10" fill="#F7F5EE" stroke="#D97706" stroke-width="1.6" />
+  <text x="708" y="500" class="hand" font-size="18" font-weight="700" fill="#18212F">5. Inspect temporal validity (effective_from / to)</text>
+  <rect x="688" y="526" width="544" height="40" rx="10" fill="#F7F5EE" stroke="#D97706" stroke-width="1.6" />
+  <text x="708" y="552" class="hand" font-size="18" font-weight="700" fill="#18212F">6. Reconcile cents (SUM(amount_cents) delta = 0)</text>
+  <rect x="688" y="578" width="544" height="40" rx="10" fill="#F7F5EE" stroke="#D97706" stroke-width="1.6" />
+  <text x="708" y="604" class="hand" font-size="18" font-weight="700" fill="#18212F">7. Investigate Spark skew SEPARATELY (don't hide bug)</text>
+  <rect x="688" y="638" width="544" height="78" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8" />
+  <text x="702" y="660" class="mono" font-size="12.5" font-weight="700" fill="#7C3AED">TEMPORAL BOUNDARY [effective_from, effective_to)</text>
+  <text x="702" y="683" class="mono" font-size="12" fill="#18212F">M1 v1: [2026-01-01, 2026-06-01)  tier=STANDARD</text>
+  <text x="702" y="703" class="mono" font-size="12" fill="#16803C">M1 v2: [2026-06-01, 9999-12-31)  tier=ENTERPRISE  ← tx=2026-06-01</text>
+
+  <rect x="1290" y="192" width="576" height="540" rx="20" fill="#FFFFFF" stroke="#16803C" stroke-width="3" filter="url(#cardShadow)" />
+  <rect x="1290" y="192" width="576" height="52" rx="18" fill="#F0FDF4" />
+  <rect x="1290" y="226" width="576" height="18" fill="#F0FDF4" />
+  <line x1="1290" y1="244" x2="1866" y2="244" stroke="#16803C" stroke-width="2" />
+  <text x="1578" y="227" text-anchor="middle" class="hand" font-size="24" font-weight="700" fill="#16803C">CORRECT — Effective-Date Join</text>
+  <rect x="1322" y="264" width="512" height="62" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2" />
+  <text x="1578" y="291" text-anchor="middle" class="hand" font-size="18.5" font-weight="700" fill="#2563EB">Payment fact table (100,000 rows)</text>
+  <text x="1578" y="313" text-anchor="middle" class="mono" font-size="13.5" fill="#18212F">merchant_id, payment_ts, amount_cents</text>
+  <line x1="1578" y1="328" x2="1578" y2="348" stroke="#16803C" stroke-width="2.5" marker-end="url(#arrowGreen)" />
+  <rect x="1322" y="350" width="512" height="62" rx="12" fill="#F0FDFA" stroke="#087F75" stroke-width="2.2" />
+  <text x="1578" y="377" text-anchor="middle" class="hand" font-size="18.5" font-weight="700" fill="#087F75">Merchant history (non-overlapping)</text>
+  <text x="1578" y="399" text-anchor="middle" class="mono" font-size="13.5" fill="#18212F">[effective_from, effective_to) validated</text>
+  <line x1="1578" y1="414" x2="1578" y2="434" stroke="#16803C" stroke-width="2.5" marker-end="url(#arrowGreen)" />
+  <rect x="1322" y="436" width="512" height="62" rx="12" fill="#F0FDF4" stroke="#16803C" stroke-width="2.2" />
+  <text x="1578" y="463" text-anchor="middle" class="hand" font-size="18.5" font-weight="700" fill="#16803C">Effective-date join (half-open range)</text>
+  <text x="1578" y="485" text-anchor="middle" class="mono" font-size="13.5" fill="#18212F">ts &gt;= effective_from AND ts &lt; effective_to</text>
+  <line x1="1578" y1="500" x2="1578" y2="520" stroke="#16803C" stroke-width="2.5" marker-end="url(#arrowGreen)" />
+  <rect x="1322" y="522" width="512" height="62" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.2" />
+  <text x="1578" y="549" text-anchor="middle" class="hand" font-size="18.5" font-weight="700" fill="#7C3AED">One valid historical match per payment</text>
+  <text x="1578" y="571" text-anchor="middle" class="mono" font-size="13.5" fill="#18212F">COUNT(output) == COUNT(input) enforced</text>
+  <line x1="1578" y1="586" x2="1578" y2="606" stroke="#16803C" stroke-width="2.5" marker-end="url(#arrowGreen)" />
+  <rect x="1322" y="608" width="512" height="62" rx="12" fill="#F0FDF4" stroke="#16803C" stroke-width="2.2" />
+  <text x="1578" y="635" text-anchor="middle" class="hand" font-size="18.5" font-weight="700" fill="#16803C">100,000 output rows → 10,000,000 cents</text>
+  <text x="1578" y="657" text-anchor="middle" class="mono" font-size="13.5" fill="#18212F">Exact financial reconciliation · 0% variance ✓</text>
+
+  <rect x="54" y="772" width="1812" height="126" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.4" filter="url(#cardShadow)" />
+  <text x="960" y="806" text-anchor="middle" class="mono" font-size="15" font-weight="700" fill="#64748B">INCIDENT &amp; REMEDIATION LIFECYCLE</text>
+  <rect x="104" y="822" width="212" height="56" rx="14" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.4" />
+  <text x="210" y="858" text-anchor="middle" class="hand" font-size="23" font-weight="700" fill="#DC2626">Detect</text>
+  <line x1="320" y1="850" x2="348" y2="850" stroke="#3F4C5E" stroke-width="2.5" marker-end="url(#arrowInk)" />
+  <rect x="354" y="822" width="212" height="56" rx="14" fill="#FFFBEB" stroke="#D97706" stroke-width="2.4" />
+  <text x="460" y="858" text-anchor="middle" class="hand" font-size="23" font-weight="700" fill="#D97706">Investigate</text>
+  <line x1="570" y1="850" x2="598" y2="850" stroke="#3F4C5E" stroke-width="2.5" marker-end="url(#arrowInk)" />
+  <rect x="604" y="822" width="212" height="56" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.4" />
+  <text x="710" y="858" text-anchor="middle" class="hand" font-size="23" font-weight="700" fill="#2563EB">Correct</text>
+  <line x1="820" y1="850" x2="848" y2="850" stroke="#3F4C5E" stroke-width="2.5" marker-end="url(#arrowInk)" />
+  <rect x="854" y="822" width="212" height="56" rx="14" fill="#F0FDF4" stroke="#16803C" stroke-width="2.4" />
+  <text x="960" y="858" text-anchor="middle" class="hand" font-size="23" font-weight="700" fill="#16803C">Reconcile</text>
+  <line x1="1070" y1="850" x2="1098" y2="850" stroke="#3F4C5E" stroke-width="2.5" marker-end="url(#arrowInk)" />
+  <rect x="1104" y="822" width="212" height="56" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.4" />
+  <text x="1210" y="858" text-anchor="middle" class="hand" font-size="23" font-weight="700" fill="#7C3AED">Optimise</text>
+  <line x1="1320" y1="850" x2="1348" y2="850" stroke="#3F4C5E" stroke-width="2.5" marker-end="url(#arrowInk)" />
+  <rect x="1354" y="822" width="212" height="56" rx="14" fill="#F0FDFA" stroke="#087F75" stroke-width="2.4" />
+  <text x="1460" y="858" text-anchor="middle" class="hand" font-size="23" font-weight="700" fill="#087F75">Replay</text>
+  <line x1="1570" y1="850" x2="1598" y2="850" stroke="#3F4C5E" stroke-width="2.5" marker-end="url(#arrowInk)" />
+  <rect x="1604" y="822" width="212" height="56" rx="14" fill="#F0FDF4" stroke="#16803C" stroke-width="2.4" />
+  <text x="1710" y="858" text-anchor="middle" class="hand" font-size="23" font-weight="700" fill="#16803C">Monitor</text>
+
+  <rect x="260" y="928" width="1400" height="72" rx="18" fill="#FFFFFF" stroke="#18212F" stroke-width="2.8" filter="url(#cardShadow)" />
+  <text x="960" y="973" text-anchor="middle" class="hand" font-size="28" font-weight="700" fill="#18212F">“A faster join can still return the wrong financial total.”</text>
+  <text x="960" y="1044" text-anchor="middle" class="mono" font-size="13.5" fill="#64748B">Reference Incident Diagram · data-engineering-handbook · Theme: LIGHT · 3840×2160</text>
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>Content Review &amp; Publishing Lifecycle</title>
+  <defs>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#EDEAE0" />
+    </pattern>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(24,33,47,0.08)" />
+    </filter>
+    <marker id="arrowInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#3F4C5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#16803C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#D97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#087F75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .hand { font-family: 'Kalam', 'Patrick Hand', 'Virgil', 'Chalkboard SE', 'Bradley Hand', cursive; }
+      .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', monospace; }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="#FFFEF8" />
+  <rect width="1920" height="1080" fill="url(#dots)" opacity="0.85" />
+
+  <rect x="70" y="34" width="90" height="38" rx="19" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+  <text x="115" y="59" text-anchor="middle" class="mono" font-size="16" font-weight="700" fill="#2563EB">REF-07</text>
+  <text x="960" y="66" text-anchor="middle" class="hand" font-size="42" font-weight="700" fill="#18212F">Content Review &amp; Publishing Lifecycle</text>
+  <text x="960" y="102" text-anchor="middle" class="hand" font-size="21" fill="#3F4C5E">Moving Flagged Boilerplate Safely to Verified Engineering Material Without Data Loss</text>
+  <line x1="120" y1="122" x2="1800" y2="122" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 6" />
+  <rect x="80.0" y="175" width="556.0" height="265" rx="18" fill="#FFFBEB" stroke="#D97706" stroke-width="2.6" filter="url(#cardShadow)" />
+  <rect x="80.0" y="175" width="556.0" height="10" rx="5" fill="#D97706" opacity="0.88" />
+  <rect x="528.0" y="195" width="92" height="28" rx="14" fill="#D97706" opacity="0.16" stroke="#D97706" stroke-width="1.2" />
+  <text x="574.0" y="214" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#D97706">STATE 1</text>
+  <text x="102.0" y="217" class="hand" font-size="23" font-weight="700" fill="#18212F">Draft / Legacy</text>
+  <text x="102.0" y="249" class="hand" font-size="17" fill="#3F4C5E">• Existing JSON preserved</text>
+  <text x="102.0" y="276" class="hand" font-size="17" fill="#3F4C5E">• Zero silent deletions</text>
+  <text x="102.0" y="303" class="hand" font-size="17" fill="#3F4C5E">• Baseline hashed</text>
+  <line x1="642.0" y1="307.5" x2="674.0" y2="307.5" stroke="#D97706" stroke-width="3" marker-end="url(#arrowOrange)" />
+  <rect x="682.0" y="175" width="556.0" height="265" rx="18" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.6" filter="url(#cardShadow)" />
+  <rect x="682.0" y="175" width="556.0" height="10" rx="5" fill="#DC2626" opacity="0.88" />
+  <rect x="1130.0" y="195" width="92" height="28" rx="14" fill="#DC2626" opacity="0.16" stroke="#DC2626" stroke-width="1.2" />
+  <text x="1176.0" y="214" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#DC2626">STATE 2</text>
+  <text x="704.0" y="217" class="hand" font-size="23" font-weight="700" fill="#18212F">Automated Triage</text>
+  <text x="704.0" y="249" class="hand" font-size="17" fill="#3F4C5E">• content-review-queue</text>
+  <text x="704.0" y="276" class="hand" font-size="17" fill="#3F4C5E">• Sorted by cluster size</text>
+  <text x="704.0" y="303" class="hand" font-size="17" fill="#3F4C5E">• AST &amp; overlap scores</text>
+  <line x1="1244.0" y1="307.5" x2="1276.0" y2="307.5" stroke="#DC2626" stroke-width="3" marker-end="url(#arrowRed)" />
+  <rect x="1284.0" y="175" width="556.0" height="265" rx="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.6" filter="url(#cardShadow)" />
+  <rect x="1284.0" y="175" width="556.0" height="10" rx="5" fill="#2563EB" opacity="0.88" />
+  <rect x="1732.0" y="195" width="92" height="28" rx="14" fill="#2563EB" opacity="0.16" stroke="#2563EB" stroke-width="1.2" />
+  <text x="1778.0" y="214" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#2563EB">STATE 3</text>
+  <text x="1306.0" y="217" class="hand" font-size="23" font-weight="700" fill="#18212F">Rewrite &amp; Scope</text>
+  <text x="1306.0" y="249" class="hand" font-size="17" fill="#3F4C5E">• Real domain logic</text>
+  <text x="1306.0" y="276" class="hand" font-size="17" fill="#3F4C5E">• Explicit StructType/SQL</text>
+  <text x="1306.0" y="303" class="hand" font-size="17" fill="#3F4C5E">• Document failure modes</text>
+  <line x1="960" y1="446" x2="960" y2="505" stroke="#3F4C5E" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#arrowInk)" />
+  <rect x="80.0" y="515" width="556.0" height="265" rx="18" fill="#F0FDFA" stroke="#087F75" stroke-width="2.6" filter="url(#cardShadow)" />
+  <rect x="80.0" y="515" width="556.0" height="10" rx="5" fill="#087F75" opacity="0.88" />
+  <rect x="528.0" y="535" width="92" height="28" rx="14" fill="#087F75" opacity="0.16" stroke="#087F75" stroke-width="1.2" />
+  <text x="574.0" y="554" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#087F75">STATE 4</text>
+  <text x="102.0" y="557" class="hand" font-size="23" font-weight="700" fill="#18212F">Verify Evidence</text>
+  <text x="102.0" y="589" class="hand" font-size="17" fill="#3F4C5E">• Run pytest / PySpark</text>
+  <text x="102.0" y="616" class="hand" font-size="17" fill="#3F4C5E">• Check primary docs</text>
+  <text x="102.0" y="643" class="hand" font-size="17" fill="#3F4C5E">• Record limitations</text>
+  <line x1="642.0" y1="647.5" x2="674.0" y2="647.5" stroke="#087F75" stroke-width="3" marker-end="url(#arrowTeal)" />
+  <rect x="682.0" y="515" width="556.0" height="265" rx="18" fill="#F0FDF4" stroke="#16803C" stroke-width="2.6" filter="url(#cardShadow)" />
+  <rect x="682.0" y="515" width="556.0" height="10" rx="5" fill="#16803C" opacity="0.88" />
+  <rect x="1130.0" y="535" width="92" height="28" rx="14" fill="#16803C" opacity="0.16" stroke="#16803C" stroke-width="1.2" />
+  <text x="1176.0" y="554" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#16803C">STATE 5</text>
+  <text x="704.0" y="557" class="hand" font-size="23" font-weight="700" fill="#18212F">Mark Verified</text>
+  <text x="704.0" y="589" class="hand" font-size="17" fill="#3F4C5E">• reviewStatus: verified</text>
+  <text x="704.0" y="616" class="hand" font-size="17" fill="#3F4C5E">• Remove dup cluster ID</text>
+  <text x="704.0" y="643" class="hand" font-size="17" fill="#3F4C5E">• Add evidence summary</text>
+  <line x1="1244.0" y1="647.5" x2="1276.0" y2="647.5" stroke="#16803C" stroke-width="3" marker-end="url(#arrowGreen)" />
+  <rect x="1284.0" y="515" width="556.0" height="265" rx="18" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.6" filter="url(#cardShadow)" />
+  <rect x="1284.0" y="515" width="556.0" height="10" rx="5" fill="#7C3AED" opacity="0.88" />
+  <rect x="1732.0" y="535" width="92" height="28" rx="14" fill="#7C3AED" opacity="0.16" stroke="#7C3AED" stroke-width="1.2" />
+  <text x="1778.0" y="554" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#7C3AED">STATE 6</text>
+  <text x="1306.0" y="557" class="hand" font-size="23" font-weight="700" fill="#18212F">Shard &amp; Publish</text>
+  <text x="1306.0" y="589" class="hand" font-size="17" fill="#3F4C5E">• content:validate + shard</text>
+  <text x="1306.0" y="616" class="hand" font-size="17" fill="#3F4C5E">• tsc + Vitest + build</text>
+  <text x="1306.0" y="643" class="hand" font-size="17" fill="#3F4C5E">• Pre-push gate green</text>
+  <rect x="80" y="835" width="1760" height="126" rx="18" fill="#FFFFFF" stroke="#D97706" stroke-width="2.5" filter="url(#cardShadow)" />
+  <rect x="80" y="835" width="12" height="126" rx="6" fill="#D97706" />
+  <text x="118" y="879" class="hand" font-size="24" font-weight="700" fill="#D97706">No Fake Replacements Rule</text>
+  <text x="118" y="913" class="hand" font-size="18" fill="#3F4C5E">High-volume templated records stay visible and flagged as needs-correction until individually rewritten and reviewed — honesty</text>
+  <text x="118" y="939" class="hand" font-size="18" fill="#3F4C5E">beats generating thousands of unverified clones.</text>
+
+  <line x1="90" y1="1008" x2="1830" y2="1008" stroke="#CBD5E1" stroke-width="1.5" />
+  <text x="90" y="1040" class="hand" font-size="17" fill="#64748B">Modern Data Engineer Ecosystem · Group A Reference Diagram 07/12</text>
+  <text x="1830" y="1040" text-anchor="end" class="mono" font-size="14" fill="#64748B">3840x2160 WebP · LIGHT · Editable SVG Source</text>
+</svg>

@@ -124,6 +124,9 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment:
@@ -172,8 +175,6 @@ jobs:
           if [ "$status" = "200" ]; then
             grep -q '"ok":true' "$body"
             echo "Health endpoint verified."
-          elif [ "$status" = "403" ]; then
-            echo "Cloudflare edge reachable (403 = Bot Fight Mode challenge on GitHub runner IP)."
           else
             echo "::error::Unexpected HTTP status $status from https://moderndataengineer.uk/api/health"
             exit 1

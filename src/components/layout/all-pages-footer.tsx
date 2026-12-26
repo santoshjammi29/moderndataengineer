@@ -81,26 +81,42 @@ function AllPagesFooterInner() {
         </div>
 
         {/* Bottom Utility + Resources + Copyright Row */}
-        <div className="pt-6 border-t border-[var(--mineral-border,var(--border))] e-ink:border-[#111111]/25 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs opacity-90">
-          <div className="flex flex-wrap items-center gap-5">
-            {UTILITY_NAV_ITEMS.map((u) => (
-              <Link prefetch={false} key={u.id} href={u.href} className="hover:opacity-100 hover:underline underline-offset-2 font-medium">
-                {u.label}
-              </Link>
-            ))}
-            {RESOURCE_FOOTER_ITEMS.map((res) => (
-              <Link prefetch={false} key={res.id} href={res.href} className="hover:opacity-100 hover:underline underline-offset-2 font-medium">
-                {res.label}
-              </Link>
-            ))}
+        <div className="pt-6 border-t border-[var(--mineral-border,var(--border))] e-ink:border-[#111111]/25 space-y-4 text-xs opacity-90">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-5">
+              {UTILITY_NAV_ITEMS.map((u) => (
+                <Link prefetch={false} key={u.id} href={u.href} className="hover:opacity-100 hover:underline underline-offset-2 font-medium">
+                  {u.label}
+                </Link>
+              ))}
+              {RESOURCE_FOOTER_ITEMS.map((res) => (
+                <Link prefetch={false} key={res.id} href={res.href} className="hover:opacity-100 hover:underline underline-offset-2 font-medium">
+                  {res.label}
+                </Link>
+              ))}
+            </div>
+            <p>
+              © 2026 Modern Data Engineer (
+              <a href="https://moderndataengineer.uk" className="hover:opacity-100 underline underline-offset-2">
+                moderndataengineer.uk
+              </a>
+              )
+            </p>
           </div>
-          <p>
-            © 2026 Modern Data Engineer (
-            <a href="https://moderndataengineer.uk" className="hover:opacity-100 underline underline-offset-2">
-              moderndataengineer.uk
-            </a>
-            )
-          </p>
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 text-[11px] opacity-85">
+            <nav aria-label="Legal and compliance" className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              <Link prefetch={false} href="/privacy" className="hover:opacity-100 hover:underline underline-offset-2">Privacy</Link>
+              <Link prefetch={false} href="/terms" className="hover:opacity-100 hover:underline underline-offset-2">Terms</Link>
+              <Link prefetch={false} href="/cookies" className="hover:opacity-100 hover:underline underline-offset-2">Cookies</Link>
+              <Link prefetch={false} href="/refunds" className="hover:opacity-100 hover:underline underline-offset-2">Refunds</Link>
+              <Link prefetch={false} href="/accessibility" className="hover:opacity-100 hover:underline underline-offset-2">Accessibility</Link>
+              <Link prefetch={false} href="/disclaimer" className="hover:opacity-100 hover:underline underline-offset-2">Disclaimer</Link>
+              <Link prefetch={false} href="/contact" className="hover:opacity-100 hover:underline underline-offset-2">Contact</Link>
+            </nav>
+            <p className="text-left md:text-right">
+              Independent educational platform operated from India · Not affiliated with Databricks, Microsoft, Snowflake, AWS, Google, or ASF.
+            </p>
+          </div>
         </div>
       </div>
     </footer>

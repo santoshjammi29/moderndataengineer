@@ -5,9 +5,9 @@
 **Interactive study workspace, architecture reference & production lab platform for Senior/Staff Data Engineers and Lakehouse Architects.**
 
 [![Live Site](https://img.shields.io/badge/Live-moderndataengineer.uk-0ea5e9?style=for-the-badge&logo=cloudflare&logoColor=white)](https://moderndataengineer.uk)
-[![CI/CD](https://github.com/santoshjammi29/moderndataengineer/actions/workflows/ci.yml/badge.svg)](https://github.com/santoshjammi29/moderndataengineer/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/santoshjammi29/moderndataengineer/actions/workflows/codeql.yml/badge.svg)](https://github.com/santoshjammi29/moderndataengineer/actions/workflows/codeql.yml)
-[![Whiteboards](https://img.shields.io/badge/Whiteboards-95_Synced-10b981?style=flat-square)](https://moderndataengineer.uk/whiteboards)
+[![CI/CD](https://github.com/santoshjammi29/moderndataengineer/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/santoshjammi29/moderndataengineer/actions/workflows/ci-cd.yml)
+[![Security](https://github.com/santoshjammi29/moderndataengineer/actions/workflows/security.yml/badge.svg)](https://github.com/santoshjammi29/moderndataengineer/actions/workflows/security.yml)
+[![Whiteboards](https://img.shields.io/badge/Whiteboards-116_Unique_/_256_Synced-10b981?style=flat-square)](https://moderndataengineer.uk/whiteboards)
 [![PDF Manuals](https://img.shields.io/badge/Vector_PDFs-27-6366f1?style=flat-square)](docs/pdf/)
 [![Interactive Labs](https://img.shields.io/badge/Interactive_Labs-11-f59e0b?style=flat-square)](https://moderndataengineer.uk/labs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate?style=flat-square)](LICENSE)
@@ -35,7 +35,7 @@ Data engineering prep is usually split across scattered blog posts, paywalled co
 | **Architecture Scenarios** | **3,591** | `src/data/json/data_architecture.json` | Real-world design trade-offs, failure modes, and recovery |
 | **Q&A Bank Items** | **7,566** | `src/data/json/questions.json` | Role-tiered interview questions (`Junior` → `Distinguished`) |
 | **Code Drills** | **481** | `src/data/json/` | `182` PySpark · `172` Spark SQL · `69` MSSQL · `58` Python |
-| **Whiteboard Blueprints** | **95** | `assets/whiteboards/` *(light + dark)* | `1376×768` WebP diagrams synced 1:1 with the handbook |
+| **Whiteboard Blueprints** | **116** *(256 total WebPs)* | `assets/whiteboards/` *(light + dark + ecosystem)* | `1376×768` WebP diagrams synced 1:1 with the handbook |
 | **Vector A4 PDFs** | **27** | `docs/pdf/` *(repo-only, 0 in `public/`)* | Printable technical manuals, cheat sheets & runbooks |
 | **Incident Runbooks** | **119** | `docs/` & track runbooks | `SEV-1` triage matrices, OOM, DLQ & FinOps recovery |
 | **Company Profiles** | **156** | `src/data/json/company_profiles.json` | GCC & enterprise tech stack profiles |

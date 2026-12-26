@@ -1,0 +1,430 @@
+{
+  "schema_version": "1.0",
+  "generator": "generate_reference_whiteboards.py",
+  "renderer": "Google Chrome headless (--force-device-scale-factor=2) + cwebp -q 90",
+  "target_resolution": "3840x2160",
+  "aspect_ratio": "16:9",
+  "assets": [
+    {
+      "file": "modern-data-engineer-information-architecture.webp",
+      "svg": "modern-data-engineer-information-architecture.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 321064,
+      "riff_webp_verified": true,
+      "id": "modern-data-engineer-information-architecture",
+      "title": "Modern Data Engineer \u2014 From Learning to Production",
+      "theme": "light",
+      "palette": {
+        "bg": "#FFFEF8",
+        "ink": "#18212F"
+      }
+    },
+    {
+      "file": "modern-data-engineer-information-architecture-dark.webp",
+      "svg": "modern-data-engineer-information-architecture-dark.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 296512,
+      "riff_webp_verified": true,
+      "id": "modern-data-engineer-information-architecture",
+      "title": "Modern Data Engineer \u2014 From Learning to Production",
+      "theme": "dark",
+      "palette": {
+        "bg": "#0C111B",
+        "ink": "#E8EEF7"
+      }
+    },
+    {
+      "file": "search-request-race-condition.webp",
+      "svg": "search-request-race-condition.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 382068,
+      "riff_webp_verified": true,
+      "id": "search-request-race-condition",
+      "title": "Why Search Results Become Incorrect",
+      "theme": "light",
+      "palette": {
+        "bg": "#FFFEF8",
+        "ink": "#18212F"
+      }
+    },
+    {
+      "file": "search-request-race-condition-dark.webp",
+      "svg": "search-request-race-condition-dark.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 359916,
+      "riff_webp_verified": true,
+      "id": "search-request-race-condition",
+      "title": "Why Search Results Become Incorrect",
+      "theme": "dark",
+      "palette": {
+        "bg": "#0C111B",
+        "ink": "#E8EEF7"
+      }
+    },
+    {
+      "file": "payment-settlement-90-percent-overstatement.webp",
+      "svg": "payment-settlement-90-percent-overstatement.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 454612,
+      "riff_webp_verified": true,
+      "id": "payment-settlement-90-percent-overstatement",
+      "title": "How a Successful Spark Job Overstated Payments by 90%",
+      "theme": "light",
+      "palette": {
+        "bg": "#FFFEF8",
+        "ink": "#18212F"
+      }
+    },
+    {
+      "file": "payment-settlement-90-percent-overstatement-dark.webp",
+      "svg": "payment-settlement-90-percent-overstatement-dark.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 430870,
+      "riff_webp_verified": true,
+      "id": "payment-settlement-90-percent-overstatement",
+      "title": "How a Successful Spark Job Overstated Payments by 90%",
+      "theme": "dark",
+      "palette": {
+        "bg": "#0C111B",
+        "ink": "#E8EEF7"
+      }
+    },
+    {
+      "file": "github-ecosystem-dependency-map.webp",
+      "svg": "github-ecosystem-dependency-map.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 288822,
+      "riff_webp_verified": true,
+      "id": "github-ecosystem-dependency-map",
+      "ref": "04",
+      "group": "A-ecosystem-quality",
+      "title": "GitHub Ecosystem Dependency Map",
+      "theme": "light",
+      "palette": {
+        "bg": "#FFFEF8",
+        "ink": "#18212F"
+      }
+    },
+    {
+      "file": "github-ecosystem-dependency-map-dark.webp",
+      "svg": "github-ecosystem-dependency-map-dark.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 272862,
+      "riff_webp_verified": true,
+      "id": "github-ecosystem-dependency-map",
+      "ref": "04",
+      "group": "A-ecosystem-quality",
+      "title": "GitHub Ecosystem Dependency Map",
+      "theme": "dark",
+      "palette": {
+        "bg": "#0C111B",
+        "ink": "#E8EEF7"
+      }
+    },
+    {
+      "file": "technical-content-validation-pipeline.webp",
+      "svg": "technical-content-validation-pipeline.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 280582,
+      "riff_webp_verified": true,
+      "id": "technical-content-validation-pipeline",
+      "ref": "05",
+      "group": "A-ecosystem-quality",
+      "title": "Technical Content Validation Pipeline",
+      "theme": "light",
+      "palette": {
+        "bg": "#FFFEF8",
+        "ink": "#18212F"
+      }
+    },
+    {
+      "file": "technical-content-validation-pipeline-dark.webp",
+      "svg": "technical-content-validation-pipeline-dark.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 264390,
+      "riff_webp_verified": true,
+      "id": "technical-content-validation-pipeline",
+      "ref": "05",
+      "group": "A-ecosystem-quality",
+      "title": "Technical Content Validation Pipeline",
+      "theme": "dark",
+      "palette": {
+        "bg": "#0C111B",
+        "ink": "#E8EEF7"
+      }
+    },
+    {
+      "file": "engineering-evidence-maturity-levels.webp",
+      "svg": "engineering-evidence-maturity-levels.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 209576,
+      "riff_webp_verified": true,
+      "id": "engineering-evidence-maturity-levels",
+      "ref": "06",
+      "group": "A-ecosystem-quality",
+      "title": "Engineering Evidence Maturity Levels",
+      "theme": "light",
+      "palette": {
+        "bg": "#FFFEF8",
+        "ink": "#18212F"
+      }
+    },
+    {
+      "file": "engineering-evidence-maturity-levels-dark.webp",
+      "svg": "engineering-evidence-maturity-levels-dark.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 197754,
+      "riff_webp_verified": true,
+      "id": "engineering-evidence-maturity-levels",
+      "ref": "06",
+      "group": "A-ecosystem-quality",
+      "title": "Engineering Evidence Maturity Levels",
+      "theme": "dark",
+      "palette": {
+        "bg": "#0C111B",
+        "ink": "#E8EEF7"
+      }
+    },
+    {
+      "file": "content-review-publishing-lifecycle.webp",
+      "svg": "content-review-publishing-lifecycle.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 240140,
+      "riff_webp_verified": true,
+      "id": "content-review-publishing-lifecycle",
+      "ref": "07",
+      "group": "A-ecosystem-quality",
+      "title": "Content Review & Publishing Lifecycle",
+      "theme": "light",
+      "palette": {
+        "bg": "#FFFEF8",
+        "ink": "#18212F"
+      }
+    },
+    {
+      "file": "content-review-publishing-lifecycle-dark.webp",
+      "svg": "content-review-publishing-lifecycle-dark.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 226700,
+      "riff_webp_verified": true,
+      "id": "content-review-publishing-lifecycle",
+      "ref": "07",
+      "group": "A-ecosystem-quality",
+      "title": "Content Review & Publishing Lifecycle",
+      "theme": "dark",
+      "palette": {
+        "bg": "#0C111B",
+        "ink": "#E8EEF7"
+      }
+    },
+    {
+      "file": "repository-to-website-synchronisation.webp",
+      "svg": "repository-to-website-synchronisation.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 198820,
+      "riff_webp_verified": true,
+      "id": "repository-to-website-synchronisation",
+      "ref": "08",
+      "group": "A-ecosystem-quality",
+      "title": "Repository-to-Website Synchronisation",
+      "theme": "light",
+      "palette": {
+        "bg": "#FFFEF8",
+        "ink": "#18212F"
+      }
+    },
+    {
+      "file": "repository-to-website-synchronisation-dark.webp",
+      "svg": "repository-to-website-synchronisation-dark.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 182938,
+      "riff_webp_verified": true,
+      "id": "repository-to-website-synchronisation",
+      "ref": "08",
+      "group": "A-ecosystem-quality",
+      "title": "Repository-to-Website Synchronisation",
+      "theme": "dark",
+      "palette": {
+        "bg": "#0C111B",
+        "ink": "#E8EEF7"
+      }
+    },
+    {
+      "file": "github-portfolio-recruiter-journey.webp",
+      "svg": "github-portfolio-recruiter-journey.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 189240,
+      "riff_webp_verified": true,
+      "id": "github-portfolio-recruiter-journey",
+      "ref": "09",
+      "group": "A-ecosystem-quality",
+      "title": "GitHub Portfolio Recruiter Journey",
+      "theme": "light",
+      "palette": {
+        "bg": "#FFFEF8",
+        "ink": "#18212F"
+      }
+    },
+    {
+      "file": "github-portfolio-recruiter-journey-dark.webp",
+      "svg": "github-portfolio-recruiter-journey-dark.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 176440,
+      "riff_webp_verified": true,
+      "id": "github-portfolio-recruiter-journey",
+      "ref": "09",
+      "group": "A-ecosystem-quality",
+      "title": "GitHub Portfolio Recruiter Journey",
+      "theme": "dark",
+      "palette": {
+        "bg": "#0C111B",
+        "ink": "#E8EEF7"
+      }
+    },
+    {
+      "file": "learning-roadmap-beginner-to-architect.webp",
+      "svg": "learning-roadmap-beginner-to-architect.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 202256,
+      "riff_webp_verified": true,
+      "id": "learning-roadmap-beginner-to-architect",
+      "ref": "10",
+      "group": "A-ecosystem-quality",
+      "title": "Learning Roadmap \u2014 Beginner to Architect",
+      "theme": "light",
+      "palette": {
+        "bg": "#FFFEF8",
+        "ink": "#18212F"
+      }
+    },
+    {
+      "file": "learning-roadmap-beginner-to-architect-dark.webp",
+      "svg": "learning-roadmap-beginner-to-architect-dark.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 186348,
+      "riff_webp_verified": true,
+      "id": "learning-roadmap-beginner-to-architect",
+      "ref": "10",
+      "group": "A-ecosystem-quality",
+      "title": "Learning Roadmap \u2014 Beginner to Architect",
+      "theme": "dark",
+      "palette": {
+        "bg": "#0C111B",
+        "ink": "#E8EEF7"
+      }
+    },
+    {
+      "file": "technical-article-anatomy.webp",
+      "svg": "technical-article-anatomy.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 220772,
+      "riff_webp_verified": true,
+      "id": "technical-article-anatomy",
+      "ref": "11",
+      "group": "A-ecosystem-quality",
+      "title": "Technical Article Anatomy",
+      "theme": "light",
+      "palette": {
+        "bg": "#FFFEF8",
+        "ink": "#18212F"
+      }
+    },
+    {
+      "file": "technical-article-anatomy-dark.webp",
+      "svg": "technical-article-anatomy-dark.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 207320,
+      "riff_webp_verified": true,
+      "id": "technical-article-anatomy",
+      "ref": "11",
+      "group": "A-ecosystem-quality",
+      "title": "Technical Article Anatomy",
+      "theme": "dark",
+      "palette": {
+        "bg": "#0C111B",
+        "ink": "#E8EEF7"
+      }
+    },
+    {
+      "file": "engineering-project-lifecycle.webp",
+      "svg": "engineering-project-lifecycle.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 206596,
+      "riff_webp_verified": true,
+      "id": "engineering-project-lifecycle",
+      "ref": "12",
+      "group": "A-ecosystem-quality",
+      "title": "Engineering Project Lifecycle",
+      "theme": "light",
+      "palette": {
+        "bg": "#FFFEF8",
+        "ink": "#18212F"
+      }
+    },
+    {
+      "file": "engineering-project-lifecycle-dark.webp",
+      "svg": "engineering-project-lifecycle-dark.svg",
+      "width": 3840,
+      "height": 2160,
+      "format": "WEBP",
+      "bytes": 196146,
+      "riff_webp_verified": true,
+      "id": "engineering-project-lifecycle",
+      "ref": "12",
+      "group": "A-ecosystem-quality",
+      "title": "Engineering Project Lifecycle",
+      "theme": "dark",
+      "palette": {
+        "bg": "#0C111B",
+        "ink": "#E8EEF7"
+      }
+    }
+  ],
+  "total_webp_files": 24
+}
