@@ -9,6 +9,7 @@ interface TopicIconProps {
 }
 
 export function TopicIcon({ topicKey, topic, size = 18, className }: TopicIconProps) {
+  const uid = React.useId().replace(/:/g, "");
   const normKey = (topicKey || topic || "").toLowerCase().trim();
 
   // 1. Apache Spark: Signature red-orange flame burst
@@ -24,7 +25,7 @@ export function TopicIcon({ topicKey, topic, size = 18, className }: TopicIconPr
         aria-label="Apache Spark"
       >
         <defs>
-          <linearGradient id="sparkFlame" x1="4" y1="20" x2="20" y2="4" gradientUnits="userSpaceOnUse">
+          <linearGradient id={`sparkFlame-${uid}`} x1="4" y1="20" x2="20" y2="4" gradientUnits="userSpaceOnUse">
             <stop stopColor="#F97316" />
             <stop offset="0.6" stopColor="#E11D48" />
             <stop offset="1" stopColor="#FACC15" />
@@ -33,7 +34,7 @@ export function TopicIcon({ topicKey, topic, size = 18, className }: TopicIconPr
         {/* Main flame */}
         <path
           d="M12 2C12 2 13.5 5 11.5 7.5C9.8 9.5 8 11.2 8 14C8 17.3 10.7 20 14 20C17.3 20 20 17.3 20 14C20 9.8 15.5 7.2 15.5 7.2C15.5 7.2 16.8 9.5 15 11C13.5 12.3 12 11.5 12 11.5C12 11.5 13.8 9.2 14.2 7.2C14.7 5.2 12 2 12 2Z"
-          fill="url(#sparkFlame)"
+          fill={`url(#sparkFlame-${uid})`}
         />
         {/* Spark core */}
         <path
@@ -97,31 +98,31 @@ export function TopicIcon({ topicKey, topic, size = 18, className }: TopicIconPr
         aria-label="Microsoft Fabric"
       >
         <defs>
-          <linearGradient id="fabCyan" x1="4" y1="4" x2="12" y2="12" gradientUnits="userSpaceOnUse">
+          <linearGradient id={`fabCyan-${uid}`} x1="4" y1="4" x2="12" y2="12" gradientUnits="userSpaceOnUse">
             <stop stopColor="#00D2FF" />
             <stop offset="1" stopColor="#0078D4" />
           </linearGradient>
-          <linearGradient id="fabViolet" x1="12" y1="4" x2="20" y2="12" gradientUnits="userSpaceOnUse">
+          <linearGradient id={`fabViolet-${uid}`} x1="12" y1="4" x2="20" y2="12" gradientUnits="userSpaceOnUse">
             <stop stopColor="#A855F7" />
             <stop offset="1" stopColor="#6366F1" />
           </linearGradient>
-          <linearGradient id="fabGreen" x1="4" y1="12" x2="12" y2="20" gradientUnits="userSpaceOnUse">
+          <linearGradient id={`fabGreen-${uid}`} x1="4" y1="12" x2="12" y2="20" gradientUnits="userSpaceOnUse">
             <stop stopColor="#10B981" />
             <stop offset="1" stopColor="#059669" />
           </linearGradient>
-          <linearGradient id="fabAmber" x1="12" y1="12" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+          <linearGradient id={`fabAmber-${uid}`} x1="12" y1="12" x2="20" y2="20" gradientUnits="userSpaceOnUse">
             <stop stopColor="#F59E0B" />
             <stop offset="1" stopColor="#D97706" />
           </linearGradient>
         </defs>
         {/* Top-Left facet (Cyan) */}
-        <path d="M12 3L4 9L9.5 13L12 10.5L12 3Z" fill="url(#fabCyan)" />
+        <path d="M12 3L4 9L9.5 13L12 10.5L12 3Z" fill={`url(#fabCyan-${uid})`} />
         {/* Top-Right facet (Violet) */}
-        <path d="M12 3L20 9L14.5 13L12 10.5L12 3Z" fill="url(#fabViolet)" />
+        <path d="M12 3L20 9L14.5 13L12 10.5L12 3Z" fill={`url(#fabViolet-${uid})`} />
         {/* Bottom-Left facet (Green) */}
-        <path d="M4 9L12 17L12 21L4 13V9Z" fill="url(#fabGreen)" />
+        <path d="M4 9L12 17L12 21L4 13V9Z" fill={`url(#fabGreen-${uid})`} />
         {/* Bottom-Right facet (Amber/Teal) */}
-        <path d="M20 9L12 17L12 21L20 13V9Z" fill="url(#fabAmber)" />
+        <path d="M20 9L12 17L12 21L20 13V9Z" fill={`url(#fabAmber-${uid})`} />
       </svg>
     );
   }

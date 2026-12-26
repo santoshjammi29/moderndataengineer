@@ -152,7 +152,15 @@ function runValidation() {
     const p = path.join(DATA_JSON_DIR, f);
     const qList = loadJsonArray(p);
     for (const q of qList) {
-      if (!q.id || qaIds.has(q.id)) continue;
+      if (!q.id) {
+        console.error(`[QA Missing ID] in ${f}`);
+        qaErrors++;
+        continue;
+      }
+      if (qaIds.has(q.id)) {
+        console.warn(`[QA Duplicate ID] ${q.id} (in ${f}) — skipped duplicate`);
+        continue;
+      }
       qaIds.add(q.id);
 
       const res = QaItemSchema.safeParse({

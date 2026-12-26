@@ -73,12 +73,6 @@
     },
     "sources": [
       {
-        "title": "Why does df.limit keep changing in PySpark? (Unstable ordering)",
-        "url": "https://stackoverflow.com/questions/37147032/why-does-df-limit-keep-changing-in-pyspark",
-        "publisher": "Stack Overflow",
-        "evidenceType": "community-issue"
-      },
-      {
         "title": "row_number ranking window function",
         "url": "https://docs.databricks.com/gcp/en/sql/language-manual/functions/row_number",
         "publisher": "Databricks Documentation",
@@ -469,15 +463,7 @@
     "notes": [
       "Explicitly clarify boundary semantics before coding in interviews."
     ],
-    "use_case": "Payment gateway double-charge detection and fraud alerting.",
-    "sources": [
-      {
-        "title": "Repeated Payments",
-        "url": "https://datalemur.com/questions/repeated-payments",
-        "publisher": "DataLemur",
-        "evidenceType": "practice-platform"
-      }
-    ]
+    "use_case": "Payment gateway double-charge detection and fraud alerting."
   },
   {
     "id": "mssql-sessionize-clicks-30m",
@@ -636,15 +622,7 @@
     "notes": [
       "Prefer NOT EXISTS over NOT IN on nullable foreign keys; LEFT JOIN ... WHERE o.customer_id IS NULL is also NULL-safe."
     ],
-    "use_case": "Preventing silent zero-row anti-join bugs in production reconciliation and customer churn queries.",
-    "sources": [
-      {
-        "title": "Amazon Data Engineer Interview Experience",
-        "url": "https://leetcode.com/discuss/post/8401103/amazon-data-engineer-interview-experienc-ubdx/",
-        "publisher": "LeetCode Discuss",
-        "evidenceType": "candidate-reported"
-      }
-    ]
+    "use_case": "Preventing silent zero-row anti-join bugs in production reconciliation and customer churn queries."
   },
   {
     "id": "mssql-nth-distinct-salary",
@@ -677,15 +655,7 @@
     "notes": [
       "DENSE_RANK handles tied salaries without skipping rank 2; conditional MAX preserves departments with fewer than N distinct values."
     ],
-    "use_case": "Classic SQL screening question testing DENSE_RANK vs ROW_NUMBER and NULL preservation.",
-    "sources": [
-      {
-        "title": "EY Data Engineering SQL & PySpark Interview Account",
-        "url": "https://surajskfgi.medium.com/ey-interview-questions-data-engineering-53d857b6e4aa",
-        "publisher": "Medium",
-        "evidenceType": "candidate-reported"
-      }
-    ]
+    "use_case": "Classic SQL screening question testing DENSE_RANK vs ROW_NUMBER and NULL preservation."
   },
   {
     "id": "sql-b-01",

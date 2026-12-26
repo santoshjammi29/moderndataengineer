@@ -244,7 +244,7 @@ export const useUserStore = create<UserStoreState>()(
             localStorage.setItem("dataprep_experience_tier", tier);
           } catch {}
         }
-        queueEdgeProgressSync(get());
+        queueEdgeProgressSync(get(), (msg) => set({ lastSyncError: msg }));
       },
 
       toggleBookmark: (id) => {
@@ -258,7 +258,7 @@ export const useUserStore = create<UserStoreState>()(
             localStorage.setItem("dataprep_bookmarks", JSON.stringify(updated));
           } catch {}
         }
-        queueEdgeProgressSync(get());
+        queueEdgeProgressSync(get(), (msg) => set({ lastSyncError: msg }));
         return !exists; // true if newly added, false if removed
       },
 
@@ -274,7 +274,7 @@ export const useUserStore = create<UserStoreState>()(
             localStorage.setItem("dataprep_bookmarks", JSON.stringify(safe));
           } catch {}
         }
-        queueEdgeProgressSync(get());
+        queueEdgeProgressSync(get(), (msg) => set({ lastSyncError: msg }));
       },
 
       recordLastTopic: (topic) => {
@@ -294,7 +294,7 @@ export const useUserStore = create<UserStoreState>()(
             );
           } catch {}
         }
-        queueEdgeProgressSync(get());
+        queueEdgeProgressSync(get(), (msg) => set({ lastSyncError: msg }));
       },
 
       recordReviewedCard: (xpGain = 25) => {
@@ -311,7 +311,7 @@ export const useUserStore = create<UserStoreState>()(
           }
           return { userData: nextData };
         });
-        queueEdgeProgressSync(get());
+        queueEdgeProgressSync(get(), (msg) => set({ lastSyncError: msg }));
       },
 
       recordDecision: (decisionId, choiceId) => {
@@ -321,7 +321,7 @@ export const useUserStore = create<UserStoreState>()(
             [decisionId]: choiceId,
           },
         }));
-        queueEdgeProgressSync(get());
+        queueEdgeProgressSync(get(), (msg) => set({ lastSyncError: msg }));
       },
 
       setDiagnosticScore: (score, recommendedTier) => {
@@ -337,7 +337,7 @@ export const useUserStore = create<UserStoreState>()(
             experienceTier: tier,
           };
         });
-        queueEdgeProgressSync(get());
+        queueEdgeProgressSync(get(), (msg) => set({ lastSyncError: msg }));
       },
 
       resetProgress: () => {

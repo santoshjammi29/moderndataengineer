@@ -1,7 +1,6 @@
 # Databricks Master Coding Sheet & Production Operations Guide
 **Comprehensive Operational Reference: DBFS, DBUtils, PySpark Transformations, Spark SQL, Memory Models & Production Triage**  
 *Aligned with Databricks Runtime 15.4 / 16.0 LTS • Unity Catalog • Photon Engine • Apache Spark 3.5 / 4.0*  
-*References: [jrlasak/databricks-100](https://github.com/jrlasak/databricks-100), [dfe-analytical-services/databricks_code_learn](https://github.com/dfe-analytical-services/databricks_code_learn)*
 
 ---
 

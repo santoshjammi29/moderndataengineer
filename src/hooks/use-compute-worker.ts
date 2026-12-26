@@ -51,6 +51,13 @@ export function useComputeWorker() {
 
       worker.onerror = (err) => {
         console.warn("Compute worker error, fallback engaged:", err);
+        const pendingError = new Error("Compute worker crashed; falling back to main thread.");
+        for (const cb of callbacksRef.current.values()) {
+          cb.reject(pendingError);
+        }
+        callbacksRef.current.clear();
+        workerRef.current = null;
+        setIsComputing(false);
       };
 
       workerRef.current = worker;

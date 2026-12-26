@@ -45,6 +45,7 @@ const nextConfig: NextConfig = {
       "./content/**/*",
       "./scripts/**/*",
       "./.build-artifacts/**/*",
+      "./public/_artifacts/**/*",
       "./.git/**/*",
       "./node_modules/@swc/core-linux-x64-gnu/**/*",
       "./node_modules/@swc/core-linux-x64-musl/**/*",

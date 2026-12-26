@@ -69,7 +69,6 @@ export default function PowerBiPage() {
           { kind: "Hands-On Lab", label: "PBIP & TMDL Semantic Model Lab", href: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/azure-reference/labs/powerbi_pbip_tmdl" },
           { kind: "Hands-On Lab", label: "VertiPaq & DAX Grain Lab", href: "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/databricks/azure-reference/labs/powerbi_vertipaq_dax_lab" },
           { kind: "Official Docs", label: "Power BI Documentation", href: "https://learn.microsoft.com/en-us/power-bi/" },
-          { kind: "Reference", label: "DAX Guide (dax.guide)", href: "https://dax.guide/" },
           { kind: "Performance", label: "Power BI Optimization Guide", href: "https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization" },
           { kind: "Case Study", label: "Fixing an Inflated Sales Metric (docs/06.md)", href: "https://github.com/santoshjammi29/SantoshJammiProfile/blob/main/docs/06.md" },
         ]}

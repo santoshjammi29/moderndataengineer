@@ -41590,12 +41590,6 @@
       "Replaces risky bi-directional physical relationships for budget/target variance",
       "Preserves single-direction star schema filter propagation",
       "Pair with SUMX(VALUES(...)) to stop header-fee join fan-out"
-    ],
-    "sources": [
-      {
-        "title": "DAX Guide: TREATAS Reference",
-        "url": "https://dax.guide/treatas/"
-      }
     ]
   },
   {

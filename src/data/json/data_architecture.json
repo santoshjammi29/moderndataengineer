@@ -38,12 +38,6 @@
     "answer": "### 1. Worked Sizing Calculation (Decimal Units)\n- **Average ingest**: `50,000 events/s × 800 bytes = 40 MB/s`\n- **Sustained daily raw volume**: `40 MB/s × 86,400 s = 3.456 TB/day`\n- **5× peak throughput**: `250,000 events/s × 800 bytes = 200 MB/s`\n- **48-hour replay payload**: `2 × 3.456 TB = 6.912 TB raw`\n- **Partition sizing rule**: Do **not** guess a partition count. Measure single-partition consumer + JSON/Avro deserialization + sink throughput under realistic skew (`T_part` MB/s), then provision `ceil(200 MB/s / T_part) × 1.5` headroom (e.g., if measured `T_part = 5 MB/s`, start near 60 partitions and validate p99 batch duration < 30s).\n\n### 2. Write Path, Commit Boundaries & Delete Safety\n- **Kafka topic** keyed by `order_id` (not `merchant_id`, breaking merchant hot spots while preserving per-order ordering).\n- **Bronze**: Immutable append-only Delta table storing every raw event + arrival metadata + quarantine side table for NULL keys.\n- **Silver (`order_state`)**: 30-second micro-batch pre-deduplicates per `(order_id, utc DESC, seq DESC)` with `DENSE_RANK()=1` conflict hold, then executes Delta MERGE with **Deletion Vectors enabled** (`delta.enableDeletionVectors=true`) and **soft-delete tombstones** (`is_deleted=true, last_utc, last_seq`) so older late events never resurrect deleted orders.\n- **Gold (`live_orders` view/table)**: Filters `WHERE NOT is_deleted`, clustered via Liquid Clustering on `(order_date, order_id)`.\n\n### 3. Isolating the 48-Hour Replay Alongside Live Traffic\nRun the 6.912 TB replay on an **isolated backfill cluster** reading Bronze (not re-injecting into live Kafka). Pre-aggregate replay events per `order_id` to their winning `(utc, seq)`, then MERGE into Silver guarded by `s.utc > t.utc OR (s.utc = t.utc AND s.seq > t.seq)` across disjoint date slices so live 2-minute freshness is untouched.",
     "sources": [
       {
-        "title": "Why does df.limit keep changing in PySpark? (Unstable ordering)",
-        "url": "https://stackoverflow.com/questions/37147032/why-does-df-limit-keep-changing-in-pyspark",
-        "publisher": "Stack Overflow",
-        "evidenceType": "community-issue"
-      },
-      {
         "title": "row_number ranking window function",
         "url": "https://docs.databricks.com/gcp/en/sql/language-manual/functions/row_number",
         "publisher": "Databricks Documentation",
