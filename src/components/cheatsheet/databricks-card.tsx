@@ -17,6 +17,38 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import type { DatabricksCheatCard } from "@/types/data";
 
+// Safe allowlist inline renderer (eliminates dangerouslySetInnerHTML XSS sink)
+function renderSafeInlineHtml(input: string): React.ReactNode[] {
+  const nodes: React.ReactNode[] = [];
+  const tokenRegex = /<(b|strong|code|em|i|span)(?:\s[^>]*)?>([\s\S]*?)<\/\1>/gi;
+  let lastIndex = 0;
+  let key = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = tokenRegex.exec(input)) !== null) {
+    if (match.index > lastIndex) {
+      nodes.push(input.slice(lastIndex, match.index));
+    }
+    const tag = match[1].toLowerCase();
+    const inner = renderSafeInlineHtml(match[2]);
+    if (tag === "b" || tag === "strong") {
+      nodes.push(<b key={key++}>{inner}</b>);
+    } else if (tag === "code") {
+      nodes.push(<code key={key++}>{inner}</code>);
+    } else if (tag === "em" || tag === "i") {
+      nodes.push(<em key={key++}>{inner}</em>);
+    } else {
+      nodes.push(<span key={key++}>{inner}</span>);
+    }
+    lastIndex = tokenRegex.lastIndex;
+  }
+
+  if (lastIndex < input.length) {
+    nodes.push(input.slice(lastIndex));
+  }
+  return nodes;
+}
+
 interface DatabricksCardProps {
   card: DatabricksCheatCard;
   isHighlighted?: boolean;
@@ -221,10 +253,9 @@ export function DatabricksCard({ card, isHighlighted = false }: DatabricksCardPr
               {card.explain.map((exp, idx) => (
                 <li key={idx} className="flex items-start gap-1.5">
                   <span className="text-sky-600 dark:text-sky-400 shrink-0 font-bold select-none">•</span>
-                  <div
-                    className="[&>b]:text-[var(--foreground)] [&>b]:font-semibold [&>code]:font-mono [&>code]:text-[10px] [&>code]:text-sky-700 dark:[&>code]:text-sky-300 [&>code]:bg-[var(--surface-3)] [&>code]:px-1 [&>code]:py-0.2 [&>code]:rounded"
-                    dangerouslySetInnerHTML={{ __html: exp.html || exp.text }}
-                  />
+                  <div className="[&>b]:text-[var(--foreground)] [&>b]:font-semibold [&>code]:font-mono [&>code]:text-[10px] [&>code]:text-sky-700 dark:[&>code]:text-sky-300 [&>code]:bg-[var(--surface-3)] [&>code]:px-1 [&>code]:py-0.2 [&>code]:rounded">
+                    {renderSafeInlineHtml(exp.html || exp.text)}
+                  </div>
                 </li>
               ))}
             </ul>
@@ -241,10 +272,9 @@ export function DatabricksCard({ card, isHighlighted = false }: DatabricksCardPr
           )}
         >
           <AlertIcon size={14} className={cn("shrink-0 mt-0.5", alertConfig.iconColor)} />
-          <div
-            className="[&>b]:font-bold [&>b]:text-[var(--foreground)] [&>code]:font-mono [&>code]:text-[10px] [&>code]:bg-black/10 dark:[&>code]:bg-black/30 [&>code]:px-1 [&>code]:rounded"
-            dangerouslySetInnerHTML={{ __html: card.alert.html || card.alert.text }}
-          />
+          <div className="[&>b]:font-bold [&>b]:text-[var(--foreground)] [&>code]:font-mono [&>code]:text-[10px] [&>code]:bg-black/10 dark:[&>code]:bg-black/30 [&>code]:px-1 [&>code]:rounded">
+            {renderSafeInlineHtml(card.alert.html || card.alert.text)}
+          </div>
         </div>
       )}
     </article>
