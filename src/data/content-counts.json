@@ -1,7 +1,7 @@
 {
-  "searchDocuments": 14393,
-  "validatedAssets": 13397,
-  "qa": 7630,
+  "searchDocuments": 14395,
+  "validatedAssets": 13378,
+  "qa": 7611,
   "scenarios": 3591,
   "concepts": 2176,
   "conceptsByCategory": {
@@ -29,7 +29,7 @@
   "learningPaths": 16,
   "guidedTracks": 16,
   "companyProfiles": 156,
-  "whiteboards": 95,
+  "whiteboards": 116,
   "modernBlueprints": 22,
   "modernConcepts": 37,
   "finopsPlaybooks": 15,

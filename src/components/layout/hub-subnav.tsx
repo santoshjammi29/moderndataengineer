@@ -70,16 +70,15 @@ function HubSubnavInner({ hubTitle, items, className }: HubSubnavProps) {
   };
 
   return (
-    <div
+    <nav
       className={cn(
-        "flex items-center gap-1.5 p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] overflow-x-auto scrollbar-none mb-3 sm:mb-4",
+        "mineral-well flex items-center gap-1.5 p-1 rounded-xl bg-[var(--mineral-glass-raised,var(--surface-2))] border border-[var(--mineral-border,var(--border))] overflow-x-auto scrollbar-none mb-3 sm:mb-4",
         className
       )}
-      role="navigation"
       aria-label={hubTitle ? `${hubTitle} Navigation` : "Hub Sub-navigation"}
     >
       {hubTitle && (
-        <span className="hidden sm:inline-flex items-center px-3 text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] shrink-0">
+        <span className="hidden sm:inline-flex items-center px-3 text-xs font-semibold text-[var(--muted-foreground)] shrink-0">
           {hubTitle}:
         </span>
       )}
@@ -88,25 +87,37 @@ function HubSubnavInner({ hubTitle, items, className }: HubSubnavProps) {
         const Icon = item.icon;
 
         return (
-          <Link prefetch={false}
+          <Link
+            prefetch={false}
             key={item.href}
             href={item.href}
             scroll={false}
+            aria-current={active ? "page" : undefined}
             className={cn(
-              "hub-subnav-item flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-all duration-150 shrink-0 whitespace-nowrap",
+              "hub-subnav-item flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-[background-color,color,border-color] duration-150 shrink-0 whitespace-nowrap",
               active
-                ? "hub-subnav-item-active bg-blue-600 text-white font-semibold shadow-xs shadow-blue-500/20"
+                ? "hub-subnav-item-active bg-blue-700 text-white font-semibold shadow-xs e-ink:bg-[#111111] e-ink:text-white e-ink:border e-ink:border-[#111111]"
                 : "hub-subnav-item-idle text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]"
             )}
           >
-            {Icon && <Icon size={14} className={cn(active ? "text-white" : "text-[var(--muted-foreground)]")} />}
+            {Icon && (
+              <Icon
+                size={14}
+                className={cn(
+                  active
+                    ? "text-white e-ink:text-white"
+                    : "text-[var(--muted-foreground)]"
+                )}
+                aria-hidden="true"
+              />
+            )}
             <span>{item.label}</span>
             {item.badge && (
               <span
                 className={cn(
-                  "text-[10px] font-semibold px-1.5 py-0.2 rounded-full border leading-tight",
+                  "text-[11px] font-semibold px-1.5 py-0.2 rounded-full border leading-tight",
                   active
-                    ? "bg-white/20 text-white border-white/30"
+                    ? "bg-white/20 text-white border-white/30 e-ink:bg-white e-ink:text-[#111111] e-ink:border-[#111111]"
                     : item.badgeColor || "bg-[var(--surface-3)] text-[var(--muted-foreground)] border-[var(--border)]"
                 )}
               >
@@ -116,7 +127,7 @@ function HubSubnavInner({ hubTitle, items, className }: HubSubnavProps) {
           </Link>
         );
       })}
-    </div>
+    </nav>
   );
 }
 

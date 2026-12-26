@@ -33,7 +33,7 @@ describe('Breadcrumbs Component', () => {
     mockPathname = '/spark-engine'
     mockSearchParams = new URLSearchParams('tab=simulator')
     render(<Breadcrumbs />)
-    expect(screen.getByText('Spark Lab')).toBeDefined()
+    expect(screen.getByText('Apache Spark Lab')).toBeDefined()
     expect(screen.getByText('Simulator')).toBeDefined()
   })
 
@@ -41,7 +41,7 @@ describe('Breadcrumbs Component', () => {
     mockPathname = '/architecture'
     mockSearchParams = new URLSearchParams('card=arch-spec-0001&from=mindmap&concept=spark-aqe')
     render(<Breadcrumbs />)
-    expect(screen.getByText('System Design')).toBeDefined()
+    expect(screen.getByText('System Scenarios')).toBeDefined()
     expect(screen.getByText('arch-spec-0001')).toBeDefined()
     const backLink = screen.getByRole('link', { name: /Back to map/i })
     expect(backLink.getAttribute('href')).toBe('/concepts?view=mindmap&concept=spark-aqe')

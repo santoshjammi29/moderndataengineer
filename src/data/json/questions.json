@@ -37229,7 +37229,7 @@
     "niche": "Change Data Capture (CDC) (e.g., Debezium)",
     "difficulty": "MEDIUM",
     "question": "Architect a highly resilient CDC pipeline that seamlessly integrates with Confluent Schema Registry to handle DDL schema changes?",
-    "answer": "A resilient CDC architecture must handle upstream DDL alterations (adding columns, dropping columns, altering types) without breaking downstream consumers or corrupting schemas.\n\n### Architecture & Configuration:\n```\n[Database DDL/DML] -> [Debezium Connector] \n                   -> [Confluent Schema Registry (Avro/Protobuf)] \n                   -> [Kafka Compacted Topics] \n                   -> [Downstream Stream Processors / DWH]\n```\n\n### Connector Configuration (`io.confluent.connect.avro.AvroConverter`):\n```properties\nkey.converter=io.confluent.connect.avro.AvroConverter\nkey.converter.schema.registry.url=http://schema-registry:8081\nvalue.converter=io.confluent.connect.avro.AvroConverter\nvalue.converter.schema.registry.url=http://schema-registry:8081\nvalue.converter.auto.register.schemas=true\nvalue.converter.use.latest.version=true\nschema.history.internal.kafka.bootstrap.servers=kafka:9092\nschema.history.internal.kafka.topic=schema-changes.inventory\n```\n\n### Resilient Schema Evolution Rules:\n1. **Schema Registry Compatibility Policy**:\n   - Enforce `BACKWARD_TRANSITIVE` or `FULL` compatibility mode in Schema Registry.\n   - Ensure that whenever a database column is added via DDL, it has a default value (`DEFAULT NULL`):\n   ```sql\n   ALTER TABLE orders ADD COLUMN discount_code VARCHAR(32) DEFAULT NULL;\n   ```\n2. **Automatic Schema Registration**:\n   - When Debezium detects the DDL in the WAL/binlog, it constructs an updated Avro schema incorporating the new field with `default: null`.\n   - It registers version $N+1$ in Schema Registry. Existing consumers using schema version $N$ continue deserializing messages without failure.\n3. **Handling Breaking Changes**:\n   - Dropping a column or changing a data type (e.g., `INT` to `VARCHAR`) violates backward compatibility. Schema Registry rejects the new schema, causing Debezium to halt before writing poison-pill messages.\n   - **Production Standard**: Validate DDL changes in CI/CD using the Confluent Schema Registry Maven/Gradle plugin before executing database migrations.",
+    "answer": "A resilient CDC architecture must handle upstream DDL alterations (adding columns, dropping columns, altering types) without breaking downstream consumers or corrupting schemas.\n\n### Architecture & Configuration:\n```\n[Database DDL/DML] -> [Debezium Connector] \n                   -> [Confluent Schema Registry (Avro/Protobuf)] \n                   -> [Kafka Compacted Topics] \n                   -> [Downstream Stream Processors / DWH]\n```\n\n### Connector Configuration (`io.confluent.connect.avro.AvroConverter`):\n```properties\nkey.converter=io.confluent.connect.avro.AvroConverter\nkey.converter.schema.registry.url=https://schema-registry:8081\nvalue.converter=io.confluent.connect.avro.AvroConverter\nvalue.converter.schema.registry.url=https://schema-registry:8081\nvalue.converter.auto.register.schemas=true\nvalue.converter.use.latest.version=true\nschema.history.internal.kafka.bootstrap.servers=kafka:9092\nschema.history.internal.kafka.topic=schema-changes.inventory\n```\n\n### Resilient Schema Evolution Rules:\n1. **Schema Registry Compatibility Policy**:\n   - Enforce `BACKWARD_TRANSITIVE` or `FULL` compatibility mode in Schema Registry.\n   - Ensure that whenever a database column is added via DDL, it has a default value (`DEFAULT NULL`):\n   ```sql\n   ALTER TABLE orders ADD COLUMN discount_code VARCHAR(32) DEFAULT NULL;\n   ```\n2. **Automatic Schema Registration**:\n   - When Debezium detects the DDL in the WAL/binlog, it constructs an updated Avro schema incorporating the new field with `default: null`.\n   - It registers version $N+1$ in Schema Registry. Existing consumers using schema version $N$ continue deserializing messages without failure.\n3. **Handling Breaking Changes**:\n   - Dropping a column or changing a data type (e.g., `INT` to `VARCHAR`) violates backward compatibility. Schema Registry rejects the new schema, causing Debezium to halt before writing poison-pill messages.\n   - **Production Standard**: Validate DDL changes in CI/CD using the Confluent Schema Registry Maven/Gradle plugin before executing database migrations.",
     "domain": "Data Pipelines & Ingestion",
     "subdomain": "Change Data Capture (CDC) (e.g., Debezium)",
     "linked_concept_id": "de-cdc"
@@ -37327,7 +37327,7 @@
     "niche": "Change Data Capture (CDC) (e.g., Debezium)",
     "difficulty": "MEDIUM",
     "question": "How do you troubleshoot and resolve CDC connector failures caused by malformed logs or corrupted database replication states?",
-    "answer": "CDC connectors can fail catastrophically when transaction logs are purged unexpectedly, unparseable DDL is executed, or internal Kafka offset/history topics become corrupted.\n\n### Root Cause Analysis & Remediation Playbook:\n\n1. **Purged WAL/Binlog Segments**:\n   - *Error*: PostgreSQL error `58P01` (\"requested WAL segment has already been removed\") or MySQL error `1236`.\n   - *Cause*: Connector was stopped longer than the database log retention window (`wal_keep_size` / `binlog_expire_logs_seconds`).\n   - *Resolution*: Re-snapshotting is required. Reset connector offsets using the Kafka Connect REST API:\n     ```bash\n     curl -X DELETE http://connect:8083/connectors/pg-cdc/offsets\n     ```\n     Restart connector with `snapshot.mode = when_needed`. Increase database log retention to prevent recurrence.\n\n2. **Unparseable DDL / Poison Pill in Schema History**:\n   - *Error*: `DebeziumException: Error parsing DDL statement`.\n   - *Cause*: A complex or proprietary DDL migration (e.g., partitioning, custom extensions) could not be parsed by Debezium's internal SQL parser.\n   - *Resolution*:\n     - Temporary fix: Set `database.history.skip.unparseable.ddl = true`.\n     - Permanent fix: Manually append the parsed AST or drop the offending statement from the internal Kafka schema history topic (`schema-changes.inventory`).\n\n3. **Replication Slot Invalidation in PostgreSQL**:\n   - *Error*: `conflict with recovery / logical replication slot has become invalid`.\n   - *Cause*: On read-replicas, `hot_standby_feedback = off` allowed vacuuming to purge rows required by the replication slot.\n   - *Resolution*: Drop and recreate the slot:\n     ```sql\n     SELECT pg_drop_replication_slot('debezium');\n     SELECT pg_create_logical_replication_slot('debezium', 'pgoutput');\n     ```\n     Enable `hot_standby_feedback = on` on replicas.",
+    "answer": "CDC connectors can fail catastrophically when transaction logs are purged unexpectedly, unparseable DDL is executed, or internal Kafka offset/history topics become corrupted.\n\n### Root Cause Analysis & Remediation Playbook:\n\n1. **Purged WAL/Binlog Segments**:\n   - *Error*: PostgreSQL error `58P01` (\"requested WAL segment has already been removed\") or MySQL error `1236`.\n   - *Cause*: Connector was stopped longer than the database log retention window (`wal_keep_size` / `binlog_expire_logs_seconds`).\n   - *Resolution*: Re-snapshotting is required. Reset connector offsets using the Kafka Connect REST API:\n     ```bash\n     curl -X DELETE https://connect:8083/connectors/pg-cdc/offsets\n     ```\n     Restart connector with `snapshot.mode = when_needed`. Increase database log retention to prevent recurrence.\n\n2. **Unparseable DDL / Poison Pill in Schema History**:\n   - *Error*: `DebeziumException: Error parsing DDL statement`.\n   - *Cause*: A complex or proprietary DDL migration (e.g., partitioning, custom extensions) could not be parsed by Debezium's internal SQL parser.\n   - *Resolution*:\n     - Temporary fix: Set `database.history.skip.unparseable.ddl = true`.\n     - Permanent fix: Manually append the parsed AST or drop the offending statement from the internal Kafka schema history topic (`schema-changes.inventory`).\n\n3. **Replication Slot Invalidation in PostgreSQL**:\n   - *Error*: `conflict with recovery / logical replication slot has become invalid`.\n   - *Cause*: On read-replicas, `hot_standby_feedback = off` allowed vacuuming to purge rows required by the replication slot.\n   - *Resolution*: Drop and recreate the slot:\n     ```sql\n     SELECT pg_drop_replication_slot('debezium');\n     SELECT pg_create_logical_replication_slot('debezium', 'pgoutput');\n     ```\n     Enable `hot_standby_feedback = on` on replicas.",
     "domain": "Data Pipelines & Ingestion",
     "subdomain": "Change Data Capture (CDC) (e.g., Debezium)",
     "linked_concept_id": "de-cdc"
@@ -46870,7 +46870,7 @@
   },
   {
     "id": "q-ansh-adf-01",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "ADF",
     "niche": "Integration Runtime Architecture",
     "difficulty": "EASY",
@@ -46881,7 +46881,7 @@
   },
   {
     "id": "q-ansh-adf-02",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "ADF",
     "niche": "Pipeline Triggers & Scheduling",
     "difficulty": "MEDIUM",
@@ -46892,7 +46892,7 @@
   },
   {
     "id": "q-ansh-adf-03",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "ADF",
     "niche": "Pipeline Security & Managed Identity",
     "difficulty": "MEDIUM",
@@ -46903,7 +46903,7 @@
   },
   {
     "id": "q-ansh-adf-04",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "ADF",
     "niche": "Conditional Execution & Dynamic Routing",
     "difficulty": "MEDIUM",
@@ -46914,7 +46914,7 @@
   },
   {
     "id": "q-ansh-adf-05",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "ADF",
     "niche": "File Order & Execution Sequencing",
     "difficulty": "MEDIUM",
@@ -46925,7 +46925,7 @@
   },
   {
     "id": "q-ansh-adf-06",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "ADF",
     "niche": "Automated Storage Maintenance & Cleanup",
     "difficulty": "MEDIUM",
@@ -46936,7 +46936,7 @@
   },
   {
     "id": "q-ansh-adf-07",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "ADF",
     "niche": "Selective File Ingestion & Delta Sync",
     "difficulty": "HARD",
@@ -46947,7 +46947,7 @@
   },
   {
     "id": "q-ansh-adf-08",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "ADF",
     "niche": "Pipeline Idempotency & Duplicate Prevention",
     "difficulty": "HARD",
@@ -46958,7 +46958,7 @@
   },
   {
     "id": "q-ansh-adf-09",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "ADF",
     "niche": "External Compute & Databricks Integration",
     "difficulty": "MEDIUM",
@@ -46969,7 +46969,7 @@
   },
   {
     "id": "q-ansh-adf-10",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "ADF",
     "niche": "Pipeline Monitoring & Operational Alerts",
     "difficulty": "EASY",
@@ -46980,7 +46980,7 @@
   },
   {
     "id": "q-ansh-dbx-01",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "DATABRICKS",
     "niche": "Azure Databricks Workspace Architecture",
     "difficulty": "EASY",
@@ -46991,7 +46991,7 @@
   },
   {
     "id": "q-ansh-dbx-02",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "DATABRICKS",
     "niche": "Unity Catalog Metastore Governance",
     "difficulty": "MEDIUM",
@@ -47014,7 +47014,7 @@
   },
   {
     "id": "q-ansh-dbx-03",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "DATABRICKS",
     "niche": "Unity Catalog Storage Credentials",
     "difficulty": "HARD",
@@ -47032,7 +47032,7 @@
   },
   {
     "id": "q-ansh-dbx-04",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "DATABRICKS",
     "niche": "Table Types & Storage Governance",
     "difficulty": "MEDIUM",
@@ -47055,7 +47055,7 @@
   },
   {
     "id": "q-ansh-dbx-05",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "DATABRICKS",
     "niche": "Storage Location Inheritance",
     "difficulty": "HARD",
@@ -47078,7 +47078,7 @@
   },
   {
     "id": "q-ansh-dbx-06",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "DATABRICKS",
     "niche": "Auto Loader Ingestion Architecture",
     "difficulty": "MEDIUM",
@@ -47089,7 +47089,7 @@
   },
   {
     "id": "q-ansh-dbx-07",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "DATABRICKS",
     "niche": "Auto Loader Schema Evolution",
     "difficulty": "HARD",
@@ -47100,7 +47100,7 @@
   },
   {
     "id": "q-ansh-dbx-08",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "DATABRICKS",
     "niche": "Delta Lake Performance Tuning",
     "difficulty": "MEDIUM",
@@ -47123,7 +47123,7 @@
   },
   {
     "id": "q-ansh-dbx-09",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "DATABRICKS",
     "niche": "Storage Governance & VACUUM",
     "difficulty": "HARD",
@@ -47141,7 +47141,7 @@
   },
   {
     "id": "q-ansh-spark-01",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Spark Core Architecture",
     "difficulty": "EASY",
@@ -47159,7 +47159,7 @@
   },
   {
     "id": "q-ansh-spark-02",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Spark Session & Context",
     "difficulty": "EASY",
@@ -47170,7 +47170,7 @@
   },
   {
     "id": "q-ansh-spark-03",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Data Abstractions Comparison",
     "difficulty": "MEDIUM",
@@ -47188,7 +47188,7 @@
   },
   {
     "id": "q-ansh-spark-04",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Transformations & Stages",
     "difficulty": "MEDIUM",
@@ -47199,7 +47199,7 @@
   },
   {
     "id": "q-ansh-spark-05",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Lazy Evaluation & Execution Plan",
     "difficulty": "EASY",
@@ -47217,7 +47217,7 @@
   },
   {
     "id": "q-ansh-spark-06",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Distributed Join Optimization",
     "difficulty": "MEDIUM",
@@ -47228,7 +47228,7 @@
   },
   {
     "id": "q-ansh-spark-07",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Slowly Changing Dimensions (SCD)",
     "difficulty": "HARD",
@@ -47239,7 +47239,7 @@
   },
   {
     "id": "q-ansh-pyspark-01",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Deduplication & Window Functions",
     "difficulty": "EASY",
@@ -47250,7 +47250,7 @@
   },
   {
     "id": "q-ansh-pyspark-02",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Schema Evolution & Merging",
     "difficulty": "MEDIUM",
@@ -47268,7 +47268,7 @@
   },
   {
     "id": "q-ansh-pyspark-03",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Streaming & Null Value Imputation",
     "difficulty": "MEDIUM",
@@ -47279,7 +47279,7 @@
   },
   {
     "id": "q-ansh-pyspark-04",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Aggregation & Top-N Analysis",
     "difficulty": "EASY",
@@ -47290,7 +47290,7 @@
   },
   {
     "id": "q-ansh-pyspark-05",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Date Functions & Filtering",
     "difficulty": "EASY",
@@ -47301,7 +47301,7 @@
   },
   {
     "id": "q-ansh-pyspark-06",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Text Analytics & Tokenization",
     "difficulty": "MEDIUM",
@@ -47312,7 +47312,7 @@
   },
   {
     "id": "q-ansh-pyspark-07",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Cumulative Metrics & Window Functions",
     "difficulty": "MEDIUM",
@@ -47323,7 +47323,7 @@
   },
   {
     "id": "q-ansh-pyspark-08",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Monthly Ranking & Analytics",
     "difficulty": "MEDIUM",
@@ -47334,7 +47334,7 @@
   },
   {
     "id": "q-ansh-pyspark-09",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Malformatted Record Handling",
     "difficulty": "MEDIUM",
@@ -47345,7 +47345,7 @@
   },
   {
     "id": "q-ansh-pyspark-10",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Conditional Logic & Bucketing",
     "difficulty": "EASY",
@@ -47356,7 +47356,7 @@
   },
   {
     "id": "q-ansh-pyspark-11",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Audit Columns & Ingestion Metadata",
     "difficulty": "EASY",
@@ -47374,7 +47374,7 @@
   },
   {
     "id": "q-ansh-pyspark-12",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Temporary Views & Scope",
     "difficulty": "EASY",
@@ -47385,7 +47385,7 @@
   },
   {
     "id": "q-ansh-pyspark-13",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Nested Data Structures & Structs",
     "difficulty": "MEDIUM",
@@ -47396,7 +47396,7 @@
   },
   {
     "id": "q-ansh-pyspark-14",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Array Aggregations",
     "difficulty": "EASY",
@@ -47407,7 +47407,7 @@
   },
   {
     "id": "q-ansh-pyspark-15",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "String Formatting & Padding",
     "difficulty": "EASY",
@@ -47425,7 +47425,7 @@
   },
   {
     "id": "q-ansh-pyspark-16",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Regular Expressions & Validation",
     "difficulty": "EASY",
@@ -47436,7 +47436,7 @@
   },
   {
     "id": "q-ansh-pyspark-17",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Window Functions & Month-over-Month Trends",
     "difficulty": "HARD",
@@ -47447,7 +47447,7 @@
   },
   {
     "id": "q-ansh-pyspark-18",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Airport Analytics & Top-N Revenue",
     "difficulty": "MEDIUM",
@@ -47465,7 +47465,7 @@
   },
   {
     "id": "q-ansh-pyspark-19",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Rolling Metrics & Window Frames",
     "difficulty": "HARD",
@@ -47476,7 +47476,7 @@
   },
   {
     "id": "q-ansh-pyspark-20",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Multi-Tier Categorization",
     "difficulty": "EASY",
@@ -47487,7 +47487,7 @@
   },
   {
     "id": "q-ansh-pyspark-21",
-    "source": "Ansh Lamba Masterclass",
+    "source": "Core Architect",
     "category": "SPARK & DATABRICKS",
     "niche": "Python OOP & PySpark Frameworks",
     "difficulty": "HARD",
@@ -58691,9 +58691,9 @@
     "category": "Cluster Sizing & Execution Waves",
     "niche": "Wave Math & Shuffle Spill",
     "difficulty": "HARD",
-    "source": "DataEngineerWiki Knowledge Base",
+    "source": "Spark & Databricks Engineering",
     "sourceDb": "pyspark_knowledge_base",
-    "sourceLabel": "DataEngineerWiki KB",
+    "sourceLabel": "Spark & Databricks KB",
     "question": "How can a 400-core Spark cluster leave half its CPUs idle while active tasks simultaneously spill gigabytes to disk?",
     "answer": "When `spark.sql.shuffle.partitions` remains at the default `200`, the shuffle stage launches only 200 tasks (`1 task = 1 core slot`), leaving 200 of the 400 cores completely idle. Meanwhile, if the stage shuffles 800 GB, each of those 200 tasks must process 4 GB in memory. Because idle cores on other nodes cannot lend JVM execution memory to a running task, the active tasks exhaust unified execution memory and spill heavily to disk. Fix by sizing partitions to 128–256 MB each (e.g., 3,200–4,000 partitions aligned to a clean multiple of cluster cores) before adding more workers."
   },
@@ -58703,9 +58703,9 @@
     "category": "Delta Lake MERGE & Deletion Vectors",
     "niche": "Write Amplification & GDPR Purge",
     "difficulty": "HARD",
-    "source": "DataEngineerWiki Knowledge Base",
+    "source": "Spark & Databricks Engineering",
     "sourceDb": "pyspark_knowledge_base",
-    "sourceLabel": "DataEngineerWiki KB",
+    "sourceLabel": "Spark & Databricks KB",
     "question": "How do Delta Lake Deletion Vectors reduce MERGE write amplification, and what GDPR compliance trap must you handle after DELETE?",
     "answer": "Under classic Copy-on-Write (CoW), updating or deleting even 1 row inside a 128 MB Parquet file rewrites the entire file. Enabling Deletion Vectors (`delta.enableDeletionVectors = true`) switches Delta to Merge-on-Read (MoR), recording modified/deleted row indices as compact roaring bitmaps in milliseconds and cutting MERGE latency by 4x–10x. **GDPR Trap**: Because Deletion Vectors are logical tombstones, the deleted PII bytes still physically reside in the original Parquet file on cloud storage until you run `REORG TABLE <tbl> APPLY (PURGE)` followed by `VACUUM`."
   },
@@ -58715,9 +58715,9 @@
     "category": "Delta Lake Layout Optimization",
     "niche": "Liquid Clustering vs Z-Ordering",
     "difficulty": "MEDIUM",
-    "source": "DataEngineerWiki Knowledge Base",
+    "source": "Spark & Databricks Engineering",
     "sourceDb": "pyspark_knowledge_base",
-    "sourceLabel": "DataEngineerWiki KB",
+    "sourceLabel": "Spark & Databricks KB",
     "question": "Why does Delta Lake Liquid Clustering (CLUSTER BY) replace both Hive-style partitioning and Z-Ordering for most new lakehouse tables?",
     "answer": "Hive-style partitioning on high-cardinality columns causes small-file explosions, and `ZORDER BY` is non-incremental — re-running it rewrites already-sorted files inside every touched partition. Liquid Clustering uses Hilbert space-filling curves tracked in `_delta_log` metadata so `OPTIMIZE` incrementally clusters only newly arrived files. You can also evolve clustering keys via `ALTER TABLE t CLUSTER BY (new_col)` with zero historical data rewrite, while preserving multi-column min/max data skipping across up to 4 keys."
   },
@@ -58727,9 +58727,9 @@
     "category": "Auto Loader & Streaming Ingestion",
     "niche": "Checkpoints & _rescued_data",
     "difficulty": "HARD",
-    "source": "DataEngineerWiki Knowledge Base",
+    "source": "Spark & Databricks Engineering",
     "sourceDb": "pyspark_knowledge_base",
-    "sourceLabel": "DataEngineerWiki KB",
+    "sourceLabel": "Spark & Databricks KB",
     "question": "What happens if you delete a Databricks Auto Loader checkpoint directory in production, and how does _rescued_data protect Bronze pipelines?",
     "answer": "Auto Loader stores its RocksDB `cloud_files_state` inside `checkpointLocation` to track every previously ingested file path. Deleting the checkpoint wipes that state and causes Auto Loader to re-ingest the entire landing bucket from scratch (causing duplicates unless the sink is an idempotent `MERGE` or bounded by `modifiedAfter`). Pairing `schemaLocation` with `_rescued_data` ensures unexpected columns or type mismatches (e.g., a string arriving in an integer column) are captured safely as JSON rather than silently coerced to `NULL` or crashing Bronze ingestion."
   },
@@ -58739,9 +58739,9 @@
     "category": "FinOps & Compute Selection",
     "niche": "Photon Break-Even Math",
     "difficulty": "HARD",
-    "source": "DataEngineerWiki Knowledge Base",
+    "source": "Spark & Databricks Engineering",
     "sourceDb": "pyspark_knowledge_base",
-    "sourceLabel": "DataEngineerWiki KB",
+    "sourceLabel": "Spark & Databricks KB",
     "question": "When does enabling Databricks Photon actually INCREASE your total cloud bill instead of reducing it?",
     "answer": "Photon roughly doubles the DBU/hr rate on Jobs compute, so it only lowers total cost per run (`(DBU/hr * price + VM/hr) * runtime`) when C++ SIMD vectorization cuts wall-clock duration enough to beat the DBU uplift (typically >2x speedup). Workloads dominated by row-by-row Python UDFs, external REST API calls, or single-threaded driver loops fall back to the JVM, achieving near-zero speedup while paying the higher Photon DBU rate. Always inspect Spark UI physical plans for Photon coverage and benchmark total dollars per completed run."
   },

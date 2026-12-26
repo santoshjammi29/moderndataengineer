@@ -45,11 +45,11 @@ import { pushUrlQuery } from "@/lib/url-tab-sync";
 
 
 const difficultyColors: Record<Difficulty, { bg: string; text: string; border: string }> = {
-  EASY: { bg: "bg-green-500/10", text: "text-green-700 dark:text-green-400", border: "border-green-500/20" },
-  MEDIUM: { bg: "bg-blue-500/10", text: "text-blue-700 dark:text-blue-400", border: "border-blue-500/20" },
-  HARD: { bg: "bg-orange-500/10", text: "text-orange-700 dark:text-orange-400", border: "border-orange-500/20" },
-  STAFF: { bg: "bg-rose-500/10", text: "text-rose-700 dark:text-rose-400", border: "border-rose-500/20" },
-  ARCHITECT: { bg: "bg-purple-500/10", text: "text-purple-700 dark:text-purple-400", border: "border-purple-500/20" },
+  EASY: { bg: "bg-green-500/10 e-ink:bg-[#eeebe3]", text: "text-green-700 dark:text-green-400 e-ink:text-[#111111]", border: "border-green-500/20 e-ink:border-[#111111]" },
+  MEDIUM: { bg: "bg-blue-500/10 e-ink:bg-[#eeebe3]", text: "text-blue-700 dark:text-blue-400 e-ink:text-[#111111]", border: "border-blue-500/20 e-ink:border-[#111111]" },
+  HARD: { bg: "bg-orange-500/10 e-ink:bg-[#eeebe3]", text: "text-orange-700 dark:text-orange-400 e-ink:text-[#111111]", border: "border-orange-500/20 e-ink:border-[#111111]" },
+  STAFF: { bg: "bg-rose-500/10 e-ink:bg-[#eeebe3]", text: "text-rose-700 dark:text-rose-400 e-ink:text-[#111111]", border: "border-rose-500/20 e-ink:border-[#111111]" },
+  ARCHITECT: { bg: "bg-purple-500/10 e-ink:bg-[#eeebe3]", text: "text-purple-700 dark:text-purple-400 e-ink:text-[#111111]", border: "border-purple-500/20 e-ink:border-[#111111]" },
 };
 
 interface QaPrepClientProps {
@@ -641,14 +641,14 @@ export function QaPrepClient({
   };
 
   return (
-    <div className="space-y-4 pb-16 w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6">
-      {/* Compact First-Viewport Header & Mode Switcher */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div className="space-y-0.5 min-w-0">
+    <div className="space-y-4 pb-16 w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6 min-w-0">
+      {/* Marble Hero Header & Mode Switcher */}
+      <header className="mineral-surface rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="space-y-1 min-w-0">
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] break-words">
             {isMockMode ? "Mock Interviews" : isStudyMode ? "Interview Study Mode" : "Interview Questions"}
           </h1>
-          <p className="text-xs text-[var(--muted-foreground)] break-words">
+          <p className="text-xs sm:text-sm text-[var(--muted-foreground)] break-words">
             {isMockMode
               ? "Timed coding, incident investigation, and architecture defence rounds."
               : `${filteredQuestions.length.toLocaleString()} matching questions from ${totalCount.toLocaleString()} vetted scenarios.`}
@@ -658,7 +658,7 @@ export function QaPrepClient({
         <div
           role="tablist"
           aria-label="Interview practice modes"
-          className="flex items-center gap-1 p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] overflow-x-auto scrollbar-none max-w-fit shrink-0"
+          className="mineral-well flex flex-wrap items-center gap-1 p-1 rounded-xl max-w-full shrink-0"
         >
           <button
             type="button"
@@ -666,9 +666,9 @@ export function QaPrepClient({
             aria-selected={!isMockMode && !isStudyMode}
             onClick={() => switchQaMode("bank")}
             className={cn(
-              "px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
+              "px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0",
               !isMockMode && !isStudyMode
-                ? "bg-blue-700 text-white"
+                ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             )}
           >
@@ -680,9 +680,9 @@ export function QaPrepClient({
             aria-selected={isStudyMode && !isMockMode}
             onClick={() => switchQaMode("study")}
             className={cn(
-              "px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
+              "px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0",
               isStudyMode && !isMockMode
-                ? "bg-blue-700 text-white"
+                ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             )}
           >
@@ -694,16 +694,16 @@ export function QaPrepClient({
             aria-selected={isMockMode}
             onClick={() => switchQaMode("mock")}
             className={cn(
-              "px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
+              "px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0",
               isMockMode
-                ? "bg-amber-700 text-white"
+                ? "bg-amber-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             )}
           >
             Mock Interviews
           </button>
         </div>
-      </div>
+      </header>
 
       {/* Directly Linkable Timed Mock Interviews Mode (/qa-prep?mode=mock) */}
       {isMockMode ? (
@@ -797,7 +797,7 @@ export function QaPrepClient({
                 {
                   id: "readall",
                   label: `Read All Mode Active (${filteredQuestions.length.toLocaleString()} Cards)`,
-                  color: "bg-emerald-500/10 border-emerald-500/30 text-emerald-400 font-bold",
+                  color: "bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-400 font-bold e-ink:bg-[#eeebe3] e-ink:border-[#111111] e-ink:text-[#111111]",
                   onRemove: handleCollapseAll,
                 },
               ]
@@ -807,7 +807,7 @@ export function QaPrepClient({
                 {
                   id: "tech",
                   label: `Topic: ${currentTechObj.label}`,
-                  color: "bg-blue-500/10 border-blue-500/30 text-blue-400",
+                  color: "bg-blue-500/10 border-blue-500/30 text-blue-700 dark:text-blue-400 e-ink:bg-[#eeebe3] e-ink:border-[#111111] e-ink:text-[#111111]",
                   onRemove: () => setSelectedTech("ALL"),
                 },
               ]
@@ -817,7 +817,7 @@ export function QaPrepClient({
                 {
                   id: "difficulty",
                   label: `Difficulty: ${selectedDifficulty}`,
-                  color: "bg-amber-500/10 border-amber-500/30 text-amber-400",
+                  color: "bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-400 e-ink:!bg-[#111111] e-ink:!text-white e-ink:!border-[#111111]",
                   onRemove: () => setSelectedDifficulty("ALL"),
                 },
               ]
@@ -827,7 +827,7 @@ export function QaPrepClient({
                 {
                   id: "search",
                   label: `Search: "${searchQuery}"`,
-                  color: "bg-emerald-500/10 border-emerald-500/30 text-emerald-400",
+                  color: "bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-400 e-ink:bg-[#eeebe3] e-ink:border-[#111111] e-ink:text-[#111111]",
                   onRemove: () => setSearchQuery(""),
                 },
               ]
@@ -837,13 +837,13 @@ export function QaPrepClient({
 
       {/* Study Flashcard Mode */}
       {isStudyMode && currentStudyCard && (
-        <div className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-1)] border border-blue-500/30 shadow-md space-y-3.5">
+        <div className="mineral-card p-4 sm:p-5 border-blue-500/30 space-y-3.5">
           <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-            <span className="font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider text-[11px]">
+            <span className="font-semibold text-blue-700 dark:text-blue-400 e-ink:text-[#111111] uppercase tracking-wider text-[11px]">
               Question {studyIndex + 1} of {filteredQuestions.length.toLocaleString()}
             </span>
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] hidden sm:inline">{currentStudyCard.category}</span>
+              <span className="font-mono text-[11px] hidden sm:inline">{currentStudyCard.category}</span>
               <ShuffleControl
                 isShuffled={isShuffled}
                 onShuffle={handleShuffle}
@@ -858,11 +858,11 @@ export function QaPrepClient({
 
           <div
             onClick={() => setIsCardFlipped(!isCardFlipped)}
-            className="min-h-[200px] p-4 sm:p-5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] flex flex-col justify-center items-center text-center cursor-pointer select-none space-y-3 hover:border-blue-500/30 transition-all"
+            className="mineral-well min-h-[200px] p-4 sm:p-5 rounded-xl flex flex-col justify-center items-center text-center cursor-pointer select-none space-y-3 hover:border-blue-500/30 transition-all"
           >
             {!isCardFlipped ? (
               <div className="space-y-2 max-w-2xl">
-                <span className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider">Interview Question</span>
+                <span className="text-[11px] font-semibold text-blue-700 dark:text-blue-400 e-ink:text-[#111111] uppercase tracking-wider">Interview Question</span>
                 <h3 className="text-base sm:text-lg font-bold text-[var(--foreground)] leading-snug">
                   {currentStudyCard.question}
                 </h3>
@@ -870,7 +870,7 @@ export function QaPrepClient({
               </div>
             ) : (
               <div className="space-y-2 max-w-3xl text-left w-full max-h-[360px] overflow-y-auto pr-2">
-                <span className="text-[10px] font-semibold text-green-400 uppercase tracking-wider flex items-center gap-1.5">
+                <span className="text-[11px] font-semibold text-emerald-700 dark:text-green-400 e-ink:text-[#111111] uppercase tracking-wider flex items-center gap-1.5">
                   <Sparkles size={12} /> Architect Solution
                 </span>
                 <AnswerRenderer text={currentStudyCard.answer} compact />
@@ -878,14 +878,14 @@ export function QaPrepClient({
             )}
           </div>
 
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <button
               type="button"
               onClick={() => {
                 setIsCardFlipped(false);
                 setStudyIndex((i) => (i === 0 ? filteredQuestions.length - 1 : i - 1));
               }}
-              className="px-3 py-1.5 rounded-lg bg-[var(--surface-2)] text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors flex items-center gap-1 cursor-pointer"
+              className="mineral-well px-3 py-1.5 rounded-lg text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
             >
               <ChevronLeft size={14} /> Prev
             </button>
@@ -912,7 +912,7 @@ export function QaPrepClient({
                 setIsCardFlipped(false);
                 setStudyIndex((i) => (i + 1) % filteredQuestions.length);
               }}
-              className="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition-colors cursor-pointer"
+              className="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 e-ink:bg-[#111111] e-ink:text-white"
             >
               Mark Reviewed &amp; Next (+25 XP)
             </button>
@@ -922,7 +922,7 @@ export function QaPrepClient({
                 setIsCardFlipped(false);
                 setStudyIndex((i) => (i + 1) % filteredQuestions.length);
               }}
-              className="px-3 py-1.5 rounded-lg bg-[var(--surface-2)] text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors flex items-center gap-1 cursor-pointer"
+              className="mineral-well px-3 py-1.5 rounded-lg text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
             >
               Next <ChevronRight size={14} />
             </button>
@@ -951,14 +951,14 @@ export function QaPrepClient({
           </div>
 
           {filteredQuestions.length === 0 ? (
-            <div className="py-16 text-center rounded-3xl bg-[var(--surface-1)] border border-[var(--border)] p-8 space-y-3">
+            <div className="mineral-card py-16 text-center p-8 space-y-3">
               <Layers size={36} className="mx-auto text-[var(--muted-foreground)] opacity-40" />
               <h3 className="text-sm font-semibold text-[var(--foreground)]">No matching questions</h3>
               <p className="text-xs text-[var(--muted-foreground)]">Try adjusting your filters or clearing search criteria.</p>
               {hasActiveFilters && (
                 <button
                   onClick={handleResetAllFilters}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 text-white hover:bg-blue-500 transition-all cursor-pointer shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-700 text-white hover:bg-blue-800 transition-all cursor-pointer shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                 >
                   <RotateCw size={12} />
                   <span>Reset All Filters</span>
@@ -978,8 +978,8 @@ export function QaPrepClient({
                     key={q.id}
                     id={`question-${q.id}`}
                     className={cn(
-                      "rounded-xl border transition-all duration-200 overflow-hidden bg-[var(--surface-1)] scroll-mt-20",
-                      isExpanded ? "border-blue-500/40 shadow-xs" : "border-[var(--border)] hover:border-[var(--border-hover)]"
+                      "mineral-card transition-all duration-200 overflow-hidden scroll-mt-20",
+                      isExpanded ? "border-blue-500/40" : "hover:border-[var(--border-hover)]"
                     )}
                   >
                     <div className="p-3 sm:p-3.5 select-none space-y-1.5">
@@ -988,22 +988,22 @@ export function QaPrepClient({
                           type="button"
                           onClick={() => toggleExpand(q.id)}
                           aria-expanded={isExpanded}
-                          className="flex-1 min-w-0 text-left space-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
+                          className="flex-1 min-w-0 text-left space-y-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
                         >
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="text-[10px] font-bold text-blue-600 dark:text-blue-400 tracking-wider uppercase">
+                            <span className="text-[11px] font-bold text-blue-700 dark:text-blue-400 e-ink:text-[#111111] tracking-wider uppercase">
                               {q.category || "Data Engineering"}
                             </span>
                             {q.niche && (
-                              <span className="text-[9px] text-[var(--muted-foreground)] font-mono">
+                              <span className="text-[11px] text-[var(--muted-foreground)] font-mono">
                                 · {q.niche}
                               </span>
                             )}
-                            <span className={cn("text-[9px] font-semibold px-1.5 py-0.5 rounded border", diffStyle.bg, diffStyle.text, diffStyle.border)}>
+                            <span className={cn("text-[11px] font-semibold px-1.5 py-0.5 rounded border", diffStyle.bg, diffStyle.text, diffStyle.border)}>
                               {q.difficulty}
                             </span>
                             {hasCode && (
-                              <span className="inline-flex items-center gap-0.5 text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                              <span className="inline-flex items-center gap-0.5 text-[11px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]">
                                 <Code2 size={10} /> Code
                               </span>
                             )}
@@ -1020,7 +1020,7 @@ export function QaPrepClient({
                             className={cn(
                               "p-1.5 rounded-lg border transition-colors cursor-pointer",
                               isBookmarked
-                                ? "bg-amber-500/10 text-amber-500 dark:text-amber-400 border-amber-500/30"
+                                ? "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30 e-ink:!bg-[#111111] e-ink:!text-white e-ink:!border-[#111111]"
                                 : "bg-[var(--surface-2)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"
                             )}
                             aria-label={isBookmarked ? "Remove bookmark" : "Save bookmark"}
@@ -1054,26 +1054,26 @@ export function QaPrepClient({
                     {isExpanded && (
                       <div className="px-3.5 pb-3.5 sm:px-4 sm:pb-4 pt-2 border-t border-[var(--border)]/60 bg-[var(--surface-2)]/30 space-y-3">
                         {q.oralAnswer && (
-                          <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs space-y-1">
-                            <div className="text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+                          <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] e-ink:!text-[#111111] text-xs space-y-1">
+                            <div className="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 e-ink:!text-[#111111]">
                               30–60s Spoken Answer
                             </div>
-                            <p className="text-[var(--foreground)] leading-relaxed">{q.oralAnswer}</p>
+                            <p className="text-[var(--foreground)] e-ink:!text-[#111111] leading-relaxed">{q.oralAnswer}</p>
                           </div>
                         )}
                         <div className="pt-1 text-xs sm:text-[13px] text-[var(--foreground)] leading-relaxed break-words whitespace-normal">
                           <AnswerRenderer text={q.answer} />
                         </div>
                         {q.misconception && (
-                          <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs">
-                            <strong className="text-amber-700 dark:text-amber-400">Common misconception: </strong>
-                            <span className="text-[var(--foreground)]">{q.misconception}</span>
+                          <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] e-ink:!text-[#111111] text-xs">
+                            <strong className="text-amber-700 dark:text-amber-400 e-ink:!text-[#111111]">Common misconception: </strong>
+                            <span className="text-[var(--foreground)] e-ink:!text-[#111111]">{q.misconception}</span>
                           </div>
                         )}
                         {q.followUps && q.followUps.length > 0 && (
                           <div className="space-y-2 pt-2 border-t border-[var(--border)]/50">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 e-ink:text-[#111111]">
                                 Interviewer Follow-Ups ({Math.min(revealedFollowUpIndex[q.id] || 0, q.followUps.length)}/{q.followUps.length})
                               </span>
                               {(revealedFollowUpIndex[q.id] || 0) < q.followUps.length && (
@@ -1085,20 +1085,20 @@ export function QaPrepClient({
                                       [q.id]: (prev[q.id] || 0) + 1,
                                     }))
                                   }
-                                  className="px-2.5 py-1 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-[11px] font-semibold cursor-pointer"
+                                  className="px-2.5 py-1 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-[11px] font-semibold cursor-pointer whitespace-nowrap shrink-0 e-ink:bg-[#111111] e-ink:text-white"
                                 >
                                   Take Next Follow-Up →
                                 </button>
                               )}
                             </div>
                             {q.followUps.slice(0, revealedFollowUpIndex[q.id] || 0).map((fu, fIdx) => (
-                              <div key={fIdx} className="p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-1 text-xs">
+                              <div key={fIdx} className="mineral-well p-3 rounded-xl space-y-1 text-xs">
                                 <div className="font-semibold text-[var(--foreground)]">
-                                  <span className="px-1.5 py-0.5 rounded bg-blue-700 text-white text-[10px] font-bold mr-1.5">{fu.level}</span>
+                                  <span className="px-1.5 py-0.5 rounded bg-blue-700 text-white text-[11px] font-bold mr-1.5 e-ink:bg-[#111111] e-ink:text-white">{fu.level}</span>
                                   {fu.prompt}
                                 </div>
                                 <details>
-                                  <summary className="cursor-pointer text-blue-600 dark:text-blue-400 font-semibold text-[11px]">
+                                  <summary className="cursor-pointer text-blue-700 dark:text-blue-400 e-ink:text-[#111111] font-semibold text-[11px]">
                                     Reveal model response
                                   </summary>
                                   <p className="mt-1 text-[var(--muted-foreground)] leading-relaxed">{fu.answer}</p>
@@ -1112,7 +1112,7 @@ export function QaPrepClient({
                           <button
                             type="button"
                             onClick={() => addMissedToReviewQueue(q)}
-                            className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-[11px] font-semibold text-[var(--foreground)] cursor-pointer"
+                            className="mineral-well px-2.5 py-1 rounded-lg hover:bg-[var(--surface-3)] text-[11px] font-semibold text-[var(--foreground)] cursor-pointer whitespace-nowrap shrink-0"
                           >
                             Retry Later (Add to Studio Queue)
                           </button>
@@ -1125,7 +1125,7 @@ export function QaPrepClient({
                             <div className="pt-2 border-t border-[var(--border)]/40 flex items-center justify-between">
                               <Link prefetch={false}
                                 href={`/whiteboards?id=${matchingDiagram.id}`}
-                                className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-600 dark:text-purple-400 hover:text-purple-500 transition-colors"
+                                className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-700 dark:text-purple-400 e-ink:text-[#111111] hover:underline transition-colors"
                               >
                                 <span>Whiteboard: {matchingDiagram.title}</span>
                                 <ArrowRight size={12} />
@@ -1146,7 +1146,7 @@ export function QaPrepClient({
                     <button
                       type="button"
                       onClick={() => setVisibleCount((prev) => Math.min(prev + BATCH_SIZE, filteredQuestions.length))}
-                      className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer inline-flex items-center gap-1.5"
+                      className="px-3.5 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 e-ink:bg-[#111111] e-ink:text-white"
                     >
                       <ChevronDown size={14} />
                       <span>Load More (+{Math.min(BATCH_SIZE, filteredQuestions.length - displayedQuestions.length)})</span>
@@ -1154,7 +1154,7 @@ export function QaPrepClient({
                     <button
                       type="button"
                       onClick={() => setVisibleCount(filteredQuestions.length)}
-                      className="px-3.5 py-1.5 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--foreground)] border border-[var(--border)] text-xs font-semibold transition-all cursor-pointer"
+                      className="mineral-well px-3.5 py-1.5 rounded-xl hover:bg-[var(--surface-3)] text-[var(--foreground)] text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0"
                     >
                       Show All ({filteredQuestions.length})
                     </button>
@@ -1170,7 +1170,7 @@ export function QaPrepClient({
       )}
 
       {/* Interview Defence Reference (Disclosure below the task) */}
-      <details className="rounded-xl border border-[var(--border)] bg-[var(--surface-1)] p-3">
+      <details className="mineral-card p-3.5">
         <summary className="cursor-pointer text-xs font-semibold text-[var(--foreground)]">
           Interview Defence Framework &amp; Role Archetypes
         </summary>

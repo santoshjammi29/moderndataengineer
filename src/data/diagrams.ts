@@ -436,6 +436,298 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
     "docLink": "https://learn.microsoft.com/en-us/azure/data-factory/create-self-hosted-integration-runtime"
   },
   {
+    "id": "adf-infra-networking-security",
+    "title": "ADF Infrastructure, Networking & Zero-Trust Security",
+    "subtitle": "Managed VNet IR, Private Endpoints, HA SHIR Cluster, ExpressRoute, Key Vault & Bicep IaC",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/adf_infra_networking_security.webp",
+    "tags": [
+      "Azure Data Factory",
+      "Managed VNet",
+      "Private Endpoints",
+      "SHIR",
+      "ExpressRoute",
+      "Key Vault",
+      "Managed Identity",
+      "Bicep IaC"
+    ],
+    "description": "Concentric zero-trust network topology for Azure Data Factory separating the on-premises corporate zone, ADF Managed VNet Integration Runtime with Data Exfiltration Protection, and private-link cloud targets (Key Vault, ADLS Gen2, Databricks, and Azure SQL).",
+    "architectNotes": "Enterprise ADF factories must run with publicNetworkAccess disabled in UAT and PROD, Git binding restricted strictly to DEV, and all cloud legs routed through Managed Private Endpoints backed by privatelink.* DNS zones. On-premises SQL Server and ERP sources connect exclusively via a 2+ node active-active HA SHIR cluster over outbound TLS 443 through ExpressRoute—zero inbound firewall ports.",
+    "keyPoints": [
+      "Concentric Network Isolation: Separates on-prem sources, ADF Managed VNet IR (Data Exfiltration Protection ON), and private cloud targets with zero public IPs.",
+      "System-Assigned Managed Identity: Authenticates ADF to Key Vault, ADLS Gen2, Databricks, and Azure SQL with zero hardcoded keys or SAS tokens.",
+      "2-Node HA SHIR Cluster: VMSS Windows nodes (32 GB RAM) with active-active failover, DPAPI secret encryption at rest, and MaxConcurrentJobs caps to prevent OOM.",
+      "Managed Private Endpoints & DNS: Dedicated Private Endpoints for Key Vault, ADLS Gen2, Databricks Jobs 2.1 API, and Azure SQL watermark table resolved via privatelink.* DNS zones.",
+      "Bicep IaC Environment Guardrails: Provisions sub-nonprod and sub-prod deterministically with publicNetworkAccess: Disabled in UAT/PROD and Git repo binding only in DEV."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines ExpressRoute private peering, Managed VNet Data Exfiltration Protection policies, and Private DNS zone topology across subscriptions.",
+      "seniorDe": "Sizes HA SHIR VMSS nodes, tunes MaxConcurrentJobs, and validates end-to-end Managed PE approval states.",
+      "dataEngineer": "Authors Linked Services pointing to Key Vault secret names and Managed Identity auth rather than inline connection strings.",
+      "steward": "Audits zero-public-IP posture, TLS 1.2+/1.3 enforcement, and RBAC least-privilege assignments on Key Vault and ADLS Gen2.",
+      "businessAnalyst": "Confirms regulated ERP and payment data remains strictly inside approved private network boundaries and regions."
+    },
+    "technicalMechanisms": [
+      "Outbound-only TLS 443 relay over ExpressRoute to Azure Service Bus",
+      "Managed VNet Data Exfiltration Protection blocking unapproved target endpoints",
+      "Private DNS zone resolution (privatelink.*) mapping FQDNs to private IPs",
+      "DPAPI encryption at rest for SHIR node credentials"
+    ],
+    "failureModesAndTriage": [
+      "Managed PE Stuck in Pending: Private Endpoint created in ADF but not approved on target resource; approve the connection on Key Vault/ADLS/Databricks and verify privatelink DNS resolution.",
+      "SHIR OOM Under High Concurrency: Default concurrency exhausts 16 GB node RAM; scale to 2+ 32 GB nodes and cap MaxConcurrentJobs.",
+      "Public Network Access Denied (403): Target firewall blocks public routes; route Linked Service through Managed VNet IR."
+    ],
+    "governanceAndCompliance": [
+      "Zero hardcoded secrets, SAS tokens, or connection strings across all environments",
+      "publicNetworkAccess disabled in UAT and PROD factories via Bicep",
+      "Diagnostic logs forwarded to Azure Log Analytics for auditability"
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/azure/data-factory/managed-virtual-network-private-endpoint"
+  },
+  {
+    "id": "adf-config-cicd-deployment",
+    "title": "ADF Configuration, Git Integration & CI/CD Promotion",
+    "subtitle": "DEV-Only Git Binding, Global Parameters, Automated ARM Build & Zero-Manual-Publish Rollout",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/adf_config_cicd_deployment.webp",
+    "tags": [
+      "Azure Data Factory",
+      "CI/CD",
+      "Git Integration",
+      "ARM Templates",
+      "Global Parameters",
+      "OIDC",
+      "PrePostDeploymentScript"
+    ],
+    "description": "4-stage deterministic CI/CD promotion pipeline for Azure Data Factory covering DEV-only Git binding, automated npm validation and ARM export via @microsoft/azure-data-factory-utilities, Global Parameters overrides, OIDC authentication, and PrePostDeploymentScript.ps1 trigger lifecycle management.",
+    "architectNotes": "Only the DEV factory should bind to Git (with disablePublish: true to enforce CI-generated ARM templates over manual adf_publish clicks). UAT and PROD remain read-only in Studio, deploy via OIDC Workload Identity Federation, and wrap every ARM incremental release with PrePostDeploymentScript.ps1 to safely stop active triggers, apply overrides, restart triggers, and purge orphaned resources.",
+    "keyPoints": [
+      "DEV-Only Git Binding: feature/* branches merge via PR to main under /adf; UAT and PROD have no Git link and stay read-only.",
+      "Automated npm Build & Validation: @microsoft/azure-data-factory-utilities validates expressions pre-merge and exports ARMTemplateForFactory.json plus parameters JSON.",
+      "PrePostDeploymentScript.ps1 Hook: Stops active triggers before ARM incremental rollout, deploys templates with Global Parameter overrides, restarts triggers, and purges orphans.",
+      "Environment Parameterization: Global Parameters (env, adlsUrl, kvUrl, dbxHost) and arm-template-parameters-definition.json isolate env-specific endpoints without secrets in Git.",
+      "CAB Gate & Rollback: PROD promotion requires manual CAB approval and rolls back deterministically using the previous immutable ARM artifact."
+    ],
+    "personaBreakdown": {
+      "architect": "Enforces zero-manual-publish governance, OIDC Workload Identity Federation, and immutable artifact promotion across subscriptions.",
+      "seniorDe": "Maintains arm-template-parameters-definition.json, CI validation pipelines, and PrePostDeploymentScript.ps1 automation.",
+      "dataEngineer": "Develops pipelines in DEV feature branches, resolves PR validation errors, and parameterizes Linked Services for promotion.",
+      "steward": "Verifies zero secrets/SAS tokens exist in Git JSON or ARM parameter artifacts and enforces CAB approval evidence for PROD.",
+      "businessAnalyst": "Benefits from predictable release windows with automated trigger stop/start preventing duplicate or partial runs during deploys."
+    },
+    "technicalMechanisms": [
+      "@microsoft/azure-data-factory-utilities CLI validate and export commands",
+      "ARMTemplateForFactory.json incremental deployment mode",
+      "OIDC Workload Identity Federation eliminating long-lived service principal secrets",
+      "PowerShell trigger state reconciliation and orphan resource cleanup"
+    ],
+    "failureModesAndTriage": [
+      "Trigger Fails to Deploy or Stops After Release: Active trigger blocked ARM update; ensure PrePostDeploymentScript.ps1 runs pre- and post-deployment.",
+      "Broken Dynamic Expression in PROD: Expression syntax skipped manual review; enforce npm run build validate on every PR.",
+      "Environment Drift / Stale Assets: Manual edits in UAT/PROD Studio; remove Git binding and restrict Studio write RBAC outside DEV."
+    ],
+    "governanceAndCompliance": [
+      "Immutable ARM artifacts traced to Git commit SHAs and PR approvals",
+      "Manual CAB gate enforced before PROD deployment",
+      "Secrets fetched strictly from Azure Key Vault at runtime"
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/azure/data-factory/continuous-integration-delivery-improvements"
+  },
+  {
+    "id": "adf-features-patterns-matrix",
+    "title": "ADF Core Features, Trigger Types & Design Patterns",
+    "subtitle": "Metadata-Driven Framework, Building Blocks, Triggers & Compute Offloading Decisions",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/adf_features_patterns_matrix.webp",
+    "tags": [
+      "Azure Data Factory",
+      "Metadata-Driven",
+      "Triggers",
+      "Tumbling Window",
+      "Copy Activity",
+      "Mapping Data Flow",
+      "Design Patterns"
+    ],
+    "description": "Architectural blueprint summarizing ADF core building blocks (Linked Service -> Dataset -> Activity -> Pipeline), the metadata-driven ingestion framework, trigger selection matrix (Schedule, Tumbling Window, Event Grid), Copy Activity vs Mapping Data Flow trade-offs, and reusable production design patterns.",
+    "architectNotes": "Replace 200 copy-paste pipelines with 1 master and 1 generic child pipeline driven by a dbo.etl_watermark control table. Reserve ADF Copy Activity for high-speed EL ingestion and offload heavy Spark transformations to Azure Databricks or Fabric rather than paying Mapping Data Flow cluster spin-up tax for simple logic.",
+    "keyPoints": [
+      "Core Building Block Chain: Linked Service (connection + MI auth) -> Dataset (parameterized schema/path) -> Activity -> Pipeline using expressions like @pipeline().RunId, @item(), and @activity().",
+      "Metadata-Driven Pattern: Single master/child framework backed by dbo.etl_watermark—onboarding a new table is a single SQL INSERT with zero code deployments.",
+      "Trigger Selection Matrix: Schedule for simple wall-clock cron batch, Tumbling Window for contiguous time-slices/backfill/dependsOn, and Event Grid for low-latency blob arrival.",
+      "Copy Activity vs Mapping Data Flow: Copy Activity excels at low-cost bulk EL; offload complex transforms to Databricks/Fabric Spark to avoid MDF startup overhead and billing.",
+      "Reusable Patterns: Parent-child Execute Pipeline modularization, idempotent partition overwrites by run_id/window, audit logging hooks, and conditional watermark commits."
+    ],
+    "personaBreakdown": {
+      "architect": "Standardizes metadata-driven ingestion across teams and defines clear boundaries between ADF orchestration and Databricks/Fabric compute.",
+      "seniorDe": "Designs parameterized generic child pipelines, dynamic expression templates, and Tumbling Window dependency chains.",
+      "dataEngineer": "Onboards new source tables via control-table inserts and selects the right trigger type for each workload SLA.",
+      "steward": "Maintains centralized lineage and audit metadata inside dbo.etl_watermark and pipeline execution audit tables.",
+      "businessAnalyst": "Gains faster onboarding for new datasets without waiting on multi-sprint pipeline deployments."
+    },
+    "technicalMechanisms": [
+      "ADF Expression Language runtime evaluation (@pipeline().RunId, @concat(), @activity())",
+      "Tumbling Window state tracking, retry windows, and dependsOn chaining",
+      "Event Grid storage event subscription filtering by container and suffix",
+      "Dynamic parameterized dataset resolution against shared Linked Services"
+    ],
+    "failureModesAndTriage": [
+      "Pipeline Sprawl / Maintenance Debt: Per-table pipelines duplicate logic; consolidate into metadata-driven master/child framework.",
+      "Mapping Data Flow Cost Spike: Short frequent MDF runs pay repeated Spark spin-up overhead; switch to Copy + Databricks Job Clusters.",
+      "Missed Backfill Slices: Schedule trigger lacks contiguous window state; migrate time-windowed loads to Tumbling Window triggers."
+    ],
+    "governanceAndCompliance": [
+      "Centralized control table acts as single source of truth for active ingestion scope",
+      "On-Success and On-Failure stored proc audit hooks guarantee complete run traceability",
+      "Idempotent window writes enable safe regulatory restatements"
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/azure/data-factory/concepts-pipelines-activities"
+  },
+  {
+    "id": "adf-logical-execution-flow",
+    "title": "ADF Metadata-Driven Logical Execution Flow",
+    "subtitle": "End-to-End Runtime Sequence: Trigger -> Lookup -> ForEach -> Copy -> Poll -> Conditional Commit",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/adf_logical_execution_flow.webp",
+    "tags": [
+      "Azure Data Factory",
+      "Execution Flow",
+      "Watermark",
+      "ForEach",
+      "Until Poll",
+      "Idempotency",
+      "Error Handling"
+    ],
+    "description": "Step-by-step runtime execution flow for a production metadata-driven ADF pipeline: Trigger fires with @pipeline().RunId, Lookup reads active tables from dbo.etl_watermark, ForEach fans out parallel child pipelines, Copy writes Change Tracking / keyset slices to ADLS Gen2 Bronze Snappy Parquet, Databricks Jobs 2.1 executes with idempotency_token, Until polls runs/get, and watermark commits strictly on SUCCESS.",
+    "architectNotes": "Never advance the source watermark after Copy alone—commit the watermark strictly after the downstream lakehouse target confirms TERMINATED/SUCCESS via the Until polling loop. On any failure branch, transient faults retry automatically, errors write to Log Analytics / Audit DB, and alerts fire while the watermark stays intact for safe replay.",
+    "keyPoints": [
+      "Step 1-2 (Trigger & Lookup): Captures window_start/end and @pipeline().RunId token, then reads active tables (< 500 rows) from dbo.etl_watermark as a JSON config array.",
+      "Step 3-4 (ForEach & Copy): Parallel ForEach (batchCount: 10) invokes pl_ingest_table_generic to extract Change Tracking / keyset SQL slices (>= @last_lsn AND <= @upper_lsn) into ADLS Gen2 Snappy Parquet.",
+      "Step 5-6 (Databricks Trigger & Until Poll): Calls Jobs 2.1 runs/run-now with idempotency_token and polls runs/get every 30s until TERMINATED and result_state == SUCCESS.",
+      "Step 7 (Conditional Watermark Commit): Stored Proc advances the LSN watermark and logs row counts/duration ONLY after Step 6 succeeds.",
+      "Failure & Observability Lane: Never advances watermark on failure; retries transient faults (2-3x, 30s), writes RunId/errors to Log Analytics, and fires Azure Monitor alerts."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines end-to-end idempotency contracts and failure-isolation seams between ADF and Databricks.",
+      "seniorDe": "Tunes ForEach batchCount, Change Tracking slice predicates, and Until polling intervals/timeouts.",
+      "dataEngineer": "Implements child pipeline error paths, structured audit logging, and watermark commit stored procedures.",
+      "steward": "Audits row counts, duration, and LSN progression across every batch window for completeness guarantees.",
+      "businessAnalyst": "Relies on zero-silent-data-loss watermark gating to trust downstream dashboards and regulatory closes."
+    },
+    "technicalMechanisms": [
+      "Deterministic idempotency_token (@pipeline().RunId) preventing duplicate Databricks job runs",
+      "SQL Change Tracking / keyset range extraction eliminating offset-pagination drift",
+      "Asynchronous Jobs 2.1 runs/run-now + runs/get status polling inside Until loop",
+      "Strict conditional branching ensuring atomic watermark advancement"
+    ],
+    "failureModesAndTriage": [
+      "Premature Watermark Advance: Updating watermark after Copy before Databricks completes causes lost records on downstream failure; move commit strictly after Until SUCCESS check.",
+      "Hung Until Poll Loop: Databricks cluster hangs or API fails; configure explicit Until timeout (e.g., 2 hours) and break on non-retryable terminal states.",
+      "Duplicate Restatement Runs: Missing idempotency_token causes double execution on retry; always pass @pipeline().RunId."
+    ],
+    "governanceAndCompliance": [
+      "Complete audit log tying every batch window to source LSN, RunId, row count, and duration",
+      "Zero silent skips: failures explicitly alert via Azure Monitor (Teams / PagerDuty)"
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/azure/data-factory/tutorial-incremental-copy-multiple-tables-portal"
+  },
+  {
+    "id": "adf-known-blockers-service-limits",
+    "title": "ADF Known Blockers, Hard Service Limits & Triage",
+    "subtitle": "Official Quotas, Common Production Failure Modes & Verified Workarounds",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/adf_known_blockers_service_limits.webp",
+    "tags": [
+      "Azure Data Factory",
+      "Service Limits",
+      "Quotas",
+      "Troubleshooting",
+      "Lookup Limit",
+      "SHIR OOM",
+      "HTTP 429"
+    ],
+    "description": "Symptom-to-fix triage matrix covering official Azure Data Factory hard service limits and common production blockers: Lookup 5,000-row / 4 MB cap, 120 activities per pipeline, ForEach 50 batchCount / nesting restriction (100K items max), activity output/variable size caps, SHIR OutOfMemoryException, default timeouts (up to 7d max), Private Endpoint DNS traps, silent triggers after deploy, and HTTP 429 throttling.",
+    "architectNotes": "Design around ADF's hard control-plane limits upfront rather than discovering them during a month-end restatement. Never pass bulk rows through Lookup or pipeline variables—keep payloads as metadata pointers to ADLS Gen2, split complex pipelines before hitting 120 activities, and enforce explicit SLA timeouts on every activity.",
+    "keyPoints": [
+      "Lookup: Max 5,000 rows / 4 MB output JSON—filter the metadata table or offload large reads to Copy Activity or Azure Function paging.",
+      "Pipeline Activity Cap: Max 120 activities per pipeline (including inner container activities)—modularize via Execute Pipeline child pipelines.",
+      "ForEach Limits: Max 50 batchCount parallelism, up to 100,000 items, and no nested ForEach (nor inside If/Until)—wrap nested loops in a child Execute Pipeline.",
+      "Activity Output / Variable Size: Payloads exceeding 1-4 MB fail—pass ADLS Gen2 file paths/pointers rather than bulk data rows.",
+      "SHIR OOM & Default Timeouts: Cap MaxConcurrentJobs on 2+ node 32 GB HA clusters and override default timeouts (up to 7 days max) with explicit SLA windows (e.g., 0.02:00:00).",
+      "Operational Traps: Approve Managed PEs + verify privatelink DNS, restart triggers via PrePostDeploymentScript.ps1, and apply exponential retry backoff for HTTP 429 throttling."
+    ],
+    "personaBreakdown": {
+      "architect": "Establishes hard-limit review gates during design reviews before pipelines reach production.",
+      "seniorDe": "Triages SEV-1 SHIR OOMs, Lookup 4 MB crashes, and HTTP 429 rate-limit cascades under SLA pressure.",
+      "dataEngineer": "Refactors nested loops and oversized pipelines into modular child pipelines with explicit SLA timeouts.",
+      "steward": "Documents known platform quotas and runbook mitigations for operational readiness reviews.",
+      "businessAnalyst": "Understands SLA protection mechanisms preventing hung pipelines from silently delaying morning reports."
+    },
+    "technicalMechanisms": [
+      "Official ADF control-plane quotas (5,000 rows / 4 MB Lookup, 120 activities, 50 batchCount)",
+      "Managed Private Endpoint approval and privatelink DNS zone validation",
+      "Exponential retry backoff mitigating source DB and REST API HTTP 429 throttling"
+    ],
+    "failureModesAndTriage": [
+      "Lookup Truncated / >4 MB Error: Filter dbo.etl_watermark to active batch rows or replace Lookup with Copy Activity.",
+      "Nested ForEach Validation Error: Move inner loop into a separate child pipeline invoked via Execute Pipeline.",
+      "Post-Deploy Silent Trigger: Ensure PrePostDeploymentScript.ps1 restarts triggers after ARM incremental rollout."
+    ],
+    "governanceAndCompliance": [
+      "Explicit activity timeouts prevent runaway compute billing and silent SLA breaches",
+      "Operational triage runbooks standardized across on-call engineering teams"
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits#azure-data-factory-limits"
+  },
+  {
+    "id": "adf-performance-tuning-settings",
+    "title": "ADF Performance Tuning, Settings & Recommendations",
+    "subtitle": "DIU Sizing, Copy Parallelism, Source Partitioning, Reliability Settings & FinOps Guardrails",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/adf_performance_tuning_settings.webp",
+    "tags": [
+      "Azure Data Factory",
+      "Performance Tuning",
+      "DIU",
+      "Copy Parallelism",
+      "Partitioning",
+      "Staged Copy",
+      "FinOps"
+    ],
+    "description": "4-tier Copy Throughput Priority Pyramid paired with a production recommended settings checklist covering Azure IR DIU sizing (2-256, cap 4-32), degreeOfCopyParallelism (4-16), source partitioning (Dynamic Range / Physical Partitions), staged copy, sink file sizing (128 MB-1 GB Snappy Parquet), retry policies, SLA timeouts, Secure Input/Output, and FinOps cost guardrails.",
+    "architectNotes": "Optimize from the base of the pyramid upward: source partitioning and incremental slicing deliver far greater ROI than blindly cranking DIUs. Cap DIUs to avoid runaway billing, target 128 MB-1 GB Snappy Parquet files to eliminate small-file overhead downstream, and offload Spark transforms to Databricks Job Clusters (cutting monthly ADF spend by ~85% in the FinScale story: $2.9K -> $420/mo).",
+    "keyPoints": [
+      "4-Tier Priority Pyramid: (1) Source Partitioning & Incremental -> (2) DIU & Copy Parallelism -> (3) Staged Copy (ADLS + Gzip/Snappy) -> (4) Binary Copy & Fault Tolerance.",
+      "DIU & Copy Parallelism: Azure IR supports 2-256 DIUs (recommend Auto or 4-32 cap); set degreeOfCopyParallelism to 4-16 matching source/sink capacity.",
+      "Sink File Size: Target 128 MB-1 GB Snappy Parquet files to prevent downstream Databricks/Fabric small-file problems.",
+      "Reliability Settings: Set retry 2-3x with 30s interval, explicit SLA activity timeout (e.g., 2h instead of 7d default), and Secure Input/Output enabled to mask tokens in run logs.",
+      "FinOps & Observability: Set Mapping Data Flow cluster TTL to 0-10 min or offload Spark to Databricks Job Clusters; alert in Log Analytics on SHIR CPU/RAM > 80%, copy queue time, and SLA breach."
+    ],
+    "personaBreakdown": {
+      "architect": "Sets FinOps guardrails, DIU caps, and compute-offload policy between ADF and Databricks.",
+      "seniorDe": "Benchmarks Dynamic Range partitioning, staged copy compression, and parallel copy throughput without saturating OLTP sources.",
+      "dataEngineer": "Applies recommended Retry, Timeout, Secure Input/Output, and Parquet sizing defaults across every pipeline template.",
+      "steward": "Enforces Secure Input/Output masking so credentials and bearer tokens never leak into pipeline monitoring logs.",
+      "businessAnalyst": "Benefits from faster, predictable ingestion SLAs at ~85% lower monthly platform spend."
+    },
+    "technicalMechanisms": [
+      "Dynamic Range and Physical Partitioned SQL reads parallelized across copy threads",
+      "Intermediate ADLS Gen2 staging with Gzip/Snappy compression minimizing WAN lock time",
+      "Secure Input / Secure Output log redaction in ADF monitoring plane",
+      "Azure Monitor / Log Analytics alerts on SHIR saturation and copy queue metrics"
+    ],
+    "failureModesAndTriage": [
+      "Runaway DIU Billing: Uncapped Auto DIU scales aggressively during backfill; set explicit upper cap (e.g., 4-32) per workload tier.",
+      "Downstream Spark Slowness: Thousands of tiny Parquet files written by high parallelism; tune sink block/file size to 128 MB-1 GB.",
+      "OLTP Source Blocking: Excessive parallel reads degrade production DB; enable RCSI/Change Tracking and cap degreeOfCopyParallelism."
+    ],
+    "governanceAndCompliance": [
+      "Secure Input/Output mandatory on activities handling API tokens or secrets",
+      "Cost monitoring and budget alerts tied to ADF DIU and MDF cluster utilization"
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/azure/data-factory/copy-activity-performance"
+  },
+  {
     "id": "kafka-event-streaming-pipeline",
     "title": "Real-Time Event Streaming & Kafka Architecture",
     "subtitle": "Distributed Broker Clusters, KRaft Consensus, Partitioning, and Consumer Rebalance Protocols",
@@ -4867,5 +5159,709 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
       "GDPR/PII least-privilege access enforced centrally across SQL, Python, and BI clients.",
       "Complete column-level auditability supporting BCBS 239 and SOC 2 compliance."
     ]
+  },
+  {
+    "id": "snowflake-architecture-virtual-warehouses",
+    "title": "Snowflake Architecture: Storage, Compute & Caching",
+    "subtitle": "Decoupled 3-Layer Design · 50–500 MB Micro-Partitions · Multi-Cluster Auto-Scaling",
+    "category": "Platform Landscape",
+    "image": "/diagrams/snowflake_architecture_virtual_warehouses.webp",
+    "tags": [
+      "Snowflake",
+      "Virtual Warehouses",
+      "Micro-Partitions",
+      "Result Cache",
+      "Multi-Cluster",
+      "Zero-Copy Clone",
+      "Cloud Services",
+      "FinOps"
+    ],
+    "description": "Decoupled three-layer Snowflake architecture separating Cloud Services (metadata, optimizer, 24h Result Cache), stateless Virtual Warehouses (XS–6XL Gen1 compute with Local SSD disk cache and multi-cluster auto-scaling), and centralized Cloud Storage (immutable 50–500 MB uncompressed columnar micro-partitions).",
+    "architectNotes": "Snowflake eliminates storage-compute coupling so multiple independent Virtual Warehouses query identical immutable micro-partitions with zero locking contention. Enforce AUTO_SUSPEND = 60s (matching the 60-second minimum + per-second billing model) and choose ECONOMY scaling only when tolerable queue wait outweighs concurrency SLA.",
+    "keyPoints": [
+      "Cloud Services Layer handles auth (RBAC, OAuth/Key-Pair, TLS 1.2+), query compilation, min/max partition pruning, and the 24-hour Result Cache (extendable up to 31 days).",
+      "Virtual Warehouses scale vertically (XS 1 credit/hr to 6XL 512 credits/hr Gen1) with 60-second minimum billing followed by per-second granularity.",
+      "Multi-cluster warehouses scale horizontally between MIN_CLUSTER_COUNT and MAX_CLUSTER_COUNT using STANDARD (queue-free) or ECONOMY (queue-tolerant) policies.",
+      "Local SSD Disk Cache accelerates repeated column reads on warm warehouses but is wiped immediately upon AUTO_SUSPEND.",
+      "Immutable Micro-Partitions store 50–500 MB uncompressed (~16 MB compressed) columnar chunks with min/max, NDV, and NULL metadata for pruning.",
+      "Zero-Copy Clones create instant metadata-only pointers with copy-on-write deltas, avoiding physical duplication across dev/test environments."
+    ],
+    "docLink": "https://docs.snowflake.com/en/user-guide/intro-key-concepts",
+    "personaBreakdown": {
+      "architect": "Separates ETL, BI, and ad-hoc workloads onto dedicated Virtual Warehouses with distinct multi-cluster policies and zero-copy dev/QA cloning topologies.",
+      "seniorDe": "Diagnoses remote storage spills in QUERY_HISTORY, optimizes clustering keys on large fact tables to improve micro-partition pruning, and balances warehouse T-shirt sizing.",
+      "dataEngineer": "Configures AUTO_SUSPEND = 60 and AUTO_RESUME = TRUE, tunes statement timeouts, and monitors warehouse concurrency queuing during peak ELT windows.",
+      "steward": "Governs RBAC roles, network policies, and metadata-only clones so sensitive non-prod copies obey retention and masking rules.",
+      "businessAnalyst": "Leverages the 24-hour Cloud Services Result Cache to re-run identical dashboard SQL instantaneously at zero compute credit cost."
+    },
+    "technicalMechanisms": [
+      "Static and dynamic micro-partition pruning using per-column min/max, NDV, and NULL metadata in Cloud Services",
+      "Three-tier cache hierarchy spanning Cloud Services Result Cache (24h), Virtual Warehouse Local SSD Cache, and Remote Object Storage",
+      "Copy-on-write metadata pointer versioning for Zero-Copy Clones and multi-cluster STANDARD vs ECONOMY autoscaling"
+    ],
+    "failureModesAndTriage": [
+      "High BYTES_SPILLED_TO_REMOTE_STORAGE in QUERY_HISTORY: Memory-intensive joins or sorts exceed Local SSD; scale the Virtual Warehouse up one T-shirt tier.",
+      "High QUEUED_OVERLOAD_TIME during BI peaks: Single warehouse saturated by concurrent queries; enable multi-cluster scaling with STANDARD policy."
+    ],
+    "governanceAndCompliance": [
+      "TLS 1.2+ transport encryption, OAuth / RSA key-pair authentication, and centralized RBAC enforced in Cloud Services.",
+      "Zero-Copy Clones inherit governance policies without duplicating underlying encrypted micro-partitions."
+    ]
+  },
+  {
+    "id": "snowflake-snowpipe-dynamic-tables-iceberg",
+    "title": "Snowflake Ingestion, Dynamic Tables & Iceberg",
+    "subtitle": "Snowpipe vs Streaming · Declarative TARGET_LAG · Time Travel (90d) & Fail-Safe (7d)",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/snowflake_snowpipe_dynamic_tables_iceberg.webp",
+    "tags": [
+      "Snowflake",
+      "Snowpipe",
+      "Snowpipe Streaming",
+      "Dynamic Tables",
+      "Streams & Tasks",
+      "Apache Iceberg",
+      "Apache Polaris",
+      "Time Travel"
+    ],
+    "description": "End-to-end Snowflake ingestion and transformation pipeline comparing event-driven Snowpipe file loading against sub-second Snowpipe Streaming, procedural Streams & Tasks against declarative Dynamic Tables (TARGET_LAG), and Snowflake-managed vs external Apache Iceberg / Polaris tables alongside the Time Travel and Fail-safe retention timeline.",
+    "architectNotes": "Choose Snowpipe Streaming for Kafka/CDC row-level push without intermediate stage file latency, and prefer Dynamic Tables with DOWNSTREAM lag chaining over hand-rolled Streams & Tasks unless custom multi-statement procedural MERGE logic is required. Always budget storage FinOps for Time Travel (up to 90d on Enterprise+) plus non-configurable 7-day Fail-safe on permanent tables.",
+    "keyPoints": [
+      "Snowpipe loads micro-batch stage files via cloud event notifications (Event Grid/SQS/PubSub), billed per-core compute plus 0.06 credits per 1,000 files.",
+      "Snowpipe Streaming pushes rows directly via SDK/Kafka Connector with sub-second latency and no cloud staging files.",
+      "Streams & Tasks track CDC offsets (METADATA$ACTION) for procedural MERGE pipelines, whereas Dynamic Tables declaratively maintain TARGET_LAG (>= 1 min or DOWNSTREAM).",
+      "Dynamic Tables support INCREMENTAL refresh when SQL avoids volatile or unsupported constructs, falling back to FULL refresh otherwise.",
+      "Apache Iceberg tables support Snowflake-managed native DML over open Parquet or external REST catalogs via Apache Polaris for multi-engine Spark/Trino reads.",
+      "Data protection transitions from Active Storage through Time Travel (0–90d Enterprise+, 0–1d Standard/Transient) into non-configurable 7-day Fail-safe (0d for Transient/Temporary)."
+    ],
+    "docLink": "https://docs.snowflake.com/en/user-guide/dynamic-tables-about",
+    "personaBreakdown": {
+      "architect": "Selects between native FDN tables and Iceberg/Polaris open-catalog tables to prevent vendor lock-in while balancing Time Travel and Fail-safe storage budgets.",
+      "seniorDe": "Inspects DYNAMIC_TABLE_REFRESH_HISTORY for FULL refresh fallbacks and tunes Snowpipe Streaming channel partitioning to avoid small micro-partition churn.",
+      "dataEngineer": "Builds declarative Bronze-to-Silver-to-Gold Dynamic Table DAGs using DOWNSTREAM lag propagation so upstream nodes refresh only when downstream SLAs demand.",
+      "steward": "Defines table classifications (Permanent vs Transient for staging) and enforces Time Travel retention windows aligned with GDPR erasure SLAs.",
+      "businessAnalyst": "Consumes curated Gold Dynamic Tables and Iceberg views with predictable freshness SLAs defined directly by TARGET_LAG."
+    },
+    "technicalMechanisms": [
+      "Serverless Snowpipe event queue deduplication (64-day load history) vs Snowpipe Streaming direct channel buffering",
+      "Dynamic Table dependency DAG scheduler evaluating INCREMENTAL micro-batch diffs against TARGET_LAG and DOWNSTREAM contracts",
+      "Apache Iceberg metadata snapshot tree synchronized with Apache Polaris open REST catalog and Snowflake Time Travel pointers"
+    ],
+    "failureModesAndTriage": [
+      "Dynamic Table silently falls back from INCREMENTAL to FULL refresh: Query DYNAMIC_TABLE_REFRESH_HISTORY for refresh_mode_reason and remove non-deterministic functions.",
+      "High Snowpipe per-file overhead (0.06 cr/1,000 files): Batch tiny producer payloads into 100–250 MB stage files or migrate high-frequency streams to Snowpipe Streaming."
+    ],
+    "governanceAndCompliance": [
+      "Transient staging tables eliminate 7-day non-configurable Fail-safe storage retention and accelerate GDPR deletion cycles.",
+      "Apache Polaris REST catalog unifies credential vending and RBAC across Snowflake, Apache Spark, and Trino engines."
+    ]
+  },
+  {
+    "id": "snowflake-snowpark-finops-governance",
+    "title": "Snowflake Snowpark, Horizon Governance & FinOps",
+    "subtitle": "Python Pushdown Sandbox · Dynamic Masking & Row Policies · Resource Monitors & ACCOUNT_USAGE",
+    "category": "Governance & Security",
+    "image": "/diagrams/snowflake_snowpark_finops_governance.webp",
+    "tags": [
+      "Snowflake",
+      "Snowpark",
+      "Horizon Governance",
+      "Dynamic Data Masking",
+      "Row Access Policy",
+      "Resource Monitors",
+      "ACCOUNT_USAGE",
+      "FinOps"
+    ],
+    "description": "Integrated Snowflake Horizon governance and FinOps control plane pairing Snowpark Python DataFrame SQL pushdown and isolated SECURE UDF sandboxes with tag-based Dynamic Data Masking, Row Access Policies, Resource Monitor credit circuit breakers, and SNOWFLAKE.ACCOUNT_USAGE telemetry.",
+    "architectNotes": "Snowpark DataFrames compile Python transformations into SQL pushdown over micro-partitions without moving data out of Snowflake's Horizon governance boundary. Pair tag-based Dynamic Masking and Row Access Policies with Resource Monitors (NOTIFY, SUSPEND, SUSPEND_IMMEDIATE) and 365-day ACCOUNT_USAGE audit views for deterministic cost and PII control.",
+    "keyPoints": [
+      "Snowpark DataFrame API compiles Python expressions into optimized SQL pushdown plans executed directly inside Virtual Warehouses.",
+      "SECURE UDF Python Sandboxes run isolated third-party/Anaconda packages inside the warehouse while blocking unauthorized network egress or side-channel leaks.",
+      "Dynamic Data Masking evaluates CURRENT_ROLE() and tag context inline during scan, while Row Access Policies filter restricted rows before cache or result return.",
+      "Resource Monitors enforce automated credit guardrails: NOTIFY (e.g., 80%), SUSPEND (100% — drains active queries), and SUSPEND_IMMEDIATE (110% — aborts running queries).",
+      "SNOWFLAKE.ACCOUNT_USAGE retains 365 days of billing/audit history (WAREHOUSE_METERING_HISTORY up to 180m compute / 6h cloud latency; QUERY_HISTORY ~45m–3h latency).",
+      "INFORMATION_SCHEMA provides real-time operational metadata with a 7-day rolling window for immediate incident triage."
+    ],
+    "docLink": "https://docs.snowflake.com/en/developer-guide/snowpark/python/index",
+    "personaBreakdown": {
+      "architect": "Designs tag-based Horizon governance taxonomy, credit guardrail tiers per environment, and FinOps chargeback pipelines fed by ACCOUNT_USAGE.",
+      "seniorDe": "Replaces row-by-row Python UDF loops with vectorized Snowpark DataFrame pushdown and profiles BYTES_SPILLED_TO_REMOTE_STORAGE in QUERY_HISTORY.",
+      "dataEngineer": "Attaches Resource Monitors to all dev/ETL warehouses and packages deterministic Snowpark Python transformations inside CI/CD pipelines.",
+      "steward": "Defines PII object tags linked to Dynamic Masking and Row Access Policies, auditing policy evaluations across 365-day ACCOUNT_USAGE logs.",
+      "businessAnalyst": "Queries governed datasets transparently using role-scoped views without risk of exposing unmasked PII or exceeding team credit budgets."
+    },
+    "technicalMechanisms": [
+      "Snowpark Python lazy DataFrame AST compilation into native Snowflake SQL pushdown plans",
+      "Inline query-plan rewrite injecting Horizon Dynamic Masking and Row Access Policy predicates prior to result caching",
+      "Asynchronous Resource Monitor credit metering and ACCOUNT_USAGE 365-day historical telemetry ingestion"
+    ],
+    "failureModesAndTriage": [
+      "Runaway BI query drains monthly credit quota: Attach warehouse-level Resource Monitors with SUSPEND at 100% and SUSPEND_IMMEDIATE at 110%.",
+      "Snowpark UDF serialization bottleneck: Refactor row-wise Python UDFs into native Snowpark DataFrame expressions or vectorized Python UDF batches."
+    ],
+    "governanceAndCompliance": [
+      "Centralized tag-based Dynamic Data Masking and Row Access Policies enforced uniformly across SQL, Snowpark, and BI connectors.",
+      "365-day immutable audit and credit attribution retained in SNOWFLAKE.ACCOUNT_USAGE views."
+    ]
+  },
+  {
+    "id": "adls-gen2-hns-storage-architecture",
+    "title": "ADLS Gen2 Architecture: HNS, POSIX ACLs & Lifecycle",
+    "subtitle": "Hierarchical Namespace O(1) Rename · abfss:// Block Mechanics · 32-ACL Limit · Storage Tiers",
+    "category": "Storage Engine",
+    "image": "/diagrams/adls_gen2_hns_storage_architecture.webp",
+    "tags": [
+      "ADLS Gen2",
+      "Hierarchical Namespace",
+      "abfss",
+      "POSIX ACLs",
+      "Azure Storage",
+      "Lifecycle Tiers",
+      "WORM",
+      "Delta Lake"
+    ],
+    "description": "Cutaway internals of Azure Data Lake Storage Gen2 (ADLS Gen2) comparing Hierarchical Namespace (HNS, abfss://) atomic O(1) directory operations against flat Blob storage (wasbs://) O(N) copy+delete, alongside the RBAC-then-POSIX ACL evaluation order (32-ACL limit), 4 MB billing increments, and Hot/Cool/Cold/Archive lifecycle tiers.",
+    "architectNotes": "Never run Spark or Databricks lakehouses on flat Azure Blob accounts (wasbs://): non-atomic directory renames turn O(1) commit protocols into O(N) copy+delete storms that risk partial commit corruption. Always enable Hierarchical Namespace (abfss://), assign Entra Security Groups rather than individual users to respect the 32 Access + 32 Default POSIX ACL limit, and combine lifecycle tiering with WORM immutability.",
+    "keyPoints": [
+      "ADLS Gen2 HNS (abfss://) maintains a true directory tree enabling atomic O(1) renames and deletes, unlike flat Blob (wasbs://) O(N) copy+delete simulation.",
+      "Block Blob limits support 4–100 MB blocks (up to 50,000 blocks × 4,000 MiB = 190.7 TiB max blob size), with read/write I/O metered in 4 MB billing increments.",
+      "Authorization evaluates Entra RBAC roles (Storage Blob Data Owner/Contributor/Reader) first; if RBAC grants access, POSIX ACLs are bypassed, otherwise POSIX ACLs (Owner -> Named User -> Group -> Mask) are checked.",
+      "POSIX ACL hard limit is 32 Access ACLs plus 32 Default ACLs per file or directory — always bind permissions to Entra ID Security Groups.",
+      "Lifecycle Management automates tiering across Hot (0d min), Cool (30d min), Cold (90d min), and Archive (180d min offline, subject to early-deletion fees).",
+      "Immutable WORM policies lock compliance snapshots and Delta backups against accidental or ransomware deletion."
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction",
+    "personaBreakdown": {
+      "architect": "Mandates HNS-enabled ADLS Gen2 accounts with Entra Security Group ACL architecture, lifecycle policies, and WORM immutability for Bronze/compliance zones.",
+      "seniorDe": "Optimizes Spark Parquet block and file sizes to minimize 4 MB transaction billing overhead and prevents flat-blob O(N) rename stalls.",
+      "dataEngineer": "Configures abfss:// URIs across Databricks, ADF, and Fabric shortcuts, and ensures default ACLs inherit cleanly onto newly landed partitions.",
+      "steward": "Audits RBAC vs POSIX ACL inheritance, prevents hitting the 32-ACL cap per directory, and verifies WORM legal-hold retention windows.",
+      "businessAnalyst": "Benefits from reliable, uncorrupted Gold datasets and fast partition pruning backed by atomic lakehouse storage commits."
+    },
+    "technicalMechanisms": [
+      "Hierarchical Namespace metadata index supporting atomic O(1) directory rename and recursive ACL propagation",
+      "RBAC-first short-circuit authorization followed by POSIX rwx ACL and mask bitmask evaluation",
+      "Automated lifecycle tier transitions (Hot 0d -> Cool 30d -> Cold 90d -> Archive 180d) and 4 MB I/O transaction metering"
+    ],
+    "failureModesAndTriage": [
+      "Directory ACL update fails at 32 entries: Consolidate individual user principal ACEs into Entra ID Security Groups before re-applying recursive ACLs.",
+      "Slow Spark job finalization or partial files on legacy container: Verify account has HNS enabled and pipelines use abfss:// rather than wasbs://."
+    ],
+    "governanceAndCompliance": [
+      "Least-privilege directory/file isolation combining coarse Entra RBAC with fine-grained POSIX ACLs via Security Groups.",
+      "Immutable time-based and legal-hold WORM policies protecting regulated financial ledgers from ransomware tampering."
+    ]
+  },
+  {
+    "id": "adls-gen2-throughput-throttling-security",
+    "title": "ADLS Gen2 Scale Limits, 503 Throttling & Zero Trust",
+    "subtitle": "60 Gbps Ingress · 20k–40k Req/s · Partition Hotspot Triage · Private Link & Entra OAuth2",
+    "category": "Governance & Security",
+    "image": "/diagrams/adls_gen2_throughput_throttling_security.webp",
+    "tags": [
+      "ADLS Gen2",
+      "Throttling",
+      "HTTP 503",
+      "Private Link",
+      "Zero Trust",
+      "Entra ID",
+      "CMK",
+      "Resilience"
+    ],
+    "description": "Zero-Trust network/identity perimeter and HTTP 503 throttling triage decision flow for ADLS Gen2 GPv2 storage accounts, covering default 60 Gbps ingress / 50 Gbps egress / 20k–40k req/s limits, sequential prefix hotspot mitigation, small-file compaction, Private Endpoints (privatelink.dfs.core.windows.net), and SharedKey disablement.",
+    "architectNotes": "Most ADLS Gen2 HTTP 503 Server Busy errors are self-inflicted by millions of <1 MB files or lexicographically sequential prefixes (YYYYMMDD/00001) hammering a single storage partition long before the account hits 60 Gbps ingress or 20,000 req/s. Enforce Private Link (dfs sub-resource), Entra OAuth2 with disallowSharedKeyAccess = true, and 128–512 MB file compaction.",
+    "keyPoints": [
+      "Default GPv2 Storage Account targets: 60 Gbps ingress (25 Gbps in some regions), 50 Gbps egress, and 20,000 req/s (up to 40,000 req/s in some regions).",
+      "HTTP 503 Server Busy / 500 Timeout spikes typically stem from sequential prefix hotspotting or millions of <1 MB files exhausting metadata IOPS.",
+      "Mitigations include hash-prefixed directory keys, OPTIMIZE compaction to 128–512 MB Parquet files, and ABFS exponential backoff with randomized jitter.",
+      "Zero-Trust networking disables public network access and routes traffic over Azure backbone via Private Endpoint (privatelink.dfs.core.windows.net).",
+      "Identity hardening enforces Entra ID OAuth2 (Managed Identities / Service Principals) with disallowSharedKeyAccess = true to block static account keys.",
+      "Customer-Managed Keys (CMK) stored in Azure Key Vault with purge protection and soft delete safeguard encryption-at-rest."
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-performance-tuning-guidance",
+    "personaBreakdown": {
+      "architect": "Enforces zero-public-IP Private Endpoints, SharedKey disablement, Key Vault CMK purge protection, and multi-account sharding when workloads approach 60 Gbps / 20k req/s.",
+      "seniorDe": "Diagnoses ServerBusyError metrics in Azure Monitor, tunes Spark ABFS read/write buffers and retry backoff policies, and eliminates small-file metadata storms.",
+      "dataEngineer": "Runs scheduled Delta OPTIMIZE compaction targeting 128–512 MB files and configures Managed Identity authentication in Databricks and ADF.",
+      "steward": "Audits Azure Policy compliance ensuring allowBlobPublicAccess = false, disallowSharedKeyAccess = true, and Private DNS resolution.",
+      "businessAnalyst": "Experiences uninterrupted dashboard refreshes free from transient storage throttling timeouts."
+    },
+    "technicalMechanisms": [
+      "Azure Storage partition load balancing vs single-partition hotspots under sequential key prefixes",
+      "ABFS client exponential backoff with jitter retry handling for HTTP 503 / 500 throttling responses",
+      "Private Endpoint dfs sub-resource DNS resolution (privatelink.dfs.core.windows.net) with Entra ID OAuth2 token validation"
+    ],
+    "failureModesAndTriage": [
+      "Frequent HTTP 503 Server Busy during parallel Spark writes: Check Azure Storage Metrics for Egress/Ingress/Transactions limits, compact <1 MB files, and add hash prefixes.",
+      "Private Endpoint connection timeout from Databricks/ADF: Verify Private DNS Zone link for privatelink.dfs.core.windows.net and NSG/route table rules."
+    ],
+    "governanceAndCompliance": [
+      "Zero static SAS tokens or Shared Keys (`disallowSharedKeyAccess = true`); 100% Entra ID OAuth2 workload authentication.",
+      "CMK encryption with Key Vault purge protection and private backbone isolation satisfying strict regulatory network controls."
+    ]
+  },
+  {
+    "id": "oltp-vs-edw-lake-lakehouse-architecture",
+    "title": "OLTP vs. Data Warehouse vs. Data Lake vs. Lakehouse",
+    "subtitle": "Workload Patterns · Storage Layouts · ACID Guarantees · Engine & Governance Evolution",
+    "category": "Platform Landscape",
+    "image": "/diagrams/oltp_vs_edw_lake_lakehouse_architecture.webp",
+    "tags": [
+      "OLTP",
+      "Data Warehouse",
+      "Data Lake",
+      "Lakehouse",
+      "Delta Lake",
+      "Apache Iceberg",
+      "Architecture",
+      "System Design"
+    ],
+    "description": "Four-column architectural comparison tracing OLTP databases (row-oriented 3NF B-Tree, <10 ms ACID transactions), Enterprise Data Warehouses (proprietary columnar BI), Cloud Data Lakes (cheap schema-on-read object stores), and Open Data Lakehouses (open Parquet + ACID transaction logs + unified SQL, Spark, streaming, and AI/RAG governance).",
+    "architectNotes": "Enterprise architectures rarely replace OLTP with a Lakehouse; instead, OLTP captures operational mutations (<10 ms point transactions), CDC streams raw history into Bronze object storage, and an Open Lakehouse (Delta Lake / Apache Iceberg) unifies BI SQL, Spark ETL, and AI/RAG governance on a single open Parquet copy without warehouse lock-in.",
+    "keyPoints": [
+      "OLTP Databases (PostgreSQL, Azure SQL) optimize row-oriented B-Tree pages (3NF) for sub-10 ms point lookups and high-concurrency ACID writes, but choke on TB-scale analytical scans.",
+      "Enterprise Data Warehouses (Snowflake, Synapse, BigQuery) optimize proprietary columnar storage and schema-on-write for BI SQL joins, requiring export for unstructured AI/ML.",
+      "Cloud Data Lakes (raw S3 / ADLS Gen2) offer cheap schema-on-read landing for Parquet/JSON/ML files, but lack ACID transactions and risk degrading into uncompacted 'data swamps'.",
+      "Open Data Lakehouses (Delta Lake / Apache Iceberg) layer an ACID transaction log and Z-Order/Liquid Clustering over open Parquet files.",
+      "Lakehouse platforms eliminate proprietary format lock-in while serving BI SQL, streaming, Spark, and AI/RAG from unified Unity Catalog / Horizon governance.",
+      "Modern end-to-end flow connects OLTP (operational capture) via CDC to Data Lake (Bronze raw) and ACID Log Lakehouse (Silver/Gold + BI + AI)."
+    ],
+    "docLink": "https://docs.databricks.com/en/lakehouse/index.html",
+    "personaBreakdown": {
+      "architect": "Defines clear boundaries between operational OLTP stores, CDC ingestion pipelines, and unified Open Lakehouse storage serving both BI and AI workloads.",
+      "seniorDe": "Designs idempotent CDC Bronze-to-Silver MERGE pipelines, tunes Liquid Clustering / Iceberg partitioning, and eliminates redundant warehouse ETL copies.",
+      "dataEngineer": "Implements schema-enforced Silver/Gold transformations using Delta Lake or Iceberg rather than dumping ungoverned raw JSON into Data Lake folders.",
+      "steward": "Establishes centralized catalog governance (Unity Catalog / Horizon / Purview) across structured BI marts and unstructured AI/RAG corpora.",
+      "businessAnalyst": "Queries governed Gold Lakehouse semantic models directly with warehouse-grade SQL latency and single-source-of-truth metrics."
+    },
+    "technicalMechanisms": [
+      "Row-oriented B-Tree page indexing (OLTP) vs proprietary columnar compression (EDW) vs open Parquet + ACID transaction log (Lakehouse)",
+      "Schema-on-write enforcement vs schema-on-read landing vs Lakehouse schema evolution & WAP gates",
+      "Multi-engine decoupled read/write coordination over open table metadata logs (Delta `_delta_log`, Iceberg snapshot manifests)"
+    ],
+    "failureModesAndTriage": [
+      "Data Lake degrades into slow 'data swamp': Enforce Bronze/Silver/Gold schema contracts, scheduled compaction, and ACID table formats (Delta/Iceberg).",
+      "Analytical BI queries starve production OLTP database: Isolate analytical reads via Debezium/WAL CDC replication into the Lakehouse."
+    ],
+    "governanceAndCompliance": [
+      "Unified catalog RBAC, RLS/CLS masking, and lineage across BI, ML, and GenAI consumers without proprietary warehouse silos.",
+      "Auditable ACID time-travel snapshots supporting financial reconciliation and GDPR right-to-be-forgotten deletes."
+    ]
+  },
+  {
+    "id": "enterprise-warehouse-and-data-marts-topology",
+    "title": "Enterprise Data Warehouse & Data Marts Topology",
+    "subtitle": "Inmon CIF vs. Kimball Conformed Bus · Independent Mart Anti-Pattern · Lakehouse Gold Marts",
+    "category": "Data Modeling & Architecture",
+    "image": "/diagrams/enterprise_warehouse_and_data_marts_topology.webp",
+    "tags": [
+      "Data Warehouse",
+      "Data Marts",
+      "Inmon",
+      "Kimball",
+      "Conformed Dimensions",
+      "Bus Matrix",
+      "Gold Layer"
+    ],
+    "description": "End-to-end topology comparing Inmon 3NF Enterprise Data Warehouse feeding dependent marts, Kimball Conformed Bus & Dimensions radiating to governed Finance, Sales & Growth, and Risk & Compliance marts, and the Independent Data Marts silo anti-pattern.",
+    "architectNotes": "Enterprise analytics fails when departments build independent data marts directly from raw sources with divergent metric definitions. Combine normalized atomic history (Inmon/Silver) with a Kimball Conformed Bus (`dim_customer`, `dim_date`, `dim_product`) to publish governed Gold views and dbt marts across Finance, Sales, and Risk with zero KPI drift.",
+    "keyPoints": [
+      "Inmon 3NF EDW (Normalized Core): Single atomic enterprise store feeding dependent data marts downstream.",
+      "Kimball Conformed Bus & Dimensions: Shared grain and conformed dimensions (`dim_customer`, `dim_date`, `dim_product`) prevent conflicting Revenue KPIs.",
+      "Governed Domain Marts: Finance (GL, P&L, RLS), Sales & Growth (funnel, Direct Lake), and Risk & Compliance (audit trail, line-level ACLs) built as Gold views / dbt marts.",
+      "Independent Data Mart Anti-Pattern: Siloed direct-from-source extracts create metric drift, duplicated ETL, and broken governance."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines the enterprise Bus Matrix, conformed dimension ownership, and Silver-to-Gold mart contracts.",
+      "seniorDe": "Implements conformed dimension builds, incremental dbt marts, and shared grain enforcement tests.",
+      "dataEngineer": "Maintains domain mart models, row-level security policies, and upstream CDC ingestion.",
+      "steward": "Governs canonical KPI definitions and eliminates duplicate shadow reporting marts.",
+      "businessAnalyst": "Queries Finance, Sales, and Risk marts trusting consistent customer, date, and revenue figures."
+    },
+    "technicalMechanisms": [
+      "Conformed dimension keys linking cross-domain fact tables without fan-out",
+      "Enterprise Bus Matrix mapping business processes to shared dimensions",
+      "dbt Gold mart materializations with contract enforcement and RLS/ACL views"
+    ],
+    "failureModesAndTriage": [
+      "Conflicting Revenue KPIs Across Dashboards: Departments built independent marts with custom filter logic; consolidate onto conformed Gold dimensions.",
+      "Duplicated ETL Costs: Multiple teams extract the same ERP tables separately; centralize atomic ingestion once upstream."
+    ],
+    "governanceAndCompliance": [
+      "Line-level ACLs and regulatory RLS applied uniformly at domain mart serving layers",
+      "Centralized audit trails linking KPI definitions to governed Gold tables"
+    ],
+    "docLink": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/"
+  },
+  {
+    "id": "ai-unstructured-chunking-hybrid-search",
+    "title": "AI Unstructured Ingestion, Chunking & Hybrid Search",
+    "subtitle": "Layout-Aware Parsing · HNSW Indexing · Pre-Retrieval ACLs · BM25 + Dense RRF (k=60) & Rerank",
+    "category": "Platform Landscape",
+    "image": "/diagrams/ai_unstructured_chunking_hybrid_search.webp",
+    "tags": [
+      "AI Data Engineering",
+      "RAG",
+      "Chunking",
+      "HNSW",
+      "Hybrid Search",
+      "BM25",
+      "RRF",
+      "Reranker"
+    ],
+    "description": "End-to-end unstructured AI data pipeline covering layout-aware PDF/DOCX/HTML parsing, chunking strategies with ACL metadata, HNSW vector indexing with quantization, mandatory pre-retrieval security filtering, dual Dense + BM25 retrieval, Reciprocal Rank Fusion (k=60), and cross-encoder reranking.",
+    "architectNotes": "Enterprise RAG accuracy hinges on ingestion quality and retrieval hygiene—not prompt tweaking. Parse tables to Markdown, attach `tenant_id` and `acl_groups` at chunk time, ALWAYS apply pre-retrieval ACL filtering before top-K similarity search, and combine dense embeddings with BM25 lexical search via RRF (`score = sum(1 / (60 + rank))`) followed by a cross-encoder reranker.",
+    "keyPoints": [
+      "Unstructured Parsing: Layout OCR + table-to-Markdown preserves structure from PDFs, DOCX, HTML, and embedded tables.",
+      "Chunking & ACL Metadata: Recursive, semantic, and parent-child strategies tagged with `doc_id`, `page`, `tenant_id`, and `acl_groups`.",
+      "HNSW Index & Quantization: Tune `m`, `ef_construction`, and `ef_search`; scalar/PQ quantization cuts vector RAM 4x–8x.",
+      "Pre-Retrieval Security Gate: Filter by caller `acl_groups` BEFORE top-K similarity to guarantee zero cross-tenant leakage.",
+      "Hybrid Search & Rerank: Fuse Dense Vector (semantic intent) + BM25 (exact SKUs/error IDs) with RRF (`k=60`) and cross-encoder rerank top-50 -> top-5."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines multi-tenant vector isolation, pre-retrieval ACL enforcement, and embedding versioning architecture.",
+      "seniorDe": "Benchmarks HNSW recall/latency, quantization memory savings, and hybrid RRF fusion weights.",
+      "dataEngineer": "Builds incremental unstructured document parsing, chunking, metadata enrichment, and index sync pipelines.",
+      "steward": "Audits ACL metadata propagation ensuring revoked source permissions propagate before retrieval.",
+      "businessAnalyst": "Benefits from higher-precision citations on exact codes, SKUs, and complex regulatory documents."
+    },
+    "technicalMechanisms": [
+      "Reciprocal Rank Fusion (RRF): `score = sum(1 / (60 + rank))`",
+      "HNSW graph indexing with scalar/product quantization (4x–8x RAM reduction)",
+      "Pre-retrieval metadata filtering on `acl_groups` and `tenant_id`",
+      "Two-stage retrieval: hybrid candidate generation (top-50) + cross-encoder rerank (top-5)"
+    ],
+    "failureModesAndTriage": [
+      "Cross-Tenant Data Leak: Post-retrieval filtering drops unauthorized hits after top-K, risking empty/leaked context; move ACL checks pre-retrieval.",
+      "Missed Exact SKU / Error IDs: Pure dense search blurs lexical identifiers; add BM25 sparse search + RRF fusion."
+    ],
+    "governanceAndCompliance": [
+      "Mandatory document-level `acl_groups` and `tenant_id` metadata persisted on every chunk",
+      "Source citations (`doc_id`, `page`) preserved through reranking to final LLM output"
+    ],
+    "docLink": "https://docs.databricks.com/en/generative-ai/vector-search.html"
+  },
+  {
+    "id": "llm-evals-guardrails-observability",
+    "title": "LLM Gateways, Guardrails, Evals & Observability",
+    "subtitle": "OWASP LLM01/LLM02 Defense · Semantic Cache & Fallback · RAGAS CI Gates · OpenTelemetry",
+    "category": "Governance & Security",
+    "image": "/diagrams/llm_evals_guardrails_observability.webp",
+    "tags": [
+      "LLM",
+      "AI Security",
+      "OWASP LLM Top 10",
+      "RAGAS",
+      "LLM Gateway",
+      "OpenTelemetry",
+      "Guardrails"
+    ],
+    "description": "Production LLM serving and governance blueprint combining Input Guardrails (OWASP LLM01 prompt injection & LLM02 PII redaction), LLM Gateway (semantic cache, rate limits, multi-provider fallback), Output Guardrails, OpenTelemetry/MLflow observability, and RAGAS CI/CD release gates.",
+    "architectNotes": "Never expose raw foundation model endpoints directly to applications. Route every prompt through Input Guardrails, a centralized LLM Gateway (semantic cache, quotas, multi-provider fallback), and Output Guardrails—instrumented with OpenTelemetry GenAI spans and gated in CI by RAGAS retrieval/generation metrics on a golden dataset.",
+    "keyPoints": [
+      "Input Guardrail: Blocks prompt injection/jailbreaks (OWASP LLM01) and redacts PII/secrets before egress (OWASP LLM02).",
+      "LLM Gateway: Semantic cache skips redundant LLM calls; enforces rate limits, token quotas, and multi-provider fallback.",
+      "Output Guardrail: Validates strict JSON schema, toxicity, and hallucination checks before returning to callers.",
+      "Production Observability: OpenTelemetry/MLflow GenAI spans trace retriever, reranker, LLM, tool latency, TTFT, tokens/sec, and $/query by tenant.",
+      "RAGAS CI Release Gate: Blocks prompt/model deployments if Context Precision, Context Recall, Faithfulness, or Answer Relevance regress."
+    ],
+    "personaBreakdown": {
+      "architect": "Standardizes LLM Gateway routing, fallback SLAs, and OWASP LLM01/LLM02 defense-in-depth boundaries.",
+      "seniorDe": "Implements semantic caching, OpenTelemetry tracing pipelines, and automated RAGAS regression gates in CI.",
+      "dataEngineer": "Curates golden evaluation datasets from anonymized production hard-failure traces.",
+      "steward": "Verifies PII/secret redaction before external model egress and audits per-tenant token spend.",
+      "businessAnalyst": "Tracks groundedness scores, answer relevance, and cost-per-query trends across AI assistants."
+    },
+    "technicalMechanisms": [
+      "OWASP LLM01 prompt-injection classifier and LLM02 PII/secret redaction",
+      "Vector semantic cache intercepting repeat intents at the gateway",
+      "OpenTelemetry GenAI distributed span tracing across retrieval and inference",
+      "RAGAS golden-dataset evaluation gates blocking regressed releases in CI"
+    ],
+    "failureModesAndTriage": [
+      "Silent Hallucination Regression After Prompt Edit: Enforce Faithfulness and Context Recall CI gates before promotion.",
+      "Single-Provider Outage / Rate Limit: Configure multi-provider fallback and per-tenant token quotas in the LLM Gateway."
+    ],
+    "governanceAndCompliance": [
+      "Pre-egress PII redaction satisfies data protection mandates (GDPR / OWASP LLM02)",
+      "Full span-level audit trail linking prompts, retrieved chunk IDs, model versions, and cost"
+    ],
+    "docLink": "https://genai.owasp.org/llm-top-10/"
+  },
+  {
+    "id": "mlops-feature-store-drift-lifecycle",
+    "title": "MLOps Lifecycle: Feature Store, Registry & Drift",
+    "subtitle": "Point-in-Time AS OF Joins · Zero Training-Serving Skew · @Champion/@Challenger · PSI Drift",
+    "category": "Platform Landscape",
+    "image": "/diagrams/mlops_feature_store_drift_lifecycle.webp",
+    "tags": [
+      "MLOps",
+      "Feature Store",
+      "MLflow",
+      "Drift Detection",
+      "PSI",
+      "Model Registry",
+      "Unity Catalog"
+    ],
+    "description": "End-to-end MLOps lifecycle illustrating Unity Catalog unified offline (Delta/Iceberg) and online (low-latency KV) Feature Stores with point-in-time AS OF joins, reproducible training with MLflow @Challenger/@Champion aliases, production Model Serving, and PSI drift-triggered automated retraining.",
+    "architectNotes": "Eliminate training-serving skew and temporal leakage by defining features once in Unity Catalog, joining offline history with `AS OF` point-in-time lookups (`FeatureLookup(timestamp_lookup_key)`), syncing incrementally to low-latency online stores for serving, and automating retrain DAGs when Population Stability Index (PSI) crosses `>= 0.20`.",
+    "keyPoints": [
+      "Offline Feature Store (Delta/Iceberg): Point-in-time `AS OF` joins via `FeatureLookup(timestamp_lookup_key)` prevent future data leakage.",
+      "Online Feature Store (Low-Latency KV): Continuous incremental sync serves features in single-digit ms for real-time inference.",
+      "Training & Model Registry: Pin Delta/DVC versions in MLflow Tracking, log feature metadata with the model, and promote `@Challenger` -> `@Champion`.",
+      "Zero Training-Serving Skew: Production Model Serving reads `models:/catalog.schema.model@Champion` using identical feature definitions.",
+      "PSI Drift & Auto-Retrain: Monitor `< 0.10` Stable, `0.10–0.20` Monitor, `>= 0.20` Shift; fire retrain DAG on PSI `>= 0.20` or KS p-value alert."
+    ],
+    "personaBreakdown": {
+      "architect": "Designs zero-skew feature sharing boundaries across batch training, online KV serving, and drift telemetry.",
+      "seniorDe": "Implements continuous offline-to-online sync pipelines, MLflow alias promotion workflows, and PSI drift jobs.",
+      "dataEngineer": "Authors point-in-time safe feature tables and monitors inference log ingestion latency.",
+      "steward": "Audits model lineage tying `@Champion` artifacts to exact feature table snapshots and training runs.",
+      "businessAnalyst": "Tracks live model stability and understands when automated retraining protects business KPIs."
+    },
+    "technicalMechanisms": [
+      "Point-in-time `AS OF` joins eliminating future-data leakage",
+      "MLflow Model Registry aliases (`@Champion` / `@Challenger`) decoupled from version numbers",
+      "Population Stability Index (PSI) and Kolmogorov-Smirnov (KS) drift checks"
+    ],
+    "failureModesAndTriage": [
+      "Offline Accuracy High, Live Accuracy Drops: Classic training-serving skew or future leakage; enforce unified `FeatureLookup` with `timestamp_lookup_key`.",
+      "Silent Concept Drift: Distribution shifts degrade scoring unnoticed; alert at PSI `0.10–0.20` and auto-trigger retrain at `>= 0.20`."
+    ],
+    "governanceAndCompliance": [
+      "Full reproducibility pinning Delta table versions, code SHAs, and feature metadata in MLflow",
+      "Controlled promotion gate requiring `@Challenger` evaluation before replacing `@Champion`"
+    ],
+    "docLink": "https://docs.databricks.com/en/machine-learning/feature-store/index.html"
+  },
+  {
+    "id": "databricks-serverless-sql-warehouse-dbsql",
+    "title": "Databricks Serverless SQL Warehouse (DBSQL) Internals",
+    "subtitle": "Warm Compute Pool · Intelligent Workload Management (IWM) · Photon & Predictive I/O",
+    "category": "Compute & Optimization",
+    "image": "/diagrams/databricks_serverless_sql_warehouse_dbsql.webp",
+    "tags": [
+      "Databricks",
+      "DBSQL",
+      "Serverless SQL",
+      "IWM",
+      "Photon",
+      "Predictive IO",
+      "Query Profile"
+    ],
+    "description": "Internal execution blueprint for Databricks Serverless SQL Warehouses comparing Classic/Pro vs Serverless warm compute pools, Intelligent Workload Management (IWM) predictive sizing and auto-scale, Photon C++ vectorized execution with Predictive I/O, the 3-tier caching hierarchy, and Query Profile triage.",
+    "architectNotes": "Serverless SQL Warehouses eliminate the 4–6 minute VPC VM spin-up tax using warm compute pools (~2–6s start) and IWM predictive queue draining. Combine with 10-minute default auto-stop (configurable down to 5m UI / 1m API), Photon + Predictive I/O, and Liquid Clustering when Query Profile flags spill or low pruning.",
+    "keyPoints": [
+      "Classic/Pro vs Serverless: Replaces 4–6m customer-VPC VM spin-up with ~2–6s warm compute pools and 10m default auto-stop (5m UI / 1m API min).",
+      "Intelligent Workload Management (IWM): ML predicts query memory/slots and rapidly scales clusters out to drain queues, then down when idle.",
+      "Photon C++ & Predictive I/O: SIMD vectorized execution (zero JVM GC) plus ML-guided file skipping and fast MERGE with Deletion Vectors.",
+      "3-Tier Caching Hierarchy: Result Cache (24h, instant on unchanged Delta) -> Local NVMe SSD Disk Cache -> Remote Cloud Storage (ADLS/S3).",
+      "Query Profile Triage: Inspect bytes spilled to disk, partition pruning %, and Photon % coverage before bumping T-shirt size."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines SQL Warehouse T-shirt sizing tiers, Serverless adoption policy, and auto-stop FinOps defaults.",
+      "seniorDe": "Diagnoses slow BI queries via Query Profile (spill, pruning %, Photon coverage) and applies Liquid Clustering.",
+      "dataEngineer": "Connects BI tools, JDBC clients, and AI/BI Genie to governed Serverless SQL endpoints.",
+      "steward": "Ensures query history and access controls are logged consistently across Serverless endpoints.",
+      "businessAnalyst": "Experiences sub-second cached dashboard loads without waiting minutes for clusters to wake up."
+    },
+    "technicalMechanisms": [
+      "IWM predictive memory estimation and fast horizontal cluster scaling",
+      "Photon native C++ vectorized operators eliminating JVM garbage collection",
+      "24h Query Result Cache layered above NVMe disk cache and object storage"
+    ],
+    "failureModesAndTriage": [
+      "High Queue Wait Time: Concurrent BI burst outpaces single cluster; enable multi-cluster auto-scale under IWM.",
+      "Disk Spill in Query Profile: Memory-heavy join/agg exceeds warehouse size; optimize clustering/filters first, then bump T-shirt size."
+    ],
+    "governanceAndCompliance": [
+      "All Serverless SQL queries enforced through Unity Catalog RBAC, RLS, and CLS policies",
+      "Full query metrics retained in `system.query.history` for chargeback and auditing"
+    ],
+    "docLink": "https://docs.databricks.com/en/compute/sql-warehouse/index.html"
+  },
+  {
+    "id": "databricks-lakeflow-genie-metric-views",
+    "title": "Databricks Lakeflow, Metric Views & AI/BI Genie",
+    "subtitle": "Lakeflow Connect & SDP · Unity Catalog YAML v1.1 Metric Views · Governed NL-to-SQL",
+    "category": "Data Pipelines & Ingestion",
+    "image": "/diagrams/databricks_lakeflow_genie_metric_views.webp",
+    "tags": [
+      "Databricks",
+      "Lakeflow",
+      "SDP",
+      "Metric Views",
+      "Genie",
+      "Unity Catalog",
+      "Semantic Layer"
+    ],
+    "description": "End-to-end unified Databricks data and BI flow spanning Lakeflow Connect zero-code managed CDC ingestion, Lakeflow Declarative Pipelines (SDP/DLT) & Jobs orchestration, Unity Catalog YAML v1.1 Metric Views (`MEASURE()`), and AI/BI Dashboards & Genie Spaces under unified UC governance.",
+    "architectNotes": "Centralizing business KPIs inside Unity Catalog Metric Views (`YAML v1.1`) stops metric drift between dashboards, notebooks, and natural-language AI/BI Genie Spaces. Lakeflow Connect + SDP + Jobs deliver Bronze-to-Gold pipelines while Genie translates business questions into governed SQL inheriting all UC RBAC, Row Filters, and Column Masks.",
+    "keyPoints": [
+      "Lakeflow Connect: Zero-code managed CDC ingestion from Postgres, SQL Server, Salesforce, and Workday directly into Bronze Unity Catalog tables.",
+      "Lakeflow SDP & Jobs: Declarative Streaming Tables + Materialized Views with data quality Expectations orchestrated by serverless Lakeflow Jobs.",
+      "Unity Catalog Metric Views (YAML v1.1): Define `source`, `dimensions`, and `measures` once; query with `MEASURE(Revenue) ... GROUP BY ALL`.",
+      "AI/BI Dashboards & Genie Spaces: Natural language translated to governed SQL grounded on Metric Views—inheriting UC RBAC, RLS, and CLS.",
+      "End-to-End Governance Bar: Unified Unity Catalog lineage, audit, and access control span every stage from Bronze to BI."
+    ],
+    "personaBreakdown": {
+      "architect": "Designs unified Lakeflow ingestion-to-semantic-layer architecture eliminating siloed BI semantic models.",
+      "seniorDe": "Authors YAML v1.1 Metric Views, SDP Streaming Tables/MVs, and Lakeflow Job DAG triggers.",
+      "dataEngineer": "Onboards managed CDC connectors via Lakeflow Connect and configures quality Expectations.",
+      "steward": "Certifies governed Metric Views and validates UC row/column policy inheritance in Genie Spaces.",
+      "businessAnalyst": "Asks natural-language questions in Genie and trusts consistent, governed metric definitions."
+    },
+    "technicalMechanisms": [
+      "YAML v1.1 declarative Metric View definitions queried via `MEASURE()`",
+      "Lakeflow SDP incremental Streaming Tables and Materialized Views",
+      "Governed NL-to-SQL grounding AI/BI Genie on certified semantic metadata"
+    ],
+    "failureModesAndTriage": [
+      "BI Metric Drift Across Tools: Duplicate DAX/LookML/SQL formulas diverge; centralize KPI expressions in UC Metric Views.",
+      "Genie Generates Wrong Joins: Ambiguous raw tables confuse NL-to-SQL; ground Genie Spaces on curated Metric Views with descriptions."
+    ],
+    "governanceAndCompliance": [
+      "Single Unity Catalog RBAC, Row Filter, and Column Mask boundary inherited by Genie and dashboards",
+      "End-to-end table and column lineage tracked across Lakeflow Connect, SDP, and Metric Views"
+    ],
+    "docLink": "https://docs.databricks.com/en/unity-catalog/metric-views/index.html"
+  },
+  {
+    "id": "fabric-realtime-eventstream-mirroring",
+    "title": "Microsoft Fabric: Eventstream, Eventhouse & Mirroring",
+    "subtitle": "Real-Time Intelligence · OneLake Availability (Delta Parquet) · Zero-ETL Mirroring (DP-700)",
+    "category": "Fabric & Power BI",
+    "image": "/diagrams/fabric_realtime_eventstream_mirroring.webp",
+    "tags": [
+      "Microsoft Fabric",
+      "Eventstream",
+      "Eventhouse",
+      "KQL",
+      "Mirroring",
+      "OneLake",
+      "DP-700",
+      "Data Activator"
+    ],
+    "description": "Dual-track Microsoft Fabric Real-Time Intelligence and Zero-ETL Mirroring architecture showing Eventstream -> Eventhouse (KQL) with OneLake Availability and Operational DBs (Azure SQL, Cosmos DB, Snowflake, Open Mirroring) -> Fabric Mirroring Engine converging into OneLake Delta Parquet and Data Activator (Reflex).",
+    "architectNotes": "Fabric unifies streaming telemetry and operational CDC without fragile glue ETL. Use Eventstream + Eventhouse (KQL) for sub-second indexed analytics while enabling OneLake Availability for Delta Parquet backfill; use Mirroring (Azure SQL, Cosmos DB with zero RU impact, Snowflake, or Open Mirroring) for continuous zero-ETL sync into OneLake with an auto-generated SQL analytics endpoint.",
+    "keyPoints": [
+      "Eventstream (No-Code Ingestion): Ingests Kafka, Event Hubs, IoT, and Azure CDC with Tumbling/Hopping/Sliding windows and inline filters.",
+      "Eventhouse (KQL Database): Sub-second indexed KQL queries plus OneLake Availability (historical backfill + adaptive batching to Delta Parquet).",
+      "Fabric Mirroring (Zero-ETL): Continuously syncs Azure SQL, Cosmos DB (zero RU impact), Snowflake, and Open Mirroring changes into OneLake Delta.",
+      "Auto-Generated SQL Endpoint: Provides instant read-only T-SQL analytics access over mirrored Delta tables.",
+      "OneLake & Data Activator (Reflex): Single logical Delta copy serves Power BI Direct Lake, Fabric Spark, and Warehouse; Reflex fires Teams/Email/Power Automate alerts."
+    ],
+    "personaBreakdown": {
+      "architect": "Selects Eventstream/Eventhouse vs Mirroring vs Spark pipelines to minimize ETL overhead under DP-700 best practices.",
+      "seniorDe": "Tunes windowing operators, KQL retention/caching policies, and Open Mirroring landing-zone contracts.",
+      "dataEngineer": "Configures CDC mirroring connections, SQL analytics endpoints, and Reflex alerting thresholds.",
+      "steward": "Governs OneLake single-copy access policies and tracks lineage across mirrored operational sources.",
+      "businessAnalyst": "Consumes real-time operational data directly via Power BI Direct Lake and receives automated Reflex alerts."
+    },
+    "technicalMechanisms": [
+      "OneLake Availability adaptive batching syncing KQL Eventhouse data to Delta Parquet",
+      "Continuous CDC replication into OneLake Delta with auto-generated T-SQL endpoint",
+      "Open Mirroring landing-zone contract for custom application CDC feeds"
+    ],
+    "failureModesAndTriage": [
+      "Mirroring Lag on High-Churn Tables: Large uncommitted transactions delay sync; monitor mirroring replication latency and keep OLTP batches bounded.",
+      "Excessive CU Burn on Eventstream: Unfiltered high-volume events drive continuous processing; push down filters early in Eventstream topology."
+    ],
+    "governanceAndCompliance": [
+      "Single logical Delta copy in OneLake eliminates duplicate governed datasets across engines",
+      "End-to-end encryption and Purview lineage coverage across mirrored and streamed sources"
+    ],
+    "docLink": "https://learn.microsoft.com/en-us/fabric/database/mirrored-database/overview"
+  },
+  {
+    "id": "databricks-system-tables-finops-observability",
+    "title": "Databricks System Tables: FinOps & Observability",
+    "subtitle": "Account-Wide system.* Catalog · Indefinite Billing Retention · 395-Day Query, Job & Audit Logs",
+    "category": "Governance & Security",
+    "image": "/diagrams/databricks_system_tables_finops_observability.webp",
+    "tags": [
+      "Databricks",
+      "System Tables",
+      "FinOps",
+      "Unity Catalog",
+      "Observability",
+      "Audit Logs",
+      "Lineage"
+    ],
+    "description": "Account-wide hub-and-spoke observability blueprint centered on Unity Catalog's `system` catalog spanning FinOps cost attribution (`system.billing.usage`, `list_prices`), SQL/compute telemetry (`system.query.history`, `compute.*`), Lakeflow job run timelines, and security audit/column lineage tables.",
+    "architectNotes": "Eliminate fragile manual log-shipping pipelines by querying Unity Catalog's governed `system.*` Delta tables directly. Join `system.billing.usage` (retained indefinitely) with `system.billing.list_prices` and `system.query.history` (395d default) to power exact workspace/tag chargeback in Lakeview FinOps dashboards.",
+    "keyPoints": [
+      "Central `system` Catalog: Account-wide governed Delta tables with retention configurable 30–3,650 days by Account Admin.",
+      "FinOps & Cost Attribution: `system.billing.usage` (indefinite retention) joined to `system.billing.list_prices` yields exact $ chargeback by SKU, workspace, and custom_tags.",
+      "SQL & Compute Telemetry: `system.query.history` (395d default) tracks duration, spill bytes, and warehouse_id alongside `system.compute.clusters / warehouses`.",
+      "Lakeflow Job & Pipeline Runs: `system.lakeflow.job_run_timeline` (395d default) catches SLA drift and retry storms across workspaces.",
+      "Security Audit & Lineage: `system.access.audit` and `system.access.column_lineage` (395d default) deliver end-to-end table/column impact graphs."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines account-wide FinOps tagging standards, system-table retention policies, and centralized chargeback views.",
+      "seniorDe": "Builds Lakeview dashboards joining `billing.usage`, `list_prices`, and `query.history` to isolate top cost drivers.",
+      "dataEngineer": "Monitors `lakeflow.job_run_timeline` for queue waits, task duration regressions, and retry storms.",
+      "steward": "Audits `system.access.audit` and `column_lineage` for compliance investigations and impact analysis.",
+      "businessAnalyst": "Reviews transparent per-domain compute spend and SLA reliability metrics."
+    },
+    "technicalMechanisms": [
+      "Account-wide Delta system schemas managed natively by Unity Catalog",
+      "Temporal SKU join between `billing.usage` and `billing.list_prices` for dollar attribution",
+      "Configurable retention policy (30–3,650 days; billing indefinite)"
+    ],
+    "failureModesAndTriage": [
+      "Unattributed DBU Spend: Missing `custom_tags` on clusters/warehouses; enforce cluster policy tagging rules.",
+      "Unexpected Cost Spike: Join `billing.usage` with `query.history` and `job_run_timeline` to pinpoint runaway SQL or retry storms."
+    ],
+    "governanceAndCompliance": [
+      "Read access gated strictly via Unity Catalog permissions on `system.*` schemas",
+      "395-day default audit and column-lineage trail satisfying enterprise compliance reviews"
+    ],
+    "docLink": "https://docs.databricks.com/en/admin/system-tables/index.html"
+  },
+  {
+    "id": "duckdb-clickhouse-trino-olap-engines",
+    "title": "Modern OLAP Engines: DuckDB vs. ClickHouse vs. Trino",
+    "subtitle": "In-Process Vectorized · Real-Time MergeTree · Distributed Federated MPP SQL",
+    "category": "Compute & Optimization",
+    "image": "/diagrams/duckdb_clickhouse_trino_olap_engines.webp",
+    "tags": [
+      "DuckDB",
+      "ClickHouse",
+      "Trino",
+      "OLAP",
+      "MergeTree",
+      "Apache Arrow",
+      "Federated SQL"
+    ],
+    "description": "3-column architectural comparison of modern OLAP engines—DuckDB (embedded single-node vectorized C++ with zero-copy Arrow IPC), ClickHouse (real-time MergeTree serving with `index_granularity = 8192`), and Trino (distributed federated MPP SQL over Iceberg/Delta/Postgres/Kafka).",
+    "architectNotes": "Pick the simplest OLAP engine that matches your latency and scale envelope: embedded <1 TB local/CI analytics -> DuckDB; sub-second high-QPS user-facing dashboards -> ClickHouse; federated interactive SQL across PB-scale heterogeneous lakes -> Trino.",
+    "keyPoints": [
+      "DuckDB (In-Process OLAP): Embedded single-node C++ vectorized engine with zero-copy Apache Arrow IPC and direct Parquet/Iceberg scan (best for 10 GB–1 TB).",
+      "ClickHouse (Real-Time Serving): Native MergeTree immutable parts with sparse primary index (`index_granularity = 8192` rows) delivering sub-100ms high-QPS aggregations.",
+      "Trino (Federated MPP SQL): Coordinator + stateless Workers with zero native storage querying Iceberg, Delta, Postgres, and Kafka in place.",
+      "Clear Trade-Offs: DuckDB is RAM/local-disk bound; ClickHouse shines for user-facing analytics/logs; Trino spills on huge shuffles and is not for sub-50ms OLTP APIs."
+    ],
+    "personaBreakdown": {
+      "architect": "Selects the right OLAP serving engine per workload latency, QPS, storage ownership, and operational budget.",
+      "seniorDe": "Optimizes ClickHouse MergeTree ordering keys, DuckDB zero-copy Arrow pipelines, and Trino worker memory/connector pushdown.",
+      "dataEngineer": "Uses DuckDB for fast local/CI validation, ClickHouse Materialized Views for serving, and Trino for cross-source federation.",
+      "steward": "Tracks unified access control across federated Trino catalogs and analytical serving tiers.",
+      "businessAnalyst": "Gets sub-second dashboards and interactive cross-source SQL exploration without copying data unnecessarily."
+    },
+    "technicalMechanisms": [
+      "Zero-copy Apache Arrow IPC memory sharing in DuckDB",
+      "ClickHouse MergeTree sparse primary index (`index_granularity = 8192`)",
+      "Trino distributed Coordinator/Worker MPP execution with connector predicate pushdown"
+    ],
+    "failureModesAndTriage": [
+      "Trino Query Fails OOM on Giant Join: Broadcast join or skew exceeds worker memory; enable spilling or pre-aggregate upstream.",
+      "ClickHouse Slow Point Lookup / Too Many Parts: Poor `ORDER BY` key or excessive small inserts; batch inserts and align sort key with filter predicates."
+    ],
+    "governanceAndCompliance": [
+      "Read-only federated SQL prevents accidental mutations on operational source systems",
+      "Column-level RBAC enforced via Trino Ranger/OPA or serving-layer views"
+    ],
+    "docLink": "https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/mergetree"
   }
 ];

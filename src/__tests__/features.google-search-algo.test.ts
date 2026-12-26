@@ -50,7 +50,7 @@ describe("Google-Grade Universal Search Algorithm", () => {
 
     const mindmap = detectNavigationalIntent("concept mindmap");
     expect(mindmap).not.toBeNull();
-    expect(mindmap?.href).toBe("/mindmap");
+    expect(mindmap?.href).toBe("/concepts?view=mindmap");
 
     const dbx = detectNavigationalIntent("databricks coding");
     expect(dbx).not.toBeNull();

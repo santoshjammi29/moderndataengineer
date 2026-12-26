@@ -31,7 +31,7 @@ export default function GovernancePage() {
         secondaryLabel="Security Hub"
         kpis={[
           { label: "Gov Concepts", value: String(items.length) },
-          { label: "Whiteboards", value: "3" },
+          { label: "Whiteboards", value: "5" },
           { label: "JSON Mentions", value: "5,263" },
           { label: "Regulations", value: "BCBS 239 · GDPR" },
         ]}
@@ -62,6 +62,8 @@ export default function GovernancePage() {
           { id: "unity_catalog_architecture", title: "Unity Catalog Architecture", note: "3-level namespace, metastore, external locations, and lineage." },
           { id: "purview_governance_catalog", title: "Microsoft Purview Governance", note: "Enterprise catalog, scanning, sensitivity labels, and policies." },
           { id: "lakehouse_access_masking_lifecycle_architecture", title: "Access & Masking Lifecycle", note: "End-to-end authentication, RBAC, RLS, and audit flow." },
+          { id: "snowflake-snowpark-finops-governance", title: "Snowflake Horizon Governance & FinOps", note: "Tag-based Dynamic Masking, Row Access Policies, and Snowpark sandbox." },
+          { id: "adls-gen2-throughput-throttling-security", title: "ADLS Gen2 Zero-Trust Network & Identity", note: "Private Endpoints (dfs), Entra OAuth2, SharedKey disabled, and CMK." },
         ]}
         resources={[
           { kind: "Official Docs", label: "Databricks Unity Catalog", href: "https://docs.databricks.com/en/data-governance/unity-catalog/index.html" },

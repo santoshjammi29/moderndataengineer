@@ -44,14 +44,14 @@ describe("Consolidated Stages, Code Practice, and Clubbed Redirects Verification
         (i) => i.href === "/stages"
       );
       expect(stagesNav).toBeDefined();
-      expect(stagesNav?.label).toBe("Learning Stages");
+      expect(stagesNav?.label).toBe("Mastery & Stages");
       expect(stagesNav?.subItems?.length).toBe(3);
 
       const stagesFlat = ALL_FLAT_PAGES_AND_SUBPAGES.find(
         (p) => p.href === "/stages"
       );
       expect(stagesFlat).toBeDefined();
-      expect(stagesFlat?.category).toBe("1 · Learn");
+      expect(stagesFlat?.category).toBe("1 · Learn & Roadmaps");
     });
 
     it("defaults to mastery tab when search params are empty on /stages", () => {

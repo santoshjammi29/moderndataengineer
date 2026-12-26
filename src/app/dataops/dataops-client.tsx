@@ -137,60 +137,60 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
   }, [initialData.lifecycleStages, activeStageNumber]);
 
   return (
-    <div className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6 py-3 sm:py-5">
-      {/* Compact Header Banner */}
-      <div className="relative overflow-hidden rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-3 sm:p-4 shadow-xs isolate mb-3">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div className="space-y-1 max-w-4xl 2xl:max-w-6xl">
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/20 text-[10px] font-semibold text-blue-400">
+    <div className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6 py-4 sm:py-6 space-y-4">
+      {/* Mineral Hero Banner */}
+      <header className="mineral-surface relative overflow-hidden rounded-2xl p-5 sm:p-6 shadow-xs isolate">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div className="space-y-1.5 max-w-4xl 2xl:max-w-6xl min-w-0">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/20 e-ink:bg-transparent e-ink:border-[#111111] e-ink:text-[#111111] text-[11px] font-semibold text-blue-600 dark:text-blue-400">
               <Workflow size={11} />
               <span>Enterprise DataOps &amp; Lifecycle Playbook · Big Data Architect Edition</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] break-words">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] text-balance [overflow-wrap:anywhere]">
               Tool Connectivity, CI/CD Alternatives &amp; E2E Lifecycle
             </h1>
-            <p className="text-xs text-[var(--muted-foreground)] leading-relaxed break-words">
+            <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed [overflow-wrap:anywhere]">
               Production-grade configs for ADF, Databricks, Airflow, dbt, SQL, and DevOps.
               Defend end-to-end big data architectures with battle-tested talking points and code templates.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-center">
-              <div className="text-sm sm:text-base font-bold text-blue-400 leading-none">{initialData.connectivity.length}</div>
-              <div className="text-[10px] text-[var(--muted-foreground)] font-medium mt-0.5">Configs</div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="mineral-well px-3 py-1.5 rounded-xl text-center">
+              <div className="text-sm sm:text-base font-bold text-blue-600 dark:text-blue-400 e-ink:text-[#111111] leading-none">{initialData.connectivity.length}</div>
+              <div className="text-[11px] text-[var(--muted-foreground)] font-medium mt-0.5">Configs</div>
             </div>
-            <div className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-center">
-              <div className="text-sm sm:text-base font-bold text-purple-400 leading-none">{initialData.cicdAlternatives.length}</div>
-              <div className="text-[10px] text-[var(--muted-foreground)] font-medium mt-0.5">CI/CD Paths</div>
+            <div className="mineral-well px-3 py-1.5 rounded-xl text-center">
+              <div className="text-sm sm:text-base font-bold text-purple-600 dark:text-purple-400 e-ink:text-[#111111] leading-none">{initialData.cicdAlternatives.length}</div>
+              <div className="text-[11px] text-[var(--muted-foreground)] font-medium mt-0.5">CI/CD Paths</div>
             </div>
-            <div className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-center">
-              <div className="text-sm sm:text-base font-bold text-emerald-400 leading-none">{initialData.lifecycleStages.length}</div>
-              <div className="text-[10px] text-[var(--muted-foreground)] font-medium mt-0.5">Stages</div>
+            <div className="mineral-well px-3 py-1.5 rounded-xl text-center">
+              <div className="text-sm sm:text-base font-bold text-emerald-600 dark:text-emerald-400 e-ink:text-[#111111] leading-none">{initialData.lifecycleStages.length}</div>
+              <div className="text-[11px] text-[var(--muted-foreground)] font-medium mt-0.5">Stages</div>
             </div>
           </div>
         </div>
-      </div>
+      </header>
 
       {/* DOUBLE-LINE TOP SLICERS & FILTERS DECK */}
-      <div className="space-y-2 p-2.5 sm:p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] shadow-xs mb-3">
+      <div className="mineral-well space-y-2.5 p-3 sm:p-3.5 rounded-xl shadow-xs">
         {/* Ordered DataOps Tabs: Delivery lifecycle → Connections & secrets → CI/CD → Deployment flow → Recovery */}
-        <div className="flex items-center gap-1 overflow-x-auto scrollbar-none p-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] max-w-fit shadow-xs pb-0.5">
+        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] max-w-full shadow-xs">
           <button
             type="button"
             onClick={() => setTab("lifecycle")}
             className={cn(
-              "flex items-center gap-2 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 whitespace-nowrap cursor-pointer",
+              "flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 whitespace-nowrap cursor-pointer",
               currentTab === "lifecycle"
-                ? "bg-blue-700 text-white shadow-xs"
+                ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             )}
           >
             <Workflow size={14} />
             <span>1. Delivery Lifecycle</span>
             <span className={cn(
-              "text-[10px] px-1.5 py-0.2 rounded-full font-bold",
-              currentTab === "lifecycle" ? "bg-white/20 text-white" : "bg-[var(--surface-3)] text-[var(--muted-foreground)]"
+              "text-[11px] px-1.5 py-0.5 rounded-full font-bold",
+              currentTab === "lifecycle" ? "bg-white/20 text-white" : "bg-[var(--surface-3)] text-[var(--muted-foreground)] e-ink:bg-[#eeebe3] e-ink:text-[#111111]"
             )}>
               {initialData.lifecycleStages.length} Stages
             </span>
@@ -200,17 +200,17 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
             type="button"
             onClick={() => setTab("connectivity")}
             className={cn(
-              "flex items-center gap-2 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 whitespace-nowrap cursor-pointer",
+              "flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 whitespace-nowrap cursor-pointer",
               currentTab === "connectivity"
-                ? "bg-blue-700 text-white shadow-xs"
+                ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             )}
           >
             <Network size={14} />
             <span>2. Connections &amp; Secrets</span>
             <span className={cn(
-              "text-[10px] px-1.5 py-0.2 rounded-full font-bold",
-              currentTab === "connectivity" ? "bg-white/20 text-white" : "bg-[var(--surface-3)] text-[var(--muted-foreground)]"
+              "text-[11px] px-1.5 py-0.5 rounded-full font-bold",
+              currentTab === "connectivity" ? "bg-white/20 text-white" : "bg-[var(--surface-3)] text-[var(--muted-foreground)] e-ink:bg-[#eeebe3] e-ink:text-[#111111]"
             )}>
               {initialData.connectivity.length}
             </span>
@@ -220,17 +220,17 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
             type="button"
             onClick={() => setTab("cicd")}
             className={cn(
-              "flex items-center gap-2 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 whitespace-nowrap cursor-pointer",
+              "flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 whitespace-nowrap cursor-pointer",
               currentTab === "cicd"
-                ? "bg-blue-700 text-white shadow-xs"
+                ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             )}
           >
             <GitBranch size={14} />
             <span>3. CI/CD</span>
             <span className={cn(
-              "text-[10px] px-1.5 py-0.2 rounded-full font-bold",
-              currentTab === "cicd" ? "bg-white/20 text-white" : "bg-[var(--surface-3)] text-[var(--muted-foreground)]"
+              "text-[11px] px-1.5 py-0.5 rounded-full font-bold",
+              currentTab === "cicd" ? "bg-white/20 text-white" : "bg-[var(--surface-3)] text-[var(--muted-foreground)] e-ink:bg-[#eeebe3] e-ink:text-[#111111]"
             )}>
               {initialData.cicdAlternatives.length}
             </span>
@@ -240,9 +240,9 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
             type="button"
             onClick={() => setTab("diagram")}
             className={cn(
-              "flex items-center gap-2 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 whitespace-nowrap cursor-pointer",
+              "flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 whitespace-nowrap cursor-pointer",
               currentTab === "diagram"
-                ? "bg-blue-700 text-white shadow-xs"
+                ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             )}
           >
@@ -254,9 +254,9 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
             type="button"
             onClick={() => setTab("recovery")}
             className={cn(
-              "flex items-center gap-2 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 whitespace-nowrap cursor-pointer",
+              "flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 whitespace-nowrap cursor-pointer",
               currentTab === "recovery"
-                ? "bg-emerald-700 text-white shadow-xs"
+                ? "bg-emerald-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             )}
           >
@@ -266,7 +266,7 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
         </div>
 
         {/* LINE 2: SEARCH INPUT + TAB-SPECIFIC FILTER CHIPS + RESULT COUNTER */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1 border-t border-[var(--border)]">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-2 border-t border-[var(--border)]">
           <div className="relative flex-1">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
             <input
@@ -280,7 +280,7 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
                   ? "Search CI/CD patterns (e.g. Databricks Asset Bundles, Git-Sync, Slim CI)..."
                   : "Search lifecycle stages, deliverables, failure modes, or interview scripts..."
               }
-              className="w-full pl-9 pr-12 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs sm:text-sm text-[var(--foreground)] placeholder-[var(--muted-foreground)] outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20 transition-all"
+              className="w-full pl-9 pr-12 py-1.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] text-xs sm:text-sm text-[var(--foreground)] placeholder-[var(--muted-foreground)] outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/20 transition-all"
             />
             {searchQuery && (
               <button
@@ -292,7 +292,7 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0 overflow-x-auto scrollbar-none">
+          <div className="flex items-center gap-1.5 shrink-0">
             {currentTab === "connectivity" && (
               <span className="text-[11px] text-[var(--muted-foreground)] whitespace-nowrap pl-1">
                 <strong className="text-[var(--foreground)]">{filteredConnectivity.length}</strong> of {initialData.connectivity.length} configs
@@ -328,7 +328,7 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
               return (
                 <div
                   key={item.id}
-                  className="rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-xs transition-all duration-150 overflow-hidden"
+                  className="mineral-card rounded-2xl transition-all duration-150 overflow-hidden"
                 >
                   {/* Card Header */}
                   <div
@@ -336,27 +336,27 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
                     className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 sm:px-4 cursor-pointer hover:bg-[var(--surface-2)] transition-colors select-none"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0 text-blue-400">
+                      <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 e-ink:bg-[#eeebe3] e-ink:border-[#111111] e-ink:text-[#111111] flex items-center justify-center shrink-0 text-blue-600 dark:text-blue-400">
                         <Network size={16} />
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="text-sm font-bold text-[var(--foreground)] break-words">
-                            {item.sourceTool} <span className="text-blue-400">⟷</span> {item.targetTool}
+                          <h3 className="text-sm font-bold text-[var(--foreground)] [overflow-wrap:anywhere]">
+                            {item.sourceTool} <span className="text-blue-500 dark:text-blue-400 e-ink:text-[#111111]">⟷</span> {item.targetTool}
                           </h3>
                           <span
                             className={cn(
-                              "text-[10px] font-semibold px-2 py-0.5 rounded-full border",
+                              "text-[11px] font-semibold px-2 py-0.5 rounded-full border e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]",
                               item.authMethod === "OAuth M2M" || item.authMethod === "Workload Identity (OIDC)"
-                                ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                                ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20"
                                 : item.authMethod === "Managed Identity"
-                                ? "bg-blue-500/10 text-blue-400 border-blue-500/20"
-                                : "bg-purple-500/10 text-purple-400 border-purple-500/20"
+                                ? "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/20"
+                                : "bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/20"
                             )}
                           >
                             {item.authMethod}
                           </span>
-                          <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[var(--surface-3)] text-[var(--muted-foreground)] border border-[var(--border)]">
+                          <span className="text-[11px] font-medium px-1.5 py-0.5 rounded bg-[var(--surface-3)] text-[var(--muted-foreground)] border border-[var(--border)]">
                             {item.securityLevel}
                           </span>
                         </div>
@@ -399,7 +399,7 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
                               e.stopPropagation();
                               handleCopy(item.configSnippet, item.id);
                             }}
-                            className="flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-[var(--surface-3)] hover:bg-[var(--surface-1)] text-[var(--foreground)] border border-[var(--border)] transition-colors"
+                            className="flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-[var(--surface-3)] hover:bg-[var(--surface-1)] text-[var(--foreground)] border border-[var(--border)] transition-colors cursor-pointer"
                           >
                             {copiedId === item.id ? (
                               <>
@@ -465,10 +465,10 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
                       </div>
 
                       {/* Architectural Interview Defense Tip */}
-                      <div className="p-3 rounded-lg border border-blue-500/30 bg-blue-500/5 text-xs text-blue-300 flex items-start gap-2.5">
-                        <Lightbulb size={16} className="text-blue-400 shrink-0 mt-0.5" />
+                      <div className="p-3 rounded-lg border border-blue-500/30 bg-blue-500/5 e-ink:bg-[#eeebe3] e-ink:border-[#111111] text-xs text-blue-700 dark:text-blue-300 e-ink:text-[#111111] flex items-start gap-2.5">
+                        <Lightbulb size={16} className="text-blue-500 dark:text-blue-400 e-ink:text-[#111111] shrink-0 mt-0.5" />
                         <div>
-                          <span className="font-bold text-blue-200 uppercase text-[10px] tracking-wider block">
+                          <span className="font-bold text-blue-800 dark:text-blue-200 e-ink:text-[#111111] uppercase text-[11px] tracking-wider block">
                             Architectural Interview Defense Soundbite
                           </span>
                           <p className="text-xs text-[var(--foreground)] mt-0.5 leading-relaxed italic">
@@ -499,7 +499,7 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
               return (
                 <div
                   key={item.id}
-                  className="rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-xs transition-all duration-150 overflow-hidden"
+                  className="mineral-card rounded-2xl shadow-xs transition-all duration-150 overflow-hidden"
                 >
                   {/* Card Header */}
                   <div
@@ -507,21 +507,21 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
                     className="p-3 sm:p-4 cursor-pointer hover:bg-[var(--surface-2)] transition-colors select-none"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shrink-0 text-purple-400">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-8 h-8 rounded-lg bg-purple-500/10 border border-purple-500/20 e-ink:bg-[#eeebe3] e-ink:border-[#111111] e-ink:text-[#111111] flex items-center justify-center shrink-0 text-purple-600 dark:text-purple-400">
                           <GitBranch size={16} />
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <h3 className="text-sm font-bold text-[var(--foreground)] break-words">
+                            <h3 className="text-sm font-bold text-[var(--foreground)] [overflow-wrap:anywhere]">
                               {item.name}
                             </h3>
-                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-700 dark:text-purple-400 border border-purple-500/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]">
                               {item.category}
                             </span>
                           </div>
-                          <div className="flex items-center gap-2 text-xs text-[var(--muted-foreground)] mt-0.5">
-                            <span className="text-emerald-400 font-medium">
+                          <div className="flex items-center gap-2 flex-wrap text-xs text-[var(--muted-foreground)] mt-0.5">
+                            <span className="text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] font-medium">
                               Target: {item.recommendedApproach}
                             </span>
                             <span>vs</span>
@@ -533,12 +533,12 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
                       </div>
 
                       {/* Performance & Cost Pill Indicators */}
-                      <div className="flex items-center gap-2 self-end sm:self-center shrink-0 text-[10px]">
-                        <span className="flex items-center gap-1 px-2 py-0.5 rounded bg-[var(--surface-3)] text-blue-400 border border-[var(--border)]">
+                      <div className="flex items-center gap-2 self-end sm:self-center shrink-0 text-[11px]">
+                        <span className="flex items-center gap-1 px-2 py-0.5 rounded bg-[var(--surface-3)] text-blue-600 dark:text-blue-400 e-ink:text-[#111111] border border-[var(--border)]">
                           <Clock size={11} />
                           {item.speedRating}
                         </span>
-                        <span className="flex items-center gap-1 px-2 py-0.5 rounded bg-[var(--surface-3)] text-emerald-400 border border-[var(--border)]">
+                        <span className="flex items-center gap-1 px-2 py-0.5 rounded bg-[var(--surface-3)] text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] border border-[var(--border)]">
                           <DollarSign size={11} />
                           {item.costEfficiency}
                         </span>
@@ -600,7 +600,7 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
                           </span>
                           <button
                             onClick={() => handleCopy(item.workflowYaml, item.id)}
-                            className="flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-[var(--surface-3)] hover:bg-[var(--surface-1)] text-[var(--foreground)] border border-[var(--border)] transition-colors"
+                            className="flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-[var(--surface-3)] hover:bg-[var(--surface-1)] text-[var(--foreground)] border border-[var(--border)] transition-colors cursor-pointer"
                           >
                             {copiedId === item.id ? (
                               <>
@@ -647,10 +647,10 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
                       </div>
 
                       {/* Interview Soundbite */}
-                      <div className="p-3 rounded-lg border border-purple-500/30 bg-purple-500/5 text-xs text-purple-300 flex items-start gap-2.5">
-                        <Lightbulb size={16} className="text-purple-400 shrink-0 mt-0.5" />
+                      <div className="p-3 rounded-lg border border-purple-500/30 bg-purple-500/5 e-ink:bg-[#eeebe3] e-ink:border-[#111111] text-xs text-purple-700 dark:text-purple-300 e-ink:text-[#111111] flex items-start gap-2.5">
+                        <Lightbulb size={16} className="text-purple-600 dark:text-purple-400 e-ink:text-[#111111] shrink-0 mt-0.5" />
                         <div>
-                          <span className="font-bold text-purple-200 uppercase text-[10px] tracking-wider block">
+                          <span className="font-bold text-purple-800 dark:text-purple-200 e-ink:text-[#111111] uppercase text-[11px] tracking-wider block">
                             How to Explain in an Architectural Interview
                           </span>
                           <p className="text-xs text-[var(--foreground)] mt-0.5 leading-relaxed italic">
@@ -673,14 +673,14 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
       {currentTab === "lifecycle" && (
         <div className="space-y-4">
           {/* Mode Switcher: 360° SDLC vs Classic 6-Stage */}
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] overflow-x-auto scrollbar-none max-w-fit shadow-xs">
+          <div className="mineral-well flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl max-w-full shadow-xs">
             <button
               type="button"
               onClick={() => setLifecycleViewMode("sdlc152")}
               className={cn(
-                "flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap",
+                "flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0",
                 lifecycleViewMode === "sdlc152"
-                  ? "bg-blue-600 text-white shadow-xs font-semibold"
+                  ? "bg-blue-700 text-white shadow-xs font-semibold e-ink:bg-[#111111] e-ink:text-white"
                   : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
@@ -691,9 +691,9 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
               type="button"
               onClick={() => setLifecycleViewMode("classic")}
               className={cn(
-                "flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap",
+                "flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0",
                 lifecycleViewMode === "classic"
-                  ? "bg-purple-600 text-white shadow-xs font-semibold"
+                  ? "bg-purple-700 text-white shadow-xs font-semibold e-ink:bg-[#111111] e-ink:text-white"
                   : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
@@ -715,28 +715,28 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
                   key={stage.stageNumber}
                   onClick={() => setActiveStageNumber(stage.stageNumber)}
                   className={cn(
-                    "flex flex-col items-start p-2.5 rounded-xl border text-left transition-all duration-150 relative",
+                    "flex flex-col items-start p-2.5 rounded-xl border text-left transition-all duration-150 relative cursor-pointer",
                     isActive
-                      ? "bg-blue-600/10 border-blue-500 text-blue-400 shadow-xs"
-                      : "bg-[var(--surface-2)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--border-hover)] hover:text-[var(--foreground)]"
+                      ? "mineral-well bg-blue-600/10 border-blue-500 text-blue-700 dark:text-blue-400 e-ink:!border-[#111111] e-ink:!text-[#111111] shadow-xs"
+                      : "mineral-card text-[var(--muted-foreground)] hover:border-[var(--border-hover)] hover:text-[var(--foreground)]"
                   )}
                 >
                   <div className="flex items-center justify-between w-full mb-1">
                     <span
                       className={cn(
-                        "text-[10px] font-bold px-1.5 py-0.2 rounded-full",
+                        "text-[11px] font-bold px-1.5 py-0.5 rounded-full",
                         isActive
-                          ? "bg-blue-500 text-white"
+                          ? "bg-blue-700 text-white e-ink:bg-[#111111] e-ink:text-white"
                           : "bg-[var(--surface-3)] text-[var(--muted-foreground)]"
                       )}
                     >
                       Stage {stage.stageNumber}
                     </span>
-                    <span className="text-[10px] text-[var(--muted-foreground)]">
+                    <span className="text-[11px] text-[var(--muted-foreground)]">
                       {stage.phase.split("&")[0]}
                     </span>
                   </div>
-                  <div className="text-xs font-bold break-words w-full text-[var(--foreground)]">
+                  <div className="text-xs font-bold [overflow-wrap:anywhere] w-full text-[var(--foreground)]">
                     {stage.stageName.split(":")[0]}
                   </div>
                 </button>
@@ -745,22 +745,22 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
           </div>
 
           {/* Active Stage Detailed Breakdown */}
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-4">
+          <div className="mineral-surface rounded-2xl p-4 sm:p-5 space-y-4">
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2 mb-1">
+                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]">
                     Stage {activeStage.stageNumber}: {activeStage.phase}
                   </span>
                   <span className="text-xs text-[var(--muted-foreground)]">
                     Primary Tools: {activeStage.primaryTools.join(", ")}
                   </span>
                 </div>
-                <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] break-words">
+                <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] [overflow-wrap:anywhere]">
                   {activeStage.stageName}
                 </h2>
-                <p className="text-xs text-[var(--muted-foreground)] mt-0.5 break-words">
+                <p className="text-xs text-[var(--muted-foreground)] mt-0.5 [overflow-wrap:anywhere]">
                   {activeStage.objective}
                 </p>
               </div>
@@ -770,7 +770,7 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
                 <button
                   disabled={activeStageNumber === 1}
                   onClick={() => setActiveStageNumber((prev) => Math.max(1, prev - 1))}
-                  className="px-2.5 py-1 text-xs rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-[var(--foreground)] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[var(--surface-3)]"
+                  className="px-2.5 py-1 text-xs rounded-lg border border-[var(--border)] bg-[var(--surface-2)] text-[var(--foreground)] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[var(--surface-3)] whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   ← Previous
                 </button>
@@ -781,7 +781,7 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
                       Math.min(initialData.lifecycleStages.length, prev + 1)
                     )
                   }
-                  className="px-2.5 py-1 text-xs rounded-lg bg-blue-600 text-white font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-blue-700"
+                  className="px-2.5 py-1 text-xs rounded-lg bg-blue-700 text-white font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Next Stage →
                 </button>
@@ -814,15 +814,15 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
                 <div className="space-y-2">
                   {activeStage.concreteDeliverables.map((del, idx) => (
                     <div key={idx} className="p-2 rounded bg-[var(--surface-2)] border border-[var(--border)] text-[11px]">
-                      <div className="font-semibold text-emerald-400 break-words">{del.name}</div>
-                      <p className="text-[10px] text-[var(--muted-foreground)] mt-0.5 break-words">
+                      <div className="font-semibold text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] break-words">{del.name}</div>
+                      <p className="text-[11px] text-[var(--muted-foreground)] mt-0.5 break-words">
                         {del.description}
                       </p>
                       <div className="flex items-center gap-1 flex-wrap mt-1">
                         {del.artifacts.map((art, aIdx) => (
                           <span
                             key={aIdx}
-                            className="font-mono text-[9px] px-1 py-0.2 rounded bg-[var(--surface-3)] text-[var(--foreground)] border border-[var(--border)]"
+                            className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-[var(--surface-3)] text-[var(--foreground)] border border-[var(--border)]"
                           >
                             {art}
                           </span>
@@ -952,33 +952,33 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
                   </div>
 
                   {/* Indigo Card: Airflow */}
-                  <div className="p-3 rounded-xl border-2 border-indigo-500/50 bg-indigo-500/5 shadow-xs relative">
-                    <div className="text-[10px] font-bold text-indigo-400 uppercase tracking-wider">
+                  <div className="p-3 rounded-xl border-2 border-indigo-500/50 bg-indigo-500/5 e-ink:bg-[#ffffff] e-ink:border-[#111111] shadow-xs relative">
+                    <div className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 e-ink:text-[#111111] uppercase tracking-wider">
                       Master Orchestrator
                     </div>
                     <div className="text-sm font-bold text-[var(--foreground)] mt-0.5">
                       Apache Airflow
                     </div>
-                    <p className="text-[10px] text-[var(--muted-foreground)] mt-1">
+                    <p className="text-[11px] text-[var(--muted-foreground)] mt-1">
                       Cron DAGs, SLA Monitors, Deferrable Operators
                     </p>
-                    <div className="mt-2 text-[9px] font-mono bg-indigo-500/10 text-indigo-300 px-1.5 py-0.5 rounded border border-indigo-500/20">
+                    <div className="mt-2 text-[11px] font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 e-ink:bg-[#eeebe3] e-ink:text-[#111111] px-1.5 py-0.5 rounded border border-indigo-500/20 e-ink:border-[#111111]">
                       Git-Sync Sidecar (30s)
                     </div>
                   </div>
 
                   {/* Blue Card: ADF */}
-                  <div className="p-3 rounded-xl border-2 border-blue-500/50 bg-blue-500/5 shadow-xs relative">
-                    <div className="text-[10px] font-bold text-blue-500 uppercase tracking-wider">
+                  <div className="p-3 rounded-xl border-2 border-blue-500/50 bg-blue-500/5 e-ink:bg-[#ffffff] e-ink:border-[#111111] shadow-xs relative">
+                    <div className="text-[11px] font-bold text-blue-600 dark:text-blue-400 e-ink:text-[#111111] uppercase tracking-wider">
                       Batch Dispatcher
                     </div>
                     <div className="text-sm font-bold text-[var(--foreground)] mt-0.5">
                       Azure Data Factory
                     </div>
-                    <p className="text-[10px] text-[var(--muted-foreground)] mt-1">
+                    <p className="text-[11px] text-[var(--muted-foreground)] mt-1">
                       Managed VNet, Self-Hosted IR, Copy Activity
                     </p>
-                    <div className="mt-2 text-[9px] font-mono bg-blue-500/10 text-blue-400 px-1.5 py-0.5 rounded border border-blue-500/20">
+                    <div className="mt-2 text-[11px] font-mono bg-blue-500/10 text-blue-700 dark:text-blue-400 e-ink:bg-[#eeebe3] e-ink:text-[#111111] px-1.5 py-0.5 rounded border border-blue-500/20 e-ink:border-[#111111]">
                       Managed Identity (Zero PAT)
                     </div>
                   </div>
@@ -991,30 +991,30 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
                   </div>
 
                   {/* Amber Card: ADLS Bronze */}
-                  <div className="p-3 rounded-xl border-2 border-amber-500/50 bg-amber-500/5 shadow-xs relative">
-                    <div className="text-[10px] font-bold text-amber-500 uppercase tracking-wider">
+                  <div className="p-3 rounded-xl border-2 border-amber-500/50 bg-amber-500/5 e-ink:bg-[#ffffff] e-ink:border-[#111111] shadow-xs relative">
+                    <div className="text-[11px] font-bold text-amber-700 dark:text-amber-400 e-ink:text-[#111111] uppercase tracking-wider">
                       Immutable Lake
                     </div>
                     <div className="text-sm font-bold text-[var(--foreground)] mt-0.5">
                       ADLS Gen2 (Bronze)
                     </div>
-                    <p className="text-[10px] text-[var(--muted-foreground)] mt-1">
+                    <p className="text-[11px] text-[var(--muted-foreground)] mt-1">
                       Raw JSON, CSV, CDC events + Ingestion Metadata
                     </p>
-                    <div className="mt-2 text-[9px] font-mono bg-amber-500/10 text-amber-400 px-1.5 py-0.5 rounded border border-amber-500/20">
+                    <div className="mt-2 text-[11px] font-mono bg-amber-500/10 text-amber-800 dark:text-amber-400 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] px-1.5 py-0.5 rounded border border-amber-500/20 e-ink:!border-[#111111]">
                       _rescued_data enabled
                     </div>
                   </div>
 
                   {/* Indigo Card: Databricks Auto Loader */}
-                  <div className="p-3 rounded-xl border-2 border-indigo-500/50 bg-indigo-500/5 shadow-xs relative">
-                    <div className="text-[10px] font-bold text-indigo-400 uppercase tracking-wider">
+                  <div className="p-3 rounded-xl border-2 border-indigo-500/50 bg-indigo-500/5 e-ink:bg-[#ffffff] e-ink:border-[#111111] shadow-xs relative">
+                    <div className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 e-ink:text-[#111111] uppercase tracking-wider">
                       Streaming Ingest
                     </div>
                     <div className="text-sm font-bold text-[var(--foreground)] mt-0.5">
                       Databricks Auto Loader
                     </div>
-                    <p className="text-[10px] text-[var(--muted-foreground)] mt-1">
+                    <p className="text-[11px] text-[var(--muted-foreground)] mt-1">
                       cloudFiles, Incremental Schema Evolution
                     </p>
                   </div>
@@ -1027,30 +1027,30 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
                   </div>
 
                   {/* Indigo Card: Databricks Spark */}
-                  <div className="p-3 rounded-xl border-2 border-indigo-500/50 bg-indigo-500/5 shadow-xs relative">
-                    <div className="text-[10px] font-bold text-indigo-400 uppercase tracking-wider">
+                  <div className="p-3 rounded-xl border-2 border-indigo-500/50 bg-indigo-500/5 e-ink:bg-[#ffffff] e-ink:border-[#111111] shadow-xs relative">
+                    <div className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 e-ink:text-[#111111] uppercase tracking-wider">
                       Transformation Engine
                     </div>
                     <div className="text-sm font-bold text-[var(--foreground)] mt-0.5">
                       Databricks (Photon Engine)
                     </div>
-                    <p className="text-[10px] text-[var(--muted-foreground)] mt-1">
+                    <p className="text-[11px] text-[var(--muted-foreground)] mt-1">
                       PySpark MERGE INTO, Deduplication, DLT Expectations
                     </p>
-                    <div className="mt-2 text-[9px] font-mono bg-indigo-500/10 text-indigo-300 px-1.5 py-0.5 rounded border border-indigo-500/20">
+                    <div className="mt-2 text-[11px] font-mono bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 e-ink:bg-[#eeebe3] e-ink:text-[#111111] px-1.5 py-0.5 rounded border border-indigo-500/20 e-ink:border-[#111111]">
                       DABs Deployment (databricks.yml)
                     </div>
                   </div>
 
                   {/* Purple Card: Data Quality & Tests */}
-                  <div className="p-3 rounded-xl border-2 border-purple-500/50 bg-purple-500/5 shadow-xs relative">
-                    <div className="text-[10px] font-bold text-purple-500 uppercase tracking-wider">
+                  <div className="p-3 rounded-xl border-2 border-purple-500/50 bg-purple-500/5 e-ink:bg-[#ffffff] e-ink:border-[#111111] shadow-xs relative">
+                    <div className="text-[11px] font-bold text-purple-600 dark:text-purple-400 e-ink:text-[#111111] uppercase tracking-wider">
                       Quality Gate
                     </div>
                     <div className="text-sm font-bold text-[var(--foreground)] mt-0.5">
                       dbt Tests & Quarantine
                     </div>
-                    <p className="text-[10px] text-[var(--muted-foreground)] mt-1">
+                    <p className="text-[11px] text-[var(--muted-foreground)] mt-1">
                       Uniqueness, FK integrity, Quarantine routing
                     </p>
                   </div>
@@ -1063,30 +1063,30 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
                   </div>
 
                   {/* Purple Card: Unity Catalog */}
-                  <div className="p-3 rounded-xl border-2 border-purple-500/50 bg-purple-500/5 shadow-xs relative">
-                    <div className="text-[10px] font-bold text-purple-500 uppercase tracking-wider">
+                  <div className="p-3 rounded-xl border-2 border-purple-500/50 bg-purple-500/5 e-ink:bg-[#ffffff] e-ink:border-[#111111] shadow-xs relative">
+                    <div className="text-[11px] font-bold text-purple-600 dark:text-purple-400 e-ink:text-[#111111] uppercase tracking-wider">
                       Central Metastore
                     </div>
                     <div className="text-sm font-bold text-[var(--foreground)] mt-0.5">
                       Unity Catalog
                     </div>
-                    <p className="text-[10px] text-[var(--muted-foreground)] mt-1">
+                    <p className="text-[11px] text-[var(--muted-foreground)] mt-1">
                       3-Level Namespace, Column Masking, End-to-End Lineage
                     </p>
-                    <div className="mt-2 text-[9px] font-mono bg-purple-500/10 text-purple-400 px-1.5 py-0.5 rounded border border-purple-500/20">
+                    <div className="mt-2 text-[11px] font-mono bg-purple-500/10 text-purple-700 dark:text-purple-400 e-ink:bg-[#eeebe3] e-ink:text-[#111111] px-1.5 py-0.5 rounded border border-purple-500/20 e-ink:border-[#111111]">
                       dev / staging / prod catalogs
                     </div>
                   </div>
 
                   {/* Purple Card: Key Vault */}
-                  <div className="p-3 rounded-xl border-2 border-purple-500/50 bg-purple-500/5 shadow-xs relative">
-                    <div className="text-[10px] font-bold text-purple-500 uppercase tracking-wider">
+                  <div className="p-3 rounded-xl border-2 border-purple-500/50 bg-purple-500/5 e-ink:bg-[#ffffff] e-ink:border-[#111111] shadow-xs relative">
+                    <div className="text-[11px] font-bold text-purple-600 dark:text-purple-400 e-ink:text-[#111111] uppercase tracking-wider">
                       Secret Management
                     </div>
                     <div className="text-sm font-bold text-[var(--foreground)] mt-0.5">
                       Azure Key Vault
                     </div>
-                    <p className="text-[10px] text-[var(--muted-foreground)] mt-1">
+                    <p className="text-[11px] text-[var(--muted-foreground)] mt-1">
                       Zero static secrets, OIDC Workload Identity, RBAC
                     </p>
                   </div>
@@ -1099,30 +1099,30 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
                   </div>
 
                   {/* Green Card: Delta Lake Gold */}
-                  <div className="p-3 rounded-xl border-2 border-emerald-500/50 bg-emerald-500/5 shadow-xs relative">
-                    <div className="text-[10px] font-bold text-emerald-500 uppercase tracking-wider">
+                  <div className="p-3 rounded-xl border-2 border-emerald-500/50 bg-emerald-500/5 e-ink:bg-[#ffffff] e-ink:border-[#111111] shadow-xs relative">
+                    <div className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] uppercase tracking-wider">
                       Curated Marts
                     </div>
                     <div className="text-sm font-bold text-[var(--foreground)] mt-0.5">
                       Gold Delta Tables
                     </div>
-                    <p className="text-[10px] text-[var(--muted-foreground)] mt-1">
+                    <p className="text-[11px] text-[var(--muted-foreground)] mt-1">
                       Kimball Star Schema, Liquid Clustering, V-Order
                     </p>
-                    <div className="mt-2 text-[9px] font-mono bg-emerald-500/10 text-emerald-400 px-1.5 py-0.5 rounded border border-emerald-500/20">
+                    <div className="mt-2 text-[11px] font-mono bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 e-ink:bg-[#eeebe3] e-ink:text-[#111111] px-1.5 py-0.5 rounded border border-emerald-500/20 e-ink:border-[#111111]">
                       Time Travel & Deep Clone DR
                     </div>
                   </div>
 
                   {/* Green Card: Power BI */}
-                  <div className="p-3 rounded-xl border-2 border-emerald-500/50 bg-emerald-500/5 shadow-xs relative">
-                    <div className="text-[10px] font-bold text-emerald-500 uppercase tracking-wider">
+                  <div className="p-3 rounded-xl border-2 border-emerald-500/50 bg-emerald-500/5 e-ink:bg-[#ffffff] e-ink:border-[#111111] shadow-xs relative">
+                    <div className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] uppercase tracking-wider">
                       Direct Lake BI
                     </div>
                     <div className="text-sm font-bold text-[var(--foreground)] mt-0.5">
                       Power BI & Fabric
                     </div>
-                    <p className="text-[10px] text-[var(--muted-foreground)] mt-1">
+                    <p className="text-[11px] text-[var(--muted-foreground)] mt-1">
                       Zero-copy memory mapped queries directly over Delta Parquet
                     </p>
                   </div>
@@ -1143,7 +1143,7 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     onClick={() => setTab("cicd")}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white text-white font-semibold text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                   >
                     <span>View CI/CD YAML Pipelines</span>
                     <ArrowRight size={13} />
@@ -1158,7 +1158,7 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
       {/* TAB 5: RECOVERY & BREAKING SCHEMA CHANGE WALKTHROUGH */}
       {currentTab === "recovery" && (
         <section aria-labelledby="dataops-recovery-heading" className="space-y-4">
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] p-4 sm:p-5 space-y-3">
+          <div className="mineral-surface rounded-2xl p-5 sm:p-6 space-y-3">
             <h2 id="dataops-recovery-heading" className="text-base sm:text-lg font-bold text-[var(--foreground)]">
               Breaking Schema Change Walkthrough: PR → Rollout → Failed Consumer → Repair → Rollback
             </h2>
@@ -1195,12 +1195,12 @@ export function DataOpsClient({ initialData }: DataOpsClientProps) {
                   command: "MERGE INTO gold.orders t USING stg_repaired s ON t.order_id = s.order_id WHEN MATCHED THEN UPDATE SET *",
                 },
               ].map((s) => (
-                <div key={s.step} className="p-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] flex flex-col justify-between space-y-2">
+                <div key={s.step} className="mineral-well p-3.5 rounded-xl flex flex-col justify-between space-y-2">
                   <div className="space-y-1">
                     <h3 className="text-xs font-bold text-[var(--foreground)]">{s.step}</h3>
                     <p className="text-[11px] text-[var(--muted-foreground)] leading-relaxed">{s.detail}</p>
                   </div>
-                  <pre className="p-2 rounded-lg bg-[var(--surface-1)] border border-[var(--border)] text-[10px] font-mono overflow-x-auto text-[var(--foreground)]">
+                  <pre className="p-2 rounded-lg bg-[var(--surface-1)] border border-[var(--border)] text-[11px] font-mono overflow-x-auto text-[var(--foreground)]">
                     {s.command}
                   </pre>
                 </div>

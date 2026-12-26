@@ -11,7 +11,7 @@
 
 ## Run the contributor checks
 
-Use the Node version in [CI](.github/workflows/ci.yml). From the repository root:
+Use the Node version in [CI/CD](.github/workflows/ci-cd.yml). From the repository root:
 
 ```sh
 npm ci

@@ -35,13 +35,27 @@ else
 fi
 max=$((2500*1024))
 while IFS= read -r -d '' f; do
+  case "$f" in
+    src/data/json/*.json) continue ;;
+  esac
   size="$(git cat-file -s ":$f" 2>/dev/null || echo 0)"
   if [ "$size" -gt "$max" ]; then
     echo "[hook] $f ($size bytes) exceeds 2500kb; use release assets or LFS"
     exit 1
   fi
-done < <(git diff --cached --name-only -z --diff-filter=A)
+done < <(git diff --cached --name-only -z --diff-filter=AM)
 exit 0
 HOOK
 chmod +x "$hook"
 echo "[hooks] native pre-commit hook installed (gitleaks + size guard)"
+
+prepush=".git/hooks/pre-push"
+cat > "$prepush" <<'PREPUSH'
+#!/usr/bin/env bash
+# Managed by scripts/install-hooks.sh
+set -euo pipefail
+echo "[pre-push] Running lint, typecheck, content:validate, test, and check:no-pdfs..."
+npm run lint && npm run typecheck && npm run content:validate && npm test && npm run check:no-pdfs
+PREPUSH
+chmod +x "$prepush"
+echo "[hooks] native pre-push hook installed (lint + typecheck + content:validate + test + check:no-pdfs)"

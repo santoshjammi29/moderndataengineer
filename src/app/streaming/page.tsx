@@ -33,7 +33,7 @@ export default function StreamingPage() {
         secondaryLabel="Architecture Hub"
         kpis={[
           { label: "Streaming Concepts", value: String(items.length) },
-          { label: "Whiteboards", value: "5" },
+          { label: "Whiteboards", value: "4" },
           { label: "Track Words", value: "58.5K" },
           { label: "Case Study", value: "docs/04.md" },
         ]}
@@ -50,6 +50,7 @@ export default function StreamingPage() {
           { id: "kafka_event_streaming_pipeline", title: "Kafka Event Streaming Pipeline", note: "Partitions, producers, consumer groups, and retention." },
           { id: "flink_stateful_streaming_architecture", title: "Flink Stateful Streaming", note: "RocksDB state store, checkpoint barriers, and recovery." },
           { id: "cdc_debezium_lakehouse_pipeline", title: "CDC Debezium to Lakehouse", note: "Ordered change capture and Bronze-to-Silver MERGE." },
+          { id: "snowflake-snowpipe-dynamic-tables-iceberg", title: "Snowflake Snowpipe Streaming & Dynamic Tables", note: "Sub-second row push API, TARGET_LAG incremental refresh, and Iceberg." },
         ]}
         conceptsHeading="Streaming Concepts"
         items={items}

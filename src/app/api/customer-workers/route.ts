@@ -222,7 +222,9 @@ export async function GET() {
   } catch (error) {
     console.error("Unable to list customer Worker deployments", error);
     return json({
-      error: error instanceof Error ? error.message : "Unable to list Worker deployments.",
+      error: error instanceof PlatformConfigurationError
+        ? error.message
+        : "Unable to list Worker deployments.",
     }, 503);
   }
 }
@@ -371,7 +373,9 @@ export async function DELETE(request: Request) {
   } catch (error) {
     console.error("Unable to delete customer Worker", error);
     return json({
-      error: error instanceof Error ? error.message : "Unable to delete Worker.",
+      error: error instanceof PlatformConfigurationError
+        ? error.message
+        : "Unable to delete Worker.",
     }, error instanceof PlatformConfigurationError ? 503 : 502);
   }
 }

@@ -223,11 +223,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/system-design",
-        destination: "/architecture?tab=scenarios",
-        permanent: true,
-      },
-      {
         source: "/runbooks",
         destination: "/cheat-sheet",
         permanent: true,

@@ -87,7 +87,7 @@ export function StagesClient() {
       name: "Foundations & Open Formats",
       level: "Associate Engineer",
       color: "emerald",
-      badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+      badgeColor: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]",
       description: "Master open columnar storage, ACID transactional logs, and fundamental distributed computing primitives.",
       topics: [
         "Parquet, ORC, Avro binary serialization formats",
@@ -105,7 +105,7 @@ export function StagesClient() {
       name: "Core Engineering & Distributed Pipelines",
       level: "Senior Data Engineer",
       color: "blue",
-      badgeColor: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+      badgeColor: "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]",
       description: "Design fault-tolerant batch and streaming pipelines, optimize execution engines, and implement dimensional modeling.",
       topics: [
         "Structured Streaming with checkpointing and state stores",
@@ -123,7 +123,7 @@ export function StagesClient() {
       name: "Advanced Distributed Patterns & Reliability",
       level: "Lead / Staff Engineer",
       color: "orange",
-      badgeColor: "bg-orange-500/10 text-orange-400 border-orange-500/20",
+      badgeColor: "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border-[#111111]",
       description: "Engineer high-scale memory tuning, adaptive query execution, cross-engine interoperability, and cost optimization.",
       topics: [
         "Tungsten execution engine, off-heap memory, and G1GC tuning",
@@ -141,7 +141,7 @@ export function StagesClient() {
       name: "Staff & Principal Lakehouse Architect",
       level: "Principal Architect",
       color: "purple",
-      badgeColor: "bg-purple-500/10 text-purple-400 border-purple-500/20",
+      badgeColor: "bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]",
       description: "Define global data strategy, cross-cloud governance, AI agent infrastructure, and enterprise data mesh topologies.",
       topics: [
         "Federated catalog architecture (Unity Catalog OSS & Apache Polaris)",
@@ -513,12 +513,12 @@ resources:
   ];
 
   return (
-    <div className="space-y-6 sm:space-y-8 pb-16 w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6">
-      {/* ─── Hero Header ─── */}
-      <div className="p-4 sm:p-6 rounded-2xl bg-[var(--surface-1)] dark:bg-gradient-to-r dark:from-purple-950/40 dark:via-blue-950/30 dark:to-[var(--surface-1)] border border-purple-500/20 shadow-xs relative overflow-hidden">
+    <div className="space-y-6 sm:space-y-8 pb-16 w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6 min-w-0">
+      {/* ─── Marble Hero Header ─── */}
+      <header className="mineral-surface rounded-2xl p-5 sm:p-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1.5 max-w-3xl 2xl:max-w-5xl 3xl:max-w-6xl">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-xs font-semibold text-purple-700 dark:text-purple-400">
+          <div className="space-y-2 max-w-3xl 2xl:max-w-5xl 3xl:max-w-6xl min-w-0">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-700 text-white text-xs font-semibold e-ink:bg-transparent e-ink:border e-ink:border-[#111111] e-ink:text-[#111111]">
               <Layers size={13} />
               <span>Unified Architecture &amp; Delivery Stages Hub</span>
             </div>
@@ -530,29 +530,29 @@ resources:
             </p>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0 flex-wrap">
-            <div className="px-3 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-center">
-              <div className="text-base font-bold text-purple-400 leading-none">4 Stages</div>
-              <div className="text-[10px] text-[var(--muted-foreground)] mt-0.5">Mastery Path</div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
+            <div className="mineral-well rounded-xl px-3.5 py-2.5 text-center min-w-0">
+              <div className="text-base font-bold font-mono text-purple-700 dark:text-purple-400 e-ink:text-[#111111] leading-none">4 Stages</div>
+              <div className="text-[11px] text-[var(--muted-foreground)] mt-1">Mastery Path</div>
             </div>
-            <div className="px-3 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-center">
-              <div className="text-base font-bold text-blue-400 leading-none">7 Stages</div>
-              <div className="text-[10px] text-[var(--muted-foreground)] mt-0.5">Lakehouse Flow</div>
+            <div className="mineral-well rounded-xl px-3.5 py-2.5 text-center min-w-0">
+              <div className="text-base font-bold font-mono text-blue-700 dark:text-blue-400 e-ink:text-[#111111] leading-none">7 Stages</div>
+              <div className="text-[11px] text-[var(--muted-foreground)] mt-1">Lakehouse Flow</div>
             </div>
-            <div className="px-3 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-center">
-              <div className="text-base font-bold text-emerald-400 leading-none">6 Stages</div>
-              <div className="text-[10px] text-[var(--muted-foreground)] mt-0.5">SDLC Playbook</div>
+            <div className="mineral-well rounded-xl px-3.5 py-2.5 text-center min-w-0">
+              <div className="text-base font-bold font-mono text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] leading-none">6 Stages</div>
+              <div className="text-[11px] text-[var(--muted-foreground)] mt-1">SDLC Playbook</div>
             </div>
-            <div className="px-3 py-1.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-center">
-              <div className="text-base font-bold text-cyan-400 leading-none">5 Stages</div>
-              <div className="text-[10px] text-[var(--muted-foreground)] mt-0.5">Catalyst Engine</div>
+            <div className="mineral-well rounded-xl px-3.5 py-2.5 text-center min-w-0">
+              <div className="text-base font-bold font-mono text-cyan-700 dark:text-cyan-400 e-ink:text-[#111111] leading-none">5 Stages</div>
+              <div className="text-[11px] text-[var(--muted-foreground)] mt-1">Catalyst Engine</div>
             </div>
           </div>
         </div>
-      </div>
+      </header>
 
       {/* ─── Main Subtab Switcher ─── */}
-      <div className="flex items-center gap-1.5 p-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] overflow-x-auto scrollbar-none max-w-fit shadow-xs">
+      <div className="mineral-well flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl max-w-full">
         {[
           { id: "mastery", label: "4-Stage Mastery Journey", icon: GraduationCap },
           { id: "lakehouse", label: "7-Stage Lakehouse Flow", icon: Workflow },
@@ -568,10 +568,10 @@ resources:
               type="button"
               onClick={() => handleTabChange(tab.id as StageTab)}
               className={cn(
-                "flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer",
+                "flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer",
                 isSelected
-                  ? "bg-purple-600 text-white shadow-xs font-semibold"
-                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  ? "bg-purple-700 text-white shadow-xs font-semibold e-ink:bg-[#111111] e-ink:text-white"
+                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]/50"
               )}
             >
               <Icon size={13} />
@@ -586,10 +586,10 @@ resources:
       {/* ────────────────────────────────────────────────────────── */}
       {activeTab === "mastery" && (
         <div className="space-y-6 animate-in fade-in duration-200">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)]">
-            <div>
+          <div className="mineral-well flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl">
+            <div className="min-w-0">
               <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
-                <GraduationCap size={18} className="text-purple-400" />
+                <GraduationCap size={18} className="text-purple-600 dark:text-purple-400 e-ink:text-[#111111] shrink-0" />
                 The 4-Stage Architectural Mastery Journey
               </h2>
               <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
@@ -598,7 +598,7 @@ resources:
             </div>
             <Link prefetch={false}
               href="/guided-learning"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-colors shrink-0 shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 shadow-xs e-ink:bg-[#111111] e-ink:text-white"
             >
               <span>Explore Guided Topics</span>
               <ArrowRight size={13} />
@@ -609,14 +609,14 @@ resources:
             {masteryStages.map((stage) => (
               <div
                 key={stage.stageNum}
-                className="p-4 sm:p-5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-purple-500/40 transition-all flex flex-col justify-between space-y-4 shadow-xs"
+                className="mineral-card p-4 sm:p-5 hover:border-purple-500/40 flex flex-col justify-between space-y-4 min-w-0"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className={cn("text-xs font-bold px-2.5 py-0.5 rounded-full border", stage.badgeColor)}>
                       Stage {stage.stageNum} · {stage.level}
                     </span>
-                    <span className="text-[11px] font-mono text-[var(--muted-foreground)]">
+                    <span className="text-[11px] font-mono text-[var(--muted-foreground)] shrink-0">
                       0{stage.stageNum} / 04
                     </span>
                   </div>
@@ -636,7 +636,7 @@ resources:
                     <ul className="space-y-1 text-xs text-[var(--muted-foreground)]">
                       {stage.topics.map((topic, i) => (
                         <li key={i} className="flex items-start gap-1.5">
-                          <CheckCircle2 size={13} className="text-purple-400 shrink-0 mt-0.5" />
+                          <CheckCircle2 size={13} className="text-purple-600 dark:text-purple-400 e-ink:text-[#111111] shrink-0 mt-0.5" />
                           <span>{topic}</span>
                         </li>
                       ))}
@@ -645,8 +645,8 @@ resources:
                 </div>
 
                 <div className="pt-3 border-t border-[var(--border)] space-y-2 text-xs">
-                  <div className="p-2.5 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] space-y-1">
-                    <span className="text-[10px] font-bold text-purple-400 uppercase tracking-wider block">
+                  <div className="mineral-well p-2.5 rounded-lg space-y-1">
+                    <span className="text-[11px] font-bold text-purple-700 dark:text-purple-400 e-ink:text-[#111111] uppercase tracking-wider block">
                       Hands-On Deliverable:
                     </span>
                     <p className="text-[11px] text-[var(--foreground)] leading-relaxed">
@@ -654,11 +654,11 @@ resources:
                     </p>
                   </div>
 
-                  <div className="p-2.5 rounded-lg bg-purple-950/20 border border-purple-500/20 space-y-1">
-                    <span className="text-[10px] font-bold text-purple-300 uppercase tracking-wider block">
+                  <div className="p-2.5 rounded-lg bg-purple-500/10 border border-purple-500/25 e-ink:bg-[#eeebe3] e-ink:border-[#111111] space-y-1">
+                    <span className="text-[11px] font-bold text-purple-700 dark:text-purple-300 e-ink:text-[#111111] uppercase tracking-wider block">
                       Architectural Defense Question:
                     </span>
-                    <p className="text-[11px] text-purple-200 leading-relaxed italic">
+                    <p className="text-[11px] text-[var(--foreground)] e-ink:text-[#111111] leading-relaxed italic">
                       &ldquo;{stage.interviewCriteria}&rdquo;
                     </p>
                   </div>
@@ -666,7 +666,7 @@ resources:
                   <div className="pt-1 flex items-center justify-between">
                     <Link prefetch={false}
                       href={stage.link}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-400 hover:text-purple-300 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-700 dark:text-purple-400 e-ink:text-[#111111] hover:underline transition-colors"
                     >
                       <span>Launch Stage {stage.stageNum} Track</span>
                       <ArrowRight size={12} />
@@ -678,9 +678,9 @@ resources:
           </div>
 
           {/* Interactive Career Flow Component */}
-          <div className="p-4 sm:p-5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3">
+          <div className="mineral-card p-4 sm:p-5 space-y-3">
             <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)] flex items-center gap-2">
-              <Workflow size={16} className="text-purple-400" />
+              <Workflow size={16} className="text-purple-600 dark:text-purple-400 e-ink:text-[#111111]" />
               Role Evolution Roadmap Flow
             </h3>
             <MasteryRoadmapFlow />
@@ -693,17 +693,17 @@ resources:
       {/* ────────────────────────────────────────────────────────── */}
       {activeTab === "lakehouse" && (
         <div className="space-y-6 animate-in fade-in duration-200">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)]">
-            <div>
+          <div className="mineral-well flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl">
+            <div className="min-w-0">
               <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
-                <Workflow size={18} className="text-purple-400" />
+                <Workflow size={18} className="text-purple-600 dark:text-purple-400 e-ink:text-[#111111] shrink-0" />
                 Enterprise Modern Lakehouse &amp; AI Stack Flow (7 Stages)
               </h2>
               <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
                 Click any stage to inspect the technical architecture, SLAs, standards, failure modes, and verified production code.
               </p>
             </div>
-            <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-300 border border-purple-500/20 self-start sm:self-auto">
+            <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111] self-start sm:self-auto whitespace-nowrap shrink-0">
               Stage {selectedCanvasStage + 1} of {canvasStages.length} Active
             </span>
           </div>
@@ -715,24 +715,25 @@ resources:
               return (
                 <button
                   key={stage.step}
+                  type="button"
                   onClick={() => setSelectedCanvasStage(idx)}
                   className={cn(
-                    "p-2.5 rounded-xl border text-left transition-all relative group cursor-pointer",
+                    "p-2.5 rounded-xl border text-left transition-all relative group cursor-pointer min-w-0",
                     isSelected
-                      ? "bg-purple-600/15 border-purple-500 shadow-sm shadow-purple-500/15 ring-1 ring-purple-500/50"
-                      : "bg-[var(--surface-1)] border-[var(--border)] hover:border-purple-500/40 hover:bg-[var(--surface-2)]"
+                      ? "bg-purple-500/15 border-purple-600 shadow-sm ring-1 ring-purple-500/50 e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
+                      : "mineral-card hover:border-purple-500/40"
                   )}
                 >
                   <div className="flex items-center justify-between">
                     <TopicIcon topic={stage.topicKey} size={18} />
-                    <span className="text-[10px] font-mono text-[var(--muted-foreground)]">
+                    <span className={cn("text-[11px] font-mono", isSelected ? "e-ink:text-white/90 text-[var(--muted-foreground)]" : "text-[var(--muted-foreground)]")}>
                       0{idx + 1}
                     </span>
                   </div>
-                  <div className="font-bold text-xs text-[var(--foreground)] mt-2 break-words">
+                  <div className={cn("font-bold text-xs mt-2 break-words", isSelected ? "text-[var(--foreground)] e-ink:text-white" : "text-[var(--foreground)]")}>
                     {stage.step}
                   </div>
-                  <div className="text-[10px] text-[var(--muted-foreground)] mt-0.5 break-words">
+                  <div className={cn("text-[11px] mt-0.5 break-words", isSelected ? "text-[var(--muted-foreground)] e-ink:text-white/80" : "text-[var(--muted-foreground)]")}>
                     {stage.tech.split("·")[0]}
                   </div>
                 </button>
@@ -744,17 +745,17 @@ resources:
           {(() => {
             const cur = canvasStages[selectedCanvasStage];
             return (
-              <div className="p-4 sm:p-5 rounded-xl bg-[var(--surface-1)] border border-purple-500/30 space-y-4 shadow-xs">
+              <div className="mineral-card p-4 sm:p-5 border-purple-500/30 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
-                  <div className="space-y-0.5">
-                    <div className="text-[11px] font-semibold text-purple-400 uppercase tracking-wider">
+                  <div className="space-y-0.5 min-w-0">
+                    <div className="text-[11px] font-semibold text-purple-700 dark:text-purple-400 e-ink:text-[#111111] uppercase tracking-wider">
                       Stage {selectedCanvasStage + 1} Architecture Deep Dive
                     </div>
                     <h3 className="text-base sm:text-lg font-bold text-[var(--foreground)]">
                       {cur.title}
                     </h3>
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-lg self-start sm:self-auto">
+                  <div className="flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111] px-2.5 py-1 rounded-lg self-start sm:self-auto">
                     <CheckCircle2 size={13} />
                     <span>{cur.tech}</span>
                   </div>
@@ -765,8 +766,8 @@ resources:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs pt-1">
-                  <div className="p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] space-y-1.5">
-                    <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider block">
+                  <div className="mineral-well p-3 rounded-lg space-y-1.5">
+                    <span className="text-[11px] font-bold text-cyan-700 dark:text-cyan-400 e-ink:text-[#111111] uppercase tracking-wider block">
                       Industry Tech Standards
                     </span>
                     <p className="text-xs text-[var(--muted-foreground)] leading-relaxed">
@@ -774,15 +775,15 @@ resources:
                     </p>
                   </div>
 
-                  <div className="p-3 rounded-lg bg-orange-950/20 border border-orange-500/20 space-y-1.5">
-                    <span className="text-[10px] font-bold text-orange-400 uppercase tracking-wider block flex items-center gap-1">
-                      <AlertTriangle size={11} />
+                  <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] e-ink:!text-[#111111] space-y-1.5">
+                    <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 e-ink:!text-[#111111] uppercase tracking-wider flex items-center gap-1">
+                      <AlertTriangle size={12} />
                       Production Pitfalls &amp; Mitigations
                     </span>
-                    <ul className="space-y-1 text-xs text-orange-200/80">
+                    <ul className="space-y-1 text-xs text-[var(--foreground)] e-ink:!text-[#111111]">
                       {cur.failureModes.map((fm, i) => (
                         <li key={i} className="flex items-start gap-1.5">
-                          <span className="text-orange-400 font-bold">•</span>
+                          <span className="text-amber-700 dark:text-amber-400 e-ink:!text-[#111111] font-bold">•</span>
                           <span>{fm}</span>
                         </li>
                       ))}
@@ -793,7 +794,7 @@ resources:
                 <div className="space-y-2 pt-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold text-[var(--foreground)] flex items-center gap-1.5">
-                      <Code2 size={13} className="text-purple-400" />
+                      <Code2 size={13} className="text-purple-600 dark:text-purple-400 e-ink:text-[#111111]" />
                       Production Reference Implementation ({cur.codeFilename})
                     </span>
                   </div>
@@ -815,10 +816,10 @@ resources:
       {/* ────────────────────────────────────────────────────────── */}
       {activeTab === "sdlc" && (
         <div className="space-y-6 animate-in fade-in duration-200">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)]">
-            <div>
+          <div className="mineral-well flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl">
+            <div className="min-w-0">
               <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
-                <GitBranch size={18} className="text-purple-400" />
+                <GitBranch size={18} className="text-purple-600 dark:text-purple-400 e-ink:text-[#111111] shrink-0" />
                 The 6-Stage Enterprise Data Delivery Playbook
               </h2>
               <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
@@ -827,7 +828,7 @@ resources:
             </div>
             <Link prefetch={false}
               href="/dataops?tab=lifecycle"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] transition-colors shrink-0"
+              className="mineral-card inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[var(--foreground)] transition-colors whitespace-nowrap shrink-0"
             >
               <span>View Full 152 Controls</span>
               <ArrowRight size={13} />
@@ -841,23 +842,24 @@ resources:
               return (
                 <button
                   key={stage.stageNum}
+                  type="button"
                   onClick={() => setSelectedSdlcStage(idx)}
                   className={cn(
-                    "p-3 rounded-xl border text-left transition-all relative cursor-pointer",
+                    "p-3 rounded-xl border text-left transition-all relative cursor-pointer min-w-0",
                     isSelected
-                      ? "bg-purple-600/15 border-purple-500 shadow-sm ring-1 ring-purple-500/50"
-                      : "bg-[var(--surface-1)] border-[var(--border)] hover:border-purple-500/40 hover:bg-[var(--surface-2)]"
+                      ? "bg-purple-500/15 border-purple-600 shadow-sm ring-1 ring-purple-500/50 e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
+                      : "mineral-card hover:border-purple-500/40"
                   )}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-purple-400">
+                    <span className={cn("text-[11px] font-bold uppercase tracking-wider", isSelected ? "text-purple-700 dark:text-purple-400 e-ink:text-white" : "text-purple-700 dark:text-purple-400 e-ink:text-[#111111]")}>
                       Stage 0{stage.stageNum}
                     </span>
                   </div>
-                  <div className="font-bold text-xs text-[var(--foreground)] mt-1.5 break-words">
+                  <div className={cn("font-bold text-xs mt-1.5 break-words", isSelected ? "text-[var(--foreground)] e-ink:text-white" : "text-[var(--foreground)]")}>
                     {stage.phase.split("&")[0]}
                   </div>
-                  <div className="text-[10px] text-[var(--muted-foreground)] mt-0.5 break-words">
+                  <div className={cn("text-[11px] mt-0.5 break-words", isSelected ? "text-[var(--muted-foreground)] e-ink:text-white/80" : "text-[var(--muted-foreground)]")}>
                     {stage.badge}
                   </div>
                 </button>
@@ -869,10 +871,10 @@ resources:
           {(() => {
             const cur = sdlcStages[selectedSdlcStage];
             return (
-              <div className="p-4 sm:p-5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-4 shadow-xs">
+              <div className="mineral-card p-4 sm:p-5 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
-                  <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-purple-400">
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400 e-ink:text-[#111111]">
                       Stage {cur.stageNum} Breakdown
                     </span>
                     <h3 className="text-base sm:text-lg font-bold text-[var(--foreground)]">
@@ -882,7 +884,7 @@ resources:
                       {cur.tagline}
                     </p>
                   </div>
-                  <span className="text-xs px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-300 border border-purple-500/20 self-start sm:self-auto font-medium">
+                  <span className="text-xs px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111] self-start sm:self-auto font-medium whitespace-nowrap shrink-0">
                     {cur.badge}
                   </span>
                 </div>
@@ -893,8 +895,8 @@ resources:
                   </span>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
                     {cur.deliverables.map((item, i) => (
-                      <div key={i} className="p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] space-y-1">
-                        <div className="text-[11px] font-bold text-purple-400">Deliverable {i + 1}</div>
+                      <div key={i} className="mineral-well p-3 rounded-lg space-y-1">
+                        <div className="text-[11px] font-bold text-purple-700 dark:text-purple-400 e-ink:text-[#111111]">Deliverable {i + 1}</div>
                         <p className="text-xs text-[var(--muted-foreground)] leading-relaxed">{item}</p>
                       </div>
                     ))}
@@ -902,17 +904,17 @@ resources:
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs pt-1">
-                  <div className="p-3 rounded-lg bg-orange-950/20 border border-orange-500/20 space-y-1">
-                    <span className="text-[10px] font-bold text-orange-400 uppercase tracking-wider block">
+                  <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] e-ink:!text-[#111111] space-y-1">
+                    <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 e-ink:!text-[#111111] uppercase tracking-wider block">
                       Architectural Risk
                     </span>
-                    <p className="text-xs text-orange-200/90 leading-relaxed">{cur.risks}</p>
+                    <p className="text-xs text-[var(--foreground)] e-ink:!text-[#111111] leading-relaxed">{cur.risks}</p>
                   </div>
-                  <div className="p-3 rounded-lg bg-emerald-950/20 border border-emerald-500/20 space-y-1">
-                    <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">
+                  <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/25 e-ink:bg-[#eeebe3] e-ink:border-[#111111] space-y-1">
+                    <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] uppercase tracking-wider block">
                       Production Mitigation
                     </span>
-                    <p className="text-xs text-emerald-200/90 leading-relaxed">{cur.mitigation}</p>
+                    <p className="text-xs text-[var(--foreground)] e-ink:text-[#111111] leading-relaxed">{cur.mitigation}</p>
                   </div>
                 </div>
               </div>
@@ -920,9 +922,9 @@ resources:
           })()}
 
           {/* Interactive SDLC Flow Diagram */}
-          <div className="p-4 sm:p-5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3">
+          <div className="mineral-card p-4 sm:p-5 space-y-3">
             <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)] flex items-center gap-2">
-              <Workflow size={16} className="text-purple-400" />
+              <Workflow size={16} className="text-purple-600 dark:text-purple-400 e-ink:text-[#111111]" />
               Interactive SDLC Delivery Canvas
             </h3>
             <SdlcPipelineFlow />
@@ -935,10 +937,10 @@ resources:
       {/* ────────────────────────────────────────────────────────── */}
       {activeTab === "catalyst" && (
         <div className="space-y-6 animate-in fade-in duration-200">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)]">
-            <div>
+          <div className="mineral-well flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl">
+            <div className="min-w-0">
               <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
-                <Cpu size={18} className="text-purple-400" />
+                <Cpu size={18} className="text-purple-600 dark:text-purple-400 e-ink:text-[#111111] shrink-0" />
                 The 5-Stage Apache Spark Catalyst Engine Pipeline
               </h2>
               <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
@@ -946,8 +948,8 @@ resources:
               </p>
             </div>
             <Link prefetch={false}
-              href="/spark-catalyst"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-colors shrink-0 shadow-xs"
+              href="/spark-engine?tab=catalyst"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 shadow-xs e-ink:bg-[#111111] e-ink:text-white"
             >
               <span>Launch Live Simulator</span>
               <ArrowRight size={13} />
@@ -960,23 +962,24 @@ resources:
               return (
                 <button
                   key={stage.stageNum}
+                  type="button"
                   onClick={() => setSelectedCatalystStage(idx)}
                   className={cn(
-                    "p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between",
+                    "p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between min-w-0",
                     isSelected
-                      ? "bg-purple-600/15 border-purple-500 shadow-sm ring-1 ring-purple-500/50"
-                      : "bg-[var(--surface-1)] border-[var(--border)] hover:border-purple-500/40 hover:bg-[var(--surface-2)]"
+                      ? "bg-purple-500/15 border-purple-600 shadow-sm ring-1 ring-purple-500/50 e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
+                      : "mineral-card hover:border-purple-500/40"
                   )}
                 >
                   <div className="space-y-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-purple-400">
+                    <span className={cn("text-[11px] font-bold uppercase tracking-wider", isSelected ? "text-purple-700 dark:text-purple-400 e-ink:text-white" : "text-purple-700 dark:text-purple-400 e-ink:text-[#111111]")}>
                       Stage 0{stage.stageNum}
                     </span>
-                    <h4 className="text-xs font-bold text-[var(--foreground)] leading-tight">
+                    <h4 className={cn("text-xs font-bold leading-tight", isSelected ? "text-[var(--foreground)] e-ink:text-white" : "text-[var(--foreground)]")}>
                       {stage.name}
                     </h4>
                   </div>
-                  <div className="text-[10px] text-[var(--muted-foreground)] mt-3 pt-2 border-t border-[var(--border)]">
+                  <div className={cn("text-[11px] mt-3 pt-2 border-t border-[var(--border)]", isSelected ? "text-[var(--muted-foreground)] e-ink:text-white/80 e-ink:border-white/25" : "text-[var(--muted-foreground)]")}>
                     {stage.input}
                   </div>
                 </button>
@@ -988,22 +991,22 @@ resources:
           {(() => {
             const cur = catalystStages[selectedCatalystStage];
             return (
-              <div className="p-4 sm:p-5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-4 shadow-xs">
+              <div className="mineral-card p-4 sm:p-5 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
-                  <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-purple-400">
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400 e-ink:text-[#111111]">
                       Catalyst Execution Stage {cur.stageNum} of 5
                     </span>
                     <h3 className="text-base sm:text-lg font-bold text-[var(--foreground)]">
                       {cur.name}
                     </h3>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-mono text-[var(--muted-foreground)]">
-                    <span className="px-2 py-0.5 rounded bg-[var(--surface-2)] border border-[var(--border)]">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[var(--muted-foreground)]">
+                    <span className="mineral-well px-2 py-0.5 rounded">
                       Input: {cur.input}
                     </span>
                     <span>→</span>
-                    <span className="px-2 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                    <span className="px-2 py-0.5 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]">
                       Output: {cur.output}
                     </span>
                   </div>
@@ -1014,26 +1017,26 @@ resources:
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs pt-1">
-                  <div className="p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] space-y-1.5">
-                    <span className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider block">
+                  <div className="mineral-well p-3 rounded-lg space-y-1.5">
+                    <span className="text-[11px] font-bold text-cyan-700 dark:text-cyan-400 e-ink:text-[#111111] uppercase tracking-wider block">
                       Core Optimization Techniques:
                     </span>
                     <ul className="space-y-1 text-xs text-[var(--muted-foreground)]">
                       {cur.keyTechniques.map((tech, i) => (
                         <li key={i} className="flex items-start gap-1.5">
-                          <CheckCircle2 size={12} className="text-cyan-400 shrink-0 mt-0.5" />
+                          <CheckCircle2 size={12} className="text-cyan-700 dark:text-cyan-400 e-ink:text-[#111111] shrink-0 mt-0.5" />
                           <span>{tech}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="p-3 rounded-lg bg-orange-950/20 border border-orange-500/20 space-y-1.5">
-                    <span className="text-[10px] font-bold text-orange-400 uppercase tracking-wider block flex items-center gap-1">
-                      <AlertTriangle size={11} />
+                  <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-500/25 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] e-ink:!text-[#111111] space-y-1.5">
+                    <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 e-ink:!text-[#111111] uppercase tracking-wider flex items-center gap-1">
+                      <AlertTriangle size={12} />
                       Production Gotcha
                     </span>
-                    <p className="text-xs text-orange-200/90 leading-relaxed">
+                    <p className="text-xs text-[var(--foreground)] e-ink:!text-[#111111] leading-relaxed">
                       {cur.pitfall}
                     </p>
                   </div>
@@ -1049,33 +1052,34 @@ resources:
       {/* ────────────────────────────────────────────────────────── */}
       {activeTab === "flows" && (
         <div className="space-y-6 animate-in fade-in duration-200">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)]">
-            <div>
+          <div className="mineral-well flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl">
+            <div className="min-w-0">
               <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
-                <Sparkles size={18} className="text-purple-400" />
+                <Sparkles size={18} className="text-purple-600 dark:text-purple-400 e-ink:text-[#111111] shrink-0" />
                 8 Interactive Production Flow Diagrams
               </h2>
               <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
                 Every architectural flow on the platform, initialized to Stage 1 with interactive step-by-step inspector panels.
               </p>
             </div>
-            <span className="text-xs font-mono px-2 py-1 rounded bg-[var(--surface-2)] text-[var(--muted-foreground)] border border-[var(--border)]">
+            <span className="mineral-card text-xs font-mono px-2.5 py-1 rounded-lg text-[var(--muted-foreground)] whitespace-nowrap shrink-0">
               8 Flow Diagrams
             </span>
           </div>
 
           {/* Flow Diagram Switcher */}
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] overflow-x-auto scrollbar-none">
+          <div className="mineral-well flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl">
             {productionFlows.map((flow) => {
               const isSelected = selectedFlowId === flow.id;
               return (
                 <button
                   key={flow.id}
+                  type="button"
                   onClick={() => setSelectedFlowId(flow.id)}
                   className={cn(
                     "px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer shrink-0",
                     isSelected
-                      ? "bg-purple-600 text-white shadow-xs"
+                      ? "bg-purple-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                       : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)]"
                   )}
                 >
@@ -1086,7 +1090,7 @@ resources:
           </div>
 
           {/* Active Flow Rendered */}
-          <div className="p-4 sm:p-5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3 shadow-xs">
+          <div className="mineral-card p-4 sm:p-5 space-y-3">
             {productionFlows.find((f) => f.id === selectedFlowId)?.component}
           </div>
         </div>

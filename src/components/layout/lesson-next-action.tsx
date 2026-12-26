@@ -43,11 +43,11 @@ export function LessonNextAction({
   return (
     <section
       aria-label="Next step"
-      className="mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+      className="mineral-card mt-8 rounded-2xl border border-[var(--mineral-border,var(--border))] bg-[var(--mineral-glass-bg,var(--surface-1))] p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
     >
       <div className="space-y-1 min-w-0">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-          Recommended Next Step
+        <span className="text-xs font-semibold text-blue-700 dark:text-blue-400">
+          Recommended next step
         </span>
         <h2 className="text-sm sm:text-base font-bold text-[var(--foreground)] break-words">
           {nextLabel}
@@ -69,7 +69,7 @@ export function LessonNextAction({
         </Link>
         <Link prefetch={false}
           href={nextHref}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-blue-700 hover:bg-blue-800 text-white transition-colors"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-blue-700 hover:bg-blue-800 text-white e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border e-ink:border-[#111111] transition-colors"
         >
           <span>{nextLabel}</span>
           <ArrowRight size={13} aria-hidden="true" />

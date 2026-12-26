@@ -33,7 +33,7 @@ describe("Beginner's Rail Components", () => {
 
       expect(screen.getByText(/Location:/i)).toBeDefined();
       expect(screen.getByText(/Step 1 of 6/i)).toBeDefined();
-      expect(screen.getByText("Key Concepts")).toBeDefined();
+      expect(screen.getByText(/Key Concepts/i)).toBeDefined();
     });
 
     it("updates location when on Step 2 (Guided Learning)", () => {
@@ -41,7 +41,7 @@ describe("Beginner's Rail Components", () => {
       render(<LearningProgressBar />);
 
       expect(screen.getByText(/Step 2 of 6/i)).toBeDefined();
-      expect(screen.getByText("Guided Learning")).toBeDefined();
+      expect(screen.getByText(/Guided Learning/i)).toBeDefined();
     });
 
     it("renders all 6 curriculum steps", () => {

@@ -1035,7 +1035,7 @@ export function SparkCatalystClient({ initialPyspark: _initialPyspark }: SparkCa
               ].map((lab, i) => (
                 <a
                   key={i}
-                  href={`https://github.com/afaqueahmad7117/spark-experiments/blob/main/${lab.file}`}
+                  href="https://github.com/santoshjammi29/data-engineering-handbook/tree/main/pyspark/experiments"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] hover:border-emerald-500/40 transition-colors flex flex-col justify-between group cursor-pointer"

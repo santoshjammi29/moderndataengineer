@@ -68,7 +68,7 @@ function HighlightMatch({ text, query }: { text: string; query: string }) {
         i % 2 === 1 ? (
           <mark
             key={i}
-            className="bg-purple-500/20 text-purple-700 dark:text-purple-200 font-semibold px-0.5 rounded"
+            className="bg-blue-500/20 text-blue-800 dark:text-blue-200 font-semibold px-0.5 rounded e-ink:bg-[#eeebe3] e-ink:text-[#111111]"
           >
             {part}
           </mark>
@@ -90,7 +90,7 @@ const QUICK_NAV_HUBS = [
   { label: "Spark Simulator", href: "/spark-engine", icon: Zap, badge: "Engine" },
   { label: "Modern Stack", href: "/modern-stack", icon: Layers, badge: "Blueprints" },
   { label: "Cheat Sheets", href: "/cheat-sheet", icon: Terminal, badge: `${CONTENT_COUNTS.cheatSheetsTotal} Cards` },
-  { label: "Mind Map", href: "/mindmap", icon: Compass, badge: "Tree" },
+  { label: "Mind Map", href: "/concepts?view=mindmap", icon: Compass, badge: "Tree" },
 ];
 
 export type CommandCategory =
@@ -258,10 +258,10 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
       { id: "nav-code", title: "Code Practice (PySpark, SQL, Python)", category: "Navigation", page: "Code Practice", icon: FileCode2, href: "/code-practice", badge: "Polyglot" },
       { id: "nav-code-dbx", title: `Databricks Coding Hub (${CONTENT_COUNTS.databricksOps} Ops, DBFS & Memory Triage)`, category: "Code Practice", page: "Code Practice", icon: Flame, href: "/code-practice/databricks", badge: "DBX", keywords: ["databricks", "dbfs", "spark", "sql", "pyspark", "oom", "bottleneck", "d100", "spill", "skew", "volumes"] },
       { id: "nav-spark", title: "Spark Engine & Simulator", category: "Navigation", page: "Spark Engine", icon: Zap, href: "/spark-engine", badge: "Internals" },
-      { id: "nav-cheatsheet", title: `Production Cheat Sheet (${CONTENT_COUNTS.incidentRunbooks} Runbooks · ${CONTENT_COUNTS.databricksCheatCards} DBX Cards)`, category: "Navigation", page: "Cheat Sheets", icon: Terminal, href: "/cheat-sheet", badge: `${CONTENT_COUNTS.cheatSheetsTotal} Cards` },
+      { id: "nav-cheatsheet", title: `Production Cheat Sheet (${CONTENT_COUNTS.incidentRunbooks} Runbooks, ${CONTENT_COUNTS.databricksCheatCards} DBX Cards)`, category: "Navigation", page: "Cheat Sheets", icon: Terminal, href: "/cheat-sheet", badge: `${CONTENT_COUNTS.cheatSheetsTotal} Cards` },
       { id: "nav-modern", title: "Modern Data Stack & AI Architecture", category: "Navigation", page: "Modern Stack", icon: Layers, href: "/modern-stack", badge: "Hard" },
       { id: "nav-gcc", title: `Company Research (${formatContentCount(CONTENT_COUNTS.companyProfiles)} Profiles)`, category: "Navigation", page: "Company Research", icon: Building2, href: "/company-research", badge: "Enterprise" },
-      { id: "nav-paths", title: `Learning Paths (${CONTENT_COUNTS.learningPaths} Structured Tracks)`, category: "Learning Paths", page: "Learning Paths", icon: Compass, href: "/learning-paths", badge: "Curriculum" },
+      { id: "nav-paths", title: `Learning Paths (${CONTENT_COUNTS.learningPaths} Structured Tracks)`, category: "Learning Paths", page: "Learning Paths", icon: Compass, href: "/guided-learning?tab=curricula", badge: "Curriculum" },
       { id: "nav-studio", title: "My Studio & Progress", category: "Navigation", page: "Studio", icon: User, href: "/studio", badge: "Account" },
 
       // Simulators
@@ -485,11 +485,11 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
     >
       <div
         ref={modalRef}
-        className="w-full max-w-3xl bg-[var(--surface-1)] border border-[var(--border)] rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col max-h-[84vh] overscroll-contain"
+        className="mineral-surface w-full max-w-3xl bg-[var(--mineral-glass-bg,var(--surface-1))] border border-[var(--mineral-border,var(--border))] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[84vh] overscroll-contain"
       >
         {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border)] bg-[var(--surface-2)]">
-          <Search size={18} className={cn("text-purple-400 shrink-0", isLoading && "animate-pulse")} />
+        <div className="mineral-well flex items-center gap-3 px-4 py-3.5 border-b border-[var(--mineral-border,var(--border))]">
+          <Search size={18} className={cn("text-blue-700 dark:text-blue-400 shrink-0", isLoading && "animate-pulse")} aria-hidden="true" />
           <input
             type="text"
             value={query}
@@ -502,10 +502,10 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
           {query && (
             <button
               onClick={() => setQuery("")}
-              className="p-1 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)]"
+              className="p-1 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-3)] cursor-pointer"
               aria-label="Clear search"
             >
-              <X size={14} />
+              <X size={14} aria-hidden="true" />
             </button>
           )}
           <span className="text-[10px] font-mono px-2 py-1 rounded bg-[var(--surface-3)] text-[var(--muted-foreground)] border border-[var(--border)]">
@@ -515,10 +515,10 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
 
         {/* Suggested Quick Keywords & Nav Hubs when Query is Empty */}
         {!query && (
-          <div className="px-4 py-2.5 bg-[var(--surface-2)]/60 border-b border-[var(--border)] space-y-2">
-            <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
-              <Sparkles size={11} className="text-blue-400" />
-              <span>Popular Architecture &amp; Concept Keywords:</span>
+          <div className="mineral-well px-4 py-2.5 border-b border-[var(--mineral-border,var(--border))] space-y-2">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--muted-foreground)]">
+              <Sparkles size={12} className="text-blue-700 dark:text-blue-400" aria-hidden="true" />
+              <span>Popular architecture &amp; concept keywords</span>
             </div>
             <div className="flex items-center gap-1.5 flex-wrap">
               {SUGGESTED_SEARCH_KEYWORDS.map((kw) => (
@@ -526,16 +526,16 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
                   key={kw}
                   type="button"
                   onClick={() => setQuery(kw)}
-                  className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[var(--surface-1)] hover:bg-blue-600/15 hover:text-blue-400 text-[var(--foreground)] border border-[var(--border)] hover:border-blue-500/30 transition-colors cursor-pointer"
+                  className="px-2 py-0.5 rounded-md text-xs font-medium bg-[var(--surface-1)] hover:bg-blue-700/12 hover:text-blue-700 dark:hover:text-blue-300 text-[var(--foreground)] border border-[var(--border)] hover:border-blue-500/35 transition-[background-color,color,border-color] cursor-pointer"
                 >
                   {kw}
                 </button>
               ))}
             </div>
 
-            <div className="pt-1 flex items-center gap-1.5 flex-wrap border-t border-[var(--border)]/40">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] mr-1">
-                Quick Jump:
+            <div className="pt-1.5 flex items-center gap-1.5 flex-wrap border-t border-[var(--border)]/50">
+              <span className="text-xs font-semibold text-[var(--muted-foreground)] mr-1">
+                Quick jump:
               </span>
               {QUICK_NAV_HUBS.map((hub) => {
                 const Icon = hub.icon;
@@ -547,9 +547,9 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
                       onClose();
                       router.push(hub.href);
                     }}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-medium bg-[var(--surface-1)] hover:bg-purple-600/15 hover:text-purple-300 text-[var(--muted-foreground)] border border-[var(--border)] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-[var(--surface-1)] hover:bg-blue-700/12 hover:text-blue-700 dark:hover:text-blue-300 text-[var(--muted-foreground)] border border-[var(--border)] transition-[background-color,color,border-color] cursor-pointer"
                   >
-                    <Icon size={10} className="text-purple-400" />
+                    <Icon size={11} className="text-blue-700 dark:text-blue-400" aria-hidden="true" />
                     <span>{hub.label}</span>
                   </button>
                 );
@@ -560,17 +560,17 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
 
         {/* Instant Navigational Jump Card */}
         {navigationalJump && query && (
-          <div className="mx-3 my-2 p-2.5 rounded-xl bg-blue-50/80 dark:bg-gradient-to-r dark:from-blue-950/40 dark:via-indigo-950/40 dark:to-blue-950/40 border border-blue-500/30 flex items-center justify-between gap-3 shadow-xs">
+          <div className="mineral-well mx-3 my-2 p-2.5 rounded-xl border border-blue-500/35 flex items-center justify-between gap-3 shadow-xs">
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
-              <div className="p-1.5 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-300 shrink-0">
-                <Zap size={16} />
+              <div className="p-1.5 rounded-lg bg-blue-500/15 text-blue-700 dark:text-blue-300 shrink-0">
+                <Zap size={16} aria-hidden="true" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold text-blue-700 dark:text-blue-200">
                     {navigationalJump.title}
                   </span>
-                  <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 border border-blue-500/30">
+                  <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30">
                     {navigationalJump.badge}
                   </span>
                 </div>
@@ -585,23 +585,23 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
                 onClose();
                 router.push(navigationalJump.href);
               }}
-              className="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center gap-1 shrink-0 transition-colors cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold flex items-center gap-1 shrink-0 transition-colors cursor-pointer e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border e-ink:border-[#111111]"
             >
               <span>Jump</span>
-              <ChevronRight size={13} />
+              <ChevronRight size={13} aria-hidden="true" />
             </button>
           </div>
         )}
 
         {/* Topic Identification Spotlight Card */}
         {identifiedTopics.length > 0 && (
-          <div className="p-3 bg-purple-50/80 dark:bg-gradient-to-r dark:from-purple-950/40 dark:via-indigo-950/30 dark:to-purple-950/40 border-b border-purple-500/20">
+          <div className="mineral-well p-3 border-b border-[var(--mineral-border,var(--border))]">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[11px] font-semibold tracking-wider uppercase text-purple-700 dark:text-purple-400 flex items-center gap-1.5">
-                <Sparkles size={12} className="text-purple-600 dark:text-purple-400 animate-spin" />
-                Topic Identified
+              <span className="text-xs font-semibold text-blue-700 dark:text-blue-300 flex items-center gap-1.5">
+                <Sparkles size={12} className="text-blue-700 dark:text-blue-400" aria-hidden="true" />
+                Topic identified
               </span>
-              <span className="text-[10px] text-purple-700/80 dark:text-purple-300/70 font-mono">Cross-Page Discovery</span>
+              <span className="text-[11px] text-[var(--muted-foreground)] font-mono">Cross-page discovery</span>
             </div>
             <div className="flex flex-wrap gap-2">
               {identifiedTopics.map((topic) => (
@@ -611,14 +611,14 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
                     onClose();
                     router.push(topic.href);
                   }}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-xs text-purple-700 dark:text-purple-200 transition-all group"
+                  className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--surface-1)] hover:bg-blue-500/12 border border-[var(--mineral-border,var(--border))] hover:border-blue-500/35 text-xs text-[var(--foreground)] transition-[background-color,border-color] group cursor-pointer"
                 >
                   <span className="text-sm">{topic.icon}</span>
                   <span className="font-semibold">{topic.label}</span>
-                  <span className="text-[10px] text-purple-700 dark:text-purple-300/80 px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-900/60">
+                  <span className="text-[10px] text-[var(--muted-foreground)] px-1.5 py-0.5 rounded bg-[var(--surface-2)] border border-[var(--border)]">
                     {topic.domain}
                   </span>
-                  <ChevronRight size={13} className="text-purple-600 dark:text-purple-400 group-hover:translate-x-0.5 transition-transform" />
+                  <ChevronRight size={13} className="text-blue-700 dark:text-blue-400 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                 </button>
               ))}
             </div>
@@ -626,8 +626,8 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
         )}
 
         {/* Filter Chips Bar */}
-        <div className="flex items-center gap-1.5 px-4 py-2 border-b border-[var(--border)] bg-[var(--surface-1)] overflow-x-auto no-scrollbar text-xs">
-          <Filter size={12} className="text-[var(--muted-foreground)] shrink-0 mr-1" />
+        <div className="flex items-center gap-1.5 px-4 py-2 border-b border-[var(--mineral-border,var(--border))] bg-[var(--surface-1)] overflow-x-auto no-scrollbar text-xs">
+          <Filter size={12} className="text-[var(--muted-foreground)] shrink-0 mr-1" aria-hidden="true" />
           {FILTER_TABS.map((tab) => {
             const isActive = selectedFilter === tab.id;
             return (
@@ -635,10 +635,10 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
                 key={tab.id}
                 onClick={() => setSelectedFilter(tab.id)}
                 className={cn(
-                  "px-2.5 py-1 rounded-lg font-medium whitespace-nowrap transition-colors",
+                  "px-2.5 py-1 rounded-lg font-medium whitespace-nowrap transition-[background-color,color,border-color] cursor-pointer",
                   isActive
-                    ? "bg-purple-600/20 text-purple-700 dark:text-purple-300 border border-purple-500/40"
-                    : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)]"
+                    ? "bg-blue-700 text-white border border-blue-700 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]"
+                    : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)] border border-transparent"
                 )}
               >
                 {tab.label}
@@ -649,15 +649,15 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
 
         {/* Cross-Page Result Stats Indicator */}
         {query && Object.keys(pageCounts).length > 0 && (
-          <div className="px-4 py-1.5 bg-[var(--surface-2)]/50 border-b border-[var(--border)] text-[11px] text-[var(--muted-foreground)] flex items-center justify-between">
+          <div className="px-4 py-1.5 bg-[var(--surface-2)]/60 border-b border-[var(--border)] text-[11px] text-[var(--muted-foreground)] flex items-center justify-between gap-2">
             <span>
               Found across <strong className="text-[var(--foreground)]">{Object.keys(pageCounts).length}</strong> pages:{" "}
               {Object.entries(pageCounts)
                 .slice(0, 4)
                 .map(([pg, count]) => `${pg} (${count})`)
-                .join(" · ")}
+                .join(", ")}
             </span>
-            <span className="font-mono">{filteredItems.length} results</span>
+            <span className="font-mono shrink-0">{filteredItems.length} results</span>
           </div>
         )}
 
@@ -666,7 +666,7 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
           {filteredItems.length === 0 ? (
             <div className="py-14 text-center text-sm text-[var(--muted-foreground)] space-y-2">
               <div>No matching topics, questions, or resources found for &ldquo;{query}&rdquo;.</div>
-              <div className="text-xs text-[var(--muted-foreground)]/70">
+              <div className="text-xs text-[var(--muted-foreground)]/80">
                 Try searching for topic keywords like &ldquo;Spark&rdquo;, &ldquo;Airflow&rdquo;, &ldquo;Delta Lake&rdquo;, &ldquo;dbt&rdquo;, or &ldquo;Fabric&rdquo;.
               </div>
             </div>
@@ -680,9 +680,9 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
                   onClick={() => handleSelect(item)}
                   onMouseEnter={() => setSelectedIndex(index)}
                   className={cn(
-                    "flex items-start justify-between w-full px-3.5 py-2.5 rounded-xl text-left text-sm transition-all group",
+                    "flex items-start justify-between w-full px-3.5 py-2.5 rounded-xl text-left text-sm transition-[background-color,color,border-color] group cursor-pointer",
                     isSelected
-                      ? "bg-purple-600/15 text-purple-700 dark:text-purple-300 border border-purple-500/30 shadow-xs"
+                      ? "bg-blue-700/12 text-blue-700 dark:text-blue-300 border border-blue-500/35 shadow-xs e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111]"
                       : "text-[var(--foreground)] hover:bg-[var(--surface-2)] border border-transparent"
                   )}
                 >
@@ -691,15 +691,15 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
                       className={cn(
                         "p-2 rounded-lg shrink-0 mt-0.5",
                         isSelected
-                          ? "bg-purple-500/20 text-purple-700 dark:text-purple-300"
+                          ? "bg-blue-500/18 text-blue-700 dark:text-blue-300 e-ink:bg-white e-ink:text-[#111111]"
                           : "bg-[var(--surface-3)] text-[var(--muted-foreground)]"
                       )}
                     >
-                      <Icon size={16} />
+                      <Icon size={16} aria-hidden="true" />
                     </div>
                     <div className="min-w-0 flex-1 pr-2">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-semibold text-sm truncate text-[var(--foreground)] group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors">
+                        <span className="font-semibold text-sm truncate text-[var(--foreground)] group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors">
                           <HighlightMatch text={item.title} query={query} />
                         </span>
                         {item.page && (
@@ -725,12 +725,12 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
                     )}
                     {item.action ? (
                       item.category === "Text Size" ? (
-                        <Type size={14} className="text-purple-400 opacity-80" />
+                        <Type size={14} className="text-blue-700 dark:text-blue-400 opacity-80" aria-hidden="true" />
                       ) : (
-                        <Palette size={14} className="text-purple-400 opacity-80" />
+                        <Palette size={14} className="text-blue-700 dark:text-blue-400 opacity-80" aria-hidden="true" />
                       )
                     ) : (
-                      <ExternalLink size={14} className="text-[var(--muted-foreground)] opacity-50 group-hover:opacity-100 transition-opacity" />
+                      <ExternalLink size={14} className="text-[var(--muted-foreground)] opacity-50 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
                     )}
                   </div>
                 </button>
@@ -740,7 +740,7 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
         </div>
 
         {/* Footer shortcuts helper */}
-        <div className="flex items-center justify-between px-4 py-2.5 bg-[var(--surface-2)] border-t border-[var(--border)] text-[11px] text-[var(--muted-foreground)]">
+        <div className="mineral-well flex items-center justify-between px-4 py-2.5 border-t border-[var(--mineral-border,var(--border))] text-[11px] text-[var(--muted-foreground)]">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1">
               <kbd className="px-1.5 py-0.5 rounded bg-[var(--surface-3)] font-mono">↑↓</kbd> navigate
@@ -752,7 +752,7 @@ export function CommandPaletteModal({ onClose }: CommandPaletteModalProps) {
               <kbd className="px-1.5 py-0.5 rounded bg-[var(--surface-3)] font-mono">ESC</kbd> close
             </span>
           </div>
-          <span className="font-semibold text-purple-700 dark:text-purple-300">Universal Lakehouse Search Engine</span>
+          <span className="font-semibold text-blue-700 dark:text-blue-300">Universal Lakehouse Search Engine</span>
         </div>
       </div>
     </div>

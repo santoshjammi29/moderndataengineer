@@ -19,12 +19,14 @@ describe('Professional Reference Portal IA & Search Indexing', () => {
   it('renders reorganized sidebar with ordered 5-section learner-intent navigation', () => {
     render(<Sidebar />);
     expect(screen.getAllByText('Home').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText('1 · Learn')).toBeDefined();
-    expect(screen.getByText('2 · Practise')).toBeDefined();
-    expect(screen.getByText('3 · Design')).toBeDefined();
-    expect(screen.getByText('4 · Operate')).toBeDefined();
-    expect(screen.getByText('5 · Interviews')).toBeDefined();
+    expect(screen.getByText('1 · Learn & Roadmaps')).toBeDefined();
+    expect(screen.getByText('2 · Platforms & Engines')).toBeDefined();
+    expect(screen.getByText('3 · Design & Practice')).toBeDefined();
+    expect(screen.getByText('4 · Operate & Govern')).toBeDefined();
+    expect(screen.getByText('5 · Interviews & Careers')).toBeDefined();
     expect(screen.getByText('Utilities')).toBeDefined();
+
+    fireEvent.click(screen.getByRole('button', { name: /Expand all subpages/i }));
 
     // Check specific pill tags for streamlined primary hubs
     expect(screen.getByText('Matrix')).toBeDefined();

@@ -61,14 +61,14 @@ export async function GET() {
     <title>Apache Spark 4.0 Lakehouse Compute Engine Lab</title>
     <link>${BASE_URL}/spark-engine</link>
     <guid>${BASE_URL}/spark-engine</guid>
-    <pubDate>${new Date().toUTCString()}</pubDate>
+    <pubDate>${FEED_LAST_MODIFIED}</pubDate>
     <description>Interactive visual runtime simulator of Apache Spark 4.0 Catalyst Optimizer, Tungsten memory allocator, and shuffle stage mechanics.</description>
   </item>
   <item>
     <title>${CONTENT_COUNTS.whiteboards} Enterprise Whiteboard Blueprints Mastery Hub</title>
     <link>${BASE_URL}/whiteboards</link>
     <guid>${BASE_URL}/whiteboards</guid>
-    <pubDate>${new Date().toUTCString()}</pubDate>
+    <pubDate>${FEED_LAST_MODIFIED}</pubDate>
     <description>${CONTENT_COUNTS.whiteboards} architect-grade digital whiteboard diagrams covering 5 persona viewpoints, engine mechanisms, incident runbooks, and governance guardrails.</description>
   </item>
 
@@ -76,7 +76,7 @@ export async function GET() {
     <title>360° Data Engineering SDLC Lifecycle (${CONTENT_COUNTS.sdlcPhases} Phases · ${CONTENT_COUNTS.sdlcControls} Controls · ${CONTENT_COUNTS.sdlcGates} Gates)</title>
     <link>${BASE_URL}/dataops?tab=lifecycle</link>
     <guid>${BASE_URL}/dataops?tab=lifecycle</guid>
-    <pubDate>${new Date().toUTCString()}</pubDate>
+    <pubDate>${FEED_LAST_MODIFIED}</pubDate>
     <description>End-to-end data platform software development lifecycle mapping product discovery to retirement across ${CONTENT_COUNTS.sdlcControls} controls and ${CONTENT_COUNTS.sdlcGates} evidence-based quality gates.</description>
   </item>
 
@@ -84,7 +84,7 @@ export async function GET() {
     <title>${CONTENT_COUNTS.deepDiveTopics} Production Deep-Dive Topics &amp; Complete Lab Tree</title>
     <link>${BASE_URL}/guided-learning?tab=tree</link>
     <guid>${BASE_URL}/guided-learning?tab=tree</guid>
-    <pubDate>${new Date().toUTCString()}</pubDate>
+    <pubDate>${FEED_LAST_MODIFIED}</pubDate>
     <description>Web-researched production engineering deep dives across Spark runtime, Structured Streaming, Delta Lake, Iceberg, Kafka KRaft, dbt Mesh, Fabric, and RAG.</description>
   </item>
 </channel>

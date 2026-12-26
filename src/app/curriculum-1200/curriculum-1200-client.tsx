@@ -27,12 +27,12 @@ import type {
 type ActiveView = "tracks" | "projects" | "labs";
 
 const TRACK_BADGE_CLASSES: Record<string, string> = {
-  sql: "bg-sky-700 text-white",
-  spark: "bg-amber-700 text-white",
-  syn: "bg-cyan-700 text-white",
-  adf: "bg-indigo-700 text-white",
-  ops: "bg-emerald-700 text-white",
-  ai: "bg-rose-700 text-white",
+  sql: "bg-sky-700 text-white e-ink:bg-[#111111] e-ink:text-white",
+  spark: "bg-amber-700 text-white e-ink:bg-[#111111] e-ink:text-white",
+  syn: "bg-cyan-700 text-white e-ink:bg-[#111111] e-ink:text-white",
+  adf: "bg-indigo-700 text-white e-ink:bg-[#111111] e-ink:text-white",
+  ops: "bg-emerald-700 text-white e-ink:bg-[#111111] e-ink:text-white",
+  ai: "bg-rose-700 text-white e-ink:bg-[#111111] e-ink:text-white",
 };
 
 interface Curriculum1200ClientProps {
@@ -150,12 +150,12 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
-      <div className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <div className="min-h-screen text-[var(--foreground)]">
+      <div className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 min-w-0">
         {/* Header */}
-        <header className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 space-y-4">
+        <header className="mineral-surface rounded-2xl p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-700 text-white px-2.5 py-0.5 text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-700 text-white px-2.5 py-0.5 text-xs font-semibold e-ink:bg-transparent e-ink:border e-ink:border-[#111111] e-ink:text-[#111111]">
               <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
               v{dataset.version}
             </span>
@@ -164,14 +164,14 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
             </span>
             <Link
               href="/azure-sql"
-              className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] px-2.5 py-0.5 text-xs font-medium text-[var(--foreground)] hover:bg-[var(--surface-hover)] transition-colors"
+              className="mineral-well inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors whitespace-nowrap shrink-0"
             >
               <span>Deep dive: Azure SQL 200</span>
               <ExternalLink className="w-3 h-3" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-2 min-w-0">
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight [text-wrap:balance]">
               {dataset.title}
             </h1>
@@ -193,7 +193,7 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2"
+                className="mineral-well rounded-xl px-3 py-2 min-w-0"
               >
                 <div className="font-mono text-lg font-bold leading-tight">
                   {stat.value.toLocaleString()}
@@ -207,7 +207,7 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
         {/* Controls Bar */}
         <section
           aria-label="Curriculum controls"
-          className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 sm:p-4"
+          className="mineral-well flex flex-col lg:flex-row lg:items-center justify-between gap-3 rounded-xl p-3 sm:p-4"
         >
           {/* View Tabs */}
           <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Curriculum views">
@@ -225,10 +225,10 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setView(tab.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
-                      ? "bg-sky-700 text-white"
-                      : "border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--surface-hover)]"
+                      ? "bg-sky-700 text-white e-ink:bg-[#111111] e-ink:text-white"
+                      : "border border-[var(--border)] bg-[var(--surface-1)] text-[var(--foreground)] hover:bg-[var(--surface-hover)]"
                   }`}
                 >
                   <Icon className="w-4 h-4" aria-hidden="true" />
@@ -239,7 +239,7 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
           </div>
 
           {/* Search & Code Wrap */}
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 flex-1 lg:max-w-md">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 flex-1 lg:max-w-md min-w-0">
             <div className="relative flex-1 min-w-0">
               <Search
                 className="w-4 h-4 text-[var(--muted-foreground)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -270,10 +270,10 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
               onClick={() => setWrapCode((w) => !w)}
               aria-pressed={wrapCode}
               title="Toggle code line wrapping"
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium border border-[var(--border)] transition-colors whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium border border-[var(--border)] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 wrapCode
-                  ? "bg-emerald-700 text-white border-emerald-700"
-                  : "bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--surface-hover)]"
+                  ? "bg-emerald-700 text-white border-emerald-700 e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
+                  : "bg-[var(--surface-1)] text-[var(--foreground)] hover:bg-[var(--surface-hover)]"
               }`}
             >
               <WrapText className="w-3.5 h-3.5" aria-hidden="true" />
@@ -288,7 +288,7 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {dataset.tracks.map((track) => {
                 const isSelected = track.id === activeTrack?.id;
-                const badgeClass = TRACK_BADGE_CLASSES[track.id] || "bg-sky-700 text-white";
+                const badgeClass = TRACK_BADGE_CLASSES[track.id] || "bg-sky-700 text-white e-ink:bg-[#111111] e-ink:text-white";
                 const conceptCount = track.modules.reduce((acc, m) => acc + m.concepts.length, 0);
                 return (
                   <button
@@ -296,10 +296,10 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
                     type="button"
                     onClick={() => selectTrack(track.id)}
                     aria-pressed={isSelected}
-                    className={`text-left rounded-xl border p-4 transition-colors cursor-pointer min-w-0 ${
+                    className={`mineral-card text-left p-4 transition-colors cursor-pointer min-w-0 ${
                       isSelected
-                        ? "border-sky-700 bg-[var(--surface)] ring-1 ring-sky-700"
-                        : "border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-hover)]"
+                        ? "border-sky-700 ring-1 ring-sky-700 e-ink:ring-[#111111]"
+                        : "hover:bg-[var(--surface-hover)]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-2">
@@ -325,7 +325,7 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
               <section className="space-y-3" aria-label={`${activeTrack.title} modules`}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <BookOpen className="w-5 h-5 text-sky-700 shrink-0" aria-hidden="true" />
+                    <BookOpen className="w-5 h-5 text-sky-700 dark:text-sky-400 e-ink:text-[#111111] shrink-0" aria-hidden="true" />
                     <h2 className="text-xl font-bold [text-wrap:balance]">{activeTrack.title}</h2>
                   </div>
                   <div className="flex items-center gap-2">
@@ -336,14 +336,14 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
                         for (const m of filteredModules) next[m.id] = true;
                         setExpandedModules(next);
                       }}
-                      className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--surface-hover)] cursor-pointer"
+                      className="mineral-well rounded-lg px-2.5 py-1 text-xs font-medium hover:bg-[var(--surface-hover)] cursor-pointer whitespace-nowrap shrink-0"
                     >
                       Expand all
                     </button>
                     <button
                       type="button"
                       onClick={() => setExpandedModules({})}
-                      className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs font-medium hover:bg-[var(--surface-hover)] cursor-pointer"
+                      className="mineral-well rounded-lg px-2.5 py-1 text-xs font-medium hover:bg-[var(--surface-hover)] cursor-pointer whitespace-nowrap shrink-0"
                     >
                       Collapse all
                     </button>
@@ -351,7 +351,7 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
                 </div>
 
                 {filteredModules.length === 0 ? (
-                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 text-sm text-[var(--muted-foreground)]">
+                  <div className="mineral-card p-6 text-sm text-[var(--muted-foreground)]">
                     No modules matched &ldquo;{searchQuery}&rdquo; in this track.
                   </div>
                 ) : (
@@ -361,7 +361,7 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
                       return (
                         <article
                           key={mod.id}
-                          className="rounded-xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden"
+                          className="mineral-card overflow-hidden"
                         >
                           <button
                             type="button"
@@ -389,7 +389,7 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
                                     setView("projects");
                                     setSearchQuery(pid);
                                   }}
-                                  className="rounded bg-indigo-700 text-white px-2 py-0.5 text-xs font-mono cursor-pointer"
+                                  className="rounded bg-indigo-700 text-white px-2 py-0.5 text-xs font-mono cursor-pointer e-ink:bg-[#111111] e-ink:text-white"
                                 >
                                   {pid}
                                 </button>
@@ -403,7 +403,7 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
                                     setView("labs");
                                     setSearchQuery(lid);
                                   }}
-                                  className="rounded bg-emerald-700 text-white px-2 py-0.5 text-xs font-mono cursor-pointer"
+                                  className="rounded bg-emerald-700 text-white px-2 py-0.5 text-xs font-mono cursor-pointer e-ink:bg-[#111111] e-ink:text-white"
                                 >
                                   {lid}
                                 </button>
@@ -423,7 +423,7 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
                                 {mod.concepts.map((c) => (
                                   <div
                                     key={c.id}
-                                    className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2 min-w-0"
+                                    className="mineral-well rounded-xl p-3.5 space-y-2 min-w-0"
                                   >
                                     <div className="flex flex-wrap items-center justify-between gap-2">
                                       <div className="flex items-center gap-2 min-w-0">
@@ -442,7 +442,7 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
                                       {c.definition}
                                     </p>
                                     <pre
-                                      className={`rounded-md border border-[var(--border)] bg-[var(--surface)] p-2.5 text-xs font-mono overflow-x-auto ${
+                                      className={`rounded-md border border-[var(--border)] bg-[var(--surface-1)] p-2.5 text-xs font-mono overflow-x-auto ${
                                         wrapCode ? "whitespace-pre-wrap break-words" : "whitespace-pre"
                                       }`}
                                     >
@@ -461,7 +461,7 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
                               {/* Interview Drills */}
                               <div className="space-y-2">
                                 <h4 className="text-sm font-semibold flex items-center gap-1.5">
-                                  <Code2 className="w-4 h-4 text-sky-700" aria-hidden="true" />
+                                  <Code2 className="w-4 h-4 text-sky-700 dark:text-sky-400 e-ink:text-[#111111]" aria-hidden="true" />
                                   <span>Interview Drills ({mod.interview_drills.length})</span>
                                 </h4>
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
@@ -470,7 +470,7 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
                                     return (
                                       <div
                                         key={q.id}
-                                        className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2 min-w-0"
+                                        className="mineral-well rounded-xl p-3.5 space-y-2 min-w-0"
                                       >
                                         <div className="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] font-mono">
                                           <span>{q.id}</span>
@@ -484,7 +484,7 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
                                           onClick={() => toggleAnswer(q.id)}
                                           aria-expanded={show}
                                           aria-label={`${show ? "Hide" : "Reveal"} answer for ${q.id}`}
-                                          className="inline-flex items-center gap-1 rounded bg-sky-700 text-white px-2.5 py-1 text-xs font-medium cursor-pointer"
+                                          className="inline-flex items-center gap-1 rounded bg-sky-700 text-white px-2.5 py-1 text-xs font-medium cursor-pointer whitespace-nowrap shrink-0 e-ink:bg-[#111111] e-ink:text-white"
                                         >
                                           {show ? "Hide answer" : "Show answer"}
                                         </button>
@@ -501,9 +501,9 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
 
                               {/* Advanced Case */}
                               {mod.advanced_case && (
-                                <div className="rounded-lg border border-amber-700/40 bg-[var(--background)] p-4 space-y-2">
+                                <div className="mineral-well rounded-xl border-amber-700/40 p-4 space-y-2">
                                   <div className="flex flex-wrap items-center gap-2">
-                                    <span className="rounded bg-amber-700 text-white px-2 py-0.5 text-xs font-semibold">
+                                    <span className="rounded bg-amber-700 text-white px-2 py-0.5 text-xs font-semibold e-ink:bg-[#111111] e-ink:text-white">
                                       Advanced Case
                                     </span>
                                     <h4 className="text-sm font-semibold">
@@ -556,10 +556,10 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
             {filteredProjects.map((project) => (
               <article
                 key={project.id}
-                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-3 min-w-0"
+                className="mineral-card p-5 space-y-3 min-w-0"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded bg-indigo-700 text-white px-2 py-0.5 text-xs font-mono font-semibold">
+                  <span className="rounded bg-indigo-700 text-white px-2 py-0.5 text-xs font-mono font-semibold e-ink:bg-[#111111] e-ink:text-white">
                     {project.id}
                   </span>
                   <div className="flex flex-wrap gap-1.5">
@@ -575,7 +575,7 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
                             setView("tracks");
                             setSearchQuery(mid);
                           }}
-                          className="rounded border border-[var(--border)] bg-[var(--background)] px-2 py-0.5 text-xs font-mono hover:bg-[var(--surface-hover)] cursor-pointer"
+                          className="mineral-well rounded px-2 py-0.5 text-xs font-mono hover:bg-[var(--surface-hover)] cursor-pointer"
                         >
                           {mid}
                         </button>
@@ -615,15 +615,15 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
             {filteredLabs.map((lab) => (
               <article
                 key={lab.id}
-                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-3 min-w-0"
+                className="mineral-card p-5 space-y-3 min-w-0"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1 rounded bg-emerald-700 text-white px-2 py-0.5 text-xs font-mono font-semibold">
+                    <span className="inline-flex items-center gap-1 rounded bg-emerald-700 text-white px-2 py-0.5 text-xs font-mono font-semibold e-ink:bg-[#111111] e-ink:text-white">
                       <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
                       {lab.id}
                     </span>
-                    <span className="rounded border border-[var(--border)] bg-[var(--background)] px-2 py-0.5 text-xs font-mono">
+                    <span className="mineral-well rounded px-2 py-0.5 text-xs font-mono">
                       {lab.module_id}
                     </span>
                   </div>
@@ -642,7 +642,7 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
                 >
                   <code>{lab.code}</code>
                 </pre>
-                <div className="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs font-mono [overflow-wrap:anywhere]">
+                <div className="mineral-well rounded-lg px-3 py-2 text-xs font-mono [overflow-wrap:anywhere]">
                   <span className="font-semibold">expected_result:</span>{" "}
                   {JSON.stringify(lab.expected_result)}
                 </div>
@@ -655,7 +655,7 @@ export function Curriculum1200Client({ dataset }: Curriculum1200ClientProps) {
         )}
 
         {/* Provenance / Execution Note */}
-        <footer className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-xs text-[var(--muted-foreground)] space-y-1">
+        <footer className="mineral-well rounded-xl p-4 text-xs text-[var(--muted-foreground)] space-y-1">
           <p>
             <strong className="text-[var(--foreground)]">Scope:</strong> {dataset.usage.scope}
           </p>

@@ -70,14 +70,14 @@ const SUGGESTED_QUERIES = [
 ];
 
 const CATEGORY_STYLES: Record<string, { bg: string; text: string; border: string }> = {
-  "Q&A Prep": { bg: "bg-amber-500/10", text: "text-amber-500 dark:text-amber-400", border: "border-amber-500/20" },
-  "Architecture": { bg: "bg-purple-500/10", text: "text-purple-500 dark:text-purple-400", border: "border-purple-500/20" },
-  "Concepts": { bg: "bg-emerald-500/10", text: "text-emerald-500 dark:text-emerald-400", border: "border-emerald-500/20" },
-  "Code Practice": { bg: "bg-cyan-500/10", text: "text-cyan-500 dark:text-cyan-400", border: "border-cyan-500/20" },
-  "Cheat Sheets": { bg: "bg-blue-500/10", text: "text-blue-500 dark:text-blue-400", border: "border-blue-500/20" },
-  "Blueprints": { bg: "bg-teal-500/10", text: "text-teal-500 dark:text-teal-400", border: "border-teal-500/20" },
-  "Guided Track": { bg: "bg-indigo-500/10", text: "text-indigo-500 dark:text-indigo-400", border: "border-indigo-500/20" },
-  "Companies": { bg: "bg-rose-500/10", text: "text-rose-500 dark:text-rose-400", border: "border-rose-500/20" },
+  "Q&A Prep": { bg: "bg-amber-500/10 e-ink:!bg-[#eeebe3]", text: "text-amber-800 dark:text-amber-400 e-ink:!text-[#111111]", border: "border-amber-500/20 e-ink:!border-[#111111]" },
+  "Architecture": { bg: "bg-purple-500/10 e-ink:!bg-[#eeebe3]", text: "text-purple-700 dark:text-purple-400 e-ink:!text-[#111111]", border: "border-purple-500/20 e-ink:!border-[#111111]" },
+  "Concepts": { bg: "bg-emerald-500/10 e-ink:!bg-[#eeebe3]", text: "text-emerald-700 dark:text-emerald-400 e-ink:!text-[#111111]", border: "border-emerald-500/20 e-ink:!border-[#111111]" },
+  "Code Practice": { bg: "bg-cyan-500/10 e-ink:!bg-[#eeebe3]", text: "text-cyan-800 dark:text-cyan-400 e-ink:!text-[#111111]", border: "border-cyan-500/20 e-ink:!border-[#111111]" },
+  "Cheat Sheets": { bg: "bg-blue-500/10 e-ink:!bg-[#eeebe3]", text: "text-blue-700 dark:text-blue-400 e-ink:!text-[#111111]", border: "border-blue-500/20 e-ink:!border-[#111111]" },
+  "Blueprints": { bg: "bg-teal-500/10 e-ink:!bg-[#eeebe3]", text: "text-teal-700 dark:text-teal-400 e-ink:!text-[#111111]", border: "border-teal-500/20 e-ink:!border-[#111111]" },
+  "Guided Track": { bg: "bg-indigo-500/10 e-ink:!bg-[#eeebe3]", text: "text-indigo-700 dark:text-indigo-400 e-ink:!text-[#111111]", border: "border-indigo-500/20 e-ink:!border-[#111111]" },
+  "Companies": { bg: "bg-rose-500/10 e-ink:!bg-[#eeebe3]", text: "text-rose-700 dark:text-rose-400 e-ink:!text-[#111111]", border: "border-rose-500/20 e-ink:!border-[#111111]" },
 };
 
 function getCategoryIcon(cat: string) {
@@ -408,31 +408,31 @@ export function SearchTopicsClient() {
 
   return (
     <div className="space-y-6">
-      {/* 1. Header Hero Banner */}
-      <div className="flex flex-col gap-2 pt-2">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/25 text-[11px] font-semibold text-blue-500 dark:text-blue-400 w-fit">
+      {/* 1. Mineral Hero Banner */}
+      <header className="mineral-surface rounded-2xl p-5 sm:p-6 flex flex-col gap-2.5">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/25 e-ink:bg-transparent e-ink:border-[#111111] e-ink:text-[#111111] text-[11px] font-semibold text-blue-600 dark:text-blue-400 w-fit">
           <Sparkles size={12} />
           <span>Instant Knowledge Base Search &amp; Inline Reader</span>
         </div>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
+          <div className="min-w-0">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] text-balance">
               Search Topics
             </h1>
-            <p className="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5 max-w-2xl">
+            <p className="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1 max-w-2xl [overflow-wrap:anywhere]">
               Ask any question, keyword, or sentence across {formatContentCount(CONTENT_COUNTS.searchDocuments)} catalog items. Expand and read architectural answers, trade-offs, and code inline.
             </p>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-medium text-[var(--muted-foreground)] px-2.5 py-1 bg-[var(--surface-2)] rounded-md border border-[var(--border)]">
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="mineral-well text-[11px] font-medium text-[var(--muted-foreground)] px-3 py-1.5 rounded-xl whitespace-nowrap">
               {formatContentCount(CONTENT_COUNTS.searchDocuments)} Catalog Items
             </span>
           </div>
         </div>
-      </div>
+      </header>
 
       {/* 2. Unified Search Input Box */}
-      <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-4 shadow-sm space-y-3">
+      <div className="mineral-well rounded-xl p-3.5 sm:p-4 shadow-sm space-y-3">
         <div className="relative flex items-center">
           <Search size={16} className="absolute left-3.5 text-blue-500 pointer-events-none" />
           <input
@@ -447,31 +447,31 @@ export function SearchTopicsClient() {
             {query && (
               <button
                 onClick={() => setQuery("")}
-                className="p-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] rounded transition-colors"
+                className="p-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] rounded transition-colors cursor-pointer"
                 title="Clear query (Esc)"
               >
                 <X size={14} />
               </button>
             )}
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] bg-[var(--surface-3)] text-[var(--muted-foreground)] rounded border border-[var(--border)] font-mono">
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[11px] bg-[var(--surface-3)] text-[var(--muted-foreground)] rounded border border-[var(--border)] font-mono">
               /
             </kbd>
           </div>
         </div>
 
         {/* Suggested Quick Search Chips */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar text-xs">
+        <div className="flex flex-wrap items-center gap-1.5 pb-1 text-xs">
           <span className="text-[11px] font-semibold text-[var(--muted-foreground)] whitespace-nowrap flex items-center gap-1">
-            <Zap size={11} className="text-amber-400" /> Suggestions:
+            <Zap size={11} className="text-amber-500" /> Suggestions:
           </span>
           {SUGGESTED_QUERIES.map((sq) => (
             <button
               key={sq}
               onClick={() => setQuery(sq)}
               className={cn(
-                "px-2.5 py-1 text-[11px] rounded-md font-medium whitespace-nowrap transition-colors border",
+                "px-2.5 py-1 text-[11px] rounded-md font-medium whitespace-nowrap transition-colors border cursor-pointer",
                 query === sq
-                  ? "bg-blue-500/20 border-blue-500 text-blue-400"
+                  ? "bg-blue-700 text-white border-blue-700 e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
                   : "bg-[var(--surface-1)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)]"
               )}
             >
@@ -481,7 +481,7 @@ export function SearchTopicsClient() {
         </div>
 
         {/* Category Filter Pills Bar */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pt-2 border-t border-[var(--border)] no-scrollbar">
+        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border)]">
           {CATEGORY_TABS.map((tab) => {
             const Icon = tab.icon;
             const isSelected = selectedCategory === tab.id;
@@ -490,13 +490,13 @@ export function SearchTopicsClient() {
                 key={tab.id}
                 onClick={() => setSelectedCategory(tab.id)}
                 className={cn(
-                  "flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-md font-medium whitespace-nowrap transition-all border",
+                  "flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-md font-medium whitespace-nowrap shrink-0 transition-all border cursor-pointer",
                   isSelected
-                    ? "bg-blue-600 text-white border-blue-600 shadow-sm"
+                    ? "bg-blue-700 text-white border-blue-700 shadow-sm e-ink:bg-[#111111] e-ink:text-white e-ink:border-[#111111]"
                     : "bg-[var(--surface-1)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)]"
                 )}
               >
-                <Icon size={12} className={isSelected ? "text-white" : tab.color} />
+                <Icon size={12} className={isSelected ? "text-white" : cn(tab.color, "e-ink:text-[#111111]")} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -506,25 +506,25 @@ export function SearchTopicsClient() {
 
       {/* 3. Topic Intelligence Banner (If topic recognized) */}
       {identifiedTopics.length > 0 && query.trim().length > 0 && (
-        <div className="rounded-xl border border-indigo-500/30 bg-gradient-to-r from-indigo-500/10 via-purple-500/5 to-transparent p-4 sm:p-5">
+        <div className="mineral-surface rounded-2xl p-4 sm:p-5">
           <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-            <div className="space-y-1.5">
+            <div className="space-y-1.5 min-w-0">
               <div className="flex items-center gap-2">
                 <span className="text-xl">{identifiedTopics[0].icon}</span>
-                <span className="text-xs font-bold uppercase tracking-wider text-indigo-400">
+                <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 e-ink:text-[#111111]">
                   {identifiedTopics[0].domain} · Primary Topic
                 </span>
               </div>
-              <h3 className="text-base sm:text-lg font-bold text-[var(--foreground)]">
+              <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)]">
                 {identifiedTopics[0].label}
-              </h3>
-              <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed max-w-3xl">
+              </h2>
+              <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed max-w-3xl [overflow-wrap:anywhere]">
                 {identifiedTopics[0].executiveSummary || identifiedTopics[0].description}
               </p>
             </div>
             <Link prefetch={false}
               href={identifiedTopics[0].href}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white whitespace-nowrap transition-all shadow-sm w-fit"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-indigo-700 hover:bg-indigo-800 e-ink:bg-[#111111] e-ink:text-white text-white whitespace-nowrap shrink-0 transition-all shadow-sm w-fit"
             >
               <span>Explore Guided Track</span>
               <ArrowRight size={13} />
@@ -535,23 +535,23 @@ export function SearchTopicsClient() {
 
       {/* 4. Navigational Jump Banner (If strong tool/route intent detected) */}
       {navigationalJump && query.trim().length > 0 && (
-        <div className="rounded-xl border border-blue-500/30 bg-blue-500/5 p-3.5 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-blue-500/10 text-blue-400">
+        <div className="mineral-well rounded-xl border border-blue-500/30 bg-blue-500/5 e-ink:bg-[#eeebe3] e-ink:border-[#111111] p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="p-2 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border e-ink:border-[#111111] shrink-0">
               <Sparkles size={16} />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="text-xs font-bold text-[var(--foreground)]">
                 Direct Jump: {navigationalJump.title}
               </div>
-              <div className="text-[11px] text-[var(--muted-foreground)]">
+              <div className="text-[11px] text-[var(--muted-foreground)] [overflow-wrap:anywhere]">
                 {navigationalJump.description}
               </div>
             </div>
           </div>
           <Link prefetch={false}
             href={navigationalJump.href}
-            className="px-3 py-1 text-xs font-semibold rounded-md bg-blue-600 hover:bg-blue-500 text-white whitespace-nowrap transition-colors"
+            className="px-3 py-1.5 text-xs font-semibold rounded-md bg-blue-700 hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white text-white whitespace-nowrap shrink-0 transition-colors"
           >
             Open {navigationalJump.page}
           </Link>
@@ -560,12 +560,12 @@ export function SearchTopicsClient() {
 
       {/* Search Error Alert (MDE-13) */}
       {searchError && (
-        <div role="alert" className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-800 dark:text-amber-200 flex items-center justify-between gap-3">
+        <div role="alert" className="mineral-well p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] text-xs text-amber-800 dark:text-amber-200 e-ink:!text-[#111111] flex items-center justify-between gap-3">
           <span>{searchError}</span>
           <button
             type="button"
             onClick={() => executeSearch(query, selectedCategory)}
-            className="px-2.5 py-1 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-semibold shrink-0 cursor-pointer"
+            className="px-2.5 py-1 rounded-lg bg-amber-700 hover:bg-amber-800 e-ink:bg-[#111111] e-ink:text-white text-white font-semibold shrink-0 cursor-pointer"
           >
             Retry
           </button>
@@ -628,14 +628,14 @@ export function SearchTopicsClient() {
 
       {/* 6. Results List or Empty State */}
       {query.trim().length === 0 ? (
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-8 text-center space-y-4">
-          <div className="w-12 h-12 rounded-full bg-blue-500/10 text-blue-500 flex items-center justify-center mx-auto">
+        <div className="mineral-card rounded-2xl p-8 text-center space-y-4">
+          <div className="w-12 h-12 rounded-full bg-blue-500/10 text-blue-500 e-ink:bg-[#eeebe3] e-ink:text-[#111111] flex items-center justify-center mx-auto">
             <Search size={22} />
           </div>
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-[var(--foreground)]">
+            <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)]">
               Ready to Explore the Knowledge Base
-            </h3>
+            </h2>
             <p className="text-xs text-[var(--muted-foreground)] max-w-md mx-auto">
               Type any single word, multi-word term, or complete question above to see matching topics with full answers and explanations you can read directly on this page.
             </p>
@@ -650,9 +650,9 @@ export function SearchTopicsClient() {
                     setSelectedCategory(tab.id);
                     setQuery(tab.id);
                   }}
-                  className="flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-md bg-[var(--surface-2)] border border-[var(--border)] hover:bg-[var(--surface-3)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+                  className="mineral-well flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-md hover:bg-[var(--surface-3)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
                 >
-                  <Icon size={12} className={tab.color} />
+                  <Icon size={12} className={cn(tab.color, "e-ink:text-[#111111]")} />
                   <span>Browse {tab.label}</span>
                 </button>
               );
@@ -664,7 +664,7 @@ export function SearchTopicsClient() {
           {[1, 2, 3, 4].map((i) => (
             <div
               key={i}
-              className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2 animate-pulse"
+              className="mineral-card rounded-xl p-4 space-y-2 animate-pulse"
             >
               <div className="flex items-center gap-2">
                 <div className="h-5 w-20 bg-[var(--surface-2)] rounded" />
@@ -676,11 +676,11 @@ export function SearchTopicsClient() {
           ))}
         </div>
       ) : visibleResults.length === 0 ? (
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-8 text-center space-y-3">
-          <div className="w-10 h-10 rounded-full bg-amber-500/10 text-amber-500 flex items-center justify-center mx-auto">
+        <div className="mineral-card rounded-2xl p-8 text-center space-y-3">
+          <div className="w-10 h-10 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] flex items-center justify-center mx-auto">
             <Filter size={20} />
           </div>
-          <h3 className="text-sm font-bold text-[var(--foreground)]">No matching results found</h3>
+          <h2 className="text-base font-bold text-[var(--foreground)]">No matching results found</h2>
           <p className="text-xs text-[var(--muted-foreground)] max-w-md mx-auto">
             We couldn&apos;t find items matching &ldquo;{query}&rdquo; in category &ldquo;{selectedCategory}&rdquo;. Try broader terms like &ldquo;Spark&rdquo;, &ldquo;Delta Lake&rdquo;, or &ldquo;Architecture&rdquo;.
           </p>
@@ -689,7 +689,7 @@ export function SearchTopicsClient() {
               setSelectedCategory("All");
               setQuery("");
             }}
-            className="px-3 py-1.5 text-xs rounded-md bg-blue-600 text-white font-medium hover:bg-blue-500 transition-colors"
+            className="px-3.5 py-1.5 text-xs rounded-md bg-blue-700 hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white text-white font-medium transition-colors cursor-pointer"
           >
             Reset Search
           </button>
@@ -706,7 +706,7 @@ export function SearchTopicsClient() {
             const CategoryIcon = getCategoryIcon(item.category);
             const catStyle = CATEGORY_STYLES[item.category] || {
               bg: "bg-blue-500/10",
-              text: "text-blue-400",
+              text: "text-blue-600 dark:text-blue-400",
               border: "border-blue-500/20",
             };
 
@@ -714,23 +714,23 @@ export function SearchTopicsClient() {
               <div
                 key={item.id}
                 className={cn(
-                  "rounded-xl border transition-all duration-150 overflow-hidden",
+                  "mineral-card rounded-2xl transition-all duration-150 overflow-hidden",
                   isExpanded
-                    ? "border-blue-500/40 bg-[var(--card)] shadow-md"
-                    : "border-[var(--border)] bg-[var(--card)] hover:border-[var(--border)]/80 hover:bg-[var(--surface-1)]/40"
+                    ? "border-blue-500/40 shadow-md"
+                    : "hover:border-[var(--border-hover)]"
                 )}
               >
                 {/* Card Header / Summary Row */}
                 <div
                   onClick={(e) => toggleExpand(item.id, item.category, e)}
-                  className="p-3 sm:p-4 cursor-pointer select-none space-y-2"
+                  className="p-3.5 sm:p-4 cursor-pointer select-none space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 flex-wrap">
+                    <div className="flex items-center gap-2 flex-wrap min-w-0">
                       {/* Category Pill */}
                       <span
                         className={cn(
-                          "inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border",
+                          "inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider border e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]",
                           catStyle.bg,
                           catStyle.text,
                           catStyle.border
@@ -741,34 +741,34 @@ export function SearchTopicsClient() {
                       </span>
 
                       {/* Source Page Pill */}
-                      <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-[var(--surface-2)] text-[var(--muted-foreground)] border border-[var(--border)]">
+                      <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-[var(--surface-2)] text-[var(--muted-foreground)] border border-[var(--border)]">
                         {item.page}
                       </span>
 
                       {/* Badge (Difficulty / Subdomain) */}
                       {item.badge && (
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-500/10 text-blue-500 dark:text-blue-400 border border-blue-500/20">
+                        <span className="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]">
                           {item.badge}
                         </span>
                       )}
                     </div>
 
                     {/* Actions */}
-                    <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
+                    <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
                       <button
                         onClick={(e) => handleCopy(item.id, item.title, e)}
-                        className="p-1.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)] rounded transition-colors"
+                        className="p-1.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)] rounded transition-colors cursor-pointer"
                         title="Copy title"
                       >
-                        {isCopied ? <Check size={13} className="text-green-400" /> : <Copy size={13} />}
+                        {isCopied ? <Check size={13} className="text-green-500" /> : <Copy size={13} />}
                       </button>
 
                       <button
                         onClick={(e) => toggleBookmark(item.id, e)}
                         className={cn(
-                          "p-1.5 rounded transition-colors",
+                          "p-1.5 rounded transition-colors cursor-pointer",
                           isBookmarked
-                            ? "text-amber-400"
+                            ? "text-amber-500"
                             : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                         )}
                         title={isBookmarked ? "Saved" : "Save bookmark"}
@@ -778,7 +778,7 @@ export function SearchTopicsClient() {
 
                       <Link prefetch={false}
                         href={item.href}
-                        className="p-1.5 text-[var(--muted-foreground)] hover:text-blue-400 rounded transition-colors"
+                        className="p-1.5 text-[var(--muted-foreground)] hover:text-blue-500 rounded transition-colors"
                         title="Open in dedicated Hub page"
                         target="_blank"
                       >
@@ -787,7 +787,7 @@ export function SearchTopicsClient() {
 
                       <button
                         onClick={(e) => toggleExpand(item.id, item.category, e)}
-                        className="p-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] rounded ml-1 transition-transform"
+                        className="p-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] rounded ml-1 transition-transform cursor-pointer"
                         title={isExpanded ? "Collapse" : "Expand"}
                       >
                         {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -796,13 +796,13 @@ export function SearchTopicsClient() {
                   </div>
 
                   {/* Title / Question */}
-                  <h3 className="text-xs sm:text-sm font-bold text-[var(--foreground)] hover:text-blue-500 transition-colors leading-snug">
+                  <h3 className="text-xs sm:text-sm font-bold text-[var(--foreground)] hover:text-blue-500 transition-colors leading-snug [overflow-wrap:anywhere]">
                     {item.title}
                   </h3>
 
                   {/* Snippet Preview (When Collapsed) */}
                   {!isExpanded && item.snippet && (
-                    <p className="text-[11px] sm:text-xs text-[var(--muted-foreground)] line-clamp-2 leading-relaxed">
+                    <p className="text-[11px] sm:text-xs text-[var(--muted-foreground)] leading-relaxed [overflow-wrap:anywhere]">
                       {item.snippet}
                     </p>
                   )}
@@ -810,12 +810,12 @@ export function SearchTopicsClient() {
                   {/* Read inline prompt button */}
                   {!isExpanded && (
                     <div className="pt-1 flex items-center justify-between">
-                      <span className="text-[11px] font-medium text-blue-500 hover:underline flex items-center gap-1">
+                      <span className="text-[11px] font-medium text-blue-600 dark:text-blue-400 e-ink:text-[#111111] hover:underline flex items-center gap-1">
                         <span>Click to read full content inline</span>
                         <ChevronRight size={11} />
                       </span>
                       {item.score > 0 && (
-                        <span className="text-[10px] text-[var(--muted-foreground)] font-mono">
+                        <span className="text-[11px] text-[var(--muted-foreground)] font-mono">
                           Relevance: {item.score}
                         </span>
                       )}
@@ -839,7 +839,7 @@ export function SearchTopicsClient() {
                         {details.category === "Q&A Prep" && details.details && (
                           <div className="space-y-3">
                             {details.details.tags && details.details.tags.length > 0 && (
-                              <div className="flex flex-wrap gap-1 text-[10px]">
+                              <div className="flex flex-wrap gap-1 text-[11px]">
                                 {details.details.tags.map((tag, i) => (
                                   <span
                                     key={i}
@@ -863,8 +863,8 @@ export function SearchTopicsClient() {
                             )}
 
                             {details.details.rubricPoints && details.details.rubricPoints.length > 0 && (
-                              <div className="rounded-lg p-3 bg-amber-500/5 border border-amber-500/20 space-y-1.5">
-                                <div className="text-[11px] font-bold text-amber-500 uppercase tracking-wider flex items-center gap-1">
+                              <div className="rounded-lg p-3 bg-amber-500/5 border border-amber-500/20 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] space-y-1.5">
+                                <div className="text-[11px] font-bold text-amber-800 dark:text-amber-400 e-ink:!text-[#111111] uppercase tracking-wider flex items-center gap-1">
                                   <CheckCircle2 size={12} />
                                   <span>Interview Scoring Rubric Points</span>
                                 </div>
@@ -935,8 +935,8 @@ export function SearchTopicsClient() {
                             )}
 
                             {details.details.tradeoffs && details.details.tradeoffs.length > 0 && (
-                              <div className="rounded-lg p-3 bg-amber-500/5 border border-amber-500/20 space-y-1">
-                                <div className="text-[11px] font-bold text-amber-500 uppercase tracking-wider">
+                              <div className="rounded-lg p-3 bg-amber-500/5 border border-amber-500/20 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] space-y-1">
+                                <div className="text-[11px] font-bold text-amber-800 dark:text-amber-400 e-ink:!text-[#111111] uppercase tracking-wider">
                                   Architectural Trade-offs &amp; Alternatives Evaluated
                                 </div>
                                 <ul className="list-disc pl-4 space-y-1 text-xs text-[var(--foreground)]">
@@ -1058,8 +1058,8 @@ export function SearchTopicsClient() {
                             )}
 
                             {details.details.whyItMatters && (
-                              <div className="rounded-lg p-3 bg-amber-500/10 border border-amber-500/20 text-xs">
-                                <span className="font-bold text-amber-400">Why It Matters: </span>
+                              <div className="rounded-lg p-3 bg-amber-500/10 border border-amber-500/20 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] e-ink:!text-[#111111] text-xs">
+                                <span className="font-bold text-amber-800 dark:text-amber-400 e-ink:!text-[#111111]">Why It Matters: </span>
                                 <span className="text-[var(--foreground)]">{details.details.whyItMatters}</span>
                               </div>
                             )}

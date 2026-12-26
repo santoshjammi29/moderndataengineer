@@ -63,15 +63,13 @@ function loadQaItems(): { items: any[]; aliases: Record<string, string> } {
   const fromContent = readJsonFolder<any>('qa-bank');
   if (fromContent.length > 0) return { items: fromContent, aliases: {} };
 
-  // Read data_de.json and questions.json BEFORE questions_unified_cleaned.json so
-  // substantively upgraded or newly authored entries in active banks win over stale unified copies.
+  // Canonical active Q&A banks (duplicate questions_unified_cleaned.json removed; 100% ID overlap with questions.json).
   const byId = new Map<string, any>();
 
   const candidateFiles = [
     { file: 'questions.json', defaultSourceDb: 'fabric_pbi', defaultSourceLabel: 'Fabric & PBI' },
     { file: 'data_de.json', defaultSourceDb: 'general', defaultSourceLabel: 'Data Engineering' },
     { file: 'data_personalised.json', defaultSourceDb: 'personalised', defaultSourceLabel: 'Behavioural & Defence' },
-    { file: 'questions_unified_cleaned.json', defaultSourceDb: 'fabric_pbi', defaultSourceLabel: 'Unified Q&A' },
   ];
 
   for (const { file, defaultSourceDb, defaultSourceLabel } of candidateFiles) {
@@ -667,6 +665,8 @@ function run() {
     for (const stale of [
       path.join(publicArtifactsDir, 'blueprints'),
       path.join(publicArtifactsDir, 'cheat-sheets', 'images'),
+      path.join(publicArtifactsDir, 'index'),
+      path.join(publicArtifactsDir, 'shards'),
     ]) {
       if (fs.existsSync(stale)) fs.rmSync(stale, { recursive: true, force: true });
     }

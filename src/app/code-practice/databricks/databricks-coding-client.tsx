@@ -508,25 +508,22 @@ export function DatabricksCodingClient({
   return (
     <div className="space-y-4 w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6 py-4 animate-in fade-in duration-200">
       {/* ────────────────────────────────────────────────────────── */}
-      {/* 1. TOP HEADER & HUB BANNER */}
+      {/* 1. TOP MINERAL HERO & HUB BANNER */}
       {/* ────────────────────────────────────────────────────────── */}
-      <div className="relative rounded-2xl bg-[var(--surface-1)] dark:bg-gradient-to-br dark:from-amber-950/20 dark:via-[var(--surface-1)] dark:to-[var(--surface-1)] border border-amber-500/20 p-4 sm:p-5 shadow-xs overflow-hidden">
-        {/* Subtle background glow */}
-        <div className="absolute -top-12 -right-12 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-
+      <header className="mineral-surface relative rounded-2xl p-5 sm:p-6 shadow-xs overflow-hidden">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative z-10">
-          <div className="space-y-2">
+          <div className="space-y-2 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <Link prefetch={false}
                 href="/code-practice"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--border)] transition-colors"
+                className="mineral-well inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
               >
                 <Code2 size={12} />
                 <span>Code Practice</span>
               </Link>
               <span className="text-[var(--muted-foreground)]">/</span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                <Flame size={12} className="text-amber-400" />
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 e-ink:!bg-transparent e-ink:!text-[#111111] e-ink:!border-[#111111]">
+                <Flame size={12} className="text-amber-600 dark:text-amber-400 e-ink:text-[#111111]" />
                 <span>Databricks Coding Hub</span>
               </span>
               <span className="text-xs text-[var(--muted-foreground)]">
@@ -534,11 +531,11 @@ export function DatabricksCodingClient({
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] text-balance">
               Databricks Polyglot Coding Hub
             </h1>
 
-            <p className="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed [overflow-wrap:anywhere]">
               Exhaustive production coding sheets covering <strong>Spark SQL</strong>, <strong>PySpark 3.4/4.0</strong>,{" "}
               <strong>DBFS &amp; Volumes</strong>, <strong>Catalyst internals</strong>, <strong>DLT &amp; DABs</strong>, and{" "}
               <strong>production memory triage (OOM, Spill, Skew &amp; GC)</strong> from Databricks 100 &amp; official language suites.
@@ -546,19 +543,19 @@ export function DatabricksCodingClient({
 
             {/* Quick Stat Chips */}
             <div className="flex items-center gap-2 flex-wrap pt-1 text-xs">
-              <span className="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-300 border border-amber-500/20 font-mono font-medium">
+              <span className="mineral-well px-2.5 py-1 rounded-md text-amber-800 dark:text-amber-300 e-ink:text-[#111111] font-mono font-medium">
                 8 Manual Modules (L1-L4)
               </span>
-              <span className="px-2.5 py-1 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/20 font-mono font-medium">
+              <span className="mineral-well px-2.5 py-1 rounded-md text-sky-700 dark:text-sky-300 e-ink:text-[#111111] font-mono font-medium">
                 48 Cheatsheet Cards
               </span>
-              <span className="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-300 border border-amber-500/20 font-mono font-medium">
+              <span className="mineral-well px-2.5 py-1 rounded-md text-amber-800 dark:text-amber-300 e-ink:text-[#111111] font-mono font-medium">
                 100 Architecture Ops
               </span>
-              <span className="px-2.5 py-1 rounded-md bg-purple-500/10 text-purple-300 border border-purple-500/20 font-mono font-medium">
+              <span className="mineral-well px-2.5 py-1 rounded-md text-purple-700 dark:text-purple-300 e-ink:text-[#111111] font-mono font-medium">
                 9 Critical Incident Fixes
               </span>
-              <span className="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-mono font-medium">
+              <span className="mineral-well px-2.5 py-1 rounded-md text-emerald-700 dark:text-emerald-300 e-ink:text-[#111111] font-mono font-medium">
                 8 DBFS &amp; Secret Scripts
               </span>
             </div>
@@ -566,7 +563,7 @@ export function DatabricksCodingClient({
 
           {/* Action Links & Poster */}
           <div className="flex flex-row lg:flex-col items-center lg:items-end gap-2 shrink-0">
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => {
@@ -577,15 +574,15 @@ export function DatabricksCodingClient({
                   });
                   setLightboxOpen(true);
                 }}
-                className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition-all flex items-center gap-2 shadow-xs cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white text-white font-semibold text-xs transition-all flex items-center gap-2 shadow-xs whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <Sparkles size={13} className="text-amber-300" />
+                <Sparkles size={13} className="text-amber-300 e-ink:text-white" />
                 <span>250-DPI Reference Poster</span>
               </button>
 
               <Link prefetch={false}
                 href="/code-practice"
-                className="px-2.5 py-2 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--border)] transition-colors flex items-center gap-1"
+                className="mineral-well px-2.5 py-2 rounded-xl text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors flex items-center gap-1 whitespace-nowrap shrink-0"
               >
                 <span>Other Languages</span>
                 <ArrowRight size={11} />
@@ -593,7 +590,7 @@ export function DatabricksCodingClient({
             </div>
           </div>
         </div>
-      </div>
+      </header>
 
       {/* Interactive PySpark & Delta Lake Pipeline Execution Flow */}
       <PipelineExecutionFlow />
@@ -601,7 +598,7 @@ export function DatabricksCodingClient({
       {/* ────────────────────────────────────────────────────────── */}
       {/* 2. SUBPAGE VIEW MODE SWITCHER */}
       {/* ────────────────────────────────────────────────────────── */}
-      <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] overflow-x-auto scrollbar-none shadow-xs">
+      <div className="mineral-well flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl max-w-full shadow-xs">
         {[
           { id: "all", label: `All Databricks Coding (${suiteData.cards.length + operationsData.length})`, icon: Flame },
           { id: "manual", label: "Technical Manual (Level 1–4)", icon: BookOpen },
@@ -617,9 +614,9 @@ export function DatabricksCodingClient({
               key={tab.id}
               onClick={() => handleViewChange(tab.id as CodingViewMode)}
               className={cn(
-                "flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all whitespace-nowrap cursor-pointer",
+                "flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer",
                 isActive
-                  ? "bg-blue-600 text-white shadow-xs"
+                  ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                   : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)]"
               )}
             >
@@ -633,20 +630,20 @@ export function DatabricksCodingClient({
       {/* ────────────────────────────────────────────────────────── */}
       {/* 3. SEARCH & DYNAMIC FILTER BAR */}
       {/* ────────────────────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border)]">
-        <div className="relative flex-1">
+      <div className="mineral-well flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 rounded-xl">
+        <div className="relative flex-1 min-w-0">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
           <input
             type="text"
             placeholder="Search Databricks operations, SQL, PySpark, DBFS, OOM, spill, or keywords..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/20"
+            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg bg-[var(--surface-1)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/20"
           />
         </div>
 
         {/* Filter categories */}
-        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+        <div className="flex flex-wrap items-center gap-1.5">
           {[
             { id: "ALL", label: "All Categories" },
             { id: "sparksql", label: "Spark SQL" },
@@ -661,10 +658,10 @@ export function DatabricksCodingClient({
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
               className={cn(
-                "px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all whitespace-nowrap cursor-pointer",
+                "px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer",
                 selectedCategory === cat.id
-                  ? "bg-blue-600 text-white shadow-xs"
-                  : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
+                  : "bg-[var(--surface-1)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--border)]"
               )}
             >
               {cat.label}
@@ -717,36 +714,36 @@ export function DatabricksCodingClient({
             {filteredBottlenecks.map((playbook) => {
               const sevColor =
                 playbook.severity === "CRITICAL"
-                  ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+                  ? "bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/30 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border-[#111111]"
                   : playbook.severity === "HIGH"
-                  ? "bg-amber-500/10 text-amber-400 border-amber-500/30"
-                  : "bg-blue-500/10 text-blue-400 border-blue-500/30";
+                  ? "bg-amber-500/10 text-amber-800 dark:text-amber-400 border-amber-500/30 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border-[#111111]"
+                  : "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/30 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border-[#111111]";
 
               return (
                 <div
                   key={playbook.id}
-                  className="rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-3.5 space-y-3 flex flex-col justify-between hover:border-amber-500/40 transition-colors"
+                  className="mineral-card rounded-2xl p-4 space-y-3 flex flex-col justify-between hover:border-amber-500/40 transition-colors"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className={cn("text-[10px] font-bold px-2 py-0.5 rounded-full border", sevColor)}>
+                      <span className={cn("text-[11px] font-bold px-2 py-0.5 rounded-full border", sevColor)}>
                         {playbook.severity}
                       </span>
-                      <span className="text-[10px] font-mono text-[var(--muted-foreground)]">
+                      <span className="text-[11px] font-mono text-[var(--muted-foreground)]">
                         Production Triage
                       </span>
                     </div>
 
-                    <h3 className="text-sm font-bold text-[var(--foreground)]">
+                    <h3 className="text-sm font-bold text-[var(--foreground)] [overflow-wrap:anywhere]">
                       {playbook.title}
                     </h3>
 
                     <div className="text-xs space-y-1.5 text-[var(--muted-foreground)]">
                       <div>
-                        <strong className="text-amber-300">Symptom:</strong> {playbook.symptom}
+                        <strong className="text-amber-700 dark:text-amber-300 e-ink:text-[#111111]">Symptom:</strong> {playbook.symptom}
                       </div>
                       <div>
-                        <strong className="text-amber-300">Root Cause:</strong> {playbook.rootCause}
+                        <strong className="text-amber-700 dark:text-amber-300 e-ink:text-[#111111]">Root Cause:</strong> {playbook.rootCause}
                       </div>
                     </div>
                   </div>
@@ -791,11 +788,11 @@ export function DatabricksCodingClient({
             {DBFS_OPERATIONS_PLAYBOOK.map((op, idx) => (
               <div
                 key={idx}
-                className="rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-3 space-y-2 hover:border-emerald-500/30 transition-colors"
+                className="mineral-card rounded-2xl p-3.5 space-y-2 hover:border-emerald-500/30 transition-colors"
               >
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs font-bold text-[var(--foreground)] flex items-center gap-1.5">
-                    <Terminal size={12} className="text-emerald-400" />
+                    <Terminal size={12} className="text-emerald-600 dark:text-emerald-400 e-ink:text-[#111111]" />
                     <span>{op.title}</span>
                   </h4>
                 </div>
@@ -850,15 +847,15 @@ export function DatabricksCodingClient({
               const isOpen = openCardId === item.id;
               const diffColor =
                 item.difficulty === "HARD"
-                  ? "bg-purple-500/10 text-purple-300 border-purple-500/20"
+                  ? "bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/20 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border-[#111111]"
                   : item.difficulty === "MEDIUM"
-                  ? "bg-amber-500/10 text-amber-400 border-amber-500/20"
-                  : "bg-emerald-500/10 text-emerald-400 border-emerald-500/20";
+                  ? "bg-amber-500/10 text-amber-800 dark:text-amber-400 border-amber-500/20 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border-[#111111]"
+                  : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border-[#111111]";
 
               return (
                 <div
                   key={item.id}
-                  className="rounded-xl bg-[var(--surface-1)] border border-[var(--border)] overflow-hidden transition-all hover:border-amber-500/30"
+                  className="mineral-card rounded-2xl overflow-hidden transition-all hover:border-amber-500/30"
                 >
                   <button
                     type="button"
@@ -867,20 +864,20 @@ export function DatabricksCodingClient({
                   >
                     <div className="space-y-1 min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--foreground)] font-bold">
+                        <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[var(--surface-2)] text-[var(--foreground)] font-bold">
                           Day {item.day}
                         </span>
-                        <span className={cn("text-[10px] font-semibold px-2 py-0.5 rounded-full border", diffColor)}>
+                        <span className={cn("text-[11px] font-semibold px-2 py-0.5 rounded-full border", diffColor)}>
                           {item.difficulty}
                         </span>
-                        <span className="text-[10px] text-[var(--muted-foreground)] font-medium">
+                        <span className="text-[11px] text-[var(--muted-foreground)] font-medium">
                           {item.category}
                         </span>
                       </div>
-                      <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)] break-words">
+                      <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)] [overflow-wrap:anywhere]">
                         {item.concept}
                       </h4>
-                      <p className="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                      <p className="text-xs text-[var(--muted-foreground)] leading-relaxed [overflow-wrap:anywhere]">
                         {item.summary}
                       </p>
                     </div>
@@ -888,7 +885,7 @@ export function DatabricksCodingClient({
                       size={15}
                       className={cn(
                         "text-[var(--muted-foreground)] shrink-0 mt-1 transition-transform duration-200",
-                        isOpen && "rotate-180 text-amber-400"
+                        isOpen && "rotate-180 text-amber-500"
                       )}
                     />
                   </button>
@@ -898,7 +895,7 @@ export function DatabricksCodingClient({
                     innerClassName="p-3.5 pt-1 space-y-3 bg-[var(--surface-2)]/40 border-t border-[var(--border)] text-xs"
                   >
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 block mb-1">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 e-ink:text-[#111111] block mb-1">
                         Technical Mechanism
                       </span>
                       <p className="text-[var(--foreground)] opacity-90 leading-relaxed text-xs">
@@ -907,19 +904,19 @@ export function DatabricksCodingClient({
                     </div>
 
                     <div className="space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 e-ink:text-[#111111] block">
                         Key Architecture Rules
                       </span>
                       {item.keyPoints.map((point, idx) => (
                         <div key={idx} className="flex items-start gap-1.5 text-[11px] text-[var(--muted-foreground)]">
-                          <CheckCircle2 size={12} className="text-emerald-400 shrink-0 mt-0.5" />
+                          <CheckCircle2 size={12} className="text-emerald-600 dark:text-emerald-400 e-ink:text-[#111111] shrink-0 mt-0.5" />
                           <span>{point}</span>
                         </div>
                       ))}
                     </div>
 
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 block mb-1">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 e-ink:text-[#111111] block mb-1">
                         Production Code Template
                       </span>
                       <CodeBlock

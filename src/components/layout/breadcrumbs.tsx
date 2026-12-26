@@ -65,7 +65,6 @@ function BreadcrumbsInner() {
 
     if (!searchParams) return list;
 
-    // Specific item leaf details
     if (pathname === "/learning-paths" || pathname === "/guided-learning") {
       const pathId = searchParams.get("card") || searchParams.get("id");
       const topic = searchParams.get("topic");
@@ -84,7 +83,7 @@ function BreadcrumbsInner() {
     } else if (pathname === "/qa-prep") {
       const card = searchParams.get("card") || searchParams.get("id");
       if (card) list.push({ label: card });
-    } else if (pathname === "/code-practice") {
+    } else if (pathname === "/code-practice" || pathname === "/code-practice/databricks") {
       const id = searchParams.get("id");
       if (id) list.push({ label: id });
     }
@@ -112,7 +111,8 @@ function BreadcrumbsInner() {
                     {crumb.label}
                   </span>
                 ) : (
-                  <Link prefetch={false}
+                  <Link
+                    prefetch={false}
                     href={crumb.href}
                     className="hover:text-[var(--foreground)] transition-colors inline-flex items-center gap-1 break-words"
                   >
@@ -127,9 +127,10 @@ function BreadcrumbsInner() {
       </nav>
 
       {fromMap && (
-        <Link prefetch={false}
+        <Link
+          prefetch={false}
           href={backToMapHref}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white transition-colors shrink-0"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border e-ink:border-[#111111] transition-colors shrink-0"
         >
           <ArrowLeft size={12} aria-hidden="true" />
           <span>Back to map</span>

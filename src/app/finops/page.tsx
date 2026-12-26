@@ -33,7 +33,7 @@ export default function FinopsPage() {
         kpis={[
           { label: "FinOps Concepts", value: String(items.length) },
           { label: "Cost Playbooks", value: "15" },
-          { label: "Whiteboards", value: "2" },
+          { label: "Whiteboards", value: "5" },
           { label: "Case Study", value: "docs/08.md" },
         ]}
         pillarsHeading="Core FinOps Pillars"
@@ -63,6 +63,8 @@ export default function FinopsPage() {
           { id: "databricks_compute_cost_photon_matrix", title: "Databricks Compute & Photon Cost Matrix", note: "Interactive vs Job vs Serverless vs Photon trade-offs." },
           { id: "lakehouse_finops_cost_optimization", title: "Lakehouse FinOps Cost Optimization", note: "Storage, compute, tagging, and unit-cost governance." },
           { id: "spark_cluster_sizing_waves_math", title: "Spark Cluster Sizing & Waves Math", note: "Core-to-partition alignment to avoid idle tail waves." },
+          { id: "snowflake-architecture-virtual-warehouses", title: "Snowflake Virtual Warehouses & Caching FinOps", note: "XS–6XL per-sec billing, AUTO_SUSPEND, and 24h Result Cache." },
+          { id: "snowflake-snowpark-finops-governance", title: "Snowflake Resource Monitors & ACCOUNT_USAGE", note: "NOTIFY/SUSPEND credit guardrails and 365-day metering telemetry." },
         ]}
         resources={[
           { kind: "Official Docs", label: "Databricks System Tables Billing", href: "https://docs.databricks.com/en/admin/system-tables/billing.html" },

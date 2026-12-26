@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import React from "react";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, within } from "@testing-library/react";
 import {
   WHITEBOARD_CATEGORIES,
   TOTAL_WHITEBOARDS_COUNT,
@@ -78,11 +78,11 @@ describe("Whiteboard Learning Data & Architecture", () => {
     const compute = getCategoryById("compute-optimization");
     expect(compute).toBeDefined();
     expect(compute?.title).toBe("Compute & Optimization");
-    expect(compute?.diagrams.length).toBe(23);
+    expect(compute?.diagrams.length).toBe(25);
 
     const storage = getCategoryById("storage-engine");
     expect(storage).toBeDefined();
-    expect(storage?.diagrams.length).toBe(13);
+    expect(storage?.diagrams.length).toBe(14);
 
     const fabric = getCategoryById("fabric-powerbi");
     expect(fabric).toBeDefined();
@@ -101,6 +101,7 @@ describe("Whiteboard Learning Data & Architecture", () => {
 describe("WhiteboardsClient Interactive Component", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockSearchParams = new URLSearchParams();
     Object.defineProperty(HTMLElement.prototype, "clientHeight", { configurable: true, value: 300 });
     Object.defineProperty(HTMLElement.prototype, "clientWidth", { configurable: true, value: 500 });
   });
@@ -176,5 +177,31 @@ describe("WhiteboardsClient Interactive Component", () => {
 
     // Should find Catalyst Optimizer
     expect(screen.getAllByText(/Catalyst/i).length).toBeGreaterThan(0);
+  });
+
+  it("opens the diagram modal via exact kebab-case diagram ID (?diagram=snowflake-architecture-virtual-warehouses)", () => {
+    mockSearchParams = new URLSearchParams("diagram=snowflake-architecture-virtual-warehouses");
+    render(<WhiteboardsClient />);
+
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toBeDefined();
+    expect(
+      within(dialog).getByRole("heading", { level: 2, name: "Snowflake Architecture: Storage, Compute & Caching" })
+    ).toBeDefined();
+    expect(screen.getByText("Platform Landscape & Ecosystems")).toBeDefined();
+    expect(screen.getByText(/Showing.*Whiteboard Blueprints/i)).toBeDefined();
+  });
+
+  it("opens the diagram modal via snake_case image-stem fallback (?diagram=snowflake_architecture_virtual_warehouses)", () => {
+    mockSearchParams = new URLSearchParams("diagram=snowflake_architecture_virtual_warehouses");
+    render(<WhiteboardsClient />);
+
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toBeDefined();
+    expect(
+      within(dialog).getByRole("heading", { level: 2, name: "Snowflake Architecture: Storage, Compute & Caching" })
+    ).toBeDefined();
+    expect(screen.getByText("Platform Landscape & Ecosystems")).toBeDefined();
+    expect(screen.getByText(/Showing.*Whiteboard Blueprints/i)).toBeDefined();
   });
 });

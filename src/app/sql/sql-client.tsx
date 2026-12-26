@@ -849,83 +849,83 @@ export function SqlClient() {
   const activeStep = EXECUTION_STEPS[currentStepIdx];
 
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] pb-24">
-      {/* Prerequisite Top Banner */}
-      <PrerequisiteBanner
-        moduleTitle="Modern SQL Mastery & Query Engine Internals"
-        prerequisites={[
-          {
-            term: "Relational Query Engine Internals",
-            conceptId: "sql-server-query-engine-optimization",
-            whyNeeded: "Essential for understanding cost-based optimization and Buffer Pool caching.",
-          },
-          {
-            term: "Window Functions",
-            conceptId: "window-functions",
-            whyNeeded: "Core analytical requirement for ranking, cumulative running totals, and moving averages.",
-          },
-          {
-            term: "Distributed Joins & S-F-W-G-H-O",
-            conceptId: "distributed-joins-mpp",
-            whyNeeded: "Mandatory for understanding query clause execution order and MPP hash distributions.",
-          },
-        ]}
-      />
+    <div className="min-h-screen text-[var(--foreground)] pb-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4">
+        {/* Prerequisite Top Banner */}
+        <PrerequisiteBanner
+          moduleTitle="Modern SQL Mastery & Query Engine Internals"
+          prerequisites={[
+            {
+              term: "Relational Query Engine Internals",
+              conceptId: "sql-server-query-engine-optimization",
+              whyNeeded: "Essential for understanding cost-based optimization and Buffer Pool caching.",
+            },
+            {
+              term: "Window Functions",
+              conceptId: "window-functions",
+              whyNeeded: "Core analytical requirement for ranking, cumulative running totals, and moving averages.",
+            },
+            {
+              term: "Distributed Joins & S-F-W-G-H-O",
+              conceptId: "distributed-joins-mpp",
+              whyNeeded: "Mandatory for understanding query clause execution order and MPP hash distributions.",
+            },
+          ]}
+        />
 
-      {/* Hero Header */}
-      <header className="border-b border-[var(--border)] bg-[var(--card)]/50 backdrop-blur-md px-4 sm:px-6 lg:px-8 py-8 transition-colors">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2">
+        {/* Mineral Hero Header */}
+        <header className="mineral-surface rounded-2xl p-5 sm:p-6 space-y-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-2 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 border border-indigo-700/20">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 border border-indigo-700/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]">
                   <Database className="w-3.5 h-3.5" />
                   Flagship SQL Study Guide
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-700/20">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-700/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]">
                   S-F-W-G-H-O Stepper
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-400 border border-sky-700/20">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-400 border border-sky-700/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]">
                   Window Visualizer
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-400 border border-purple-700/20">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-400 border border-purple-700/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]">
                   4-Tier Drills
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
-                Modern SQL Query Execution, Window Functions & Engine Internals
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-balance [overflow-wrap:anywhere]">
+                Modern SQL Query Execution, Window Functions &amp; Engine Internals
               </h1>
-              <p className="text-sm sm:text-base text-[var(--muted-foreground)] max-w-4xl text-pretty">
+              <p className="text-sm text-[var(--muted-foreground)] max-w-4xl text-pretty [overflow-wrap:anywhere]">
                 Master SQL from logical clause execution order to live window function partitioning, multi-engine rosetta stone syntax (T-SQL, PostgreSQL, Spark SQL, Snowflake), and production query plan optimization.
               </p>
             </div>
 
             {/* Quick Metrics Badge Group */}
-            <div className="flex items-center gap-3 self-start md:self-auto shrink-0">
-              <div className="px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-xs text-center">
-                <div className="text-lg font-bold text-indigo-700 dark:text-indigo-400">9 Steps</div>
+            <div className="flex flex-wrap items-center gap-2.5 self-start md:self-auto shrink-0">
+              <div className="mineral-well px-3.5 py-2 rounded-xl text-center">
+                <div className="text-base sm:text-lg font-bold text-indigo-700 dark:text-indigo-400 e-ink:text-[#111111]">9 Steps</div>
                 <div className="text-[11px] text-[var(--muted-foreground)] font-medium">Logical Order</div>
               </div>
-              <div className="px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-xs text-center">
-                <div className="text-lg font-bold text-emerald-700 dark:text-emerald-400">5 Engines</div>
+              <div className="mineral-well px-3.5 py-2 rounded-xl text-center">
+                <div className="text-base sm:text-lg font-bold text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111]">5 Engines</div>
                 <div className="text-[11px] text-[var(--muted-foreground)] font-medium">Rosetta Matrix</div>
               </div>
-              <div className="px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-xs text-center">
-                <div className="text-lg font-bold text-amber-700 dark:text-amber-400">20 Drills</div>
+              <div className="mineral-well px-3.5 py-2 rounded-xl text-center">
+                <div className="text-base sm:text-lg font-bold text-amber-700 dark:text-amber-400 e-ink:text-[#111111]">20 Drills</div>
                 <div className="text-[11px] text-[var(--muted-foreground)] font-medium">Junior → Arch</div>
               </div>
             </div>
           </div>
 
           {/* Navigation Subtabs */}
-          <div className="mt-8 flex items-center gap-2 border-b border-[var(--border)] overflow-x-auto pb-px">
+          <div className="mineral-well flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl">
             <button
               onClick={() => handleTabChange("stepper")}
               className={cn(
-                "flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 whitespace-nowrap transition-colors",
+                "flex items-center gap-2 px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                 activeTab === "stepper"
-                  ? "border-indigo-600 text-indigo-700 dark:text-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/20 rounded-t-lg"
-                  : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  ? "bg-indigo-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
+                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
               <Play className="w-4 h-4" />
@@ -934,10 +934,10 @@ export function SqlClient() {
             <button
               onClick={() => handleTabChange("window")}
               className={cn(
-                "flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 whitespace-nowrap transition-colors",
+                "flex items-center gap-2 px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                 activeTab === "window"
-                  ? "border-indigo-600 text-indigo-700 dark:text-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/20 rounded-t-lg"
-                  : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  ? "bg-indigo-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
+                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
               <TableIcon className="w-4 h-4" />
@@ -946,10 +946,10 @@ export function SqlClient() {
             <button
               onClick={() => handleTabChange("rosetta")}
               className={cn(
-                "flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 whitespace-nowrap transition-colors",
+                "flex items-center gap-2 px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                 activeTab === "rosetta"
-                  ? "border-indigo-600 text-indigo-700 dark:text-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/20 rounded-t-lg"
-                  : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  ? "bg-indigo-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
+                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
               <Code2 className="w-4 h-4" />
@@ -958,10 +958,10 @@ export function SqlClient() {
             <button
               onClick={() => handleTabChange("drills")}
               className={cn(
-                "flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 whitespace-nowrap transition-colors",
+                "flex items-center gap-2 px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                 activeTab === "drills"
-                  ? "border-indigo-600 text-indigo-700 dark:text-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/20 rounded-t-lg"
-                  : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  ? "bg-indigo-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
+                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
               <Sparkles className="w-4 h-4" />
@@ -970,60 +970,59 @@ export function SqlClient() {
             <button
               onClick={() => handleTabChange("runbooks")}
               className={cn(
-                "flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 whitespace-nowrap transition-colors",
+                "flex items-center gap-2 px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                 activeTab === "runbooks"
-                  ? "border-indigo-600 text-indigo-700 dark:text-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/20 rounded-t-lg"
-                  : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  ? "bg-indigo-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
+                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
               <Terminal className="w-4 h-4" />
-              5. Architecture & Runbooks
+              5. Architecture &amp; Runbooks
             </button>
           </div>
-        </div>
-      </header>
+        </header>
 
-      {/* Main Content Area */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        {/* Main Content Area */}
+        <div className="space-y-6">
         {/* ====================================================================
             TAB 1: CLAUSE EXECUTION STEPPER
             ==================================================================== */}
         {activeTab === "stepper" && (
-          <div className="space-y-6">
+          <div className="space-y-5">
             {/* Stage Progress Bar / Stepper Navigation */}
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-xs">
+            <div className="mineral-surface rounded-2xl p-5 shadow-xs">
               <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-                <div>
-                  <h2 className="text-base font-bold flex items-center gap-2">
-                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-indigo-700 text-white text-xs font-bold">
+                <div className="min-w-0">
+                  <h2 className="text-base sm:text-lg font-bold flex items-center gap-2">
+                    <span className="flex items-center justify-center w-6 h-6 rounded-full bg-indigo-700 text-white e-ink:bg-[#111111] e-ink:text-white text-xs font-bold shrink-0">
                       {activeStep.order}
                     </span>
-                    Logical Execution Order: {activeStep.clause} ({activeStep.name})
+                    <span className="[overflow-wrap:anywhere]">Logical Execution Order: {activeStep.clause} ({activeStep.name})</span>
                   </h2>
                   <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
                     Step {currentStepIdx + 1} of {EXECUTION_STEPS.length}: Written SQL starts with SELECT, but the database engine executes in this exact logical order.
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <button
                     disabled={currentStepIdx === 0}
                     onClick={() => setCurrentStepIdx((i) => Math.max(0, i - 1))}
-                    className="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold hover:bg-[var(--surface-2)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    className="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold hover:bg-[var(--surface-2)] disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                   >
                     Previous Step
                   </button>
                   <button
                     disabled={currentStepIdx === EXECUTION_STEPS.length - 1}
                     onClick={() => setCurrentStepIdx((i) => Math.min(EXECUTION_STEPS.length - 1, i + 1))}
-                    className="px-3 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold shadow-xs disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    className="px-3 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 e-ink:bg-[#111111] e-ink:text-white text-white text-xs font-semibold shadow-xs disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                   >
                     Next Step
                   </button>
                   <button
                     onClick={() => setCurrentStepIdx(0)}
                     title="Reset to Step 1"
-                    className="p-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)] transition-colors"
+                    className="p-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" />
                   </button>
@@ -1040,21 +1039,21 @@ export function SqlClient() {
                       key={step.id}
                       onClick={() => setCurrentStepIdx(idx)}
                       className={cn(
-                        "flex flex-col p-2.5 rounded-xl border text-left transition-all",
+                        "flex flex-col p-2.5 rounded-xl text-left transition-all cursor-pointer",
                         isActive
-                          ? "border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/40 ring-2 ring-indigo-500/20"
+                          ? "border border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/40 e-ink:!bg-[#111111] e-ink:!text-white e-ink:!border-[#111111] ring-2 ring-indigo-500/20"
                           : isPast
-                          ? "border-emerald-700/30 bg-emerald-50/30 dark:bg-emerald-950/10 text-[var(--foreground)]"
-                          : "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] opacity-70 hover:opacity-100"
+                          ? "mineral-well border-emerald-700/30 bg-emerald-50/30 dark:bg-emerald-950/10 text-[var(--foreground)]"
+                          : "mineral-well text-[var(--muted-foreground)] opacity-80 hover:opacity-100"
                       )}
                     >
-                      <div className="flex items-center justify-between text-[11px] font-bold">
-                        <span className={cn(isActive ? "text-indigo-700 dark:text-indigo-400" : isPast ? "text-emerald-700 dark:text-emerald-400" : "")}>
+                      <div className="flex items-center justify-between text-[11px] font-bold w-full">
+                        <span className={cn(isActive ? "text-indigo-700 dark:text-indigo-400 e-ink:text-white" : isPast ? "text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111]" : "")}>
                           {step.order}. {step.clause}
                         </span>
-                        {isPast && <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />}
+                        {isPast && <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] shrink-0" />}
                       </div>
-                      <span className="text-[10px] text-[var(--muted-foreground)] mt-1 truncate">
+                      <span className={cn("text-[11px] mt-1 [overflow-wrap:anywhere]", isActive ? "e-ink:text-white/90 text-[var(--muted-foreground)]" : "text-[var(--muted-foreground)]")}>
                         {step.name.split(" ")[0]}
                       </span>
                     </button>
@@ -1064,18 +1063,18 @@ export function SqlClient() {
             </div>
 
             {/* Step Detail Cards: 2 Columns */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
               {/* Left Column: Code & Architecture Internals */}
               <div className="lg:col-span-5 space-y-4">
                 {/* Active SQL Clause */}
-                <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-xs">
+                <div className="mineral-card rounded-2xl p-4 shadow-xs">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">
                       Active Clause Expression
                     </span>
                     <button
                       onClick={() => copyToClipboard(activeStep.sqlSnippet, "Clause Snippet")}
-                      className="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] flex items-center gap-1"
+                      className="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] flex items-center gap-1 cursor-pointer"
                     >
                       <Copy className="w-3.5 h-3.5" />
                       Copy
@@ -1089,8 +1088,8 @@ export function SqlClient() {
                 </div>
 
                 {/* Under the Hood Engine Internals */}
-                <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-xs space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-bold text-sky-700 dark:text-sky-400">
+                <div className="mineral-card rounded-2xl p-4 shadow-xs space-y-2">
+                  <div className="flex items-center gap-2 text-xs font-bold text-sky-700 dark:text-sky-400 e-ink:text-[#111111]">
                     <Cpu className="w-4 h-4" />
                     Query Engine Under the Hood
                   </div>
@@ -1100,12 +1099,12 @@ export function SqlClient() {
                 </div>
 
                 {/* Interview Trap & Gotcha */}
-                <div className="rounded-xl border border-amber-700/30 bg-amber-50/40 dark:bg-amber-950/20 p-4 shadow-xs space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-bold text-amber-800 dark:text-amber-300">
-                    <AlertTriangle className="w-4 h-4 text-amber-700" />
-                    Interview Pitfall & Gotcha
+                <div className="mineral-well rounded-xl border border-amber-700/30 bg-amber-50/40 dark:bg-amber-950/20 e-ink:bg-[#eeebe3] e-ink:border-[#111111] p-4 shadow-xs space-y-2">
+                  <div className="flex items-center gap-2 text-xs font-bold text-amber-800 dark:text-amber-300 e-ink:text-[#111111]">
+                    <AlertTriangle className="w-4 h-4 text-amber-700 e-ink:text-[#111111]" />
+                    Interview Pitfall &amp; Gotcha
                   </div>
-                  <p className="text-xs text-amber-900 dark:text-amber-200/90 leading-relaxed text-pretty">
+                  <p className="text-xs text-amber-900 dark:text-amber-200/90 e-ink:text-[#111111] leading-relaxed text-pretty">
                     {activeStep.interviewTrap}
                   </p>
                 </div>
@@ -1113,18 +1112,18 @@ export function SqlClient() {
 
               {/* Right Column: Live Intermediate Resultset Simulator */}
               <div className="lg:col-span-7">
-                <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-xs space-y-4">
+                <div className="mineral-card rounded-2xl p-5 shadow-xs space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
                     <div>
                       <h3 className="text-sm font-bold flex items-center gap-2">
-                        <TableIcon className="w-4 h-4 text-indigo-700 dark:text-indigo-400" />
+                        <TableIcon className="w-4 h-4 text-indigo-700 dark:text-indigo-400 e-ink:text-[#111111]" />
                         Intermediate Resultset Simulator
                       </h3>
                       <p className="text-xs text-[var(--muted-foreground)]">
                         {activeStep.rowExplanation}
                       </p>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-400 border border-indigo-700/20">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-400 border border-indigo-700/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]">
                       {activeStep.data.filter((r) => !r.discarded).length} Active Rows
                     </span>
                   </div>
@@ -1157,7 +1156,7 @@ export function SqlClient() {
                             <td className="px-3.5 py-2 whitespace-nowrap">{row.id || idx + 1}</td>
                             <td className="px-3.5 py-2 whitespace-nowrap">{row.merchant}</td>
                             <td className="px-3.5 py-2 whitespace-nowrap">
-                              <span className="px-1.5 py-0.5 rounded text-[10px] font-sans font-medium bg-[var(--surface-2)] text-[var(--foreground)]">
+                              <span className="px-1.5 py-0.5 rounded text-[11px] font-sans font-medium bg-[var(--surface-2)] text-[var(--foreground)]">
                                 {row.category}
                               </span>
                             </td>
@@ -1165,29 +1164,29 @@ export function SqlClient() {
                               <td className="px-3.5 py-2 whitespace-nowrap">${row.amount.toFixed(2)}</td>
                             )}
                             {row.tx_count !== undefined && (
-                              <td className="px-3.5 py-2 whitespace-nowrap font-bold text-indigo-700 dark:text-indigo-400">
+                              <td className="px-3.5 py-2 whitespace-nowrap font-bold text-indigo-700 dark:text-indigo-400 e-ink:text-[#111111]">
                                 {row.tx_count}
                               </td>
                             )}
                             {row.total_spend !== undefined && (
-                              <td className="px-3.5 py-2 whitespace-nowrap font-bold text-emerald-700 dark:text-emerald-400">
+                              <td className="px-3.5 py-2 whitespace-nowrap font-bold text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111]">
                                 ${row.total_spend.toFixed(2)}
                               </td>
                             )}
                             {row.rank !== undefined && (
                               <td className="px-3.5 py-2 whitespace-nowrap">
-                                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300">
+                                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 e-ink:bg-[#eeebe3] e-ink:text-[#111111]">
                                   #{row.rank}
                                 </span>
                               </td>
                             )}
                             <td className="px-3.5 py-2 whitespace-nowrap">
                               {row.discarded ? (
-                                <span className="inline-flex items-center gap-1 text-[10px] font-sans font-semibold text-red-700 dark:text-red-400">
+                                <span className="inline-flex items-center gap-1 text-[11px] font-sans font-semibold text-red-700 dark:text-red-400 e-ink:text-[#111111]">
                                   Filtered: {row.discardReason}
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1 text-[10px] font-sans font-semibold text-emerald-700 dark:text-emerald-400">
+                                <span className="inline-flex items-center gap-1 text-[11px] font-sans font-semibold text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111]">
                                   {row.status}
                                 </span>
                               )}
@@ -1199,8 +1198,8 @@ export function SqlClient() {
                   </div>
 
                   {/* Summary Tip Box */}
-                  <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[var(--surface-2)]/50 text-xs text-[var(--muted-foreground)]">
-                    <Info className="w-4 h-4 text-indigo-700 dark:text-indigo-400 shrink-0 mt-0.5" />
+                  <div className="mineral-well flex items-start gap-2.5 p-3 rounded-lg text-xs text-[var(--muted-foreground)]">
+                    <Info className="w-4 h-4 text-indigo-700 dark:text-indigo-400 e-ink:text-[#111111] shrink-0 mt-0.5" />
                     <span>
                       Notice how the relational engine processes rows sequentially across relational operators in a plan tree. Understanding S-F-W-G-H-O allows data engineers to predict query bottlenecks before running <code className="px-1 py-0.5 rounded bg-[var(--card)] font-mono text-xs">EXPLAIN</code>.
                     </span>
@@ -1215,14 +1214,14 @@ export function SqlClient() {
             TAB 2: WINDOW FUNCTION VISUALIZER
             ==================================================================== */}
         {activeTab === "window" && (
-          <div className="space-y-6">
+          <div className="space-y-5">
             {/* Header & Controls Bar */}
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-xs space-y-4">
+            <div className="mineral-surface rounded-2xl p-5 shadow-xs space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-base font-bold flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-indigo-700 dark:text-indigo-400" />
-                    Interactive Window Function Calculator & Partition Inspector
+                  <h2 className="text-base sm:text-lg font-bold flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-indigo-700 dark:text-indigo-400 e-ink:text-[#111111]" />
+                    Interactive Window Function Calculator &amp; Partition Inspector
                   </h2>
                   <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
                     Compare ranking behaviors, lookahead/behind offsets, and cumulative running aggregates live over tied and distinct salaries.
@@ -1231,13 +1230,13 @@ export function SqlClient() {
 
                 {/* Partition Toggle Controls */}
                 <div className="flex flex-wrap items-center gap-2">
-                  <div className="flex items-center p-1 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold">
+                  <div className="mineral-well flex items-center p-1 rounded-xl text-xs font-semibold">
                     <button
                       onClick={() => setPartitionByDept(true)}
                       className={cn(
-                        "px-3 py-1.5 rounded-lg transition-colors",
+                        "px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer",
                         partitionByDept
-                          ? "bg-[var(--card)] text-indigo-700 dark:text-indigo-400 shadow-xs"
+                          ? "bg-indigo-700 text-white e-ink:bg-[#111111] e-ink:text-white shadow-xs"
                           : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                       )}
                     >
@@ -1246,9 +1245,9 @@ export function SqlClient() {
                     <button
                       onClick={() => setPartitionByDept(false)}
                       className={cn(
-                        "px-3 py-1.5 rounded-lg transition-colors",
+                        "px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer",
                         !partitionByDept
-                          ? "bg-[var(--card)] text-indigo-700 dark:text-indigo-400 shadow-xs"
+                          ? "bg-indigo-700 text-white e-ink:bg-[#111111] e-ink:text-white shadow-xs"
                           : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                       )}
                     >
@@ -1286,18 +1285,18 @@ FROM employees;`}
             </div>
 
             {/* Visualizer Table */}
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-xs space-y-4">
+            <div className="mineral-card rounded-2xl p-5 shadow-xs space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <span className="text-xs font-bold text-[var(--foreground)]">Ranking Legend:</span>
-                  <span className="inline-flex items-center gap-1 text-[11px] text-sky-700 dark:text-sky-400 font-semibold">
-                    <span className="w-2.5 h-2.5 rounded-full bg-sky-500"></span> ROW_NUMBER (Sequential 1,2,3,4)
+                  <span className="inline-flex items-center gap-1 text-[11px] text-sky-700 dark:text-sky-400 e-ink:text-[#111111] font-semibold">
+                    <span className="w-2.5 h-2.5 rounded-full bg-sky-500 e-ink:bg-[#111111]"></span> ROW_NUMBER (Sequential 1,2,3,4)
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] text-amber-700 dark:text-amber-400 font-semibold">
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span> RANK (Leaves gaps: 1, 2, 2, 4)
+                  <span className="inline-flex items-center gap-1 text-[11px] text-amber-700 dark:text-amber-400 e-ink:text-[#111111] font-semibold">
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500 e-ink:bg-[#111111]"></span> RANK (Leaves gaps: 1, 2, 2, 4)
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> DENSE_RANK (No gaps: 1, 2, 2, 3)
+                  <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] font-semibold">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 e-ink:bg-[#111111]"></span> DENSE_RANK (No gaps: 1, 2, 2, 3)
                   </span>
                 </div>
                 <span className="text-xs text-[var(--muted-foreground)]">
@@ -1313,12 +1312,12 @@ FROM employees;`}
                       <th className="px-3.5 py-3 font-semibold text-[11px]">Employee</th>
                       <th className="px-3.5 py-3 font-semibold text-[11px]">Department</th>
                       <th className="px-3.5 py-3 font-semibold text-[11px]">Salary ($)</th>
-                      <th className="px-3.5 py-3 font-semibold text-[11px] text-sky-700 dark:text-sky-400">ROW_NUMBER</th>
-                      <th className="px-3.5 py-3 font-semibold text-[11px] text-amber-700 dark:text-amber-400">RANK</th>
-                      <th className="px-3.5 py-3 font-semibold text-[11px] text-emerald-700 dark:text-emerald-400">DENSE_RANK</th>
+                      <th className="px-3.5 py-3 font-semibold text-[11px] text-sky-700 dark:text-sky-400 e-ink:text-[#111111]">ROW_NUMBER</th>
+                      <th className="px-3.5 py-3 font-semibold text-[11px] text-amber-700 dark:text-amber-400 e-ink:text-[#111111]">RANK</th>
+                      <th className="px-3.5 py-3 font-semibold text-[11px] text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111]">DENSE_RANK</th>
                       <th className="px-3.5 py-3 font-semibold text-[11px]">LAG (Prev)</th>
                       <th className="px-3.5 py-3 font-semibold text-[11px]">LEAD (Next)</th>
-                      <th className="px-3.5 py-3 font-semibold text-[11px] text-indigo-700 dark:text-indigo-400">Running SUM ($)</th>
+                      <th className="px-3.5 py-3 font-semibold text-[11px] text-indigo-700 dark:text-indigo-400 e-ink:text-[#111111]">Running SUM ($)</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--border)] bg-[var(--card)]">
@@ -1346,25 +1345,25 @@ FROM employees;`}
                             {row.employee}
                           </td>
                           <td className="px-3.5 py-2.5 font-sans whitespace-nowrap">
-                            <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-[var(--surface-2)] text-[var(--foreground)]">
+                            <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-[var(--surface-2)] text-[var(--foreground)]">
                               {row.department}
                             </span>
                           </td>
                           <td className="px-3.5 py-2.5 whitespace-nowrap font-bold">
                             ${row.salary.toLocaleString()}
                             {isTied && (
-                              <span className="ml-1.5 px-1 py-0.2 rounded text-[9px] font-sans font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300">
+                              <span className="ml-1.5 px-1.5 py-0.5 rounded text-[11px] font-sans font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 e-ink:bg-[#eeebe3] e-ink:text-[#111111]">
                                 TIE
                               </span>
                             )}
                           </td>
-                          <td className="px-3.5 py-2.5 whitespace-nowrap text-sky-700 dark:text-sky-400 font-bold">
+                          <td className="px-3.5 py-2.5 whitespace-nowrap text-sky-700 dark:text-sky-400 e-ink:text-[#111111] font-bold">
                             {row.rowNumber}
                           </td>
-                          <td className="px-3.5 py-2.5 whitespace-nowrap text-amber-700 dark:text-amber-400 font-bold">
+                          <td className="px-3.5 py-2.5 whitespace-nowrap text-amber-700 dark:text-amber-400 e-ink:text-[#111111] font-bold">
                             {row.rank}
                           </td>
-                          <td className="px-3.5 py-2.5 whitespace-nowrap text-emerald-700 dark:text-emerald-400 font-bold">
+                          <td className="px-3.5 py-2.5 whitespace-nowrap text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] font-bold">
                             {row.denseRank}
                           </td>
                           <td className="px-3.5 py-2.5 whitespace-nowrap text-[var(--muted-foreground)]">
@@ -1373,7 +1372,7 @@ FROM employees;`}
                           <td className="px-3.5 py-2.5 whitespace-nowrap text-[var(--muted-foreground)]">
                             {row.leadSalary !== null ? `$${row.leadSalary.toLocaleString()}` : "NULL"}
                           </td>
-                          <td className="px-3.5 py-2.5 whitespace-nowrap font-bold text-indigo-700 dark:text-indigo-400">
+                          <td className="px-3.5 py-2.5 whitespace-nowrap font-bold text-indigo-700 dark:text-indigo-400 e-ink:text-[#111111]">
                             ${row.runningSum.toLocaleString()}
                           </td>
                         </tr>
@@ -1385,10 +1384,10 @@ FROM employees;`}
 
               {/* Selected Row Diagnostic Drilldown */}
               {selectedRecordId !== null && (
-                <div className="rounded-xl border border-indigo-700/30 bg-indigo-50/30 dark:bg-indigo-950/20 p-4 space-y-2">
+                <div className="mineral-well rounded-xl border border-indigo-700/30 bg-indigo-50/30 dark:bg-indigo-950/20 e-ink:bg-[#eeebe3] e-ink:border-[#111111] p-4 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-indigo-900 dark:text-indigo-300 flex items-center gap-1.5">
-                      <Info className="w-4 h-4 text-indigo-700" />
+                    <span className="text-xs font-bold text-indigo-900 dark:text-indigo-300 e-ink:text-[#111111] flex items-center gap-1.5">
+                      <Info className="w-4 h-4 text-indigo-700 e-ink:text-[#111111]" />
                       Window Inspector: {computedWindowRows.find((r) => r.id === selectedRecordId)?.employee} (${computedWindowRows.find((r) => r.id === selectedRecordId)?.salary.toLocaleString()})
                     </span>
                     <span className="text-[11px] text-[var(--muted-foreground)] font-mono">
@@ -1412,14 +1411,14 @@ FROM employees;`}
             TAB 3: MULTI-ENGINE ROSETTA STONE CONSOLE
             ==================================================================== */}
         {activeTab === "rosetta" && (
-          <div className="space-y-6">
+          <div className="space-y-5">
             {/* Header & Filter Controls */}
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-xs space-y-4">
+            <div className="mineral-surface rounded-2xl p-5 shadow-xs space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-base font-bold flex items-center gap-2">
-                    <Code2 className="w-4 h-4 text-indigo-700 dark:text-indigo-400" />
-                    Multi-Engine SQL & Polyglot Rosetta Stone
+                  <h2 className="text-base sm:text-lg font-bold flex items-center gap-2">
+                    <Code2 className="w-4 h-4 text-indigo-700 dark:text-indigo-400 e-ink:text-[#111111]" />
+                    Multi-Engine SQL &amp; Polyglot Rosetta Stone
                   </h2>
                   <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
                     Compare syntax and execution mechanics side-by-side across PostgreSQL, Microsoft T-SQL, Apache Spark SQL, Snowflake, and Python (PySpark/Polars).
@@ -1446,9 +1445,9 @@ FROM employees;`}
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
                     className={cn(
-                      "px-3 py-1 rounded-lg text-xs font-semibold transition-colors",
+                      "px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                       selectedCategory === cat
-                        ? "bg-indigo-700 text-white shadow-xs"
+                        ? "bg-indigo-700 text-white e-ink:bg-[#111111] e-ink:text-white shadow-xs"
                         : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                     )}
                   >
@@ -1459,16 +1458,16 @@ FROM employees;`}
             </div>
 
             {/* Rosetta Entries List */}
-            <div className="space-y-6">
+            <div className="space-y-5">
               {filteredRosetta.map((entry) => (
                 <div
                   key={entry.id}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-xs space-y-5"
+                  className="mineral-card rounded-2xl p-5 sm:p-6 shadow-xs space-y-5"
                 >
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-400 border border-indigo-700/20">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-400 border border-indigo-700/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]">
                           {entry.category}
                         </span>
                         <h3 className="text-base font-bold">{entry.title}</h3>
@@ -1476,7 +1475,7 @@ FROM employees;`}
                       <p className="text-xs text-[var(--muted-foreground)] mt-1">{entry.problem}</p>
                     </div>
 
-                    <div className="text-xs text-amber-800 dark:text-amber-300/90 bg-amber-50/50 dark:bg-amber-950/20 border border-amber-700/20 rounded-xl px-3 py-2 max-w-md">
+                    <div className="text-xs text-amber-800 dark:text-amber-300/90 bg-amber-50/50 dark:bg-amber-950/20 border border-amber-700/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111] rounded-xl px-3 py-2 max-w-md">
                       <span className="font-bold">Architect Note: </span>
                       {entry.architectNote}
                     </div>
@@ -1486,11 +1485,11 @@ FROM employees;`}
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {/* PostgreSQL */}
                     <div className="space-y-1.5">
-                      <div className="flex items-center justify-between text-xs font-semibold text-sky-700 dark:text-sky-400">
+                      <div className="flex items-center justify-between text-xs font-semibold text-sky-700 dark:text-sky-400 e-ink:text-[#111111]">
                         <span>PostgreSQL / ANSI SQL</span>
                         <button
                           onClick={() => copyToClipboard(entry.postgresAnsi, "PostgreSQL SQL")}
-                          className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] flex items-center gap-1"
+                          className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] flex items-center gap-1 cursor-pointer"
                         >
                           <Copy className="w-3 h-3" />
                         </button>
@@ -1500,11 +1499,11 @@ FROM employees;`}
 
                     {/* Microsoft T-SQL */}
                     <div className="space-y-1.5">
-                      <div className="flex items-center justify-between text-xs font-semibold text-blue-700 dark:text-blue-400">
+                      <div className="flex items-center justify-between text-xs font-semibold text-blue-700 dark:text-blue-400 e-ink:text-[#111111]">
                         <span>Microsoft T-SQL (Fabric/Synapse)</span>
                         <button
                           onClick={() => copyToClipboard(entry.tsql, "T-SQL")}
-                          className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] flex items-center gap-1"
+                          className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] flex items-center gap-1 cursor-pointer"
                         >
                           <Copy className="w-3 h-3" />
                         </button>
@@ -1514,11 +1513,11 @@ FROM employees;`}
 
                     {/* Apache Spark SQL */}
                     <div className="space-y-1.5">
-                      <div className="flex items-center justify-between text-xs font-semibold text-amber-700 dark:text-amber-400">
+                      <div className="flex items-center justify-between text-xs font-semibold text-amber-700 dark:text-amber-400 e-ink:text-[#111111]">
                         <span>Apache Spark SQL (Databricks)</span>
                         <button
                           onClick={() => copyToClipboard(entry.sparkSql, "Spark SQL")}
-                          className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] flex items-center gap-1"
+                          className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] flex items-center gap-1 cursor-pointer"
                         >
                           <Copy className="w-3 h-3" />
                         </button>
@@ -1528,11 +1527,11 @@ FROM employees;`}
 
                     {/* Snowflake & BigQuery */}
                     <div className="space-y-1.5 md:col-span-2 lg:col-span-1">
-                      <div className="flex items-center justify-between text-xs font-semibold text-purple-700 dark:text-purple-400">
-                        <span>Snowflake & BigQuery</span>
+                      <div className="flex items-center justify-between text-xs font-semibold text-purple-700 dark:text-purple-400 e-ink:text-[#111111]">
+                        <span>Snowflake &amp; BigQuery</span>
                         <button
                           onClick={() => copyToClipboard(entry.snowflakeBq, "Cloud DW SQL")}
-                          className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] flex items-center gap-1"
+                          className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] flex items-center gap-1 cursor-pointer"
                         >
                           <Copy className="w-3 h-3" />
                         </button>
@@ -1542,11 +1541,11 @@ FROM employees;`}
 
                     {/* Python PySpark & Polars */}
                     <div className="space-y-1.5 md:col-span-2 lg:col-span-2">
-                      <div className="flex items-center justify-between text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                        <span>Python DataFrame Equivalent (PySpark & Polars)</span>
+                      <div className="flex items-center justify-between text-xs font-semibold text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111]">
+                        <span>Python DataFrame Equivalent (PySpark &amp; Polars)</span>
                         <button
                           onClick={() => copyToClipboard(entry.pysparkPolars, "Python Code")}
-                          className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] flex items-center gap-1"
+                          className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] flex items-center gap-1 cursor-pointer"
                         >
                           <Copy className="w-3 h-3" />
                         </button>
@@ -1564,14 +1563,14 @@ FROM employees;`}
             TAB 4: 4-TIER INTERACTIVE PRACTICE DRILLS & QUIZ
             ==================================================================== */}
         {activeTab === "drills" && (
-          <div className="space-y-6">
+          <div className="space-y-5">
             {/* Header & Difficulty Selector */}
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-xs space-y-4">
+            <div className="mineral-surface rounded-2xl p-5 shadow-xs space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h2 className="text-base font-bold flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-indigo-700 dark:text-indigo-400" />
-                    4-Tier Interview Drills & Candidate Evaluation Rubric
+                  <h2 className="text-base sm:text-lg font-bold flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-indigo-700 dark:text-indigo-400 e-ink:text-[#111111]" />
+                    4-Tier Interview Drills &amp; Candidate Evaluation Rubric
                   </h2>
                   <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
                     Real-world scenarios from Junior DE to Principal Data Architect. Self-assess against production rubrics and query plan checklists.
@@ -1585,9 +1584,9 @@ FROM employees;`}
                       key={tier}
                       onClick={() => setActiveTier(tier)}
                       className={cn(
-                        "px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors",
+                        "px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                         activeTier === tier
-                          ? "bg-indigo-700 text-white shadow-xs"
+                          ? "bg-indigo-700 text-white e-ink:bg-[#111111] e-ink:text-white shadow-xs"
                           : "bg-[var(--surface-2)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                       )}
                     >
@@ -1599,19 +1598,19 @@ FROM employees;`}
             </div>
 
             {/* Drills List */}
-            <div className="space-y-6">
+            <div className="space-y-5">
               {filteredDrills.map((drill) => {
                 const isRevealed = expandedSolutions[drill.id] || false;
                 return (
                   <div
                     key={drill.id}
-                    className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-xs space-y-5"
+                    className="mineral-card rounded-2xl p-5 sm:p-6 shadow-xs space-y-5"
                   >
                     {/* Drill Header */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className={cn("px-2.5 py-0.5 rounded-full text-xs font-bold border", drill.tierColor)}>
+                          <span className={cn("px-2.5 py-0.5 rounded-full text-xs font-bold border e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]", drill.tierColor)}>
                             {drill.tier} Tier
                           </span>
                           <span className="text-xs text-[var(--muted-foreground)] font-medium">
@@ -1624,10 +1623,10 @@ FROM employees;`}
                       <button
                         onClick={() => toggleSolution(drill.id)}
                         className={cn(
-                          "px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 self-start sm:self-auto transition-colors",
+                          "px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 self-start sm:self-auto whitespace-nowrap shrink-0 transition-colors cursor-pointer",
                           isRevealed
                             ? "bg-[var(--surface-2)] text-[var(--foreground)] border border-[var(--border)]"
-                            : "bg-indigo-700 hover:bg-indigo-800 text-white shadow-xs"
+                            : "bg-indigo-700 hover:bg-indigo-800 e-ink:bg-[#111111] e-ink:text-white text-white shadow-xs"
                         )}
                       >
                         <Eye className="w-4 h-4" />
@@ -1650,8 +1649,8 @@ FROM employees;`}
                       </div>
 
                       {/* Strategy Hint */}
-                      <div className="flex items-start gap-2 text-xs text-amber-800 dark:text-amber-300/90 bg-amber-50/50 dark:bg-amber-950/20 p-3 rounded-lg border border-amber-700/20">
-                        <Zap className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                      <div className="flex items-start gap-2 text-xs text-amber-800 dark:text-amber-300/90 bg-amber-50/50 dark:bg-amber-950/20 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border-[#111111] p-3 rounded-lg border border-amber-700/20">
+                        <Zap className="w-4 h-4 text-amber-700 e-ink:text-[#111111] shrink-0 mt-0.5" />
                         <span>
                           <strong className="font-semibold">Strategy Hint: </strong>
                           {drill.hint}
@@ -1665,13 +1664,13 @@ FROM employees;`}
                         {/* SQL Solution */}
                         <div className="space-y-2">
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
+                            <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 e-ink:text-[#111111] flex items-center gap-1.5">
                               <CheckCircle2 className="w-4 h-4" />
                               Production-Grade SQL Solution
                             </span>
                             <button
                               onClick={() => copyToClipboard(drill.solutionSql, "SQL Solution")}
-                              className="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] flex items-center gap-1"
+                              className="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] flex items-center gap-1 cursor-pointer"
                             >
                               <Copy className="w-3.5 h-3.5" />
                               Copy Solution
@@ -1682,9 +1681,9 @@ FROM employees;`}
 
                         {/* Query Plan & Optimization Analysis */}
                         <div className="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
-                          <span className="text-xs font-bold text-indigo-700 dark:text-indigo-400 flex items-center gap-1.5">
+                          <span className="text-xs font-bold text-indigo-700 dark:text-indigo-400 e-ink:text-[#111111] flex items-center gap-1.5">
                             <Cpu className="w-4 h-4" />
-                            Query Plan & Optimization Analysis
+                            Query Plan &amp; Optimization Analysis
                           </span>
                           <p className="text-xs text-[var(--muted-foreground)] leading-relaxed text-pretty">
                             {drill.queryPlanTriage}
@@ -1692,8 +1691,8 @@ FROM employees;`}
                         </div>
 
                         {/* Interactive Candidate Rubric */}
-                        <div className="p-4 rounded-xl border border-indigo-700/20 bg-indigo-50/30 dark:bg-indigo-950/20 space-y-3">
-                          <span className="text-xs font-bold text-indigo-900 dark:text-indigo-300">
+                        <div className="p-4 rounded-xl border border-indigo-700/20 bg-indigo-50/30 dark:bg-indigo-950/20 e-ink:bg-[#eeebe3] e-ink:border-[#111111] space-y-3">
+                          <span className="text-xs font-bold text-indigo-900 dark:text-indigo-300 e-ink:text-[#111111]">
                             Candidate Evaluation Rubric (Check what you fulfilled):
                           </span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1707,7 +1706,7 @@ FROM employees;`}
                                   className={cn(
                                     "flex items-start gap-2.5 p-2 rounded-lg border text-xs cursor-pointer select-none transition-colors",
                                     isChecked
-                                      ? "border-emerald-700/40 bg-emerald-50/50 dark:bg-emerald-950/20 text-emerald-900 dark:text-emerald-300 font-semibold"
+                                      ? "border-emerald-700/40 bg-emerald-50/50 dark:bg-emerald-950/20 text-emerald-900 dark:text-emerald-300 e-ink:bg-[#ffffff] e-ink:text-[#111111] e-ink:border-[#111111] font-semibold"
                                       : "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:border-indigo-500/30"
                                   )}
                                 >
@@ -1736,15 +1735,15 @@ FROM employees;`}
             TAB 5: ARCHITECTURE WHITEBOARD & PRODUCTION RUNBOOKS
             ==================================================================== */}
         {activeTab === "runbooks" && (
-          <div className="space-y-8">
+          <div className="space-y-6">
             {/* Embedded Architecture Diagram */}
             {sqlServerDiagram && (
               <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <h2 className="text-lg font-bold flex items-center gap-2">
-                      <Sparkles className="w-5 h-5 text-indigo-700 dark:text-indigo-400" />
-                      Visual Architecture Blueprint: Query Engine & Storage Internals
+                    <h2 className="text-base sm:text-lg font-bold flex items-center gap-2">
+                      <Sparkles className="w-5 h-5 text-indigo-700 dark:text-indigo-400 e-ink:text-[#111111]" />
+                      Visual Architecture Blueprint: Query Engine &amp; Storage Internals
                     </h2>
                     <p className="text-xs text-[var(--muted-foreground)]">
                       Explore the separation between Relational Engine (CBO) and Storage Engine (Buffer Pool, B-Trees, Query Store).
@@ -1752,7 +1751,7 @@ FROM employees;`}
                   </div>
                   <Link prefetch={false}
                     href={`/whiteboards?id=${sqlServerDiagram.id}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold hover:bg-[var(--surface-2)] text-indigo-700 dark:text-indigo-400 transition-colors"
+                    className="mineral-well inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-[var(--surface-2)] text-indigo-700 dark:text-indigo-400 e-ink:text-[#111111] whitespace-nowrap shrink-0 transition-colors"
                   >
                     Open in Whiteboard Hub
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -1766,20 +1765,20 @@ FROM employees;`}
             {/* Production Sev-1 Runbooks Grid */}
             <div className="space-y-4">
               <h3 className="text-base font-bold flex items-center gap-2">
-                <Terminal className="w-4 h-4 text-indigo-700 dark:text-indigo-400" />
-                Production SQL Triage & Incident Runbooks
+                <Terminal className="w-4 h-4 text-indigo-700 dark:text-indigo-400 e-ink:text-[#111111]" />
+                Production SQL Triage &amp; Incident Runbooks
               </h3>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {/* Runbook 1: Deadlocks */}
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-xs space-y-4">
+                <div className="mineral-card rounded-2xl p-5 shadow-xs space-y-4">
                   <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400 border border-red-700/20">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400 border border-red-700/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]">
                       Sev-1 Deadlock Triage
                     </span>
                     <span className="text-xs text-[var(--muted-foreground)] font-mono">Runbook #SQL-101</span>
                   </div>
-                  <h4 className="text-sm font-bold">Deadlock Graph & Lock Escalation Resolution</h4>
+                  <h4 className="text-sm font-bold">Deadlock Graph &amp; Lock Escalation Resolution</h4>
                   <p className="text-xs text-[var(--muted-foreground)] leading-relaxed text-pretty">
                     When concurrent transactions acquire conflicting locks in opposing orders, the engine terminates one victim (Error 1205). Inspect blocking chains via DMVs and force consistent resource access order.
                   </p>
@@ -1810,14 +1809,14 @@ CROSS APPLY sys.dm_exec_sql_text(wt.resource_address) st;`}
                 </div>
 
                 {/* Runbook 2: Parameter Sniffing */}
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-xs space-y-4">
+                <div className="mineral-card rounded-2xl p-5 shadow-xs space-y-4">
                   <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-700/20">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-700/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]">
                       Performance Regression
                     </span>
                     <span className="text-xs text-[var(--muted-foreground)] font-mono">Runbook #SQL-102</span>
                   </div>
-                  <h4 className="text-sm font-bold">Parameter Sniffing & Query Store Plan Forcing</h4>
+                  <h4 className="text-sm font-bold">Parameter Sniffing &amp; Query Store Plan Forcing</h4>
                   <p className="text-xs text-[var(--muted-foreground)] leading-relaxed text-pretty">
                     A stored procedure runs in 20ms for small tenants but suddenly spikes to 45 seconds for enterprise tenants. The plan cache froze an inappropriate execution plan.
                   </p>
@@ -1845,14 +1844,14 @@ OPTION (OPTIMIZE FOR (@tenant_id UNKNOWN));`}
                 </div>
 
                 {/* Runbook 3: MPP Distribution Skew */}
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-xs space-y-4">
+                <div className="mineral-card rounded-2xl p-5 shadow-xs space-y-4">
                   <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-400 border border-purple-700/20">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-400 border border-purple-700/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]">
                       Cloud MPP Data Skew
                     </span>
                     <span className="text-xs text-[var(--muted-foreground)] font-mono">Runbook #SQL-103</span>
                   </div>
-                  <h4 className="text-sm font-bold">Azure Synapse & Fabric DW: 60 Distribution Skew</h4>
+                  <h4 className="text-sm font-bold">Azure Synapse &amp; Fabric DW: 60 Distribution Skew</h4>
                   <p className="text-xs text-[var(--muted-foreground)] leading-relaxed text-pretty">
                     Cloud DW MPP divides tables across 60 hash distributions. Inappropriate distribution keys cause 80% of rows to cluster on a single distribution node.
                   </p>
@@ -1885,9 +1884,9 @@ WITH (
                 </div>
 
                 {/* Runbook 4: TempDB Contention */}
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-xs space-y-4">
+                <div className="mineral-card rounded-2xl p-5 shadow-xs space-y-4">
                   <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 border border-indigo-700/20">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 border border-indigo-700/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]">
                       Storage Engine Latch
                     </span>
                     <span className="text-xs text-[var(--muted-foreground)] font-mono">Runbook #SQL-104</span>
@@ -1922,6 +1921,7 @@ WHERE wait_type LIKE 'PAGELATCH_%'
             </div>
           </div>
         )}
+        </div>
       </div>
     </div>
   );

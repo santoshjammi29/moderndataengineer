@@ -167,7 +167,7 @@ const BESPOKE_JOURNEYS: Record<string, LearningJourney> = {
         simulatorUrl: "/modern-stack#simulators",
         simulatorLabel: "Open Shuffle & Skew Sizer",
         notebookUrl:
-          "https://github.com/afaqueahmad7117/spark-experiments/blob/main/spark/1_data_skew/3_solving_data_skew_aqe_broadcast.ipynb",
+          "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/pyspark/experiments",
         notebookLabel: "Run Skew Benchmark Notebook (39.8M Rows)",
         experimentSteps: [
           "Step 1: Open Shuffle & Skew Sizer and set Input Rows to 40M, Record Size to 250 bytes.",
@@ -410,7 +410,7 @@ java.lang.OutOfMemoryError: Java heap space
         simulatorUrl: "/spark-catalyst",
         simulatorLabel: "Open Catalyst Plan Inspector",
         notebookUrl:
-          "https://github.com/afaqueahmad7117/spark-experiments/blob/main/spark/2_reading_query_plans.ipynb",
+          "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/pyspark/experiments",
         notebookLabel: "Run Query Plan Notebook (.explain(True))",
         experimentSteps: [
           "Step 1: Open /spark-catalyst and select the 'Aggregation & Partial Combine' scenario.",
@@ -698,7 +698,7 @@ export function getLearningJourney(diagram: ArchitectureDiagramItem): LearningJo
   if (category === "Compute & Optimization" || diagram.tags.includes("spark") || diagram.tags.includes("catalyst")) {
     simulatorUrl = "/spark-engine";
     simulatorLabel = "Open Spark Engine Lab & Simulator";
-    notebookUrl = "https://github.com/afaqueahmad7117/spark-experiments";
+    notebookUrl = "https://github.com/santoshjammi29/data-engineering-handbook/tree/main/pyspark/experiments";
     notebookLabel = "Spark Experiments Repository";
   } else if (category === "Storage Engine" || diagram.tags.includes("delta") || diagram.tags.includes("iceberg")) {
     simulatorUrl = "/modern-stack#simulators";

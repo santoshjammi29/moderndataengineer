@@ -353,18 +353,18 @@ export function StudioClient() {
 
   return (
     <div className="space-y-5 pb-16 w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6">
-      {/* Compact Header & Ordered Local Anchor Tabs */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
+      {/* Mineral Hero Header & Ordered Local Anchor Tabs */}
+      <header className="mineral-surface rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="min-w-0 space-y-1">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] text-balance">
             My Studio
           </h1>
-          <p className="text-xs text-[var(--muted-foreground)] mt-0.5">
+          <p className="text-xs sm:text-sm text-[var(--muted-foreground)] [overflow-wrap:anywhere]">
             Personal study workspace stored locally in your browser.
           </p>
         </div>
 
-        <nav aria-label="Studio sections" className="flex flex-wrap items-center gap-1.5 text-xs">
+        <nav aria-label="Studio sections" className="mineral-well rounded-xl p-1.5 flex flex-wrap items-center gap-1.5 text-xs shrink-0">
           {[
             { label: "Resume", href: "#resume" },
             { label: `Review queue (${reviewQueue.length})`, href: "#review" },
@@ -375,20 +375,20 @@ export function StudioClient() {
             <a
               key={tab.href}
               href={tab.href}
-              className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] font-medium text-[var(--foreground)] transition-colors"
+              className="px-2.5 py-1 rounded-lg bg-[var(--surface-1)] hover:bg-[var(--surface-3)] border border-[var(--border)] font-medium text-[var(--foreground)] whitespace-nowrap shrink-0 transition-colors"
             >
               {tab.label}
             </a>
           ))}
         </nav>
-      </div>
+      </header>
 
       {/* 1. RESUME */}
-      <section id="resume" aria-labelledby="studio-resume-heading" className="rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+      <section id="resume" aria-labelledby="studio-resume-heading" className="mineral-card rounded-2xl p-4 sm:p-5 space-y-3">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="space-y-1 min-w-0">
-            <h2 id="studio-resume-heading" className="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
-              <Play size={14} className="text-blue-500" aria-hidden="true" />
+            <h2 id="studio-resume-heading" className="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
+              <Play size={14} className="text-blue-500 shrink-0" aria-hidden="true" />
               <span>1. Resume</span>
             </h2>
             {hasProgress ? (
@@ -405,14 +405,14 @@ export function StudioClient() {
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <Link prefetch={false}
               href={hasProgress ? lastTopic.href : "/code-practice?db=pyspark&id=pyspark-recipe-dedup-timestamp&mode=practice"}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
             >
               <span>{hasProgress ? "Resume Lesson" : "Start Recommended Exercise"}</span>
               <ArrowRight size={13} aria-hidden="true" />
             </Link>
             <Link prefetch={false}
               href="/qa-prep?mode=mock"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] transition-colors"
+              className="mineral-well inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-[var(--foreground)] whitespace-nowrap shrink-0 transition-colors"
             >
               <span>Mock Interview</span>
             </Link>
@@ -426,23 +426,23 @@ export function StudioClient() {
       </section>
 
       {/* 2. REVIEW QUEUE */}
-      <section id="review" aria-labelledby="studio-review-heading" className="rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+      <section id="review" aria-labelledby="studio-review-heading" className="mineral-card rounded-2xl p-4 sm:p-5 space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h2 id="studio-review-heading" className="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
-            <Clock size={14} className="text-amber-500" aria-hidden="true" />
+          <h2 id="studio-review-heading" className="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
+            <Clock size={14} className="text-amber-500 shrink-0" aria-hidden="true" />
             <span>2. Review Queue ({reviewQueue.length})</span>
           </h2>
-          <Link prefetch={false} href="/qa-prep?mode=spaced" className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+          <Link prefetch={false} href="/qa-prep?mode=spaced" className="text-xs font-semibold text-blue-600 dark:text-blue-400 e-ink:text-[#111111] hover:underline whitespace-nowrap shrink-0">
             Open Active Recall →
           </Link>
         </div>
 
         {reviewQueue.length === 0 ? (
-          <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="mineral-well p-4 rounded-xl text-xs text-[var(--muted-foreground)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <span>Missed questions from Study Mode and Mock Interviews appear here with a targeted retry exercise.</span>
             <Link prefetch={false}
               href="/qa-prep?mode=mock"
-              className="inline-flex items-center gap-1 font-semibold text-amber-600 dark:text-amber-400 hover:underline shrink-0"
+              className="inline-flex items-center gap-1 font-semibold text-amber-700 dark:text-amber-400 e-ink:text-[#111111] hover:underline shrink-0"
             >
               Try a mock round →
             </Link>
@@ -452,21 +452,21 @@ export function StudioClient() {
             {reviewQueue.map((item) => (
               <div
                 key={item.id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs"
+                className="mineral-well flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl text-xs"
               >
                 <div className="min-w-0 space-y-0.5">
-                  <Link prefetch={false} href={item.href} className="font-semibold text-[var(--foreground)] hover:text-blue-500 break-words">
+                  <Link prefetch={false} href={item.href} className="font-semibold text-[var(--foreground)] hover:text-blue-500 [overflow-wrap:anywhere]">
                     {item.title}
                   </Link>
                   {item.reason && (
-                    <p className="text-[11px] text-[var(--muted-foreground)] break-words">{item.reason}</p>
+                    <p className="text-[11px] text-[var(--muted-foreground)] [overflow-wrap:anywhere]">{item.reason}</p>
                   )}
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   {item.retryHref && (
                     <Link prefetch={false}
                       href={item.retryHref}
-                      className="px-2.5 py-1 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-[11px] font-semibold"
+                      className="px-2.5 py-1 rounded-lg bg-blue-700 hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white text-white text-[11px] font-semibold whitespace-nowrap shrink-0"
                     >
                       Retry Targeted Problem
                     </Link>
@@ -474,7 +474,7 @@ export function StudioClient() {
                   <button
                     type="button"
                     onClick={() => dismissReviewItem(item.id)}
-                    className="px-2.5 py-1 rounded-lg bg-[var(--surface-3)] hover:bg-emerald-700 hover:text-white text-[11px] font-semibold transition-colors cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-[var(--surface-3)] hover:bg-emerald-700 hover:text-white e-ink:hover:bg-[#111111] e-ink:hover:text-white text-[11px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                   >
                     Mark Reviewed
                   </button>
@@ -486,16 +486,16 @@ export function StudioClient() {
       </section>
 
       {/* 3. BOOKMARKS */}
-      <section id="bookmarks" aria-labelledby="studio-bookmarks-heading" className="rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+      <section id="bookmarks" aria-labelledby="studio-bookmarks-heading" className="mineral-card rounded-2xl p-4 sm:p-5 space-y-3">
         <div className="flex items-center justify-between">
-          <h2 id="studio-bookmarks-heading" className="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
-            <Bookmark size={14} className="text-amber-500" aria-hidden="true" />
+          <h2 id="studio-bookmarks-heading" className="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
+            <Bookmark size={14} className="text-amber-500 shrink-0" aria-hidden="true" />
             <span>3. Bookmarks ({bookmarkedItems.length})</span>
           </h2>
         </div>
 
         {bookmarkResolveError && (
-          <div role="alert" className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs text-amber-800 dark:text-amber-200 flex items-center gap-2">
+          <div role="alert" className="mineral-well p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] e-ink:!text-[#111111] text-xs text-amber-800 dark:text-amber-200 flex items-center gap-2">
             <AlertTriangle size={14} className="shrink-0" aria-hidden="true" />
             <span>{bookmarkResolveError}</span>
           </div>
@@ -511,16 +511,16 @@ export function StudioClient() {
             {bookmarkedItems.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between p-2.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] hover:border-blue-500/40 text-xs transition-all group"
+                className="mineral-well flex items-center justify-between p-2.5 rounded-xl hover:border-blue-500/40 text-xs transition-all group"
               >
                 <Link prefetch={false}
                   href={item.href}
                   className="flex items-center gap-2 min-w-0 pr-2 flex-1 hover:text-blue-500 transition-colors"
                 >
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 uppercase shrink-0">
+                  <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-700 dark:text-blue-400 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border e-ink:border-[#111111] uppercase shrink-0">
                     {item.type}
                   </span>
-                  <span className="font-semibold text-[var(--foreground)] group-hover:text-blue-500 transition-colors break-words">
+                  <span className="font-semibold text-[var(--foreground)] group-hover:text-blue-500 transition-colors [overflow-wrap:anywhere]">
                     {item.title}
                   </span>
                 </Link>
@@ -540,14 +540,14 @@ export function StudioClient() {
       </section>
 
       {/* 4. NOTES */}
-      <section id="notes" aria-labelledby="studio-notes-heading" className="rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-4 sm:p-5 space-y-2.5">
+      <section id="notes" aria-labelledby="studio-notes-heading" className="mineral-card rounded-2xl p-4 sm:p-5 space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <h2 id="studio-notes-heading" className="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
-            <FileText size={14} className="text-cyan-500" aria-hidden="true" />
+          <h2 id="studio-notes-heading" className="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
+            <FileText size={14} className="text-cyan-500 shrink-0" aria-hidden="true" />
             <span>4. Notes</span>
           </h2>
           {notesSavedAt && (
-            <span className="text-[10px] font-mono text-[var(--muted-foreground)]">Saved at {notesSavedAt}</span>
+            <span className="text-[11px] font-mono text-[var(--muted-foreground)]">Saved at {notesSavedAt}</span>
           )}
         </div>
         <textarea
@@ -556,21 +556,21 @@ export function StudioClient() {
           rows={5}
           placeholder="Capture edge cases, SQL patterns, broadcast sizing math, or questions to revisit before your interview..."
           aria-label="Personal study notes"
-          className="w-full rounded-xl bg-[var(--surface-2)] border border-[var(--border)] p-3 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+          className="mineral-well w-full rounded-xl p-3 text-xs text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none focus:ring-2 focus:ring-blue-500/40"
         />
       </section>
 
       {/* 5. PROGRESS & BACKUP */}
       <section id="progress" aria-labelledby="studio-progress-heading" className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h2 id="studio-progress-heading" className="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
-            <User size={14} className="text-indigo-500" aria-hidden="true" />
+          <h2 id="studio-progress-heading" className="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-2">
+            <User size={14} className="text-indigo-500 shrink-0" aria-hidden="true" />
             <span>5. Progress &amp; Local Backup</span>
           </h2>
           <button
             type="button"
             onClick={exportBackupJSON}
-            className="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 cursor-pointer"
           >
             <Download size={13} aria-hidden="true" />
             <span>Export JSON</span>
@@ -578,7 +578,7 @@ export function StudioClient() {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
-          <div className="p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-0.5">
+          <div className="mineral-well p-3.5 rounded-xl space-y-0.5">
             <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
               <span className="text-[11px] font-medium">Daily Streak</span>
               <Flame size={15} className="text-orange-400" aria-hidden="true" />
@@ -586,7 +586,7 @@ export function StudioClient() {
             <div className="text-lg font-bold text-[var(--foreground)] font-mono">{userData.streak} Days</div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-0.5">
+          <div className="mineral-well p-3.5 rounded-xl space-y-0.5">
             <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
               <span className="text-[11px] font-medium">Study XP</span>
               <Zap size={15} className="text-blue-500" aria-hidden="true" />
@@ -594,7 +594,7 @@ export function StudioClient() {
             <div className="text-lg font-bold text-[var(--foreground)] font-mono">{userData.xp} XP</div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-0.5">
+          <div className="mineral-well p-3.5 rounded-xl space-y-0.5">
             <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
               <span className="text-[11px] font-medium">Reviewed Items</span>
               <CheckCircle2 size={15} className="text-emerald-500" aria-hidden="true" />
@@ -602,7 +602,7 @@ export function StudioClient() {
             <div className="text-lg font-bold text-[var(--foreground)] font-mono">{userData.reviewedCount}</div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-0.5">
+          <div className="mineral-well p-3.5 rounded-xl space-y-0.5">
             <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
               <span className="text-[11px] font-medium">Bookmarks</span>
               <Award size={15} className="text-amber-500" aria-hidden="true" />
@@ -611,11 +611,11 @@ export function StudioClient() {
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3">
+        <div className="mineral-card p-4 rounded-2xl space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="text-xs text-[var(--muted-foreground)] flex items-center gap-2">
+            <div className="text-xs text-[var(--muted-foreground)] flex items-center gap-2 min-w-0">
               <CheckCircle2 size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
-              <span>
+              <span className="[overflow-wrap:anywhere]">
                 {cloudSyncEnabled
                   ? "Optional cloud sync is ON: bookmarks, XP, and last topic sync with a 30-day TTL using a pseudonymous ID."
                   : "Local-only mode: all bookmarks, notes, and progress stay strictly on this device unless you enable cloud sync."}
@@ -631,7 +631,7 @@ export function StudioClient() {
                   toast.info(next ? "Optional cloud sync enabled." : "Switched to local-only mode.");
                 }}
                 aria-pressed={cloudSyncEnabled}
-                className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
+                className="mineral-well inline-flex items-center gap-1.5 py-1.5 px-3 rounded-xl text-xs font-semibold text-[var(--foreground)] whitespace-nowrap shrink-0 hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
               >
                 {cloudSyncEnabled ? <Cloud size={13} aria-hidden="true" /> : <CloudOff size={13} aria-hidden="true" />}
                 <span>{cloudSyncEnabled ? "Cloud Sync: On" : "Cloud Sync: Off"}</span>
@@ -648,7 +648,7 @@ export function StudioClient() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 py-1.5 px-3 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
+                className="mineral-well inline-flex items-center gap-1.5 py-1.5 px-3 rounded-xl text-xs font-semibold text-[var(--foreground)] whitespace-nowrap shrink-0 hover:bg-[var(--surface-3)] transition-colors cursor-pointer"
               >
                 <Upload size={13} aria-hidden="true" />
                 <span>Import Backup</span>
@@ -657,7 +657,7 @@ export function StudioClient() {
               <button
                 type="button"
                 onClick={resetAllProgress}
-                className="py-1.5 px-3 rounded-xl bg-amber-700 hover:bg-amber-800 text-xs font-semibold text-white transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                className="py-1.5 px-3 rounded-xl bg-amber-700 hover:bg-amber-800 e-ink:bg-[#111111] e-ink:text-white text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <RotateCcw size={13} aria-hidden="true" />
                 <span>Reset Local Data</span>

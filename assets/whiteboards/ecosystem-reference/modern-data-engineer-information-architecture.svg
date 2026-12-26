@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>Modern Data Engineer — From Learning to Production</title>
+  <defs>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#EDEAE0" />
+    </pattern>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(24,33,47,0.08)" />
+    </filter>
+    <marker id="arrowInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#3F4C5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#16803C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#D97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#087F75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .hand { font-family: 'Kalam', 'Patrick Hand', 'Virgil', 'Chalkboard SE', 'Bradley Hand', cursive; }
+      .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', monospace; }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="#FFFEF8" />
+  <rect width="1920" height="1080" fill="url(#dots)" opacity="0.85" />
+
+  <text x="960" y="64" text-anchor="middle" class="hand" font-size="44" font-weight="700" fill="#18212F">Modern Data Engineer — From Learning to Production</text>
+  <text x="960" y="100" text-anchor="middle" class="hand" font-size="21" fill="#3F4C5E">Unified Information Architecture · 5 Core Pillars · One Shared Utility Bar</text>
+  <line x1="220" y1="118" x2="1700" y2="118" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="8 6" />
+  <text x="108" y="167" class="hand" font-size="17" font-weight="700" fill="#64748B">PROGRESSION</text>
+  <rect x="260" y="138" width="240" height="46" rx="23" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5" filter="url(#cardShadow)" />
+  <text x="380" y="169" text-anchor="middle" class="hand" font-size="21" font-weight="700" fill="#2563EB">Beginner</text>
+  <line x1="508" y1="161" x2="632" y2="161" stroke="#3F4C5E" stroke-width="2.5" marker-end="url(#arrowInk)" />
+  <rect x="640" y="138" width="240" height="46" rx="23" fill="#F0FDFA" stroke="#087F75" stroke-width="2.5" filter="url(#cardShadow)" />
+  <text x="760" y="169" text-anchor="middle" class="hand" font-size="21" font-weight="700" fill="#087F75">Practitioner</text>
+  <line x1="888" y1="161" x2="1032" y2="161" stroke="#3F4C5E" stroke-width="2.5" marker-end="url(#arrowInk)" />
+  <rect x="1040" y="138" width="240" height="46" rx="23" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.5" filter="url(#cardShadow)" />
+  <text x="1160" y="169" text-anchor="middle" class="hand" font-size="21" font-weight="700" fill="#7C3AED">Senior Engineer</text>
+  <line x1="1288" y1="161" x2="1412" y2="161" stroke="#3F4C5E" stroke-width="2.5" marker-end="url(#arrowInk)" />
+  <rect x="1420" y="138" width="240" height="46" rx="23" fill="#F0FDF4" stroke="#16803C" stroke-width="2.5" filter="url(#cardShadow)" />
+  <text x="1540" y="169" text-anchor="middle" class="hand" font-size="21" font-weight="700" fill="#16803C">Architect</text>
+
+  <rect x="740" y="218" width="440" height="106" rx="26" fill="#FFFFFF" stroke="#18212F" stroke-width="3.5" filter="url(#cardShadow)" />
+  <rect x="756" y="232" width="408" height="78" rx="18" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="6 4" />
+  <text x="960" y="269" text-anchor="middle" class="hand" font-size="29" font-weight="700" fill="#18212F">Modern Data Engineer</text>
+  <text x="960" y="297" text-anchor="middle" class="hand" font-size="18" fill="#3F4C5E">Central Learning, Lab &amp; Production Hub</text>
+  <path d="M 796 324 C 796 368, 236 360, 236 400" fill="none" stroke="#2563EB" stroke-width="3" marker-end="url(#arrowBlue)" />
+  <rect x="70" y="408" width="332" height="432" rx="20" fill="#FFFFFF" stroke="#2563EB" stroke-width="3" filter="url(#cardShadow)" />
+  <rect x="70" y="408" width="332" height="68" rx="18" fill="#EFF6FF" />
+  <rect x="70" y="452" width="332" height="24" fill="#EFF6FF" />
+  <line x1="70" y1="476" x2="402" y2="476" stroke="#2563EB" stroke-width="2" />
+  <text x="236" y="452" text-anchor="middle" class="hand" font-size="27" font-weight="700" fill="#2563EB">LEARN</text>
+  <rect x="92" y="494" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="112" cy="515" r="5.5" fill="#2563EB" />
+  <text x="130" y="522" class="hand" font-size="19" fill="#18212F">Foundations</text>
+  <rect x="92" y="548" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="112" cy="569" r="5.5" fill="#2563EB" />
+  <text x="130" y="576" class="hand" font-size="19" fill="#18212F">Technology guides</text>
+  <rect x="92" y="602" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="112" cy="623" r="5.5" fill="#2563EB" />
+  <text x="130" y="630" class="hand" font-size="19" fill="#18212F">Roadmaps</text>
+  <rect x="92" y="656" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="112" cy="677" r="5.5" fill="#2563EB" />
+  <text x="130" y="684" class="hand" font-size="19" fill="#18212F">Concepts</text>
+  <rect x="92" y="710" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="112" cy="731" r="5.5" fill="#2563EB" />
+  <text x="130" y="738" class="hand" font-size="19" fill="#18212F">Whiteboards</text>
+  <rect x="141" y="794" width="190" height="30" rx="15" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
+  <text x="236" y="815" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#2563EB">Mental Models</text>
+  <path d="M 878 324 C 878 368, 598 360, 598 400" fill="none" stroke="#7C3AED" stroke-width="3" marker-end="url(#arrowPurple)" />
+  <rect x="432" y="408" width="332" height="432" rx="20" fill="#FFFFFF" stroke="#7C3AED" stroke-width="3" filter="url(#cardShadow)" />
+  <rect x="432" y="408" width="332" height="68" rx="18" fill="#F5F3FF" />
+  <rect x="432" y="452" width="332" height="24" fill="#F5F3FF" />
+  <line x1="432" y1="476" x2="764" y2="476" stroke="#7C3AED" stroke-width="2" />
+  <text x="598" y="452" text-anchor="middle" class="hand" font-size="27" font-weight="700" fill="#7C3AED">PRACTICE</text>
+  <rect x="454" y="494" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="474" cy="515" r="5.5" fill="#7C3AED" />
+  <text x="492" y="522" class="hand" font-size="19" fill="#18212F">SQL</text>
+  <rect x="454" y="548" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="474" cy="569" r="5.5" fill="#7C3AED" />
+  <text x="492" y="576" class="hand" font-size="19" fill="#18212F">Python</text>
+  <rect x="454" y="602" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="474" cy="623" r="5.5" fill="#7C3AED" />
+  <text x="492" y="630" class="hand" font-size="19" fill="#18212F">PySpark</text>
+  <rect x="454" y="656" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="474" cy="677" r="5.5" fill="#7C3AED" />
+  <text x="492" y="684" class="hand" font-size="19" fill="#18212F">Spark SQL</text>
+  <rect x="454" y="710" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="474" cy="731" r="5.5" fill="#7C3AED" />
+  <text x="492" y="738" class="hand" font-size="19" fill="#18212F">Interactive simulators</text>
+  <rect x="503" y="794" width="190" height="30" rx="15" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" />
+  <text x="598" y="815" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#7C3AED">Hands-On Labs</text>
+  <path d="M 960 324 C 960 368, 960 360, 960 400" fill="none" stroke="#087F75" stroke-width="3" marker-end="url(#arrowTeal)" />
+  <rect x="794" y="408" width="332" height="432" rx="20" fill="#FFFFFF" stroke="#087F75" stroke-width="3" filter="url(#cardShadow)" />
+  <rect x="794" y="408" width="332" height="68" rx="18" fill="#F0FDFA" />
+  <rect x="794" y="452" width="332" height="24" fill="#F0FDFA" />
+  <line x1="794" y1="476" x2="1126" y2="476" stroke="#087F75" stroke-width="2" />
+  <text x="960" y="452" text-anchor="middle" class="hand" font-size="27" font-weight="700" fill="#087F75">BUILD</text>
+  <rect x="816" y="494" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="836" cy="515" r="5.5" fill="#087F75" />
+  <text x="854" y="522" class="hand" font-size="19" fill="#18212F">End-to-end projects</text>
+  <rect x="816" y="548" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="836" cy="569" r="5.5" fill="#087F75" />
+  <text x="854" y="576" class="hand" font-size="19" fill="#18212F">System design</text>
+  <rect x="816" y="602" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="836" cy="623" r="5.5" fill="#087F75" />
+  <text x="854" y="630" class="hand" font-size="19" fill="#18212F">Architecture blueprints</text>
+  <rect x="816" y="656" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="836" cy="677" r="5.5" fill="#087F75" />
+  <text x="854" y="684" class="hand" font-size="19" fill="#18212F">Deployment</text>
+  <rect x="816" y="710" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="836" cy="731" r="5.5" fill="#087F75" />
+  <text x="854" y="738" class="hand" font-size="19" fill="#18212F">Operations</text>
+  <rect x="865" y="794" width="190" height="30" rx="15" fill="#F0FDFA" stroke="#087F75" stroke-width="1.5" />
+  <text x="960" y="815" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#087F75">Flagship Systems</text>
+  <path d="M 1042 324 C 1042 368, 1322 360, 1322 400" fill="none" stroke="#D97706" stroke-width="3" marker-end="url(#arrowOrange)" />
+  <rect x="1156" y="408" width="332" height="432" rx="20" fill="#FFFFFF" stroke="#D97706" stroke-width="3" filter="url(#cardShadow)" />
+  <rect x="1156" y="408" width="332" height="68" rx="18" fill="#FFFBEB" />
+  <rect x="1156" y="452" width="332" height="24" fill="#FFFBEB" />
+  <line x1="1156" y1="476" x2="1488" y2="476" stroke="#D97706" stroke-width="2" />
+  <text x="1322" y="452" text-anchor="middle" class="hand" font-size="27" font-weight="700" fill="#D97706">TROUBLESHOOT</text>
+  <rect x="1178" y="494" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="1198" cy="515" r="5.5" fill="#D97706" />
+  <text x="1216" y="522" class="hand" font-size="19" fill="#18212F">Incidents</text>
+  <rect x="1178" y="548" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="1198" cy="569" r="5.5" fill="#D97706" />
+  <text x="1216" y="576" class="hand" font-size="19" fill="#18212F">Performance</text>
+  <rect x="1178" y="602" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="1198" cy="623" r="5.5" fill="#D97706" />
+  <text x="1216" y="630" class="hand" font-size="19" fill="#18212F">Recovery</text>
+  <rect x="1178" y="656" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="1198" cy="677" r="5.5" fill="#D97706" />
+  <text x="1216" y="684" class="hand" font-size="19" fill="#18212F">Reconciliation</text>
+  <rect x="1178" y="710" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="1198" cy="731" r="5.5" fill="#D97706" />
+  <text x="1216" y="738" class="hand" font-size="19" fill="#18212F">Cost optimisation</text>
+  <rect x="1227" y="794" width="190" height="30" rx="15" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5" />
+  <text x="1322" y="815" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#D97706">Prod Readiness</text>
+  <path d="M 1124 324 C 1124 368, 1684 360, 1684 400" fill="none" stroke="#16803C" stroke-width="3" marker-end="url(#arrowGreen)" />
+  <rect x="1518" y="408" width="332" height="432" rx="20" fill="#FFFFFF" stroke="#16803C" stroke-width="3" filter="url(#cardShadow)" />
+  <rect x="1518" y="408" width="332" height="68" rx="18" fill="#F0FDF4" />
+  <rect x="1518" y="452" width="332" height="24" fill="#F0FDF4" />
+  <line x1="1518" y1="476" x2="1850" y2="476" stroke="#16803C" stroke-width="2" />
+  <text x="1684" y="452" text-anchor="middle" class="hand" font-size="27" font-weight="700" fill="#16803C">INTERVIEW</text>
+  <rect x="1540" y="494" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="1560" cy="515" r="5.5" fill="#16803C" />
+  <text x="1578" y="522" class="hand" font-size="19" fill="#18212F">Role-based preparation</text>
+  <rect x="1540" y="548" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="1560" cy="569" r="5.5" fill="#16803C" />
+  <text x="1578" y="576" class="hand" font-size="19" fill="#18212F">Coding assessments</text>
+  <rect x="1540" y="602" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="1560" cy="623" r="5.5" fill="#16803C" />
+  <text x="1578" y="630" class="hand" font-size="19" fill="#18212F">Architecture interviews</text>
+  <rect x="1540" y="656" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="1560" cy="677" r="5.5" fill="#16803C" />
+  <text x="1578" y="684" class="hand" font-size="19" fill="#18212F">Mock interviews</text>
+  <rect x="1540" y="710" width="288" height="42" rx="10" fill="#F7F5EE" stroke="#CBD5E1" stroke-width="1.5" />
+  <circle cx="1560" cy="731" r="5.5" fill="#16803C" />
+  <text x="1578" y="738" class="hand" font-size="19" fill="#18212F">Company research</text>
+  <rect x="1589" y="794" width="190" height="30" rx="15" fill="#F0FDF4" stroke="#16803C" stroke-width="1.5" />
+  <text x="1684" y="815" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#16803C">Career Outcomes</text>
+
+  <rect x="180" y="900" width="1560" height="88" rx="22" fill="#FFFFFF" stroke="#087F75" stroke-width="2.8" filter="url(#cardShadow)" />
+  <text x="220" y="952" class="mono" font-size="14" font-weight="700" fill="#64748B">UTILITY BAR</text>
+  <rect x="390" y="920" width="226" height="48" rx="14" fill="#F0FDFA" stroke="#087F75" stroke-width="2" />
+  <text x="503" y="951" text-anchor="middle" class="hand" font-size="22" font-weight="700" fill="#18212F">Search</text>
+  <line x1="631" y1="928" x2="631" y2="960" stroke="#CBD5E1" stroke-width="2" />
+  <rect x="655" y="920" width="226" height="48" rx="14" fill="#F0FDFA" stroke="#087F75" stroke-width="2" />
+  <text x="768" y="951" text-anchor="middle" class="hand" font-size="22" font-weight="700" fill="#18212F">Bookmarks</text>
+  <line x1="896" y1="928" x2="896" y2="960" stroke="#CBD5E1" stroke-width="2" />
+  <rect x="920" y="920" width="226" height="48" rx="14" fill="#F0FDFA" stroke="#087F75" stroke-width="2" />
+  <text x="1033" y="951" text-anchor="middle" class="hand" font-size="22" font-weight="700" fill="#18212F">Progress</text>
+  <line x1="1161" y1="928" x2="1161" y2="960" stroke="#CBD5E1" stroke-width="2" />
+  <rect x="1185" y="920" width="226" height="48" rx="14" fill="#F0FDFA" stroke="#087F75" stroke-width="2" />
+  <text x="1298" y="951" text-anchor="middle" class="hand" font-size="22" font-weight="700" fill="#18212F">Resources</text>
+  <line x1="1426" y1="928" x2="1426" y2="960" stroke="#CBD5E1" stroke-width="2" />
+  <rect x="1450" y="920" width="226" height="48" rx="14" fill="#F0FDFA" stroke="#087F75" stroke-width="2" />
+  <text x="1563" y="951" text-anchor="middle" class="hand" font-size="22" font-weight="700" fill="#18212F">Settings</text>
+
+  <text x="960" y="1038" text-anchor="middle" class="mono" font-size="14" fill="#64748B">Reference Architecture · moderndataengineer.uk + data-engineering-handbook · Theme: LIGHT · 3840×2160</text>
+</svg>

@@ -29,38 +29,38 @@ export const THEME_OPTIONS: ThemeOption[] = [
   {
     id: "dark",
     label: "Dark",
-    tagline: "Obsidian OLED & Neon Glow",
+    tagline: "Nero obsidian & slate glass",
     icon: Moon,
     dotColor: "#0A0A0B",
     dotBorder: "rgba(255,255,255,0.25)",
-    badge: "Default",
+    badge: "Nero",
   },
   {
     id: "light",
     label: "Light",
-    tagline: "Crisp Bright & Purple Tint",
+    tagline: "Carrara stone & plum ink",
     icon: Sun,
-    dotColor: "#f8f8fc",
-    dotBorder: "rgba(0,0,0,0.18)",
-    badge: "Daylight",
+    dotColor: "#F0EEEB",
+    dotBorder: "rgba(32,14,50,0.22)",
+    badge: "Carrara",
   },
   {
     id: "grey",
     label: "Grey",
-    tagline: "Neutral Graphite Slate",
+    tagline: "Pietra honed basalt slate",
     icon: Monitor,
     dotColor: "#202227",
     dotBorder: "rgba(255,255,255,0.2)",
-    badge: "Balanced",
+    badge: "Pietra",
   },
   {
     id: "e-ink",
     label: "E-Ink Reader",
-    tagline: "Paper-Like Marathon Read",
+    tagline: "Matte limestone & carbon ink",
     icon: BookOpen,
     dotColor: "#f7f6f2",
     dotBorder: "rgba(0,0,0,0.3)",
-    badge: "Eye Care",
+    badge: "Limestone",
   },
 ];
 
@@ -196,19 +196,18 @@ export function ThemeSwitcher({
           role="listbox"
           aria-label="Select appearance theme"
           className={cn(
-            "absolute z-50 w-64 p-2 rounded-2xl border shadow-xl backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150",
-            "bg-[var(--card)] border-[var(--border)]",
+            "mineral-surface absolute z-50 w-64 p-2 rounded-2xl animate-in fade-in zoom-in-95 duration-150",
             direction === "up" ? "bottom-full mb-2" : "top-full mt-2",
             align === "start" && "left-0",
             align === "end" && "right-0",
             align === "center" && "left-1/2 -translate-x-1/2"
           )}
         >
-          <div className="px-2.5 py-1.5 mb-1 border-b border-[var(--border)] flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
-              Appearance Themes
+          <div className="px-2.5 py-1.5 mb-1 border-b border-[var(--mineral-border)] flex items-center justify-between">
+            <span className="text-xs font-semibold text-[var(--muted-foreground)]">
+              Appearance themes
             </span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[var(--surface-3)] text-[var(--foreground)] font-mono">
+            <span className="text-[11px] px-1.5 py-0.5 rounded-full bg-[var(--surface-3)] text-[var(--foreground)] font-mono">
               4 options
             </span>
           </div>
@@ -224,7 +223,7 @@ export function ThemeSwitcher({
                   aria-selected={isSelected}
                   onClick={() => handleSelectTheme(opt.id)}
                   className={cn(
-                    "flex items-center justify-between w-full p-2 rounded-xl text-left transition-all cursor-pointer group",
+                    "flex items-center justify-between w-full p-2 rounded-xl text-left transition-[background-color,border-color,color,box-shadow] duration-150 cursor-pointer group",
                     isSelected
                       ? "bg-[var(--surface-3)] border border-[var(--border-hover)] shadow-xs"
                       : "hover:bg-[var(--surface-2)] border border-transparent"
@@ -246,21 +245,21 @@ export function ThemeSwitcher({
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className={cn("text-xs font-bold leading-tight", isSelected ? "text-[var(--foreground)]" : "text-[var(--foreground)]")}>
+                        <span className="text-xs font-bold leading-tight text-[var(--foreground)]">
                           {opt.label}
                         </span>
-                        <span className="text-[9px] px-1.5 py-0.2 rounded font-mono uppercase bg-[var(--surface-2)] text-[var(--muted-foreground)] border border-[var(--border)]">
+                        <span className="text-[11px] px-1.5 py-0.5 rounded bg-[var(--surface-2)] text-[var(--muted-foreground)] border border-[var(--border)]">
                           {opt.badge}
                         </span>
                       </div>
-                      <p className="text-[10px] text-[var(--muted-foreground)] truncate max-w-[140px] leading-snug">
+                      <p className="text-[11px] text-[var(--muted-foreground)] truncate max-w-[145px] leading-snug">
                         {opt.tagline}
                       </p>
                     </div>
                   </div>
 
                   {isSelected && (
-                    <div className="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/30">
+                    <div className="w-5 h-5 rounded-full bg-[var(--status-success-bg)] text-[var(--status-success-fg)] flex items-center justify-center shrink-0 border border-[var(--status-success-border)]">
                       <Check size={12} strokeWidth={3} />
                     </div>
                   )}
@@ -303,7 +302,7 @@ export function ThemeSegmentedPills({ className }: { className?: string }) {
       role="radiogroup"
       aria-label="Theme selection"
       className={cn(
-        "grid grid-cols-4 gap-1 p-1 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] shadow-xs select-none",
+        "mineral-well grid grid-cols-4 gap-1 p-1 rounded-2xl shadow-xs select-none",
         className
       )}
     >
@@ -318,7 +317,7 @@ export function ThemeSegmentedPills({ className }: { className?: string }) {
             aria-checked={isSelected}
             onClick={() => handleSelect(opt.id)}
             className={cn(
-              "flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-1.5 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer",
+              "flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-1.5 px-2 rounded-xl text-xs font-semibold transition-[background-color,border-color,color,box-shadow] duration-150 cursor-pointer",
               isSelected
                 ? "bg-[var(--surface-3)] text-[var(--foreground)] shadow-xs border border-[var(--border-hover)]"
                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)]"
@@ -419,10 +418,10 @@ export function ThemeCycleButton({
 
       {isOpen && (
         <div
-          className="absolute right-0 top-full mt-2 w-56 p-2 rounded-2xl border shadow-xl bg-[var(--card)] border-[var(--border)] z-50 animate-in fade-in zoom-in-95 duration-150"
+          className="mineral-surface absolute right-0 top-full mt-2 w-56 p-2 rounded-2xl z-50 animate-in fade-in zoom-in-95 duration-150"
         >
-          <div className="px-2 py-1 mb-1 border-b border-[var(--border)] text-[10px] font-bold uppercase text-[var(--muted-foreground)]">
-            Select Theme
+          <div className="px-2 py-1 mb-1 border-b border-[var(--mineral-border)] text-xs font-semibold text-[var(--muted-foreground)]">
+            Select theme
           </div>
           <div className="space-y-1">
             {THEME_OPTIONS.map((opt) => {
@@ -450,7 +449,7 @@ export function ThemeCycleButton({
                     <Icon size={14} />
                     <span>{opt.label}</span>
                   </div>
-                  {isSelected && <Check size={12} className="text-emerald-500" />}
+                  {isSelected && <Check size={12} className="text-[var(--status-success-fg)]" />}
                 </button>
               );
             })}

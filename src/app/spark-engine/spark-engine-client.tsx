@@ -333,41 +333,41 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
   }, [selectedLexiconCat, lexiconQuery]);
 
   return (
-    <div className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6 space-y-3.5 pb-16">
-      {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-3 sm:p-4 shadow-xs isolate">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div className="space-y-1 max-w-4xl 2xl:max-w-6xl">
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/20 text-[10px] font-semibold text-blue-400">
+    <div className="w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6 space-y-3 pb-16">
+      {/* Mineral Hero Banner */}
+      <header className="mineral-surface relative overflow-hidden rounded-2xl p-5 sm:p-6 shadow-xs isolate">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div className="space-y-1.5 max-w-4xl 2xl:max-w-6xl min-w-0">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/20 e-ink:bg-transparent e-ink:border-[#111111] e-ink:text-[#111111] text-[11px] font-semibold text-blue-600 dark:text-blue-400">
               <Zap size={11} />
               <span>Step 3 · Distributed Engine Internals</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] break-words">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] text-balance [overflow-wrap:anywhere]">
               Apache Spark &amp; Tungsten Engine Hub
             </h1>
-            <p className="text-xs text-[var(--muted-foreground)] leading-relaxed break-words">
+            <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed [overflow-wrap:anywhere]">
               Deep-dive into Spark physical execution plans, memory management, Catalyst optimizers,
               live partition flow simulators, and the 32-level PySpark curriculum.
             </p>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <div className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-center">
-              <div className="text-sm sm:text-base font-bold text-blue-400 leading-none">Spark 4.0</div>
-              <div className="text-[10px] text-[var(--muted-foreground)] font-medium mt-0.5">Ready Engine</div>
+            <div className="mineral-well px-3 py-1.5 rounded-xl text-center">
+              <div className="text-sm sm:text-base font-bold text-blue-600 dark:text-blue-400 e-ink:text-[#111111] leading-none">Spark 4.0</div>
+              <div className="text-[11px] text-[var(--muted-foreground)] font-medium mt-0.5">Ready Engine</div>
             </div>
-            <div className="px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] text-center">
-              <div className="text-sm sm:text-base font-bold text-amber-400 leading-none">32</div>
-              <div className="text-[10px] text-[var(--muted-foreground)] font-medium mt-0.5">Curriculum Levels</div>
+            <div className="mineral-well px-3 py-1.5 rounded-xl text-center">
+              <div className="text-sm sm:text-base font-bold text-amber-600 dark:text-amber-400 e-ink:text-[#111111] leading-none">32</div>
+              <div className="text-[11px] text-[var(--muted-foreground)] font-medium mt-0.5">Curriculum Levels</div>
             </div>
           </div>
         </div>
-      </div>
+      </header>
 
       {/* Dedicated Catalyst Optimizer & Spark Visualizer Portal Banner */}
-      <div className="p-3.5 sm:p-4 rounded-xl border border-blue-500/30 bg-gradient-to-r from-blue-600/15 via-purple-600/10 to-amber-600/10 flex flex-col sm:flex-row items-center justify-between gap-3.5 shadow-xs">
+      <div className="mineral-well p-3.5 sm:p-4 rounded-xl border border-blue-500/30 bg-blue-500/5 e-ink:bg-[#eeebe3] e-ink:border-[#111111] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-9 h-9 rounded-xl bg-blue-700 text-white e-ink:bg-[#111111] e-ink:text-white flex items-center justify-center shrink-0 shadow-xs">
             <Cpu size={18} />
           </div>
           <div className="min-w-0">
@@ -375,18 +375,18 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
               <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)]">
                 Catalyst Optimizer &amp; Spark Physical Visualizer
               </h4>
-              <span className="text-[10px] font-bold px-2 py-0.2 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30">
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-400 border border-blue-500/30 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]">
                 Dedicated Lab Page
               </span>
             </div>
-            <p className="text-[11px] text-[var(--muted-foreground)] break-words mt-0.5">
+            <p className="text-[11px] text-[var(--muted-foreground)] [overflow-wrap:anywhere] mt-0.5">
               Explore the 5-phase query optimization pipeline, rule-based transforms, AQE skew join splitting, and the live interactive cluster partition simulator.
             </p>
           </div>
         </div>
         <Link prefetch={false}
-          href="/spark-catalyst"
-          className="shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-xs transition-colors"
+          href="/spark-engine?tab=catalyst"
+          className="shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white text-white text-xs font-semibold shadow-xs transition-colors"
         >
           <span>Launch Catalyst Visualizer</span>
           <ArrowRight size={13} />
@@ -394,9 +394,9 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
       </div>
 
       {/* Databricks & Spark Core Cheat Sheet Cross-Link */}
-      <div className="p-3 sm:p-3.5 rounded-xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-purple-500/5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+      <div className="mineral-well p-3.5 rounded-xl border border-amber-500/30 bg-amber-500/10 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-500 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-400 e-ink:!bg-transparent e-ink:!text-[#111111] e-ink:!border e-ink:!border-[#111111] flex items-center justify-center shrink-0">
             <Flame size={16} />
           </div>
           <div className="min-w-0">
@@ -404,11 +404,11 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
               <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)]">
                 Databricks &amp; Spark Core Architecture Cheat Sheets
               </h4>
-              <span className="text-[10px] font-bold px-2 py-0.2 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 e-ink:!bg-transparent e-ink:!text-[#111111] e-ink:!border-[#111111]">
                 48 Cards &amp; Wall Posters
               </span>
             </div>
-            <p className="text-[11px] text-[var(--muted-foreground)] break-words mt-0.5">
+            <p className="text-[11px] text-[var(--muted-foreground)] e-ink:text-[#111111] [overflow-wrap:anywhere] mt-0.5">
               250-DPI posters and interactive reference cards covering Spark Core &amp; Architecture Internals, PySpark, Spark SQL, and JVM Memory Formulas.
             </p>
           </div>
@@ -416,7 +416,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
         <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
           <Link prefetch={false}
             href="/cheat-sheet?tab=databricks&domain=spark_core"
-            className="flex-1 sm:flex-none text-center px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-xs transition-colors"
+            className="flex-1 sm:flex-none text-center px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white text-white text-xs font-semibold whitespace-nowrap shrink-0 shadow-xs transition-colors"
           >
             Spark Core Cheat Sheet &rarr;
           </Link>
@@ -449,53 +449,53 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
         <Link prefetch={false}
           href="/concepts?term=Spark"
-          className="p-2.5 sm:p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-blue-500/40 transition-all flex items-center gap-2 group"
+          className="mineral-card p-2.5 sm:p-3 rounded-xl hover:border-blue-500/40 transition-all flex items-center gap-2 group"
         >
-          <div className="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-500 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 e-ink:bg-[#eeebe3] e-ink:text-[#111111] flex items-center justify-center shrink-0">
             <BookOpen size={14} />
           </div>
           <div className="min-w-0">
-            <div className="text-[10px] uppercase font-bold text-blue-600 dark:text-blue-400">Layer 1 · Concepts</div>
-            <div className="text-xs font-bold text-[var(--foreground)] break-words group-hover:text-blue-500">Spark Definitions</div>
+            <div className="text-[11px] uppercase font-bold text-blue-600 dark:text-blue-400 e-ink:text-[#111111]">Layer 1 · Concepts</div>
+            <div className="text-xs font-bold text-[var(--foreground)] [overflow-wrap:anywhere] group-hover:text-blue-500">Spark Definitions</div>
           </div>
         </Link>
 
         <Link prefetch={false}
           href="/code-practice?db=pyspark"
-          className="p-2.5 sm:p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-blue-500/40 transition-all flex items-center gap-2 group"
+          className="mineral-card p-2.5 sm:p-3 rounded-xl hover:border-blue-500/40 transition-all flex items-center gap-2 group"
         >
-          <div className="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-500 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 e-ink:bg-[#eeebe3] e-ink:text-[#111111] flex items-center justify-center shrink-0">
             <FileCode2 size={14} />
           </div>
           <div className="min-w-0">
-            <div className="text-[10px] uppercase font-bold text-blue-600 dark:text-blue-400">Layer 2 · Code</div>
-            <div className="text-xs font-bold text-[var(--foreground)] break-words group-hover:text-blue-500">PySpark &amp; SQL Sheets</div>
+            <div className="text-[11px] uppercase font-bold text-blue-600 dark:text-blue-400 e-ink:text-[#111111]">Layer 2 · Code</div>
+            <div className="text-xs font-bold text-[var(--foreground)] [overflow-wrap:anywhere] group-hover:text-blue-500">PySpark &amp; SQL Sheets</div>
           </div>
         </Link>
 
         <Link prefetch={false}
           href="/qa-prep?q=Spark"
-          className="p-2.5 sm:p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-blue-500/40 transition-all flex items-center gap-2 group"
+          className="mineral-card p-2.5 sm:p-3 rounded-xl hover:border-blue-500/40 transition-all flex items-center gap-2 group"
         >
-          <div className="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-500 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 e-ink:bg-[#eeebe3] e-ink:text-[#111111] flex items-center justify-center shrink-0">
             <MessageSquare size={14} />
           </div>
           <div className="min-w-0">
-            <div className="text-[10px] uppercase font-bold text-blue-600 dark:text-blue-400">Layer 3 · Q&amp;A Prep</div>
-            <div className="text-xs font-bold text-[var(--foreground)] break-words group-hover:text-blue-500">Spark Interview Bank</div>
+            <div className="text-[11px] uppercase font-bold text-blue-600 dark:text-blue-400 e-ink:text-[#111111]">Layer 3 · Q&amp;A Prep</div>
+            <div className="text-xs font-bold text-[var(--foreground)] [overflow-wrap:anywhere] group-hover:text-blue-500">Spark Interview Bank</div>
           </div>
         </Link>
 
         <Link prefetch={false}
           href="/architecture?q=Spark"
-          className="p-2.5 sm:p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] hover:border-blue-500/40 transition-all flex items-center gap-2 group"
+          className="mineral-card p-2.5 sm:p-3 rounded-xl hover:border-blue-500/40 transition-all flex items-center gap-2 group"
         >
-          <div className="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-500 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 e-ink:bg-[#eeebe3] e-ink:text-[#111111] flex items-center justify-center shrink-0">
             <Layers size={14} />
           </div>
           <div className="min-w-0">
-            <div className="text-[10px] uppercase font-bold text-blue-600 dark:text-blue-400">Layer 4 · Architecture</div>
-            <div className="text-xs font-bold text-[var(--foreground)] break-words group-hover:text-blue-500">Cluster &amp; FinOps Specs</div>
+            <div className="text-[11px] uppercase font-bold text-blue-600 dark:text-blue-400 e-ink:text-[#111111]">Layer 4 · Architecture</div>
+            <div className="text-xs font-bold text-[var(--foreground)] [overflow-wrap:anywhere] group-hover:text-blue-500">Cluster &amp; FinOps Specs</div>
           </div>
         </Link>
       </div>
@@ -504,7 +504,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
       <OptimizationFlow />
 
       {/* Subtab Navigation Chips */}
-      <div className="flex items-center gap-1 overflow-x-auto p-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] max-w-fit shadow-xs scrollbar-none">
+      <div className="mineral-well flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl max-w-full shadow-xs">
         {[
           { id: "architecture", label: "Engine Architecture", icon: Cpu },
           { id: "catalyst", label: "Catalyst & Visualizer", icon: Zap },
@@ -521,9 +521,9 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
               type="button"
               onClick={() => handleTabChange(tab.id as SparkSubtab)}
               className={cn(
-                "flex items-center gap-1.5 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer",
+                "flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer",
                 isSelected
-                  ? "bg-blue-700 text-white shadow-xs"
+                  ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
                   : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               )}
             >
@@ -543,14 +543,14 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
 
       {/* 1. ENGINE ARCHITECTURE VIEW */}
       {activeTab === "architecture" && (
-        <div id="architecture" className="space-y-3.5 animate-in fade-in duration-300">
+        <div id="architecture" className="space-y-4 animate-in fade-in duration-300">
           {/* 3 Milestones */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-            <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-1.5">
-              <div className="w-7 h-7 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="mineral-card p-4 rounded-2xl space-y-1.5">
+              <div className="w-7 h-7 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-400 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] flex items-center justify-center font-bold">
                 <GitMerge size={15} />
               </div>
-              <div className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">
+              <div className="text-[11px] font-bold text-amber-700 dark:text-amber-400 e-ink:text-[#111111] uppercase tracking-wider">
                 Unification Breakthrough
               </div>
               <h3 className="text-sm font-bold text-[var(--foreground)]">Unified Data Plane</h3>
@@ -559,11 +559,11 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
               </p>
             </div>
 
-            <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-1.5">
-              <div className="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-500 dark:text-blue-400 flex items-center justify-center font-bold">
+            <div className="mineral-card p-4 rounded-2xl space-y-1.5">
+              <div className="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-700 dark:text-blue-400 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] flex items-center justify-center font-bold">
                 <Cpu size={15} />
               </div>
-              <div className="text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
+              <div className="text-[11px] font-bold text-blue-600 dark:text-blue-400 e-ink:text-[#111111] uppercase tracking-wider">
                 Memory Paradigm Shift
               </div>
               <h3 className="text-sm font-bold text-[var(--foreground)]">Lineage vs Replication</h3>
@@ -572,11 +572,11 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
               </p>
             </div>
 
-            <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-1.5">
-              <div className="w-7 h-7 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center font-bold">
+            <div className="mineral-card p-4 rounded-2xl space-y-1.5">
+              <div className="w-7 h-7 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-400 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] flex items-center justify-center font-bold">
                 <Zap size={15} />
               </div>
-              <div className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">
+              <div className="text-[11px] font-bold text-amber-700 dark:text-amber-400 e-ink:text-[#111111] uppercase tracking-wider">
                 Optimized Compilation
               </div>
               <h3 className="text-sm font-bold text-[var(--foreground)]">Declarative Optimization</h3>
@@ -586,26 +586,26 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
             </div>
           </div>
 
-          {/* Whiteboard Architecture Blueprints Showcase (Second Layout Style with Interactive Dark Mode) */}
-          <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3">
+          {/* Whiteboard Architecture Blueprints Showcase */}
+          <div className="mineral-surface p-4 sm:p-5 rounded-2xl space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
+              <div className="min-w-0">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 e-ink:text-[#111111] flex items-center gap-1.5">
                   <Layers size={13} /> Visual System Blueprints
                 </span>
-                <h3 className="text-base sm:text-lg font-bold text-[var(--foreground)] mt-0.5 break-words">
+                <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] mt-0.5 [overflow-wrap:anywhere]">
                   Databricks &amp; Spark Engine Architecture Blueprints
-                </h3>
-                <p className="text-xs text-[var(--muted-foreground)] break-words">
+                </h2>
+                <p className="text-xs text-[var(--muted-foreground)] [overflow-wrap:anywhere]">
                   High-resolution digital whiteboard sketch diagrams explaining query optimization, medallion pipelines, and vectorized compute.
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 self-start sm:self-auto">
+              <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
                 <WhiteboardThemeToggle size="sm" showLabel={true} />
                 <Link prefetch={false}
                   href="/architecture?tab=diagrams"
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-all shadow-xs shrink-0"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white text-white text-xs font-semibold transition-all shadow-xs whitespace-nowrap shrink-0"
                 >
                   <span>All {architectureDiagrams.length} Blueprints</span>
                   <ChevronDown size={13} className="-rotate-90" />
@@ -613,7 +613,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
               </div>
             </div>
 
-            {/* Blueprints Grid (Layout Style matching Image 2) */}
+            {/* Blueprints Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
               {sparkDiagrams.map((d) => (
                 <WhiteboardCard
@@ -629,33 +629,33 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
           </div>
 
           {/* 6 Production Rules */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] space-y-4">
+          <div className="mineral-surface p-4 sm:p-5 rounded-2xl space-y-4">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-green-400 flex items-center gap-1.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-green-400 e-ink:text-[#111111] flex items-center gap-1.5">
                 <ShieldCheck size={13} /> Production Engineering Standard
               </span>
-              <h3 className="text-base sm:text-lg font-bold text-[var(--foreground)] mt-0.5">
+              <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] mt-0.5">
                 6 Rules for High-Throughput Spark Architectures
-              </h3>
+              </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {[
-                { num: "01", iconComponent: Layers, iconColor: "text-blue-400", title: "Eliminate Shuffle Spills", desc: "Spills occur when execution memory cannot fit in-flight shuffle structures. Size partitions properly (100–200 MB) and balance spark.memory.fraction = 0.6." },
-                { num: "02", iconComponent: Cpu, iconColor: "text-purple-400", title: "Broadcast Small-File Joins", desc: "Avoid sort-merge joins when joining large datasets with small lookups (<10MB). Explicitly broadcast the smaller table to bypass full stage exchanges." },
-                { num: "03", iconComponent: ShieldCheck, iconColor: "text-amber-400", title: "Avoid Row-by-Row UDFs", desc: "Python/Scala UDFs bypass Catalyst optimization and force row-by-row object instantiation. Use native Spark SQL expressions or vectorized Pandas-UDFs." },
-                { num: "04", iconComponent: Activity, iconColor: "text-emerald-400", title: "Enforce Dynamic Watermarking", desc: "Stateful Structured Streaming applications must enforce retention limits with watermarks. Uncapped state expansion triggers OutOfMemory errors." },
-                { num: "05", iconComponent: GitMerge, iconColor: "text-cyan-400", title: "Truncate Long Lineage DAGs", desc: "Long lineage graphs overwhelm the Driver JVM call stack. Break long DAGs in iterative algorithms by periodically calling .checkpoint() to disk." },
-                { num: "06", iconComponent: Zap, iconColor: "text-amber-400", title: "Explicit Storage Unpersist", desc: "DataFrames persisted via .cache() or .persist() remain in memory indefinitely. Always call .unpersist() as soon as downstream stages complete." },
+                { num: "01", iconComponent: Layers, iconColor: "text-blue-500", title: "Eliminate Shuffle Spills", desc: "Spills occur when execution memory cannot fit in-flight shuffle structures. Size partitions properly (100–200 MB) and balance spark.memory.fraction = 0.6." },
+                { num: "02", iconComponent: Cpu, iconColor: "text-purple-500", title: "Broadcast Small-File Joins", desc: "Avoid sort-merge joins when joining large datasets with small lookups (<10MB). Explicitly broadcast the smaller table to bypass full stage exchanges." },
+                { num: "03", iconComponent: ShieldCheck, iconColor: "text-amber-500", title: "Avoid Row-by-Row UDFs", desc: "Python/Scala UDFs bypass Catalyst optimization and force row-by-row object instantiation. Use native Spark SQL expressions or vectorized Pandas-UDFs." },
+                { num: "04", iconComponent: Activity, iconColor: "text-emerald-500", title: "Enforce Dynamic Watermarking", desc: "Stateful Structured Streaming applications must enforce retention limits with watermarks. Uncapped state expansion triggers OutOfMemory errors." },
+                { num: "05", iconComponent: GitMerge, iconColor: "text-cyan-500", title: "Truncate Long Lineage DAGs", desc: "Long lineage graphs overwhelm the Driver JVM call stack. Break long DAGs in iterative algorithms by periodically calling .checkpoint() to disk." },
+                { num: "06", iconComponent: Zap, iconColor: "text-amber-500", title: "Explicit Storage Unpersist", desc: "DataFrames persisted via .cache() or .persist() remain in memory indefinitely. Always call .unpersist() as soon as downstream stages complete." },
               ].map((rule) => {
                 const RuleIcon = rule.iconComponent;
                 return (
-                  <div key={rule.num} className="p-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] space-y-1.5">
+                  <div key={rule.num} className="mineral-well p-3.5 rounded-xl space-y-1.5">
                     <div className="flex items-center justify-between">
                       <div className="w-6 h-6 rounded-md bg-[var(--surface-1)] border border-[var(--border)] flex items-center justify-center">
-                        <RuleIcon size={13} className={rule.iconColor} />
+                        <RuleIcon size={13} className={cn(rule.iconColor, "e-ink:text-[#111111]")} />
                       </div>
-                      <span className="text-[10px] font-mono font-bold text-[var(--muted-foreground)]">{rule.num}</span>
+                      <span className="text-[11px] font-mono font-bold text-[var(--muted-foreground)]">{rule.num}</span>
                     </div>
                     <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)]">{rule.title}</h4>
                     <p className="text-[11px] text-[var(--muted-foreground)] leading-relaxed">{rule.desc}</p>
@@ -669,21 +669,21 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
 
       {/* 2. PHYSICAL SIMULATOR VIEW */}
       {activeTab === "simulator" && (
-        <div id="simulator" className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] space-y-4 animate-in fade-in duration-300">
+        <div id="simulator" className="mineral-surface p-4 sm:p-5 rounded-2xl space-y-4 animate-in fade-in duration-300">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-purple-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 e-ink:text-[#111111]">
                 Physical Execution Engine
               </span>
-              <h3 className="text-base sm:text-lg font-bold text-[var(--foreground)] mt-0.5">
+              <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] mt-0.5">
                 Interactive Execution Simulator
-              </h3>
+              </h2>
               <p className="text-xs text-[var(--muted-foreground)]">
                 Simulate task scheduling, partition flows, and stage boundaries across executor cores in real time.
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
               <select
                 value={flowType}
                 onChange={(e) => handleFlowTypeChange(e.target.value as any)}
@@ -699,7 +699,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
               <button
                 onClick={runSimulation}
                 disabled={isSimRunning}
-                className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-all shadow-xs disabled:opacity-50 flex items-center justify-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white text-white text-xs font-semibold transition-all shadow-xs disabled:opacity-50 flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Activity size={14} className={cn(isSimRunning && "animate-pulse")} />
                 <span>{isSimRunning ? "Running..." : "Run Plan"}</span>
@@ -716,9 +716,9 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
-                  <span className="text-[10px] text-slate-400 ml-1.5">spark-physical-plan.scala</span>
+                  <span className="text-[11px] text-slate-400 ml-1.5">spark-physical-plan.scala</span>
                 </div>
-                <span className="text-[9px] text-purple-400 font-bold px-1.5 py-0.5 rounded bg-purple-950/80 border border-purple-800">
+                <span className="text-[11px] text-purple-300 font-bold px-2 py-0.5 rounded bg-purple-950/80 border border-purple-800">
                   LIVE CLUSTER
                 </span>
               </div>
@@ -727,38 +727,38 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-center">
                 {/* Column 1: Input Partitions */}
                 <div className="space-y-1.5">
-                  <div className="text-[10px] font-bold text-[var(--muted-foreground)] uppercase">Input Slices (S3/ADLS)</div>
+                  <div className="text-[11px] font-bold text-slate-400 uppercase">Input Slices (S3/ADLS)</div>
                   {[0, 1, 2].map((i) => (
                     <div
                       key={i}
                       className={cn(
                         "p-2 rounded-lg border transition-all text-xs",
                         simStep >= 1
-                          ? "bg-blue-50 dark:bg-blue-950/60 border-blue-500/50 text-blue-700 dark:text-blue-300 shadow-xs"
-                          : "bg-[var(--surface-2)] border border-[var(--border)] text-[var(--muted-foreground)]"
+                          ? "bg-blue-950/60 border-blue-500/50 text-blue-300 shadow-xs"
+                          : "bg-slate-900 border border-slate-700 text-slate-400"
                       )}
                     >
                       Partition A{i}
-                      <div className="text-[9px] opacity-75">Block 128MB</div>
+                      <div className="text-[11px] opacity-80">Block 128MB</div>
                     </div>
                   ))}
                 </div>
 
                 {/* Column 2: Executor Cores */}
                 <div className="space-y-1.5">
-                  <div className="text-[10px] font-bold text-[var(--muted-foreground)] uppercase">Executor Cores</div>
+                  <div className="text-[11px] font-bold text-slate-400 uppercase">Executor Cores</div>
                   {[1, 2].map((i) => (
                     <div
                       key={i}
                       className={cn(
                         "p-3 rounded-lg border transition-all text-xs flex flex-col items-center justify-center",
                         simStep === 2
-                          ? "bg-purple-50 dark:bg-purple-950/80 border-purple-500 text-purple-700 dark:text-purple-200 shadow-xs animate-pulse"
-                          : "bg-[var(--surface-2)] border border-[var(--border)] text-[var(--muted-foreground)]"
+                          ? "bg-purple-950/80 border-purple-500 text-purple-200 shadow-xs animate-pulse"
+                          : "bg-slate-900 border border-slate-700 text-slate-400"
                       )}
                     >
-                      <span className="flex items-center gap-1"><Cpu size={12} className="text-purple-600 dark:text-purple-400" /> Core #{i}</span>
-                      <span className="text-[9px] opacity-80 mt-0.5">
+                      <span className="flex items-center gap-1"><Cpu size={12} className="text-purple-400" /> Core #{i}</span>
+                      <span className="text-[11px] opacity-85 mt-0.5">
                         {simStep === 2 ? "Compiling Bytecode..." : simStep === 3 ? "Idle" : "Ready"}
                       </span>
                     </div>
@@ -767,19 +767,19 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
 
                 {/* Column 3: Tungsten Targets */}
                 <div className="space-y-1.5">
-                  <div className="text-[10px] font-bold text-[var(--muted-foreground)] uppercase">Tungsten Memory</div>
+                  <div className="text-[11px] font-bold text-slate-400 uppercase">Tungsten Memory</div>
                   {[0, 1].map((i) => (
                     <div
                       key={i}
                       className={cn(
                         "p-2 rounded-lg border transition-all text-xs",
                         simStep === 3
-                          ? "bg-emerald-50 dark:bg-green-950/60 border-emerald-500/60 text-emerald-800 dark:text-green-300 shadow-xs"
-                          : "bg-[var(--surface-2)] border border-[var(--border)] text-[var(--muted-foreground)]"
+                          ? "bg-green-950/60 border-emerald-500/60 text-green-300 shadow-xs"
+                          : "bg-slate-900 border border-slate-700 text-slate-400"
                       )}
                     >
                       Out Partition #{i}
-                      <div className="text-[9px] opacity-75">
+                      <div className="text-[11px] opacity-80">
                         {simStep === 3 ? "✓ Materialized" : "Pending"}
                       </div>
                     </div>
@@ -789,14 +789,14 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
             </div>
 
             {/* Metrics & Logs Panel */}
-            <div className="p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] space-y-3 text-xs sm:text-sm">
+            <div className="mineral-well p-4 rounded-xl space-y-3 text-xs sm:text-sm">
               <div>
-                <span className="text-[10px] font-bold text-purple-400 uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-purple-600 dark:text-purple-400 e-ink:text-[#111111] uppercase tracking-wider">
                   Physical Execution Breakdown
                 </span>
-                <h4 className="text-sm font-bold text-[var(--foreground)] mt-0.5">
+                <h3 className="text-sm font-bold text-[var(--foreground)] mt-0.5">
                   {simFlowDetails[flowType].title}
-                </h4>
+                </h3>
               </div>
 
               <p className="text-xs text-[var(--muted-foreground)] leading-relaxed">
@@ -829,27 +829,27 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
 
       {/* 3. TUNGSTEN MEMORY MAPPER VIEW */}
       {activeTab === "memory" && (
-        <div id="memory" className="p-3 sm:p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3 animate-in fade-in duration-300">
+        <div id="memory" className="mineral-surface p-4 sm:p-5 rounded-2xl space-y-3 animate-in fade-in duration-300">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-purple-400 flex items-center gap-1.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 e-ink:text-[#111111] flex items-center gap-1.5">
               <Calculator size={13} /> Tungsten &amp; Unified Memory
             </span>
-            <h3 className="text-base sm:text-lg font-bold text-[var(--foreground)] mt-0.5 break-words">
+            <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] mt-0.5 [overflow-wrap:anywhere]">
               Live JVM Executor Memory Allocator
-            </h3>
-            <p className="text-xs text-[var(--muted-foreground)] break-words">
+            </h2>
+            <p className="text-xs text-[var(--muted-foreground)] [overflow-wrap:anywhere]">
               Spark dynamically shares JVM heap between Execution (shuffles/joins) and Storage (caching). Adjust the parameters below to compute pool splits.
             </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {/* Sliders */}
-            <div className="space-y-4 p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
+            <div className="mineral-well space-y-4 p-4 rounded-xl">
               {/* Heap Size */}
               <div className="space-y-1.5">
                 <label htmlFor="spark-heap-size" className="flex items-center justify-between text-xs font-semibold cursor-pointer">
                   <span className="text-[var(--foreground)]">Executor Heap Memory (--executor-memory)</span>
-                  <span className="font-mono text-purple-400 font-bold">{heapSize} GB</span>
+                  <span className="font-mono text-purple-600 dark:text-purple-400 e-ink:text-[#111111] font-bold">{heapSize} GB</span>
                 </label>
                 <input
                   id="spark-heap-size"
@@ -860,14 +860,14 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
                   step={2}
                   value={heapSize}
                   onChange={(e) => setHeapSize(Number(e.target.value))}
-                  className="w-full accent-purple-500"
+                  className="w-full accent-purple-600"
                   aria-label="Executor heap memory in gigabytes"
                   aria-valuemin={4}
                   aria-valuemax={64}
                   aria-valuenow={heapSize}
                   aria-valuetext={`${heapSize} gigabytes heap memory`}
                 />
-                <div className="text-[10px] text-[var(--muted-foreground)]">
+                <div className="text-[11px] text-[var(--muted-foreground)]">
                   Total JVM memory allocated per container.
                 </div>
               </div>
@@ -876,7 +876,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
               <div className="space-y-1.5">
                 <label htmlFor="spark-mem-fraction" className="flex items-center justify-between text-xs font-semibold cursor-pointer">
                   <span className="text-[var(--foreground)]">spark.memory.fraction</span>
-                  <span className="font-mono text-blue-400 font-bold">{memFraction}</span>
+                  <span className="font-mono text-blue-600 dark:text-blue-400 e-ink:text-[#111111] font-bold">{memFraction}</span>
                 </label>
                 <input
                   id="spark-mem-fraction"
@@ -887,14 +887,14 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
                   step={0.05}
                   value={memFraction}
                   onChange={(e) => setMemFraction(Number(e.target.value))}
-                  className="w-full accent-blue-500"
+                  className="w-full accent-blue-600"
                   aria-label="Spark memory fraction"
                   aria-valuemin={0.2}
                   aria-valuemax={0.9}
                   aria-valuenow={memFraction}
                   aria-valuetext={`Memory fraction ${memFraction}`}
                 />
-                <div className="text-[10px] text-[var(--muted-foreground)]">
+                <div className="text-[11px] text-[var(--muted-foreground)]">
                   Fraction of usable heap dedicated to Spark internal execution &amp; caching.
                 </div>
               </div>
@@ -903,7 +903,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
               <div className="space-y-1.5">
                 <label htmlFor="spark-storage-fraction" className="flex items-center justify-between text-xs font-semibold cursor-pointer">
                   <span className="text-[var(--foreground)]">spark.memory.storageFraction</span>
-                  <span className="font-mono text-green-400 font-bold">{storageFraction}</span>
+                  <span className="font-mono text-emerald-700 dark:text-green-400 e-ink:text-[#111111] font-bold">{storageFraction}</span>
                 </label>
                 <input
                   id="spark-storage-fraction"
@@ -914,21 +914,21 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
                   step={0.05}
                   value={storageFraction}
                   onChange={(e) => setStorageFraction(Number(e.target.value))}
-                  className="w-full accent-green-500"
+                  className="w-full accent-emerald-600"
                   aria-label="Spark storage fraction"
                   aria-valuemin={0.1}
                   aria-valuemax={0.9}
                   aria-valuenow={storageFraction}
                   aria-valuetext={`Storage fraction ${storageFraction}`}
                 />
-                <div className="text-[10px] text-[var(--muted-foreground)]">
+                <div className="text-[11px] text-[var(--muted-foreground)]">
                   Immune storage margin protected from eviction by active execution shuffles.
                 </div>
               </div>
             </div>
 
             {/* Visual Allocation Breakdown */}
-            <div className="space-y-3 p-4 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
+            <div className="mineral-well space-y-3 p-4 rounded-xl">
               <h4 className="text-[11px] font-bold uppercase tracking-wider text-[var(--foreground)]">
                 JVM Executor Heap Allocation Breakdown:
               </h4>
@@ -937,28 +937,28 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
               <div className="h-7 rounded-lg overflow-hidden flex border border-[var(--border)] shadow-inner">
                 <div
                   style={{ width: `${(executionPoolMB / totalHeapMB) * 100}%` }}
-                  className="bg-purple-600 flex items-center justify-center text-[10px] font-bold text-white transition-all truncate px-1"
+                  className="bg-purple-700 e-ink:bg-[#111111] flex items-center justify-center text-[11px] font-bold text-white transition-all overflow-hidden whitespace-nowrap px-1"
                   title="Execution Pool"
                 >
                   Exec
                 </div>
                 <div
                   style={{ width: `${(storagePoolMB / totalHeapMB) * 100}%` }}
-                  className="bg-blue-600 flex items-center justify-center text-[10px] font-bold text-white transition-all truncate px-1"
+                  className="bg-blue-700 e-ink:bg-[#444444] flex items-center justify-center text-[11px] font-bold text-white transition-all overflow-hidden whitespace-nowrap px-1"
                   title="Storage Pool"
                 >
                   Storage
                 </div>
                 <div
                   style={{ width: `${(userMemoryMB / totalHeapMB) * 100}%` }}
-                  className="bg-amber-700 flex items-center justify-center text-[10px] font-bold text-white transition-all truncate px-1"
+                  className="bg-amber-700 e-ink:bg-[#777777] flex items-center justify-center text-[11px] font-bold text-white transition-all overflow-hidden whitespace-nowrap px-1"
                   title="User Memory"
                 >
                   User
                 </div>
                 <div
                   style={{ width: `${(reservedMemMB / totalHeapMB) * 100}%` }}
-                  className="bg-slate-700 flex items-center justify-center text-[10px] font-bold text-white transition-all truncate px-1"
+                  className="bg-slate-700 flex items-center justify-center text-[11px] font-bold text-white transition-all overflow-hidden whitespace-nowrap px-1"
                   title="Reserved (300MB)"
                 >
                   Res
@@ -967,34 +967,34 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
 
               {/* Legend with calculated MBs */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1">
-                <div className="p-2.5 rounded-lg bg-purple-500/10 border border-purple-500/20">
-                  <div className="text-purple-400 font-bold flex items-center gap-1.5"><Cpu size={13} /> Execution Pool</div>
+                <div className="p-2.5 rounded-lg bg-purple-500/10 border border-purple-500/20 e-ink:bg-[#ffffff] e-ink:border-[#111111]">
+                  <div className="text-purple-700 dark:text-purple-400 e-ink:text-[#111111] font-bold flex items-center gap-1.5"><Cpu size={13} /> Execution Pool</div>
                   <div className="text-sm font-bold text-[var(--foreground)] mt-0.5">
                     {(executionPoolMB / 1024).toFixed(2)} GB
                   </div>
-                  <div className="text-[10px] text-[var(--muted-foreground)]">Joins, Shuffles, Aggregations</div>
+                  <div className="text-[11px] text-[var(--muted-foreground)]">Joins, Shuffles, Aggregations</div>
                 </div>
 
-                <div className="p-2.5 rounded-lg bg-blue-500/10 border border-blue-500/20">
-                  <div className="text-blue-400 font-bold flex items-center gap-1.5"><Layers size={13} /> Storage Pool</div>
+                <div className="p-2.5 rounded-lg bg-blue-500/10 border border-blue-500/20 e-ink:bg-[#ffffff] e-ink:border-[#111111]">
+                  <div className="text-blue-700 dark:text-blue-400 e-ink:text-[#111111] font-bold flex items-center gap-1.5"><Layers size={13} /> Storage Pool</div>
                   <div className="text-sm font-bold text-[var(--foreground)] mt-0.5">
                     {(storagePoolMB / 1024).toFixed(2)} GB
                   </div>
-                  <div className="text-[10px] text-[var(--muted-foreground)]">.cache() &amp; .persist() tables</div>
+                  <div className="text-[11px] text-[var(--muted-foreground)]">.cache() &amp; .persist() tables</div>
                 </div>
 
-                <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20">
-                  <div className="text-amber-400 font-bold flex items-center gap-1.5"><Zap size={13} /> User Memory</div>
+                <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 e-ink:!bg-[#ffffff] e-ink:!border-[#111111]">
+                  <div className="text-amber-700 dark:text-amber-400 e-ink:!text-[#111111] font-bold flex items-center gap-1.5"><Zap size={13} /> User Memory</div>
                   <div className="text-sm font-bold text-[var(--foreground)] mt-0.5">
                     {(userMemoryMB / 1024).toFixed(2)} GB
                   </div>
-                  <div className="text-[10px] text-[var(--muted-foreground)]">Custom structures &amp; UDFs</div>
+                  <div className="text-[11px] text-[var(--muted-foreground)]">Custom structures &amp; UDFs</div>
                 </div>
 
-                <div className="p-2.5 rounded-lg bg-slate-500/10 border border-slate-500/20">
-                  <div className="text-slate-400 font-bold flex items-center gap-1.5"><ShieldCheck size={13} /> Reserved Memory</div>
+                <div className="p-2.5 rounded-lg bg-slate-500/10 border border-slate-500/20 e-ink:bg-[#ffffff] e-ink:border-[#111111]">
+                  <div className="text-slate-600 dark:text-slate-400 e-ink:text-[#111111] font-bold flex items-center gap-1.5"><ShieldCheck size={13} /> Reserved Memory</div>
                   <div className="text-sm font-bold text-[var(--foreground)] mt-0.5">300 MB</div>
-                  <div className="text-[10px] text-[var(--muted-foreground)]">Spark hardcoded safety buffer</div>
+                  <div className="text-[11px] text-[var(--muted-foreground)]">Spark hardcoded safety buffer</div>
                 </div>
               </div>
             </div>
@@ -1005,16 +1005,16 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
       {/* 4. PYSPARK CURRICULUM VIEW */}
       {activeTab === "curriculum" && (
         <div id="curriculum" className="space-y-3.5 animate-in fade-in duration-300">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="mineral-surface p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-              <h3 className="text-base sm:text-lg font-bold text-[var(--foreground)]">
+              <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)]">
                 Senior PySpark Master Curriculum (32 Levels)
-              </h3>
+              </h2>
               <p className="text-xs text-[var(--muted-foreground)]">
                 From Spark Connect architecture to K8s dynamic allocations and PyDeequ testing.
               </p>
             </div>
-            <div className="text-xs text-[var(--muted-foreground)]">
+            <div className="text-xs text-[var(--muted-foreground)] shrink-0">
               <span><strong className="text-[var(--foreground)]">{pysparkData.length}</strong> Levels</span>
             </div>
           </div>
@@ -1027,14 +1027,14 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
             <div className="flex items-center gap-2.5">
               <button
                 onClick={() => setExpandedLevels(new Set(pysparkData.map((i) => i.id)))}
-                className="hover:text-[var(--foreground)] font-medium transition-colors"
+                className="hover:text-[var(--foreground)] font-medium transition-colors cursor-pointer"
               >
                 Expand All
               </button>
               <span>•</span>
               <button
                 onClick={() => setExpandedLevels(new Set())}
-                className="hover:text-[var(--foreground)] font-medium transition-colors"
+                className="hover:text-[var(--foreground)] font-medium transition-colors cursor-pointer"
               >
                 Collapse All
               </button>
@@ -1049,23 +1049,23 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
                 <div
                   key={item.id}
                   className={cn(
-                    "rounded-xl border transition-all duration-150 overflow-hidden",
+                    "mineral-card rounded-2xl transition-all duration-150 overflow-hidden",
                     isExpanded
-                      ? "bg-[var(--surface-1)] border-blue-500/40 shadow-xs"
-                      : "bg-[var(--surface-1)] border-[var(--border)] hover:bg-[var(--surface-2)]"
+                      ? "border-blue-500/40 shadow-xs"
+                      : "hover:bg-[var(--surface-2)]"
                   )}
                 >
                   <div
                     onClick={() => toggleLevelExpand(item.id)}
-                    className="p-3 sm:p-3.5 cursor-pointer flex items-center justify-between gap-3 select-none"
+                    className="p-3.5 sm:p-4 cursor-pointer flex items-center justify-between gap-3 select-none"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-500 dark:text-blue-400 flex items-center justify-center font-bold text-xs shrink-0 border border-blue-500/20">
+                      <div className="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border e-ink:border-[#111111] flex items-center justify-center font-bold text-xs shrink-0 border border-blue-500/20">
                         L{index + 1}
                       </div>
                       <div className="min-w-0">
-                        <div className="text-[10px] text-blue-600 dark:text-blue-400 font-semibold uppercase">{item.category}</div>
-                        <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)] break-words">
+                        <div className="text-[11px] text-blue-600 dark:text-blue-400 e-ink:text-[#111111] font-semibold uppercase">{item.category}</div>
+                        <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)] [overflow-wrap:anywhere]">
                           {item.title}
                         </h4>
                       </div>
@@ -1078,7 +1078,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
 
                   <SmoothAccordion isOpen={isExpanded} innerClassName="px-3.5 py-3 space-y-2.5 text-xs sm:text-sm border-t border-[var(--border)] bg-[var(--surface-2)]/40">
                     {item.use_case && (
-                      <div className="p-2.5 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-200 text-xs break-words whitespace-normal leading-relaxed">
+                      <div className="p-2.5 rounded-lg bg-purple-500/10 border border-purple-500/20 e-ink:bg-[#eeebe3] e-ink:border-[#111111] text-purple-800 dark:text-purple-200 e-ink:text-[#111111] text-xs [overflow-wrap:anywhere] whitespace-normal leading-relaxed">
                         <strong>Enterprise Scenario:</strong> {item.use_case}
                       </div>
                     )}
@@ -1093,7 +1093,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
                         <span className="font-bold text-[var(--foreground)] text-xs">Execution Mechanics:</span>
                         <ul className="list-disc pl-5 space-y-0.5 text-xs text-[var(--muted-foreground)]">
                           {item.notes.map((n, i) => (
-                            <li key={i} className="break-words whitespace-normal leading-relaxed">{n}</li>
+                            <li key={i} className="[overflow-wrap:anywhere] whitespace-normal leading-relaxed">{n}</li>
                           ))}
                         </ul>
                       </div>
@@ -1108,15 +1108,15 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
 
       {/* 5. ARCHITECT'S LEXICON VIEW */}
       {activeTab === "lexicon" && (
-        <div id="lexicon" className="p-3 sm:p-4 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] space-y-3 animate-in fade-in duration-300">
+        <div id="lexicon" className="mineral-surface p-4 sm:p-5 rounded-2xl space-y-4 animate-in fade-in duration-300">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 e-ink:text-[#111111]">
                 Core Terminology Encyclopedia
               </span>
-              <h3 className="text-base sm:text-lg font-bold text-[var(--foreground)] mt-0.5 break-words">
+              <h2 className="text-base sm:text-lg font-bold text-[var(--foreground)] mt-0.5 [overflow-wrap:anywhere]">
                 The Architect&rsquo;s Spark Lexicon
-              </h3>
+              </h2>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-2">
@@ -1134,19 +1134,19 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
           </div>
 
           {/* Lexicon Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {filteredLexicon.map((term) => (
-              <div key={term.term} className="p-3 sm:p-3.5 rounded-xl bg-[var(--surface-2)] border border-[var(--border)] space-y-1.5">
+              <div key={term.term} className="mineral-well p-3.5 rounded-xl space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wide">
+                  <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 e-ink:text-[#111111] uppercase tracking-wide">
                     {term.category}
                   </span>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-500 dark:text-blue-400 border border-blue-500/20">
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]">
                     {term.badge}
                   </span>
                 </div>
-                <h4 className="text-sm font-bold text-[var(--foreground)] break-words">{term.term}</h4>
-                <p className="text-xs text-[var(--muted-foreground)] leading-relaxed break-words">{term.def}</p>
+                <h4 className="text-sm font-bold text-[var(--foreground)] [overflow-wrap:anywhere]">{term.term}</h4>
+                <p className="text-xs text-[var(--muted-foreground)] leading-relaxed [overflow-wrap:anywhere]">{term.def}</p>
               </div>
             ))}
           </div>
@@ -1170,14 +1170,14 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
             <div className="flex items-center justify-between px-3 py-2.5 sm:px-6 sm:py-4 border-b border-[var(--border)] bg-[var(--surface-2)] gap-2">
               <div className="space-y-0.5 min-w-0 flex-1">
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-purple-400 px-2 py-0.5 rounded-lg bg-purple-500/10 border border-purple-500/20 shrink-0">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 e-ink:text-[#111111] px-2 py-0.5 rounded-lg bg-purple-500/10 border border-purple-500/20 e-ink:bg-transparent e-ink:border-[#111111] shrink-0">
                     {activeModalDiagram.category}
                   </span>
-                  <h3 className="text-sm sm:text-base md:text-lg font-bold text-[var(--foreground)] break-words">
+                  <h3 className="text-sm sm:text-base md:text-lg font-bold text-[var(--foreground)] [overflow-wrap:anywhere]">
                     {activeModalDiagram.title}
                   </h3>
                 </div>
-                <p className="text-[10px] sm:text-xs text-[var(--muted-foreground)] break-words hidden xs:block">
+                <p className="text-[11px] sm:text-xs text-[var(--muted-foreground)] [overflow-wrap:anywhere] hidden xs:block">
                   {activeModalDiagram.subtitle}
                 </p>
               </div>
@@ -1197,7 +1197,7 @@ export function SparkEngineClient({ initialPyspark }: SparkEngineClientProps) {
                   >
                     <ZoomOut size={14} className="sm:w-4 sm:h-4" />
                   </button>
-                  <span className="text-[10px] sm:text-xs font-mono px-1 sm:px-2 text-[var(--muted-foreground)] select-none">
+                  <span className="text-[11px] sm:text-xs font-mono px-1 sm:px-2 text-[var(--muted-foreground)] select-none">
                     {Math.round(modalZoomLevel * 100)}%
                   </span>
                   <button

@@ -91,10 +91,10 @@ export function TextSizeController({
             <Type size={18} />
             <span
               className={cn(
-                "absolute -bottom-1 -right-1 text-[8px] font-mono font-bold leading-none px-0.5 rounded",
+                "absolute -bottom-1 -right-1 text-[11px] font-mono font-bold leading-none px-0.5 rounded",
                 textSize === "base" && fontFamily === "inter"
                   ? "text-[var(--muted-foreground)]"
-                  : "text-blue-400 bg-blue-500/20"
+                  : "text-blue-700 dark:text-blue-400 bg-blue-500/20"
               )}
             >
               {currentOption.scaleLabel.replace("%", "")}
@@ -163,11 +163,11 @@ export function TextSizeController({
                       <div>
                         <div className="text-xs font-bold text-[var(--foreground)]">
                           {opt.label}{" "}
-                          <span className="text-[10px] text-[var(--muted-foreground)] font-mono">
+                          <span className="text-[11px] text-[var(--muted-foreground)] font-mono">
                             {opt.scaleLabel}
                           </span>
                         </div>
-                        <p className="text-[10px] text-[var(--muted-foreground)] truncate max-w-[150px]">
+                        <p className="text-[11px] text-[var(--muted-foreground)] truncate max-w-[150px]">
                           {opt.tagline}
                         </p>
                       </div>
@@ -198,7 +198,7 @@ export function TextSizeController({
                         <div className="text-xs font-bold text-[var(--foreground)]">
                           {fOpt.label}
                         </div>
-                        <p className="text-[10px] text-[var(--muted-foreground)] truncate max-w-[180px]">
+                        <p className="text-[11px] text-[var(--muted-foreground)] truncate max-w-[180px]">
                           {fOpt.tagline}
                         </p>
                       </div>
@@ -246,10 +246,10 @@ export function TextSizeController({
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
           className={cn(
-            "text-[10px] font-mono font-semibold px-2 py-0.5 rounded-lg border transition-colors cursor-pointer flex items-center gap-1",
+            "text-[11px] font-mono font-semibold px-2 py-0.5 rounded-lg border transition-colors cursor-pointer flex items-center gap-1",
             textSize === "base" && fontFamily === "inter"
               ? "bg-[var(--surface-2)] text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--surface-3)]"
-              : "bg-blue-500/10 text-blue-500 dark:text-blue-400 border-blue-500/30 hover:bg-blue-500/20"
+              : "bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-500/30 hover:bg-blue-500/20"
           )}
           title="Change font family or text scale"
         >
@@ -380,11 +380,11 @@ export function TextSizeController({
                         <span className="text-xs font-bold leading-tight text-[var(--foreground)]">
                           {opt.label}
                         </span>
-                        <span className="text-[9px] px-1.5 py-0.2 rounded font-mono uppercase bg-[var(--surface-2)] text-[var(--muted-foreground)] border border-[var(--border)]">
+                        <span className="text-[11px] px-1.5 py-0.2 rounded font-mono uppercase bg-[var(--surface-2)] text-[var(--muted-foreground)] border border-[var(--border)]">
                           {opt.scaleLabel}
                         </span>
                       </div>
-                      <p className="text-[10px] text-[var(--muted-foreground)] truncate max-w-[170px] leading-snug">
+                      <p className="text-[11px] text-[var(--muted-foreground)] truncate max-w-[170px] leading-snug">
                         {opt.tagline}
                       </p>
                     </div>
@@ -427,7 +427,7 @@ export function TextSizeController({
                           {fOpt.label}
                         </span>
                       </div>
-                      <p className="text-[10px] text-[var(--muted-foreground)] truncate max-w-[170px] leading-snug">
+                      <p className="text-[11px] text-[var(--muted-foreground)] truncate max-w-[170px] leading-snug">
                         {fOpt.tagline}
                       </p>
                     </div>
@@ -452,7 +452,7 @@ export function TextSizeController({
           )}
 
           {/* Quick shortcuts info at footer */}
-          <div className="mt-2 pt-1.5 border-t border-[var(--border)] flex items-center justify-between px-2 text-[10px] text-[var(--muted-foreground)]">
+          <div className="mt-2 pt-1.5 border-t border-[var(--border)] flex items-center justify-between px-2 text-[11px] text-[var(--muted-foreground)]">
             <span>Shortcuts</span>
             <span className="font-mono">Alt + / Alt - / Alt 0</span>
           </div>
@@ -465,7 +465,13 @@ export function TextSizeController({
 /**
  * Segmented Pill Row for mobile drawers and compact settings
  */
-export function TextSizeSegmentedPills({ className }: { className?: string }) {
+export function TextSizeSegmentedPills({
+  className,
+  compact = false,
+}: {
+  className?: string;
+  compact?: boolean;
+}) {
   const {
     textSize,
     options,
@@ -477,12 +483,15 @@ export function TextSizeSegmentedPills({ className }: { className?: string }) {
   } = useTextSize();
 
   return (
-    <div className={cn("space-y-2 select-none", className)}>
+    <div className={cn(compact ? "space-y-1.5 select-none" : "space-y-2 select-none", className)}>
       {/* Scrollable pill track */}
       <div
         role="radiogroup"
         aria-label="Text size presets"
-        className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] shadow-xs overflow-x-auto scrollbar-none"
+        className={cn(
+          "flex items-center gap-1 rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] shadow-xs overflow-x-auto scrollbar-none",
+          compact ? "p-1" : "gap-1.5 p-1.5"
+        )}
       >
         {options.map((opt) => {
           const isSelected = textSize === opt.id;
@@ -494,15 +503,18 @@ export function TextSizeSegmentedPills({ className }: { className?: string }) {
               aria-checked={isSelected}
               onClick={() => setTextSize(opt.id, true)}
               className={cn(
-                "flex flex-col items-center justify-center py-1.5 px-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-center shrink-0 min-w-[50px]",
+                "flex flex-col items-center justify-center rounded-xl text-xs font-semibold transition-all cursor-pointer text-center shrink-0",
+                compact ? "py-1 px-2 min-w-[44px]" : "py-1.5 px-2.5 min-w-[50px]",
                 isSelected
-                  ? "bg-blue-600 text-white shadow-xs"
+                  ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white e-ink:border e-ink:border-[#111111]"
                   : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)]"
               )}
               title={`${opt.label}: ${opt.scaleLabel}`}
             >
               <span className="text-[11px] font-bold">{opt.scaleLabel}</span>
-              <span className="text-[9px] truncate opacity-85">{opt.label}</span>
+              {!compact && (
+                <span className="text-[11px] truncate opacity-85">{opt.label}</span>
+              )}
             </button>
           );
         })}
@@ -515,7 +527,8 @@ export function TextSizeSegmentedPills({ className }: { className?: string }) {
           onClick={() => decreaseTextSize(true)}
           disabled={!canDecrease}
           className={cn(
-            "flex-1 flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer",
+            "flex-1 flex items-center justify-center gap-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer",
+            compact ? "py-1 px-2" : "py-1.5 px-3",
             canDecrease
               ? "bg-[var(--surface-1)] border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--surface-3)] active:scale-95"
               : "opacity-40 cursor-not-allowed border-[var(--border)] text-[var(--muted-foreground)]"
@@ -523,7 +536,7 @@ export function TextSizeSegmentedPills({ className }: { className?: string }) {
           aria-label="Decrease text size"
         >
           <Minus size={13} />
-          <span>Decrease (A-)</span>
+          <span>{compact ? "A-" : "Decrease (A-)"}</span>
         </button>
 
         <button
@@ -531,14 +544,15 @@ export function TextSizeSegmentedPills({ className }: { className?: string }) {
           onClick={() => increaseTextSize(true)}
           disabled={!canIncrease}
           className={cn(
-            "flex-1 flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer",
+            "flex-1 flex items-center justify-center gap-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer",
+            compact ? "py-1 px-2" : "py-1.5 px-3",
             canIncrease
               ? "bg-[var(--surface-1)] border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--surface-3)] active:scale-95"
               : "opacity-40 cursor-not-allowed border-[var(--border)] text-[var(--muted-foreground)]"
           )}
           aria-label="Increase text size"
         >
-          <span>Increase (A+)</span>
+          <span>{compact ? "A+" : "Increase (A+)"}</span>
           <Plus size={13} />
         </button>
       </div>
@@ -606,9 +620,9 @@ export function TextSizeQuickToggle({
 
       {isOpen && (
         <div className="absolute right-0 top-full mt-2 w-64 p-2 rounded-2xl border shadow-xl bg-[var(--card)] border-[var(--border)] z-50 animate-in fade-in zoom-in-95 duration-150">
-          <div className="px-2 py-1 mb-1.5 border-b border-[var(--border)] flex items-center justify-between text-[10px] font-bold uppercase text-[var(--muted-foreground)]">
+          <div className="px-2 py-1 mb-1.5 border-b border-[var(--border)] flex items-center justify-between text-[11px] font-bold uppercase text-[var(--muted-foreground)]">
             <span>Text Size</span>
-            <span className="font-mono text-blue-400 font-bold">{currentOption.scaleLabel}</span>
+            <span className="font-mono text-blue-700 dark:text-blue-400 font-bold">{currentOption.scaleLabel}</span>
           </div>
 
           <div className="flex items-center gap-1 p-1 mb-2 rounded-xl bg-[var(--surface-2)] border border-[var(--border)]">
@@ -654,7 +668,7 @@ export function TextSizeQuickToggle({
                 <button
                   type="button"
                   onClick={() => resetTextSize(true)}
-                  className="px-2 py-1 rounded-lg text-[10px] hover:bg-[var(--surface-3)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+                  className="px-2 py-1 rounded-lg text-[11px] hover:bg-[var(--surface-3)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
                   title="Reset to 100%"
                 >
                   Reset
@@ -690,7 +704,7 @@ export function TextSizeQuickToggle({
                     >
                       <div className="flex items-center gap-2">
                         <span>{opt.label}</span>
-                        <span className="text-[10px] text-[var(--muted-foreground)] font-mono">
+                        <span className="text-[11px] text-[var(--muted-foreground)] font-mono">
                           {opt.scaleLabel}
                         </span>
                       </div>

@@ -49,6 +49,7 @@ export default function DataModelingPage() {
           { id: "kimball_dimensional_star_schema", title: "Kimball Dimensional Star Schema", note: "Fact grain, conformed dimensions, and surrogate keys." },
           { id: "data_vault_enterprise_architecture", title: "Data Vault 2.0 Architecture", note: "Hubs, Links, Satellites, and parallel ingestion." },
           { id: "scd_types_lakehouse", title: "SCD Types in the Lakehouse", note: "Type 1/2/3/4/6 trade-offs and MERGE patterns." },
+          { id: "oltp-vs-edw-lake-lakehouse-architecture", title: "OLTP vs. EDW vs. Data Lake vs. Lakehouse", note: "3NF row-oriented OLTP vs columnar EDW vs open ACID Lakehouse modeling." },
         ]}
         conceptsHeading="Modeling Concepts"
         items={items}

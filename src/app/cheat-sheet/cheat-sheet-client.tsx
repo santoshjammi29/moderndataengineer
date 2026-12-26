@@ -272,52 +272,52 @@ function CheatSheetContent({ initialData, databricksData }: CheatSheetContentPro
 
   return (
     <div className="space-y-4 pb-16 w-full max-w-7xl 2xl:max-w-[1800px] 3xl:max-w-[2200px] 4xl:max-w-none mx-auto px-2 sm:px-4 2xl:px-6">
-      {/* Primary View Switcher Pills - Styled after media_1792228927376_5ece2e88.png */}
-      <div className="flex items-center gap-1 p-1 rounded-full bg-[var(--surface-2)] border border-[var(--border)] max-w-fit shadow-xs">
+      {/* Primary View Switcher Pills */}
+      <div className="mineral-well flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl max-w-full shadow-xs">
         <button
           type="button"
           onClick={() => handleTabChange("runbooks")}
           className={cn(
-            "flex items-center gap-1.5 px-4 sm:px-5 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap",
+            "flex items-center gap-1.5 px-4 sm:px-5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0",
             activeTab === "runbooks"
-              ? "bg-blue-700 text-white shadow-xs"
+              ? "bg-blue-700 text-white shadow-xs e-ink:bg-[#111111] e-ink:text-white"
               : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
           )}
         >
-          <Zap size={13} className={activeTab === "runbooks" ? "text-white" : "text-blue-400"} />
+          <Zap size={13} className={activeTab === "runbooks" ? "text-white" : "text-blue-500 dark:text-blue-400 e-ink:text-[#111111]"} />
           <span>Incident Runbooks</span>
           <span
             className={cn(
-              "text-[10px] px-1.5 py-0.2 rounded-full font-mono",
+              "text-[11px] px-1.5 py-0.5 rounded-full font-mono",
               activeTab === "runbooks"
                 ? "bg-white/20 text-white"
-                : "bg-[var(--surface-3)] text-[var(--muted-foreground)]"
+                : "bg-[var(--surface-3)] text-[var(--muted-foreground)] e-ink:bg-[#eeebe3] e-ink:text-[#111111] e-ink:border e-ink:border-[#111111]"
             )}
           >
             {cheatsheetData.length}
           </span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => handleTabChange("databricks")}
-          className={cn(
-            "flex items-center gap-1.5 px-4 sm:px-5 py-1 sm:py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap",
-            activeTab === "databricks"
-              ? "bg-amber-700 text-white shadow-xs"
-              : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-          )}
-        >
-          <Flame size={13} className={activeTab === "databricks" ? "text-white" : "text-amber-700 dark:text-amber-400"} />
-          <span>Databricks Cheat Sheets</span>
-          <span
+          <button
+            type="button"
+            onClick={() => handleTabChange("databricks")}
             className={cn(
-              "text-[10px] px-1.5 py-0.2 rounded-full font-mono",
+              "flex items-center gap-1.5 px-4 sm:px-5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0",
               activeTab === "databricks"
-                ? "bg-amber-900/40 text-amber-100"
-                : "bg-amber-500/15 text-amber-800 dark:text-amber-200"
+                ? "bg-amber-700 text-white shadow-xs e-ink:!bg-[#111111] e-ink:!text-white"
+                : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             )}
           >
+            <Flame size={13} className={activeTab === "databricks" ? "text-white" : "text-amber-700 dark:text-amber-400 e-ink:!text-[#111111]"} />
+            <span>Databricks Cheat Sheets</span>
+            <span
+              className={cn(
+                "text-[11px] px-1.5 py-0.5 rounded-full font-mono",
+                activeTab === "databricks"
+                  ? "bg-amber-900/40 text-amber-100 e-ink:!bg-white/20 e-ink:!text-white"
+                  : "bg-amber-500/15 text-amber-800 dark:text-amber-200 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border e-ink:!border-[#111111]"
+              )}
+            >
             {databricksData.cards.length} Cards &amp; Posters
           </span>
         </button>
@@ -328,23 +328,23 @@ function CheatSheetContent({ initialData, databricksData }: CheatSheetContentPro
         /* --- DATABRICKS ARCHITECTURE & CODING VIEW --- */
         <div className="space-y-4">
           {/* Consolidated Subpage Banner */}
-          <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2.5">
-              <span className="p-2 rounded-lg bg-amber-500/20 text-amber-700 dark:text-amber-400 shrink-0">
+          <div className="mineral-well p-3.5 sm:p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] e-ink:!text-[#111111] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="p-2 rounded-lg bg-amber-500/20 text-amber-700 dark:text-amber-400 e-ink:!bg-transparent e-ink:!text-[#111111] e-ink:!border e-ink:!border-[#111111] shrink-0">
                 <Flame size={16} />
               </span>
-              <div>
-                <div className="font-semibold text-amber-950 dark:text-amber-200">
+              <div className="min-w-0">
+                <div className="font-semibold text-amber-950 dark:text-amber-200 e-ink:!text-[#111111] [overflow-wrap:anywhere]">
                   All Databricks Coding Consolidated Under Single Subpage: /code-practice/databricks
                 </div>
-                <div className="text-[11px] text-amber-900 dark:text-amber-300/90">
+                <div className="text-[11px] text-amber-900 dark:text-amber-300/90 e-ink:!text-[#111111] [overflow-wrap:anywhere]">
                   All Databricks coding sheets, DBFS operations, transformations, Catalyst optimizations, and memory bottleneck playbooks now live in the dedicated Databricks Coding subpage under Code Practice.
                 </div>
               </div>
             </div>
             <Link prefetch={false}
               href="/code-practice/databricks"
-              className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs transition-colors flex items-center gap-1.5 shadow-xs shrink-0 cursor-pointer"
+              className="px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white text-white font-medium text-xs transition-colors flex items-center gap-1.5 shadow-xs whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Go to Databricks Coding Subpage</span>
               <ArrowRight size={13} />
@@ -358,32 +358,32 @@ function CheatSheetContent({ initialData, databricksData }: CheatSheetContentPro
           />
         </div>
       ) : (
-        <div className="space-y-3 sm:space-y-3.5">
-          {/* Compact Header Hub Banner */}
-          <div className="relative rounded-xl bg-[var(--surface-1)] border border-[var(--border)] p-3 sm:p-4 shadow-xs isolate">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="space-y-1">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20">
+        <div className="space-y-4">
+          {/* Mineral Hero Banner */}
+          <header className="mineral-surface rounded-2xl p-5 sm:p-6 shadow-xs isolate">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1.5 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/20 e-ink:bg-transparent e-ink:text-[#111111] e-ink:border-[#111111]">
                     <Terminal size={11} />
                     <span>Architectural Runbooks</span>
                   </span>
-                  <span className="text-[10px] text-[var(--muted-foreground)]">
+                  <span className="text-[11px] text-[var(--muted-foreground)]">
                     Production Incident Playbooks
                   </span>
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] break-words">
+                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] text-balance [overflow-wrap:anywhere]">
                   Data Engineering Production Incident Runbooks
                 </h1>
-                <p className="text-xs text-[var(--muted-foreground)] max-w-3xl leading-relaxed break-words">
+                <p className="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed [overflow-wrap:anywhere]">
                   Battle-tested emergency runbooks, triage procedures, and performance knobs for Apache Spark, dbt, Airflow, and Lakehouse platforms. Structured as Problem Scenario &rarr; Root Cause Triage &rarr; Hardened Solution.
                 </p>
               </div>
-              <div className="text-xs text-[var(--muted-foreground)] shrink-0 self-start sm:self-auto">
+              <div className="mineral-well px-3.5 py-2 rounded-xl text-xs text-[var(--muted-foreground)] shrink-0 self-start sm:self-auto whitespace-nowrap">
                 Showing <strong className="text-[var(--foreground)]">{filteredCodes.length}</strong> of {cheatsheetData.length} runbooks
               </div>
             </div>
-          </div>
+          </header>
 
           {/* Top Double-Line Slicers & Filters Deck */}
           <section aria-labelledby="filters-heading">
@@ -411,9 +411,9 @@ function CheatSheetContent({ initialData, databricksData }: CheatSheetContentPro
             </section>
 
             {/* Databricks Architecture & Coding Cheat Sheets Promotional Banner */}
-            <div className="p-3 sm:p-4 rounded-xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-orange-500/5 to-blue-500/5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+            <div className="mineral-well p-3.5 sm:p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] e-ink:!text-[#111111] flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-500 dark:text-amber-400 flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-400 e-ink:!bg-transparent e-ink:!text-[#111111] e-ink:!border e-ink:!border-[#111111] flex items-center justify-center shrink-0">
                   <Flame size={18} />
                 </div>
                 <div className="min-w-0">
@@ -421,11 +421,11 @@ function CheatSheetContent({ initialData, databricksData }: CheatSheetContentPro
                     <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)]">
                       Databricks Architecture &amp; Coding Cheat Sheets
                     </h4>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 dark:text-amber-400 border border-amber-500/30">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 e-ink:!bg-transparent e-ink:!text-[#111111] e-ink:!border-[#111111]">
                       NEW • DBR 15.4/16.0 LTS
                     </span>
                   </div>
-                  <p className="text-[11px] text-[var(--muted-foreground)] line-clamp-2 md:line-clamp-1 mt-0.5">
+                  <p className="text-[11px] text-[var(--muted-foreground)] e-ink:!text-[#111111] mt-0.5 [overflow-wrap:anywhere]">
                     Explore {databricksData.cards.length} comprehensive cards and view 250 DPI panoramic wall posters for Spark SQL, PySpark, Spark Core, and Python SDK.
                   </p>
                 </div>
@@ -434,7 +434,7 @@ function CheatSheetContent({ initialData, databricksData }: CheatSheetContentPro
                 <button
                   type="button"
                   onClick={() => handleTabChange("databricks")}
-                  className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors shadow-xs flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white text-white text-xs font-semibold transition-colors shadow-xs flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>Explore {databricksData.cards.length} Cards</span>
                   <ArrowRight size={13} />
@@ -446,19 +446,19 @@ function CheatSheetContent({ initialData, databricksData }: CheatSheetContentPro
             <VisualAtlasGitHubBanner compact />
 
             {/* Whiteboard Blueprints Reference Banner */}
-            <div className="p-2.5 sm:p-3 rounded-xl border border-blue-500/30 bg-blue-500/5 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+            <div className="mineral-well p-3 sm:p-3.5 rounded-xl border border-blue-500/30 bg-blue-500/5 e-ink:!bg-[#eeebe3] e-ink:!border-[#111111] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-7 h-7 rounded-lg bg-blue-500/15 text-blue-500 dark:text-blue-400 flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 rounded-lg bg-blue-500/15 text-blue-700 dark:text-blue-400 e-ink:!bg-transparent e-ink:!text-[#111111] e-ink:!border e-ink:!border-[#111111] flex items-center justify-center shrink-0">
                   <Layers size={15} />
                 </div>
                 <div className="min-w-0">
                   <h4 className="text-xs sm:text-sm font-bold text-[var(--foreground)]">Looking for visual system design blueprints?</h4>
-                  <p className="text-[11px] text-[var(--muted-foreground)] leading-relaxed">Pair your code optimization with {CONTENT_COUNTS.whiteboards} high-resolution whiteboard architecture diagrams detailing Spark memory shuffles, Catalyst query plans, Delta Lake ACID commits, and Airflow distributed workers.</p>
+                  <p className="text-[11px] text-[var(--muted-foreground)] leading-relaxed [overflow-wrap:anywhere]">Pair your code optimization with {CONTENT_COUNTS.whiteboards} high-resolution whiteboard architecture diagrams detailing Spark memory shuffles, Catalyst query plans, Delta Lake ACID commits, and Airflow distributed workers.</p>
                 </div>
               </div>
               <Link prefetch={false}
                 href="/architecture?tab=diagrams"
-                className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shrink-0 transition-colors shadow-xs"
+                className="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors shadow-xs"
               >
                 Explore {CONTENT_COUNTS.whiteboards} Blueprints &rarr;
               </Link>
@@ -490,8 +490,8 @@ function CheatSheetContent({ initialData, databricksData }: CheatSheetContentPro
                   </div>
                 ) : (
                   /* Empty State */
-                  <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface-1)] py-16 px-4 text-center">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400 mb-4">
+                  <div className="mineral-card flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border)] py-16 px-4 text-center">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-blue-500 dark:text-blue-400 e-ink:bg-[#eeebe3] e-ink:text-[#111111] mb-4">
                       <Search size={22} />
                     </div>
                     <h3 className="text-base font-bold text-[var(--foreground)]">
@@ -503,7 +503,7 @@ function CheatSheetContent({ initialData, databricksData }: CheatSheetContentPro
                     <button
                       type="button"
                       onClick={handleResetFilters}
-                      className="mt-4 flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
+                      className="mt-4 flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 e-ink:bg-[#111111] e-ink:text-white active:scale-95 text-white text-xs font-semibold shadow-sm whitespace-nowrap shrink-0 transition-all cursor-pointer"
                     >
                       <RefreshCw size={13} />
                       <span>Reset All Filters</span>

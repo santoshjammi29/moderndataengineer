@@ -12,16 +12,16 @@ import cheatsheetJson from "@/data/json/data_cheatsheet.json";
 describe("Overhaul Verification: Navigation, Worked Sequence, Mock Rounds & Corpus Quality", () => {
   it("enforces exact 5-section curriculum order and mobile More priority (Design & Operate first)", () => {
     expect(CURRICULUM_SECTIONS.map((s) => s.title)).toEqual([
-      "1 · Learn",
-      "2 · Practise",
-      "3 · Design",
-      "4 · Operate",
-      "5 · Interviews",
+      "1 · Learn & Roadmaps",
+      "2 · Platforms & Engines",
+      "3 · Design & Practice",
+      "4 · Operate & Govern",
+      "5 · Interviews & Careers",
     ]);
     expect(MOBILE_BOTTOM_TABS.map((t) => t.label)).toEqual([
       "Home",
       "Learn",
-      "Practise",
+      "Practice",
       "Interviews",
     ]);
     expect(MOBILE_MORE_GROUPS[0].id).toBe("design");

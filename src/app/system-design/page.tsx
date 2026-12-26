@@ -63,6 +63,7 @@ export default function SystemDesignPage() {
           { id: "data_mesh_enterprise_architecture", title: "Enterprise Data Mesh Architecture", note: "Domain data products, federated governance, and platform." },
           { id: "cap_pacelc_sql_distributed_tradeoffs", title: "CAP & PACELC Distributed Trade-Offs", note: "Partition tolerance, consistency, and latency choices." },
           { id: "distributed_systems_resilience_architecture", title: "Distributed Systems Resilience", note: "Retries, DLQs, circuit breakers, and isolation." },
+          { id: "oltp-vs-edw-lake-lakehouse-architecture", title: "OLTP vs. EDW vs. Data Lake vs. Lakehouse", note: "End-to-end platform evolution from OLTP CDC to open ACID Lakehouse." },
         ]}
         resources={[
           { kind: "Classic Book", label: "Designing Data-Intensive Applications", href: "https://dataintensive.net/" },

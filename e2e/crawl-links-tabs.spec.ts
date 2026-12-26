@@ -503,16 +503,16 @@ test.describe("Site Link, Redirect, Tab & Navigation Crawl", () => {
     const mobileNav = page.getByRole("navigation", { name: "Mobile Navigation" });
     await expect(mobileNav).toBeVisible();
 
-    const practiseLink = mobileNav.getByRole("link", { name: /Practise/i });
-    await expect(practiseLink).toHaveAttribute("aria-current", "page");
+    const practiceLink = mobileNav.getByRole("link", { name: /Practice/i });
+    await expect(practiceLink).toHaveAttribute("aria-current", "page");
 
-    const moreBtn = mobileNav.getByRole("button", { name: /Open More menu/i });
-    await expect(moreBtn).not.toHaveClass(/text-blue-600/);
+    const moreBtn = mobileNav.getByRole("button", { name: "More — Open all sections drawer" });
+    await expect(moreBtn).not.toHaveClass(/text-blue-700/);
 
     await moreBtn.click();
     const drawer = page.getByRole("dialog", { name: /Study Navigation Drawer/i });
     await expect(drawer).toBeVisible();
-    await expect(drawer).toContainText(/3 · Design/i);
-    await expect(drawer).toContainText(/4 · Operate/i);
+    await expect(drawer).toContainText(/3 · Design & Practice/i);
+    await expect(drawer).toContainText(/4 · Operate & Govern/i);
   });
 });

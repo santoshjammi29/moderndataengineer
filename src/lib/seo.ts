@@ -82,7 +82,7 @@ export function buildPageMetadata({
       title: fullTitle,
       description,
       images: [fullOgImage],
-      creator: "@lakehouse_arch",
+      creator: "@SANt0shJ",
     },
     robots: {
       index: true,

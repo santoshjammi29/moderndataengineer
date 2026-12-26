@@ -16,18 +16,17 @@ vi.mock("next/navigation", () => ({
 
 describe("Databricks Polyglot Coding Subpage (/code-practice/databricks)", () => {
   it("verifies navigation catalog includes the databricks coding subpage", () => {
-    const codePracticeItem = NAV_GROUPS.flatMap((g) => g.items).find(
-      (item) => item.href === "/code-practice"
+    const databricksCodingItem = NAV_GROUPS.flatMap((g) => g.items).find(
+      (item) => item.href === "/code-practice/databricks"
     );
-    expect(codePracticeItem).toBeDefined();
-    const subHrefs = codePracticeItem?.subItems?.map((s) => s.href) || [];
-    expect(subHrefs).toContain("/code-practice/databricks");
+    expect(databricksCodingItem).toBeDefined();
+    expect(databricksCodingItem?.label).toBe("Databricks Coding Hub");
 
     const flatSubpage = ALL_FLAT_PAGES_AND_SUBPAGES.find(
       (p) => p.href === "/code-practice/databricks"
     );
     expect(flatSubpage).toBeDefined();
-    expect(flatSubpage?.category).toBe("2 · Practise");
+    expect(flatSubpage?.category).toBe("3 · Design & Practice");
   });
 
   it("renders DatabricksCodingClient with 148+ total operations and hub title", () => {

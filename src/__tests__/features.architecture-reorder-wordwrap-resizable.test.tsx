@@ -26,19 +26,33 @@ describe("Architecture & Systems Reorder, Word Wrap & Resizable Sidebar Tests", 
     vi.restoreAllMocks();
   });
 
-  it("places System Design, Whiteboards, and Platform Choices under 3 · Design and Coding Problems + Spark Lab + Compare Code under 2 · Practise", () => {
+  it("places System Scenarios, System Design Hub, Whiteboards, Modern Stack Matrix, Banking Risk & ALM, Coding Practice, and Labs under 3 · Design & Practice and Spark Lab + Power BI under 2 · Platforms & Engines", () => {
     const designGroup = NAV_GROUPS.find((g) => g.id === "design");
     expect(designGroup).toBeDefined();
 
     const items = designGroup!.items;
-    expect(items.map((i) => i.label)).toEqual(["System Design", "Whiteboards", "Platform Choices"]);
+    expect(items.map((i) => i.label)).toEqual([
+      "System Scenarios",
+      "System Design Hub",
+      "Whiteboard Gallery",
+      "Modern Stack Matrix",
+      "Banking Risk & ALM",
+      "Coding Practice",
+      "Databricks Coding Hub",
+      "Interactive Labs",
+    ]);
     expect(items[0].href).toBe("/architecture");
-    expect(items[2].href).toBe("/modern-stack");
-    expect(items[2].pill?.text).toBe("Matrix");
+    const modernStack = items.find((i) => i.href === "/modern-stack");
+    expect(modernStack?.pill?.text).toBe("Matrix");
 
-    const practiseGroup = NAV_GROUPS.find((g) => g.id === "practise");
-    expect(practiseGroup).toBeDefined();
-    expect(practiseGroup!.items.map((i) => i.label)).toEqual(["Coding Problems", "Spark Lab", "Compare Code"]);
+    const platformsGroup = NAV_GROUPS.find((g) => g.id === "platforms");
+    expect(platformsGroup).toBeDefined();
+    expect(platformsGroup!.items.map((i) => i.label)).toContain("Apache Spark Lab");
+    expect(platformsGroup!.items.map((i) => i.label)).toContain("Power BI & Semantic");
+
+    const operateGroup = NAV_GROUPS.find((g) => g.id === "operate");
+    expect(operateGroup).toBeDefined();
+    expect(operateGroup!.items.map((i) => i.label)).not.toContain("Banking Risk & ALM");
   });
 
   it("renders Sidebar with word-wrap enabled classes and resizer handle", () => {
@@ -50,7 +64,7 @@ describe("Architecture & Systems Reorder, Word Wrap & Resizable Sidebar Tests", 
     expect(resizer).toBeDefined();
     expect(resizer.getAttribute("title")).toContain("Drag to resize nav bar width");
 
-    const designLabel = screen.getByText("System Design");
+    const designLabel = screen.getByText("System Scenarios");
     expect(designLabel.className).toContain("break-words");
     expect(designLabel.className).toContain("whitespace-normal");
   });

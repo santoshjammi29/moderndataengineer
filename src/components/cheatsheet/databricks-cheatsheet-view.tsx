@@ -34,10 +34,10 @@ interface DatabricksCheatsheetViewProps {
 }
 
 const DOMAIN_BADGE_CLASSES: Record<DatabricksDomainId, string> = {
-  sparksql: "bg-sky-500/15 text-sky-700 dark:text-sky-400",
-  pyspark: "bg-orange-500/15 text-orange-800 dark:text-orange-400",
-  spark_core: "bg-purple-500/15 text-purple-700 dark:text-purple-400",
-  python: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
+  sparksql: "bg-sky-500/15 text-sky-700 dark:text-sky-400 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border e-ink:!border-[#111111]",
+  pyspark: "bg-orange-500/15 text-orange-800 dark:text-orange-400 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border e-ink:!border-[#111111]",
+  spark_core: "bg-purple-500/15 text-purple-700 dark:text-purple-400 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border e-ink:!border-[#111111]",
+  python: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border e-ink:!border-[#111111]",
 };
 
 const DOMAIN_ICONS: Record<DatabricksDomainId, React.ElementType> = {
@@ -217,34 +217,31 @@ export function DatabricksCheatsheetView({
       )}
 
       {/* Hero Header Section */}
-      <div className="relative overflow-hidden rounded-2xl bg-[var(--surface-1)] border border-[var(--border)] dark:bg-gradient-to-br dark:from-[#0c1427] dark:via-[#080c15] dark:to-[#120e24] dark:border-amber-500/20 p-4 sm:p-5 shadow-lg isolate">
+      <div className="mineral-surface relative overflow-hidden rounded-2xl p-5 sm:p-6 shadow-xs isolate">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-2">
+          <div className="space-y-2 min-w-0">
             {/* Databricks Badge */}
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-500/20 e-ink:!bg-transparent e-ink:!text-[#111111] e-ink:!border-[#111111]">
               <Flame size={13} />
               <span>DBR 15.4 / 16.0 LTS • Production Engineering Suite</span>
             </div>
 
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
-              Databricks Architecture &amp;{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 dark:from-amber-400 dark:via-orange-400 dark:to-amber-300 [.light_&]:text-amber-800 [.e-ink_&]:text-[#111111] [.light_&]:bg-none [.e-ink_&]:bg-none">
-                Coding Cheat Sheets
-              </span>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] text-balance [overflow-wrap:anywhere]">
+              Databricks Architecture &amp; Coding Cheat Sheets
             </h1>
 
-            <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed max-w-3xl">
+            <p className="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed max-w-3xl [overflow-wrap:anywhere]">
               High-density, production-grade cheat sheets covering Spark SQL, PySpark, Spark Core &amp; Architecture Internals, and Python in Databricks. Complete with memory mechanics, shuffle formulas, code breakdowns, and panoramic wall posters.
             </p>
 
             {/* Quick Metrics Bar */}
             <div className="pt-1 flex flex-wrap items-center gap-2 sm:gap-3 text-xs text-[var(--muted-foreground)]">
-              <span className="flex items-center gap-1 text-[var(--foreground)] font-semibold bg-[var(--surface-2)] px-2.5 py-1 rounded-lg border border-[var(--border)]">
-                <CheckCircle2 size={13} className="text-amber-600 dark:text-amber-400" />
+              <span className="mineral-well flex items-center gap-1 text-[var(--foreground)] font-semibold px-2.5 py-1 rounded-lg">
+                <CheckCircle2 size={13} className="text-amber-700 dark:text-amber-400 e-ink:!text-[#111111]" />
                 48 Production Cards
               </span>
-              <span className="flex items-center gap-1 text-[var(--foreground)] font-semibold bg-[var(--surface-2)] px-2.5 py-1 rounded-lg border border-[var(--border)]">
-                <CheckCircle2 size={13} className="text-purple-600 dark:text-purple-400" />
+              <span className="mineral-well flex items-center gap-1 text-[var(--foreground)] font-semibold px-2.5 py-1 rounded-lg">
+                <CheckCircle2 size={13} className="text-purple-700 dark:text-purple-400 e-ink:!text-[#111111]" />
                 4 Panoramic Wall Posters (250 DPI)
               </span>
             </div>
@@ -255,9 +252,9 @@ export function DatabricksCheatsheetView({
             <button
               type="button"
               onClick={() => handleOpenPoster(activeDomainMeta || data.domains[0])}
-              className="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--surface-3)] text-[var(--foreground)] text-xs font-semibold border border-[var(--border)] shadow-xs transition-all cursor-pointer"
+              className="mineral-well flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl hover:bg-[var(--surface-3)] text-[var(--foreground)] text-xs font-semibold shadow-xs transition-all cursor-pointer whitespace-nowrap shrink-0"
             >
-              <Eye size={14} className="text-amber-600 dark:text-amber-400" />
+              <Eye size={14} className="text-amber-700 dark:text-amber-400 e-ink:!text-[#111111]" />
               <span>View Wall Posters</span>
             </button>
           </div>
@@ -265,15 +262,15 @@ export function DatabricksCheatsheetView({
       </div>
 
       {/* Domain Navigation Pills */}
-      <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[var(--surface-1)] border border-[var(--border)] overflow-x-auto scrollbar-none">
+      <div className="mineral-well flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl">
         {/* All Cards pill */}
         <button
           type="button"
           onClick={() => handleDomainSelect("ALL")}
           className={cn(
-            "flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all shrink-0 cursor-pointer",
+            "flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer",
             selectedDomain === "ALL"
-              ? "bg-blue-600 text-white font-semibold shadow-xs"
+              ? "bg-blue-700 text-white font-semibold shadow-xs e-ink:!bg-[#111111] e-ink:!text-white e-ink:!border-[#111111]"
               : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)]"
           )}
         >
@@ -291,21 +288,24 @@ export function DatabricksCheatsheetView({
               type="button"
               onClick={() => handleDomainSelect(dom.id)}
               className={cn(
-                "flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all shrink-0 cursor-pointer",
+                "flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer",
                 isActive
-                  ? "bg-[var(--surface-2)] text-[var(--foreground)] font-semibold border border-[var(--border)] shadow-xs"
+                  ? "bg-[var(--surface-2)] text-[var(--foreground)] font-semibold border border-[var(--border)] shadow-xs e-ink:!bg-[#111111] e-ink:!text-white e-ink:!border-[#111111]"
                   : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--surface-2)]"
               )}
             >
               <Icon
                 size={13}
+                className={cn(isActive && "e-ink:!text-white")}
                 style={{ color: isActive ? dom.accentColor : undefined }}
               />
               <span>{dom.shortTitle}</span>
               <span
                 className={cn(
-                  "text-[10px] px-1.5 py-0.2 rounded-full font-mono font-semibold",
-                  DOMAIN_BADGE_CLASSES[dom.id]
+                  "text-[11px] px-1.5 py-0.5 rounded-full font-mono font-semibold",
+                  isActive
+                    ? "bg-[var(--surface-3)] text-[var(--foreground)] border border-[var(--border)] e-ink:!bg-white/20 e-ink:!text-white e-ink:!border-white/30"
+                    : DOMAIN_BADGE_CLASSES[dom.id]
                 )}
               >
                 12
@@ -317,34 +317,34 @@ export function DatabricksCheatsheetView({
 
       {/* Active Domain Spotlight Bar (if a specific domain is selected) */}
       {activeDomainMeta && (
-        <div className="p-3 sm:p-4 rounded-xl border border-[var(--border)] bg-[var(--surface-1)] flex flex-col md:flex-row items-start md:items-center justify-between gap-3 shadow-xs">
+        <div className="mineral-card p-3.5 sm:p-4 rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-3 shadow-xs">
           <div className="space-y-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)] flex items-center gap-2">
                 <span
-                  className="w-2.5 h-2.5 rounded-full"
+                  className="w-2.5 h-2.5 rounded-full shrink-0"
                   style={{ backgroundColor: activeDomainMeta.accentColor }}
                 />
                 {activeDomainMeta.title}
               </h3>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--muted-foreground)] border border-[var(--border)]">
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--muted-foreground)] border border-[var(--border)]">
                 {activeDomainMeta.badge}
               </span>
             </div>
-            <p className="text-xs text-[var(--muted-foreground)]">{activeDomainMeta.subtitle}</p>
+            <p className="text-xs text-[var(--muted-foreground)] [overflow-wrap:anywhere]">{activeDomainMeta.subtitle}</p>
           </div>
 
           {/* Domain Action Buttons */}
           <div className="flex items-center gap-2 shrink-0 flex-wrap w-full md:w-auto">
             {/* Page 1 vs Page 2 filter pills */}
-            <div className="flex items-center gap-1 bg-[var(--surface-2)] border border-[var(--border)] rounded-lg p-0.5 text-xs">
+            <div className="flex flex-wrap items-center gap-1 bg-[var(--surface-2)] border border-[var(--border)] rounded-lg p-0.5 text-xs">
               <button
                 type="button"
                 onClick={() => setSelectedPage("ALL")}
                 className={cn(
-                  "px-2.5 py-1 rounded-md transition-colors cursor-pointer",
+                  "px-2.5 py-1 rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0",
                   selectedPage === "ALL"
-                    ? "bg-[var(--surface-1)] text-[var(--foreground)] font-semibold shadow-xs"
+                    ? "bg-[var(--surface-1)] text-[var(--foreground)] font-semibold shadow-xs e-ink:!bg-[#111111] e-ink:!text-white"
                     : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                 )}
               >
@@ -354,9 +354,9 @@ export function DatabricksCheatsheetView({
                 type="button"
                 onClick={() => setSelectedPage(1)}
                 className={cn(
-                  "px-2.5 py-1 rounded-md transition-colors cursor-pointer",
+                  "px-2.5 py-1 rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0",
                   selectedPage === 1
-                    ? "bg-[var(--surface-1)] text-[var(--foreground)] font-semibold shadow-xs"
+                    ? "bg-[var(--surface-1)] text-[var(--foreground)] font-semibold shadow-xs e-ink:!bg-[#111111] e-ink:!text-white"
                     : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                 )}
               >
@@ -366,9 +366,9 @@ export function DatabricksCheatsheetView({
                 type="button"
                 onClick={() => setSelectedPage(2)}
                 className={cn(
-                  "px-2.5 py-1 rounded-md transition-colors cursor-pointer",
+                  "px-2.5 py-1 rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0",
                   selectedPage === 2
-                    ? "bg-[var(--surface-1)] text-[var(--foreground)] font-semibold shadow-xs"
+                    ? "bg-[var(--surface-1)] text-[var(--foreground)] font-semibold shadow-xs e-ink:!bg-[#111111] e-ink:!text-white"
                     : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                 )}
               >
@@ -380,7 +380,7 @@ export function DatabricksCheatsheetView({
             <button
               type="button"
               onClick={() => handleOpenPoster(activeDomainMeta)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 text-xs font-semibold border border-amber-500/30 transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 text-xs font-semibold border border-amber-500/30 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] e-ink:!border-[#111111] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <Maximize2 size={13} />
               <span>Wall Poster</span>
@@ -436,7 +436,7 @@ export function DatabricksCheatsheetView({
             <button
               type="button"
               onClick={handleResetFilters}
-              className="flex items-center gap-1 text-xs text-amber-500 hover:text-amber-400 dark:text-amber-400 dark:hover:text-amber-300 transition-colors cursor-pointer"
+              className="flex items-center gap-1 text-xs text-amber-700 hover:text-amber-800 dark:text-amber-400 dark:hover:text-amber-300 e-ink:!text-[#111111] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <RefreshCw size={11} />
               <span>Reset All</span>
@@ -458,8 +458,8 @@ export function DatabricksCheatsheetView({
         </div>
       ) : (
         /* Empty State */
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface-1)] py-16 px-4 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 mb-4">
+        <div className="mineral-card flex flex-col items-center justify-center rounded-2xl border-dashed py-16 px-4 text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-400 e-ink:!bg-[#eeebe3] e-ink:!text-[#111111] mb-4">
             <Search size={22} />
           </div>
           <h3 className="text-base font-bold text-[var(--foreground)]">No Databricks Cheat Cards Found</h3>
@@ -469,7 +469,7 @@ export function DatabricksCheatsheetView({
           <button
             type="button"
             onClick={handleResetFilters}
-            className="mt-4 flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
+            className="mt-4 flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 e-ink:!bg-[#111111] e-ink:!text-white active:scale-95 text-white text-xs font-semibold shadow-sm transition-all cursor-pointer whitespace-nowrap shrink-0"
           >
             <RefreshCw size={13} />
             <span>Reset All Filters</span>

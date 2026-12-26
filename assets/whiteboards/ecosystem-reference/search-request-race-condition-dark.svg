@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>Why Search Results Become Incorrect</title>
+  <defs>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#182235" />
+    </pattern>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(0,0,0,0.35)" />
+    </filter>
+    <marker id="arrowInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#B4C0D0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#60A5FA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#4ADE80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#FB7185" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#C4B5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .hand { font-family: 'Kalam', 'Patrick Hand', 'Virgil', 'Chalkboard SE', 'Bradley Hand', cursive; }
+      .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Menlo', monospace; }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="#0C111B" />
+  <rect width="1920" height="1080" fill="url(#dots)" opacity="0.85" />
+
+  <text x="960" y="60" text-anchor="middle" class="hand" font-size="44" font-weight="700" fill="#E8EEF7">Why Search Results Become Incorrect</text>
+  <text x="960" y="95" text-anchor="middle" class="hand" font-size="21" fill="#B4C0D0">Out-of-Order Async Responses · Race Condition vs Cancelled &amp; Request-ID Guarded Fetch</text>
+
+  <rect x="64" y="122" width="872" height="632" rx="22" fill="#131B2A" stroke="#FB7185" stroke-width="3.2" filter="url(#cardShadow)" />
+  <rect x="64" y="122" width="872" height="58" rx="20" fill="#31141C" />
+  <rect x="64" y="160" width="872" height="20" fill="#31141C" />
+  <line x1="64" y1="180" x2="936" y2="180" stroke="#FB7185" stroke-width="2" />
+  <text x="500" y="161" text-anchor="middle" class="hand" font-size="27" font-weight="700" fill="#FB7185">INCORRECT — Unguarded Async Fetch (Stale Overwrite)</text>
+  <rect x="92" y="198" width="156" height="42" rx="12" fill="#182236" stroke="#60A5FA" stroke-width="2.2" />
+  <text x="170" y="226" text-anchor="middle" class="hand" font-size="20" font-weight="700" fill="#60A5FA">User</text>
+  <line x1="170" y1="242" x2="170" y2="718" stroke="#2B3A55" stroke-width="2" stroke-dasharray="6 6" />
+  <rect x="392" y="198" width="156" height="42" rx="12" fill="#182236" stroke="#C4B5FD" stroke-width="2.2" />
+  <text x="470" y="226" text-anchor="middle" class="hand" font-size="20" font-weight="700" fill="#C4B5FD">Search UI</text>
+  <line x1="470" y1="242" x2="470" y2="718" stroke="#2B3A55" stroke-width="2" stroke-dasharray="6 6" />
+  <rect x="712" y="198" width="156" height="42" rx="12" fill="#182236" stroke="#2DD4BF" stroke-width="2.2" />
+  <text x="790" y="226" text-anchor="middle" class="hand" font-size="20" font-weight="700" fill="#2DD4BF">Search API</text>
+  <line x1="790" y1="242" x2="790" y2="718" stroke="#2B3A55" stroke-width="2" stroke-dasharray="6 6" />
+  <line x1="170" y1="280" x2="470" y2="280" stroke="#E8EEF7" stroke-width="2.8" marker-end="url(#arrowBlue)" />
+  <rect x="175" y="255" width="290" height="22" rx="6" fill="#131B2A" />
+  <text x="320" y="271" text-anchor="middle" class="hand" font-size="15.5" font-weight="700" fill="#E8EEF7">1. User types 'Spark'</text>
+  <line x1="470" y1="332" x2="790" y2="332" stroke="#C4B5FD" stroke-width="2.8" marker-end="url(#arrowPurple)" />
+  <rect x="485" y="307" width="290" height="22" rx="6" fill="#131B2A" />
+  <text x="630" y="323" text-anchor="middle" class="hand" font-size="15.5" font-weight="700" fill="#C4B5FD">2. Request A starts (q='Spark')</text>
+  <line x1="170" y1="386" x2="470" y2="386" stroke="#E8EEF7" stroke-width="2.8" marker-end="url(#arrowBlue)" />
+  <rect x="175" y="361" width="290" height="22" rx="6" fill="#131B2A" />
+  <text x="320" y="377" text-anchor="middle" class="hand" font-size="15.5" font-weight="700" fill="#E8EEF7">3. User types 'Spark skew'</text>
+  <line x1="470" y1="438" x2="790" y2="438" stroke="#C4B5FD" stroke-width="2.8" marker-end="url(#arrowPurple)" />
+  <rect x="485" y="413" width="290" height="22" rx="6" fill="#131B2A" />
+  <text x="630" y="429" text-anchor="middle" class="hand" font-size="15.5" font-weight="700" fill="#C4B5FD">4. Request B starts (q='Spark skew')</text>
+  <line x1="790" y1="498" x2="470" y2="498" stroke="#4ADE80" stroke-width="2.8" marker-end="url(#arrowGreen)" />
+  <rect x="485" y="473" width="290" height="22" rx="6" fill="#131B2A" />
+  <text x="630" y="489" text-anchor="middle" class="hand" font-size="15.5" font-weight="700" fill="#4ADE80">5. Request B completes FIRST</text>
+  <line x1="470" y1="548" x2="170" y2="548" stroke="#4ADE80" stroke-width="2.8" marker-end="url(#arrowGreen)" />
+  <rect x="175" y="523" width="290" height="22" rx="6" fill="#131B2A" />
+  <text x="320" y="539" text-anchor="middle" class="hand" font-size="15.5" font-weight="700" fill="#4ADE80">6. Correct results appear ✓</text>
+  <line x1="790" y1="612" x2="470" y2="612" stroke="#FB7185" stroke-width="2.8" marker-end="url(#arrowRed)" />
+  <rect x="485" y="587" width="290" height="22" rx="6" fill="#131B2A" />
+  <text x="630" y="603" text-anchor="middle" class="hand" font-size="15.5" font-weight="700" fill="#FB7185">7. Request A completes LATER (slow!)</text>
+  <line x1="470" y1="666" x2="170" y2="666" stroke="#FB7185" stroke-width="2.8" marker-end="url(#arrowRed)" />
+  <rect x="175" y="641" width="290" height="22" rx="6" fill="#131B2A" />
+  <text x="320" y="657" text-anchor="middle" class="hand" font-size="15.5" font-weight="700" fill="#FB7185">8. STALE results overwrite correct! ✗</text>
+  <rect x="112" y="692" width="776" height="42" rx="12" fill="#31141C" stroke="#FB7185" stroke-width="1.8" />
+  <text x="500" y="719" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#FB7185">BUG: Last response to arrive wins, NOT the latest query typed by the user.</text>
+
+  <rect x="984" y="122" width="872" height="632" rx="22" fill="#131B2A" stroke="#4ADE80" stroke-width="3.2" filter="url(#cardShadow)" />
+  <rect x="984" y="122" width="872" height="58" rx="20" fill="#0E291D" />
+  <rect x="984" y="160" width="872" height="20" fill="#0E291D" />
+  <line x1="984" y1="180" x2="1856" y2="180" stroke="#4ADE80" stroke-width="2" />
+  <text x="1420" y="161" text-anchor="middle" class="hand" font-size="27" font-weight="700" fill="#4ADE80">CORRECT — AbortController + Latest Request ID</text>
+  <rect x="1012" y="198" width="156" height="42" rx="12" fill="#182236" stroke="#60A5FA" stroke-width="2.2" />
+  <text x="1090" y="226" text-anchor="middle" class="hand" font-size="20" font-weight="700" fill="#60A5FA">User</text>
+  <line x1="1090" y1="242" x2="1090" y2="718" stroke="#2B3A55" stroke-width="2" stroke-dasharray="6 6" />
+  <rect x="1312" y="198" width="156" height="42" rx="12" fill="#182236" stroke="#C4B5FD" stroke-width="2.2" />
+  <text x="1390" y="226" text-anchor="middle" class="hand" font-size="20" font-weight="700" fill="#C4B5FD">Search UI</text>
+  <line x1="1390" y1="242" x2="1390" y2="718" stroke="#2B3A55" stroke-width="2" stroke-dasharray="6 6" />
+  <rect x="1632" y="198" width="156" height="42" rx="12" fill="#182236" stroke="#2DD4BF" stroke-width="2.2" />
+  <text x="1710" y="226" text-anchor="middle" class="hand" font-size="20" font-weight="700" fill="#2DD4BF">Search API</text>
+  <line x1="1710" y1="242" x2="1710" y2="718" stroke="#2B3A55" stroke-width="2" stroke-dasharray="6 6" />
+  <line x1="1090" y1="280" x2="1390" y2="280" stroke="#E8EEF7" stroke-width="2.8" marker-end="url(#arrowBlue)" />
+  <rect x="1090" y="255" width="300" height="22" rx="6" fill="#131B2A" />
+  <text x="1240" y="271" text-anchor="middle" class="hand" font-size="15.5" font-weight="700" fill="#E8EEF7">1. User types 'Spark'</text>
+  <line x1="1390" y1="332" x2="1710" y2="332" stroke="#C4B5FD" stroke-width="2.8" marker-end="url(#arrowPurple)" />
+  <rect x="1400" y="307" width="300" height="22" rx="6" fill="#131B2A" />
+  <text x="1550" y="323" text-anchor="middle" class="hand" font-size="15.5" font-weight="700" fill="#C4B5FD">2. Request #1 starts (signal A)</text>
+  <line x1="1090" y1="386" x2="1390" y2="386" stroke="#E8EEF7" stroke-width="2.8" marker-end="url(#arrowBlue)" />
+  <rect x="1090" y="361" width="300" height="22" rx="6" fill="#131B2A" />
+  <text x="1240" y="377" text-anchor="middle" class="hand" font-size="15.5" font-weight="700" fill="#E8EEF7">3. User types 'Spark skew'</text>
+  <line x1="1390" y1="434" x2="1710" y2="434" stroke="#FBBF24" stroke-width="2.8" marker-end="url(#arrowOrange)" />
+  <rect x="1400" y="409" width="300" height="22" rx="6" fill="#131B2A" />
+  <text x="1550" y="425" text-anchor="middle" class="hand" font-size="15.5" font-weight="700" fill="#FBBF24">4. AbortController.abort() cancels #1</text>
+  <line x1="1390" y1="488" x2="1710" y2="488" stroke="#C4B5FD" stroke-width="2.8" marker-end="url(#arrowPurple)" />
+  <rect x="1400" y="463" width="300" height="22" rx="6" fill="#131B2A" />
+  <text x="1550" y="479" text-anchor="middle" class="hand" font-size="15.5" font-weight="700" fill="#C4B5FD">5. Request #2 starts (latestId = 2)</text>
+  <line x1="1710" y1="546" x2="1390" y2="546" stroke="#4ADE80" stroke-width="2.8" marker-end="url(#arrowGreen)" />
+  <rect x="1400" y="521" width="300" height="22" rx="6" fill="#131B2A" />
+  <text x="1550" y="537" text-anchor="middle" class="hand" font-size="15.5" font-weight="700" fill="#4ADE80">6. Response #2 arrives (id === latestId)</text>
+  <line x1="1390" y1="596" x2="1090" y2="596" stroke="#4ADE80" stroke-width="2.8" marker-end="url(#arrowGreen)" />
+  <rect x="1090" y="571" width="300" height="22" rx="6" fill="#131B2A" />
+  <text x="1240" y="587" text-anchor="middle" class="hand" font-size="15.5" font-weight="700" fill="#4ADE80">7. Display correct results + stop spinner</text>
+  <line x1="1710" y1="654" x2="1390" y2="654" stroke="#8B99AE" stroke-width="2.8" stroke-dasharray="7 5" marker-end="url(#arrowInk)" />
+  <rect x="1400" y="629" width="300" height="22" rx="6" fill="#131B2A" />
+  <text x="1550" y="645" text-anchor="middle" class="hand" font-size="15.5" font-weight="700" fill="#8B99AE">8. Late #1 arrives → IGNORED (1 !== 2)</text>
+  <rect x="1032" y="692" width="776" height="42" rx="12" fill="#0E291D" stroke="#4ADE80" stroke-width="1.8" />
+  <text x="1420" y="719" text-anchor="middle" class="mono" font-size="13.5" font-weight="700" fill="#4ADE80">SAFE: Even if a proxy ignores abort(), requestId !== latestId drops stale data.</text>
+  <rect x="65" y="782" width="338" height="142" rx="16" fill="#112240" stroke="#60A5FA" stroke-width="2.4" filter="url(#cardShadow)" />
+  <text x="234" y="818" text-anchor="middle" class="hand" font-size="22" font-weight="700" fill="#60A5FA">Debounce</text>
+  <text x="234" y="850" text-anchor="middle" class="hand" font-size="16" fill="#E8EEF7">120ms timer reduces</text>
+  <text x="234" y="874" text-anchor="middle" class="hand" font-size="16" fill="#E8EEF7">request frequency while</text>
+  <text x="234" y="898" text-anchor="middle" class="hand" font-size="16" fill="#E8EEF7">the user is typing.</text>
+  <rect x="428" y="782" width="338" height="142" rx="16" fill="#2E200B" stroke="#FBBF24" stroke-width="2.4" filter="url(#cardShadow)" />
+  <text x="597" y="818" text-anchor="middle" class="hand" font-size="22" font-weight="700" fill="#FBBF24">AbortController</text>
+  <text x="597" y="850" text-anchor="middle" class="hand" font-size="16" fill="#E8EEF7">Cancels in-flight HTTP</text>
+  <text x="597" y="874" text-anchor="middle" class="hand" font-size="16" fill="#E8EEF7">requests &amp; frees browser</text>
+  <text x="597" y="898" text-anchor="middle" class="hand" font-size="16" fill="#E8EEF7">network sockets early.</text>
+  <rect x="791" y="782" width="338" height="142" rx="16" fill="#21193D" stroke="#C4B5FD" stroke-width="2.4" filter="url(#cardShadow)" />
+  <text x="960" y="818" text-anchor="middle" class="hand" font-size="22" font-weight="700" fill="#C4B5FD">Latest Request ID</text>
+  <text x="960" y="850" text-anchor="middle" class="hand" font-size="16" fill="#E8EEF7">Monotonic ref counter</text>
+  <text x="960" y="874" text-anchor="middle" class="hand" font-size="16" fill="#E8EEF7">blocks stale responses</text>
+  <text x="960" y="898" text-anchor="middle" class="hand" font-size="16" fill="#E8EEF7">from overwriting state.</text>
+  <rect x="1154" y="782" width="338" height="142" rx="16" fill="#0D2B2B" stroke="#2DD4BF" stroke-width="2.4" filter="url(#cardShadow)" />
+  <text x="1323" y="818" text-anchor="middle" class="hand" font-size="22" font-weight="700" fill="#2DD4BF">Loading State</text>
+  <text x="1323" y="850" text-anchor="middle" class="hand" font-size="16" fill="#E8EEF7">Only the active latest</text>
+  <text x="1323" y="874" text-anchor="middle" class="hand" font-size="16" fill="#E8EEF7">request may set or clear</text>
+  <text x="1323" y="898" text-anchor="middle" class="hand" font-size="16" fill="#E8EEF7">the loading indicator.</text>
+  <rect x="1517" y="782" width="338" height="142" rx="16" fill="#0E291D" stroke="#4ADE80" stroke-width="2.4" filter="url(#cardShadow)" />
+  <text x="1686" y="818" text-anchor="middle" class="hand" font-size="22" font-weight="700" fill="#4ADE80">Error Handling</text>
+  <text x="1686" y="850" text-anchor="middle" class="hand" font-size="16" fill="#E8EEF7">Ignore AbortError; clear</text>
+  <text x="1686" y="874" text-anchor="middle" class="hand" font-size="16" fill="#E8EEF7">stale results &amp; jump cards</text>
+  <text x="1686" y="898" text-anchor="middle" class="hand" font-size="16" fill="#E8EEF7">on real API/500 errors.</text>
+
+  <rect x="180" y="952" width="1560" height="72" rx="18" fill="#131B2A" stroke="#E8EEF7" stroke-width="2.8" filter="url(#cardShadow)" />
+  <text x="960" y="997" text-anchor="middle" class="hand" font-size="26" font-weight="700" fill="#E8EEF7">“Debouncing reduces request frequency. Cancellation and request identity protect result correctness.”</text>
+  <text x="960" y="1054" text-anchor="middle" class="mono" font-size="13.5" fill="#8B99AE">Verified in moderndataengineer/src/components/command-palette-modal.tsx · Theme: DARK · 3840×2160</text>
+</svg>
