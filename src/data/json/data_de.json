@@ -912,7 +912,7 @@
     "niche": "",
     "difficulty": "MEDIUM",
     "question": "How do I Know how many Impala Nodes are in my cluster?",
-    "answer": "The Impala statestore keeps track of how many impalad nodes are currently available. You can see this information through the statestore web interface. For example, at the URL http://statestore_host:25010/metrics you might see lines like the following:\n+ statestore.live-backends:3\n+ statestore.live-backends.list:[host1:22000, host1:26000, host2:22000]\nThe number of impalad nodes is the number of list items referring to port 22000, in this case two. (Typically, this number is one less than the number reported by the statestore.live-backends line.) If an impalad node became unavailable or came back after an outage, the information reported on this page would change appropriately.",
+    "answer": "The Impala statestore keeps track of how many impalad nodes are currently available. You can see this information through the statestore web interface. For example, at the URL https://statestore_host:25010/metrics you might see lines like the following:\n+ statestore.live-backends:3\n+ statestore.live-backends.list:[host1:22000, host1:26000, host2:22000]\nThe number of impalad nodes is the number of list items referring to port 22000, in this case two. (Typically, this number is one less than the number reported by the statestore.live-backends line.) If an impalad node became unavailable or came back after an outage, the information reported on this page would change appropriately.",
     "domain": "Databases & SQL",
     "subdomain": ""
   },
@@ -4730,17 +4730,6 @@
     "difficulty": "HARD",
     "question": "What is Catalyst Framework?",
     "answer": "Catalyst framework is a new optimization framework present in Spark SQL. It allows Spark to automatically transform SQL queries by adding new optimizations to build a faster processing system.",
-    "domain": "Big Data",
-    "subdomain": ""
-  },
-  {
-    "id": "scraped-q-422",
-    "source": "General Data Engineering",
-    "category": "Big Data",
-    "niche": "",
-    "difficulty": "MEDIUM",
-    "question": "Which Spark Library allows reliable File Sharing at Memory Speed across different cluster frameworks?",
-    "answer": "Tachyon",
     "domain": "Big Data",
     "subdomain": ""
   },
@@ -13556,17 +13545,6 @@
     "subdomain": ""
   },
   {
-    "id": "scraped-q-1224",
-    "source": "General Data Engineering",
-    "category": "Databases & SQL",
-    "niche": "",
-    "difficulty": "EASY",
-    "question": "What are the various type of snapshots?",
-    "answer": "Simple and Complex.",
-    "domain": "Databases & SQL",
-    "subdomain": ""
-  },
-  {
     "id": "scraped-q-1225",
     "source": "General Data Engineering",
     "category": "Databases & SQL",
@@ -13750,17 +13728,6 @@
     "difficulty": "MEDIUM",
     "question": "What is a Materialized View, and how does it differ from a standard View regarding storage?",
     "answer": "Unlike standard virtual views, a Materialized View physically persists precomputed query result sets on disk. It periodically or incrementally refreshes when underlying base tables change, accelerating BI read queries.",
-    "domain": "Databases & SQL",
-    "subdomain": ""
-  },
-  {
-    "id": "scraped-q-1242",
-    "source": "General Data Engineering",
-    "category": "Databases & SQL",
-    "niche": "",
-    "difficulty": "MEDIUM",
-    "question": "What is trigger associated with the timer?",
-    "answer": "When-timer-expired.",
     "domain": "Databases & SQL",
     "subdomain": ""
   },
@@ -14106,17 +14073,6 @@
     "subdomain": ""
   },
   {
-    "id": "scraped-q-1274",
-    "source": "General Data Engineering",
-    "category": "Databases & SQL",
-    "niche": "",
-    "difficulty": "EASY",
-    "question": "What is the basic data structure that is required for creating an lov?",
-    "answer": "Record Group.",
-    "domain": "Databases & SQL",
-    "subdomain": ""
-  },
-  {
     "id": "scraped-q-1275",
     "source": "General Data Engineering",
     "category": "Databases & SQL",
@@ -14128,17 +14084,6 @@
     "subdomain": ""
   },
   {
-    "id": "scraped-q-1276",
-    "source": "General Data Engineering",
-    "category": "Databases & SQL",
-    "niche": "",
-    "difficulty": "MEDIUM",
-    "question": "Which parameter can be used to set read level consistency across multiple queries?",
-    "answer": "Read only.",
-    "domain": "Databases & SQL",
-    "subdomain": ""
-  },
-  {
     "id": "scraped-q-1277",
     "source": "General Data Engineering",
     "category": "Databases & SQL",
@@ -14146,17 +14091,6 @@
     "difficulty": "MEDIUM",
     "question": "What are the different types of record groups?",
     "answer": "+ Query Record Groups\n+ NonQuery Record Groups\n+ State Record Groups",
-    "domain": "Databases & SQL",
-    "subdomain": ""
-  },
-  {
-    "id": "scraped-q-1278",
-    "source": "General Data Engineering",
-    "category": "Databases & SQL",
-    "niche": "",
-    "difficulty": "MEDIUM",
-    "question": "From which designation is it preferred to send the output to the printed?",
-    "answer": "Previewer.",
     "domain": "Databases & SQL",
     "subdomain": ""
   },
@@ -14392,28 +14326,6 @@
     "subdomain": ""
   },
   {
-    "id": "scraped-q-1300",
-    "source": "General Data Engineering",
-    "category": "Databases & SQL",
-    "niche": "",
-    "difficulty": "MEDIUM",
-    "question": "At least how many set of data must a data model have before a data model can be based on it?",
-    "answer": "Four.",
-    "domain": "Databases & SQL",
-    "subdomain": ""
-  },
-  {
-    "id": "scraped-q-1301",
-    "source": "General Data Engineering",
-    "category": "Databases & SQL",
-    "niche": "",
-    "difficulty": "MEDIUM",
-    "question": "To execute row from being displayed that still use column in the row which property can be used?",
-    "answer": "Format trigger.",
-    "domain": "Databases & SQL",
-    "subdomain": ""
-  },
-  {
     "id": "scraped-q-1302",
     "source": "General Data Engineering",
     "category": "Databases & SQL",
@@ -14443,17 +14355,6 @@
     "difficulty": "MEDIUM",
     "question": "What are the built-ins used for finding object id function?",
     "answer": "+ FIND_GROUP(function)\n+ FIND_COLUMN(function)",
-    "domain": "Databases & SQL",
-    "subdomain": ""
-  },
-  {
-    "id": "scraped-q-1305",
-    "source": "General Data Engineering",
-    "category": "Databases & SQL",
-    "niche": "",
-    "difficulty": "MEDIUM",
-    "question": "Any attempt to navigate programmatically to disabled form in a call_form stack is allowed?",
-    "answer": "False",
     "domain": "Databases & SQL",
     "subdomain": ""
   },
@@ -14498,28 +14399,6 @@
     "difficulty": "MEDIUM",
     "question": "What are the different types of delete details we can establish in master-details?",
     "answer": "+ Cascade\n+ Isolate\n+ Non-isolate",
-    "domain": "Databases & SQL",
-    "subdomain": ""
-  },
-  {
-    "id": "scraped-q-1310",
-    "source": "General Data Engineering",
-    "category": "Databases & SQL",
-    "niche": "",
-    "difficulty": "MEDIUM",
-    "question": "Where is the external query executed at the client or the server?",
-    "answer": "At the server.",
-    "domain": "Databases & SQL",
-    "subdomain": ""
-  },
-  {
-    "id": "scraped-q-1311",
-    "source": "General Data Engineering",
-    "category": "Databases & SQL",
-    "niche": "",
-    "difficulty": "MEDIUM",
-    "question": "Where is a procedure return in an external pl/sql library executed at the client or at the server?",
-    "answer": "At the client.",
     "domain": "Databases & SQL",
     "subdomain": ""
   },
@@ -16493,17 +16372,6 @@
     "subdomain": ""
   },
   {
-    "id": "scraped-q-1491",
-    "source": "General Data Engineering",
-    "category": "ETL & Pipelines",
-    "niche": "",
-    "difficulty": "MEDIUM",
-    "question": "Which technology should be used for interactive Data Querying across multiple dimensions for a decision making for a Dw?",
-    "answer": "MOLAP",
-    "domain": "ETL & Pipelines",
-    "subdomain": ""
-  },
-  {
     "id": "scraped-q-1492",
     "source": "General Data Engineering",
     "category": "ETL & Pipelines",
@@ -16698,17 +16566,6 @@
     "difficulty": "MEDIUM",
     "question": "What are the different modes of Mounting a Database with the Parallel Server?",
     "answer": "Exclusive Mode If the first instance that mounts a database does so in exclusive mode, only that Instance can mount the database. Parallel Mode If the first instance that mounts a database is started in parallel mode, other instances that are started in parallel mode can also mount the database.",
-    "domain": "ETL & Pipelines",
-    "subdomain": ""
-  },
-  {
-    "id": "scraped-q-1510",
-    "source": "General Data Engineering",
-    "category": "ETL & Pipelines",
-    "niche": "",
-    "difficulty": "MEDIUM",
-    "question": "Can Full Backup be performed when the Database is Open?",
-    "answer": "No",
     "domain": "ETL & Pipelines",
     "subdomain": ""
   },
@@ -20548,17 +20405,6 @@
     "difficulty": "MEDIUM",
     "question": "List out few of the applications that make use of multilinked structures?",
     "answer": "Sparse matrix, Index generation.",
-    "domain": "Data Engineering",
-    "subdomain": ""
-  },
-  {
-    "id": "scraped-q-1860",
-    "source": "General Data Engineering",
-    "category": "Data Engineering",
-    "niche": "",
-    "difficulty": "MEDIUM",
-    "question": "What is the type of the algorithm used in solving the 8 queens problem?",
-    "answer": "Backtracking.",
     "domain": "Data Engineering",
     "subdomain": ""
   },
@@ -28274,17 +28120,6 @@
     "subdomain": ""
   },
   {
-    "id": "scraped-q-2562",
-    "source": "General Data Engineering",
-    "category": "Cloud Platforms",
-    "niche": "",
-    "difficulty": "MEDIUM",
-    "question": "Which of the Aws Db Service is a Nosql Database and Serverless and Delivers Consistent singledigit Millisecond Latency at any scale?",
-    "answer": "Amazon DynamoDB.",
-    "domain": "Cloud Platforms",
-    "subdomain": ""
-  },
-  {
     "id": "scraped-q-2563",
     "source": "General Data Engineering",
     "category": "Cloud Platforms",
@@ -29671,17 +29506,6 @@
     "subdomain": ""
   },
   {
-    "id": "scraped-q-2689",
-    "source": "General Data Engineering",
-    "category": "Big Data",
-    "niche": "",
-    "difficulty": "MEDIUM",
-    "question": "Which Object can be used to get the progress of a particular Job?",
-    "answer": "Context",
-    "domain": "Big Data",
-    "subdomain": ""
-  },
-  {
     "id": "scraped-q-2690",
     "source": "General Data Engineering",
     "category": "Big Data",
@@ -29821,17 +29645,6 @@
     "difficulty": "MEDIUM",
     "question": "What happens if number of Reducers are 0?",
     "answer": "In this case the outputs of the map-tasks go directly to the FileSystem, into the output path set by setOutputPath(Path). The framework does not sort the map-outputs before writing them out to the FileSystem.",
-    "domain": "Big Data",
-    "subdomain": ""
-  },
-  {
-    "id": "scraped-q-2703",
-    "source": "General Data Engineering",
-    "category": "Big Data",
-    "niche": "",
-    "difficulty": "MEDIUM",
-    "question": "How many instances of Jobtracker can run on a Hadoop Cluster?",
-    "answer": "Only one",
     "domain": "Big Data",
     "subdomain": ""
   },
@@ -30848,17 +30661,6 @@
     "subdomain": ""
   },
   {
-    "id": "scraped-q-2796",
-    "source": "General Data Engineering",
-    "category": "Cloud Platforms",
-    "niche": "",
-    "difficulty": "MEDIUM",
-    "question": "What are the three Types of Roles in Compute Component in Windows Azure?",
-    "answer": "+ WEB\n+ Worker\n+ VM",
-    "domain": "Cloud Platforms",
-    "subdomain": ""
-  },
-  {
     "id": "scraped-q-2797",
     "source": "General Data Engineering",
     "category": "Cloud Platforms",
@@ -30986,7 +30788,7 @@
     "niche": "",
     "difficulty": "MEDIUM",
     "question": "What is Blob?",
-    "answer": "BLOB stands for Binary Large Object. Blob is file of any type and size.\nThe Azure Blob Storage offers two types of blobs:\n1. Block Blob\n2. Page Blob\nURL format: Blobs are addressable using the following URL format:\nhttp://.blob.aaa.windows.net//",
+    "answer": "BLOB stands for Binary Large Object. Blob is file of any type and size.\nThe Azure Blob Storage offers two types of blobs:\n1. Block Blob\n2. Page Blob\nURL format: Blobs are addressable using the following URL format:\nhttps://.blob.aaa.windows.net//",
     "domain": "Cloud Platforms",
     "subdomain": ""
   },
@@ -31086,17 +30888,6 @@
     "difficulty": "MEDIUM",
     "question": "What is Vm Role in Windows Azure?",
     "answer": "Virtual Machine (VM) roles, now in Beta, enable you to deploy a custom Windows Server 2008 R2 (Enterprise or Standard) image to Windows Azure. You can use the VM role when your application requires a large number of server OS customizations and cannot be automated. The VM Role gives you full control over your application environment and lets you migrate existing applications to the cloud.",
-    "domain": "Cloud Platforms",
-    "subdomain": ""
-  },
-  {
-    "id": "scraped-q-2818",
-    "source": "General Data Engineering",
-    "category": "Cloud Platforms",
-    "niche": "",
-    "difficulty": "MEDIUM",
-    "question": "Apart from dotnet Framework please name other three language framework that can be used to Develop Windows Azure Applications?",
-    "answer": "php, node.js, java",
     "domain": "Cloud Platforms",
     "subdomain": ""
   },
@@ -39973,7 +39764,7 @@
     "niche": "Automated Alerting & Incident Webhooks",
     "difficulty": "MEDIUM",
     "question": "How do you configure an ADF Web Activity to dispatch rich Adaptive Cards to Microsoft Teams or Slack incoming webhooks with dynamic pipeline failure metadata?",
-    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nRelying solely on delayed email alerts for production pipeline failures leads to prolonged mean time to recovery (MTTR). Real-time operational alerting requires pushing actionable incident payloads directly into engineering collaboration channels (Microsoft Teams or Slack).\n\n1. **Web Activity Architecture**:\n   - The ADF **Web Activity** can issue arbitrary HTTP/REST requests (POST, GET, PUT) against external webhooks.\n   - When an activity fails, the Web Activity extracts runtime execution parameters: `@pipeline().Pipeline`, `@pipeline().RunId`, `@pipeline().TriggerTime`, and the root exception `@activity('TargetActivity').error.message`.\n   - The payload is formatted as a Microsoft Teams **Adaptive Card JSON** or Slack **Block Kit JSON** and POSTed to an Incoming Webhook URI.\n\n### Phase 2: Implementation & Production Code Artifacts\nBelow is the ADF Web Activity configuration dispatching a Microsoft Teams Adaptive Card on activity failure:\n\n```json\n{\n  \"name\": \"Send_Teams_Incident_Card\",\n  \"type\": \"WebActivity\",\n  \"dependsOn\": [\n    { \"activity\": \"Copy_Sales_Transactions\", \"dependencyConditions\": [\"Failed\"] }\n  ],\n  \"typeProperties\": {\n    \"url\": \"@pipeline().globalParameters.teams_incident_webhook\",\n    \"method\": \"POST\",\n    \"headers\": {\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"type\": \"message\",\n      \"attachments\": [\n        {\n          \"contentType\": \"application/vnd.microsoft.card.adaptive\",\n          \"content\": {\n            \"$schema\": \"http://adaptivecards.io/schemas/adaptive-card.json\",\n            \"type\": \"AdaptiveCard\",\n            \"version\": \"1.4\",\n            \"body\": [\n              {\n                \"type\": \"TextBlock\",\n                \"text\": \"Production Pipeline Failure Alert\",\n                \"weight\": \"Bolder\",\n                \"size\": \"Medium\",\n                \"color\": \"Attention\"\n              },\n              {\n                \"type\": \"FactSet\",\n                \"facts\": [\n                  { \"title\": \"Pipeline:\", \"value\": \"@{pipeline().Pipeline}\" },\n                  { \"title\": \"Data Factory:\", \"value\": \"@{pipeline().DataFactory}\" },\n                  { \"title\": \"Run ID:\", \"value\": \"@{pipeline().RunId}\" },\n                  { \"title\": \"Failed Activity:\", \"value\": \"Copy_Sales_Transactions\" },\n                  { \"title\": \"Error Message:\", \"value\": \"@{activity('Copy_Sales_Transactions').error.message}\" },\n                  { \"title\": \"Execution Time:\", \"value\": \"@{pipeline().TriggerTime}\" }\n                ]\n              }\n            ],\n            \"actions\": [\n              {\n                \"type\": \"Action.OpenUrl\",\n                \"title\": \"Open Run in Azure Portal\",\n                \"url\": \"@concat('https://adf.azure.com/monitoring/pipelineruns/', pipeline().RunId, '?factory=/subscriptions/', pipeline().globalParameters.subscriptionId, '/resourceGroups/', pipeline().globalParameters.resourceGroup, '/providers/Microsoft.DataFactory/factories/', pipeline().DataFactory)\"\n              }\n            ]\n          }\n        }\n      ]\n    }\n  }\n}\n```\n\n### Phase 3: Production Pitfalls, Anti-Patterns & Failure Modes\n- **Payload String Escaping in Error Messages**: Upstream database error messages often contain raw unescaped double quotes (`\"`), newlines (`\n`), or backslashes (`\\`). Directly interpolating `@activity('...').error.message` into a JSON body without escaping can generate invalid JSON syntax, causing the Web Activity itself to crash with HTTP 400 Bad Request and swallowing the alert! Use string sanitization: `@replace(replace(activity('...').error.message, '\"', '\\\"'), '\n', ' ')`.\n- **Exposing Webhook Keys in Plaintext**: Hardcoding incoming webhook URLs inside pipeline definitions exposes the channel security token. Always retrieve the webhook URL securely via Azure Key Vault using a **Web Activity + Key Vault REST API** or pass it through an AKV-linked service.\n\n### Phase 4: High-Pressure Interview Talking Points\n- *What happens if the Web Activity itself fails?* The pipeline will throw an error on the alert step. To safeguard against this, operational teams configure an Azure Monitor Metric Alert on `PipelineFailedRuns > 0` as a global fallback safety net.",
+    "answer": "### Phase 1: Conceptual Foundation & Core Architecture\nRelying solely on delayed email alerts for production pipeline failures leads to prolonged mean time to recovery (MTTR). Real-time operational alerting requires pushing actionable incident payloads directly into engineering collaboration channels (Microsoft Teams or Slack).\n\n1. **Web Activity Architecture**:\n   - The ADF **Web Activity** can issue arbitrary HTTP/REST requests (POST, GET, PUT) against external webhooks.\n   - When an activity fails, the Web Activity extracts runtime execution parameters: `@pipeline().Pipeline`, `@pipeline().RunId`, `@pipeline().TriggerTime`, and the root exception `@activity('TargetActivity').error.message`.\n   - The payload is formatted as a Microsoft Teams **Adaptive Card JSON** or Slack **Block Kit JSON** and POSTed to an Incoming Webhook URI.\n\n### Phase 2: Implementation & Production Code Artifacts\nBelow is the ADF Web Activity configuration dispatching a Microsoft Teams Adaptive Card on activity failure:\n\n```json\n{\n  \"name\": \"Send_Teams_Incident_Card\",\n  \"type\": \"WebActivity\",\n  \"dependsOn\": [\n    { \"activity\": \"Copy_Sales_Transactions\", \"dependencyConditions\": [\"Failed\"] }\n  ],\n  \"typeProperties\": {\n    \"url\": \"@pipeline().globalParameters.teams_incident_webhook\",\n    \"method\": \"POST\",\n    \"headers\": {\n      \"Content-Type\": \"application/json\"\n    },\n    \"body\": {\n      \"type\": \"message\",\n      \"attachments\": [\n        {\n          \"contentType\": \"application/vnd.microsoft.card.adaptive\",\n          \"content\": {\n            \"$schema\": \"https://adaptivecards.io/schemas/adaptive-card.json\",\n            \"type\": \"AdaptiveCard\",\n            \"version\": \"1.4\",\n            \"body\": [\n              {\n                \"type\": \"TextBlock\",\n                \"text\": \"Production Pipeline Failure Alert\",\n                \"weight\": \"Bolder\",\n                \"size\": \"Medium\",\n                \"color\": \"Attention\"\n              },\n              {\n                \"type\": \"FactSet\",\n                \"facts\": [\n                  { \"title\": \"Pipeline:\", \"value\": \"@{pipeline().Pipeline}\" },\n                  { \"title\": \"Data Factory:\", \"value\": \"@{pipeline().DataFactory}\" },\n                  { \"title\": \"Run ID:\", \"value\": \"@{pipeline().RunId}\" },\n                  { \"title\": \"Failed Activity:\", \"value\": \"Copy_Sales_Transactions\" },\n                  { \"title\": \"Error Message:\", \"value\": \"@{activity('Copy_Sales_Transactions').error.message}\" },\n                  { \"title\": \"Execution Time:\", \"value\": \"@{pipeline().TriggerTime}\" }\n                ]\n              }\n            ],\n            \"actions\": [\n              {\n                \"type\": \"Action.OpenUrl\",\n                \"title\": \"Open Run in Azure Portal\",\n                \"url\": \"@concat('https://adf.azure.com/monitoring/pipelineruns/', pipeline().RunId, '?factory=/subscriptions/', pipeline().globalParameters.subscriptionId, '/resourceGroups/', pipeline().globalParameters.resourceGroup, '/providers/Microsoft.DataFactory/factories/', pipeline().DataFactory)\"\n              }\n            ]\n          }\n        }\n      ]\n    }\n  }\n}\n```\n\n### Phase 3: Production Pitfalls, Anti-Patterns & Failure Modes\n- **Payload String Escaping in Error Messages**: Upstream database error messages often contain raw unescaped double quotes (`\"`), newlines (`\n`), or backslashes (`\\`). Directly interpolating `@activity('...').error.message` into a JSON body without escaping can generate invalid JSON syntax, causing the Web Activity itself to crash with HTTP 400 Bad Request and swallowing the alert! Use string sanitization: `@replace(replace(activity('...').error.message, '\"', '\\\"'), '\n', ' ')`.\n- **Exposing Webhook Keys in Plaintext**: Hardcoding incoming webhook URLs inside pipeline definitions exposes the channel security token. Always retrieve the webhook URL securely via Azure Key Vault using a **Web Activity + Key Vault REST API** or pass it through an AKV-linked service.\n\n### Phase 4: High-Pressure Interview Talking Points\n- *What happens if the Web Activity itself fails?* The pipeline will throw an error on the alert step. To safeguard against this, operational teams configure an Azure Monitor Metric Alert on `PipelineFailedRuns > 0` as a global fallback safety net.",
     "domain": "Compute & Orchestration",
     "subdomain": "Azure Data Factory"
   },
@@ -40508,7 +40299,7 @@
   },
   {
     "id": "de-spark-wave-math-sizing-006",
-    "source": "DataEngineerWiki Spark Mastery",
+    "source": "Spark & Databricks Engineering",
     "category": "Spark & Databricks Performance",
     "niche": "Cluster Wave-Sizing Math",
     "difficulty": "HARD",
@@ -40526,7 +40317,7 @@
   },
   {
     "id": "de-delta-deletion-vectors-merge-008",
-    "source": "DataEngineerWiki Spark Mastery",
+    "source": "Spark & Databricks Engineering",
     "category": "Delta Lake & Storage",
     "niche": "Deletion Vectors & Write Amplification",
     "difficulty": "MEDIUM",
@@ -40598,7 +40389,7 @@
   },
   {
     "id": "de-spark-autoloader-checkpoint-016",
-    "source": "DataEngineerWiki Spark Mastery",
+    "source": "Spark & Databricks Engineering",
     "category": "Spark & Databricks Performance",
     "niche": "Auto Loader & Schema Evolution",
     "difficulty": "HARD",
@@ -40607,7 +40398,7 @@
   },
   {
     "id": "de-spark-liquid-clustering-migration-017",
-    "source": "DataEngineerWiki Spark Mastery",
+    "source": "Spark & Databricks Engineering",
     "category": "Delta Lake & Storage",
     "niche": "Liquid Clustering vs Z-Ordering",
     "difficulty": "HARD",
@@ -40616,7 +40407,7 @@
   },
   {
     "id": "de-spark-photon-finops-018",
-    "source": "DataEngineerWiki Spark Mastery",
+    "source": "Spark & Databricks Engineering",
     "category": "Spark & Databricks Performance",
     "niche": "Photon Cost Break-Even FinOps",
     "difficulty": "HARD",

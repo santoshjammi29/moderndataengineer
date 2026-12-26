@@ -83,7 +83,7 @@ export const REPOSITORIES: ProjectRepository[] = [
   {
     slug: "pyspark-knowledge-base",
     name: "data-engineering-handbook/pyspark/knowledge_base",
-    title: "DataEngineerWiki Spark & Databricks Knowledge Base",
+    title: "Spark & Databricks Knowledge Base",
     description:
       "6 structured diagnostic guides synthesized from 78 Spark & Databricks lessons covering cluster wave math, skew & memory triage, Delta MERGE Deletion Vectors, Liquid Clustering, Auto Loader, and Photon FinOps.",
     category: "Handbooks",

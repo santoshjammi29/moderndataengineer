@@ -1817,7 +1817,7 @@ CREATE OR REPLACE RESOURCE MONITOR monthly_cap
                   {/* Cross-Repository Link */}
                   <div className="pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
                     <a
-                      href="https://github.com/afaqueahmad7117/spark-experiments/blob/main/spark/1_data_skew/3_solving_data_skew_aqe_broadcast.ipynb"
+                      href="https://github.com/santoshjammi29/data-engineering-handbook/tree/main/pyspark/experiments"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-purple-600 dark:text-purple-400 e-ink:text-[#111111] hover:underline font-medium"

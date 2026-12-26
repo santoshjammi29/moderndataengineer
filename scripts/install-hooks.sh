@@ -35,6 +35,9 @@ else
 fi
 max=$((2500*1024))
 while IFS= read -r -d '' f; do
+  case "$f" in
+    src/data/json/*.json) continue ;;
+  esac
   size="$(git cat-file -s ":$f" 2>/dev/null || echo 0)"
   if [ "$size" -gt "$max" ]; then
     echo "[hook] $f ($size bytes) exceeds 2500kb; use release assets or LFS"

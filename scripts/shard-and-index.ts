@@ -665,6 +665,8 @@ function run() {
     for (const stale of [
       path.join(publicArtifactsDir, 'blueprints'),
       path.join(publicArtifactsDir, 'cheat-sheets', 'images'),
+      path.join(publicArtifactsDir, 'index'),
+      path.join(publicArtifactsDir, 'shards'),
     ]) {
       if (fs.existsSync(stale)) fs.rmSync(stale, { recursive: true, force: true });
     }

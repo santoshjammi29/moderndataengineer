@@ -77,7 +77,7 @@ describe("8-Stage Learning Journey Data & Generator Verification", () => {
 
     // Experiment stage has simulator and notebook links
     expect(journey.stages.experiment.simulatorUrl).toBe("/modern-stack#simulators");
-    expect(journey.stages.experiment.notebookUrl).toContain("3_solving_data_skew_aqe_broadcast.ipynb");
+    expect(journey.stages.experiment.notebookUrl).toContain("santoshjammi29/data-engineering-handbook");
 
     // Break stage contains failure exception
     expect(journey.stages.break.failureScenario).toBeDefined();
