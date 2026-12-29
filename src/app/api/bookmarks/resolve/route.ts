@@ -55,11 +55,20 @@ export async function POST(request: Request) {
     const idSet = new Set(ids.map((x: string) => x.trim()));
     const resolved: Array<{ id: string; title: string; type: string; href: string }> = [];
 
+    const idList = Array.from(idSet);
+    const hasAmbiguousId = idList.some(
+      (id) => !/^(qa-|arch-|concept-|diagram-|code-)/.test(id)
+    );
+    const needsConcepts = hasAmbiguousId || idList.some((id) => id.startsWith("concept-"));
+    const needsQuestions = hasAmbiguousId || idList.some((id) => id.startsWith("qa-"));
+    const needsArch = hasAmbiguousId || idList.some((id) => id.startsWith("arch-"));
+    const needsCode = hasAmbiguousId || idList.some((id) => id.startsWith("code-"));
+
     const [concepts, questions, arch, code] = await Promise.all([
-      serverlessDb.getConcepts(),
-      getAllQuestions(),
-      getAllArchitectureScenarios(),
-      serverlessDb.getCodePractice(),
+      needsConcepts ? serverlessDb.getConcepts() : Promise.resolve([]),
+      needsQuestions ? getAllQuestions() : Promise.resolve([]),
+      needsArch ? getAllArchitectureScenarios() : Promise.resolve([]),
+      needsCode ? serverlessDb.getCodePractice() : Promise.resolve(null),
     ]);
 
     const conceptById = new Map(concepts.map((c) => [c.id, c]));

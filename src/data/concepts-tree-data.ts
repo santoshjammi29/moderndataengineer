@@ -698,6 +698,23 @@ export const EXPLICIT_CONCEPT_TOPIC_MAP: Record<string, { domainId: string; topi
   "pbi-row-context": { domainId: "power-bi", topicId: "pbi-dax-context" },
   "pbi-calculate": { domainId: "power-bi", topicId: "pbi-dax-context" },
   "pbi-star-schema": { domainId: "power-bi", topicId: "pbi-storage-vertipaq" },
+
+  // AI & LLM Engineering (360° Interview Playbook -> Modern Lakehouse AI Serving)
+  "ai-eng-kv-cache": { domainId: "modern-lakehouse", topicId: "mod-governance-ai" },
+  "ai-eng-prompt-caching": { domainId: "modern-lakehouse", topicId: "mod-governance-ai" },
+  "ai-eng-semantic-caching": { domainId: "modern-lakehouse", topicId: "mod-governance-ai" },
+  "ai-eng-speculative-decoding": { domainId: "modern-lakehouse", topicId: "mod-governance-ai" },
+  "ai-eng-context-window-vs-effective-context": { domainId: "modern-lakehouse", topicId: "mod-governance-ai" },
+  "ai-eng-hybrid-search-bm25-vectors": { domainId: "modern-lakehouse", topicId: "mod-governance-ai" },
+  "ai-eng-reranking": { domainId: "modern-lakehouse", topicId: "mod-governance-ai" },
+  "ai-eng-structured-outputs": { domainId: "modern-lakehouse", topicId: "mod-governance-ai" },
+  "ai-eng-tool-calling": { domainId: "modern-lakehouse", topicId: "mod-governance-ai" },
+  "ai-eng-llm-as-a-judge": { domainId: "modern-lakehouse", topicId: "mod-governance-ai" },
+  "ai-eng-eval-sets": { domainId: "modern-lakehouse", topicId: "mod-governance-ai" },
+  "ai-eng-guardrails": { domainId: "modern-lakehouse", topicId: "mod-governance-ai" },
+  "ai-eng-prompt-injection": { domainId: "modern-lakehouse", topicId: "mod-governance-ai" },
+  "ai-eng-token-budgets": { domainId: "modern-lakehouse", topicId: "mod-governance-ai" },
+  "ai-eng-model-routing": { domainId: "modern-lakehouse", topicId: "mod-governance-ai" },
 };
 
 // ============================================================================

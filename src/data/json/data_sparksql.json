@@ -46,12 +46,6 @@
     "use_case": "Paired Spark SQL counterpart for the flagship CDC deduplication sequence.",
     "sources": [
       {
-        "title": "Why does df.limit keep changing in PySpark? (Unstable ordering)",
-        "url": "https://stackoverflow.com/questions/37147032/why-does-df-limit-keep-changing-in-pyspark",
-        "publisher": "Stack Overflow",
-        "evidenceType": "community-issue"
-      },
-      {
         "title": "row_number ranking window function",
         "url": "https://docs.databricks.com/gcp/en/sql/language-manual/functions/row_number",
         "publisher": "Databricks Documentation",
@@ -267,15 +261,7 @@
     "notes": [
       "Always include a unique tie-breaker column in ORDER BY before LIMIT."
     ],
-    "use_case": "Reproducible pagination, QA sampling, and interview debugging.",
-    "sources": [
-      {
-        "title": "Why does df.limit keep changing in PySpark?",
-        "url": "https://stackoverflow.com/questions/37147032/why-does-df-limit-keep-changing-in-pyspark",
-        "publisher": "Stack Overflow",
-        "evidenceType": "community-issue"
-      }
-    ]
+    "use_case": "Reproducible pagination, QA sampling, and interview debugging."
   },
   {
     "id": "beg_001",

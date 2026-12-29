@@ -88,5 +88,23 @@
     "savings": "85% Egress Cost Reduction & Sub-Second Query Acceleration",
     "summary": "Querying petabyte-scale data lakes residing in AWS S3 or Azure ADLS Gen2 from BigQuery traditionally required expensive cross-cloud network transfers and high egress bandwidth charges. BigQuery BigLake establishes a secure, zero-copy connection using BigQuery Omni and federated external tables. Enabling metadata caching on BigLake tables caches Parquet file partition schemas and row group statistics locally in BigQuery, accelerating query planning by 10x and cutting scan fees on unchanged files. Unit Math: 50k events/s (4.32B events/day = 3.456 TB/day) on continuous sub-second cluster vs 60s micro-batch cuts compute ~45% (~$0.04 per million events vs ~$0.073). Trade-off: freshness shifts from 2s to ~75s (still well inside a 2-minute SLA).",
     "code": "-- Configure BigLake External Table with automated metadata caching\nCREATE EXTERNAL TABLE `analytics.s3_lake_orders`\nWITH CONNECTION `us-east-1.aws_s3_connection`\nOPTIONS (\n  format = 'PARQUET',\n  uris = ['s3://corp-lake-bucket/silver/orders/*.parquet'],\n  enable_refresh = TRUE,\n  refresh_interval_minutes = 30,\n  max_staleness = INTERVAL 1 HOUR\n);"
+  },
+  {
+    "title": "LLM Prompt Caching: Static-First Prefix Ordering",
+    "savings": "40% – 75% input token cost & TTFT",
+    "summary": "Place immutable system instructions, deterministically sorted tool schemas, and shared reference docs strictly ahead of dynamic timestamps, user metadata, and retrieved chunks so repeated calls hit cached KV blocks.",
+    "code": "# WRONG: timestamp at index 0 busts every cache key\nsystem_bad = f\"Now: {now_iso()}\\n{STATIC_RULES}\"\n\n# RIGHT: immutable prefix first, dynamic tail last\nmessages = [\n    {\"role\": \"system\", \"content\": STATIC_RULES, \"cache_control\": {\"type\": \"ephemeral\"}},\n    {\"role\": \"user\", \"content\": f\"Timestamp: {now_iso()}\\nChunks: {top_k}\\nQ: {query}\"}\n]\n# Monitor: cache_read_input_tokens / total_input_tokens >= 0.70"
+  },
+  {
+    "title": "Model Routing & Deterministic Cascading",
+    "savings": "60% – 85% blended token spend",
+    "summary": "Route simple classification, extraction, and FAQ turns to a small fast model (5-15x cheaper) and cascade hard SQL/JSON turns through deterministic AST/schema validation, escalating only failures to a frontier model.",
+    "code": "def route_and_execute(query: str, schema):\n    draft = call_model(\"small-fast\", query, response_format=schema, max_tokens=512)\n    if passes_deterministic_checks(draft):  # Pydantic / SQL AST / EXPLAIN\n        return draft\n    # Escalate only failures to frontier model\n    return call_model(\"frontier\", query, response_format=schema, max_tokens=1024)"
+  },
+  {
+    "title": "Hybrid Reranking + Hard Token Budgets",
+    "savings": "35% – 60% prompt tokens & lower p95 TTFT",
+    "summary": "Replace dumping top-25 raw chunks into the prompt with BM25+vector RRF (top-50) reranked down to the sharpest 6 chunks, paired with explicit input, reasoning, output, and loop token caps.",
+    "code": "BUDGET = {\"max_input\": 6000, \"max_reasoning\": 1024, \"max_output\": 800, \"max_steps\": 4}\ncandidates = rrf_fuse(bm25_top50, vector_top50, k=60)\ntop_chunks = cross_encoder_rerank(query, candidates, top_k=6)\npacked = compact_to_budget(top_chunks, limit=BUDGET[\"max_input\"])"
   }
 ]

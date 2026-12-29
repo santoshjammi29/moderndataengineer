@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { edgeCache, getEdgeCacheMode } from "@/lib/redis";
+import { edgeCache } from "@/lib/redis";
 import { readBoundedJson } from "@/lib/request-body";
 import { auth } from "@clerk/nextjs/server";
 import { z } from "zod";
@@ -35,10 +35,21 @@ interface StoredProgressRecord {
   updatedAt: string;
 }
 
+// Constant-time hex digest comparison (runtime-agnostic for Node.js & Cloudflare Workers)
+function timingSafeEqualHex(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
 // Compute deterministic SHA-256 hash for token verification
 async function hashSecretToken(token: string): Promise<string> {
   const encoder = new TextEncoder();
-  const data = encoder.encode(`salt_dataprep_progress_${token}`);
+  const pepper = process.env.PROGRESS_TOKEN_PEPPER || "salt_dataprep_progress_";
+  const data = encoder.encode(`${pepper}${token}`);
   const hashBuffer = await crypto.subtle.digest("SHA-256", data);
   const hashArray = Array.from(new Uint8Array(hashBuffer));
   return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -147,7 +158,7 @@ export async function GET(request: Request) {
         );
       }
       const providedHash = await hashSecretToken(bearerToken);
-      if (providedHash !== record.ownerTokenHash) {
+      if (!timingSafeEqualHex(providedHash, record.ownerTokenHash)) {
         return progressJson(
           { success: false, error: "Forbidden: Invalid authorization token for this userId." },
           403
@@ -222,13 +233,26 @@ export async function POST(request: Request) {
 
     if (existingRaw && typeof existingRaw === "object") {
       const existing = existingRaw as StoredProgressRecord;
+      const hasValidOwnership = Boolean(existing.clerkUserId || existing.ownerTokenHash);
+      if (!hasValidOwnership) {
+        return progressJson(
+          {
+            success: false,
+            error: "Forbidden: Unverified progress record requires owner authentication update.",
+          },
+          403
+        );
+      }
       if (existing.clerkUserId && existing.clerkUserId !== clerkUserId) {
         return progressJson(
           { success: false, error: "Forbidden: You do not own this progress record." },
           403
         );
       }
-      if (existing.ownerTokenHash && tokenHashToStore && existing.ownerTokenHash !== tokenHashToStore) {
+      if (
+        existing.ownerTokenHash &&
+        (!tokenHashToStore || !timingSafeEqualHex(tokenHashToStore, existing.ownerTokenHash))
+      ) {
         return progressJson(
           { success: false, error: "Forbidden: Invalid authorization token for this userId." },
           403
@@ -251,7 +275,6 @@ export async function POST(request: Request) {
         success: true,
         syncedAt: recordToStore.updatedAt,
         userId: effectiveUserId,
-        storageMode: getEdgeCacheMode(),
       },
       200,
       { "X-Edge-Sync-Latency": `${Date.now() - startTime}ms` }
@@ -279,17 +302,33 @@ export async function DELETE(request: Request) {
         401
       );
     }
+    if (effectiveUserId.length < 3 || effectiveUserId.length > 128) {
+      return progressJson(
+        { success: false, error: "Valid userId parameter (3–128 chars) is required." },
+        400
+      );
+    }
 
     const cacheKey = `user_progress:${effectiveUserId}`;
     const existingRaw = await edgeCache.get(cacheKey);
     if (existingRaw && typeof existingRaw === "object") {
       const existing = existingRaw as StoredProgressRecord;
+      const hasValidOwnership = Boolean(existing.clerkUserId || existing.ownerTokenHash);
+      if (!hasValidOwnership) {
+        return progressJson(
+          {
+            success: false,
+            error: "Forbidden: Unverified progress record requires owner authentication update.",
+          },
+          403
+        );
+      }
       if (existing.clerkUserId && existing.clerkUserId !== clerkUserId) {
         return progressJson({ success: false, error: "Forbidden." }, 403);
       }
       if (existing.ownerTokenHash) {
         const tokenHash = bearerToken ? await hashSecretToken(bearerToken) : undefined;
-        if (!tokenHash || existing.ownerTokenHash !== tokenHash) {
+        if (!tokenHash || !timingSafeEqualHex(tokenHash, existing.ownerTokenHash)) {
           return progressJson({ success: false, error: "Forbidden." }, 403);
         }
       }
@@ -299,7 +338,6 @@ export async function DELETE(request: Request) {
     return progressJson({
       success: true,
       deleted: true,
-      storageMode: getEdgeCacheMode(),
     });
   } catch (error) {
     console.error("[progress/DELETE] Internal error:", error);

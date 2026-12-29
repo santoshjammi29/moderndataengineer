@@ -64,12 +64,6 @@
     },
     "sources": [
       {
-        "title": "Why does df.limit keep changing in PySpark? (Unstable ordering)",
-        "url": "https://stackoverflow.com/questions/37147032/why-does-df-limit-keep-changing-in-pyspark",
-        "publisher": "Stack Overflow",
-        "evidenceType": "community-issue"
-      },
-      {
         "title": "row_number ranking window function",
         "url": "https://docs.databricks.com/gcp/en/sql/language-manual/functions/row_number",
         "publisher": "Databricks Documentation",

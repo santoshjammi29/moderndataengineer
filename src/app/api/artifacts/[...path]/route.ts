@@ -66,6 +66,7 @@ export async function GET(
     return NextResponse.json({ error: 'Artifact path is required' }, { status: 400 });
   }
 
+  const decodedSegments: string[] = [];
   for (const segment of pathSegments) {
     let decoded: string;
     try {
@@ -84,9 +85,10 @@ export async function GET(
     ) {
       return NextResponse.json({ error: 'Path traversal attempt detected' }, { status: 400 });
     }
+    decodedSegments.push(decoded);
   }
 
-  const normalizedKey = path.posix.normalize(pathSegments.join('/'));
+  const normalizedKey = path.posix.normalize(decodedSegments.join('/'));
   if (normalizedKey.startsWith('..') || path.posix.isAbsolute(normalizedKey)) {
     return NextResponse.json({ error: 'Path traversal attempt detected' }, { status: 400 });
   }
@@ -94,11 +96,16 @@ export async function GET(
     return NextResponse.json({ error: 'Not found' }, { status: 404 });
   }
 
+  // Normalize Cache API key without query string so ?cb=<rand> cannot bust cache or amplify R2 reads
+  const cacheKeyUrl = new URL(request.url);
+  cacheKeyUrl.search = '';
+  const cacheKey = cacheKeyUrl.toString();
+
   // 1. Edge Cache: Check Cloudflare Cache API first to eliminate Worker & R2 Class B reads
   const cache = typeof caches !== 'undefined' && (caches as any).default ? ((caches as any).default as Cache) : null;
   if (cache) {
     try {
-      const cachedResponse = await cache.match(request.url);
+      const cachedResponse = await cache.match(cacheKey);
       if (cachedResponse) {
         const response = new NextResponse(cachedResponse.body, cachedResponse);
         setCorsHeaders(response.headers, request);
@@ -138,7 +145,7 @@ export async function GET(
         if (cache && cloudflareContext?.ctx?.waitUntil) {
           const toCache = response.clone();
           stripCorsHeaders(toCache.headers);
-          cloudflareContext.ctx.waitUntil(cache.put(request.url, toCache));
+          cloudflareContext.ctx.waitUntil(cache.put(cacheKey, toCache));
         }
         return response;
       }
@@ -163,7 +170,7 @@ export async function GET(
         if (cache && cloudflareContext?.ctx?.waitUntil) {
           const toCache = response.clone();
           stripCorsHeaders(toCache.headers);
-          cloudflareContext.ctx.waitUntil(cache.put(request.url, toCache));
+          cloudflareContext.ctx.waitUntil(cache.put(cacheKey, toCache));
         }
         return response;
       }
@@ -188,7 +195,12 @@ export async function GET(
     }
 
     if (fs.existsSync(candidatePath) && fs.statSync(candidatePath).isFile()) {
-      const fileBuffer = fs.readFileSync(candidatePath);
+      const realBase = fs.realpathSync(baseDir);
+      const realCandidate = fs.realpathSync(candidatePath);
+      if (!realCandidate.startsWith(realBase + path.sep)) {
+        return NextResponse.json({ error: 'Path traversal attempt detected' }, { status: 400 });
+      }
+      const fileBuffer = fs.readFileSync(realCandidate);
       const headers = new Headers();
       setCorsHeaders(headers, request);
 

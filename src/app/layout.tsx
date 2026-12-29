@@ -273,7 +273,7 @@ export default function RootLayout({
                       "@type": "SearchAction",
                       "target": {
                         "@type": "EntryPoint",
-                        "urlTemplate": `${CANONICAL_SITE_URL}/concepts?search={search_term_string}`,
+                        "urlTemplate": `${CANONICAL_SITE_URL}/search-topics?q={search_term_string}`,
                       },
                       "query-input": "required name=search_term_string",
                     },
@@ -313,7 +313,7 @@ export default function RootLayout({
                     ],
                   },
                 ],
-              }),
+              }).replace(/</g, "\\u003c"),
             }}
           />
           </TextSizeProvider>

@@ -5863,5 +5863,145 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
       "Column-level RBAC enforced via Trino Ranger/OPA or serving-layer views"
     ],
     "docLink": "https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/mergetree"
+  },
+  {
+    "id": "system-design-scaling-and-core-primitives",
+    "title": "System Design: Scaling & Core Primitives",
+    "subtitle": "Zero-to-Millions Scaling Path, Rate Limiter Algorithms, Consistent Hashing Rings & 64-bit Snowflake IDs",
+    "category": "Data Modeling & Architecture",
+    "image": "/diagrams/system_design_scaling_and_core_primitives.webp",
+    "tags": [
+      "System Design",
+      "Rate Limiter",
+      "Consistent Hashing",
+      "Snowflake ID",
+      "Scaling",
+      "Redis"
+    ],
+    "description": "4-panel hand-drawn whiteboard covering foundational system design primitives from liquidslr/system-design-notes (Chapters 01, 04, 05, and 07): scaling from a single box to sharded clusters, 5 rate-limiting strategies, virtual-node hash rings, and 64-bit k-sorted Snowflake IDs.",
+    "architectNotes": "Decouple compute from state first, enforce rate limits atomically with Redis Lua scripts, use virtual nodes on consistent hash rings to prevent cache thundering herds, and guard Snowflake nodes against NTP clock rollbacks.",
+    "keyPoints": [
+      "Scale 0 -> Millions (Ch 01): Separate web tier from DB, add DNS/CDN, load balancers, stateless compute, Redis cache, read replicas, and shards.",
+      "Rate Limiter (Ch 04): Token Bucket allows bursts, Leaking Bucket smooths outflow, and Sliding Window Counter delivers low-memory rolling accuracy via Redis Lua.",
+      "Consistent Hashing (Ch 05): Virtual nodes shrink key-range skew and move only ~K/N keys when nodes join or fail.",
+      "Snowflake 64-bit ID (Ch 07): Packs 1 sign + 41 ms timestamp + 5 DC + 5 node + 12 seq bits (4,096 IDs/ms/node, k-sorted and B-tree friendly)."
+    ],
+    "personaBreakdown": {
+      "architect": "Orders scaling investments by bottleneck and establishes retry/rate-limit guardrails before sharding.",
+      "seniorDe": "Implements atomic Redis Lua counters, virtual-node ring rebalancing, and NTP drift checks on Snowflake workers.",
+      "dataEngineer": "Maps consistent hashing to Spark shuffle skew mitigation and Snowflake IDs to coordinator-free surrogate keys.",
+      "steward": "Audits 429 rate-limit telemetry and quota fairness across multi-tenant API consumers.",
+      "businessAnalyst": "Benefits from predictable API uptime and low-latency reads during traffic spikes."
+    },
+    "technicalMechanisms": [
+      "Redis atomic Lua sliding window counter evaluation",
+      "Clockwise virtual-node lookup on a 2^32 consistent hash ring",
+      "64-bit bit-packed Snowflake ID generation without central DB locks"
+    ],
+    "failureModesAndTriage": [
+      "2x Boundary Burst on Fixed Window: Switch to Token Bucket or Sliding Window Counter.",
+      "Snowflake Clock Rollback: Pause ID emission or raise an alert until NTP catches up to prevent duplicate keys."
+    ],
+    "governanceAndCompliance": [
+      "Per-tenant quota policies prevent noisy-neighbor outages",
+      "Explicit HTTP 429 Retry-After headers enforce predictable client backoff"
+    ],
+    "docLink": "https://github.com/liquidslr/system-design-notes"
+  },
+  {
+    "id": "system-design-s3-object-storage-internals",
+    "title": "S3-like Object Storage: Metadata vs Data Plane",
+    "subtitle": "Strongly Consistent Key/Version Metadata Separated from Immutable Erasure-Coded Chunk Storage & Async GC",
+    "category": "Storage Engine",
+    "image": "/diagrams/system_design_s3_object_storage_internals.webp",
+    "tags": [
+      "System Design",
+      "Object Storage",
+      "S3",
+      "ADLS",
+      "R2",
+      "Garbage Collection",
+      "Lakehouse"
+    ],
+    "description": "Hand-drawn architecture schematic of an S3-like object store (liquidslr/system-design-notes Ch 24) showing independent scaling of strongly consistent object metadata (prefix LIST, versioning, tombstones) and immutable chunk storage (replication/erasure coding, checksums) with asynchronous garbage collection.",
+    "architectNotes": "Never delete physical chunks synchronously on client DELETE. Stream bytes to the data store first, commit the version pointer atomically in metadata, and let async GC reclaim tombstoned or aborted multipart chunks—the exact principle behind S3/ADLS/R2 + Delta/Iceberg logs.",
+    "keyPoints": [
+      "Independent Scaling: Metadata handles high-QPS prefix LIST, ACLs, and version pointers; data nodes optimize sequential large-blob throughput.",
+      "Atomic PUT Flow: 1) Stream immutable chunks (C1, C2, C3) to Data Store -> 2) Commit version pointer atomically in Metadata Store.",
+      "Safe DELETE Lifecycle: Write a metadata tombstone first; Async Garbage Collector reclaims orphaned chunks and failed multipart uploads later.",
+      "Lakehouse Parity: Mirrors modern cloud data lakes (S3 / ADLS Gen2 / R2 bytes + Delta Log / Iceberg metadata / Unity Catalog)."
+    ],
+    "personaBreakdown": {
+      "architect": "Separates control/metadata consistency from blob durability and erasure-coding cost tiers.",
+      "seniorDe": "Designs atomic two-phase commit pointers, multipart uploads, and orphan-safe GC sweeps.",
+      "dataEngineer": "Understands why Delta/Iceberg VACUUM mirrors object-store async garbage collection.",
+      "steward": "Enforces IAM, bucket policies, versioning, and retention/legal-hold rules in the metadata plane.",
+      "businessAnalyst": "Gets reliable, versioned datasets without partial-write corruption during concurrent refreshes."
+    },
+    "technicalMechanisms": [
+      "Strong-consistency metadata index keyed by (bucket, object_key, version_id)",
+      "Immutable chunk blocks protected by checksums, 3x replication, or erasure coding",
+      "Asynchronous mark-and-sweep garbage collection for unreferenced chunks"
+    ],
+    "failureModesAndTriage": [
+      "Storage Bill Creep After Deletes: Check async GC backlog and aborted multipart upload lifecycle policies.",
+      "Slow Prefix LIST Calls: Partition metadata indexes by bucket/prefix hash rather than scanning chunk nodes."
+    ],
+    "governanceAndCompliance": [
+      "Object versioning supports point-in-time recovery and ransomware rollback",
+      "IAM validation occurs centrally in the API & Auth Service before routing metadata or bytes"
+    ],
+    "docLink": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+  },
+  {
+    "id": "ai-rag-inference-evals-360-architecture",
+    "title": "AI + Data 360° Production Architecture",
+    "subtitle": "Hybrid RAG, ACL Pushdown, Inference FinOps (KV/Prompt/Semantic Caching, Speculative Decoding), Evals & Injection Defense",
+    "category": "Data Modeling & Architecture",
+    "image": "/diagrams/ai_rag_inference_evals_360_architecture.webp",
+    "tags": [
+      "AI Engineering",
+      "Hybrid RAG",
+      "BM25",
+      "Reranking",
+      "KV Cache",
+      "Prompt Caching",
+      "Speculative Decoding",
+      "Model Routing",
+      "LLM-as-a-Judge",
+      "Prompt Injection",
+      "Unity Catalog"
+    ],
+    "description": "End-to-end 4-plane Staff-level AI + Data architecture connecting a governed Lakehouse Medallion data plane (Bronze/Silver/Gold + Delta CDF) to two-stage hybrid retrieval (ACL pushdown + BM25 + ANN + RRF + cross-encoder reranking), an inference FinOps gateway (token budgets, tenant-scoped semantic cache, static-first prompt caching, KV/PagedAttention, speculative decoding, model routing, structured outputs, least-privilege tool calling), and a layered evals and security control plane.",
+    "architectNotes": "Production AI failures are overwhelmingly data, permission, cost, and evaluation failures — not prompt failures. Enforce ACLs inside the retrieval query under caller identity (never post-LLM), treat the context window like L1 cache rather than a data lake, order prompts static-first for 40-75% prefix-cache savings, keep deterministic checks (<5ms) ahead of LLM judges, and defend against indirect prompt injection architecturally with privilege separation and HITL gates.",
+    "keyPoints": [
+      "Data Plane (Lakehouse): Persist parsed, PII-redacted, sha256-hashed Silver chunks separately from Bronze OCR; sync incrementally via Delta CDF with tombstones to eliminate zombie chunks.",
+      "Retrieval & Context: Push down IAM/SCIM ACL pre-filters before BM25 + dense vector hybrid search; fuse with RRF (k=60) and rerank top 50-100 down to 5-8 sharp chunks.",
+      "Inference & FinOps: Pair static-first prompt caching and tenant-scoped semantic caching with hard token budgets, model routing/cascading, PagedAttention KV sizing, and lossless speculative decoding.",
+      "Control & Tooling: Constrained decoding enforces JSON syntax (never truth); wrap every tool call in RBAC, timeouts, idempotency keys, payload truncation, and max step limits.",
+      "Evals & Security: Separate retrieval metrics (Recall@K, MRR, NDCG@K) from generation metrics (faithfulness, correctness); calibrate LLM-as-a-judge against human labels and isolate untrusted inputs from privileged tools."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines bounded contexts across the lakehouse data plane, retrieval engine, inference FinOps gateway, and zero-trust AI security boundaries.",
+      "seniorDe": "Implements Delta CDF incremental indexing, RRF + reranking pipelines, static-first prompt caching, routing cascades, and decomposed CI eval gates.",
+      "dataEngineer": "Builds Bronze/Silver unstructured parsing, PII redaction, content-hash deduplication, SCD2 temporal metadata, and deterministic deletion tombstones.",
+      "steward": "Governs document-level ACL sidecars, Unity Catalog RLS/column masks for Text-to-SQL, PII/DLP policies, and auditable chunk-level answer lineage.",
+      "businessAnalyst": "Consumes grounded metric views and cited policy synthesis with clear abstention ('I don't know') behavior when authoritative evidence is absent."
+    },
+    "technicalMechanisms": [
+      "Delta CDF + sha256 content-hash gating for incremental embeddings and atomic tombstone deletion across BM25 and vector indexes",
+      "Reciprocal Rank Fusion (RRF, k=60) combining lexical BM25 and dense ANN candidates before cross-encoder reranking",
+      "KV cache sizing (2 * n_layers * n_kv_heads * d_head * bytes) with PagedAttention, static-first prefix caching, and lossless speculative decoding",
+      "Decomposed CI eval suites (golden, edge/abstention, adversarial) gated by human-calibrated LLM-as-a-judge rubrics"
+    ],
+    "failureModesAndTriage": [
+      "Prompt Cache Hit Collapse: Check for volatile timestamps/user IDs injected early, non-deterministic tool JSON key ordering, or region routing churn; assert prefix hash stability in CI.",
+      "Missed Exact Codes or Cross-Tenant Leaks: Audit BM25 vs vector ranks separately for exact IDs/clauses, verify pre-filter ACL pushdown (never post-filter), and exclude live KPI queries from semantic caches."
+    ],
+    "governanceAndCompliance": [
+      "Retrieval-time ACL pushdown and caller-identity SQL execution prevent unauthorized HR/M&A or cross-tenant data leakage",
+      "Indirect prompt injection containment via dual-LLM privilege separation, ERP allowlist verification, egress controls, and HITL approvals for side effects"
+    ],
+    "docLink": "https://docs.databricks.com/en/generative-ai/agent-framework/build-genai-apps.html"
   }
 ];

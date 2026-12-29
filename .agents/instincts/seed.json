@@ -1,0 +1,72 @@
+{
+  "version": 2,
+  "scope": "project",
+  "project": "moderndataengineer",
+  "instincts": [
+    {
+      "id": "schema-architecture-question-field",
+      "title": "Use .question and .id on ArchitectureQuestion",
+      "domain": "content",
+      "trigger": "When reading or validating src/data/json/data_architecture.json",
+      "action": "Inspect src/types/data.ts; ArchitectureQuestion uses .question and .id, never .title.",
+      "confidence": 0.9,
+      "hits": 5,
+      "scope": "project",
+      "promoted": true,
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "id": "no-public-pdfs-or-atlas-webp",
+      "title": "Never place PDFs or Visual Atlas WebPs in public/",
+      "domain": "security",
+      "trigger": "When adding or moving PDF or whiteboard assets",
+      "action": "Keep PDFs in docs/pdf/ and whiteboards in assets/whiteboards/; run npm run check:no-pdfs.",
+      "confidence": 0.9,
+      "hits": 5,
+      "scope": "project",
+      "promoted": true,
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "id": "validate-and-reshard-after-json-edit",
+      "title": "Run content:validate and content:shard after JSON edits",
+      "domain": "content",
+      "trigger": "When modifying src/data/json/*.json",
+      "action": "Run npm run content:validate && npm run content:shard so search_catalog.json and _artifacts/ stay synced.",
+      "confidence": 0.85,
+      "hits": 4,
+      "scope": "project",
+      "promoted": false,
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "id": "mermaid-safe-labels",
+      "title": "Quote Mermaid labels containing parentheses",
+      "domain": "content",
+      "trigger": "When authoring or updating Mermaid diagrams",
+      "action": "Quote link labels with parentheses, avoid raw <, >, <= in labels, and escape literal $ as \\$.",
+      "confidence": 0.8,
+      "hits": 3,
+      "scope": "project",
+      "promoted": false,
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26"
+    },
+    {
+      "id": "pre-push-gate-never-bypass",
+      "title": "Never bypass pre-push or pre-commit gates",
+      "domain": "git",
+      "trigger": "When committing or pushing to santoshjammi29/moderndataengineer",
+      "action": "Never pass --no-verify; fix lint, typecheck, content:validate, vitest, and check:no-pdfs failures.",
+      "confidence": 0.9,
+      "hits": 5,
+      "scope": "project",
+      "promoted": true,
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26"
+    }
+  ]
+}
