@@ -492,5 +492,44 @@
     "ownership": "Core engine team owns deterministic replay and Raft replication; gateway team owns client auth and throttles.",
     "commitBoundaries": "All commands receive a strict monotonic sequence ID before execution; replicas replay identical order for failover.",
     "deadEndsAndReplay": "Crash recovery reloads latest snapshot and replays tail events from the immutable log with zero lost trades."
+  },
+  {
+    "id": "bp-29",
+    "title": "29. Production Hybrid RAG + ACL Pushdown Lakehouse",
+    "category": "AI & LLM Systems",
+    "costEstimate": "$2,500 - $12,000 / month",
+    "tags": [
+      "rag",
+      "hybrid-search",
+      "bm25",
+      "reranking",
+      "unity-catalog",
+      "acl",
+      "cdf"
+    ],
+    "mermaid": "flowchart LR\n    SRC[\"Raw PDFs + CDC + Docs\"] --> BRZ[\"Bronze (Raw + ACL Metadata)\"]\n    BRZ --> SLV[\"Silver (Parsed, PII-Redacted, Hashed Chunks)\"]\n    SLV -->|\"Delta CDF Diff\"| IDX[\"Gold Hybrid Index (BM25 + Vectors)\"]\n    Q[\"Query + Caller Token\"] --> ACL[\"Pre-Filter ACL Pushdown\"]\n    ACL --> IDX\n    IDX --> RRF[\"RRF Fusion (k=60)\"]\n    RRF --> RR[\"Cross-Encoder Reranker (Top 6-8)\"]\n    RR --> LLM[\"LLM Context Pack + Citations\"]",
+    "ascii": "[Bronze Raw+ACLs] -> [Silver Parsed+Hashed] --CDF--> [Gold BM25+Vector Index] -> [ACL Pre-Filter] -> [RRF] -> [Reranker] -> [LLM]",
+    "ownership": "Data platform team owns Bronze/Silver parsing, CDF sync, and IAM ACL sidecar; AI platform team owns RRF weights, reranker, and citation packing.",
+    "commitBoundaries": "Chunk hashes and tombstones commit atomically from Silver CDF batches; embedding model swaps execute via blue/green index aliases.",
+    "deadEndsAndReplay": "Failed PDF parses land in a quarantine Delta table for inspection and replay; revoked ACLs take effect immediately from the sidecar store without re-embedding."
+  },
+  {
+    "id": "bp-30",
+    "title": "30. LLM Inference FinOps Gateway, Evals & Injection Defense",
+    "category": "AI & LLM Systems",
+    "costEstimate": "$3,000 - $20,000 / month",
+    "tags": [
+      "llm-finops",
+      "prompt-caching",
+      "model-routing",
+      "evals",
+      "guardrails",
+      "prompt-injection"
+    ],
+    "mermaid": "flowchart LR\n    IN[\"User Request\"] --> G1[\"Input Guardrails (RBAC, Rate, DLP)\"]\n    G1 --> BUD[\"Token Budget + Scoped Cache\"]\n    BUD --> RTR[\"Model Router / Cascade\"]\n    RTR --> LLM[\"Static-First Prompt Cache + LLM\"]\n    LLM --> OUT[\"Structured Output + Least-Privilege Tools\"]\n    OUT --> G2[\"Output Guardrails (Schema, Citation, SQL AST)\"]\n    G2 --> OBS[\"Traces -> Eval Set + Calibrated Judge CI\"]",
+    "ascii": "[Input Guardrail] -> [Budget + Scoped Cache] -> [Router/Cascade] -> [Prompt-Cached LLM] -> [Output Guardrail] -> [Eval Flywheel]",
+    "ownership": "AI platform/infra owns gateway budgets, caching, routing, and provider fallbacks; Security owns DLP/RBAC policies; Product+Data own golden eval sets.",
+    "commitBoundaries": "Prompt, chunker, and model upgrades cannot roll out until offline Recall@K, faithfulness, and adversarial injection suites pass CI thresholds.",
+    "deadEndsAndReplay": "HTTP 429/5xx triggers circuit-breaker fallback to secondary region/provider; thumbs-down traces append automatically to the regression eval queue."
   }
 ]

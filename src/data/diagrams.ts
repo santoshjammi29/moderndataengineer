@@ -5952,5 +5952,56 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
       "IAM validation occurs centrally in the API & Auth Service before routing metadata or bytes"
     ],
     "docLink": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+  },
+  {
+    "id": "ai-rag-inference-evals-360-architecture",
+    "title": "AI + Data 360° Production Architecture",
+    "subtitle": "Hybrid RAG, ACL Pushdown, Inference FinOps (KV/Prompt/Semantic Caching, Speculative Decoding), Evals & Injection Defense",
+    "category": "Data Modeling & Architecture",
+    "image": "/diagrams/ai_rag_inference_evals_360_architecture.webp",
+    "tags": [
+      "AI Engineering",
+      "Hybrid RAG",
+      "BM25",
+      "Reranking",
+      "KV Cache",
+      "Prompt Caching",
+      "Speculative Decoding",
+      "Model Routing",
+      "LLM-as-a-Judge",
+      "Prompt Injection",
+      "Unity Catalog"
+    ],
+    "description": "End-to-end 4-plane Staff-level AI + Data architecture connecting a governed Lakehouse Medallion data plane (Bronze/Silver/Gold + Delta CDF) to two-stage hybrid retrieval (ACL pushdown + BM25 + ANN + RRF + cross-encoder reranking), an inference FinOps gateway (token budgets, tenant-scoped semantic cache, static-first prompt caching, KV/PagedAttention, speculative decoding, model routing, structured outputs, least-privilege tool calling), and a layered evals and security control plane.",
+    "architectNotes": "Production AI failures are overwhelmingly data, permission, cost, and evaluation failures — not prompt failures. Enforce ACLs inside the retrieval query under caller identity (never post-LLM), treat the context window like L1 cache rather than a data lake, order prompts static-first for 40-75% prefix-cache savings, keep deterministic checks (<5ms) ahead of LLM judges, and defend against indirect prompt injection architecturally with privilege separation and HITL gates.",
+    "keyPoints": [
+      "Data Plane (Lakehouse): Persist parsed, PII-redacted, sha256-hashed Silver chunks separately from Bronze OCR; sync incrementally via Delta CDF with tombstones to eliminate zombie chunks.",
+      "Retrieval & Context: Push down IAM/SCIM ACL pre-filters before BM25 + dense vector hybrid search; fuse with RRF (k=60) and rerank top 50-100 down to 5-8 sharp chunks.",
+      "Inference & FinOps: Pair static-first prompt caching and tenant-scoped semantic caching with hard token budgets, model routing/cascading, PagedAttention KV sizing, and lossless speculative decoding.",
+      "Control & Tooling: Constrained decoding enforces JSON syntax (never truth); wrap every tool call in RBAC, timeouts, idempotency keys, payload truncation, and max step limits.",
+      "Evals & Security: Separate retrieval metrics (Recall@K, MRR, NDCG@K) from generation metrics (faithfulness, correctness); calibrate LLM-as-a-judge against human labels and isolate untrusted inputs from privileged tools."
+    ],
+    "personaBreakdown": {
+      "architect": "Defines bounded contexts across the lakehouse data plane, retrieval engine, inference FinOps gateway, and zero-trust AI security boundaries.",
+      "seniorDe": "Implements Delta CDF incremental indexing, RRF + reranking pipelines, static-first prompt caching, routing cascades, and decomposed CI eval gates.",
+      "dataEngineer": "Builds Bronze/Silver unstructured parsing, PII redaction, content-hash deduplication, SCD2 temporal metadata, and deterministic deletion tombstones.",
+      "steward": "Governs document-level ACL sidecars, Unity Catalog RLS/column masks for Text-to-SQL, PII/DLP policies, and auditable chunk-level answer lineage.",
+      "businessAnalyst": "Consumes grounded metric views and cited policy synthesis with clear abstention ('I don't know') behavior when authoritative evidence is absent."
+    },
+    "technicalMechanisms": [
+      "Delta CDF + sha256 content-hash gating for incremental embeddings and atomic tombstone deletion across BM25 and vector indexes",
+      "Reciprocal Rank Fusion (RRF, k=60) combining lexical BM25 and dense ANN candidates before cross-encoder reranking",
+      "KV cache sizing (2 * n_layers * n_kv_heads * d_head * bytes) with PagedAttention, static-first prefix caching, and lossless speculative decoding",
+      "Decomposed CI eval suites (golden, edge/abstention, adversarial) gated by human-calibrated LLM-as-a-judge rubrics"
+    ],
+    "failureModesAndTriage": [
+      "Prompt Cache Hit Collapse: Check for volatile timestamps/user IDs injected early, non-deterministic tool JSON key ordering, or region routing churn; assert prefix hash stability in CI.",
+      "Missed Exact Codes or Cross-Tenant Leaks: Audit BM25 vs vector ranks separately for exact IDs/clauses, verify pre-filter ACL pushdown (never post-filter), and exclude live KPI queries from semantic caches."
+    ],
+    "governanceAndCompliance": [
+      "Retrieval-time ACL pushdown and caller-identity SQL execution prevent unauthorized HR/M&A or cross-tenant data leakage",
+      "Indirect prompt injection containment via dual-LLM privilege separation, ERP allowlist verification, egress controls, and HITL approvals for side effects"
+    ],
+    "docLink": "https://docs.databricks.com/en/generative-ai/agent-framework/build-genai-apps.html"
   }
 ];

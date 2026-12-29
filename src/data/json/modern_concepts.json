@@ -612,5 +612,45 @@
     "details": "Used by digital wallets and stock exchanges to pair microsecond in-memory execution with exact replayability, full audit trails, and active-passive Raft failover.",
     "justifyingWorkload": "Ultra-low-latency matching engines, high-contention balance ledgers, and strict regulatory audit systems.",
     "simplerOption": "Optimistic concurrency control or standard ACID SQL transactions when throughput fits on a relational primary."
+  },
+  {
+    "id": "mc-ai-data-plane",
+    "title": "Lakehouse-to-AI Data Plane (Bronze/Silver/Gold + ACL Pushdown)",
+    "subdomain": "ai-llm-native",
+    "difficulty": "ARCHITECT",
+    "summary": "Treat unstructured document RAG pipelines like governed Delta/Iceberg Medallion pipelines with CDF incremental sync, sha256 chunk deduplication, PII redaction in Silver, and retrieval-time ACL pushdown.",
+    "details": "Persisting parsed and chunked Silver tables separately from Bronze OCR output lets teams re-embed on new models without re-paying extraction costs. Driving vector + BM25 index updates from Change Data Feed (CDF) with deterministic chunk IDs and tombstones eliminates stale 'zombie chunks' and supports GDPR deletion SLAs. Fast-changing IAM/SCIM group memberships live in a low-latency sidecar store and are pushed down as pre-filters at query time — never post-LLM.",
+    "justifyingWorkload": "Enterprise RAG corpora (1M-100M chunks) with regulated access controls, frequent edits/deletes, and multi-tenant data isolation.",
+    "simplerOption": "Direct periodic batch sync from Postgres/S3 into a single-tenant search index when corpus is small (<100k docs) and public."
+  },
+  {
+    "id": "mc-ai-hybrid-rag-rerank",
+    "title": "Two-Stage Hybrid Retrieval (BM25 + Vectors + RRF + Reranking)",
+    "subdomain": "ai-llm-native",
+    "difficulty": "HARD",
+    "summary": "Combine exact lexical search (BM25) with dense semantic search (ANN), fuse ranks with Reciprocal Rank Fusion (RRF), and apply a Stage-2 cross-encoder reranker to protect the LLM's effective context.",
+    "details": "Vector-only search misses exact SKUs, clause numbers, acronyms, and error codes; BM25 misses paraphrases. RRF merges incomparable rank lists cleanly without raw score normalization (k=60). Cross-encoder reranking scores top 50-100 candidates jointly so only 5-8 sharp chunks enter the prompt — combating 'lost in the middle' context rot and frequently lowering total end-to-end latency and token spend.",
+    "justifyingWorkload": "Technical docs, contracts, support tickets, logs, or enterprise wikis where both exact identifiers and conceptual queries matter.",
+    "simplerOption": "Standard Postgres full-text search (tsvector/BM25) alone when users query exact titles, codes, or structured filters."
+  },
+  {
+    "id": "mc-ai-inference-finops",
+    "title": "LLM Inference FinOps Stack (KV/Prompt/Semantic Caching, Speculative Decoding & Routing)",
+    "subdomain": "ai-llm-native",
+    "difficulty": "ARCHITECT",
+    "summary": "Systematically optimize latency (TTFT/TPOT) and cost per successful task through KV/PagedAttention sizing, static-first prompt caching, tenant-scoped caching, speculative decoding, token budgets, and model routing.",
+    "details": "Prefill is compute-bound (TTFT) and decode is memory-bandwidth-bound (TPOT). Static-first prompt layouts unlock massive prefix-cache savings immediately. Model routing and cascading shift predictable tasks to 5-15x cheaper models with deterministic schema/AST verification escalating hard failures. Speculative decoding accelerates templated SQL/JSON/code generation losslessly via draft + parallel target verification.",
+    "justifyingWorkload": "High-volume production copilots, batch document extraction, or customer-facing agents spending >$5k/month on inference.",
+    "simplerOption": "Prompt caching + explicit max_tokens + one mid-tier model before building custom classifiers or self-hosted speculative decoding."
+  },
+  {
+    "id": "mc-ai-evals-security",
+    "title": "AI Evals, Layered Guardrails & Indirect Prompt Injection Defense",
+    "subdomain": "ai-llm-native",
+    "difficulty": "ARCHITECT",
+    "summary": "Gate probabilistic releases with versioned eval sets and human-calibrated LLM-as-a-judge rubrics while defending runtime paths with cheap deterministic checks and privilege separation.",
+    "details": "Separate retrieval metrics (Recall@K, MRR, NDCG@K) from generation metrics (faithfulness, correctness, abstention). Mitigate judge position, verbosity, and self-preference biases with swap tests and binary rubrics calibrated against human experts. Because LLMs mix instructions and data in one token stream, prompt injection cannot be solved by prompting alone — enforce least-privilege tools, dual-LLM isolation, egress blocking, and HITL approvals.",
+    "justifyingWorkload": "Any production AI assistant touching customer data, financial/policy documents, warehouse SQL, or external tool side effects.",
+    "simplerOption": "Deterministic unit tests + golden regression set of 30-50 curated queries before adopting automated cross-family judge pipelines."
   }
 ]

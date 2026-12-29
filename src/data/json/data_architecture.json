@@ -79897,5 +79897,37 @@
       "Scale: ~100 symbols, 1B orders/day over 6.5 trading hours (09:30-16:00) -> ~43,000 avg QPS, ~215,000 peak QPS.",
       "Availability SLA: 99.99% (~8.64 s downtime/day max); p99/p99.99 microsecond-level critical path."
     ]
+  },
+  {
+    "id": "arch-ai-e2e-copilot-13",
+    "source": "AI + Data Interview Playbook (360°)",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "End-to-End Fintech Copilot Redesign",
+    "difficulty": "ARCHITECT",
+    "question": "You inherit an internal AI Revenue & Policy Copilot at a global fintech (50M chunks, 10TB Delta/Unity Catalog, 20k employees). It misses exact clause numbers, leaked HR/M&A docs to a regional analyst, and costs $45k/mo at 6.5s p95. Design the complete 4-pillar redesign.",
+    "answer": "Redesign across four decoupled planes: (1) Data Plane (Lakehouse): Persist immutable Bronze raw PDFs/ACLs and layout-aware, PII-redacted, sha256-hashed Silver chunks in Delta; sync updates/deletes via Delta CDF into Gold indexes and decouple fast-changing IAM/SCIM group ACLs from slow embeddings. Serve structured revenue KPIs from governed Unity Catalog Metric Views, never RAG transcripts. (2) Retrieval & Context: Push down caller effective ACLs into pre-filtered hybrid search (BM25 for exact clause numbers/error codes + dense ANN vectors), fuse with RRF (k=60), rerank top-50 down to top 6-8 chunks with a cross-encoder, and keep versioned docs gated by is_current=true (SCD2 metadata). (3) Inference & FinOps: Reorder prompts static-first for prompt caching (40-75% input cost cut), route/cascade simple lookups to a small model, enforce per-request/loop token budgets, use structured outputs, and exclude live KPI queries from semantic caching. (4) Evals & Security: Build golden/edge/adversarial eval sets tracking Recall@K separately from faithfulness, run deterministic guardrails (<5ms RBAC, SQL AST, DLP, citation checks) ahead of calibrated LLM-as-a-judge CI gates, and isolate untrusted PDFs with privilege separation and HITL gates.",
+    "sources": [
+      {
+        "title": "Unity Catalog row filters and column masks",
+        "url": "https://docs.databricks.com/en/data-governance/unity-catalog/filters-and-masks/index.html",
+        "publisher": "Databricks Documentation"
+      }
+    ]
+  },
+  {
+    "id": "arch-ai-e2e-text2sql-14",
+    "source": "AI + Data Interview Playbook (360°)",
+    "category": "LLM & RAG Infrastructure Pipelines",
+    "niche": "Governed Text-to-SQL Agent Architecture",
+    "difficulty": "ARCHITECT",
+    "question": "How do you architect an enterprise Text-to-SQL analytics agent over 400+ warehouse tables so it produces consistent business metrics, never leaks restricted rows, and stays under cost/latency SLAs?",
+    "answer": "Do not stuff 400 raw table DDLs into the prompt or run LLM-generated SQL under a shared service account. (1) Semantic Grounding: Expose canonical Metric Views / semantic layer definitions (dbt Semantic Layer, Unity Catalog Metric Views) so definitions like net revenue, churn, and active customer are computed identically across BI and AI. (2) Dynamic Schema Retrieval: Index table/column descriptions, business synonyms, and verified golden SQL examples in hybrid search; inject only the top relevant tables per question. (3) Execution Safety: Execute generated SQL strictly under the authenticated caller's identity (Unity Catalog RLS + column masks), parse the AST to allow read-only SELECT only, enforce statement timeouts + row limits, and truncate tool payloads returned to context. (4) Cost & Quality Loop: Cascade a small SQL model first, validate via EXPLAIN/dry-run and AST checks, escalate errors to a frontier model, cache parameterized canonical SQL results (never raw NL semantic cache), and evaluate against a golden (question, expected_result_set) suite.",
+    "sources": [
+      {
+        "title": "Databricks Mosaic AI Agent Framework",
+        "url": "https://docs.databricks.com/en/generative-ai/agent-framework/build-genai-apps.html",
+        "publisher": "Databricks Documentation"
+      }
+    ]
   }
 ]

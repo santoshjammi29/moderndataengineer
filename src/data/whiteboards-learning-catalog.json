@@ -4110,7 +4110,8 @@
       "cap-pacelc-sql-distributed-tradeoffs",
       "tsql-architect-interview-patterns-cheatsheet",
       "dbt-mesh-microbatch-contracts",
-      "system-design-scaling-and-core-primitives"
+      "system-design-scaling-and-core-primitives",
+      "ai-rag-inference-evals-360-architecture"
     ],
     "stats": {
       "diagramsCount": 8,
