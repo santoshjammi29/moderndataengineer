@@ -42396,5 +42396,833 @@
         "publisher": "arXiv (LMSYS / UC Berkeley)"
       }
     ]
+  },
+  {
+    "id": "sdn-concept-01-scaling",
+    "term": "System Design: Scaling",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "EASY",
+    "definition": "Start by separating the web tier and database, then add a load balancer with stateless horizontally scaled web servers.",
+    "explanation": "Start by separating the web tier and database, then add a load balancer with stateless horizontally scaled web servers. Introduce database primary-replica replication to scale reads, a cache layer (e.g., Redis) and CDN for hot reads and static assets, message queues for async work, and finally database sharding and multi-region setups as write load and data size outgrow one primary. In production, key trade-offs center on: Each layer reduces a bottleneck while introducing operational complexity, cache invalidation concerns, replication lag, and distributed debugging overhead. Operational guardrails: Cross-shard joins stop working cleanly after horizontal partitioning, and cache or replica lag can expose stale reads during failover.",
+    "keyPoints": [
+      "Core problem: Walk through the key architectural milestones when scaling a web app from a single server to millions of users.",
+      "Primary trade-off: Each layer reduces a bottleneck while introducing operational complexity, cache invalidation concerns, replication lag, and distributed debugging overhead.",
+      "Data engineering parallel: Separating compute from storage, scaling read replicas/BI warehouses, and partitioning large analytical tables as data grows.",
+      "Category & tier: Distributed Systems Fundamentals (EASY)."
+    ],
+    "relatedTerms": [
+      "Distributed Systems Fundamentals",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 01 - Scaling",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-02-back-of-the-envelope-estimation",
+    "term": "System Design: Back Of the Envelope Estimation",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "EASY",
+    "definition": "Memorize powers of two (2^10 ≈ 1 KB, 2^20 ≈ 1 MB, 2^30 ≈ 1 GB, 2^40 ≈ 1 TB, 2^50 ≈ 1 PB), seconds per day (86,400 ≈ 10^5), and latency hierarchy (RAM ~100 ns, SSD ~150 us, same-DC RTT ~500 us, disk seek ~10 ms, cross-continent RTT ~150 ms).",
+    "explanation": "Memorize powers of two (2^10 ≈ 1 KB, 2^20 ≈ 1 MB, 2^30 ≈ 1 GB, 2^40 ≈ 1 TB, 2^50 ≈ 1 PB), seconds per day (86,400 ≈ 10^5), and latency hierarchy (RAM ~100 ns, SSD ~150 us, same-DC RTT ~500 us, disk seek ~10 ms, cross-continent RTT ~150 ms). Estimate average QPS = DAU * actions / 10^5, then multiply by 2x-5x for peak QPS, and compute 5-year storage using rounded payload sizes. In production, key trade-offs center on: Order-of-magnitude precision is fast and sufficient to spot bottlenecks; over-precision wastes interview time without changing architectural choices. Operational guardrails: Flat averages miss bursty traffic and skewed keys unless you apply peak multipliers and check assumptions again during the deep dive.",
+    "keyPoints": [
+      "Core problem: Which baseline numbers and rounding tricks make back-of-the-envelope capacity estimations fast and reliable?",
+      "Primary trade-off: Order-of-magnitude precision is fast and sufficient to spot bottlenecks; over-precision wastes interview time without changing architectural choices.",
+      "Data engineering parallel: Sizing Spark shuffle memory, daily Bronze/Silver storage growth, Kafka retention disks, and Photon/SQL warehouse concurrency.",
+      "Category & tier: Distributed Systems Fundamentals (EASY)."
+    ],
+    "relatedTerms": [
+      "Distributed Systems Fundamentals",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 02 - Back Of the Envelope Estimation",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-03-system-design-framework",
+    "term": "System Design: System Design Framework",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "EASY",
+    "definition": "Use four steps: (1) Understand the problem and establish scope/NFRs (3-10 min), (2) Propose a high-level design and get interviewer buy-in (10-15 min), (3) Deep dive into 2-3 high-risk components and bottlenecks (10-25 min), and (4) Wrap up with operational concerns, trade-offs, and extensions (3-5 min).",
+    "explanation": "Use four steps: (1) Understand the problem and establish scope/NFRs (3-10 min), (2) Propose a high-level design and get interviewer buy-in (10-15 min), (3) Deep dive into 2-3 high-risk components and bottlenecks (10-25 min), and (4) Wrap up with operational concerns, trade-offs, and extensions (3-5 min). In production, key trade-offs center on: Spending too long on requirements or trivial endpoints leaves no time for the deep dive where senior/staff signals actually show up. Operational guardrails: The 4-step script breaks if you ignore interviewer prompts or spend deep-dive minutes on commodity parts.",
+    "keyPoints": [
+      "Core problem: How should you structure and time-box a 45-minute system design interview?",
+      "Primary trade-off: Spending too long on requirements or trivial endpoints leaves no time for the deep dive where senior/staff signals actually show up.",
+      "Data engineering parallel: Running architecture design reviews by clarifying SLAs, volumes, freshness, and schema evolution before choosing engines and partitioning.",
+      "Category & tier: Distributed Systems Fundamentals (EASY)."
+    ],
+    "relatedTerms": [
+      "Distributed Systems Fundamentals",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 03 - System Design Framework",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-04-rate-limiter",
+    "term": "System Design: Rate Limiter",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "MEDIUM",
+    "definition": "Token Bucket allows controlled bursts using a bucket refilled at a steady rate and is memory-efficient.",
+    "explanation": "Token Bucket allows controlled bursts using a bucket refilled at a steady rate and is memory-efficient. Leaking Bucket enforces a smooth, fixed outflow rate via a FIFO queue, which can starve newer requests during bursts. Fixed Window Counter is simplest and low-memory, but suffers from up to 2x boundary-burst spikes. Sliding Window Log is exact per-timestamp but memory-heavy because every rejected/accepted timestamp is stored. Sliding Window Counter approximates rolling windows cheaply using a weighted sum of the previous and current window counts. In production, key trade-offs center on: Memory footprint vs boundary accuracy vs burst tolerance; distributed deployments require atomic Redis scripts (Lua) or local counters synced asynchronously. Operational guardrails: Distributed counters across concurrent workers or data centers need atomic Redis Lua scripts or accept small eventual-consistency drift.",
+    "keyPoints": [
+      "Core problem: Compare Token Bucket, Leaking Bucket, Fixed Window Counter, Sliding Window Log, and Sliding Window Counter for API rate limiting.",
+      "Primary trade-off: Memory footprint vs boundary accuracy vs burst tolerance; distributed deployments require atomic Redis scripts (Lua) or local counters synced asynchronously.",
+      "Data engineering parallel: API ingestion throttles, Kafka producer quotas, and Databricks SQL warehouse concurrency/queue limits.",
+      "Category & tier: Distributed Systems Fundamentals (MEDIUM)."
+    ],
+    "relatedTerms": [
+      "Distributed Systems Fundamentals",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 04 - Rate Limiter",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      },
+      {
+        "title": "Redis Rate Limiting Pattern",
+        "url": "https://redis.io/glossary/rate-limiting/",
+        "publisher": "Redis Docs",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-05-consistent-hashing",
+    "term": "System Design: Consistent Hashing",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "MEDIUM",
+    "definition": "Mapping each physical server to a single position on the hash ring causes uneven partition sizes and hotspot skew when servers are added or removed.",
+    "explanation": "Mapping each physical server to a single position on the hash ring causes uneven partition sizes and hotspot skew when servers are added or removed. Virtual nodes assign each physical server multiple tokens spread around the ring, shrinking key-range variance and spreading reassigned keys evenly across surviving servers on failure. In production, key trade-offs center on: More virtual nodes improve load balance and failover smoothness, at the cost of larger ring metadata to store and search. Operational guardrails: Consistent hashing balances key counts per node, not uneven request traffic when one popular key turns hot.",
+    "keyPoints": [
+      "Core problem: Why does naive consistent hashing fail in practice, and how do virtual nodes fix it?",
+      "Primary trade-off: More virtual nodes improve load balance and failover smoothness, at the cost of larger ring metadata to store and search.",
+      "Data engineering parallel: Partition assignment across distributed caches, Cassandra/DynamoDB token rings, and mitigating skew in Spark shuffle partitions.",
+      "Category & tier: Distributed Systems Fundamentals (MEDIUM)."
+    ],
+    "relatedTerms": [
+      "Distributed Systems Fundamentals",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 05 - Consistent Hashing",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      },
+      {
+        "title": "Consistent Hashing & Dynamo",
+        "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+        "publisher": "Amazon Dynamo Paper",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-06-key-value-store",
+    "term": "System Design: Key-Value Store",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "HARD",
+    "definition": "On write, the request is appended to a disk commit log for durability and written to an in-memory memtable; when full, the memtable is flushed to an immutable SSTable on disk.",
+    "explanation": "On write, the request is appended to a disk commit log for durability and written to an in-memory memtable; when full, the memtable is flushed to an immutable SSTable on disk. On read, the node checks the memtable first; on a miss, Bloom filters quickly rule out SSTables that cannot contain the key, then relevant SSTables are read and merged to return the latest version. In production, key trade-offs center on: Write-optimized LSM-trees deliver high sequential write throughput, but reads may touch multiple SSTables and rely on background compaction to control read/space amplification. Operational guardrails: Choosing availability over consistency during a network partition exposes stale reads or sibling conflicts that application code has to reconcile.",
+    "keyPoints": [
+      "Core problem: Trace the Cassandra-style write and read paths in a distributed key-value store.",
+      "Primary trade-off: Write-optimized LSM-trees deliver high sequential write throughput, but reads may touch multiple SSTables and rely on background compaction to control read/space amplification.",
+      "Data engineering parallel: Log-structured append-only writes, Bloom filters, and background compaction closely mirror Delta Lake/Iceberg Parquet files, file-skipping indexes, and OPTIMIZE/compaction jobs.",
+      "Category & tier: Object & Key-Value Storage (HARD)."
+    ],
+    "relatedTerms": [
+      "Object & Key-Value Storage",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 06 - Key-Value Store",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      },
+      {
+        "title": "Apache Cassandra Architecture",
+        "url": "https://cassandra.apache.org/doc/latest/cassandra/architecture/overview.html",
+        "publisher": "Apache Software Foundation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-07-unique-id-generator",
+    "term": "System Design: Unique-Id Generator",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "MEDIUM",
+    "definition": "It packs a sign bit (1 bit), millisecond timestamp delta (41 bits), datacenter ID (5 bits), machine ID (5 bits), and per-millisecond sequence counter (12 bits) into a single 64-bit integer.",
+    "explanation": "It packs a sign bit (1 bit), millisecond timestamp delta (41 bits), datacenter ID (5 bits), machine ID (5 bits), and per-millisecond sequence counter (12 bits) into a single 64-bit integer. Each node generates up to 4,096 unique IDs per millisecond locally, roughly ordered by creation time. In production, key trade-offs center on: Avoids DB bottlenecks and fits in a compact 64-bit B-tree-friendly key, but depends on NTP clock synchronization; clock rollback can cause duplicates or pauses. Operational guardrails: Clock skew or backward NTP adjustments can stall ID issuance or risk collisions unless explicitly guarded.",
+    "keyPoints": [
+      "Core problem: How does Twitter Snowflake generate 64-bit, k-sorted unique IDs without a central coordinator?",
+      "Primary trade-off: Avoids DB bottlenecks and fits in a compact 64-bit B-tree-friendly key, but depends on NTP clock synchronization; clock rollback can cause duplicates or pauses.",
+      "Data engineering parallel: Distributed surrogate key generation without locking a central sequence table in high-throughput ingestion pipelines.",
+      "Category & tier: Distributed Systems Fundamentals (MEDIUM)."
+    ],
+    "relatedTerms": [
+      "Distributed Systems Fundamentals",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 07 - Unique-Id Generator",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      },
+      {
+        "title": "Twitter Snowflake Overview",
+        "url": "https://blog.twitter.com/engineering/en_us/a/2010/announcing-snowflake.html",
+        "publisher": "X Engineering",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-08-url-shortener",
+    "term": "System Design: URL Shortener",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "EASY",
+    "definition": "Hash + truncate takes a hash (e.g., CRC32/MD5/SHA-1), slices the first 7 characters, checks the DB for collisions, and appends a predefined suffix until unique (with a Bloom filter to avoid repeated DB lookups).",
+    "explanation": "Hash + truncate takes a hash (e.g., CRC32/MD5/SHA-1), slices the first 7 characters, checks the DB for collisions, and appends a predefined suffix until unique (with a Bloom filter to avoid repeated DB lookups). Base62 encodes a globally unique numeric ID (e.g., Snowflake or ticket server) into [0-9a-zA-Z], guaranteeing zero collisions without lookup checks. In production, key trade-offs center on: Base62 avoids collision queries and is deterministic from an ID generator, though sequential IDs can leak creation volume/rate unless obfuscated or Snowflake-based. Operational guardrails: Predictable incrementing Base62 IDs expose traffic volume and let outsiders guess upcoming short links.",
+    "keyPoints": [
+      "Core problem: Compare hash-and-collision-resolution vs Base62 ID conversion for generating short URL codes.",
+      "Primary trade-off: Base62 avoids collision queries and is deterministic from an ID generator, though sequential IDs can leak creation volume/rate unless obfuscated or Snowflake-based.",
+      "Data engineering parallel: Deterministic surrogate key generation (hash vs monotonic/Snowflake IDs) and Bloom-filter-accelerated uniqueness checks in ETL.",
+      "Category & tier: High-Scale Serving & Caching (EASY)."
+    ],
+    "relatedTerms": [
+      "High-Scale Serving & Caching",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 08 - URL Shortener",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-09-web-crawler",
+    "term": "System Design: Web Crawler",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "MEDIUM",
+    "definition": "The URL Frontier separates URL prioritization (front queues) from politeness (back queues, one FIFO per host/domain).",
+    "explanation": "The URL Frontier separates URL prioritization (front queues) from politeness (back queues, one FIFO per host/domain). A mapping table ensures each crawler worker fetches from a host only after a configured delay, respecting robots.txt. A local DNS cache removes DNS lookup bottlenecks, and content hashing/fingerprinting skips duplicate pages and traps. In production, key trade-offs center on: Strict per-host rate limiting protects target sites and avoids bans, at the cost of queueing overhead and potential skew from huge domains. Operational guardrails: Plain HTML downloaders skip JavaScript-rendered content unless paired with server-side or headless rendering, and huge domains still lag under strict per-host delays.",
+    "keyPoints": [
+      "Core problem: How does a distributed web crawler enforce politeness while achieving high throughput?",
+      "Primary trade-off: Strict per-host rate limiting protects target sites and avoids bans, at the cost of queueing overhead and potential skew from huge domains.",
+      "Data engineering parallel: Rate-limited incremental API extraction pipelines with per-tenant backpressure, checkpointing, and content-hash deduplication.",
+      "Category & tier: High-Scale Serving & Caching (MEDIUM)."
+    ],
+    "relatedTerms": [
+      "High-Scale Serving & Caching",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 09 - Web Crawler",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-10-notification-system",
+    "term": "System Design: Notification System",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "MEDIUM",
+    "definition": "Decouple notification producers from channel-specific workers using per-channel message queues (iOS APNs, Android FCM, SMS, Email).",
+    "explanation": "Decouple notification producers from channel-specific workers using per-channel message queues (iOS APNs, Android FCM, SMS, Email). Workers validate user opt-in settings, apply rate limiting and deduplication, log delivery status, and retry transient failures with exponential backoff and dead-letter queues. In production, key trade-offs center on: Queue isolation prevents a slow SMS provider from blocking push notifications, but requires separate worker pools, DLQ monitoring, and at-least-once dedup. Operational guardrails: Delivery over third-party providers is still at-least-once; skipping event-ID dedup or opt-out checks before send causes duplicate or unwanted messages.",
+    "keyPoints": [
+      "Core problem: How do you design a reliable, multi-channel notification system (Push, SMS, Email) without overloading downstream providers?",
+      "Primary trade-off: Queue isolation prevents a slow SMS provider from blocking push notifications, but requires separate worker pools, DLQ monitoring, and at-least-once dedup.",
+      "Data engineering parallel: Fan-out alerting pipelines (Airflow/Lakeflow/PagerDuty/Slack) with idempotent dedup keys and dead-letter handling.",
+      "Category & tier: High-Scale Serving & Caching (MEDIUM)."
+    ],
+    "relatedTerms": [
+      "High-Scale Serving & Caching",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 10 - Notification System",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-11-news-feed-system",
+    "term": "System Design: News Feed System",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "MEDIUM",
+    "definition": "Push precomputes and writes new post IDs into each follower's feed cache, giving fast reads for normal users but causing massive write amplification for celebrities with millions of followers.",
+    "explanation": "Push precomputes and writes new post IDs into each follower's feed cache, giving fast reads for normal users but causing massive write amplification for celebrities with millions of followers. Pull computes the feed at read time, saving writes for hot accounts at the cost of higher read latency. Production designs use a hybrid: push for normal accounts, pull for high-follower celebrity accounts. In production, key trade-offs center on: Read latency and cache memory vs write amplification and hotkey contention. Operational guardrails: The chapter baseline stops at reverse-chronological sorting without ML ranking, and hybrid celebrity thresholds still need manual or dynamic tuning.",
+    "keyPoints": [
+      "Core problem: When should a news feed system use fan-out on write (push) vs fan-out on read (pull)?",
+      "Primary trade-off: Read latency and cache memory vs write amplification and hotkey contention.",
+      "Data engineering parallel: Materialized views / pre-aggregated Gold tables (push) vs on-the-fly SQL/semantic-layer queries (pull) for skewed tenants.",
+      "Category & tier: High-Scale Serving & Caching (MEDIUM)."
+    ],
+    "relatedTerms": [
+      "High-Scale Serving & Caching",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 11 - News Feed System",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-12-chat-system",
+    "term": "System Design: Chat System",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "MEDIUM",
+    "definition": "WebSockets maintain persistent bidirectional connections for low-latency delivery, requiring a service discovery layer to map user_id to the connected chat server.",
+    "explanation": "WebSockets maintain persistent bidirectional connections for low-latency delivery, requiring a service discovery layer to map user_id to the connected chat server. Messages are persisted in a write-optimized KV store (e.g., Cassandra/HBase) ordered by (channel_id, message_id). Presence uses periodic heartbeats with a TTL/timeout so flaky mobile networks do not cause flapping online/offline broadcasts. In production, key trade-offs center on: Persistent connections reduce polling overhead and latency, but complicate graceful deploys, connection rebalancing, and load-balancer draining. Operational guardrails: Per-recipient inbox fan-out works cleanly up to the chapter's 100-member group cap, not for thousand-member channels.",
+    "keyPoints": [
+      "Core problem: Why does a chat system use stateful WebSocket servers while keeping presence and message storage decoupled?",
+      "Primary trade-off: Persistent connections reduce polling overhead and latency, but complicate graceful deploys, connection rebalancing, and load-balancer draining.",
+      "Data engineering parallel: Managing stateful streaming executors, heartbeat/TTL session tracking, and time-ordered partition keys for append-heavy logs.",
+      "Category & tier: High-Scale Serving & Caching (MEDIUM)."
+    ],
+    "relatedTerms": [
+      "High-Scale Serving & Caching",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 12 - Chat System",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-13-search-autocomplete",
+    "term": "System Design: Search Autocomplete",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "MEDIUM",
+    "definition": "Separate the offline/streaming data-gathering pipeline (aggregating query logs into frequency tables) from the read-only Trie serving tier.",
+    "explanation": "Separate the offline/streaming data-gathering pipeline (aggregating query logs into frequency tables) from the read-only Trie serving tier. Precompute and cache the top-K suggestions at every Trie node so lookups take O(prefix_length) time instead of traversing entire subtrees. Shard the Trie by prefix ranges and replicate hot shards to memory/CDN caches. In production, key trade-offs center on: Precomputing top-K at every node multiplies memory usage and rebuild cost, so updates are typically batched periodically rather than applied on every keystroke. Operational guardrails: The base design assumes lowercase ASCII prefixes and weekly batch updates, so non-English scripts or live spikes need separate Unicode tries and shorter aggregation windows.",
+    "keyPoints": [
+      "Core problem: How do you keep a Trie-based search autocomplete service under 100 ms at global scale?",
+      "Primary trade-off: Precomputing top-K at every node multiplies memory usage and rebuild cost, so updates are typically batched periodically rather than applied on every keystroke.",
+      "Data engineering parallel: Offline/near-real-time log aggregation into compact, pre-ranked serving artifacts (feature stores, Redis, or read-only Parquet/DuckDB caches).",
+      "Category & tier: High-Scale Serving & Caching (MEDIUM)."
+    ],
+    "relatedTerms": [
+      "High-Scale Serving & Caching",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 13 - Search Autocomplete",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-14-youtube",
+    "term": "System Design: Youtube",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "MEDIUM",
+    "definition": "Uploads go straight to object storage via presigned URLs, triggering a DAG-based transcoding pipeline that splits videos into GOP chunks, encodes multiple resolutions/codecs in parallel across worker pools, and packages outputs for adaptive bitrate streaming (HLS/DASH).",
+    "explanation": "Uploads go straight to object storage via presigned URLs, triggering a DAG-based transcoding pipeline that splits videos into GOP chunks, encodes multiple resolutions/codecs in parallel across worker pools, and packages outputs for adaptive bitrate streaming (HLS/DASH). Chunks and manifests are pushed to CDNs so viewers fetch nearby edge copies while metadata stays in a replicated relational DB. In production, key trade-offs center on: Parallel GOP-level DAG transcoding cuts time-to-publish and optimizes playback bandwidth, at the cost of higher storage footprint and codec licensing/compute spend. Operational guardrails: CDN egress dominates operating cost, so pre-encoding and globally caching long-tail videos rarely pays off.",
+    "keyPoints": [
+      "Core problem: How does a YouTube-like video platform turn a single raw upload into smooth multi-bitrate streaming?",
+      "Primary trade-off: Parallel GOP-level DAG transcoding cuts time-to-publish and optimizes playback bandwidth, at the cost of higher storage footprint and codec licensing/compute spend.",
+      "Data engineering parallel: Event-driven DAG orchestration (Airflow/Lakeflow/Step Functions) over immutable object-store landing zones with parallel chunk processing.",
+      "Category & tier: High-Scale Serving & Caching (MEDIUM)."
+    ],
+    "relatedTerms": [
+      "High-Scale Serving & Caching",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 14 - Youtube",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-15-google-drive",
+    "term": "System Design: Google Drive",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "MEDIUM",
+    "definition": "Chunking files into small compressed/encrypted blocks enables deduplication and delta sync—editing one paragraph only re-uploads modified blocks instead of the entire file.",
+    "explanation": "Chunking files into small compressed/encrypted blocks enables deduplication and delta sync—editing one paragraph only re-uploads modified blocks instead of the entire file. Separating the metadata DB (file paths, versions, block lists, ACLs) from blob storage (S3-like) lets metadata stay strongly consistent while block bytes scale independently with cold/hot tiering and long-polling notification sync. In production, key trade-offs center on: Fine-grained block tracking saves bandwidth and storage on edits, but adds manifest assembly cost and cross-service GC complexity. Operational guardrails: Long polling holds open server connections across active clients, and concurrent edits by multiple collaborators still leave manual merge conflicts.",
+    "keyPoints": [
+      "Core problem: Why does Google Drive split files into content-defined blocks and separate block servers from metadata servers?",
+      "Primary trade-off: Fine-grained block tracking saves bandwidth and storage on edits, but adds manifest assembly cost and cross-service GC complexity.",
+      "Data engineering parallel: Incremental CDC and copy-on-write vs merge-on-read table updates (Delta/Iceberg) where small diffs avoid rewriting multi-GB datasets.",
+      "Category & tier: Object & Key-Value Storage (MEDIUM)."
+    ],
+    "relatedTerms": [
+      "Object & Key-Value Storage",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 15 - Google Drive",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-16-proximity-service",
+    "term": "System Design: Proximity Service",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "HARD",
+    "definition": "Geohash encodes lat/lon into hierarchical base32 strings stored in standard DB indexes, making prefix queries simple, though boundary edge cases require checking 8 neighboring cells.",
+    "explanation": "Geohash encodes lat/lon into hierarchical base32 strings stored in standard DB indexes, making prefix queries simple, though boundary edge cases require checking 8 neighboring cells. Quadtree partitions dense areas recursively in memory, adapting well to skewed point density but requiring rebuilding/replication. Google S2 projects the sphere onto a Hilbert curve, minimizing distortion and supporting arbitrary radius queries cleanly. In production, key trade-offs center on: Implementation simplicity and index storage (Geohash) vs adaptive density handling (Quadtree) vs spherical accuracy and multi-level region coverage (S2). Operational guardrails: In-memory Quadtrees slow rolling deployments because each restarted node must rebuild its tree, while the chapter's Geohash setup batches business updates daily.",
+    "keyPoints": [
+      "Core problem: Compare Geohash, Quadtree, and Google S2 for finding nearby points of interest.",
+      "Primary trade-off: Implementation simplicity and index storage (Geohash) vs adaptive density handling (Quadtree) vs spherical accuracy and multi-level region coverage (S2).",
+      "Data engineering parallel: Geospatial clustering/Z-ordering keys in Delta/Iceberg/BigQuery (H3/S2) to maximize spatial data skipping.",
+      "Category & tier: Geospatial Indexing & Routing (HARD)."
+    ],
+    "relatedTerms": [
+      "Geospatial Indexing & Routing",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 16 - Proximity Service",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      },
+      {
+        "title": "Google S2 Geometry Library",
+        "url": "https://s2geometry.io/",
+        "publisher": "Google S2",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-17-nearby-friends",
+    "term": "System Design: Nearby Friends",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "MEDIUM",
+    "definition": "Each active user publishes periodic location updates to a WebSocket server, which updates a short-TTL location cache and publishes the event to a Redis pub/sub channel keyed by user_id.",
+    "explanation": "Each active user publishes periodic location updates to a WebSocket server, which updates a short-TTL location cache and publishes the event to a Redis pub/sub channel keyed by user_id. Friends' WebSocket servers subscribe to those channels and push updates only when distance <= threshold. To scale horizontally, Redis pub/sub channels are sharded across a cluster using consistent hashing. In production, key trade-offs center on: In-memory pub/sub minimizes latency and avoids persistent storage overhead, but loses undelivered messages on disconnects (acceptable since locations are ephemeral). Operational guardrails: Scaling stateful Redis pub/sub nodes triggers WebSocket resubscription bursts and brief update loss; users with thousands of friends also load their single WebSocket host.",
+    "keyPoints": [
+      "Core problem: How do you scale real-time location fan-out for Nearby Friends using Redis pub/sub?",
+      "Primary trade-off: In-memory pub/sub minimizes latency and avoids persistent storage overhead, but loses undelivered messages on disconnects (acceptable since locations are ephemeral).",
+      "Data engineering parallel: Ephemeral streaming fan-out and windowed geospatial proximity joins where dropping stale frames is preferred over backpressure stalls.",
+      "Category & tier: Geospatial Indexing & Routing (MEDIUM)."
+    ],
+    "relatedTerms": [
+      "Geospatial Indexing & Routing",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 17 - Nearby Friends",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-18-google-maps",
+    "term": "System Design: Google Maps",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "HARD",
+    "definition": "Static map tiles are pre-rendered across zoom levels and served through a CDN using geohash/tile coordinates.",
+    "explanation": "Static map tiles are pre-rendered across zoom levels and served through a CDN using geohash/tile coordinates. The road network is partitioned into hierarchical routing tiles (contraction/shortcut graphs) stored in S3/object storage and cached in memory by routing workers. An ETA service enriches shortest-path candidates with live traffic models built from aggregated location streams. In production, key trade-offs center on: Precomputed routing tiles and zoom pyramids turn expensive graph queries into fast local lookups, at the cost of periodic graph rebuild pipelines. Operational guardrails: Vector tiles save network bytes by shifting rendering work onto user devices, and live rerouting over WebSockets or SSE adds active-route state tracking.",
+    "keyPoints": [
+      "Core problem: How does Google Maps serve pan/zoom map tiles quickly while computing ETA and shortest paths across continent-scale road graphs?",
+      "Primary trade-off: Precomputed routing tiles and zoom pyramids turn expensive graph queries into fast local lookups, at the cost of periodic graph rebuild pipelines.",
+      "Data engineering parallel: Precomputed hierarchical aggregates/tiles + real-time streaming enrichment (traffic speed overlays) served via low-latency APIs.",
+      "Category & tier: Geospatial Indexing & Routing (HARD)."
+    ],
+    "relatedTerms": [
+      "Geospatial Indexing & Routing",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 18 - Google Maps",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-19-distributed-message-queue",
+    "term": "System Design: Distributed Message Queue",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "HARD",
+    "definition": "Topics are split into ordered, append-only log partitions distributed across brokers.",
+    "explanation": "Topics are split into ordered, append-only log partitions distributed across brokers. Each partition is consumed by at most one consumer within a consumer group, preserving per-partition ordering while allowing horizontal scale-out up to the partition count. When consumers join, leave, or fail, a coordinator triggers a rebalance to reassign partitions and track committed offsets. In production, key trade-offs center on: Over-partitioning boosts parallelism but increases open file handles, replication overhead, and rebalance latency. Operational guardrails: Shrinking partition counts forces draining old partitions until retention expires, and rebalances across thousands of consumers still pause consumption briefly.",
+    "keyPoints": [
+      "Core problem: How do partitions, consumer groups, and rebalancing work in a Kafka-like distributed message queue?",
+      "Primary trade-off: Over-partitioning boosts parallelism but increases open file handles, replication overhead, and rebalance latency.",
+      "Data engineering parallel: Directly underpins Kafka/Event Hubs ingestion into Spark Structured Streaming, Flink, and Databricks Auto Loader.",
+      "Category & tier: Event Streaming & Stream Processing (HARD)."
+    ],
+    "relatedTerms": [
+      "Event Streaming & Stream Processing",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 19 - Distributed Message Queue",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      },
+      {
+        "title": "Apache Kafka Design",
+        "url": "https://kafka.apache.org/documentation/#design",
+        "publisher": "Apache Software Foundation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-20-metrics-monitoring-and-alerting-system",
+    "term": "System Design: Metrics Monitoring and Alerting System",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "MEDIUM",
+    "definition": "Pull collectors (like Prometheus) scrape target HTTP endpoints, simplifying health detection (failed scrape = host down), centralizing scrape config, and preventing overload from runaway clients.",
+    "explanation": "Pull collectors (like Prometheus) scrape target HTTP endpoints, simplifying health detection (failed scrape = host down), centralizing scrape config, and preventing overload from runaway clients. Push agents fit short-lived batch jobs, NAT/firewalled nodes, or high-frequency UDP/StatsD emitters where endpoints aren't reachable for scraping. In production, key trade-offs center on: Operational discovery and backpressure control (pull) vs support for ephemeral jobs and strict egress-only networks (push). Operational guardrails: Logs and distributed traces are out of scope in this chapter's design, and high-cardinality tags quickly blow up TSDB index memory.",
+    "keyPoints": [
+      "Core problem: What are the tradeoffs between pull-based and push-based metrics collection?",
+      "Primary trade-off: Operational discovery and backpressure control (pull) vs support for ephemeral jobs and strict egress-only networks (push).",
+      "Data engineering parallel: Observing short-lived Spark/dbt batch jobs (pushgateway/OpenTelemetry) vs long-running streaming clusters and SQL warehouses (pull).",
+      "Category & tier: Metrics Monitoring & Alerting (MEDIUM)."
+    ],
+    "relatedTerms": [
+      "Metrics Monitoring & Alerting",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 20 - Metrics Monitoring and Alerting System",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      },
+      {
+        "title": "Prometheus Overview",
+        "url": "https://prometheus.io/docs/introduction/overview/",
+        "publisher": "Prometheus Docs",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-21-ad-click-event-aggregation",
+    "term": "System Design: Ad Click Event Aggregation",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "HARD",
+    "definition": "Network delays, retries, and offline mobile clients cause events to arrive late or out of order.",
+    "explanation": "Network delays, retries, and offline mobile clients cause events to arrive late or out of order. Aggregating by processing time misattributes clicks to the wrong minute bucket. Using event time with watermarks handles late arrivals within a bounded lateness window (with reconciliation batch jobs for very late data), while idempotency/dedup keys prevent double-counting retried ad clicks. In production, key trade-offs center on: Watermark wait duration trades lower latency for higher completeness; exact stateful dedup requires bounded TTL state stores (e.g., RocksDB). Operational guardrails: Clicks arriving past the watermark still miss live counts until the daily batch reconciliation job repairs the aggregated tables.",
+    "keyPoints": [
+      "Core problem: Why does real-time ad click aggregation use event time with watermarks and deduplication instead of processing time?",
+      "Primary trade-off: Watermark wait duration trades lower latency for higher completeness; exact stateful dedup requires bounded TTL state stores (e.g., RocksDB).",
+      "Data engineering parallel: Core Spark Structured Streaming / Flink pattern: watermarking, dropDuplicatesWithinWatermark, and Lambda/Kappa batch reconciliation.",
+      "Category & tier: Event Streaming & Stream Processing (HARD)."
+    ],
+    "relatedTerms": [
+      "Event Streaming & Stream Processing",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 21 - Ad Click Event Aggregation",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      },
+      {
+        "title": "Apache Flink Event Time & Watermarks",
+        "url": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/",
+        "publisher": "Apache Software Foundation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-22-hotel-reservation-system",
+    "term": "System Design: Hotel Reservation System",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "MEDIUM",
+    "definition": "Pessimistic locking (SELECT .",
+    "explanation": "Pessimistic locking (SELECT ... FOR UPDATE) serializes concurrent updates on the same row, preventing conflicts at the cost of lock contention and deadlock risk under high concurrency. Optimistic locking checks a version column on UPDATE and retries on mismatch, working well when contention is low. Database CHECK/unique constraints provide a fast, atomic final safety net against negative inventory. In production, key trade-offs center on: Throughput under low contention (optimistic) vs predictability under high contention (pessimistic) vs schema strictness (DB constraints). Operational guardrails: Splitting reservation and inventory into separate microservice databases breaks single-DB ACID transactions and forces slower 2PC or eventually consistent Saga compensation.",
+    "keyPoints": [
+      "Core problem: Compare pessimistic locking, optimistic locking, and database constraints for preventing hotel double bookings.",
+      "Primary trade-off: Throughput under low contention (optimistic) vs predictability under high contention (pessimistic) vs schema strictness (DB constraints).",
+      "Data engineering parallel: Concurrent Delta/Iceberg MERGE conflicts, optimistic concurrency control (OCC) retries, and uniqueness invariants in curated tables.",
+      "Category & tier: Concurrency & Distributed Transactions (MEDIUM)."
+    ],
+    "relatedTerms": [
+      "Concurrency & Distributed Transactions",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 22 - Hotel Reservation System",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-23-distributed-email-service",
+    "term": "System Design: Distributed Email Service",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "MEDIUM",
+    "definition": "SMTP servers handle ingress/egress relaying with spam/phishing filters, while metadata (sender, subject, thread, folder labels) lives in a distributed NoSQL/wide-column store partitioned by user_id.",
+    "explanation": "SMTP servers handle ingress/egress relaying with spam/phishing filters, while metadata (sender, subject, thread, folder labels) lives in a distributed NoSQL/wide-column store partitioned by user_id. Large attachments are stored separately in object storage (S3-like) and referenced by ID. Full-text search relies on an asynchronous inverted index (Elasticsearch/custom) updated via message queues. In production, key trade-offs center on: Decoupling metadata, blobs, and search indexes keeps inbox reads snappy and resilient, but introduces eventual consistency between message arrival and searchability. Operational guardrails: Strict `user_id` partitioning complicates shared multi-user folders, and Cassandra-style queries require denormalized read/unread tables.",
+    "keyPoints": [
+      "Core problem: How does a distributed email service balance SMTP/IMAP delivery, attachment storage, and full-text search?",
+      "Primary trade-off: Decoupling metadata, blobs, and search indexes keeps inbox reads snappy and resilient, but introduces eventual consistency between message arrival and searchability.",
+      "Data engineering parallel: Multi-modal lakehouse layout: metadata/catalog table + object-store binary blobs + async secondary search/vector index.",
+      "Category & tier: Object & Key-Value Storage (MEDIUM)."
+    ],
+    "relatedTerms": [
+      "Object & Key-Value Storage",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 23 - Distributed Email Service",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-24-s3-like-object-storage",
+    "term": "System Design: S3-like Object Storage",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "HARD",
+    "definition": "Metadata (bucket policies, object keys, versions, chunk locations) is small, structured, and requires strong consistency and fast listing, whereas object payloads are large, immutable blobs optimized for durability and throughput.",
+    "explanation": "Metadata (bucket policies, object keys, versions, chunk locations) is small, structured, and requires strong consistency and fast listing, whereas object payloads are large, immutable blobs optimized for durability and throughput. Splitting them allows independent scaling, erasure coding/replication on data nodes, multipart uploads, and asynchronous garbage collection of deleted/orphaned chunks. In production, key trade-offs center on: Two-phase lifecycle introduces orphaned-chunk cleanup complexity and eventual-cleanup storage overhead via background GC. Operational guardrails: Lazy deletes and failed multipart uploads leave dead bytes in append-only data files until background compaction reclaims space across all replicas or erasure-coded nodes.",
+    "keyPoints": [
+      "Core problem: Why does an S3-like object store separate the metadata service from the immutable data store?",
+      "Primary trade-off: Two-phase lifecycle introduces orphaned-chunk cleanup complexity and eventual-cleanup storage overhead via background GC.",
+      "Data engineering parallel: Exact architecture behind cloud lakehouses: object bytes in S3/ADLS/R2 + transaction log / catalog metadata (Delta Log, Iceberg metadata, Unity Catalog).",
+      "Category & tier: Object & Key-Value Storage (HARD)."
+    ],
+    "relatedTerms": [
+      "Object & Key-Value Storage",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 24 - S3-like Object Storage",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      },
+      {
+        "title": "Amazon S3 Consistency Model",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+        "publisher": "AWS Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-25-real-time-gaming-leaderboard",
+    "term": "System Design: Real-time Gaming Leaderboard",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "MEDIUM",
+    "definition": "A Redis sorted set pairs a hash table for O(1) user score lookup with a skip list for O(log N) inserts, updates, rank lookups, and top-K range queries.",
+    "explanation": "A Redis sorted set pairs a hash table for O(1) user score lookup with a skip list for O(log N) inserts, updates, rank lookups, and top-K range queries. Sharding becomes necessary when memory or write QPS exceeds a single Redis node; you can shard by fixed score ranges (fast global top-K, skewed buckets) or by user hash (even write load, scatter-gather top-K). In production, key trade-offs center on: Range sharding favors read simplicity for top-K but risks score-distribution hotspots; hash sharding balances writes but requires scatter-gather merges. Operational guardrails: Clients cannot submit scores directly (game servers must validate wins), and NoSQL write-sharding alternatives drop exact global rank for approximate score percentiles.",
+    "keyPoints": [
+      "Core problem: Why are Redis sorted sets (skip lists + hash map) ideal for real-time leaderboards, and when do you need sharding?",
+      "Primary trade-off: Range sharding favors read simplicity for top-K but risks score-distribution hotspots; hash sharding balances writes but requires scatter-gather merges.",
+      "Data engineering parallel: Real-time top-K streaming rankings vs offline distributed window functions (ROW_NUMBER/DENSE_RANK) in SQL/Spark.",
+      "Category & tier: High-Scale Serving & Caching (MEDIUM)."
+    ],
+    "relatedTerms": [
+      "High-Scale Serving & Caching",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 25 - Real-time Gaming Leaderboard",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      },
+      {
+        "title": "Redis Sorted Sets",
+        "url": "https://redis.io/docs/latest/develop/data-types/sorted-sets/",
+        "publisher": "Redis Docs",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-26-payment-system",
+    "term": "System Design: Payment System",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "HARD",
+    "definition": "A double-entry ledger records every money movement as balanced debit and credit entries so the sum always equals zero, making auditability and conservation invariant.",
+    "explanation": "A double-entry ledger records every money movement as balanced debit and credit entries so the sum always equals zero, making auditability and conservation invariant. Idempotency keys ensure retried client/PSP requests execute at most once. Asynchronous reconciliation compares internal ledger records against external PSP settlement files to catch and repair discrepancies. In production, key trade-offs center on: Strict auditability and retry safety add storage overhead and operational reconciliation workflows, which are non-negotiable for financial correctness. Operational guardrails: Chapter 26 keeps scope to a single currency and external PSPs; manual risk holds or 3D Secure checks can delay settlement by hours and need async webhooks or polling.",
+    "keyPoints": [
+      "Core problem: How do double-entry ledgers, idempotency keys, and reconciliation protect a payment system?",
+      "Primary trade-off: Strict auditability and retry safety add storage overhead and operational reconciliation workflows, which are non-negotiable for financial correctness.",
+      "Data engineering parallel: Idempotent SCD/ledger ingestion, immutable Bronze/Silver append logs, and automated cross-system data-quality reconciliation pipelines.",
+      "Category & tier: Ledgers, Payments & Matching Engines (HARD)."
+    ],
+    "relatedTerms": [
+      "Ledgers, Payments & Matching Engines",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 26 - Payment System",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      },
+      {
+        "title": "Stripe Idempotent Requests",
+        "url": "https://docs.stripe.com/api/idempotent_requests",
+        "publisher": "Stripe Documentation",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-27-digital-wallet",
+    "term": "System Design: Digital Wallet",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "HARD",
+    "definition": "TC/C (Try-Confirm/Cancel) reserves funds during Try and commits or releases them in phase 2, minimizing lock windows compared to 2PC.",
+    "explanation": "TC/C (Try-Confirm/Cancel) reserves funds during Try and commits or releases them in phase 2, minimizing lock windows compared to 2PC. Saga breaks the workflow into local transactions with compensating transactions on failure, offering looser coupling with eventual consistency. Event Sourcing stores an immutable ordered log of state-changing commands so account state can be replayed deterministically—which a stock exchange pairs with a single-threaded sequencer and mmap bus for ultra-low latency, auditability, and Raft-replicated failover. In production, key trade-offs center on: Compensating logic complexity (Saga) vs reservation phase bookkeeping (TC/C) vs replay/snapshot management (Event Sourcing). Operational guardrails: Both TC/C and Saga temporarily expose unbalanced intermediate states while transfers are in flight, and Raft-replicated event logs still need sharding once one group saturates.",
+    "keyPoints": [
+      "Core problem: Compare TC/C, Saga, and Event Sourcing for distributed transactions in a digital wallet, and explain why a Stock Exchange favors deterministic event sourcing.",
+      "Primary trade-off: Compensating logic complexity (Saga) vs reservation phase bookkeeping (TC/C) vs replay/snapshot management (Event Sourcing).",
+      "Data engineering parallel: CQRS/event-sourced CDC logs replayed from Kafka/Delta into snapshots, enabling full audit trails and time-travel state reconstruction.",
+      "Category & tier: Ledgers, Payments & Matching Engines (HARD)."
+    ],
+    "relatedTerms": [
+      "Ledgers, Payments & Matching Engines",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 27 - Digital Wallet",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      },
+      {
+        "title": "Saga Pattern",
+        "url": "https://microservices.io/patterns/data/saga.html",
+        "publisher": "Microservices.io",
+        "evidenceType": "documented-production-case"
+      }
+    ]
+  },
+  {
+    "id": "sdn-concept-28-stock-exchange",
+    "term": "System Design: Stock Exchange",
+    "category": "SYSTEM DESIGN",
+    "difficulty": "HARD",
+    "definition": "It runs a single-threaded, deterministic matching engine that reads sequenced order events from an in-memory event log/mmap bus (avoiding locks, context switches, and GC pauses).",
+    "explanation": "It runs a single-threaded, deterministic matching engine that reads sequenced order events from an in-memory event log/mmap bus (avoiding locks, context switches, and GC pauses). High availability uses active-passive Raft/replicated state machines executing the exact same deterministic event sequence. Market data feeds are broadcast via multicast (with careful colocation fairness) to prevent artificial speed advantages. In production, key trade-offs center on: Single-threaded deterministic loops eliminate lock contention and simplify replay/auditability, but scale by sharding across independent stock symbols rather than threads per symbol. Operational guardrails: Chapter scope limits the design to regular trading hours and limit orders, and single-host `mmap` loops still rely on cross-node Raft or warm standby replication against hardware failure.",
+    "keyPoints": [
+      "Core problem: How does a high-frequency stock exchange achieve microsecond latency, fairness, and fault tolerance?",
+      "Primary trade-off: Single-threaded deterministic loops eliminate lock contention and simplify replay/auditability, but scale by sharding across independent stock symbols rather than threads per symbol.",
+      "Data engineering parallel: Deterministic, replayable single-writer event logs (e.g., Kafka partition -> ordered processor) enabling exact state recovery and zero-lock throughput.",
+      "Category & tier: Ledgers, Payments & Matching Engines (HARD)."
+    ],
+    "relatedTerms": [
+      "Ledgers, Payments & Matching Engines",
+      "Distributed Systems",
+      "System Design Interview"
+    ],
+    "sources": [
+      {
+        "title": "liquidslr/system-design-notes: Ch 28 - Stock Exchange",
+        "url": "https://github.com/liquidslr/system-design-notes",
+        "publisher": "GitHub (commit 9d83887)",
+        "evidenceType": "practice-platform"
+      }
+    ]
   }
 ]

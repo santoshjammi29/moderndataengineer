@@ -384,5 +384,113 @@
     "ownership": "Platform team owns ingestion/governance plane; domain team owns Silver/Gold contracts & SLAs.",
     "commitBoundaries": "Immutable Bronze append -> Atomic Delta/Iceberg MERGE or WAP publish -> Idempotent downstream serving.",
     "deadEndsAndReplay": "Quarantine/DLQ captures null keys & schema violations; isolated replay lane reprocesses immutable Bronze without stalling live freshness."
+  },
+  {
+    "id": "bp-23",
+    "title": "23. Distributed Rate Limiter & API Gateway Plane",
+    "category": "System Design Foundations",
+    "costEstimate": "$200 - $900 / month",
+    "tags": [
+      "system-design",
+      "rate-limiter",
+      "redis",
+      "api-gateway",
+      "resilience"
+    ],
+    "mermaid": "graph LR\n    A[Clients] --> B[API Gateway / Rate Limiter]\n    B --> C[(Redis Cluster + Lua)]\n    B --> D[Backend Services]\n    B --> E[429 Retry-After / Queue]",
+    "ascii": "[Clients] --> [API Gateway / Limiter] <--> [Redis Lua Counters] --> [Services] | [429 / Queue]",
+    "ownership": "Platform team owns gateway policies and Redis cluster; service teams declare per-route quota tiers.",
+    "commitBoundaries": "Atomic Lua script evaluates and increments sliding window counter before forwarding request.",
+    "deadEndsAndReplay": "Fail-open vs fail-closed rule per route when Redis is degraded; rejected bursts receive HTTP 429 with Retry-After."
+  },
+  {
+    "id": "bp-24",
+    "title": "24. Distributed Message Queue (Kafka-Style Log Plane)",
+    "category": "Streaming & Event Architecture",
+    "costEstimate": "$1,200 - $4,500 / month",
+    "tags": [
+      "system-design",
+      "kafka",
+      "partitions",
+      "consumer-groups",
+      "replication"
+    ],
+    "mermaid": "graph LR\n    P[Producers] --> B1[Broker Partition Leader]\n    B1 --> B2[ISR Followers]\n    B1 --> CG[Consumer Group]\n    CG --> O[(Offset Store)]\n    M[Coordinator / Metadata] --> B1",
+    "ascii": "[Producers] --> [Partition Leader -> ISR Followers] --> [Consumer Group] --> [Offset Store]",
+    "ownership": "Streaming platform owns broker clusters and retention; producer/consumer teams own schemas and idempotency.",
+    "commitBoundaries": "Producer acks=all writes to leader and ISR; consumer commits offset only after downstream sink succeeds.",
+    "deadEndsAndReplay": "Retention-window log supports time-based replay; poison-pill records route to dead-letter topic."
+  },
+  {
+    "id": "bp-25",
+    "title": "25. Real-Time Ad Click Event Aggregation (Lambda/Kappa)",
+    "category": "Streaming & Event Architecture",
+    "costEstimate": "$1,800 - $6,000 / month",
+    "tags": [
+      "system-design",
+      "ad-clicks",
+      "watermarking",
+      "deduplication",
+      "olap"
+    ],
+    "mermaid": "graph LR\n    A[Ad Click Events] --> B[Message Queue]\n    B --> C[Stream Aggregator]\n    C --> D[(Time-Series / OLAP DB)]\n    B --> E[Raw Archive Object Store]\n    E --> F[Batch Reconciliation Job]\n    F --> D",
+    "ascii": "[Events] --> [Queue] --> [Stream Watermark+Dedup] --> [OLAP] <-- [Batch Reconcile <- Raw Archive]",
+    "ownership": "Data platform owns streaming runtime and reconciliation; analytics owns metric definitions and SLA alerts.",
+    "commitBoundaries": "Event-time windows finalize past watermark with TTL-bounded dedup state; batch job overwrites daily partitions idempotently.",
+    "deadEndsAndReplay": "Very late events missed by streaming watermark are recovered cleanly by nightly batch reconciliation from raw archive."
+  },
+  {
+    "id": "bp-26",
+    "title": "26. S3-like Object Storage (Metadata + Data Separation)",
+    "category": "Storage & Lakehouse Internals",
+    "costEstimate": "$2,000 - $12,000 / month",
+    "tags": [
+      "system-design",
+      "s3",
+      "object-storage",
+      "versioning",
+      "garbage-collection"
+    ],
+    "mermaid": "graph LR\n    C[Clients] --> API[API / Auth Service]\n    API --> MD[(Metadata Store)]\n    API --> DS[Data Store Chunks]\n    GC[Async Garbage Collector] --> MD\n    GC --> DS",
+    "ascii": "[Clients] --> [API Service] --> [Metadata DB (strong)] + [Immutable Chunk Store] <-- [Async GC]",
+    "ownership": "Storage team owns chunk durability, erasure coding, and GC; bucket owners manage IAM policies and lifecycle rules.",
+    "commitBoundaries": "Upload streams immutable chunks first, then commits object version pointer atomically in metadata store.",
+    "deadEndsAndReplay": "Failed multipart uploads and deleted versions leave orphaned chunks reclaimed asynchronously by GC."
+  },
+  {
+    "id": "bp-27",
+    "title": "27. Payment System with Double-Entry Ledger & Reconciliation",
+    "category": "Financial & High-Consistency",
+    "costEstimate": "$1,500 - $5,000 / month",
+    "tags": [
+      "system-design",
+      "payments",
+      "double-entry",
+      "idempotency",
+      "reconciliation"
+    ],
+    "mermaid": "graph LR\n    U[User Checkout] --> PS[Payment Service]\n    PS --> L[(Double-Entry Ledger)]\n    PS --> W[(Wallet / Balance)]\n    PS --> PSP[External PSP]\n    PSP --> R[Async Reconciliation]\n    L --> R",
+    "ascii": "[Checkout] --> [Payment Service + Idempotency] --> [Double-Entry Ledger] + [PSP] --> [Async Reconcile]",
+    "ownership": "Payments team owns PSP integration and idempotency; finance/ledger team owns double-entry invariants and T+1 settlement.",
+    "commitBoundaries": "Idempotency key locks duplicate retries; ledger entries commit balanced debit/credit pairs summing to zero.",
+    "deadEndsAndReplay": "Failed PSP callbacks enqueue retry with exponential backoff; mismatches flag exceptions in reconciliation dashboard."
+  },
+  {
+    "id": "bp-28",
+    "title": "28. Event-Sourced Wallet & Deterministic Matching Engine",
+    "category": "Financial & High-Consistency",
+    "costEstimate": "$3,000 - $15,000 / month",
+    "tags": [
+      "system-design",
+      "event-sourcing",
+      "raft",
+      "stock-exchange",
+      "low-latency"
+    ],
+    "mermaid": "graph LR\n    G[Client Gateways] --> S[Single-Writer Sequencer]\n    S --> LOG[(Append-Only Event Log)]\n    LOG --> ME[Deterministic State Machine]\n    ME --> SNAP[(Periodic Snapshots)]\n    ME --> PUB[Multicast Market Data / CQRS Read]",
+    "ascii": "[Gateways] --> [Sequencer] --> [Event Log] --> [Deterministic Engine] --> [Snapshots + Read Projections]",
+    "ownership": "Core engine team owns deterministic replay and Raft replication; gateway team owns client auth and throttles.",
+    "commitBoundaries": "All commands receive a strict monotonic sequence ID before execution; replicas replay identical order for failover.",
+    "deadEndsAndReplay": "Crash recovery reloads latest snapshot and replays tail events from the immutable log with zero lost trades."
   }
 ]

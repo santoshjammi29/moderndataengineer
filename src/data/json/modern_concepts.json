@@ -512,5 +512,105 @@
     "details": "Mosaic AI delivers native Delta Sync Vector Search (auto-updating via CDF), AI Gateway with PII guardrails and token rate limiting, scale-to-zero Model Serving, and MLflow 3.x Agent Evaluation with automated LLM-as-a-judge quality scoring.",
     "justifyingWorkload": "Justified when workload volume, concurrency, or SLA constraints explicitly trigger the failure modes solved by Databricks Mosaic AI: Vector Search, AI Gateway, Model Serving & Agent Evaluation (measured via query plans or billing telemetry).",
     "simplerOption": "Before adopting added operational complexity, benchmark a simpler baseline (e.g., single-node DuckDB/Polars under 50 GB, standard SQL MERGE, or default AQE without custom hints) — the simpler option often wins at lower total cost."
+  },
+  {
+    "id": "mc-sdn-rate-limiting",
+    "title": "Distributed API Rate Limiting (5 Core Algorithms)",
+    "subdomain": "dist-sys",
+    "difficulty": "MEDIUM",
+    "summary": "Protects services from burst overload and noisy neighbors using Token Bucket, Leaking Bucket, Fixed Window, Sliding Log, or Sliding Counter.",
+    "details": "Place rate limiters at the API gateway or sidecar using Redis + atomic Lua scripts for shared state. Sliding Window Counter balances accuracy and memory by weighting the prior window against the current window.",
+    "justifyingWorkload": "Multi-tenant public APIs, Kafka ingestion gateways, or bursty client traffic exceeding downstream DB or LLM quotas.",
+    "simplerOption": "Static edge/CDN WAF rate limits or per-instance in-memory token buckets before standing up a centralized Redis limiter."
+  },
+  {
+    "id": "mc-sdn-consistent-hashing-vnodes",
+    "title": "Consistent Hashing with Virtual Nodes",
+    "subdomain": "dist-sys",
+    "difficulty": "MEDIUM",
+    "summary": "Minimizes key redistribution to roughly K/N keys when nodes join or leave a distributed cache or database ring.",
+    "details": "Assigning multiple virtual nodes per physical server flattens hot-spot variance and spreads recovery traffic evenly across healthy peers during failures.",
+    "justifyingWorkload": "Sharded caches, Dynamo-style KV stores, or stateful stream routing tables with frequent autoscaling or node churn.",
+    "simplerOption": "Simple modulo hashing when the cluster size is fixed and rare full cache warmups are acceptable."
+  },
+  {
+    "id": "mc-sdn-snowflake-ids",
+    "title": "Twitter Snowflake 64-bit Distributed IDs",
+    "subdomain": "dist-sys",
+    "difficulty": "MEDIUM",
+    "summary": "Generates roughly time-ordered, collision-free 64-bit integers locally with zero central coordinator.",
+    "details": "Packs 1 sign bit, 41-bit ms timestamp, 5-bit datacenter ID, 5-bit machine ID, and 12-bit sequence (4,096 IDs/ms/node). Fits compact B-tree indexes better than random UUIDv4.",
+    "justifyingWorkload": "High-QPS distributed inserts needing monotonic/k-sorted primary keys without hitting a central auto-increment table.",
+    "simplerOption": "UUIDv7 or database-generated sequences when write QPS fits comfortably on one primary."
+  },
+  {
+    "id": "mc-sdn-lsm-tree-internals",
+    "title": "LSM-Tree Write/Read Path (Memtable + SSTable + Bloom Filters)",
+    "subdomain": "storage-formats",
+    "difficulty": "HARD",
+    "summary": "Turns random writes into sequential append-log + immutable sorted-file flushes for sustained high write throughput.",
+    "details": "Writes append to a commit log and in-memory memtable; full memtables flush to immutable SSTables. Reads check the memtable, skip absent SSTables with Bloom filters, and merge candidate versions.",
+    "justifyingWorkload": "Write-heavy telemetry, chat logs, time-series metrics, and wide-column operational stores (Cassandra, RocksDB).",
+    "simplerOption": "B-tree relational storage (PostgreSQL) when workloads are balanced or read-heavy with complex secondary indexes."
+  },
+  {
+    "id": "mc-sdn-kafka-log-partitioning",
+    "title": "Distributed Log Partitions & Consumer Group Rebalancing",
+    "subdomain": "streaming-cdc",
+    "difficulty": "HARD",
+    "summary": "Scales ordered append-only event streaming horizontally via topic partitions and coordinated consumer groups.",
+    "details": "Each partition belongs to at most one consumer inside a group, guaranteeing per-partition order. Keep partition counts aligned with target peak parallelism to avoid excess open files and slow rebalances.",
+    "justifyingWorkload": "High-throughput event buses, CDC pipelines, and decoupled multi-consumer microservices.",
+    "simplerOption": "Managed FIFO queues (SQS/Service Bus) when you do not need replayable history or multiple independent consumer groups."
+  },
+  {
+    "id": "mc-sdn-event-time-watermarking",
+    "title": "Event-Time Aggregation, Watermarks & Stateful Dedup",
+    "subdomain": "streaming-cdc",
+    "difficulty": "HARD",
+    "summary": "Produces accurate windowed metrics from late or out-of-order event streams with bounded state memory.",
+    "details": "Aggregate on event timestamps instead of processing time, emit watermarks to bound lateness wait, and reconcile very late events via batch jobs while enforcing TTL-bounded deduplication keys.",
+    "justifyingWorkload": "Ad click aggregation, billing metering, and IoT/mobile telemetry with offline retries.",
+    "simplerOption": "Micro-batch SQL aggregations on ingestion time when approximate real-time counts tolerate arrival jitter."
+  },
+  {
+    "id": "mc-sdn-pull-vs-push-metrics",
+    "title": "Pull vs Push Metrics Collection Pipelines",
+    "subdomain": "observability",
+    "difficulty": "MEDIUM",
+    "summary": "Balances scrape-based health visibility and backpressure control against push support for short-lived batch jobs.",
+    "details": "Pull scrapers (Prometheus) simplify target discovery and detect dead hosts cleanly on failed scrapes. Push gateways/agents handle ephemeral jobs and egress-only networks.",
+    "justifyingWorkload": "Hybrid platforms running both always-on streaming/SQL services and ephemeral Airflow/Spark batch jobs.",
+    "simplerOption": "Cloud-native managed metrics collection before maintaining a custom multi-region TSDB pipeline."
+  },
+  {
+    "id": "mc-sdn-s3-metadata-data-split",
+    "title": "S3-like Object Storage Metadata vs Data Separation",
+    "subdomain": "storage-formats",
+    "difficulty": "HARD",
+    "summary": "Decouples strongly consistent key/version metadata from immutable, erasure-coded object chunks.",
+    "details": "Enables independent scaling, multipart uploads, object versioning, and asynchronous garbage collection of orphaned chunks—the same pattern used by Delta Lake, Iceberg, and Unity Catalog.",
+    "justifyingWorkload": "Petabyte-scale blob storage, lakehouse tables, and media/backup repositories.",
+    "simplerOption": "POSIX/managed cloud buckets (S3, ADLS Gen2, R2) rather than building a custom object store."
+  },
+  {
+    "id": "mc-sdn-double-entry-idempotency",
+    "title": "Double-Entry Ledgers, Idempotency Keys & Reconciliation",
+    "subdomain": "replay-safety",
+    "difficulty": "HARD",
+    "summary": "Guarantees financial conservation, retry safety, and cross-system auditability under partial failures.",
+    "details": "Every money movement writes balanced debit and credit entries summing to zero. Client/PSP idempotency keys stop duplicate charges on retry, and async reconciliation checks internal ledgers against settlement files.",
+    "justifyingWorkload": "Payments, wallets, billing meters, and regulated financial reporting pipelines.",
+    "simplerOption": "Single balance column with transactional UPDATE only for non-financial counters where audit trails are unneeded."
+  },
+  {
+    "id": "mc-sdn-deterministic-event-sourcing",
+    "title": "Deterministic Event Sourcing & Single-Writer Sequencer",
+    "subdomain": "modern-patterns",
+    "difficulty": "ARCHITECT",
+    "summary": "Replaces lock-heavy distributed updates with an immutable, sequenced command log replayed identically across replicas.",
+    "details": "Used by digital wallets and stock exchanges to pair microsecond in-memory execution with exact replayability, full audit trails, and active-passive Raft failover.",
+    "justifyingWorkload": "Ultra-low-latency matching engines, high-contention balance ledgers, and strict regulatory audit systems.",
+    "simplerOption": "Optimistic concurrency control or standard ACID SQL transactions when throughput fits on a relational primary."
   }
 ]
