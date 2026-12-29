@@ -861,7 +861,8 @@
       "delta-liquid-clustering-vs-zorder",
       "tsql-isolation-levels-mvcc-locking",
       "tsql-indexing-internals-sargability",
-      "adls-gen2-hns-storage-architecture"
+      "adls-gen2-hns-storage-architecture",
+      "system-design-s3-object-storage-internals"
     ],
     "stats": {
       "diagramsCount": 14,
@@ -4108,7 +4109,8 @@
       "fastapi-idempotent-double-entry-ledger",
       "cap-pacelc-sql-distributed-tradeoffs",
       "tsql-architect-interview-patterns-cheatsheet",
-      "dbt-mesh-microbatch-contracts"
+      "dbt-mesh-microbatch-contracts",
+      "system-design-scaling-and-core-primitives"
     ],
     "stats": {
       "diagramsCount": 8,

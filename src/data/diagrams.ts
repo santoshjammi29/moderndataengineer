@@ -5863,5 +5863,94 @@ export const architectureDiagrams: ArchitectureDiagramItem[] =
       "Column-level RBAC enforced via Trino Ranger/OPA or serving-layer views"
     ],
     "docLink": "https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/mergetree"
+  },
+  {
+    "id": "system-design-scaling-and-core-primitives",
+    "title": "System Design: Scaling & Core Primitives",
+    "subtitle": "Zero-to-Millions Scaling Path, Rate Limiter Algorithms, Consistent Hashing Rings & 64-bit Snowflake IDs",
+    "category": "Data Modeling & Architecture",
+    "image": "/diagrams/system_design_scaling_and_core_primitives.webp",
+    "tags": [
+      "System Design",
+      "Rate Limiter",
+      "Consistent Hashing",
+      "Snowflake ID",
+      "Scaling",
+      "Redis"
+    ],
+    "description": "4-panel hand-drawn whiteboard covering foundational system design primitives from liquidslr/system-design-notes (Chapters 01, 04, 05, and 07): scaling from a single box to sharded clusters, 5 rate-limiting strategies, virtual-node hash rings, and 64-bit k-sorted Snowflake IDs.",
+    "architectNotes": "Decouple compute from state first, enforce rate limits atomically with Redis Lua scripts, use virtual nodes on consistent hash rings to prevent cache thundering herds, and guard Snowflake nodes against NTP clock rollbacks.",
+    "keyPoints": [
+      "Scale 0 -> Millions (Ch 01): Separate web tier from DB, add DNS/CDN, load balancers, stateless compute, Redis cache, read replicas, and shards.",
+      "Rate Limiter (Ch 04): Token Bucket allows bursts, Leaking Bucket smooths outflow, and Sliding Window Counter delivers low-memory rolling accuracy via Redis Lua.",
+      "Consistent Hashing (Ch 05): Virtual nodes shrink key-range skew and move only ~K/N keys when nodes join or fail.",
+      "Snowflake 64-bit ID (Ch 07): Packs 1 sign + 41 ms timestamp + 5 DC + 5 node + 12 seq bits (4,096 IDs/ms/node, k-sorted and B-tree friendly)."
+    ],
+    "personaBreakdown": {
+      "architect": "Orders scaling investments by bottleneck and establishes retry/rate-limit guardrails before sharding.",
+      "seniorDe": "Implements atomic Redis Lua counters, virtual-node ring rebalancing, and NTP drift checks on Snowflake workers.",
+      "dataEngineer": "Maps consistent hashing to Spark shuffle skew mitigation and Snowflake IDs to coordinator-free surrogate keys.",
+      "steward": "Audits 429 rate-limit telemetry and quota fairness across multi-tenant API consumers.",
+      "businessAnalyst": "Benefits from predictable API uptime and low-latency reads during traffic spikes."
+    },
+    "technicalMechanisms": [
+      "Redis atomic Lua sliding window counter evaluation",
+      "Clockwise virtual-node lookup on a 2^32 consistent hash ring",
+      "64-bit bit-packed Snowflake ID generation without central DB locks"
+    ],
+    "failureModesAndTriage": [
+      "2x Boundary Burst on Fixed Window: Switch to Token Bucket or Sliding Window Counter.",
+      "Snowflake Clock Rollback: Pause ID emission or raise an alert until NTP catches up to prevent duplicate keys."
+    ],
+    "governanceAndCompliance": [
+      "Per-tenant quota policies prevent noisy-neighbor outages",
+      "Explicit HTTP 429 Retry-After headers enforce predictable client backoff"
+    ],
+    "docLink": "https://github.com/liquidslr/system-design-notes"
+  },
+  {
+    "id": "system-design-s3-object-storage-internals",
+    "title": "S3-like Object Storage: Metadata vs Data Plane",
+    "subtitle": "Strongly Consistent Key/Version Metadata Separated from Immutable Erasure-Coded Chunk Storage & Async GC",
+    "category": "Storage Engine",
+    "image": "/diagrams/system_design_s3_object_storage_internals.webp",
+    "tags": [
+      "System Design",
+      "Object Storage",
+      "S3",
+      "ADLS",
+      "R2",
+      "Garbage Collection",
+      "Lakehouse"
+    ],
+    "description": "Hand-drawn architecture schematic of an S3-like object store (liquidslr/system-design-notes Ch 24) showing independent scaling of strongly consistent object metadata (prefix LIST, versioning, tombstones) and immutable chunk storage (replication/erasure coding, checksums) with asynchronous garbage collection.",
+    "architectNotes": "Never delete physical chunks synchronously on client DELETE. Stream bytes to the data store first, commit the version pointer atomically in metadata, and let async GC reclaim tombstoned or aborted multipart chunks—the exact principle behind S3/ADLS/R2 + Delta/Iceberg logs.",
+    "keyPoints": [
+      "Independent Scaling: Metadata handles high-QPS prefix LIST, ACLs, and version pointers; data nodes optimize sequential large-blob throughput.",
+      "Atomic PUT Flow: 1) Stream immutable chunks (C1, C2, C3) to Data Store -> 2) Commit version pointer atomically in Metadata Store.",
+      "Safe DELETE Lifecycle: Write a metadata tombstone first; Async Garbage Collector reclaims orphaned chunks and failed multipart uploads later.",
+      "Lakehouse Parity: Mirrors modern cloud data lakes (S3 / ADLS Gen2 / R2 bytes + Delta Log / Iceberg metadata / Unity Catalog)."
+    ],
+    "personaBreakdown": {
+      "architect": "Separates control/metadata consistency from blob durability and erasure-coding cost tiers.",
+      "seniorDe": "Designs atomic two-phase commit pointers, multipart uploads, and orphan-safe GC sweeps.",
+      "dataEngineer": "Understands why Delta/Iceberg VACUUM mirrors object-store async garbage collection.",
+      "steward": "Enforces IAM, bucket policies, versioning, and retention/legal-hold rules in the metadata plane.",
+      "businessAnalyst": "Gets reliable, versioned datasets without partial-write corruption during concurrent refreshes."
+    },
+    "technicalMechanisms": [
+      "Strong-consistency metadata index keyed by (bucket, object_key, version_id)",
+      "Immutable chunk blocks protected by checksums, 3x replication, or erasure coding",
+      "Asynchronous mark-and-sweep garbage collection for unreferenced chunks"
+    ],
+    "failureModesAndTriage": [
+      "Storage Bill Creep After Deletes: Check async GC backlog and aborted multipart upload lifecycle policies.",
+      "Slow Prefix LIST Calls: Partition metadata indexes by bucket/prefix hash rather than scanning chunk nodes."
+    ],
+    "governanceAndCompliance": [
+      "Object versioning supports point-in-time recovery and ransomware rollback",
+      "IAM validation occurs centrally in the API & Auth Service before routing metadata or bytes"
+    ],
+    "docLink": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
   }
 ];
