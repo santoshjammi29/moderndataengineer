@@ -1,9 +1,9 @@
 {
-  "searchDocuments": 14395,
-  "validatedAssets": 13378,
+  "searchDocuments": 14422,
+  "validatedAssets": 13405,
   "qa": 7611,
-  "scenarios": 3591,
-  "concepts": 2176,
+  "scenarios": 3603,
+  "concepts": 2191,
   "conceptsByCategory": {
     "FABRIC": 44,
     "POWER BI": 27,
@@ -18,7 +18,8 @@
     "DATABASE ARCHITECTURE": 380,
     "PYTHON": 26,
     "SYSTEM DESIGN": 83,
-    "MODERN LAKEHOUSE": 283
+    "MODERN LAKEHOUSE": 283,
+    "AI & LLM ENGINEERING": 15
   },
   "codeDrills": 481,
   "pysparkDrills": 182,

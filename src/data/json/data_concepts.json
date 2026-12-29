@@ -42006,5 +42006,395 @@
       "Run ETL workers as unprivileged `USER 10001:10001` with `HEALTHCHECK`",
       "Isolate Postgres on `internal: true` Compose bridge networks with resource caps"
     ]
+  },
+  {
+    "id": "ai-eng-kv-cache",
+    "term": "KV Cache (Key-Value Cache)",
+    "category": "AI & LLM ENGINEERING",
+    "difficulty": "ARCHITECT",
+    "definition": "An inference-time memory optimization that stores previously computed attention Key and Value tensors so autoregressive decoding avoids recomputing prior tokens at every step.",
+    "explanation": "Transformer generation has a compute-bound prefill phase (determines TTFT) and a memory-bandwidth-bound decode phase (determines TPOT). Without a KV cache, generating token t recomputes K and V projections for all prior 1..t-1 tokens, causing quadratic work. Caching K and V reduces per-step compute to linear attention over stored tensors at the cost of GPU VRAM, which grows proportionally with sequence length, batch size, layer count, and KV head count. Production serving engines like vLLM use PagedAttention to virtualize KV blocks like OS memory pages, eliminating fragmentation and enabling prefix sharing.",
+    "keyPoints": [
+      "KV bytes per token scales roughly as 2 * n_layers * n_kv_heads * d_head * bytes_per_element.",
+      "Grouped-Query Attention (GQA) and FP8/INT8 KV quantization reduce VRAM pressure and raise max concurrent batch size.",
+      "Prefill is typically compute-bound (TTFT), while autoregressive decode is memory-bandwidth-bound (TPOT).",
+      "PagedAttention prevents contiguous-VRAM fragmentation and unlocks zero-copy shared prefixes across requests."
+    ],
+    "relatedTerms": [
+      "Prompt Caching",
+      "Speculative Decoding",
+      "Context Window vs Effective Context"
+    ],
+    "sources": [
+      {
+        "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+        "url": "https://arxiv.org/abs/2309.06180",
+        "publisher": "arXiv (UC Berkeley / vLLM)"
+      }
+    ]
+  },
+  {
+    "id": "ai-eng-prompt-caching",
+    "term": "Prompt Caching (Prefix Caching)",
+    "category": "AI & LLM ENGINEERING",
+    "difficulty": "HARD",
+    "definition": "Reusing precomputed KV cache states across separate LLM API calls that share an identical leading token prefix such as system instructions, tool schemas, or static reference documents.",
+    "explanation": "Prompt caching skips redundant prefill computation for unchanged leading tokens across turns and users, dramatically cutting Time To First Token (TTFT) and input-token cost. Because caching relies on exact prefix matching, prompt layout order is critical: place static content (system prompt, tool definitions, stable reference docs) first and dynamic content (timestamps, user metadata, retrieved chunks, live query) strictly last. Inserting a volatile timestamp or user ID near the top silently invalidates the prefix hash and drops hit rate to zero.",
+    "keyPoints": [
+      "Requires exact byte/token prefix equivalence; any edit at token i invalidates cache entries for all tokens after i.",
+      "Standard ordering invariant: static system prompt -> tool schemas -> shared reference docs -> dynamic history and query.",
+      "Lowers TTFT and input token spend simultaneously without changing model output distribution.",
+      "Monitor cache_read_tokens / total_input_tokens in observability dashboards to catch accidental prefix invalidation after deploys."
+    ],
+    "relatedTerms": [
+      "KV Cache (Key-Value Cache)",
+      "Semantic Caching",
+      "Token Budgets"
+    ],
+    "sources": [
+      {
+        "title": "Prompt caching",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching",
+        "publisher": "Anthropic Documentation"
+      }
+    ]
+  },
+  {
+    "id": "ai-eng-semantic-caching",
+    "term": "Semantic Caching",
+    "category": "AI & LLM ENGINEERING",
+    "difficulty": "HARD",
+    "definition": "A query-level cache that embeds incoming prompts and returns a previously generated response when cosine similarity against a stored query exceeds a configured threshold.",
+    "explanation": "Unlike prompt caching (which reuses KV states for identical prefixes), semantic caching bypasses the LLM entirely for paraphrased repetitive questions. While effective for high-volume static FAQs, it introduces severe correctness and security failure modes in analytics and enterprise apps: near-identical strings like 'Q3 EMEA revenue' and 'Q4 EMEA revenue' often exceed 0.95 cosine similarity yet require completely different answers, and un-scoped caches leak confidential responses across tenants or roles. Production semantic caches must be scoped by tenant ID, permission/role hash, time bucket, and strict TTL.",
+    "keyPoints": [
+      "Trades exactness for cost/latency savings on high-repetition, low-volatility FAQ workloads.",
+      "High embedding similarity does not guarantee numeric, temporal, or negation equivalence.",
+      "Always partition cache keys by tenant_id, ACL/role hash, and freshness TTL to prevent cross-tenant data leaks.",
+      "Avoid semantic caching on live analytical/Text-to-SQL queries unless parameterized and freshness-bounded."
+    ],
+    "relatedTerms": [
+      "Prompt Caching",
+      "Hybrid Search (BM25 + Vectors)",
+      "Guardrails"
+    ],
+    "sources": [
+      {
+        "title": "What is semantic caching?",
+        "url": "https://redis.io/glossary/semantic-caching/",
+        "publisher": "Redis Documentation"
+      }
+    ]
+  },
+  {
+    "id": "ai-eng-speculative-decoding",
+    "term": "Speculative Decoding",
+    "category": "AI & LLM ENGINEERING",
+    "difficulty": "ARCHITECT",
+    "definition": "A lossless inference acceleration technique where a small, fast draft model proposes k candidate tokens that the large target model verifies in a single parallel forward pass.",
+    "explanation": "Because autoregressive decoding is memory-bandwidth-bound, GPUs spend most of their time streaming giant target model weights just to emit one token. Speculative decoding exploits parallel prefill-like compute by letting a lightweight draft model generate k tokens ahead; the target model then computes logits for all k positions simultaneously, accepts the longest matching prefix, and resamples the first rejected token. This preserves the exact output distribution of the target model (zero accuracy loss) and yields the biggest speedups on predictable, templated outputs such as SQL, JSON, code, and grounded extraction.",
+    "keyPoints": [
+      "Mathematically lossless: rejection sampling guarantees the same target output distribution.",
+      "Turns k sequential target-model memory reads into 1 parallel verification pass when acceptance rate is high.",
+      "Biggest wins occur in code, SQL, structured JSON, and RAG summarization where next tokens are predictable.",
+      "Gains diminish at very high batch sizes when GPU compute saturation replaces memory-bandwidth bottlenecks."
+    ],
+    "relatedTerms": [
+      "KV Cache (Key-Value Cache)",
+      "Model Routing",
+      "Structured Outputs"
+    ],
+    "sources": [
+      {
+        "title": "Fast Inference from Transformers via Speculative Decoding",
+        "url": "https://arxiv.org/abs/2211.17192",
+        "publisher": "arXiv (Google Research)"
+      }
+    ]
+  },
+  {
+    "id": "ai-eng-context-window-vs-effective-context",
+    "term": "Context Window vs Effective Context",
+    "category": "AI & LLM ENGINEERING",
+    "difficulty": "HARD",
+    "definition": "The gap between a model's physical maximum input token limit (context window) and the smaller token range over which it can reliably attend, recall details, and reason accurately (effective context).",
+    "explanation": "Modern models advertise 128k to 1M+ token context windows, but empirical evaluations show degraded recall and multi-hop reasoning well below the hard limit — a phenomenon often called 'lost in the middle' or context rot. Facts placed at the very start or end of a prompt are recalled reliably while buried mid-context passages get diluted by distractor tokens. In data architecture terms, treat the context window like L1 CPU cache or Spark driver memory rather than a data lake: retrieve, rerank, deduplicate, and pack only high-signal evidence.",
+    "keyPoints": [
+      "Context window is a hard memory/API limit; effective context is a quality and attention-accuracy boundary.",
+      "U-shaped recall curves ('lost in the middle') degrade accuracy on buried instructions and facts.",
+      "Irrelevant tokens increase hallucination risk, TTFT prefill latency, and per-request cost.",
+      "Long context complements rather than replaces hybrid retrieval and reranking for large evolving corpora."
+    ],
+    "relatedTerms": [
+      "Reranking",
+      "Hybrid Search (BM25 + Vectors)",
+      "Token Budgets"
+    ],
+    "sources": [
+      {
+        "title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "url": "https://arxiv.org/abs/2307.03172",
+        "publisher": "arXiv (Stanford / UC Berkeley)"
+      }
+    ]
+  },
+  {
+    "id": "ai-eng-hybrid-search-bm25-vectors",
+    "term": "Hybrid Search (BM25 + Vectors)",
+    "category": "AI & LLM ENGINEERING",
+    "difficulty": "HARD",
+    "definition": "Combining sparse lexical keyword search (BM25) with dense semantic vector search (ANN) and fusing ranked candidate lists — typically via Reciprocal Rank Fusion (RRF).",
+    "explanation": "Dense embeddings capture paraphrases and conceptual intent but frequently miss exact identifiers such as SKUs, customer IDs, error codes, acronyms, and legal clause numbers. BM25 inverted indexes excel at exact and rare token matching with term-frequency saturation and document-length normalization. Because raw BM25 scores (unbounded) and cosine similarities ([-1, 1]) sit on incompatible scales, production pipelines fuse ranks rather than raw scores using Reciprocal Rank Fusion: RRF_score(d) = sum(w_r / (k + rank_r(d))) with smoothing constant k usually set to 60. In multi-tenant enterprises, also enforce ACL/metadata pre-filtering so selective filters do not collapse recall.",
+    "keyPoints": [
+      "BM25 protects recall on exact IDs, SKUs, error codes, version strings, and domain jargon.",
+      "Reciprocal Rank Fusion (RRF) merges heterogeneous rank lists without fragile score normalization.",
+      "Post-filtering ANN results destroys recall under selective tenant/date predicates; prefer pre-filtering or partitioned indexes.",
+      "Always sync deletes and updates from Silver Delta/CDC feeds to avoid stale 'zombie chunks' across both indexes."
+    ],
+    "relatedTerms": [
+      "Reranking",
+      "Context Window vs Effective Context",
+      "Eval Sets"
+    ],
+    "sources": [
+      {
+        "title": "Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods",
+        "url": "https://dl.acm.org/doi/10.1145/1571941.1572114",
+        "publisher": "ACM SIGIR (Cormack, Clarke & Buettcher)"
+      }
+    ]
+  },
+  {
+    "id": "ai-eng-reranking",
+    "term": "Reranking (Two-Stage Retrieval)",
+    "category": "AI & LLM ENGINEERING",
+    "difficulty": "HARD",
+    "definition": "A second-stage scoring pass where a cross-encoder or reranker model jointly evaluates each (query, candidate_chunk) pair to promote the highest-precision top 5-10 chunks before LLM generation.",
+    "explanation": "Stage-1 bi-encoders embed queries and documents independently so millions of document vectors can be precomputed and searched quickly, but they cannot model fine-grained token-level interactions between the question and candidate text. Stage-2 cross-encoders attend across query and chunk tokens together on a small candidate set (typically top 50-100 from hybrid search). Although reranking adds roughly 50-200 ms of scoring overhead, passing 5-8 sharp chunks instead of 30-50 noisy ones cuts LLM prefill latency, reduces token spend, and improves groundedness.",
+    "keyPoints": [
+      "Bi-encoders optimize Stage-1 recall and offline indexability; cross-encoders optimize Stage-2 precision.",
+      "Typically narrows 50-100 fused RRF candidates down to the top 5-10 prompt chunks.",
+      "Reduces noise inside the LLM effective context, frequently lowering total end-to-end latency and cost.",
+      "Measure Recall@K before reranking and NDCG@K / MRR after reranking to isolate retrieval vs ranking bugs."
+    ],
+    "relatedTerms": [
+      "Hybrid Search (BM25 + Vectors)",
+      "Context Window vs Effective Context",
+      "Eval Sets"
+    ],
+    "sources": [
+      {
+        "title": "Retrieve & Re-Rank",
+        "url": "https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html",
+        "publisher": "Sentence Transformers Documentation"
+      }
+    ]
+  },
+  {
+    "id": "ai-eng-structured-outputs",
+    "term": "Structured Outputs (Constrained Decoding)",
+    "category": "AI & LLM ENGINEERING",
+    "difficulty": "MEDIUM",
+    "definition": "Guaranteeing LLM responses conform strictly to a target schema (JSON Schema or Pydantic) by masking invalid next-token logits during decoding.",
+    "explanation": "Legacy prompt-only JSON instructions fail intermittently with trailing commas, markdown fences, or missing keys. Modern structured outputs compile the target schema into a finite-state machine or context-free grammar and mask illegal next tokens at each generation step (setting their logits to negative infinity). However, schema conformance guarantees only syntax, never factual truth or business-rule validity — applications must still validate ranges, cross-field invariants, citations, and groundedness.",
+    "keyPoints": [
+      "Constrained decoding eliminates JSON parse errors and missing required fields at the token level.",
+      "Syntax does not equal semantics: a valid float or enum value can still be hallucinated or stale.",
+      "Prefer flat schemas and explicit enums; deeply nested recursive unions increase grammar compilation overhead.",
+      "Pair with Pydantic/application-layer validation for domain invariants and graceful retry/escalation paths."
+    ],
+    "relatedTerms": [
+      "Tool Calling",
+      "Guardrails",
+      "Speculative Decoding"
+    ],
+    "sources": [
+      {
+        "title": "Structured Outputs",
+        "url": "https://platform.openai.com/docs/guides/structured-outputs",
+        "publisher": "OpenAI Platform Documentation"
+      }
+    ]
+  },
+  {
+    "id": "ai-eng-tool-calling",
+    "term": "Tool Calling (Function Calling)",
+    "category": "AI & LLM ENGINEERING",
+    "difficulty": "HARD",
+    "definition": "An execution pattern where the LLM emits a structured request (tool name plus JSON arguments) and the host application validates, authorizes, executes the operation, and feeds the result back to the model.",
+    "explanation": "LLMs never directly execute SQL, API calls, or code. Tool calling decouples intent/argument generation (probabilistic model) from side-effect execution (deterministic application layer). Production systems must enforce least-privilege scoping under the authenticated caller's identity, explicit timeouts, idempotency keys for write operations, result truncation (never dump 50,000 SQL rows into context), max step limits to halt loops, and human-in-the-loop confirmation for destructive actions.",
+    "keyPoints": [
+      "The model emits structured tool arguments; the orchestrator enforces auth, validation, and actual execution.",
+      "Use idempotency keys, timeouts, and circuit breakers to prevent double-writes or hung agent loops.",
+      "Truncate large tool payloads (return schema, sample rows, and aggregates) to protect token budgets.",
+      "Separate read-only tools from write/destructive tools and enforce max iteration limits."
+    ],
+    "relatedTerms": [
+      "Structured Outputs",
+      "Prompt Injection",
+      "Token Budgets"
+    ],
+    "sources": [
+      {
+        "title": "Function calling",
+        "url": "https://platform.openai.com/docs/guides/function-calling",
+        "publisher": "OpenAI Platform Documentation"
+      }
+    ]
+  },
+  {
+    "id": "ai-eng-llm-as-a-judge",
+    "term": "LLM-as-a-Judge",
+    "category": "AI & LLM ENGINEERING",
+    "difficulty": "HARD",
+    "definition": "Using a strong LLM guided by an explicit rubric and reference examples to automatically grade another model's outputs at scale for groundedness, correctness, completeness, or pairwise preference.",
+    "explanation": "Manual human evaluation is the gold standard but cannot run on every CI commit across hundreds of test cases. LLM-as-a-judge scales automated grading, but introduces known systematic biases: position bias (favoring the first answer in pairwise comparisons), verbosity bias (rewarding longer, polished text over concise truth), and self-preference bias (favoring its own model family). Production teams mitigate these with binary pass/fail rubrics, A/B swap testing, cross-family judges, and periodic calibration against a human-labeled subset (measuring precision/recall or Cohen's kappa).",
+    "keyPoints": [
+      "Mitigate position bias in pairwise comparisons by running both (A, B) and (B, A) orderings.",
+      "Counter verbosity and self-preference biases with crisp binary rubrics and cross-family judge models.",
+      "Always calibrate automated judge scores against a human-labeled validation slice before trusting CI gates.",
+      "Separate groundedness/faithfulness judging from overall answer correctness to pinpoint failure causes."
+    ],
+    "relatedTerms": [
+      "Eval Sets",
+      "Guardrails",
+      "Prompt Injection"
+    ],
+    "sources": [
+      {
+        "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+        "url": "https://arxiv.org/abs/2306.05685",
+        "publisher": "arXiv (LMSYS / UC Berkeley)"
+      }
+    ]
+  },
+  {
+    "id": "ai-eng-eval-sets",
+    "term": "Eval Sets (AI Regression Suites)",
+    "category": "AI & LLM ENGINEERING",
+    "difficulty": "HARD",
+    "definition": "Versioned collections of (input, expected criteria/reference, context) cases executed systematically like CI unit and integration tests whenever prompts, retrieval pipelines, or models change.",
+    "explanation": "Tuning prompts or embeddings by eyeballing three chat examples hides regressions. Mature AI teams maintain versioned eval sets split into three buckets: golden core flows, edge cases (including abstention/'I don't know' tests and stale-version queries), and adversarial cases (prompt injections, cross-tenant probes). Crucially, retrieval metrics (Recall@K, MRR, NDCG@K) must be tracked separately from generation metrics (faithfulness, correctness, refusal accuracy) so engineers know immediately whether a drop came from search or synthesis.",
+    "keyPoints": [
+      "Organize evals into golden flows, edge/abstention cases, and adversarial security tests.",
+      "Measure retrieval (Recall@K, MRR, NDCG@K) separately from generation (faithfulness, correctness).",
+      "Treat every diagnosed production bug or thumbs-down trace as a new permanent regression row.",
+      "Gate prompt, chunker, embedding, and model upgrades on CI regression thresholds before rollout."
+    ],
+    "relatedTerms": [
+      "LLM-as-a-Judge",
+      "Hybrid Search (BM25 + Vectors)",
+      "Guardrails"
+    ],
+    "sources": [
+      {
+        "title": "Evaluation best practices",
+        "url": "https://platform.openai.com/docs/guides/evals",
+        "publisher": "OpenAI Platform Documentation"
+      }
+    ]
+  },
+  {
+    "id": "ai-eng-guardrails",
+    "term": "AI Guardrails (Layered Defense)",
+    "category": "AI & LLM ENGINEERING",
+    "difficulty": "HARD",
+    "definition": "Runtime input, tool-boundary, and output checks combining cheap deterministic validators with targeted model-based classifiers to enforce safety, privacy, schema, and policy invariants.",
+    "explanation": "Production guardrails follow defense-in-depth ordered from cheapest/fastest to most expensive. Input layers enforce auth/RBAC, rate limits, length caps, and regex/NER PII redaction before touching a model. Tool boundaries enforce parameterized queries, read-only SQL AST parsing, row limits, and allowlists. Output layers validate JSON schemas, citation IDs, and DLP secret patterns deterministically before invoking slower model-based groundedness or policy checks.",
+    "keyPoints": [
+      "Always run deterministic millisecond checks (RBAC, schema, DLP regex, SQL AST) before LLM-based judges.",
+      "Verify every generated citation ID exists in the retrieved chunk set for that user's authorized context.",
+      "Separate blocking synchronous checks from async/sampled observability checks to protect p95 latency.",
+      "Treat guardrails as probabilistic backstops — never a substitute for real data-layer permissions."
+    ],
+    "relatedTerms": [
+      "Prompt Injection",
+      "Structured Outputs",
+      "Eval Sets"
+    ],
+    "sources": [
+      {
+        "title": "OWASP Top 10 for Large Language Model Applications",
+        "url": "https://genai.owasp.org/llm-top-10/",
+        "publisher": "OWASP Foundation"
+      }
+    ]
+  },
+  {
+    "id": "ai-eng-prompt-injection",
+    "term": "Prompt Injection (Direct & Indirect)",
+    "category": "AI & LLM ENGINEERING",
+    "difficulty": "ARCHITECT",
+    "definition": "An attack where untrusted text — either from the user (direct) or embedded inside retrieved documents, emails, PDFs, or web pages (indirect) — overrides model instructions to leak data or trigger unauthorized actions.",
+    "explanation": "Unlike parameterized SQL, which cleanly separates code from data, LLMs process system instructions and untrusted text in a single token stream. Therefore, no system prompt alone can reliably stop prompt injection. Indirect prompt injection is especially dangerous for RAG and agent workflows reading external PDFs, tickets, or web content. Effective defenses are architectural: least-privilege tool scoping, validating all tool arguments against caller RBAC, isolating untrusted data parsing from privileged tool execution (dual-LLM pattern), blocking arbitrary outbound URL fetches/markdown images, and requiring human-in-the-loop confirmation for destructive actions.",
+    "keyPoints": [
+      "System prompts cannot guarantee immunity because instructions and untrusted data share one token stream.",
+      "Indirect injection via PDFs, emails, Slack messages, or RAG chunks is the primary enterprise risk.",
+      "Defend architecturally with privilege separation, parameterized tools, egress controls, and HITL approvals.",
+      "Always enforce data permissions at the retrieval/SQL layer under the caller's identity, never in the prompt."
+    ],
+    "relatedTerms": [
+      "Guardrails",
+      "Tool Calling",
+      "Eval Sets"
+    ],
+    "sources": [
+      {
+        "title": "LLM01: Prompt Injection",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "publisher": "OWASP Foundation"
+      }
+    ]
+  },
+  {
+    "id": "ai-eng-token-budgets",
+    "term": "Token Budgets (LLM FinOps & Safety Caps)",
+    "category": "AI & LLM ENGINEERING",
+    "difficulty": "EASY",
+    "definition": "Explicit upper bounds on input, reasoning, output, and total session/loop tokens enforced per request, user, or tenant to prevent runaway agent loops, latency spikes, and surprise inference bills.",
+    "explanation": "Token budgets are the LLM equivalent of warehouse statement timeouts, memory spill caps, and FinOps cost guards. Production gateways track distinct budgets for prompt input, internal reasoning tokens, output completion tokens (`max_tokens`), and cumulative multi-step agent runs. When a budget is approached, deterministic compaction drops oldest verbose tool payloads first, summarizes older history, and trims lower-ranked chunks — never silently truncating system instructions or tool schemas.",
+    "keyPoints": [
+      "Enforce separate caps for input context, reasoning tokens, output tokens, and total agent-loop spend.",
+      "Prevents retry storms, unbounded tool loops, and noisy-neighbor billing spikes across tenants.",
+      "Compact deterministically under pressure: drop stale tool outputs before history, never cut system rules.",
+      "Emit per-tenant and per-feature token metrics for FinOps chargeback and anomaly alerting."
+    ],
+    "relatedTerms": [
+      "Model Routing",
+      "Prompt Caching",
+      "Tool Calling"
+    ],
+    "sources": [
+      {
+        "title": "Token counting and context management",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/token-counting",
+        "publisher": "Anthropic Documentation"
+      }
+    ]
+  },
+  {
+    "id": "ai-eng-model-routing",
+    "term": "Model Routing & Cascading",
+    "category": "AI & LLM ENGINEERING",
+    "difficulty": "HARD",
+    "definition": "Dynamically dispatching requests across small/fast, mid-tier, and frontier models based on query complexity, cost, latency SLA, or deterministic verification outcomes.",
+    "explanation": "Sending simple classification, extraction, or FAQ queries to a flagship reasoning model wastes both money and latency. Model routing uses rules, lightweight classifiers, or cascading (try a cheap model first and escalate to a frontier model only if schema validation, SQL parsing, or confidence checks fail) to hit an optimal quality-cost-latency frontier. Multi-provider/multi-region fallback routing also protects availability during HTTP 429 rate limits or upstream outages.",
+    "keyPoints": [
+      "Rule-based routing adds zero latency for predictable workloads; classifier routing handles mixed traffic.",
+      "Cascading pairs a cheap draft attempt with deterministic verification and escalates only hard failures.",
+      "Multi-region/provider fallback routing absorbs 429/5xx outages to preserve production SLAs.",
+      "Validate routing thresholds continuously on the golden eval set so cost cuts do not silently erode accuracy."
+    ],
+    "relatedTerms": [
+      "Token Budgets",
+      "Speculative Decoding",
+      "Eval Sets"
+    ],
+    "sources": [
+      {
+        "title": "RouteLLM: Learning to Route LLMs with Preference Data",
+        "url": "https://arxiv.org/abs/2406.18665",
+        "publisher": "arXiv (LMSYS / UC Berkeley)"
+      }
+    ]
   }
 ]
